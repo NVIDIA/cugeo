@@ -1,0 +1,1 @@
+WITH d AS (SELECT o_id, q_id, (CASE WHEN o_id = 4 THEN 1e308::float8 ELSE 1::float8 END) / (CASE WHEN o_id = 2 THEN 0::float8 WHEN o_id = 4 THEN 1e-308::float8 ELSE 1::float8 END) AS v FROM outer_rows), e AS (SELECT * FROM d WHERE v IS NOT NULL) SELECT a.o_id, a.q_id, a.v FROM e a JOIN e b ON a.o_id = b.o_id WHERE a.o_id = 1 ORDER BY a.o_id

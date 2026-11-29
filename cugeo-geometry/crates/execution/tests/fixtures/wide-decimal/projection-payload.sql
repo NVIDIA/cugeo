@@ -1,0 +1,1 @@
+SELECT d12_2 FROM wd

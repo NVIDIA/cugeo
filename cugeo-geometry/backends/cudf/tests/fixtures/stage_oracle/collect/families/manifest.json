@@ -1,0 +1,30 @@
+{
+ "capture_sha256": "78a1ba9a9b024d14234b3926be681f1a6a6d41ef9d332ee5de0822b7cfe1db15",
+ "generator": "backends/cudf/tests/fixtures/stage_oracle/collect/families/generate.py",
+ "query_count": 10,
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\" TOPOLOGY",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "row_count": 19,
+ "sha256": {
+  "capture-receipt.json": "4fa788bf2c8431d6b9b77765e9d5f5a28926524ea3e739c8d87be6e022fbba03",
+  "cases.json": "74bf9a2e3a5669689e85d4b10aabe2b0ad89e16d4f1dd5863e3ea8bf5b8094ba",
+  "generate.py": "e39f31c56d8c1f79b559a918462d540d359bd51d7200a65abc4fa5b97cc2cbd8",
+  "reference-request.json": "e9a78841bf758094428df5485b541a82d1c5c159ec4cd61cc81368fa195a54f3",
+  "reference-request.sql": "78a1ba9a9b024d14234b3926be681f1a6a6d41ef9d332ee5de0822b7cfe1db15",
+  "reference.json": "969fe94fef3926ddedf04f24c5f91133443c04a5bcf8b182b69d2be2f0395da1",
+  "results.json": "3dfe5c92be2bf8bf5bd17ec221cbe891c5d5c99b952784996507a9a57890f210",
+  "runtime-attestation.json": "981d3ad7d985b238232a755b73a02cec64189283513c536a23cd98ba122bc56f"
+ },
+ "skipped": {
+  "xyz_visible_collect": "ST_NDims is outside the scalar vocabulary"
+ }
+}

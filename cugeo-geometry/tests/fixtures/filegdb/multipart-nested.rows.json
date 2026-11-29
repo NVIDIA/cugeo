@@ -1,0 +1,1793 @@
+[
+  {
+    "columns": null,
+    "name": "LinesZ",
+    "rows": [
+      {
+        "attributes": {
+          "label": "carry/repeated"
+        },
+        "coordinates": [
+          [
+            10.0,
+            20.0,
+            30.0,
+            null
+          ],
+          [
+            13.0,
+            21.0,
+            32.0,
+            null
+          ],
+          [
+            13.0,
+            21.0,
+            32.0,
+            null
+          ],
+          [
+            100.0,
+            -20.0,
+            -5.0,
+            null
+          ],
+          [
+            101.0,
+            -18.0,
+            -7.0,
+            null
+          ]
+        ],
+        "dimensions": [
+          true,
+          false
+        ],
+        "fid": 1,
+        "state": "NONEMPTY",
+        "topology": {
+          "family": "MultiLineString",
+          "parts": [
+            {
+              "coordinates": [
+                [
+                  10.0,
+                  20.0,
+                  30.0
+                ],
+                [
+                  13.0,
+                  21.0,
+                  32.0
+                ],
+                [
+                  13.0,
+                  21.0,
+                  32.0
+                ]
+              ],
+              "family": "LineString"
+            },
+            {
+              "coordinates": [
+                [
+                  100.0,
+                  -20.0,
+                  -5.0
+                ],
+                [
+                  101.0,
+                  -18.0,
+                  -7.0
+                ]
+              ],
+              "family": "LineString"
+            }
+          ]
+        },
+        "wkb": "01ed0300000200000001ea03000003000000000000000000244000000000000034400000000000003e400000000000002a40000000000000354000000000000040400000000000002a400000000000003540000000000000404001ea03000002000000000000000000594000000000000034c000000000000014c0000000000040594000000000000032c00000000000001cc0",
+        "wkt": "MULTILINESTRING Z ((10 20 30, 13 21 32, 13 21 32), (100 -20 -5, 101 -18 -7))"
+      },
+      {
+        "attributes": {
+          "label": "typed whole empty"
+        },
+        "coordinates": [],
+        "dimensions": [
+          false,
+          false
+        ],
+        "fid": 2,
+        "state": "EMPTY",
+        "topology": {
+          "family": "MultiLineString",
+          "parts": [
+            {
+              "coordinates": [],
+              "family": "LineString"
+            }
+          ]
+        },
+        "wkb": "010500000001000000010200000000000000",
+        "wkt": "MULTILINESTRING (EMPTY)"
+      },
+      {
+        "attributes": {
+          "label": "NULL"
+        },
+        "coordinates": [],
+        "dimensions": null,
+        "fid": 3,
+        "state": "NULL",
+        "topology": null,
+        "wkb": null,
+        "wkt": null
+      },
+      {
+        "attributes": {
+          "label": "internal empty members"
+        },
+        "coordinates": [
+          [
+            10.0,
+            20.0,
+            30.0,
+            null
+          ],
+          [
+            13.0,
+            21.0,
+            32.0,
+            null
+          ],
+          [
+            13.0,
+            21.0,
+            32.0,
+            null
+          ],
+          [
+            100.0,
+            -20.0,
+            -5.0,
+            null
+          ],
+          [
+            101.0,
+            -18.0,
+            -7.0,
+            null
+          ]
+        ],
+        "dimensions": [
+          true,
+          false
+        ],
+        "fid": 4,
+        "state": "NONEMPTY",
+        "topology": {
+          "family": "MultiLineString",
+          "parts": [
+            {
+              "coordinates": [],
+              "family": "LineString"
+            },
+            {
+              "coordinates": [
+                [
+                  10.0,
+                  20.0,
+                  30.0
+                ],
+                [
+                  13.0,
+                  21.0,
+                  32.0
+                ],
+                [
+                  13.0,
+                  21.0,
+                  32.0
+                ]
+              ],
+              "family": "LineString"
+            },
+            {
+              "coordinates": [],
+              "family": "LineString"
+            },
+            {
+              "coordinates": [
+                [
+                  100.0,
+                  -20.0,
+                  -5.0
+                ],
+                [
+                  101.0,
+                  -18.0,
+                  -7.0
+                ]
+              ],
+              "family": "LineString"
+            },
+            {
+              "coordinates": [],
+              "family": "LineString"
+            }
+          ]
+        },
+        "wkb": "01ed0300000500000001ea0300000000000001ea03000003000000000000000000244000000000000034400000000000003e400000000000002a40000000000000354000000000000040400000000000002a400000000000003540000000000000404001ea0300000000000001ea03000002000000000000000000594000000000000034c000000000000014c0000000000040594000000000000032c00000000000001cc001ea03000000000000",
+        "wkt": "MULTILINESTRING Z (EMPTY, (10 20 30, 13 21 32, 13 21 32), EMPTY, (100 -20 -5, 101 -18 -7), EMPTY)"
+      }
+    ],
+    "schema": {
+      "arrow": "OBJECTID: int64 not null\nlabel: string\nSHAPE: binary\n  -- field metadata --\n  ARROW:extension:name: 'geoarrow.wkb'\n  ARROW:extension:metadata: '{\"crs\":{\n  \"$schema\": \"https://proj.org/sche' + 3884",
+      "crs": "EPSG:3857",
+      "geometry_type": "MultiLineString Z"
+    }
+  },
+  {
+    "columns": null,
+    "name": "LinesM",
+    "rows": [
+      {
+        "attributes": {
+          "label": "carry/repeated"
+        },
+        "coordinates": [
+          [
+            10.0,
+            20.0,
+            null,
+            40.0
+          ],
+          [
+            13.0,
+            21.0,
+            null,
+            41.0
+          ],
+          [
+            13.0,
+            21.0,
+            null,
+            41.0
+          ],
+          [
+            100.0,
+            -20.0,
+            null,
+            100.0
+          ],
+          [
+            101.0,
+            -18.0,
+            null,
+            -11.0
+          ]
+        ],
+        "dimensions": [
+          false,
+          true
+        ],
+        "fid": 1,
+        "state": "NONEMPTY",
+        "topology": {
+          "family": "MultiLineString",
+          "parts": [
+            {
+              "coordinates": [
+                [
+                  10.0,
+                  20.0,
+                  40.0
+                ],
+                [
+                  13.0,
+                  21.0,
+                  41.0
+                ],
+                [
+                  13.0,
+                  21.0,
+                  41.0
+                ]
+              ],
+              "family": "LineString"
+            },
+            {
+              "coordinates": [
+                [
+                  100.0,
+                  -20.0,
+                  100.0
+                ],
+                [
+                  101.0,
+                  -18.0,
+                  -11.0
+                ]
+              ],
+              "family": "LineString"
+            }
+          ]
+        },
+        "wkb": "01d50700000200000001d2070000030000000000000000002440000000000000344000000000000044400000000000002a40000000000000354000000000008044400000000000002a400000000000003540000000000080444001d207000002000000000000000000594000000000000034c00000000000005940000000000040594000000000000032c000000000000026c0",
+        "wkt": "MULTILINESTRING M ((10 20 40, 13 21 41, 13 21 41), (100 -20 100, 101 -18 -11))"
+      },
+      {
+        "attributes": {
+          "label": "typed whole empty"
+        },
+        "coordinates": [],
+        "dimensions": [
+          false,
+          false
+        ],
+        "fid": 2,
+        "state": "EMPTY",
+        "topology": {
+          "family": "MultiLineString",
+          "parts": [
+            {
+              "coordinates": [],
+              "family": "LineString"
+            }
+          ]
+        },
+        "wkb": "010500000001000000010200000000000000",
+        "wkt": "MULTILINESTRING (EMPTY)"
+      },
+      {
+        "attributes": {
+          "label": "NULL"
+        },
+        "coordinates": [],
+        "dimensions": null,
+        "fid": 3,
+        "state": "NULL",
+        "topology": null,
+        "wkb": null,
+        "wkt": null
+      },
+      {
+        "attributes": {
+          "label": "internal empty members"
+        },
+        "coordinates": [
+          [
+            10.0,
+            20.0,
+            null,
+            40.0
+          ],
+          [
+            13.0,
+            21.0,
+            null,
+            41.0
+          ],
+          [
+            13.0,
+            21.0,
+            null,
+            41.0
+          ],
+          [
+            100.0,
+            -20.0,
+            null,
+            100.0
+          ],
+          [
+            101.0,
+            -18.0,
+            null,
+            -11.0
+          ]
+        ],
+        "dimensions": [
+          false,
+          true
+        ],
+        "fid": 4,
+        "state": "NONEMPTY",
+        "topology": {
+          "family": "MultiLineString",
+          "parts": [
+            {
+              "coordinates": [],
+              "family": "LineString"
+            },
+            {
+              "coordinates": [
+                [
+                  10.0,
+                  20.0,
+                  40.0
+                ],
+                [
+                  13.0,
+                  21.0,
+                  41.0
+                ],
+                [
+                  13.0,
+                  21.0,
+                  41.0
+                ]
+              ],
+              "family": "LineString"
+            },
+            {
+              "coordinates": [],
+              "family": "LineString"
+            },
+            {
+              "coordinates": [
+                [
+                  100.0,
+                  -20.0,
+                  100.0
+                ],
+                [
+                  101.0,
+                  -18.0,
+                  -11.0
+                ]
+              ],
+              "family": "LineString"
+            },
+            {
+              "coordinates": [],
+              "family": "LineString"
+            }
+          ]
+        },
+        "wkb": "01d50700000500000001d20700000000000001d2070000030000000000000000002440000000000000344000000000000044400000000000002a40000000000000354000000000008044400000000000002a400000000000003540000000000080444001d20700000000000001d207000002000000000000000000594000000000000034c00000000000005940000000000040594000000000000032c000000000000026c001d207000000000000",
+        "wkt": "MULTILINESTRING M (EMPTY, (10 20 40, 13 21 41, 13 21 41), EMPTY, (100 -20 100, 101 -18 -11), EMPTY)"
+      },
+      {
+        "attributes": {
+          "label": "absent M XY row"
+        },
+        "coordinates": [
+          [
+            10.0,
+            20.0,
+            null,
+            null
+          ],
+          [
+            13.0,
+            21.0,
+            null,
+            null
+          ],
+          [
+            100.0,
+            -20.0,
+            null,
+            null
+          ],
+          [
+            101.0,
+            -18.0,
+            null,
+            null
+          ]
+        ],
+        "dimensions": [
+          false,
+          false
+        ],
+        "fid": 5,
+        "state": "NONEMPTY",
+        "topology": {
+          "family": "MultiLineString",
+          "parts": [
+            {
+              "coordinates": [
+                [
+                  10.0,
+                  20.0
+                ],
+                [
+                  13.0,
+                  21.0
+                ]
+              ],
+              "family": "LineString"
+            },
+            {
+              "coordinates": [
+                [
+                  100.0,
+                  -20.0
+                ],
+                [
+                  101.0,
+                  -18.0
+                ]
+              ],
+              "family": "LineString"
+            }
+          ]
+        },
+        "wkb": "010500000002000000010200000002000000000000000000244000000000000034400000000000002a400000000000003540010200000002000000000000000000594000000000000034c0000000000040594000000000000032c0",
+        "wkt": "MULTILINESTRING ((10 20, 13 21), (100 -20, 101 -18))"
+      }
+    ],
+    "schema": {
+      "arrow": "OBJECTID: int64 not null\nlabel: string\nSHAPE: binary\n  -- field metadata --\n  ARROW:extension:name: 'geoarrow.wkb'\n  ARROW:extension:metadata: '{\"crs\":{\n  \"$schema\": \"https://proj.org/sche' + 3884",
+      "crs": "EPSG:3857",
+      "geometry_type": "MultiLineString"
+    }
+  },
+  {
+    "columns": null,
+    "name": "LinesZM",
+    "rows": [
+      {
+        "attributes": {
+          "label": "carry/repeated"
+        },
+        "coordinates": [
+          [
+            10.0,
+            20.0,
+            30.0,
+            40.0
+          ],
+          [
+            13.0,
+            21.0,
+            32.0,
+            41.0
+          ],
+          [
+            13.0,
+            21.0,
+            32.0,
+            41.0
+          ],
+          [
+            100.0,
+            -20.0,
+            -5.0,
+            100.0
+          ],
+          [
+            101.0,
+            -18.0,
+            -7.0,
+            -11.0
+          ]
+        ],
+        "dimensions": [
+          true,
+          true
+        ],
+        "fid": 1,
+        "state": "NONEMPTY",
+        "topology": {
+          "family": "MultiLineString",
+          "parts": [
+            {
+              "coordinates": [
+                [
+                  10.0,
+                  20.0,
+                  30.0,
+                  40.0
+                ],
+                [
+                  13.0,
+                  21.0,
+                  32.0,
+                  41.0
+                ],
+                [
+                  13.0,
+                  21.0,
+                  32.0,
+                  41.0
+                ]
+              ],
+              "family": "LineString"
+            },
+            {
+              "coordinates": [
+                [
+                  100.0,
+                  -20.0,
+                  -5.0,
+                  100.0
+                ],
+                [
+                  101.0,
+                  -18.0,
+                  -7.0,
+                  -11.0
+                ]
+              ],
+              "family": "LineString"
+            }
+          ]
+        },
+        "wkb": "01bd0b00000200000001ba0b000003000000000000000000244000000000000034400000000000003e4000000000000044400000000000002a400000000000003540000000000000404000000000008044400000000000002a4000000000000035400000000000004040000000000080444001ba0b000002000000000000000000594000000000000034c000000000000014c00000000000005940000000000040594000000000000032c00000000000001cc000000000000026c0",
+        "wkt": "MULTILINESTRING ZM ((10 20 30 40, 13 21 32 41, 13 21 32 41), (100 -20 -5 100, 101 -18 -7 -11))"
+      },
+      {
+        "attributes": {
+          "label": "typed whole empty"
+        },
+        "coordinates": [],
+        "dimensions": [
+          false,
+          false
+        ],
+        "fid": 2,
+        "state": "EMPTY",
+        "topology": {
+          "family": "MultiLineString",
+          "parts": [
+            {
+              "coordinates": [],
+              "family": "LineString"
+            }
+          ]
+        },
+        "wkb": "010500000001000000010200000000000000",
+        "wkt": "MULTILINESTRING (EMPTY)"
+      },
+      {
+        "attributes": {
+          "label": "NULL"
+        },
+        "coordinates": [],
+        "dimensions": null,
+        "fid": 3,
+        "state": "NULL",
+        "topology": null,
+        "wkb": null,
+        "wkt": null
+      },
+      {
+        "attributes": {
+          "label": "internal empty members"
+        },
+        "coordinates": [
+          [
+            10.0,
+            20.0,
+            30.0,
+            40.0
+          ],
+          [
+            13.0,
+            21.0,
+            32.0,
+            41.0
+          ],
+          [
+            13.0,
+            21.0,
+            32.0,
+            41.0
+          ],
+          [
+            100.0,
+            -20.0,
+            -5.0,
+            100.0
+          ],
+          [
+            101.0,
+            -18.0,
+            -7.0,
+            -11.0
+          ]
+        ],
+        "dimensions": [
+          true,
+          true
+        ],
+        "fid": 4,
+        "state": "NONEMPTY",
+        "topology": {
+          "family": "MultiLineString",
+          "parts": [
+            {
+              "coordinates": [],
+              "family": "LineString"
+            },
+            {
+              "coordinates": [
+                [
+                  10.0,
+                  20.0,
+                  30.0,
+                  40.0
+                ],
+                [
+                  13.0,
+                  21.0,
+                  32.0,
+                  41.0
+                ],
+                [
+                  13.0,
+                  21.0,
+                  32.0,
+                  41.0
+                ]
+              ],
+              "family": "LineString"
+            },
+            {
+              "coordinates": [],
+              "family": "LineString"
+            },
+            {
+              "coordinates": [
+                [
+                  100.0,
+                  -20.0,
+                  -5.0,
+                  100.0
+                ],
+                [
+                  101.0,
+                  -18.0,
+                  -7.0,
+                  -11.0
+                ]
+              ],
+              "family": "LineString"
+            },
+            {
+              "coordinates": [],
+              "family": "LineString"
+            }
+          ]
+        },
+        "wkb": "01bd0b00000500000001ba0b00000000000001ba0b000003000000000000000000244000000000000034400000000000003e4000000000000044400000000000002a400000000000003540000000000000404000000000008044400000000000002a4000000000000035400000000000004040000000000080444001ba0b00000000000001ba0b000002000000000000000000594000000000000034c000000000000014c00000000000005940000000000040594000000000000032c00000000000001cc000000000000026c001ba0b000000000000",
+        "wkt": "MULTILINESTRING ZM (EMPTY, (10 20 30 40, 13 21 32 41, 13 21 32 41), EMPTY, (100 -20 -5 100, 101 -18 -7 -11), EMPTY)"
+      },
+      {
+        "attributes": {
+          "label": "absent M XYZ row"
+        },
+        "coordinates": [
+          [
+            10.0,
+            20.0,
+            30.0,
+            null
+          ],
+          [
+            13.0,
+            21.0,
+            32.0,
+            null
+          ],
+          [
+            100.0,
+            -20.0,
+            -5.0,
+            null
+          ],
+          [
+            101.0,
+            -18.0,
+            -7.0,
+            null
+          ]
+        ],
+        "dimensions": [
+          true,
+          false
+        ],
+        "fid": 5,
+        "state": "NONEMPTY",
+        "topology": {
+          "family": "MultiLineString",
+          "parts": [
+            {
+              "coordinates": [
+                [
+                  10.0,
+                  20.0,
+                  30.0
+                ],
+                [
+                  13.0,
+                  21.0,
+                  32.0
+                ]
+              ],
+              "family": "LineString"
+            },
+            {
+              "coordinates": [
+                [
+                  100.0,
+                  -20.0,
+                  -5.0
+                ],
+                [
+                  101.0,
+                  -18.0,
+                  -7.0
+                ]
+              ],
+              "family": "LineString"
+            }
+          ]
+        },
+        "wkb": "01ed0300000200000001ea03000002000000000000000000244000000000000034400000000000003e400000000000002a400000000000003540000000000000404001ea03000002000000000000000000594000000000000034c000000000000014c0000000000040594000000000000032c00000000000001cc0",
+        "wkt": "MULTILINESTRING Z ((10 20 30, 13 21 32), (100 -20 -5, 101 -18 -7))"
+      }
+    ],
+    "schema": {
+      "arrow": "OBJECTID: int64 not null\nlabel: string\nSHAPE: binary\n  -- field metadata --\n  ARROW:extension:name: 'geoarrow.wkb'\n  ARROW:extension:metadata: '{\"crs\":{\n  \"$schema\": \"https://proj.org/sche' + 3884",
+      "crs": "EPSG:3857",
+      "geometry_type": "MultiLineString"
+    }
+  },
+  {
+    "columns": null,
+    "name": "Nested",
+    "rows": [
+      {
+        "attributes": {
+          "label": "nested shell/hole/island/hole/disjoint"
+        },
+        "coordinates": [
+          [
+            0.0,
+            0.0,
+            null,
+            null
+          ],
+          [
+            0.0,
+            20.0,
+            null,
+            null
+          ],
+          [
+            20.0,
+            20.0,
+            null,
+            null
+          ],
+          [
+            20.0,
+            0.0,
+            null,
+            null
+          ],
+          [
+            0.0,
+            0.0,
+            null,
+            null
+          ],
+          [
+            2.0,
+            2.0,
+            null,
+            null
+          ],
+          [
+            18.0,
+            2.0,
+            null,
+            null
+          ],
+          [
+            18.0,
+            18.0,
+            null,
+            null
+          ],
+          [
+            2.0,
+            18.0,
+            null,
+            null
+          ],
+          [
+            2.0,
+            2.0,
+            null,
+            null
+          ],
+          [
+            4.0,
+            4.0,
+            null,
+            null
+          ],
+          [
+            4.0,
+            16.0,
+            null,
+            null
+          ],
+          [
+            16.0,
+            16.0,
+            null,
+            null
+          ],
+          [
+            16.0,
+            4.0,
+            null,
+            null
+          ],
+          [
+            4.0,
+            4.0,
+            null,
+            null
+          ],
+          [
+            6.0,
+            6.0,
+            null,
+            null
+          ],
+          [
+            14.0,
+            6.0,
+            null,
+            null
+          ],
+          [
+            14.0,
+            14.0,
+            null,
+            null
+          ],
+          [
+            6.0,
+            14.0,
+            null,
+            null
+          ],
+          [
+            6.0,
+            6.0,
+            null,
+            null
+          ],
+          [
+            30.0,
+            30.0,
+            null,
+            null
+          ],
+          [
+            30.0,
+            35.0,
+            null,
+            null
+          ],
+          [
+            35.0,
+            35.0,
+            null,
+            null
+          ],
+          [
+            35.0,
+            30.0,
+            null,
+            null
+          ],
+          [
+            30.0,
+            30.0,
+            null,
+            null
+          ]
+        ],
+        "dimensions": [
+          false,
+          false
+        ],
+        "fid": 1,
+        "state": "NONEMPTY",
+        "topology": {
+          "family": "MultiPolygon",
+          "parts": [
+            {
+              "family": "Polygon",
+              "rings": [
+                [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    20.0
+                  ],
+                  [
+                    20.0,
+                    20.0
+                  ],
+                  [
+                    20.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0
+                  ]
+                ],
+                [
+                  [
+                    2.0,
+                    2.0
+                  ],
+                  [
+                    18.0,
+                    2.0
+                  ],
+                  [
+                    18.0,
+                    18.0
+                  ],
+                  [
+                    2.0,
+                    18.0
+                  ],
+                  [
+                    2.0,
+                    2.0
+                  ]
+                ]
+              ]
+            },
+            {
+              "family": "Polygon",
+              "rings": [
+                [
+                  [
+                    4.0,
+                    4.0
+                  ],
+                  [
+                    4.0,
+                    16.0
+                  ],
+                  [
+                    16.0,
+                    16.0
+                  ],
+                  [
+                    16.0,
+                    4.0
+                  ],
+                  [
+                    4.0,
+                    4.0
+                  ]
+                ],
+                [
+                  [
+                    6.0,
+                    6.0
+                  ],
+                  [
+                    14.0,
+                    6.0
+                  ],
+                  [
+                    14.0,
+                    14.0
+                  ],
+                  [
+                    6.0,
+                    14.0
+                  ],
+                  [
+                    6.0,
+                    6.0
+                  ]
+                ]
+              ]
+            },
+            {
+              "family": "Polygon",
+              "rings": [
+                [
+                  [
+                    30.0,
+                    30.0
+                  ],
+                  [
+                    30.0,
+                    35.0
+                  ],
+                  [
+                    35.0,
+                    35.0
+                  ],
+                  [
+                    35.0,
+                    30.0
+                  ],
+                  [
+                    30.0,
+                    30.0
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        "wkb": "01060000000300000001030000000200000005000000000000000000000000000000000000000000000000000000000000000000344000000000000034400000000000003440000000000000344000000000000000000000000000000000000000000000000005000000000000000000004000000000000000400000000000003240000000000000004000000000000032400000000000003240000000000000004000000000000032400000000000000040000000000000004001030000000200000005000000000000000000104000000000000010400000000000001040000000000000304000000000000030400000000000003040000000000000304000000000000010400000000000001040000000000000104005000000000000000000184000000000000018400000000000002c4000000000000018400000000000002c400000000000002c4000000000000018400000000000002c4000000000000018400000000000001840010300000001000000050000000000000000003e400000000000003e400000000000003e4000000000008041400000000000804140000000000080414000000000008041400000000000003e400000000000003e400000000000003e40",
+        "wkt": "MULTIPOLYGON (((0 0, 0 20, 20 20, 20 0, 0 0), (2 2, 18 2, 18 18, 2 18, 2 2)), ((4 4, 4 16, 16 16, 16 4, 4 4), (6 6, 14 6, 14 14, 6 14, 6 6)), ((30 30, 30 35, 35 35, 35 30, 30 30)))"
+      },
+      {
+        "attributes": {
+          "label": "typed whole empty"
+        },
+        "coordinates": [],
+        "dimensions": [
+          false,
+          false
+        ],
+        "fid": 2,
+        "state": "EMPTY",
+        "topology": {
+          "family": "MultiPolygon",
+          "parts": [
+            {
+              "family": "Polygon",
+              "rings": []
+            }
+          ]
+        },
+        "wkb": "010600000001000000010300000000000000",
+        "wkt": "MULTIPOLYGON (EMPTY)"
+      },
+      {
+        "attributes": {
+          "label": "NULL"
+        },
+        "coordinates": [],
+        "dimensions": null,
+        "fid": 3,
+        "state": "NULL",
+        "topology": null,
+        "wkb": null,
+        "wkt": null
+      }
+    ],
+    "schema": {
+      "arrow": "OBJECTID: int64 not null\nlabel: string\nSHAPE: binary\n  -- field metadata --\n  ARROW:extension:name: 'geoarrow.wkb'\n  ARROW:extension:metadata: '{\"crs\":{\n  \"$schema\": \"https://proj.org/sche' + 3884",
+      "crs": "EPSG:3857",
+      "geometry_type": "MultiPolygon"
+    }
+  },
+  {
+    "columns": null,
+    "name": "NestedPermuted",
+    "rows": [
+      {
+        "attributes": {
+          "label": "nested shell/hole/island/hole/disjoint"
+        },
+        "coordinates": [
+          [
+            30.0,
+            30.0,
+            null,
+            null
+          ],
+          [
+            30.0,
+            35.0,
+            null,
+            null
+          ],
+          [
+            35.0,
+            35.0,
+            null,
+            null
+          ],
+          [
+            35.0,
+            30.0,
+            null,
+            null
+          ],
+          [
+            30.0,
+            30.0,
+            null,
+            null
+          ],
+          [
+            4.0,
+            4.0,
+            null,
+            null
+          ],
+          [
+            4.0,
+            16.0,
+            null,
+            null
+          ],
+          [
+            16.0,
+            16.0,
+            null,
+            null
+          ],
+          [
+            16.0,
+            4.0,
+            null,
+            null
+          ],
+          [
+            4.0,
+            4.0,
+            null,
+            null
+          ],
+          [
+            6.0,
+            6.0,
+            null,
+            null
+          ],
+          [
+            14.0,
+            6.0,
+            null,
+            null
+          ],
+          [
+            14.0,
+            14.0,
+            null,
+            null
+          ],
+          [
+            6.0,
+            14.0,
+            null,
+            null
+          ],
+          [
+            6.0,
+            6.0,
+            null,
+            null
+          ],
+          [
+            0.0,
+            0.0,
+            null,
+            null
+          ],
+          [
+            0.0,
+            20.0,
+            null,
+            null
+          ],
+          [
+            20.0,
+            20.0,
+            null,
+            null
+          ],
+          [
+            20.0,
+            0.0,
+            null,
+            null
+          ],
+          [
+            0.0,
+            0.0,
+            null,
+            null
+          ],
+          [
+            2.0,
+            2.0,
+            null,
+            null
+          ],
+          [
+            18.0,
+            2.0,
+            null,
+            null
+          ],
+          [
+            18.0,
+            18.0,
+            null,
+            null
+          ],
+          [
+            2.0,
+            18.0,
+            null,
+            null
+          ],
+          [
+            2.0,
+            2.0,
+            null,
+            null
+          ]
+        ],
+        "dimensions": [
+          false,
+          false
+        ],
+        "fid": 1,
+        "state": "NONEMPTY",
+        "topology": {
+          "family": "MultiPolygon",
+          "parts": [
+            {
+              "family": "Polygon",
+              "rings": [
+                [
+                  [
+                    30.0,
+                    30.0
+                  ],
+                  [
+                    30.0,
+                    35.0
+                  ],
+                  [
+                    35.0,
+                    35.0
+                  ],
+                  [
+                    35.0,
+                    30.0
+                  ],
+                  [
+                    30.0,
+                    30.0
+                  ]
+                ]
+              ]
+            },
+            {
+              "family": "Polygon",
+              "rings": [
+                [
+                  [
+                    4.0,
+                    4.0
+                  ],
+                  [
+                    4.0,
+                    16.0
+                  ],
+                  [
+                    16.0,
+                    16.0
+                  ],
+                  [
+                    16.0,
+                    4.0
+                  ],
+                  [
+                    4.0,
+                    4.0
+                  ]
+                ],
+                [
+                  [
+                    6.0,
+                    6.0
+                  ],
+                  [
+                    14.0,
+                    6.0
+                  ],
+                  [
+                    14.0,
+                    14.0
+                  ],
+                  [
+                    6.0,
+                    14.0
+                  ],
+                  [
+                    6.0,
+                    6.0
+                  ]
+                ]
+              ]
+            },
+            {
+              "family": "Polygon",
+              "rings": [
+                [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    20.0
+                  ],
+                  [
+                    20.0,
+                    20.0
+                  ],
+                  [
+                    20.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0
+                  ]
+                ],
+                [
+                  [
+                    2.0,
+                    2.0
+                  ],
+                  [
+                    18.0,
+                    2.0
+                  ],
+                  [
+                    18.0,
+                    18.0
+                  ],
+                  [
+                    2.0,
+                    18.0
+                  ],
+                  [
+                    2.0,
+                    2.0
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        "wkb": "010600000003000000010300000001000000050000000000000000003e400000000000003e400000000000003e4000000000008041400000000000804140000000000080414000000000008041400000000000003e400000000000003e400000000000003e4001030000000200000005000000000000000000104000000000000010400000000000001040000000000000304000000000000030400000000000003040000000000000304000000000000010400000000000001040000000000000104005000000000000000000184000000000000018400000000000002c4000000000000018400000000000002c400000000000002c4000000000000018400000000000002c4000000000000018400000000000001840010300000002000000050000000000000000000000000000000000000000000000000000000000000000003440000000000000344000000000000034400000000000003440000000000000000000000000000000000000000000000000050000000000000000000040000000000000004000000000000032400000000000000040000000000000324000000000000032400000000000000040000000000000324000000000000000400000000000000040",
+        "wkt": "MULTIPOLYGON (((30 30, 30 35, 35 35, 35 30, 30 30)), ((4 4, 4 16, 16 16, 16 4, 4 4), (6 6, 14 6, 14 14, 6 14, 6 6)), ((0 0, 0 20, 20 20, 20 0, 0 0), (2 2, 18 2, 18 18, 2 18, 2 2)))"
+      }
+    ],
+    "schema": {
+      "arrow": "OBJECTID: int64 not null\nlabel: string\nSHAPE: binary\n  -- field metadata --\n  ARROW:extension:name: 'geoarrow.wkb'\n  ARROW:extension:metadata: '{\"crs\":{\n  \"$schema\": \"https://proj.org/sche' + 3884",
+      "crs": "EPSG:3857",
+      "geometry_type": "MultiPolygon"
+    }
+  },
+  {
+    "columns": null,
+    "name": "NestedReversed",
+    "rows": [
+      {
+        "attributes": {
+          "label": "nested shell/hole/island/hole/disjoint"
+        },
+        "coordinates": [
+          [
+            0.0,
+            0.0,
+            null,
+            null
+          ],
+          [
+            0.0,
+            20.0,
+            null,
+            null
+          ],
+          [
+            20.0,
+            20.0,
+            null,
+            null
+          ],
+          [
+            20.0,
+            0.0,
+            null,
+            null
+          ],
+          [
+            0.0,
+            0.0,
+            null,
+            null
+          ],
+          [
+            2.0,
+            2.0,
+            null,
+            null
+          ],
+          [
+            18.0,
+            2.0,
+            null,
+            null
+          ],
+          [
+            18.0,
+            18.0,
+            null,
+            null
+          ],
+          [
+            2.0,
+            18.0,
+            null,
+            null
+          ],
+          [
+            2.0,
+            2.0,
+            null,
+            null
+          ],
+          [
+            4.0,
+            4.0,
+            null,
+            null
+          ],
+          [
+            4.0,
+            16.0,
+            null,
+            null
+          ],
+          [
+            16.0,
+            16.0,
+            null,
+            null
+          ],
+          [
+            16.0,
+            4.0,
+            null,
+            null
+          ],
+          [
+            4.0,
+            4.0,
+            null,
+            null
+          ],
+          [
+            6.0,
+            6.0,
+            null,
+            null
+          ],
+          [
+            14.0,
+            6.0,
+            null,
+            null
+          ],
+          [
+            14.0,
+            14.0,
+            null,
+            null
+          ],
+          [
+            6.0,
+            14.0,
+            null,
+            null
+          ],
+          [
+            6.0,
+            6.0,
+            null,
+            null
+          ],
+          [
+            30.0,
+            30.0,
+            null,
+            null
+          ],
+          [
+            30.0,
+            35.0,
+            null,
+            null
+          ],
+          [
+            35.0,
+            35.0,
+            null,
+            null
+          ],
+          [
+            35.0,
+            30.0,
+            null,
+            null
+          ],
+          [
+            30.0,
+            30.0,
+            null,
+            null
+          ]
+        ],
+        "dimensions": [
+          false,
+          false
+        ],
+        "fid": 1,
+        "state": "NONEMPTY",
+        "topology": {
+          "family": "MultiPolygon",
+          "parts": [
+            {
+              "family": "Polygon",
+              "rings": [
+                [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    20.0
+                  ],
+                  [
+                    20.0,
+                    20.0
+                  ],
+                  [
+                    20.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0
+                  ]
+                ],
+                [
+                  [
+                    2.0,
+                    2.0
+                  ],
+                  [
+                    18.0,
+                    2.0
+                  ],
+                  [
+                    18.0,
+                    18.0
+                  ],
+                  [
+                    2.0,
+                    18.0
+                  ],
+                  [
+                    2.0,
+                    2.0
+                  ]
+                ]
+              ]
+            },
+            {
+              "family": "Polygon",
+              "rings": [
+                [
+                  [
+                    4.0,
+                    4.0
+                  ],
+                  [
+                    4.0,
+                    16.0
+                  ],
+                  [
+                    16.0,
+                    16.0
+                  ],
+                  [
+                    16.0,
+                    4.0
+                  ],
+                  [
+                    4.0,
+                    4.0
+                  ]
+                ],
+                [
+                  [
+                    6.0,
+                    6.0
+                  ],
+                  [
+                    14.0,
+                    6.0
+                  ],
+                  [
+                    14.0,
+                    14.0
+                  ],
+                  [
+                    6.0,
+                    14.0
+                  ],
+                  [
+                    6.0,
+                    6.0
+                  ]
+                ]
+              ]
+            },
+            {
+              "family": "Polygon",
+              "rings": [
+                [
+                  [
+                    30.0,
+                    30.0
+                  ],
+                  [
+                    30.0,
+                    35.0
+                  ],
+                  [
+                    35.0,
+                    35.0
+                  ],
+                  [
+                    35.0,
+                    30.0
+                  ],
+                  [
+                    30.0,
+                    30.0
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        "wkb": "01060000000300000001030000000200000005000000000000000000000000000000000000000000000000000000000000000000344000000000000034400000000000003440000000000000344000000000000000000000000000000000000000000000000005000000000000000000004000000000000000400000000000003240000000000000004000000000000032400000000000003240000000000000004000000000000032400000000000000040000000000000004001030000000200000005000000000000000000104000000000000010400000000000001040000000000000304000000000000030400000000000003040000000000000304000000000000010400000000000001040000000000000104005000000000000000000184000000000000018400000000000002c4000000000000018400000000000002c400000000000002c4000000000000018400000000000002c4000000000000018400000000000001840010300000001000000050000000000000000003e400000000000003e400000000000003e4000000000008041400000000000804140000000000080414000000000008041400000000000003e400000000000003e400000000000003e40",
+        "wkt": "MULTIPOLYGON (((0 0, 0 20, 20 20, 20 0, 0 0), (2 2, 18 2, 18 18, 2 18, 2 2)), ((4 4, 4 16, 16 16, 16 4, 4 4), (6 6, 14 6, 14 14, 6 14, 6 6)), ((30 30, 30 35, 35 35, 35 30, 30 30)))"
+      }
+    ],
+    "schema": {
+      "arrow": "OBJECTID: int64 not null\nlabel: string\nSHAPE: binary\n  -- field metadata --\n  ARROW:extension:name: 'geoarrow.wkb'\n  ARROW:extension:metadata: '{\"crs\":{\n  \"$schema\": \"https://proj.org/sche' + 3884",
+      "crs": "EPSG:3857",
+      "geometry_type": "MultiPolygon"
+    }
+  }
+]

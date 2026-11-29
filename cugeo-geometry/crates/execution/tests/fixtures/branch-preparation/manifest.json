@@ -1,0 +1,92 @@
+{
+ "capture_sha256": "92cdbfc76ea120197b99ea46d04ede1b1d4eeaa793f95a3168954ab0b163a100",
+ "cases": [
+  {
+   "expected": "independent.tsv",
+   "name": "independent",
+   "sql": "independent.sql"
+  },
+  {
+   "expected": "pickups.tsv",
+   "name": "pickups",
+   "sql": "pickups.sql"
+  },
+  {
+   "expected": "dropoffs.tsv",
+   "name": "dropoffs",
+   "sql": "dropoffs.sql"
+  },
+  {
+   "expected": "independent-max.tsv",
+   "name": "independent-max",
+   "sql": "independent-max.sql"
+  },
+  {
+   "expected": "pickups-max.tsv",
+   "name": "pickups-max",
+   "sql": "pickups-max.sql"
+  },
+  {
+   "expected": "dropoffs-max.tsv",
+   "name": "dropoffs-max",
+   "sql": "dropoffs-max.sql"
+  },
+  {
+   "expected": "dependent.tsv",
+   "name": "dependent",
+   "sql": "dependent.sql"
+  },
+  {
+   "expected": "independent-limit-0.tsv",
+   "name": "independent-limit-0",
+   "sql": "independent-limit-0.sql"
+  },
+  {
+   "expected": "divided-limit-0.tsv",
+   "name": "divided-limit-0",
+   "sql": "divided-limit-0.sql"
+  }
+ ],
+ "errors": [
+  {
+   "name": "divided",
+   "sql": "divided.sql",
+   "sqlstate": "22012"
+  }
+ ],
+ "generator": "tools/branch_preparation_file_fixture.py",
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\" TOPOLOGY",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "dependent.sql": "e36669abb684999a94b36d11dac8fc3274bee995e5f6647fd4281c06d0bd7bab",
+  "dependent.tsv": "da5893ad98043d02231d04aa9a3b3e598810739a4541ab803db13fe1c3129283",
+  "divided-limit-0.sql": "929426432ae2f29ed98ea7bacd16c05a935414ad1bad5f24ae4b42523197a5b3",
+  "divided-limit-0.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "divided.sql": "6585338e61b8b17e120f6ff21f6c754e7c288d63383fe66c9a21a18dc23f2211",
+  "dropoffs-max.sql": "0c1bc37250587ea821e7c7b6d5de778b54f6c541b361f9f1d65fa6edb29998ab",
+  "dropoffs-max.tsv": "eb2584d394b21090bd83cab1c019b98ffa98c6aae32431a36e54b6f4ccfb7b93",
+  "dropoffs.sql": "114867ef6b1afee01a5aca2411ec94ba812b438408ab059d85218e63be878297",
+  "dropoffs.tsv": "936289aa2be644e48122e19dabc3cf1ec6a06c0c1c1c27503502649ad162b1ed",
+  "independent-limit-0.sql": "b806beafe3b9a933b777211cc25125d8bc21bb125e234a288c94ae96f736d76a",
+  "independent-limit-0.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "independent-max.sql": "1a394eacbfa07d41bcb4e1404419a26d1502498d5f74c51b9ad2175c06538412",
+  "independent-max.tsv": "dfd48f988aab912cd52b980c70853a836255627ccd60bbad3ac42c90f79e876b",
+  "independent.sql": "7ccbb2abc82491ccd1911cb3aef7020885b6c603a8abdfebffa68a3f71438abf",
+  "independent.tsv": "92dec12384f33cebfb84a2a2ec424879f3b1c45c22602110c7522a368b0a64bb",
+  "inputs.sql": "17caaaa47562fba34ad6a225e2d45b211f1fa4c761c000c1b135debe2e0aa66d",
+  "pickups-max.sql": "d96625fd64aaca258db721903411c572a574c476a02f0ee3fb6a2b326740ad5e",
+  "pickups-max.tsv": "f66999c5ecaf36780898c7456fbbbd2d17d92b2a76cce890436e0303d5e737bc",
+  "pickups.sql": "43205d23d8646460ae7a8a96c4b6c8b0cdde0de5d9d9d9225e34d5fb86908976",
+  "pickups.tsv": "61b3f57e555d775f1cb8fb899d8998df42676a689a0d505dd27ffb5edc01628a"
+ },
+ "trips": 8000000
+}

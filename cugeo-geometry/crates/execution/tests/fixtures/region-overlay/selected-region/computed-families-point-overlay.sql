@@ -1,0 +1,1 @@
+WITH c AS (SELECT a.id AS aid, b.id AS bid, a.k AS payload, ST_Intersection(ST_GeomFromWKB(a.g), ST_GeomFromWKB(b.g)) AS g FROM ra a JOIN rb b ON a.k = b.k) SELECT c.aid, c.bid, d.id, ST_Intersection(c.g, ST_GeomFromWKB(d.g)) FROM c CROSS JOIN masks d WHERE c.aid = 11

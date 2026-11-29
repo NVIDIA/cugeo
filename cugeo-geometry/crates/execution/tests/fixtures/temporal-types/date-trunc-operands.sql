@@ -1,0 +1,1 @@
+SELECT id, date_trunc('day', TIMESTAMP '2020-01-02 03:04:05.5'), date_trunc('hour', NULL::timestamp), date_trunc('day', date_trunc('month', tsm)), date_trunc('week', COALESCE(ts, TIMESTAMP '2000-01-05 06:00')), date_trunc('year', CASE WHEN id > 3 THEN ts END) FROM tt WHERE date_trunc('day', ts) >= date_trunc('day', TIMESTAMP '1900-01-01')

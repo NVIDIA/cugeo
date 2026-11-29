@@ -1,0 +1,732 @@
+{
+ "associations": {
+  "aggregates.sql": {
+   "inputs": [
+    "geoms.parquet",
+    "zns.parquet"
+   ],
+   "queries": [
+    "aggregates.sql"
+   ]
+  },
+  "aggregates.tsv": {
+   "inputs": [
+    "geoms.parquet",
+    "zns.parquet"
+   ],
+   "queries": [
+    "aggregates.sql"
+   ]
+  },
+  "beside-a-predicate.sql": {
+   "inputs": [
+    "geoms.parquet",
+    "zns.parquet"
+   ],
+   "queries": [
+    "beside-a-predicate.sql"
+   ]
+  },
+  "beside-a-predicate.tsv": {
+   "inputs": [
+    "geoms.parquet",
+    "zns.parquet"
+   ],
+   "queries": [
+    "beside-a-predicate.sql"
+   ]
+  },
+  "case.sql": {
+   "inputs": [
+    "geoms.parquet",
+    "zns.parquet"
+   ],
+   "queries": [
+    "case.sql"
+   ]
+  },
+  "case.tsv": {
+   "inputs": [
+    "geoms.parquet",
+    "zns.parquet"
+   ],
+   "queries": [
+    "case.sql"
+   ]
+  },
+  "every-family.sql": {
+   "inputs": [
+    "geoms.parquet",
+    "zns.parquet"
+   ],
+   "queries": [
+    "every-family.sql"
+   ]
+  },
+  "every-family.tsv": {
+   "inputs": [
+    "geoms.parquet",
+    "zns.parquet"
+   ],
+   "queries": [
+    "every-family.sql"
+   ]
+  },
+  "filter-count.sql": {
+   "inputs": [
+    "geoms.parquet",
+    "zns.parquet"
+   ],
+   "queries": [
+    "filter-count.sql"
+   ]
+  },
+  "filter-count.tsv": {
+   "inputs": [
+    "geoms.parquet",
+    "zns.parquet"
+   ],
+   "queries": [
+    "filter-count.sql"
+   ]
+  },
+  "filter-rows.sql": {
+   "inputs": [
+    "geoms.parquet",
+    "zns.parquet"
+   ],
+   "queries": [
+    "filter-rows.sql"
+   ]
+  },
+  "filter-rows.tsv": {
+   "inputs": [
+    "geoms.parquet",
+    "zns.parquet"
+   ],
+   "queries": [
+    "filter-rows.sql"
+   ]
+  },
+  "geoms.parquet": {
+   "inputs": [
+    "geoms.parquet",
+    "zns.parquet"
+   ],
+   "queries": [
+    "every-family.sql",
+    "negated-and-null.sql",
+    "filter-count.sql",
+    "filter-rows.sql",
+    "group-key.sql",
+    "order-key.sql",
+    "aggregates.sql",
+    "case.sql",
+    "two-reads-equi-join.sql",
+    "beside-a-predicate.sql"
+   ]
+  },
+  "group-key.sql": {
+   "inputs": [
+    "geoms.parquet",
+    "zns.parquet"
+   ],
+   "queries": [
+    "group-key.sql"
+   ]
+  },
+  "group-key.tsv": {
+   "inputs": [
+    "geoms.parquet",
+    "zns.parquet"
+   ],
+   "queries": [
+    "group-key.sql"
+   ]
+  },
+  "negated-and-null.sql": {
+   "inputs": [
+    "geoms.parquet",
+    "zns.parquet"
+   ],
+   "queries": [
+    "negated-and-null.sql"
+   ]
+  },
+  "negated-and-null.tsv": {
+   "inputs": [
+    "geoms.parquet",
+    "zns.parquet"
+   ],
+   "queries": [
+    "negated-and-null.sql"
+   ]
+  },
+  "order-key.sql": {
+   "inputs": [
+    "geoms.parquet",
+    "zns.parquet"
+   ],
+   "queries": [
+    "order-key.sql"
+   ]
+  },
+  "order-key.tsv": {
+   "inputs": [
+    "geoms.parquet",
+    "zns.parquet"
+   ],
+   "queries": [
+    "order-key.sql"
+   ]
+  },
+  "transport-inputs.parquet": {
+   "inputs": [
+    "transport-inputs.parquet"
+   ],
+   "queries": [
+    "transport.sql"
+   ]
+  },
+  "transport-records.json": {
+   "inputs": [
+    "transport-inputs.parquet"
+   ],
+   "queries": [
+    "transport.sql"
+   ]
+  },
+  "transport.sql": {
+   "inputs": [
+    "transport-inputs.parquet"
+   ],
+   "queries": [
+    "transport.sql"
+   ]
+  },
+  "two-reads-equi-join.sql": {
+   "inputs": [
+    "geoms.parquet",
+    "zns.parquet"
+   ],
+   "queries": [
+    "two-reads-equi-join.sql"
+   ]
+  },
+  "two-reads-equi-join.tsv": {
+   "inputs": [
+    "geoms.parquet",
+    "zns.parquet"
+   ],
+   "queries": [
+    "two-reads-equi-join.sql"
+   ]
+  },
+  "zns.parquet": {
+   "inputs": [
+    "geoms.parquet",
+    "zns.parquet"
+   ],
+   "queries": [
+    "every-family.sql",
+    "negated-and-null.sql",
+    "filter-count.sql",
+    "filter-rows.sql",
+    "group-key.sql",
+    "order-key.sql",
+    "aggregates.sql",
+    "case.sql",
+    "two-reads-equi-join.sql",
+    "beside-a-predicate.sql"
+   ]
+  }
+ },
+ "capture_sha256": "181c86a33de0ba2fde6ad4cb922365c23ff2ca169e22a990f5f5f8429d366f7f",
+ "cases": [
+  {
+   "name": "every-family",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "negated-and-null",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "filter-count",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "filter-rows",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "group-key",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "order-key",
+   "ordered": true,
+   "streams": true
+  },
+  {
+   "name": "aggregates",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "case",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "two-reads-equi-join",
+   "ordered": false,
+   "streams": false
+  },
+  {
+   "name": "beside-a-predicate",
+   "ordered": false,
+   "streams": false
+  }
+ ],
+ "generator": "tools/wkb_emptiness_file_fixture.py",
+ "provenance": {
+  "inputs": "transport-inputs.parquet",
+  "outcomes": "transport-records.json",
+  "producer": {
+   "pyarrow": "25.0.1",
+   "python": "3.12.16 (main, Oct 26 2026, 14:06:44) [Clang 23.1.3 ]"
+  },
+  "queries": "transport.sql"
+ },
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\"",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "aggregates.sql": "c0b0cca4c70dcfa1411826955a6903fae6eed07c1ddf619e1b4c4b4746065b3d",
+  "aggregates.tsv": "0b060c138a2487b2a8e4a7e2fcb317756bc5dc62f5c5857a174a44e0897cc903",
+  "beside-a-predicate.sql": "5d93466ceb900f03b365d5d9ba856da0252426f5482aa5fcb9871983fb734fc6",
+  "beside-a-predicate.tsv": "1fc164f1a6e93cc0ab7e528923cf56f9531cbd7ffc0b3accc81d07c498eba2cd",
+  "case.sql": "baad5608cce0b17d27d4c0f1c9b34d67225d995dbb6516cba337d361622c1369",
+  "case.tsv": "b7ba654e3d805a3520138ef6a6b6ce5bf7d7f25affe783c4c9de64371caf5f48",
+  "every-family.sql": "8c323ec3c5802040a2c752bc3b1022f59746ede3429121a3e9db5a8dd56426f4",
+  "every-family.tsv": "f3818990cb42f9ea76770fbcb547952a2ac2063ca5b59fb5b5458b77c202208e",
+  "filter-count.sql": "623f887ba8e92417cdf0e09964cd562655a6519094e1ec19e6bf84002f9da4c7",
+  "filter-count.tsv": "2a52824aafd200d435a82ac5522f942e4df6d56af87364bec0c8058e0410bedf",
+  "filter-rows.sql": "96e0119538e39007a617e13dd7233dc31e0c1944ab96bda0227132d8afac0843",
+  "filter-rows.tsv": "5281326e47ba9377e7c9471f5ab968b020d056190d85b74475705a9dd2695a41",
+  "geoms.parquet": "834fb3b0b201674d54792bd2895bdd5c9edeffb5dedde7bc9a44adfb9f999dda",
+  "group-key.sql": "91b214bc9e23d248ce52167e41db433aade92d50c90d5e2a7107e676041077d0",
+  "group-key.tsv": "54336d464e66770dd3d4c560e4cbc72c2108a8a91ecda2af041248ff7204745c",
+  "negated-and-null.sql": "7b30ceed598bc169dc3b49ac191d2aa8ae6cdbf44dcd6c12ddc5740c3a6f8a85",
+  "negated-and-null.tsv": "17277f010e546ab041a5aeb928807b43e003f5e7bcde6e58e18da1f2e1b78f0f",
+  "order-key.sql": "6e9e8ce3c3cea07e69d3f030d414f928eff4ee74b1e0e3d39867babec5df8410",
+  "order-key.tsv": "3288d6c21898c061e8f90350b73ac885f23f4008de06b391bbd022d44d0de6f6",
+  "transport-inputs.parquet": "ce3fc7b51d9000c136b6b74be1d22db194adc64ce9307b2bccd77080a0126a17",
+  "transport-records.json": "98b82493310453d15c6c2a4e570489564ffc218f65dbf3b5dae3864bbcbd9d5e",
+  "transport.sql": "c4a6bfca98a5f12b346e60d8a6566491cb1ae0ee9734e91c8d292668fd6a7aff",
+  "two-reads-equi-join.sql": "740af4ac3538964bfb17283d443d8949f5e6e89aa0dc8880ac9e595538c57428",
+  "two-reads-equi-join.tsv": "ff41ac90534fc7172db4159cf1c57182f1ab9fd7dd6ddf05c1e94b2f04b4f9a8",
+  "zns.parquet": "4b278e2af05a6997f4539b0124486ff14385731b7bb0de66dbbaeeef1ac762ea"
+ },
+ "transport_cases": [
+  {
+   "ids": [
+    1
+   ],
+   "name": "original-1"
+  },
+  {
+   "ids": [
+    2
+   ],
+   "name": "original-2"
+  },
+  {
+   "ids": [
+    3
+   ],
+   "name": "original-3"
+  },
+  {
+   "ids": [
+    4
+   ],
+   "name": "original-4"
+  },
+  {
+   "ids": [
+    5
+   ],
+   "name": "original-5"
+  },
+  {
+   "ids": [
+    6
+   ],
+   "name": "original-6"
+  },
+  {
+   "ids": [
+    7
+   ],
+   "name": "original-7"
+  },
+  {
+   "ids": [
+    8
+   ],
+   "name": "original-8"
+  },
+  {
+   "ids": [
+    9
+   ],
+   "name": "original-9"
+  },
+  {
+   "ids": [
+    10
+   ],
+   "name": "original-10"
+  },
+  {
+   "ids": [
+    11
+   ],
+   "name": "original-11"
+  },
+  {
+   "ids": [
+    12
+   ],
+   "name": "original-12"
+  },
+  {
+   "ids": [
+    13
+   ],
+   "name": "original-13"
+  },
+  {
+   "ids": [
+    14
+   ],
+   "name": "original-14"
+  },
+  {
+   "ids": [
+    15
+   ],
+   "name": "original-15"
+  },
+  {
+   "ids": [
+    16
+   ],
+   "name": "original-16"
+  },
+  {
+   "ids": [
+    17
+   ],
+   "name": "original-17"
+  },
+  {
+   "ids": [
+    18
+   ],
+   "name": "original-18"
+  },
+  {
+   "ids": [
+    19
+   ],
+   "name": "original-19"
+  },
+  {
+   "ids": [
+    20
+   ],
+   "name": "original-20"
+  },
+  {
+   "ids": [
+    21
+   ],
+   "name": "original-21"
+  },
+  {
+   "ids": [
+    22
+   ],
+   "name": "original-22"
+  },
+  {
+   "ids": [
+    23
+   ],
+   "name": "original-23"
+  },
+  {
+   "ids": [
+    24
+   ],
+   "name": "original-24"
+  },
+  {
+   "ids": [
+    25
+   ],
+   "name": "original-25"
+  },
+  {
+   "ids": [
+    26
+   ],
+   "name": "original-26"
+  },
+  {
+   "ids": [
+    27
+   ],
+   "name": "original-27"
+  },
+  {
+   "ids": [
+    28
+   ],
+   "name": "original-28"
+  },
+  {
+   "ids": [
+    29
+   ],
+   "name": "original-29"
+  },
+  {
+   "ids": [
+    30
+   ],
+   "name": "original-30"
+  },
+  {
+   "ids": [
+    31
+   ],
+   "name": "original-31"
+  },
+  {
+   "ids": [
+    32
+   ],
+   "name": "original-32"
+  },
+  {
+   "ids": [
+    33
+   ],
+   "name": "original-33"
+  },
+  {
+   "ids": [
+    34
+   ],
+   "name": "original-34"
+  },
+  {
+   "ids": [
+    35
+   ],
+   "name": "original-35"
+  },
+  {
+   "ids": [
+    36
+   ],
+   "name": "original-36"
+  },
+  {
+   "ids": [
+    37
+   ],
+   "name": "original-37"
+  },
+  {
+   "ids": [
+    38
+   ],
+   "name": "original-38"
+  },
+  {
+   "ids": [
+    39
+   ],
+   "name": "original-39"
+  },
+  {
+   "ids": [
+    40
+   ],
+   "name": "original-40"
+  },
+  {
+   "ids": [
+    101
+   ],
+   "name": "nested-plp"
+  },
+  {
+   "ids": [
+    102
+   ],
+   "name": "xy-srid4326"
+  },
+  {
+   "ids": [
+    103
+   ],
+   "name": "z-srid4326"
+  },
+  {
+   "ids": [
+    104
+   ],
+   "name": "m-srid4326"
+  },
+  {
+   "ids": [
+    105
+   ],
+   "name": "zm-srid4326"
+  },
+  {
+   "ids": [
+    106
+   ],
+   "name": "truncated-child"
+  },
+  {
+   "ids": [
+    107
+   ],
+   "name": "invalid-child-endian"
+  },
+  {
+   "ids": [
+    108
+   ],
+   "name": "wrong-multi-family"
+  },
+  {
+   "ids": [
+    109
+   ],
+   "name": "too-few-line"
+  },
+  {
+   "ids": [
+    110
+   ],
+   "name": "unclosed-ring"
+  },
+  {
+   "ids": [
+    111
+   ],
+   "name": "mixed-axes"
+  },
+  {
+   "ids": [
+    112
+   ],
+   "name": "trailing-byte"
+  },
+  {
+   "ids": [
+    113
+   ],
+   "name": "unknown-child-type"
+  },
+  {
+   "ids": [
+    114
+   ],
+   "name": "count-missing-member"
+  },
+  {
+   "ids": [
+    115
+   ],
+   "name": "embedded-srid"
+  },
+  {
+   "ids": [
+    1,
+    12,
+    15,
+    101,
+    37
+   ],
+   "name": "exactly-one-collection"
+  },
+  {
+   "ids": [
+    101,
+    37,
+    101,
+    15,
+    1,
+    37
+   ],
+   "name": "selected-reordered-duplicates"
+  },
+  {
+   "ids": [
+    27,
+    28,
+    29,
+    30,
+    35,
+    39,
+    2,
+    37
+   ],
+   "name": "typed-nested-empty"
+  },
+  {
+   "ids": [
+    102,
+    103,
+    104,
+    105
+   ],
+   "name": "axes-srid"
+  },
+  {
+   "ids": [],
+   "name": "zero-result"
+  },
+  {
+   "ids": [
+    37,
+    38,
+    37
+   ],
+   "name": "all-null"
+  }
+ ]
+}

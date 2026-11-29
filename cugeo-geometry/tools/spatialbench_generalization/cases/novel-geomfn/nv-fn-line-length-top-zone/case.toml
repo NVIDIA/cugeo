@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+parent = "none"
+class = "novel"
+expect = "reference"
+family = "geomfn"
+nearest = "Q7"
+why = "ST_Length(ST_MakeLine) over trips that start in a named zone (spatial filter + geometry projection)"
+
+[admission]
+outcome = "admit"
+
+[compare]
+oracle = "sedonadb,duckdb"
+order = "ordered"
+ties = "final-row"
+values = "float"

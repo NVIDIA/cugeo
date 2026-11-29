@@ -1,0 +1,1 @@
+WITH c AS (SELECT a.id AS aid, b.id AS bid, a.k AS payload, ST_Intersection(ST_GeomFromWKB(a.g), ST_GeomFromWKB(b.g)) AS g FROM ra a JOIN rb b ON a.k = b.k) SELECT c.aid, c.bid, p.id, ST_Intersects(c.g, ST_GeomFromWKB(p.g)), ST_Intersects(ST_GeomFromWKB(p.g), c.g) FROM c CROSS JOIN join_points p

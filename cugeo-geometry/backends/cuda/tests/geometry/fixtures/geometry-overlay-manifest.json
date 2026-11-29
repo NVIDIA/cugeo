@@ -1,0 +1,27 @@
+{
+ "capture_sha256": "e092f843077df5b2b27cc21461eb804fa16a0fa404ae86fb53855fdc9b899ccb",
+ "fixtures": {
+  "geometry-overlay-nonfinite-oracle.tsv": {
+   "cases_sha256": "ed29899e3253175daac39e082c23034edbcead0f80a5bf8d123d3fbeac15d718"
+  },
+  "geometry-overlay-oracle.tsv": {
+   "cases_sha256": "9b3b6722148e94a871e4754a7ebb12d1de239be9e3d564b8a1aeaef48b203fac"
+  }
+ },
+ "generator": "tools/geometry_overlay_oracle.py",
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\" TOPOLOGY",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "geometry-overlay-nonfinite-oracle.tsv": "a5b471731f164c178e4188b0d7de2a62e5ec5423abc698971f26b0467e5f9b21",
+  "geometry-overlay-oracle.tsv": "df8b5b09c1496bebfa7e6e8e64f8b037db3d4935f29d4c8fe4a80c8869c2a8f3"
+ }
+}

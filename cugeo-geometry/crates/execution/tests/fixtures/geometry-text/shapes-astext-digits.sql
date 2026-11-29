@@ -1,0 +1,1 @@
+SELECT s.id, ST_AsText(ST_GeomFromWKB(s.geom), 0), ST_AsText(ST_GeomFromWKB(s.geom), 1), ST_AsText(ST_GeomFromWKB(s.geom), 3), ST_AsText(ST_GeomFromWKB(s.geom), 20), ST_AsText(ST_GeomFromWKB(s.geom), -2) FROM shapes s

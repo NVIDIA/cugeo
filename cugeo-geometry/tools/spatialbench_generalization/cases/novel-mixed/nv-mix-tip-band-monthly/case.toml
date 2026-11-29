@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+parent = "none"
+class = "novel"
+expect = "reference"
+family = "mixed"
+nearest = "Q3"
+why = "Decimal band filter whose scale-6 literals differ from the Decimal(15,5) column: SF1 keeps 5478 of 52534 region trips; truncated, rounded or mis-scaled literals give 3814, 1664 or 53"
+
+[admission]
+outcome = "admit"
+
+[compare]
+oracle = "sedonadb,duckdb"
+order = "ordered"
+ties = "none"
+values = "float"

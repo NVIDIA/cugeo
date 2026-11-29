@@ -1,0 +1,41 @@
+{
+ "capture_image": "sha256:e8496a745c0143e5f325e8b9986a6ffa697d39f443d6f1e19034958252857974",
+ "capture_outputs_sha256": {
+  "answers-0.tsv": "c8622a64d229dbcaca90770ffdc5ff0737c88b3338a63a3a6fc17d31ec54486b",
+  "answers-1.tsv": "c8622a64d229dbcaca90770ffdc5ff0737c88b3338a63a3a6fc17d31ec54486b",
+  "capture.sql": "5bc3d36ea4363aaaf0bf80a06956c3d5da2967eb354b7d924d9e49ad7853d8f0",
+  "stderr-0.txt": "2ed1235f11de029c638bf349c8bcb5a92f2370ea40dc1bcc33d3ee2c15d40ad3",
+  "stderr-1.txt": "2ed1235f11de029c638bf349c8bcb5a92f2370ea40dc1bcc33d3ee2c15d40ad3"
+ },
+ "capture_recipe_sha256": "62b9158a63f885175a6f5239d62e7b777a0d65d86db63a42d53a73c8bcd9ce86",
+ "capture_sha256": "5bc3d36ea4363aaaf0bf80a06956c3d5da2967eb354b7d924d9e49ad7853d8f0",
+ "captures_identical": 2,
+ "fields_sha256": {
+  "capture_image": "4a78fa8271f7cfce89e98b3dccdcd39f99bd4290a97ad527e36ffd1d150aee21",
+  "capture_outputs_sha256": "bf1a51c5570e9f08bfc013039925fda0f6ba8e60914733a137ec6e443916317a",
+  "capture_recipe_sha256": "0af8d7f87480e1fd2b4397d610f532753078ce974f3892151f423f6ab69370ee",
+  "captures_identical": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+  "generator": "bebc68f59b3650fc5bfe696e6bec600d331082e173ca461550594592abe874b0",
+  "present": "b4bbe448fde336bb6a7d7d765f36d3327c772b845e7b54c8282aa08c9775ddd7",
+  "reference": "ab0a02e45c4d85edaa311b7b3f42dbd5e2b2816de1ef2bdd200f66f890e74f1a",
+  "rows": "114bd151f8fb0c58642d2170da4ae7d7c57977260ac2cc8905306cab6b2acabc"
+ },
+ "generator": "backends/cuda/tests/geometry/fixtures/selected-relate/capture.sql",
+ "present": 196,
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\" TOPOLOGY",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "rows": 234,
+ "sha256": {
+  "capture.sql": "5bc3d36ea4363aaaf0bf80a06956c3d5da2967eb354b7d924d9e49ad7853d8f0",
+  "rows.tsv": "c8622a64d229dbcaca90770ffdc5ff0737c88b3338a63a3a6fc17d31ec54486b"
+ }
+}

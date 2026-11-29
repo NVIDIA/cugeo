@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+parent = "none"
+class = "novel"
+expect = "reference"
+family = "window"
+nearest = "Q1"
+why = "RANGE frame with a calendar-month interval offset: a trailing one-month total over daily counts"
+
+[admission]
+# Admitted on the default stage route: the WINDOW stage bounds RANGE offsets with calendar months by PostgreSQL's timestamp - interval.
+outcome = "admit"
+tier0 = true
+
+[compare]
+oracle = "sedonadb,duckdb"
+order = "ordered"
+ties = "none"
+values = "float"

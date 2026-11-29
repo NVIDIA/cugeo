@@ -1,0 +1,1 @@
+SELECT id FROM tt WHERE t = i4

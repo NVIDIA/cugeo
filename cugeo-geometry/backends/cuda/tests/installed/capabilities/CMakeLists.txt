@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+cmake_minimum_required(VERSION 3.28)
+project(cugeo_geometry_cuda_capability_consumer LANGUAGES NONE)
+set(CUGEO_GEOMETRY_CUDA_PREFIX "" CACHE PATH "Installed SDK prefix")
+set(CUGEO_GEOMETRY_CUDA_FIRST_PREFIX "" CACHE PATH "SDK prefix found without components before CUGEO_GEOMETRY_CUDA_PREFIX")
+set(CUGEO_GEOMETRY_CUDA_REQUIRED_CAPABILITIES "" CACHE STRING "Capabilities to require, separated by |")
+string(REPLACE "|" ";" _required "${CUGEO_GEOMETRY_CUDA_REQUIRED_CAPABILITIES}")
+if(CUGEO_GEOMETRY_CUDA_FIRST_PREFIX)
+  find_package(cugeo_geometry_cuda CONFIG REQUIRED PATHS "${CUGEO_GEOMETRY_CUDA_FIRST_PREFIX}" NO_DEFAULT_PATH)
+  unset(cugeo_geometry_cuda_DIR CACHE)
+  unset(cugeo_geometry_cuda_DIR)
+endif()
+find_package(cugeo_geometry_cuda CONFIG REQUIRED COMPONENTS ${_required}
+  PATHS "${CUGEO_GEOMETRY_CUDA_PREFIX}" NO_DEFAULT_PATH)
+if(NOT TARGET cugeo::geometry_cuda)
+  message(FATAL_ERROR "cugeo_geometry_cuda was found without its imported target")
+endif()
+if("test_support" IN_LIST _required)
+  if(NOT TARGET cugeo::geometry_cuda_test_support)
+    message(FATAL_ERROR "cugeo_geometry_cuda was found with test_support but without cugeo::geometry_cuda_test_support")
+  endif()
+  get_target_property(_test_support_includes cugeo::geometry_cuda_test_support INTERFACE_INCLUDE_DIRECTORIES)
+  find_file(_stream_gate cugeo_geometry_cuda_test_support/stream_gate.hpp PATHS ${_test_support_includes}
+    NO_DEFAULT_PATH NO_CACHE)
+  if(NOT _stream_gate)
+    message(FATAL_ERROR "cugeo::geometry_cuda_test_support includes '${_test_support_includes}' hold no stream_gate.hpp")
+  endif()
+endif()
+message(STATUS "cugeo_geometry_cuda capabilities: ${cugeo_geometry_cuda_CAPABILITIES}")

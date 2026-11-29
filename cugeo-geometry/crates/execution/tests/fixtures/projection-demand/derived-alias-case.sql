@@ -1,0 +1,1 @@
+SELECT o_id, v FROM (SELECT o_id, q_id, 1.0::double precision / (o_id::double precision - 2.0::double precision) AS v FROM outer_rows) d WHERE CASE WHEN o_id = 2 THEN false ELSE v > 0 END ORDER BY o_id

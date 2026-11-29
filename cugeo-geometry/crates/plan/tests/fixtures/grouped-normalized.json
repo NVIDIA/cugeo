@@ -1,0 +1,184 @@
+{
+  "expressions": [
+    {
+      "id": 0,
+      "kind": {
+        "kind": "Field",
+        "reference": {
+          "field": 10,
+          "kind": "Id"
+        }
+      },
+      "presentation": {
+        "alias": null,
+        "annotations": {},
+        "source": {
+          "adapter": "fixture",
+          "location": "expression:0"
+        }
+      }
+    },
+    {
+      "id": 1,
+      "kind": {
+        "kind": "Field",
+        "reference": {
+          "field": 20,
+          "kind": "Id"
+        }
+      },
+      "presentation": {
+        "alias": null,
+        "annotations": {},
+        "source": {
+          "adapter": "fixture",
+          "location": "expression:1"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "kind": {
+        "arguments": [
+          0,
+          1
+        ],
+        "kind": "Call",
+        "operation": "spatial:intersects"
+      },
+      "presentation": {
+        "alias": null,
+        "annotations": {},
+        "source": {
+          "adapter": "fixture",
+          "location": "expression:2"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "kind": {
+        "kind": "Field",
+        "reference": {
+          "field": 21,
+          "kind": "Id"
+        }
+      },
+      "presentation": {
+        "alias": null,
+        "annotations": {},
+        "source": {
+          "adapter": "fixture",
+          "location": "expression:3"
+        }
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": 0,
+      "kind": {
+        "fields": [
+          {
+            "output": 10,
+            "source": 0
+          }
+        ],
+        "input": "points",
+        "kind": "Read"
+      },
+      "literal_boundary": false,
+      "presentation": {
+        "alias": null,
+        "annotations": {},
+        "source": null
+      }
+    },
+    {
+      "id": 1,
+      "kind": {
+        "fields": [
+          {
+            "output": 20,
+            "source": 0
+          },
+          {
+            "output": 21,
+            "source": 1
+          }
+        ],
+        "input": "zones",
+        "kind": "Read"
+      },
+      "literal_boundary": false,
+      "presentation": {
+        "alias": null,
+        "annotations": {},
+        "source": null
+      }
+    },
+    {
+      "id": 2,
+      "kind": {
+        "condition": 2,
+        "join": "Inner",
+        "kind": "Join",
+        "left": 0,
+        "right": 1
+      },
+      "literal_boundary": false,
+      "presentation": {
+        "alias": null,
+        "annotations": {},
+        "source": null
+      }
+    },
+    {
+      "id": 3,
+      "kind": {
+        "aggregates": [
+          {
+            "aggregate": {
+              "kind": "CountRows"
+            },
+            "distinct": false,
+            "filter": null,
+            "name": "count_31",
+            "order": [],
+            "output": 31
+          },
+          {
+            "aggregate": {
+              "expression": 3,
+              "kind": "CountValid"
+            },
+            "distinct": false,
+            "filter": null,
+            "name": "count_32",
+            "order": [],
+            "output": 32
+          }
+        ],
+        "input": 2,
+        "keys": [
+          {
+            "expression": 3,
+            "name": "id",
+            "output": 30
+          }
+        ],
+        "kind": "Aggregate"
+      },
+      "literal_boundary": false,
+      "presentation": {
+        "alias": null,
+        "annotations": {},
+        "source": null
+      }
+    }
+  ],
+  "root": {
+    "kind": "Relation",
+    "relation": 3
+  }
+}

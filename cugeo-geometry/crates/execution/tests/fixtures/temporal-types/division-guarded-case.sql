@@ -1,0 +1,1 @@
+SELECT id, CASE WHEN i4 <> 0 THEN 1.0::float8 / i4 END, CASE WHEN i4 <> 0 THEN ST_X(ST_GeomFromWKB(geom)) / i4 END, CASE WHEN i4 <> 0 THEN -7 / i4 END, CASE WHEN i4 <> 0 THEN 1.5 / i4 END, COALESCE(NULLIF(i4, 0), 4) / 3, ST_X(ST_GeomFromWKB(geom)) AS e FROM tt

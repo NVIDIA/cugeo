@@ -1,0 +1,1 @@
+SELECT a.id, ST_XMin(ST_GeomFromWKB(a.geometry)) AS x0, ST_YMin(ST_GeomFromWKB(a.geometry)) AS y0, ST_XMax(ST_GeomFromWKB(a.geometry)) AS x1, ST_YMax(ST_GeomFromWKB(a.geometry)) AS y1, ST_Area(ST_GeomFromWKB(a.geometry)) AS area FROM mpoly a

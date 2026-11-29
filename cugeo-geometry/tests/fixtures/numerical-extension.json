@@ -1,0 +1,1663 @@
+{
+  "schema_version": 1,
+  "provenance": "Synthetic valid polygons: short edges down to the minimum subnormal; both concave ring windings at seven scales; mirrored cancellation triangles.",
+  "crs": "Unspecified common planar CRS (SRID 0)",
+  "query": "valid, validity_reason: ST_IsValidDetail(zone, 0); postgis_intersects: ST_Intersects(point, zone); zone and points as NDR WKB, SRID 0",
+  "cases": [
+    {
+      "name": "valid-short-edge--1074",
+      "ring": [
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0000000000001p-1022",
+          "0x0.0000000000001p-1022"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x1.0000000000000p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "points": [
+        [
+          "0x0.0000000000001p-1022",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0000000000001p-1022"
+        ],
+        [
+          "0x0.0000000000001p-1022",
+          "0x0.0000000000001p-1022"
+        ],
+        [
+          "0x0.0000000000001p-1022",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0000000000001p-1022"
+        ],
+        [
+          "-0x0.0000000000001p-1022",
+          "0x0.0000000000001p-1022"
+        ]
+      ],
+      "valid": true,
+      "validity_reason": null,
+      "postgis_intersects": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "exact_intersects": [
+        false,
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      "dataset_sha256": "b672b7715bec832d412287e0186545b71e0d98e601e9e0261bcaa0d76cecc4e4",
+      "cause": "Original binary64 coordinates; pinned rounded PostGIS arithmetic takes precedence over exact topology."
+    },
+    {
+      "name": "valid-short-edge--1022",
+      "ring": [
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-1022",
+          "0x1.0000000000000p-1022"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x1.0000000000000p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "points": [
+        [
+          "0x1.0000000000000p-1022",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x1.0000000000000p-1022"
+        ],
+        [
+          "0x1.0000000000000p-1022",
+          "0x1.0000000000000p-1022"
+        ],
+        [
+          "0x0.c000000000000p-1022",
+          "0x0.4000000000000p-1022"
+        ],
+        [
+          "0x0.4000000000000p-1022",
+          "0x0.c000000000000p-1022"
+        ],
+        [
+          "-0x1.0000000000000p-1022",
+          "0x1.0000000000000p-1022"
+        ]
+      ],
+      "valid": true,
+      "validity_reason": null,
+      "postgis_intersects": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "exact_intersects": [
+        false,
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      "dataset_sha256": "f7479fb6d930bb9990c98bb1edef63a8388c3c55173ce0f5f249ad6a6e0e8d16",
+      "cause": "Original binary64 coordinates; pinned rounded PostGIS arithmetic takes precedence over exact topology."
+    },
+    {
+      "name": "valid-short-edge--600",
+      "ring": [
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-600",
+          "0x1.0000000000000p-600"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x1.0000000000000p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "points": [
+        [
+          "0x1.0000000000000p-600",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x1.0000000000000p-600"
+        ],
+        [
+          "0x1.0000000000000p-600",
+          "0x1.0000000000000p-600"
+        ],
+        [
+          "0x1.8000000000000p-601",
+          "0x1.0000000000000p-602"
+        ],
+        [
+          "0x1.0000000000000p-602",
+          "0x1.8000000000000p-601"
+        ],
+        [
+          "-0x1.0000000000000p-600",
+          "0x1.0000000000000p-600"
+        ]
+      ],
+      "valid": true,
+      "validity_reason": null,
+      "postgis_intersects": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "exact_intersects": [
+        false,
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      "dataset_sha256": "a1c63593ea3db71be5f29bee47a475fa61c13c88633f06825f0ea86a3ba6c100",
+      "cause": "Original binary64 coordinates; pinned rounded PostGIS arithmetic takes precedence over exact topology."
+    },
+    {
+      "name": "valid-short-edge--512",
+      "ring": [
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-512",
+          "0x1.0000000000000p-512"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x1.0000000000000p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "points": [
+        [
+          "0x1.0000000000000p-512",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x1.0000000000000p-512"
+        ],
+        [
+          "0x1.0000000000000p-512",
+          "0x1.0000000000000p-512"
+        ],
+        [
+          "0x1.8000000000000p-513",
+          "0x1.0000000000000p-514"
+        ],
+        [
+          "0x1.0000000000000p-514",
+          "0x1.8000000000000p-513"
+        ],
+        [
+          "-0x1.0000000000000p-512",
+          "0x1.0000000000000p-512"
+        ]
+      ],
+      "valid": true,
+      "validity_reason": null,
+      "postgis_intersects": [
+        false,
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      "exact_intersects": [
+        false,
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      "dataset_sha256": "0ec443e1a94672e9d925e59dd16f5fd28e77d1eacb0e65f85c301d4f9c84afca",
+      "cause": "Original binary64 coordinates; pinned rounded PostGIS arithmetic takes precedence over exact topology."
+    },
+    {
+      "name": "valid-short-edge--500",
+      "ring": [
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-500",
+          "0x1.0000000000000p-500"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x1.0000000000000p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "points": [
+        [
+          "0x1.0000000000000p-500",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x1.0000000000000p-500"
+        ],
+        [
+          "0x1.0000000000000p-500",
+          "0x1.0000000000000p-500"
+        ],
+        [
+          "0x1.8000000000000p-501",
+          "0x1.0000000000000p-502"
+        ],
+        [
+          "0x1.0000000000000p-502",
+          "0x1.8000000000000p-501"
+        ],
+        [
+          "-0x1.0000000000000p-500",
+          "0x1.0000000000000p-500"
+        ]
+      ],
+      "valid": true,
+      "validity_reason": null,
+      "postgis_intersects": [
+        false,
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      "exact_intersects": [
+        false,
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      "dataset_sha256": "a22d7bc68581033222a408a0ab3626315975a9fb6de290e0c3e7431611751ec1",
+      "cause": "Original binary64 coordinates; pinned rounded PostGIS arithmetic takes precedence over exact topology."
+    },
+    {
+      "name": "concave-scale--500",
+      "ring": [
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-498",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-498",
+          "0x1.0000000000000p-500"
+        ],
+        [
+          "0x1.0000000000000p-500",
+          "0x1.0000000000000p-500"
+        ],
+        [
+          "0x1.0000000000000p-500",
+          "0x1.0000000000000p-498"
+        ],
+        [
+          "0x0.0p+0",
+          "0x1.0000000000000p-498"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "points": [
+        [
+          "0x1.0000000000000p-501",
+          "0x1.0000000000000p-501"
+        ],
+        [
+          "0x1.0000000000000p-499",
+          "0x1.0000000000000p-499"
+        ],
+        [
+          "0x1.0000000000000p-500",
+          "0x1.0000000000000p-499"
+        ],
+        [
+          "0x1.4000000000000p-498",
+          "0x1.0000000000000p-500"
+        ],
+        [
+          "-0x1.0000000000000p-500",
+          "0x1.0000000000000p-500"
+        ],
+        [
+          "0x1.0000000000000p-498",
+          "0x1.0000000000000p-500"
+        ],
+        [
+          "0x1.0000000000000p-501",
+          "0x1.8000000000000p-499"
+        ]
+      ],
+      "valid": true,
+      "validity_reason": null,
+      "postgis_intersects": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "exact_intersects": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "dataset_sha256": "8dcc4eb8bd446f3bd5c0680432da2f5fc1e0227998e14804ceb7f4618f51e17e",
+      "cause": "Original binary64 coordinates; pinned rounded PostGIS arithmetic takes precedence over exact topology."
+    },
+    {
+      "name": "concave-clockwise--500",
+      "ring": [
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x1.0000000000000p-498"
+        ],
+        [
+          "0x1.0000000000000p-500",
+          "0x1.0000000000000p-498"
+        ],
+        [
+          "0x1.0000000000000p-500",
+          "0x1.0000000000000p-500"
+        ],
+        [
+          "0x1.0000000000000p-498",
+          "0x1.0000000000000p-500"
+        ],
+        [
+          "0x1.0000000000000p-498",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "points": [
+        [
+          "0x1.0000000000000p-501",
+          "0x1.0000000000000p-501"
+        ],
+        [
+          "0x1.0000000000000p-499",
+          "0x1.0000000000000p-499"
+        ],
+        [
+          "0x1.0000000000000p-500",
+          "0x1.0000000000000p-499"
+        ],
+        [
+          "0x1.4000000000000p-498",
+          "0x1.0000000000000p-500"
+        ],
+        [
+          "-0x1.0000000000000p-500",
+          "0x1.0000000000000p-500"
+        ],
+        [
+          "0x1.0000000000000p-498",
+          "0x1.0000000000000p-500"
+        ],
+        [
+          "0x1.0000000000000p-501",
+          "0x1.8000000000000p-499"
+        ]
+      ],
+      "valid": true,
+      "validity_reason": null,
+      "postgis_intersects": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "exact_intersects": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "dataset_sha256": "d259479144a4a1afe0b026023d4359399072221b604714c218293b72a251f69f",
+      "cause": "Original binary64 coordinates; pinned rounded PostGIS arithmetic takes precedence over exact topology."
+    },
+    {
+      "name": "concave-scale--1",
+      "ring": [
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p+1",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p-1"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x1.0000000000000p-1"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x1.0000000000000p+1"
+        ],
+        [
+          "0x0.0p+0",
+          "0x1.0000000000000p+1"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "points": [
+        [
+          "0x1.0000000000000p-2",
+          "0x1.0000000000000p-2"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x1.0000000000000p+0"
+        ],
+        [
+          "0x1.4000000000000p+1",
+          "0x1.0000000000000p-1"
+        ],
+        [
+          "-0x1.0000000000000p-1",
+          "0x1.0000000000000p-1"
+        ],
+        [
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p-1"
+        ],
+        [
+          "0x1.0000000000000p-2",
+          "0x1.8000000000000p+0"
+        ]
+      ],
+      "valid": true,
+      "validity_reason": null,
+      "postgis_intersects": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "exact_intersects": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "dataset_sha256": "91fa8dfaef7f323a5d9123c30bf9b12e3fb87064aa6e5c1f99fb18453c30de7d",
+      "cause": "Original binary64 coordinates; pinned rounded PostGIS arithmetic takes precedence over exact topology."
+    },
+    {
+      "name": "concave-clockwise--1",
+      "ring": [
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x1.0000000000000p+1"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x1.0000000000000p+1"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x1.0000000000000p-1"
+        ],
+        [
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p-1"
+        ],
+        [
+          "0x1.0000000000000p+1",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "points": [
+        [
+          "0x1.0000000000000p-2",
+          "0x1.0000000000000p-2"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x1.0000000000000p+0"
+        ],
+        [
+          "0x1.4000000000000p+1",
+          "0x1.0000000000000p-1"
+        ],
+        [
+          "-0x1.0000000000000p-1",
+          "0x1.0000000000000p-1"
+        ],
+        [
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p-1"
+        ],
+        [
+          "0x1.0000000000000p-2",
+          "0x1.8000000000000p+0"
+        ]
+      ],
+      "valid": true,
+      "validity_reason": null,
+      "postgis_intersects": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "exact_intersects": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "dataset_sha256": "2de2a74ba40df07d3c6b793904ec726b71433ef3903e7f849af50ff6050f1793",
+      "cause": "Original binary64 coordinates; pinned rounded PostGIS arithmetic takes precedence over exact topology."
+    },
+    {
+      "name": "concave-scale-0",
+      "ring": [
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p+2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p+2",
+          "0x1.0000000000000p+0"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+2"
+        ],
+        [
+          "0x0.0p+0",
+          "0x1.0000000000000p+2"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "points": [
+        [
+          "0x1.0000000000000p-1",
+          "0x1.0000000000000p-1"
+        ],
+        [
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p+1"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+1"
+        ],
+        [
+          "0x1.4000000000000p+2",
+          "0x1.0000000000000p+0"
+        ],
+        [
+          "-0x1.0000000000000p+0",
+          "0x1.0000000000000p+0"
+        ],
+        [
+          "0x1.0000000000000p+2",
+          "0x1.0000000000000p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x1.8000000000000p+1"
+        ]
+      ],
+      "valid": true,
+      "validity_reason": null,
+      "postgis_intersects": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "exact_intersects": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "dataset_sha256": "b4192d7277b7bd7414dff5e6a5db71a35943f586caa53bdfc9d21b0f3de91b62",
+      "cause": "Original binary64 coordinates; pinned rounded PostGIS arithmetic takes precedence over exact topology."
+    },
+    {
+      "name": "concave-clockwise-0",
+      "ring": [
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x1.0000000000000p+2"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+2"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+0"
+        ],
+        [
+          "0x1.0000000000000p+2",
+          "0x1.0000000000000p+0"
+        ],
+        [
+          "0x1.0000000000000p+2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "points": [
+        [
+          "0x1.0000000000000p-1",
+          "0x1.0000000000000p-1"
+        ],
+        [
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p+1"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+1"
+        ],
+        [
+          "0x1.4000000000000p+2",
+          "0x1.0000000000000p+0"
+        ],
+        [
+          "-0x1.0000000000000p+0",
+          "0x1.0000000000000p+0"
+        ],
+        [
+          "0x1.0000000000000p+2",
+          "0x1.0000000000000p+0"
+        ],
+        [
+          "0x1.0000000000000p-1",
+          "0x1.8000000000000p+1"
+        ]
+      ],
+      "valid": true,
+      "validity_reason": null,
+      "postgis_intersects": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "exact_intersects": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "dataset_sha256": "da257823587fb034c800c23afb03e67d074f9056cc9fb18f339d8dfcfa99b548",
+      "cause": "Original binary64 coordinates; pinned rounded PostGIS arithmetic takes precedence over exact topology."
+    },
+    {
+      "name": "concave-scale-40",
+      "ring": [
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p+42",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p+42",
+          "0x1.0000000000000p+40"
+        ],
+        [
+          "0x1.0000000000000p+40",
+          "0x1.0000000000000p+40"
+        ],
+        [
+          "0x1.0000000000000p+40",
+          "0x1.0000000000000p+42"
+        ],
+        [
+          "0x0.0p+0",
+          "0x1.0000000000000p+42"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "points": [
+        [
+          "0x1.0000000000000p+39",
+          "0x1.0000000000000p+39"
+        ],
+        [
+          "0x1.0000000000000p+41",
+          "0x1.0000000000000p+41"
+        ],
+        [
+          "0x1.0000000000000p+40",
+          "0x1.0000000000000p+41"
+        ],
+        [
+          "0x1.4000000000000p+42",
+          "0x1.0000000000000p+40"
+        ],
+        [
+          "-0x1.0000000000000p+40",
+          "0x1.0000000000000p+40"
+        ],
+        [
+          "0x1.0000000000000p+42",
+          "0x1.0000000000000p+40"
+        ],
+        [
+          "0x1.0000000000000p+39",
+          "0x1.8000000000000p+41"
+        ]
+      ],
+      "valid": true,
+      "validity_reason": null,
+      "postgis_intersects": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "exact_intersects": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "dataset_sha256": "cd4078572c201cc2a76fdb1fcf46eb60a9c5aa87d03ae329cdf9189a7235a872",
+      "cause": "Original binary64 coordinates; pinned rounded PostGIS arithmetic takes precedence over exact topology."
+    },
+    {
+      "name": "concave-clockwise-40",
+      "ring": [
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x1.0000000000000p+42"
+        ],
+        [
+          "0x1.0000000000000p+40",
+          "0x1.0000000000000p+42"
+        ],
+        [
+          "0x1.0000000000000p+40",
+          "0x1.0000000000000p+40"
+        ],
+        [
+          "0x1.0000000000000p+42",
+          "0x1.0000000000000p+40"
+        ],
+        [
+          "0x1.0000000000000p+42",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "points": [
+        [
+          "0x1.0000000000000p+39",
+          "0x1.0000000000000p+39"
+        ],
+        [
+          "0x1.0000000000000p+41",
+          "0x1.0000000000000p+41"
+        ],
+        [
+          "0x1.0000000000000p+40",
+          "0x1.0000000000000p+41"
+        ],
+        [
+          "0x1.4000000000000p+42",
+          "0x1.0000000000000p+40"
+        ],
+        [
+          "-0x1.0000000000000p+40",
+          "0x1.0000000000000p+40"
+        ],
+        [
+          "0x1.0000000000000p+42",
+          "0x1.0000000000000p+40"
+        ],
+        [
+          "0x1.0000000000000p+39",
+          "0x1.8000000000000p+41"
+        ]
+      ],
+      "valid": true,
+      "validity_reason": null,
+      "postgis_intersects": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "exact_intersects": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "dataset_sha256": "42875a844dbaf92cbb5f76e228a9b8e7752f6291c2e4aad4ac66668b05dc18ec",
+      "cause": "Original binary64 coordinates; pinned rounded PostGIS arithmetic takes precedence over exact topology."
+    },
+    {
+      "name": "concave-scale-500",
+      "ring": [
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p+502",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p+502",
+          "0x1.0000000000000p+500"
+        ],
+        [
+          "0x1.0000000000000p+500",
+          "0x1.0000000000000p+500"
+        ],
+        [
+          "0x1.0000000000000p+500",
+          "0x1.0000000000000p+502"
+        ],
+        [
+          "0x0.0p+0",
+          "0x1.0000000000000p+502"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "points": [
+        [
+          "0x1.0000000000000p+499",
+          "0x1.0000000000000p+499"
+        ],
+        [
+          "0x1.0000000000000p+501",
+          "0x1.0000000000000p+501"
+        ],
+        [
+          "0x1.0000000000000p+500",
+          "0x1.0000000000000p+501"
+        ],
+        [
+          "0x1.4000000000000p+502",
+          "0x1.0000000000000p+500"
+        ],
+        [
+          "-0x1.0000000000000p+500",
+          "0x1.0000000000000p+500"
+        ],
+        [
+          "0x1.0000000000000p+502",
+          "0x1.0000000000000p+500"
+        ],
+        [
+          "0x1.0000000000000p+499",
+          "0x1.8000000000000p+501"
+        ]
+      ],
+      "valid": true,
+      "validity_reason": null,
+      "postgis_intersects": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "exact_intersects": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "dataset_sha256": "e1dce837bfd3c06662c3606202003a015ae74d8a54aa5f6d6e609da152e76534",
+      "cause": "Original binary64 coordinates; pinned rounded PostGIS arithmetic takes precedence over exact topology."
+    },
+    {
+      "name": "concave-clockwise-500",
+      "ring": [
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x1.0000000000000p+502"
+        ],
+        [
+          "0x1.0000000000000p+500",
+          "0x1.0000000000000p+502"
+        ],
+        [
+          "0x1.0000000000000p+500",
+          "0x1.0000000000000p+500"
+        ],
+        [
+          "0x1.0000000000000p+502",
+          "0x1.0000000000000p+500"
+        ],
+        [
+          "0x1.0000000000000p+502",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "points": [
+        [
+          "0x1.0000000000000p+499",
+          "0x1.0000000000000p+499"
+        ],
+        [
+          "0x1.0000000000000p+501",
+          "0x1.0000000000000p+501"
+        ],
+        [
+          "0x1.0000000000000p+500",
+          "0x1.0000000000000p+501"
+        ],
+        [
+          "0x1.4000000000000p+502",
+          "0x1.0000000000000p+500"
+        ],
+        [
+          "-0x1.0000000000000p+500",
+          "0x1.0000000000000p+500"
+        ],
+        [
+          "0x1.0000000000000p+502",
+          "0x1.0000000000000p+500"
+        ],
+        [
+          "0x1.0000000000000p+499",
+          "0x1.8000000000000p+501"
+        ]
+      ],
+      "valid": true,
+      "validity_reason": null,
+      "postgis_intersects": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "exact_intersects": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "dataset_sha256": "34b8e7a95b14cba14cec6ea126550a4052c7bc90f2b2dc2c775e43f9c96ad182",
+      "cause": "Original binary64 coordinates; pinned rounded PostGIS arithmetic takes precedence over exact topology."
+    },
+    {
+      "name": "concave-scale-600",
+      "ring": [
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p+602",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p+602",
+          "0x1.0000000000000p+600"
+        ],
+        [
+          "0x1.0000000000000p+600",
+          "0x1.0000000000000p+600"
+        ],
+        [
+          "0x1.0000000000000p+600",
+          "0x1.0000000000000p+602"
+        ],
+        [
+          "0x0.0p+0",
+          "0x1.0000000000000p+602"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "points": [
+        [
+          "0x1.0000000000000p+599",
+          "0x1.0000000000000p+599"
+        ],
+        [
+          "0x1.0000000000000p+601",
+          "0x1.0000000000000p+601"
+        ],
+        [
+          "0x1.0000000000000p+600",
+          "0x1.0000000000000p+601"
+        ],
+        [
+          "0x1.4000000000000p+602",
+          "0x1.0000000000000p+600"
+        ],
+        [
+          "-0x1.0000000000000p+600",
+          "0x1.0000000000000p+600"
+        ],
+        [
+          "0x1.0000000000000p+602",
+          "0x1.0000000000000p+600"
+        ],
+        [
+          "0x1.0000000000000p+599",
+          "0x1.8000000000000p+601"
+        ]
+      ],
+      "valid": true,
+      "validity_reason": null,
+      "postgis_intersects": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "exact_intersects": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "dataset_sha256": "0ac27303bfd14a7e02abe6d94cb08e1247474db4a0ddeea34cced7d9a36e3952",
+      "cause": "Original binary64 coordinates; pinned rounded PostGIS arithmetic takes precedence over exact topology."
+    },
+    {
+      "name": "concave-clockwise-600",
+      "ring": [
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x1.0000000000000p+602"
+        ],
+        [
+          "0x1.0000000000000p+600",
+          "0x1.0000000000000p+602"
+        ],
+        [
+          "0x1.0000000000000p+600",
+          "0x1.0000000000000p+600"
+        ],
+        [
+          "0x1.0000000000000p+602",
+          "0x1.0000000000000p+600"
+        ],
+        [
+          "0x1.0000000000000p+602",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "points": [
+        [
+          "0x1.0000000000000p+599",
+          "0x1.0000000000000p+599"
+        ],
+        [
+          "0x1.0000000000000p+601",
+          "0x1.0000000000000p+601"
+        ],
+        [
+          "0x1.0000000000000p+600",
+          "0x1.0000000000000p+601"
+        ],
+        [
+          "0x1.4000000000000p+602",
+          "0x1.0000000000000p+600"
+        ],
+        [
+          "-0x1.0000000000000p+600",
+          "0x1.0000000000000p+600"
+        ],
+        [
+          "0x1.0000000000000p+602",
+          "0x1.0000000000000p+600"
+        ],
+        [
+          "0x1.0000000000000p+599",
+          "0x1.8000000000000p+601"
+        ]
+      ],
+      "valid": true,
+      "validity_reason": null,
+      "postgis_intersects": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "exact_intersects": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "dataset_sha256": "754cca849e9286ace38fe735d869dd39e3ee6fb97bac806ea579d077c307d539",
+      "cause": "Original binary64 coordinates; pinned rounded PostGIS arithmetic takes precedence over exact topology."
+    },
+    {
+      "name": "concave-scale-1000",
+      "ring": [
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p+1002",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p+1002",
+          "0x1.0000000000000p+1000"
+        ],
+        [
+          "0x1.0000000000000p+1000",
+          "0x1.0000000000000p+1000"
+        ],
+        [
+          "0x1.0000000000000p+1000",
+          "0x1.0000000000000p+1002"
+        ],
+        [
+          "0x0.0p+0",
+          "0x1.0000000000000p+1002"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "points": [
+        [
+          "0x1.0000000000000p+999",
+          "0x1.0000000000000p+999"
+        ],
+        [
+          "0x1.0000000000000p+1001",
+          "0x1.0000000000000p+1001"
+        ],
+        [
+          "0x1.0000000000000p+1000",
+          "0x1.0000000000000p+1001"
+        ],
+        [
+          "0x1.4000000000000p+1002",
+          "0x1.0000000000000p+1000"
+        ],
+        [
+          "-0x1.0000000000000p+1000",
+          "0x1.0000000000000p+1000"
+        ],
+        [
+          "0x1.0000000000000p+1002",
+          "0x1.0000000000000p+1000"
+        ],
+        [
+          "0x1.0000000000000p+999",
+          "0x1.8000000000000p+1001"
+        ]
+      ],
+      "valid": true,
+      "validity_reason": null,
+      "postgis_intersects": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "exact_intersects": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "dataset_sha256": "31b7580d8572e7415379773c37606738b91487d6d64e20243a8dbb5f3ae5eefd",
+      "cause": "Original binary64 coordinates; pinned rounded PostGIS arithmetic takes precedence over exact topology."
+    },
+    {
+      "name": "concave-clockwise-1000",
+      "ring": [
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x1.0000000000000p+1002"
+        ],
+        [
+          "0x1.0000000000000p+1000",
+          "0x1.0000000000000p+1002"
+        ],
+        [
+          "0x1.0000000000000p+1000",
+          "0x1.0000000000000p+1000"
+        ],
+        [
+          "0x1.0000000000000p+1002",
+          "0x1.0000000000000p+1000"
+        ],
+        [
+          "0x1.0000000000000p+1002",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "points": [
+        [
+          "0x1.0000000000000p+999",
+          "0x1.0000000000000p+999"
+        ],
+        [
+          "0x1.0000000000000p+1001",
+          "0x1.0000000000000p+1001"
+        ],
+        [
+          "0x1.0000000000000p+1000",
+          "0x1.0000000000000p+1001"
+        ],
+        [
+          "0x1.4000000000000p+1002",
+          "0x1.0000000000000p+1000"
+        ],
+        [
+          "-0x1.0000000000000p+1000",
+          "0x1.0000000000000p+1000"
+        ],
+        [
+          "0x1.0000000000000p+1002",
+          "0x1.0000000000000p+1000"
+        ],
+        [
+          "0x1.0000000000000p+999",
+          "0x1.8000000000000p+1001"
+        ]
+      ],
+      "valid": true,
+      "validity_reason": null,
+      "postgis_intersects": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "exact_intersects": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "dataset_sha256": "cc394aa674b454f2f19fe7bfbeeeee8ee86934404848d426089bd9f23893cae9",
+      "cause": "Original binary64 coordinates; pinned rounded PostGIS arithmetic takes precedence over exact topology."
+    },
+    {
+      "name": "cancellation-sign-1",
+      "ring": [
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p+52",
+          "0x1.ffffffffffffep+51"
+        ],
+        [
+          "0x0.0p+0",
+          "0x1.0000000000000p+52"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "points": [
+        [
+          "0x1.ffffffffffffep+51",
+          "0x1.ffffffffffffcp+51"
+        ],
+        [
+          "0x1.ffffffffffffep+51",
+          "0x1.ffffffffffffep+51"
+        ],
+        [
+          "0x0.0p+0",
+          "0x1.0000000000000p+52"
+        ],
+        [
+          "-0x1.0000000000000p+0",
+          "0x1.0000000000000p+52"
+        ]
+      ],
+      "valid": true,
+      "validity_reason": null,
+      "postgis_intersects": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "exact_intersects": [
+        false,
+        true,
+        true,
+        false
+      ],
+      "dataset_sha256": "f006c66525a156249cfee31cbacb199158b6914ee72603ddbebedf09d146f5f8",
+      "cause": "Original binary64 coordinates; pinned rounded PostGIS arithmetic takes precedence over exact topology."
+    },
+    {
+      "name": "cancellation-sign--1",
+      "ring": [
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "-0x1.0000000000000p+52",
+          "0x1.ffffffffffffep+51"
+        ],
+        [
+          "0x0.0p+0",
+          "0x1.0000000000000p+52"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "points": [
+        [
+          "-0x1.ffffffffffffep+51",
+          "0x1.ffffffffffffcp+51"
+        ],
+        [
+          "-0x1.ffffffffffffep+51",
+          "0x1.ffffffffffffep+51"
+        ],
+        [
+          "0x0.0p+0",
+          "0x1.0000000000000p+52"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+52"
+        ]
+      ],
+      "valid": true,
+      "validity_reason": null,
+      "postgis_intersects": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "exact_intersects": [
+        false,
+        true,
+        true,
+        false
+      ],
+      "dataset_sha256": "91ada3e571989242c1e368cd1d7f229b7dffb4637b4ea2b3d262c9a52d869236",
+      "cause": "Original binary64 coordinates; pinned rounded PostGIS arithmetic takes precedence over exact topology."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+parent = "none"
+class = "novel"
+expect = "reference"
+family = "bbox"
+nearest = "Q3"
+why = "coordinate-range filter via ST_X/ST_Y comparisons (no spatial predicate) grouped by month"
+
+[admission]
+outcome = "admit"
+
+[compare]
+oracle = "sedonadb,duckdb"
+order = "ordered"
+ties = "none"
+values = "float"

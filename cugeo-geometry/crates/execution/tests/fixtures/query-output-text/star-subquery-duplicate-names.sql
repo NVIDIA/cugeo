@@ -1,0 +1,1 @@
+SELECT * FROM (SELECT a, a FROM t) q ORDER BY 1

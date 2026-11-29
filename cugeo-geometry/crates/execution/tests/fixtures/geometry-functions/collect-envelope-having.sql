@@ -1,0 +1,1 @@
+SELECT id % 4 AS k, ST_XMin(ST_Envelope(ST_Collect(ST_GeomFromWKB(geom)))) AS x0, ST_Envelope(ST_Collect(ST_GeomFromWKB(geom))) AS g FROM flat GROUP BY id % 4 HAVING ST_YMax(ST_Envelope(ST_Collect(ST_GeomFromWKB(geom)))) < 40 ORDER BY k

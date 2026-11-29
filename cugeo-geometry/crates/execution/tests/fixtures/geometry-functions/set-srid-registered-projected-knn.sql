@@ -1,0 +1,1 @@
+SELECT a.id AS a, b.id AS b, ST_Distance(ST_SetSRID(a.g, 3857), ST_SetSRID(b.r, 3857)) AS d FROM (SELECT id, g, r FROM labeled) a JOIN (SELECT id, g, r FROM labeled) b ON ST_KNN(ST_SetSRID(a.g, 3857), ST_SetSRID(b.r, 3857), 2, FALSE) WHERE a.id = 19

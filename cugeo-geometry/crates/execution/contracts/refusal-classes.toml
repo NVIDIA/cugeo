@@ -1,0 +1,322 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+# The refusal classes of a cuGeo failure, the SQL frontend codes that refuse
+# and the planner layer's refusal reasons: the authority the failure record's
+# classes and SQLSTATEs are generated from. The SDK and cugeo-geometry-cudf status tables
+# (backends/cuda/contracts/status-classes.toml,
+# backends/cudf/contracts/status-classes.toml) name these classes.
+#
+# tools/abi_mirrors.py renders this table into `RefusalClass::as_str`,
+# `RefusalClass::sqlstate`, `RefusalClass::of_sql_code`,
+# one `RefusalClass::<NAME>_REFUSAL` per planner refusal reason and
+# `RefusalClass::of_native_status`
+# (crates/execution/src/file_query/refusal_classes.rs), SQL-free common
+# binder, builder and scalar-policy mappings and class metadata in src/failure/refusal_classes.rs, the fragment
+# runtime's classes of the reasons it raises and the SQL binder codes, in the
+# build of each crate that includes them. A `SqlCode` variant without a row, or a row that names no
+# variant, does not compile. The tests compare the renderings with expectations
+# written by hand (crates/execution/src/file_query/refusal_class_tests.rs):
+# a changed row or an added code changes them too.
+#
+# [class.<name>]: a refusal class, by its record name; the Rust variant is its
+#   CamelCase. `sqlstate` is the SQLSTATE of a refusal of the class that no SQL
+#   code or native status determines; for a resource limit
+#   `exhausted_sqlstate` replaces it when a resource status a smaller unit of
+#   work may fit was reported.
+# [sql_code.<SqlCode>]: one row per `SqlCode` of crates/sql. `refusal`
+#   is the coarse class without a deciding common cause, absent for a
+#   nonrefusal error. Absence alone does not prove invalid SQL. `sqlstate` is the SQLSTATE every
+#   diagnostic of the code raises (`SqlCode::sqlstate`, tested against this
+#   column), absent where its diagnostics span SQLSTATEs.
+# [common_code.<origin>.<Code>]: every binder, builder or plan-owned scalar code.
+#   `refusal` is absent for Error, which does not prove reference invalidity.
+#   `sqlstate` is code-owned only; a refusal otherwise uses its class's state.
+#   Builder tuple variants require a structured `payload` key (input or limit).
+#   Binder payload is detail; its subject and optional Source stay typed.
+#   Scalar payloads retain mode, reason, deciding index, ordered canonical types and
+#   the original Decimal construction cause when present.
+#   Non-builder `sql_code` is the exact SQL frontend conversion, shared by the
+#   SQL-owned Rust mapper and the JSON reader data.
+# [planner_refusal.<name>]: one row per reason the planner layer refuses a
+#   query for, rendered as `RefusalClass::<NAME>_REFUSAL`, which the site that
+#   raises it uses. `code` is the CamelCase reason code the refusal's message
+#   starts with; `subject = true` when the refusing subject follows it in
+#   braces (`NotExecutable{<subject>}: <reason>`). `refusal` is its class.
+#   `fragment = true` when the fragment runtime (`cugeo/geometry/fragment.h`) raises
+#   the reason too; it is also rendered as `fragment::RefusalClass::<NAME>_REFUSAL`
+#   (crates/execution/src/fragment/refusal_classes.rs).
+#   `doc` completes "The refusal class of" in the constant's doc comment and
+#   names the code in backticks. Codes are distinct.
+
+# The query's meaning is outside what cuGeo supports. Feature not supported.
+[class.unsupported_meaning]
+sqlstate = "0A000"
+
+# The meaning is supported but no implementation can run it here.
+[class.missing_capability]
+sqlstate = "0A000"
+
+# A configured limit (program limit exceeded) or exhausted resources
+# (insufficient resources).
+[class.resource_limit]
+sqlstate = "54000"
+exhausted_sqlstate = "53000"
+
+[sql_code.Syntax]
+[sql_code.Unsupported]
+refusal = "unsupported_meaning"
+
+[sql_code.UnadmittedType]
+refusal = "missing_capability"
+
+[sql_code.UnadmittedForm]
+refusal = "missing_capability"
+
+[sql_code.MissingDeclaration]
+[sql_code.InvalidName]
+[sql_code.AmbiguousName]
+# Spans SQLSTATEs such as 42883 and 42804.
+[sql_code.TypeMismatch]
+[sql_code.InvalidAggregate]
+[sql_code.Namespace]
+
+[sql_code.LimitExceeded]
+refusal = "resource_limit"
+
+[sql_code.NumericValueOutOfRange]
+sqlstate = "22003"
+
+[sql_code.DivisionByZero]
+sqlstate = "22012"
+
+[sql_code.DatetimeValueOutOfRange]
+sqlstate = "22008"
+
+[sql_code.InvalidTimeZoneDisplacementValue]
+sqlstate = "22009"
+
+# Constant text its type's input function rejects as invalid syntax.
+[sql_code.InvalidTextRepresentation]
+sqlstate = "22P02"
+
+[sql_code.InvalidBufferStyle]
+sqlstate = "XX000"
+
+[sql_code.InvalidMakeValidParameters]
+sqlstate = "XX000"
+
+[sql_code.NonFiniteDistance]
+sqlstate = "XX000"
+
+[sql_code.Binder]
+
+[sql_code.UnadmittedFunction]
+refusal = "missing_capability"
+
+[sql_code.AmbiguousFunction]
+sqlstate = "42725"
+
+[sql_code.UndefinedFunction]
+sqlstate = "42883"
+
+[planner_refusal.select]
+code = "NotExecutable"
+subject = true
+fragment = true
+refusal = "missing_capability"
+doc = "Select's refusal (`NotExecutable`) of a plan no stage program executes"
+
+[planner_refusal.lowering_limit]
+code = "LimitExceeded"
+refusal = "resource_limit"
+doc = "a physical lowering (`LimitExceeded`) that exceeds a configured physical planning limit"
+
+[planner_refusal.lowering_contract]
+code = "ContractDerivation"
+refusal = "missing_capability"
+# Internal contract-derivation failures have no refusal class. The producer's
+# PlanningFailureKind distinguishes them from missing implementations, even
+# when both sites use the same ContractErrorCode.
+doc = """a physical lowering (`ContractDerivation`) with no implementation for an operation over
+the argument types; planner defects are errors with no refusal class"""
+
+[planner_refusal.driver]
+code = "CapabilityGap"
+refusal = "missing_capability"
+doc = """the runtime's refusal (`CapabilityGap`), in Rust rather than through a native status, of
+an input or route it has no native execution route for"""
+
+[planner_refusal.source_format]
+code = "UnsupportedFormat"
+refusal = "missing_capability"
+doc = "a local file source of a format cuGeo has no reader for (`UnsupportedFormat`)"
+
+[planner_refusal.source_option]
+code = "UnsupportedOption"
+refusal = "missing_capability"
+doc = "a local file source with a reader option no reader accepts (`UnsupportedOption`)"
+
+[planner_refusal.result_encoding]
+code = "ResultEncoding"
+subject = true
+refusal = "missing_capability"
+doc = """a RESULT geometry field (`ResultEncoding`) whose facts admit several geometry types, or
+a CRS, that the asked result geometry encoding does not carry"""
+
+[planner_refusal.result_encoding_meaning]
+code = "PerValueCrs"
+subject = true
+refusal = "unsupported_meaning"
+doc = """a RESULT geometry field (`PerValueCrs`) whose per-value CRS the asked result
+geometry encoding has no meaning for"""
+
+[planner_refusal.geoparquet_write_crs]
+code = "UnsupportedCrs"
+refusal = "missing_capability"
+doc = """a GeoParquet write (`UnsupportedCrs`) whose source geometry column declares a crs that is
+neither omitted, null nor a PROJJSON object, which the writer does not carry"""
+
+# GeoParquet 1.1 has no M axis: its geometry types and WKB encoding admit X, Y
+# and Z only, so no writer of the format can carry the ordinates. The request
+# asks for a meaning the output format does not have, not for an
+# implementation cuGeo lacks.
+[planner_refusal.geoparquet_write_measured]
+code = "MeasuredAxes"
+refusal = "unsupported_meaning"
+doc = """a GeoParquet write (`MeasuredAxes`) whose source geometry column declares M ordinates,
+which GeoParquet 1.1 has no meaning for"""
+
+# GeoParquet 1.1 states spherical edges; the writer carries planar edges only.
+[planner_refusal.geoparquet_write_edges]
+code = "NonPlanarEdges"
+refusal = "missing_capability"
+doc = """a GeoParquet write (`NonPlanarEdges`) whose source geometry column declares edges other
+than planar, which the writer does not carry"""
+
+[common_code.binder.InvalidWire]
+sql_code = "Binder"
+
+[common_code.binder.UnsupportedVersion]
+sql_code = "Binder"
+
+[common_code.binder.LimitExceeded]
+sql_code = "LimitExceeded"
+refusal = "resource_limit"
+
+[common_code.binder.NumericValueOutOfRange]
+sql_code = "NumericValueOutOfRange"
+sqlstate = "22003"
+
+[common_code.binder.DivisionByZero]
+sql_code = "DivisionByZero"
+sqlstate = "22012"
+
+[common_code.binder.InvalidBufferStyle]
+sql_code = "InvalidBufferStyle"
+sqlstate = "XX000"
+
+[common_code.binder.InvalidMakeValidParameters]
+sql_code = "InvalidMakeValidParameters"
+sqlstate = "XX000"
+
+[common_code.binder.NonFiniteDistance]
+sql_code = "NonFiniteDistance"
+sqlstate = "XX000"
+
+[common_code.binder.DuplicateId]
+sql_code = "Binder"
+
+[common_code.binder.DanglingReference]
+sql_code = "Binder"
+
+[common_code.binder.Cycle]
+sql_code = "Binder"
+
+[common_code.binder.InvalidScope]
+sql_code = "Binder"
+
+[common_code.binder.TypeMismatch]
+sql_code = "Binder"
+
+[common_code.binder.UnsupportedOperation]
+sql_code = "Binder"
+refusal = "missing_capability"
+
+[common_code.binder.UnsupportedProfile]
+sql_code = "Binder"
+refusal = "missing_capability"
+
+[common_code.binder.OperationOutsideProfile]
+sql_code = "Unsupported"
+refusal = "unsupported_meaning"
+
+[common_code.binder.UnsupportedSemanticProperty]
+sql_code = "Unsupported"
+refusal = "missing_capability"
+
+[common_code.binder.UnsupportedConstruct]
+sql_code = "Binder"
+refusal = "missing_capability"
+
+[common_code.binder.UnsupportedPairingPolicy]
+sql_code = "Binder"
+refusal = "missing_capability"
+
+[common_code.binder.InvalidProperty]
+sql_code = "Binder"
+
+[common_code.binder.InvalidResult]
+sql_code = "Binder"
+
+[common_code.binder.InvalidAggregate]
+sql_code = "Binder"
+
+[common_code.binder.MissingDeclaration]
+sql_code = "MissingDeclaration"
+
+[common_code.binder.CachedPlanMismatch]
+sql_code = "Binder"
+
+[common_code.binder.DiagnosticsTruncated]
+sql_code = "Binder"
+
+[common_code.builder.ForeignHandle]
+
+[common_code.builder.MissingInput]
+payload = "input"
+
+[common_code.builder.AmbiguousInput]
+payload = "input"
+
+[common_code.builder.MissingField]
+
+[common_code.builder.AmbiguousField]
+
+[common_code.builder.NotRead]
+
+[common_code.builder.LimitExceeded]
+refusal = "resource_limit"
+payload = "limit"
+
+[common_code.decimal.MalformedParts]
+sql_code = "Unsupported"
+[common_code.decimal.PrecisionOrScaleOutOfBounds]
+sql_code = "Unsupported"
+refusal = "unsupported_meaning"
+[common_code.decimal.ResourceLimit]
+sql_code = "LimitExceeded"
+refusal = "resource_limit"
+[common_code.coercion.UnadmittedType]
+sql_code = "UnadmittedType"
+refusal = "missing_capability"
+[common_code.coercion.TypeMismatch]
+sql_code = "TypeMismatch"
+[common_code.coercion.Unsupported]
+sql_code = "Unsupported"
+refusal = "unsupported_meaning"
+[common_code.coercion.ContractViolation]
+sql_code = "TypeMismatch"
+[common_code.coercion.ResourceLimit]
+sql_code = "LimitExceeded"
+refusal = "resource_limit"

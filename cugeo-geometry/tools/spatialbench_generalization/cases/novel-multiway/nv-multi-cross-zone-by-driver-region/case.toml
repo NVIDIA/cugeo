@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+parent = "none"
+class = "novel"
+expect = "reference"
+family = "multiway"
+nearest = "Q11"
+why = "Q11 cross-zone pattern with an extra equi-join and GROUP BY"
+
+[admission]
+outcome = "admit"
+
+[compare]
+oracle = "sedonadb,duckdb"
+order = "ordered"
+ties = "none"
+values = "float"

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "kind": "spatialbench-q10-local-files",
+  "sql": "-- Q10: Zone statistics for trips starting within each zone\nSELECT\n   z.z_zonekey, z.z_name AS pickup_zone, AVG(t.t_dropofftime - t.t_pickuptime) AS avg_duration,\n   AVG(t.t_distance) AS avg_distance, COUNT(t.t_tripkey) AS num_trips\nFROM zone z LEFT JOIN trip t ON ST_Within(ST_GeomFromWKB(t.t_pickuploc), ST_GeomFromWKB(z.z_boundary))\nGROUP BY z.z_zonekey, z.z_name\nORDER BY avg_duration DESC NULLS LAST, z.z_zonekey ASC\nLIMIT 100 -- Return only the top 100 zones by average trip duration (bounded result set)\n",
+  "tables": {
+    "trip": {
+      "path": "trip.parquet",
+      "format": "parquet",
+      "geometry_encoding": {
+        "t_pickuploc": "WKB"
+      },
+      "projected_columns": [
+        "t_tripkey",
+        "t_pickuploc",
+        "t_pickuptime",
+        "t_dropofftime",
+        "t_distance"
+      ]
+    },
+    "zone": {
+      "path": "zone.parquet",
+      "format": "parquet",
+      "geometry_encoding": {
+        "z_boundary": "WKB"
+      },
+      "projected_columns": [
+        "z_zonekey",
+        "z_name",
+        "z_boundary"
+      ]
+    }
+  },
+  "expected": {
+    "path": "q10-expected.json",
+    "row_count": 7,
+    "order_by": [
+      "avg_duration DESC NULLS LAST",
+      "z_zonekey ASC NULLS LAST"
+    ],
+    "comparison": "exact PostgreSQL result plus spatialbench_comparison rational normalization"
+  }
+}

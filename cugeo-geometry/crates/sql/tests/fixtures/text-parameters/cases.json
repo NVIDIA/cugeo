@@ -1,0 +1,58 @@
+[
+ {
+  "sql": "SELECT $1 || 'x'",
+  "parameter_types": [
+   "text"
+  ],
+  "result_types": [
+   "text"
+  ]
+ },
+ {
+  "sql": "SELECT 'x' || $1",
+  "parameter_types": [
+   "text"
+  ],
+  "result_types": [
+   "text"
+  ]
+ },
+ {
+  "sql": "SELECT $1 || $2",
+  "parameter_types": [
+   "text",
+   "text"
+  ],
+  "result_types": [
+   "text"
+  ]
+ },
+ {
+  "sql": "SELECT $1 || label FROM points",
+  "parameter_types": [
+   "text"
+  ],
+  "result_types": [
+   "text"
+  ]
+ },
+ {
+  "sql": "SELECT replace($1, 'a', 'b')",
+  "parameter_types": [
+   "text"
+  ],
+  "result_types": [
+   "text"
+  ]
+ },
+ {
+  "sql": "SELECT replace(label, $1, $2) FROM points",
+  "parameter_types": [
+   "text",
+   "text"
+  ],
+  "result_types": [
+   "text"
+  ]
+ }
+]

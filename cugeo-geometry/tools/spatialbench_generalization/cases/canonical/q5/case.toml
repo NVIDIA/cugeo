@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+parent = "Q5"
+class = "canonical"
+expect = "reference"
+why = "canonical SpatialBench Q5 (timing and correctness anchor for its variants)"
+
+[admission]
+outcome = "admit"
+tier0 = true
+
+[compare]
+oracle = "duckdb,sedonadb"
+order = "ordered"
+ties = "final-row"
+values = "float"

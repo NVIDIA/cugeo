@@ -1,0 +1,108 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+# The class of every cugeo_geometry_cuda_status of cugeo_geometry_cuda/api.h: the authority each
+# consumer's classification is generated from. A caller classifies by status,
+# never by diagnostic text.
+#
+# The builds render this table, with the parse of api.h, into cudf-interop's
+# `failure` and `classify` (tools/abi_mirrors.py); the rendering fails the build
+# when an enumerator of the status enum has no row or a row names no enumerator
+# or no class. The tests compare the renderings with expectations written by hand
+# (backends/cudf-interop/tests/failure_test.cpp,
+# backends/velox/examples/refusal_contract.cpp): a changed row or an
+# added status changes them too.
+#
+# [classes.<name>]: a class, in the order consumers number them, with its
+#   meaning. `refusal` names the refusal class (unsupported meaning, missing
+#   capability or resource limit) the class is; a class without one is not a
+#   refusal.
+# [status.<CUGEO_GEOMETRY_CUDA_*>]: one row per enumerator, with its `class`. The class of
+#   CUGEO_GEOMETRY_CUDA_SUCCESS applies when a caller raises a success as a failure.
+# [unknown]: the class of a value the enum does not define.
+
+[classes.unsupported_meaning]
+refusal = "unsupported_meaning"
+doc = """\
+The plan, declarations or data contradict each other. No status has this \
+class; a consumer raises it for facts it observes beside a status."""
+
+[classes.missing_capability]
+refusal = "missing_capability"
+doc = "Valid meaning this SDK build does not execute."
+
+[classes.resource_limit]
+refusal = "resource_limit"
+doc = "A context budget, page capacity or host or device memory is exhausted; a smaller unit of work may fit."
+
+[classes.invalid_input]
+doc = """\
+The SDK rejected a descriptor or input bytes. The caller knows which: \
+malformed geometry it decoded is the data's, a descriptor it built is its own defect."""
+
+[classes.evaluation_error]
+doc = "The data has no result under the profile, as PostGIS raises an error (a CRS mismatch, a negative radius, a non-finite buffer distance, a row a geometry engine fails to evaluate)."
+
+[classes.cancelled]
+doc = "The work was cancelled."
+
+[classes.device_failure]
+doc = "A CUDA driver or device failure other than memory exhaustion."
+
+[classes.internal]
+doc = """\
+A broken invariant: a handle of another context, a stale resource, a job read \
+before it is ready, a success raised as a failure, or a status the enum does not define."""
+
+[status.CUGEO_GEOMETRY_CUDA_SUCCESS]
+class = "internal"
+
+[status.CUGEO_GEOMETRY_CUDA_BAD_DESCRIPTOR]
+class = "invalid_input"
+
+# A configured bound, a refused host allocator request, or device memory the
+# CUDA runtime or driver cannot supply.
+[status.CUGEO_GEOMETRY_CUDA_CAPACITY]
+class = "resource_limit"
+
+[status.CUGEO_GEOMETRY_CUDA_DEVICE_ERROR]
+class = "device_failure"
+
+[status.CUGEO_GEOMETRY_CUDA_UNSUPPORTED]
+class = "missing_capability"
+
+[status.CUGEO_GEOMETRY_CUDA_STALE_RESOURCE]
+class = "internal"
+
+[status.CUGEO_GEOMETRY_CUDA_CANCELLED]
+class = "cancelled"
+
+[status.CUGEO_GEOMETRY_CUDA_UNSUPPORTED_IMPLEMENTATION]
+class = "missing_capability"
+
+[status.CUGEO_GEOMETRY_CUDA_WRONG_OWNER]
+class = "internal"
+
+[status.CUGEO_GEOMETRY_CUDA_HOST_ALLOCATION_FAILED]
+class = "resource_limit"
+
+[status.CUGEO_GEOMETRY_CUDA_NOT_READY]
+class = "internal"
+
+[status.CUGEO_GEOMETRY_CUDA_CRS_MISMATCH]
+class = "evaluation_error"
+
+[status.CUGEO_GEOMETRY_CUDA_NEGATIVE_RADIUS]
+class = "evaluation_error"
+
+[status.CUGEO_GEOMETRY_CUDA_NON_FINITE_DISTANCE]
+class = "evaluation_error"
+
+[status.CUGEO_GEOMETRY_CUDA_DISTANCE_EVALUATION_FAILED]
+class = "evaluation_error"
+
+[status.CUGEO_GEOMETRY_CUDA_GEOMETRY_EVALUATION_FAILED]
+class = "evaluation_error"
+
+[unknown]
+class = "internal"

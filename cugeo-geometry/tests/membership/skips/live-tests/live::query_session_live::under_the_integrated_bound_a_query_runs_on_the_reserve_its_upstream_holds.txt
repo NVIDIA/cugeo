@@ -1,0 +1,1 @@
+prints SKIP when the GPU has less than 16 GiB free, which the process pool's reserve, a caller pool's 8 GiB reserve and the decoded SF1 zones take; a query running past a 1 GiB integrated bound on the reserve its upstream holds is then unchecked

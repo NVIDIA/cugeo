@@ -1,0 +1,77 @@
+{
+ "capture_sha256": "44f88d3fae80f7b1f38cb932646e0c6e0b3aa3c06907e37866029a2500c33233",
+ "cases": [
+  {
+   "geometry": true,
+   "name": "publish",
+   "ordered": false,
+   "streams": false
+  },
+  {
+   "geometry": true,
+   "name": "filtered",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "geometry": true,
+   "name": "ordered",
+   "ordered": true,
+   "streams": false
+  },
+  {
+   "geometry": true,
+   "name": "probed",
+   "ordered": false,
+   "streams": false
+  },
+  {
+   "geometry": false,
+   "name": "functions",
+   "ordered": false,
+   "streams": false
+  },
+  {
+   "geometry": false,
+   "name": "member-order",
+   "ordered": true,
+   "streams": false
+  }
+ ],
+ "generator": "not in the repository: tools/wkb_empty_members_file_fixture.py; removed with the live PostGIS reference",
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\"",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "filtered-iso.tsv": "d51918cf86d1c1e99cfd56d3aedcc0b2a50fbce91b3c8dd4dd12f9a1d7985c20",
+  "filtered.sql": "07fb129f6bfc047146edb382d00c82e342d5c89f0fe14d394a632169fc861758",
+  "filtered.tsv": "d6df4bf442f9574fa763590ebfdba35c6770806e0deafe8818a54bde3400eec3",
+  "functions.sql": "092677539a4dd28b507acb01785cb4ce5f1d2e84ff38b62a2623c0089394420f",
+  "functions.tsv": "728e01ec53068ef243a66c1b986b3faa7a4f3abf0002c13360aedffcfdb6dc42",
+  "member-order.sql": "43917b3d677f596951102cb8958836d0def93b81acd897de61816d4f2b247196",
+  "member-order.tsv": "028bd92717b188291e600c46015183dc33e33e2d0a3c6d436c7b04ed0494f282",
+  "members.csv": "0cc087fc88f058ee1d28c1b74e331baa9a22bc3c513b032875ee1c0b3f6d2cd0",
+  "members.parquet": "c6c62023fdfb34295a88bc9aea8e444f08995d84c622849b068c30ec6850d4a1",
+  "ordered-iso.tsv": "eac4908a2220857e8928c8b48892a463bd8de87ea68fb91e2e46140512dc13d9",
+  "ordered.sql": "2712ec5622ea18921c8ca2cbadfa6c69146d1c497543ff7b96818ccceffe3400",
+  "ordered.tsv": "021bd16f1c7192174facd19c6eb3666b0d2e973609b65aed9cab781c1ea14781",
+  "probed-iso.tsv": "7e310cbd909c334f2b2f81742f1c6fe9ed360453fd7240b9ea2369db7fd4e3ac",
+  "probed.sql": "7f4dd3c6541ce6bbd464c316fa46b1a91f415779a46554b988826ebd4877413b",
+  "probed.tsv": "08d9a9d5709c9f0c7b7f98b485f0a7d52ff74d817b9198e835eb84634cfa7881",
+  "probes.csv": "e0cc9804ab8de046eb99e5963feaa5610681844ef634a510e7c02261aad79756",
+  "probes.parquet": "535a26e00b766442eed60cf2097f2a25e09627ec62aec27cd4b4c3324c163e26",
+  "publish-iso.tsv": "30bece282671395a7d4e4dc1bdbb0999dea3a8194aeca4ec958510a29b493da7",
+  "publish.sql": "86f885bc1839828c12f724f3ac56d2f00284a5560b1441ceade1a0a0a0c44fbe",
+  "publish.tsv": "950031e6e04d65cafde2730878d6ac7ec4a9afb220071c94ff4363469110f00a",
+  "regions.csv": "779a6564d4d78142b5d4f458a4d1cda61b42510462bb7b3b9586007c76a1fae0",
+  "regions.parquet": "d8e57252fb4cd9a44ee94bd877496d793e74278bcc624f5a698c9c3ff01e502c"
+ }
+}

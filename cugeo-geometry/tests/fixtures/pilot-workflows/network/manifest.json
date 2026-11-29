@@ -1,0 +1,118 @@
+{
+ "capture_sha256": "30e06fbb321100b09dbc8640d3b03489b2bc998613f1ad41d0491274d070eebf",
+ "cases": [
+  {
+   "name": "default",
+   "rows": {
+    "admin_union": 1,
+    "buffered": 3,
+    "complete": 1,
+    "grouped": 1,
+    "raw_clip": 1,
+    "selected_clip": 1,
+    "source": 3,
+    "wrong_per_segment": 3,
+    "wrong_ungrouped": 1
+   },
+   "source": "network.parquet"
+  },
+  {
+   "name": "empty_network",
+   "rows": {
+    "admin_union": 1,
+    "buffered": 0,
+    "complete": 0,
+    "grouped": 0,
+    "raw_clip": 0,
+    "selected_clip": 0,
+    "source": 0,
+    "wrong_per_segment": 0,
+    "wrong_ungrouped": 1
+   },
+   "source": "network_empty.parquet"
+  },
+  {
+   "name": "null_empty",
+   "rows": {
+    "admin_union": 1,
+    "buffered": 2,
+    "complete": 0,
+    "grouped": 1,
+    "raw_clip": 1,
+    "selected_clip": 0,
+    "source": 2,
+    "wrong_per_segment": 0,
+    "wrong_ungrouped": 1
+   },
+   "source": "network_null_empty.parquet"
+  }
+ ],
+ "comparison": {
+  "geometry": "bounded finite XY ring/source checks offline; full source-expression WKB EXCEPT ALL live",
+  "rows": "unordered full-row occurrence bag; exact Int64 IDs and WKB between SQL forms"
+ },
+ "generator": "tools/pilot_network_file_fixture.py",
+ "input_sha256": {
+  "tests/fixtures/pilot-workflow-inputs/admin_boundary.parquet": "352deaf57f937925fb55a391ab41e01349e61a85770c6bbec2b9b158a3e659c8",
+  "tests/fixtures/pilot-workflow-inputs/inputs.json": "2c060ab168c981bd4fd525032d93ad885ee34904246dcc986a8aaa5f48c58313",
+  "tests/fixtures/pilot-workflow-inputs/network.parquet": "94bf8d53fd7e8c75af25321fe85545fd738ce54f4f076bac67168f1511c5a4eb"
+ },
+ "parameter_sha256": "62e76135c56b9ee40ab5857dd2a61d4bf8e3a5b80d0e59d7f3fd4d0d43b9eb83",
+ "parameters": {
+  "buffer_segments_per_quadrant": 8,
+  "network_radius": 25.0
+ },
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\" TOPOLOGY",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "rows_sha256": "4b28375e1b0fde966a879b323dd9f9c37e1b9e8fa64b13256eabfdd8b0138072",
+ "sha256": {
+  "complete.sql": "1cba5f40ba145f530e0f1bde959dc5bc496b76148856335e19faaaa2ded057aa",
+  "default-admin_union.parquet": "0f6eeccd7bf50d7dcb65c4542693e1c5dc374ff63d36c3d9e44956407073d127",
+  "default-buffered.parquet": "ed71ae4a3d047953aebcc3f81c60ea2de810c5ae2e7f96d338a6e7df9cd1eb5d",
+  "default-complete.parquet": "65d7449b20624ee8c28372efe49b602b1ef3227fb60eaf63bf5cf5d06bd8aed5",
+  "default-grouped.parquet": "88a02079288ef09fb41c76ddbb7e5b32fa51f35cf1f007bbcb6356a6aa867126",
+  "default-raw_clip.parquet": "6c72b2418be6cb1a70842dd3038e705be9d2532aeb02c758050ac67e6d961b6a",
+  "default-selected_clip.parquet": "65d7449b20624ee8c28372efe49b602b1ef3227fb60eaf63bf5cf5d06bd8aed5",
+  "default-source.parquet": "61bc2eb2e65469ab0c919d2163d56d7d8acc665519fad4a55c60bd1ca21ba16f",
+  "default-wrong_per_segment.parquet": "3ecc362417d47dc84f20e3b525ad7a4e084a6bff23f9e4cb16cd2b4b8cbf4218",
+  "default-wrong_ungrouped.parquet": "88a02079288ef09fb41c76ddbb7e5b32fa51f35cf1f007bbcb6356a6aa867126",
+  "empty_network-admin_union.parquet": "0f6eeccd7bf50d7dcb65c4542693e1c5dc374ff63d36c3d9e44956407073d127",
+  "empty_network-buffered.parquet": "adc37e243cb12beb6335715047638f171e7fe6a1ec9c9dad0e986ee648347220",
+  "empty_network-complete.parquet": "8f14b7bba633dde3a570d28f58a0d86708723221fe99a149952887374507bb7d",
+  "empty_network-grouped.parquet": "83bf5e47cc7c67d030fad1ececb0d09192224702f91b94e3ac370e0ea17fcde2",
+  "empty_network-raw_clip.parquet": "18fc40bf7e97377c6ca1de12f1a16d8b3b8597eb246fb73ff1715b3901660c53",
+  "empty_network-selected_clip.parquet": "8f14b7bba633dde3a570d28f58a0d86708723221fe99a149952887374507bb7d",
+  "empty_network-source.parquet": "8847043faa32de8d55e36611b23bb50daad4612772781e42ad459669123b80c5",
+  "empty_network-wrong_per_segment.parquet": "8fd6f9520375ac48e73090e9894a31992d3d17ea19f349a7d68dd240eac0bd11",
+  "empty_network-wrong_ungrouped.parquet": "c1e196e2265e012d06cc07694826ac29d25c5d7a3cf122bed2b9bfbd457671ba",
+  "network_empty.parquet": "8847043faa32de8d55e36611b23bb50daad4612772781e42ad459669123b80c5",
+  "network_null_empty.parquet": "1cd9a76233cbe04427c6f6d401aee920a9fd7bf8462f0cb17f5f8fe8be2aecae",
+  "null_empty-admin_union.parquet": "0f6eeccd7bf50d7dcb65c4542693e1c5dc374ff63d36c3d9e44956407073d127",
+  "null_empty-buffered.parquet": "a4d72a0daff6b357208155e76d1637c6268fe821c1f79e657a04fb6b7867e2c1",
+  "null_empty-complete.parquet": "8f14b7bba633dde3a570d28f58a0d86708723221fe99a149952887374507bb7d",
+  "null_empty-grouped.parquet": "e93dae7a9eae9c83a52ea81675a81895554ce2d4162c0b95f01c389bdc922c6b",
+  "null_empty-raw_clip.parquet": "26e48a1727fa607a6bab4d81306d7400c5b279b3242250e32fabdc9ff4ff9167",
+  "null_empty-selected_clip.parquet": "8f14b7bba633dde3a570d28f58a0d86708723221fe99a149952887374507bb7d",
+  "null_empty-source.parquet": "1cd9a76233cbe04427c6f6d401aee920a9fd7bf8462f0cb17f5f8fe8be2aecae",
+  "null_empty-wrong_per_segment.parquet": "8fd6f9520375ac48e73090e9894a31992d3d17ea19f349a7d68dd240eac0bd11",
+  "null_empty-wrong_ungrouped.parquet": "e93dae7a9eae9c83a52ea81675a81895554ce2d4162c0b95f01c389bdc922c6b",
+  "staged.sql": "5ec26a7b73f316531c46fe3dafc54889fea0deca9b73e9a425d2b064891a835a"
+ },
+ "space": {
+  "axes": [
+   "x",
+   "y"
+  ],
+  "srid": 0,
+  "units": "coordinate units"
+ }
+}

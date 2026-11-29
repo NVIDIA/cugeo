@@ -1,0 +1,5622 @@
+{
+  "schema_version": 1,
+  "manifest_type": "curaster-fixture-oracle-manifest",
+  "$schema": "https://curaster.local/schemas/fixture-oracle-manifest-v1.json",
+  "fixtures": [
+    {
+      "id": "read-sampling.08a8168e772755f0e2d20b556e91b2f1d74c92324210126e2fbe8b7ff56a7751",
+      "artifact": {
+        "path": "08a8168e772755f0e2d20b556e91b2f1d74c92324210126e2fbe8b7ff56a7751.tif",
+        "sha256": "08a8168e772755f0e2d20b556e91b2f1d74c92324210126e2fbe8b7ff56a7751"
+      },
+      "source": {
+        "id": "deterministic-rational-sampling-grid",
+        "file": {
+          "path": "../../../scripts/generate_read_sampling_reference.py",
+          "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_sampling_reference.py",
+          "revision": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic native-dtype samples; full inputs in reference.json."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-sampling",
+        "version": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/Affine",
+          "version": "1.4.4/3.8.4/3.0.1"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_read_sampling_reference.py"
+        ],
+        "options": {
+          "profile": "uncompressed_strips",
+          "cases": [
+            "nearest/fractional_odd/uint16",
+            "nearest/fractional_default/uint16",
+            "nearest/round_half/uint16",
+            "nearest/clip_left/uint16",
+            "nearest/clip_top/uint16",
+            "nearest/clip_right/uint16",
+            "nearest/clip_bottom/uint16",
+            "nearest/clip_all/uint16",
+            "nearest/boundless_partial/uint16",
+            "nearest/boundless_resize/uint16",
+            "nearest/boundless_default_zero/uint16",
+            "nearest/boundless_right_bottom/uint16",
+            "nearest/boundless_wholly_left/uint16",
+            "nearest/boundless_wholly_right/uint16",
+            "nearest/boundless_wholly_top/uint16",
+            "nearest/boundless_wholly_bottom/uint16",
+            "bilinear/fractional_up/uint16",
+            "bilinear/fractional_unit/uint16",
+            "bilinear/interior_origin/uint16",
+            "bilinear/clip_left/uint16",
+            "bilinear/clip_top/uint16",
+            "bilinear/clip_right/uint16",
+            "bilinear/clip_bottom/uint16",
+            "bilinear/physical_edges/uint16",
+            "bilinear/thin_roi/uint16",
+            "bilinear/single_row_decode_roi/uint16",
+            "bilinear/single_col_decode_roi/uint16",
+            "bilinear/zero_weight/uint16",
+            "empty/zero_width/uint16",
+            "empty/zero_height/uint16",
+            "empty/both_zero/uint16",
+            "empty/disjoint/uint16",
+            "empty/rounds_zero/uint16",
+            "empty/boundless_empty/uint16",
+            "integer_reduction/nearest/uint16",
+            "integer_reduction/bilinear/uint16"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_sampling_reference.py",
+            "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 7,
+        "height": 5,
+        "components": 3,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          7,
+          5
+        ],
+        "metadata": {
+          "nodata": null,
+          "selected_image": 0,
+          "selected_shape": [
+            5,
+            7
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL Warp and exact rational model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "case_ids": [
+            "nearest/fractional_odd/uint16",
+            "nearest/fractional_default/uint16",
+            "nearest/round_half/uint16",
+            "nearest/clip_left/uint16",
+            "nearest/clip_top/uint16",
+            "nearest/clip_right/uint16",
+            "nearest/clip_bottom/uint16",
+            "nearest/clip_all/uint16",
+            "nearest/boundless_partial/uint16",
+            "nearest/boundless_resize/uint16",
+            "nearest/boundless_default_zero/uint16",
+            "nearest/boundless_right_bottom/uint16",
+            "nearest/boundless_wholly_left/uint16",
+            "nearest/boundless_wholly_right/uint16",
+            "nearest/boundless_wholly_top/uint16",
+            "nearest/boundless_wholly_bottom/uint16",
+            "bilinear/fractional_up/uint16",
+            "bilinear/fractional_unit/uint16",
+            "bilinear/interior_origin/uint16",
+            "bilinear/clip_left/uint16",
+            "bilinear/clip_top/uint16",
+            "bilinear/clip_right/uint16",
+            "bilinear/clip_bottom/uint16",
+            "bilinear/physical_edges/uint16",
+            "bilinear/thin_roi/uint16",
+            "bilinear/single_row_decode_roi/uint16",
+            "bilinear/single_col_decode_roi/uint16",
+            "bilinear/zero_weight/uint16",
+            "empty/zero_width/uint16",
+            "empty/zero_height/uint16",
+            "empty/both_zero/uint16",
+            "empty/disjoint/uint16",
+            "empty/rounds_zero/uint16",
+            "empty/boundless_empty/uint16",
+            "integer_reduction/nearest/uint16",
+            "integer_reduction/bilinear/uint16"
+          ],
+          "validity": "alpha union for bilinear; per-band preservation for nearest"
+        },
+        "pixels": {
+          "path": "reference.json",
+          "sha256": "0089bbf150571339367af53acd91ec1947de6abcecb29d8de3057d938d6b7883"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-sampling.16a9658eb89b7089efcf1ba57ed05c478d715d9089f2aa766ccb01a32dcf178c",
+      "artifact": {
+        "path": "16a9658eb89b7089efcf1ba57ed05c478d715d9089f2aa766ccb01a32dcf178c.tif",
+        "sha256": "16a9658eb89b7089efcf1ba57ed05c478d715d9089f2aa766ccb01a32dcf178c"
+      },
+      "source": {
+        "id": "deterministic-rational-sampling-grid",
+        "file": {
+          "path": "../../../scripts/generate_read_sampling_reference.py",
+          "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_sampling_reference.py",
+          "revision": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic native-dtype samples; full inputs in reference.json."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-sampling",
+        "version": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/Affine",
+          "version": "1.4.4/3.8.4/3.0.1"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_read_sampling_reference.py"
+        ],
+        "options": {
+          "profile": "uncompressed_big_endian",
+          "cases": [
+            "profiles/uncompressed_big_endian/nearest/float32",
+            "profiles/uncompressed_big_endian/bilinear/float32"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_sampling_reference.py",
+            "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 7,
+        "height": 5,
+        "components": 3,
+        "dtype": "float32",
+        "sample_bits": 32,
+        "byte_order": "big",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          7,
+          5
+        ],
+        "metadata": {
+          "nodata": null,
+          "selected_image": 0,
+          "selected_shape": [
+            5,
+            7
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL Warp and exact rational model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "case_ids": [
+            "profiles/uncompressed_big_endian/nearest/float32",
+            "profiles/uncompressed_big_endian/bilinear/float32"
+          ],
+          "validity": "alpha union for bilinear; per-band preservation for nearest"
+        },
+        "pixels": {
+          "path": "reference.json",
+          "sha256": "0089bbf150571339367af53acd91ec1947de6abcecb29d8de3057d938d6b7883"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-sampling.1cd84060b8ee554e09a027492579c61ac65bdf2ce7429ee6a6528a3d6e8a09dd",
+      "artifact": {
+        "path": "1cd84060b8ee554e09a027492579c61ac65bdf2ce7429ee6a6528a3d6e8a09dd.tif",
+        "sha256": "1cd84060b8ee554e09a027492579c61ac65bdf2ce7429ee6a6528a3d6e8a09dd"
+      },
+      "source": {
+        "id": "deterministic-rational-sampling-grid",
+        "file": {
+          "path": "../../../scripts/generate_read_sampling_reference.py",
+          "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_sampling_reference.py",
+          "revision": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic native-dtype samples; full inputs in reference.json."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-sampling",
+        "version": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/Affine",
+          "version": "1.4.4/3.8.4/3.0.1"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_read_sampling_reference.py"
+        ],
+        "options": {
+          "profile": "uncompressed_strips",
+          "cases": [
+            "nodata/nearest/int32/False",
+            "nodata/nearest/int32/True",
+            "nodata/bilinear/int32/False"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_sampling_reference.py",
+            "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 7,
+        "height": 5,
+        "components": 3,
+        "dtype": "int32",
+        "sample_bits": 32,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          7,
+          5
+        ],
+        "metadata": {
+          "nodata": 0,
+          "selected_image": 0,
+          "selected_shape": [
+            5,
+            7
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL Warp and exact rational model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "case_ids": [
+            "nodata/nearest/int32/False",
+            "nodata/nearest/int32/True",
+            "nodata/bilinear/int32/False"
+          ],
+          "validity": "alpha union for bilinear; per-band preservation for nearest"
+        },
+        "pixels": {
+          "path": "reference.json",
+          "sha256": "0089bbf150571339367af53acd91ec1947de6abcecb29d8de3057d938d6b7883"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-sampling.211bd9351f97aedadce11dd8d4861508b0377d7ffdbb1b1825d53334a0faff83",
+      "artifact": {
+        "path": "211bd9351f97aedadce11dd8d4861508b0377d7ffdbb1b1825d53334a0faff83.tif",
+        "sha256": "211bd9351f97aedadce11dd8d4861508b0377d7ffdbb1b1825d53334a0faff83"
+      },
+      "source": {
+        "id": "deterministic-rational-sampling-grid",
+        "file": {
+          "path": "../../../scripts/generate_read_sampling_reference.py",
+          "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_sampling_reference.py",
+          "revision": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic native-dtype samples; full inputs in reference.json."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-sampling",
+        "version": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/Affine",
+          "version": "1.4.4/3.8.4/3.0.1"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_read_sampling_reference.py"
+        ],
+        "options": {
+          "profile": "lzw_separate_big",
+          "cases": [
+            "profiles/lzw_separate_big/nearest/float32",
+            "profiles/lzw_separate_big/bilinear/float32"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_sampling_reference.py",
+            "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "bigtiff",
+        "width": 7,
+        "height": 5,
+        "components": 3,
+        "dtype": "float32",
+        "sample_bits": 32,
+        "byte_order": "little",
+        "interleave": "band",
+        "organization": "strips",
+        "block": null,
+        "compression": "lzw",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          7,
+          5
+        ],
+        "metadata": {
+          "nodata": null,
+          "selected_image": 0,
+          "selected_shape": [
+            5,
+            7
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL Warp and exact rational model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "case_ids": [
+            "profiles/lzw_separate_big/nearest/float32",
+            "profiles/lzw_separate_big/bilinear/float32"
+          ],
+          "validity": "alpha union for bilinear; per-band preservation for nearest"
+        },
+        "pixels": {
+          "path": "reference.json",
+          "sha256": "0089bbf150571339367af53acd91ec1947de6abcecb29d8de3057d938d6b7883"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-sampling.212e39e8a7a45a5dd74a0033c8b51d220531cfe15b710ea71b0fdabeaf34e43d",
+      "artifact": {
+        "path": "212e39e8a7a45a5dd74a0033c8b51d220531cfe15b710ea71b0fdabeaf34e43d.tif",
+        "sha256": "212e39e8a7a45a5dd74a0033c8b51d220531cfe15b710ea71b0fdabeaf34e43d"
+      },
+      "source": {
+        "id": "deterministic-rational-sampling-grid",
+        "file": {
+          "path": "../../../scripts/generate_read_sampling_reference.py",
+          "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_sampling_reference.py",
+          "revision": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic native-dtype samples; full inputs in reference.json."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-sampling",
+        "version": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/Affine",
+          "version": "1.4.4/3.8.4/3.0.1"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_read_sampling_reference.py"
+        ],
+        "options": {
+          "profile": "lzw_separate_big",
+          "cases": [
+            "profiles/lzw_separate_big/nearest/int16",
+            "profiles/lzw_separate_big/bilinear/int16"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_sampling_reference.py",
+            "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "bigtiff",
+        "width": 7,
+        "height": 5,
+        "components": 3,
+        "dtype": "int16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "band",
+        "organization": "strips",
+        "block": null,
+        "compression": "lzw",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          7,
+          5
+        ],
+        "metadata": {
+          "nodata": null,
+          "selected_image": 0,
+          "selected_shape": [
+            5,
+            7
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL Warp and exact rational model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "case_ids": [
+            "profiles/lzw_separate_big/nearest/int16",
+            "profiles/lzw_separate_big/bilinear/int16"
+          ],
+          "validity": "alpha union for bilinear; per-band preservation for nearest"
+        },
+        "pixels": {
+          "path": "reference.json",
+          "sha256": "0089bbf150571339367af53acd91ec1947de6abcecb29d8de3057d938d6b7883"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-sampling.2d8e55660eb6470ca77e2e8c9aa645a9648078267804375e7e9b191341f03d30",
+      "artifact": {
+        "path": "2d8e55660eb6470ca77e2e8c9aa645a9648078267804375e7e9b191341f03d30.tif",
+        "sha256": "2d8e55660eb6470ca77e2e8c9aa645a9648078267804375e7e9b191341f03d30"
+      },
+      "source": {
+        "id": "deterministic-rational-sampling-grid",
+        "file": {
+          "path": "../../../scripts/generate_read_sampling_reference.py",
+          "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_sampling_reference.py",
+          "revision": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic native-dtype samples; full inputs in reference.json."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-sampling",
+        "version": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/Affine",
+          "version": "1.4.4/3.8.4/3.0.1"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_read_sampling_reference.py"
+        ],
+        "options": {
+          "profile": "uncompressed_strips",
+          "cases": [
+            "nearest/fractional_odd/uint8",
+            "nearest/fractional_default/uint8",
+            "nearest/round_half/uint8",
+            "nearest/clip_left/uint8",
+            "nearest/clip_top/uint8",
+            "nearest/clip_right/uint8",
+            "nearest/clip_bottom/uint8",
+            "nearest/clip_all/uint8",
+            "nearest/boundless_partial/uint8",
+            "nearest/boundless_resize/uint8",
+            "nearest/boundless_default_zero/uint8",
+            "nearest/boundless_right_bottom/uint8",
+            "nearest/boundless_wholly_left/uint8",
+            "nearest/boundless_wholly_right/uint8",
+            "nearest/boundless_wholly_top/uint8",
+            "nearest/boundless_wholly_bottom/uint8",
+            "bilinear/fractional_up/uint8",
+            "bilinear/fractional_unit/uint8",
+            "bilinear/interior_origin/uint8",
+            "bilinear/clip_left/uint8",
+            "bilinear/clip_top/uint8",
+            "bilinear/clip_right/uint8",
+            "bilinear/clip_bottom/uint8",
+            "bilinear/physical_edges/uint8",
+            "bilinear/thin_roi/uint8",
+            "bilinear/single_row_decode_roi/uint8",
+            "bilinear/single_col_decode_roi/uint8",
+            "bilinear/zero_weight/uint8",
+            "empty/zero_width/uint8",
+            "empty/zero_height/uint8",
+            "empty/both_zero/uint8",
+            "empty/disjoint/uint8",
+            "empty/rounds_zero/uint8",
+            "empty/boundless_empty/uint8",
+            "boundless_read_observation/3/3",
+            "boundless_read_observation/4/3",
+            "boundless_read_observation/5/3",
+            "boundless_read_observation/3/4",
+            "boundless_read_observation/4/4",
+            "boundless_read_observation/5/4",
+            "boundless_read_observation/3/5",
+            "boundless_read_observation/4/5",
+            "boundless_read_observation/5/5",
+            "boundless_read_observation/3/6",
+            "boundless_read_observation/4/6",
+            "boundless_read_observation/5/6",
+            "boundless_read_observation/3/7",
+            "boundless_read_observation/4/7",
+            "boundless_read_observation/5/7",
+            "integer_reduction/nearest/uint8",
+            "integer_reduction/bilinear/uint8"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_sampling_reference.py",
+            "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 7,
+        "height": 5,
+        "components": 3,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          7,
+          5
+        ],
+        "metadata": {
+          "nodata": null,
+          "selected_image": 0,
+          "selected_shape": [
+            5,
+            7
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL Warp and exact rational model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "case_ids": [
+            "nearest/fractional_odd/uint8",
+            "nearest/fractional_default/uint8",
+            "nearest/round_half/uint8",
+            "nearest/clip_left/uint8",
+            "nearest/clip_top/uint8",
+            "nearest/clip_right/uint8",
+            "nearest/clip_bottom/uint8",
+            "nearest/clip_all/uint8",
+            "nearest/boundless_partial/uint8",
+            "nearest/boundless_resize/uint8",
+            "nearest/boundless_default_zero/uint8",
+            "nearest/boundless_right_bottom/uint8",
+            "nearest/boundless_wholly_left/uint8",
+            "nearest/boundless_wholly_right/uint8",
+            "nearest/boundless_wholly_top/uint8",
+            "nearest/boundless_wholly_bottom/uint8",
+            "bilinear/fractional_up/uint8",
+            "bilinear/fractional_unit/uint8",
+            "bilinear/interior_origin/uint8",
+            "bilinear/clip_left/uint8",
+            "bilinear/clip_top/uint8",
+            "bilinear/clip_right/uint8",
+            "bilinear/clip_bottom/uint8",
+            "bilinear/physical_edges/uint8",
+            "bilinear/thin_roi/uint8",
+            "bilinear/single_row_decode_roi/uint8",
+            "bilinear/single_col_decode_roi/uint8",
+            "bilinear/zero_weight/uint8",
+            "empty/zero_width/uint8",
+            "empty/zero_height/uint8",
+            "empty/both_zero/uint8",
+            "empty/disjoint/uint8",
+            "empty/rounds_zero/uint8",
+            "empty/boundless_empty/uint8",
+            "boundless_read_observation/3/3",
+            "boundless_read_observation/4/3",
+            "boundless_read_observation/5/3",
+            "boundless_read_observation/3/4",
+            "boundless_read_observation/4/4",
+            "boundless_read_observation/5/4",
+            "boundless_read_observation/3/5",
+            "boundless_read_observation/4/5",
+            "boundless_read_observation/5/5",
+            "boundless_read_observation/3/6",
+            "boundless_read_observation/4/6",
+            "boundless_read_observation/5/6",
+            "boundless_read_observation/3/7",
+            "boundless_read_observation/4/7",
+            "boundless_read_observation/5/7",
+            "integer_reduction/nearest/uint8",
+            "integer_reduction/bilinear/uint8"
+          ],
+          "validity": "alpha union for bilinear; per-band preservation for nearest"
+        },
+        "pixels": {
+          "path": "reference.json",
+          "sha256": "0089bbf150571339367af53acd91ec1947de6abcecb29d8de3057d938d6b7883"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-sampling.39049b66c93630cdbff54c7c0edf1694924f8ee038cd623b032c2293de89671d",
+      "artifact": {
+        "path": "39049b66c93630cdbff54c7c0edf1694924f8ee038cd623b032c2293de89671d.tif",
+        "sha256": "39049b66c93630cdbff54c7c0edf1694924f8ee038cd623b032c2293de89671d"
+      },
+      "source": {
+        "id": "deterministic-rational-sampling-grid",
+        "file": {
+          "path": "../../../scripts/generate_read_sampling_reference.py",
+          "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_sampling_reference.py",
+          "revision": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic native-dtype samples; full inputs in reference.json."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-sampling",
+        "version": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/Affine",
+          "version": "1.4.4/3.8.4/3.0.1"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_read_sampling_reference.py"
+        ],
+        "options": {
+          "profile": "uncompressed_strips",
+          "cases": [
+            "nearest/fractional_odd/int16",
+            "nearest/fractional_default/int16",
+            "nearest/round_half/int16",
+            "nearest/clip_left/int16",
+            "nearest/clip_top/int16",
+            "nearest/clip_right/int16",
+            "nearest/clip_bottom/int16",
+            "nearest/clip_all/int16",
+            "nearest/boundless_partial/int16",
+            "nearest/boundless_resize/int16",
+            "nearest/boundless_default_zero/int16",
+            "nearest/boundless_right_bottom/int16",
+            "nearest/boundless_wholly_left/int16",
+            "nearest/boundless_wholly_right/int16",
+            "nearest/boundless_wholly_top/int16",
+            "nearest/boundless_wholly_bottom/int16",
+            "bilinear/fractional_up/int16",
+            "bilinear/fractional_unit/int16",
+            "bilinear/interior_origin/int16",
+            "bilinear/clip_left/int16",
+            "bilinear/clip_top/int16",
+            "bilinear/clip_right/int16",
+            "bilinear/clip_bottom/int16",
+            "bilinear/physical_edges/int16",
+            "bilinear/thin_roi/int16",
+            "bilinear/single_row_decode_roi/int16",
+            "bilinear/single_col_decode_roi/int16",
+            "bilinear/zero_weight/int16",
+            "empty/zero_width/int16",
+            "empty/zero_height/int16",
+            "empty/both_zero/int16",
+            "empty/disjoint/int16",
+            "empty/rounds_zero/int16",
+            "empty/boundless_empty/int16",
+            "integer_reduction/nearest/int16",
+            "integer_reduction/bilinear/int16"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_sampling_reference.py",
+            "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 7,
+        "height": 5,
+        "components": 3,
+        "dtype": "int16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          7,
+          5
+        ],
+        "metadata": {
+          "nodata": null,
+          "selected_image": 0,
+          "selected_shape": [
+            5,
+            7
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL Warp and exact rational model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "case_ids": [
+            "nearest/fractional_odd/int16",
+            "nearest/fractional_default/int16",
+            "nearest/round_half/int16",
+            "nearest/clip_left/int16",
+            "nearest/clip_top/int16",
+            "nearest/clip_right/int16",
+            "nearest/clip_bottom/int16",
+            "nearest/clip_all/int16",
+            "nearest/boundless_partial/int16",
+            "nearest/boundless_resize/int16",
+            "nearest/boundless_default_zero/int16",
+            "nearest/boundless_right_bottom/int16",
+            "nearest/boundless_wholly_left/int16",
+            "nearest/boundless_wholly_right/int16",
+            "nearest/boundless_wholly_top/int16",
+            "nearest/boundless_wholly_bottom/int16",
+            "bilinear/fractional_up/int16",
+            "bilinear/fractional_unit/int16",
+            "bilinear/interior_origin/int16",
+            "bilinear/clip_left/int16",
+            "bilinear/clip_top/int16",
+            "bilinear/clip_right/int16",
+            "bilinear/clip_bottom/int16",
+            "bilinear/physical_edges/int16",
+            "bilinear/thin_roi/int16",
+            "bilinear/single_row_decode_roi/int16",
+            "bilinear/single_col_decode_roi/int16",
+            "bilinear/zero_weight/int16",
+            "empty/zero_width/int16",
+            "empty/zero_height/int16",
+            "empty/both_zero/int16",
+            "empty/disjoint/int16",
+            "empty/rounds_zero/int16",
+            "empty/boundless_empty/int16",
+            "integer_reduction/nearest/int16",
+            "integer_reduction/bilinear/int16"
+          ],
+          "validity": "alpha union for bilinear; per-band preservation for nearest"
+        },
+        "pixels": {
+          "path": "reference.json",
+          "sha256": "0089bbf150571339367af53acd91ec1947de6abcecb29d8de3057d938d6b7883"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-sampling.39f91d9238cc575a13c89ecd3d08cc599af29d912402fbfa0f74ba947e8f8aa8",
+      "artifact": {
+        "path": "39f91d9238cc575a13c89ecd3d08cc599af29d912402fbfa0f74ba947e8f8aa8.tif",
+        "sha256": "39f91d9238cc575a13c89ecd3d08cc599af29d912402fbfa0f74ba947e8f8aa8"
+      },
+      "source": {
+        "id": "deterministic-rational-sampling-grid",
+        "file": {
+          "path": "../../../scripts/generate_read_sampling_reference.py",
+          "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_sampling_reference.py",
+          "revision": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic native-dtype samples; full inputs in reference.json."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-sampling",
+        "version": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/Affine",
+          "version": "1.4.4/3.8.4/3.0.1"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_read_sampling_reference.py"
+        ],
+        "options": {
+          "profile": "deflate_tiles",
+          "cases": [
+            "profiles/deflate_tiles/nearest/int32",
+            "profiles/deflate_tiles/bilinear/int32"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_sampling_reference.py",
+            "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 7,
+        "height": 5,
+        "components": 3,
+        "dtype": "int32",
+        "sample_bits": 32,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "tiles",
+        "block": {
+          "kind": "tile",
+          "width": 16,
+          "height": 16
+        },
+        "compression": "deflate",
+        "predictor": "2",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          7,
+          5
+        ],
+        "metadata": {
+          "nodata": null,
+          "selected_image": 0,
+          "selected_shape": [
+            5,
+            7
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL Warp and exact rational model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "case_ids": [
+            "profiles/deflate_tiles/nearest/int32",
+            "profiles/deflate_tiles/bilinear/int32"
+          ],
+          "validity": "alpha union for bilinear; per-band preservation for nearest"
+        },
+        "pixels": {
+          "path": "reference.json",
+          "sha256": "0089bbf150571339367af53acd91ec1947de6abcecb29d8de3057d938d6b7883"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-sampling.3c067dc51e42042e9d4de9285084974dd06970a6ddb7d954347858c72e1f4d41",
+      "artifact": {
+        "path": "3c067dc51e42042e9d4de9285084974dd06970a6ddb7d954347858c72e1f4d41.tif",
+        "sha256": "3c067dc51e42042e9d4de9285084974dd06970a6ddb7d954347858c72e1f4d41"
+      },
+      "source": {
+        "id": "deterministic-rational-sampling-grid",
+        "file": {
+          "path": "../../../scripts/generate_read_sampling_reference.py",
+          "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_sampling_reference.py",
+          "revision": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic native-dtype samples; full inputs in reference.json."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-sampling",
+        "version": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/Affine",
+          "version": "1.4.4/3.8.4/3.0.1"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_read_sampling_reference.py"
+        ],
+        "options": {
+          "profile": "uncompressed_strips",
+          "cases": [
+            "nearest/raw_nodata/float32",
+            "nearest/boundless_nodata_default/float32",
+            "nearest/boundless_nodata_explicit/float32",
+            "bilinear/union_nodata/float32",
+            "bilinear/zero_weight_nodata/float32",
+            "nonfinite/float32/nan/None/False",
+            "nonfinite/float32/nan/None/True"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_sampling_reference.py",
+            "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 7,
+        "height": 5,
+        "components": 3,
+        "dtype": "float32",
+        "sample_bits": 32,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          7,
+          5
+        ],
+        "metadata": {
+          "nodata": "nan",
+          "selected_image": 0,
+          "selected_shape": [
+            5,
+            7
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL Warp and exact rational model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "case_ids": [
+            "nearest/raw_nodata/float32",
+            "nearest/boundless_nodata_default/float32",
+            "nearest/boundless_nodata_explicit/float32",
+            "bilinear/union_nodata/float32",
+            "bilinear/zero_weight_nodata/float32",
+            "nonfinite/float32/nan/None/False",
+            "nonfinite/float32/nan/None/True"
+          ],
+          "validity": "alpha union for bilinear; per-band preservation for nearest"
+        },
+        "pixels": {
+          "path": "reference.json",
+          "sha256": "0089bbf150571339367af53acd91ec1947de6abcecb29d8de3057d938d6b7883"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-sampling.3fedcbba04a5def40a096d64e21731d11de15938b1c1c57c2101311bb4274378",
+      "artifact": {
+        "path": "3fedcbba04a5def40a096d64e21731d11de15938b1c1c57c2101311bb4274378.tif",
+        "sha256": "3fedcbba04a5def40a096d64e21731d11de15938b1c1c57c2101311bb4274378"
+      },
+      "source": {
+        "id": "deterministic-rational-sampling-grid",
+        "file": {
+          "path": "../../../scripts/generate_read_sampling_reference.py",
+          "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_sampling_reference.py",
+          "revision": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic native-dtype samples; full inputs in reference.json."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-sampling",
+        "version": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/Affine",
+          "version": "1.4.4/3.8.4/3.0.1"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_read_sampling_reference.py"
+        ],
+        "options": {
+          "profile": "deflate_tiles",
+          "cases": [
+            "profiles/deflate_tiles/nearest/int16",
+            "profiles/deflate_tiles/bilinear/int16"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_sampling_reference.py",
+            "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 7,
+        "height": 5,
+        "components": 3,
+        "dtype": "int16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "tiles",
+        "block": {
+          "kind": "tile",
+          "width": 16,
+          "height": 16
+        },
+        "compression": "deflate",
+        "predictor": "2",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          7,
+          5
+        ],
+        "metadata": {
+          "nodata": null,
+          "selected_image": 0,
+          "selected_shape": [
+            5,
+            7
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL Warp and exact rational model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "case_ids": [
+            "profiles/deflate_tiles/nearest/int16",
+            "profiles/deflate_tiles/bilinear/int16"
+          ],
+          "validity": "alpha union for bilinear; per-band preservation for nearest"
+        },
+        "pixels": {
+          "path": "reference.json",
+          "sha256": "0089bbf150571339367af53acd91ec1947de6abcecb29d8de3057d938d6b7883"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-sampling.41859cf1665aaad8f210f9c652d834b57f9e067cb8639edf253bd46a9d3440b5",
+      "artifact": {
+        "path": "41859cf1665aaad8f210f9c652d834b57f9e067cb8639edf253bd46a9d3440b5.tif",
+        "sha256": "41859cf1665aaad8f210f9c652d834b57f9e067cb8639edf253bd46a9d3440b5"
+      },
+      "source": {
+        "id": "deterministic-rational-sampling-grid",
+        "file": {
+          "path": "../../../scripts/generate_read_sampling_reference.py",
+          "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_sampling_reference.py",
+          "revision": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic native-dtype samples; full inputs in reference.json."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-sampling",
+        "version": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/Affine",
+          "version": "1.4.4/3.8.4/3.0.1"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_read_sampling_reference.py"
+        ],
+        "options": {
+          "profile": "uncompressed_big_endian",
+          "cases": [
+            "profiles/uncompressed_big_endian/nearest/uint16",
+            "profiles/uncompressed_big_endian/bilinear/uint16"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_sampling_reference.py",
+            "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 7,
+        "height": 5,
+        "components": 3,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "big",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          7,
+          5
+        ],
+        "metadata": {
+          "nodata": null,
+          "selected_image": 0,
+          "selected_shape": [
+            5,
+            7
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL Warp and exact rational model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "case_ids": [
+            "profiles/uncompressed_big_endian/nearest/uint16",
+            "profiles/uncompressed_big_endian/bilinear/uint16"
+          ],
+          "validity": "alpha union for bilinear; per-band preservation for nearest"
+        },
+        "pixels": {
+          "path": "reference.json",
+          "sha256": "0089bbf150571339367af53acd91ec1947de6abcecb29d8de3057d938d6b7883"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-sampling.42b885df286d20371caa74d6c9406ce45626a693586f9cc119d2c73c9a452543",
+      "artifact": {
+        "path": "42b885df286d20371caa74d6c9406ce45626a693586f9cc119d2c73c9a452543.tif",
+        "sha256": "42b885df286d20371caa74d6c9406ce45626a693586f9cc119d2c73c9a452543"
+      },
+      "source": {
+        "id": "deterministic-rational-sampling-grid",
+        "file": {
+          "path": "../../../scripts/generate_read_sampling_reference.py",
+          "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_sampling_reference.py",
+          "revision": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic native-dtype samples; full inputs in reference.json."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-sampling",
+        "version": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/Affine",
+          "version": "1.4.4/3.8.4/3.0.1"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_read_sampling_reference.py"
+        ],
+        "options": {
+          "profile": "uncompressed_strips",
+          "cases": [
+            "signed_nodata/int16/-1.5/nearest",
+            "signed_nodata/int16/-1.5/bilinear"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_sampling_reference.py",
+            "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 3,
+        "height": 2,
+        "components": 3,
+        "dtype": "int16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          3,
+          2
+        ],
+        "metadata": {
+          "nodata": -1.5,
+          "selected_image": 0,
+          "selected_shape": [
+            2,
+            3
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL Warp and exact rational model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "case_ids": [
+            "signed_nodata/int16/-1.5/nearest",
+            "signed_nodata/int16/-1.5/bilinear"
+          ],
+          "validity": "alpha union for bilinear; per-band preservation for nearest"
+        },
+        "pixels": {
+          "path": "reference.json",
+          "sha256": "0089bbf150571339367af53acd91ec1947de6abcecb29d8de3057d938d6b7883"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-sampling.5c124e31c4db1c8894f6a90b33dbcaf52d1a12e792a9af16860bdff8215a49d9",
+      "artifact": {
+        "path": "5c124e31c4db1c8894f6a90b33dbcaf52d1a12e792a9af16860bdff8215a49d9.tif",
+        "sha256": "5c124e31c4db1c8894f6a90b33dbcaf52d1a12e792a9af16860bdff8215a49d9"
+      },
+      "source": {
+        "id": "deterministic-rational-sampling-grid",
+        "file": {
+          "path": "../../../scripts/generate_read_sampling_reference.py",
+          "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_sampling_reference.py",
+          "revision": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic native-dtype samples; full inputs in reference.json."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-sampling",
+        "version": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/Affine",
+          "version": "1.4.4/3.8.4/3.0.1"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_read_sampling_reference.py"
+        ],
+        "options": {
+          "profile": "lzw_separate_big",
+          "cases": [
+            "profiles/lzw_separate_big/nearest/uint16",
+            "profiles/lzw_separate_big/bilinear/uint16"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_sampling_reference.py",
+            "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "bigtiff",
+        "width": 7,
+        "height": 5,
+        "components": 3,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "band",
+        "organization": "strips",
+        "block": null,
+        "compression": "lzw",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          7,
+          5
+        ],
+        "metadata": {
+          "nodata": null,
+          "selected_image": 0,
+          "selected_shape": [
+            5,
+            7
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL Warp and exact rational model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "case_ids": [
+            "profiles/lzw_separate_big/nearest/uint16",
+            "profiles/lzw_separate_big/bilinear/uint16"
+          ],
+          "validity": "alpha union for bilinear; per-band preservation for nearest"
+        },
+        "pixels": {
+          "path": "reference.json",
+          "sha256": "0089bbf150571339367af53acd91ec1947de6abcecb29d8de3057d938d6b7883"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-sampling.742b2f41a27e4bdf6a8c3a400e9381c0a773e638d2f2cbee0f8a4d1af38163a8",
+      "artifact": {
+        "path": "742b2f41a27e4bdf6a8c3a400e9381c0a773e638d2f2cbee0f8a4d1af38163a8.tif",
+        "sha256": "742b2f41a27e4bdf6a8c3a400e9381c0a773e638d2f2cbee0f8a4d1af38163a8"
+      },
+      "source": {
+        "id": "deterministic-rational-sampling-grid",
+        "file": {
+          "path": "../../../scripts/generate_read_sampling_reference.py",
+          "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_sampling_reference.py",
+          "revision": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic native-dtype samples; full inputs in reference.json."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-sampling",
+        "version": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/Affine",
+          "version": "1.4.4/3.8.4/3.0.1"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_read_sampling_reference.py"
+        ],
+        "options": {
+          "profile": "uncompressed_strips",
+          "cases": [
+            "signed_nodata/int16/-1.25/nearest",
+            "signed_nodata/int16/-1.25/bilinear"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_sampling_reference.py",
+            "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 3,
+        "height": 2,
+        "components": 3,
+        "dtype": "int16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          3,
+          2
+        ],
+        "metadata": {
+          "nodata": -1.25,
+          "selected_image": 0,
+          "selected_shape": [
+            2,
+            3
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL Warp and exact rational model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "case_ids": [
+            "signed_nodata/int16/-1.25/nearest",
+            "signed_nodata/int16/-1.25/bilinear"
+          ],
+          "validity": "alpha union for bilinear; per-band preservation for nearest"
+        },
+        "pixels": {
+          "path": "reference.json",
+          "sha256": "0089bbf150571339367af53acd91ec1947de6abcecb29d8de3057d938d6b7883"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-sampling.753142515182ee9bffb5fc012dd6788fffe347571efb678f5cb09c83d29d54e5",
+      "artifact": {
+        "path": "753142515182ee9bffb5fc012dd6788fffe347571efb678f5cb09c83d29d54e5.tif",
+        "sha256": "753142515182ee9bffb5fc012dd6788fffe347571efb678f5cb09c83d29d54e5"
+      },
+      "source": {
+        "id": "deterministic-rational-sampling-grid",
+        "file": {
+          "path": "../../../scripts/generate_read_sampling_reference.py",
+          "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_sampling_reference.py",
+          "revision": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic native-dtype samples; full inputs in reference.json."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-sampling",
+        "version": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/Affine",
+          "version": "1.4.4/3.8.4/3.0.1"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_read_sampling_reference.py"
+        ],
+        "options": {
+          "profile": "uncompressed_strips",
+          "cases": [
+            "nearest/raw_nodata/uint16",
+            "nearest/boundless_nodata_default/uint16",
+            "nearest/boundless_nodata_explicit/uint16",
+            "bilinear/union_nodata/uint16",
+            "bilinear/zero_weight_nodata/uint16",
+            "nodata/nearest/uint16/False",
+            "nodata/nearest/uint16/True",
+            "nodata/bilinear/uint16/False"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_sampling_reference.py",
+            "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 7,
+        "height": 5,
+        "components": 3,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          7,
+          5
+        ],
+        "metadata": {
+          "nodata": 0,
+          "selected_image": 0,
+          "selected_shape": [
+            5,
+            7
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL Warp and exact rational model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "case_ids": [
+            "nearest/raw_nodata/uint16",
+            "nearest/boundless_nodata_default/uint16",
+            "nearest/boundless_nodata_explicit/uint16",
+            "bilinear/union_nodata/uint16",
+            "bilinear/zero_weight_nodata/uint16",
+            "nodata/nearest/uint16/False",
+            "nodata/nearest/uint16/True",
+            "nodata/bilinear/uint16/False"
+          ],
+          "validity": "alpha union for bilinear; per-band preservation for nearest"
+        },
+        "pixels": {
+          "path": "reference.json",
+          "sha256": "0089bbf150571339367af53acd91ec1947de6abcecb29d8de3057d938d6b7883"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-sampling.774e8b7359c7acdb0722f350f5abc746a809a982e4b4d077a1a78b8f64fe070a",
+      "artifact": {
+        "path": "774e8b7359c7acdb0722f350f5abc746a809a982e4b4d077a1a78b8f64fe070a.tif",
+        "sha256": "774e8b7359c7acdb0722f350f5abc746a809a982e4b4d077a1a78b8f64fe070a"
+      },
+      "source": {
+        "id": "deterministic-rational-sampling-grid",
+        "file": {
+          "path": "../../../scripts/generate_read_sampling_reference.py",
+          "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_sampling_reference.py",
+          "revision": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic native-dtype samples; full inputs in reference.json."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-sampling",
+        "version": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/Affine",
+          "version": "1.4.4/3.8.4/3.0.1"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_read_sampling_reference.py"
+        ],
+        "options": {
+          "profile": "uncompressed_strips",
+          "cases": [
+            "nonfinite/float64/nan/None/False",
+            "nonfinite/float64/nan/None/True"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_sampling_reference.py",
+            "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 7,
+        "height": 5,
+        "components": 3,
+        "dtype": "float64",
+        "sample_bits": 64,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          7,
+          5
+        ],
+        "metadata": {
+          "nodata": "nan",
+          "selected_image": 0,
+          "selected_shape": [
+            5,
+            7
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL Warp and exact rational model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "case_ids": [
+            "nonfinite/float64/nan/None/False",
+            "nonfinite/float64/nan/None/True"
+          ],
+          "validity": "alpha union for bilinear; per-band preservation for nearest"
+        },
+        "pixels": {
+          "path": "reference.json",
+          "sha256": "0089bbf150571339367af53acd91ec1947de6abcecb29d8de3057d938d6b7883"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-sampling.82d33da4b8050dea939cc350b107f0763025cd883a550527a6d1c8e5572fe679",
+      "artifact": {
+        "path": "82d33da4b8050dea939cc350b107f0763025cd883a550527a6d1c8e5572fe679.tif",
+        "sha256": "82d33da4b8050dea939cc350b107f0763025cd883a550527a6d1c8e5572fe679"
+      },
+      "source": {
+        "id": "deterministic-rational-sampling-grid",
+        "file": {
+          "path": "../../../scripts/generate_read_sampling_reference.py",
+          "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_sampling_reference.py",
+          "revision": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic native-dtype samples; full inputs in reference.json."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-sampling",
+        "version": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/Affine",
+          "version": "1.4.4/3.8.4/3.0.1"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_read_sampling_reference.py"
+        ],
+        "options": {
+          "profile": "uncompressed_strips",
+          "cases": [
+            "nearest/fractional_odd/float32",
+            "nearest/fractional_default/float32",
+            "nearest/round_half/float32",
+            "nearest/clip_left/float32",
+            "nearest/clip_top/float32",
+            "nearest/clip_right/float32",
+            "nearest/clip_bottom/float32",
+            "nearest/clip_all/float32",
+            "nearest/boundless_partial/float32",
+            "nearest/boundless_resize/float32",
+            "nearest/boundless_default_zero/float32",
+            "nearest/boundless_right_bottom/float32",
+            "nearest/boundless_wholly_left/float32",
+            "nearest/boundless_wholly_right/float32",
+            "nearest/boundless_wholly_top/float32",
+            "nearest/boundless_wholly_bottom/float32",
+            "bilinear/fractional_up/float32",
+            "bilinear/fractional_unit/float32",
+            "bilinear/interior_origin/float32",
+            "bilinear/clip_left/float32",
+            "bilinear/clip_top/float32",
+            "bilinear/clip_right/float32",
+            "bilinear/clip_bottom/float32",
+            "bilinear/physical_edges/float32",
+            "bilinear/thin_roi/float32",
+            "bilinear/single_row_decode_roi/float32",
+            "bilinear/single_col_decode_roi/float32",
+            "bilinear/zero_weight/float32",
+            "empty/zero_width/float32",
+            "empty/zero_height/float32",
+            "empty/both_zero/float32",
+            "empty/disjoint/float32",
+            "empty/rounds_zero/float32",
+            "empty/boundless_empty/float32",
+            "nonfinite/float32/None/nan/True",
+            "nonfinite/float32/None/inf/True",
+            "nonfinite/float32/None/-inf/True",
+            "integer_reduction/nearest/float32",
+            "integer_reduction/bilinear/float32"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_sampling_reference.py",
+            "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 7,
+        "height": 5,
+        "components": 3,
+        "dtype": "float32",
+        "sample_bits": 32,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          7,
+          5
+        ],
+        "metadata": {
+          "nodata": null,
+          "selected_image": 0,
+          "selected_shape": [
+            5,
+            7
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL Warp and exact rational model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "case_ids": [
+            "nearest/fractional_odd/float32",
+            "nearest/fractional_default/float32",
+            "nearest/round_half/float32",
+            "nearest/clip_left/float32",
+            "nearest/clip_top/float32",
+            "nearest/clip_right/float32",
+            "nearest/clip_bottom/float32",
+            "nearest/clip_all/float32",
+            "nearest/boundless_partial/float32",
+            "nearest/boundless_resize/float32",
+            "nearest/boundless_default_zero/float32",
+            "nearest/boundless_right_bottom/float32",
+            "nearest/boundless_wholly_left/float32",
+            "nearest/boundless_wholly_right/float32",
+            "nearest/boundless_wholly_top/float32",
+            "nearest/boundless_wholly_bottom/float32",
+            "bilinear/fractional_up/float32",
+            "bilinear/fractional_unit/float32",
+            "bilinear/interior_origin/float32",
+            "bilinear/clip_left/float32",
+            "bilinear/clip_top/float32",
+            "bilinear/clip_right/float32",
+            "bilinear/clip_bottom/float32",
+            "bilinear/physical_edges/float32",
+            "bilinear/thin_roi/float32",
+            "bilinear/single_row_decode_roi/float32",
+            "bilinear/single_col_decode_roi/float32",
+            "bilinear/zero_weight/float32",
+            "empty/zero_width/float32",
+            "empty/zero_height/float32",
+            "empty/both_zero/float32",
+            "empty/disjoint/float32",
+            "empty/rounds_zero/float32",
+            "empty/boundless_empty/float32",
+            "nonfinite/float32/None/nan/True",
+            "nonfinite/float32/None/inf/True",
+            "nonfinite/float32/None/-inf/True",
+            "integer_reduction/nearest/float32",
+            "integer_reduction/bilinear/float32"
+          ],
+          "validity": "alpha union for bilinear; per-band preservation for nearest"
+        },
+        "pixels": {
+          "path": "reference.json",
+          "sha256": "0089bbf150571339367af53acd91ec1947de6abcecb29d8de3057d938d6b7883"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-sampling.836a3e5c012cfaafa00a224c91da8b39360e57c96e5ec2fbf869cf3eeb380cec",
+      "artifact": {
+        "path": "836a3e5c012cfaafa00a224c91da8b39360e57c96e5ec2fbf869cf3eeb380cec.tif",
+        "sha256": "836a3e5c012cfaafa00a224c91da8b39360e57c96e5ec2fbf869cf3eeb380cec"
+      },
+      "source": {
+        "id": "deterministic-rational-sampling-grid",
+        "file": {
+          "path": "../../../scripts/generate_read_sampling_reference.py",
+          "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_sampling_reference.py",
+          "revision": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic native-dtype samples; full inputs in reference.json."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-sampling",
+        "version": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/Affine",
+          "version": "1.4.4/3.8.4/3.0.1"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_read_sampling_reference.py"
+        ],
+        "options": {
+          "profile": "deflate_tiles",
+          "cases": [
+            "profiles/deflate_tiles/nearest/float32",
+            "profiles/deflate_tiles/bilinear/float32"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_sampling_reference.py",
+            "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 7,
+        "height": 5,
+        "components": 3,
+        "dtype": "float32",
+        "sample_bits": 32,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "tiles",
+        "block": {
+          "kind": "tile",
+          "width": 16,
+          "height": 16
+        },
+        "compression": "deflate",
+        "predictor": "3",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          7,
+          5
+        ],
+        "metadata": {
+          "nodata": null,
+          "selected_image": 0,
+          "selected_shape": [
+            5,
+            7
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL Warp and exact rational model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "case_ids": [
+            "profiles/deflate_tiles/nearest/float32",
+            "profiles/deflate_tiles/bilinear/float32"
+          ],
+          "validity": "alpha union for bilinear; per-band preservation for nearest"
+        },
+        "pixels": {
+          "path": "reference.json",
+          "sha256": "0089bbf150571339367af53acd91ec1947de6abcecb29d8de3057d938d6b7883"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-sampling.89148b3dd283b796cf047ad4388e23ba6409658d8ded7281989a5fd33dd63a1e",
+      "artifact": {
+        "path": "89148b3dd283b796cf047ad4388e23ba6409658d8ded7281989a5fd33dd63a1e.tif",
+        "sha256": "89148b3dd283b796cf047ad4388e23ba6409658d8ded7281989a5fd33dd63a1e"
+      },
+      "source": {
+        "id": "deterministic-rational-sampling-grid",
+        "file": {
+          "path": "../../../scripts/generate_read_sampling_reference.py",
+          "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_sampling_reference.py",
+          "revision": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic native-dtype samples; full inputs in reference.json."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-sampling",
+        "version": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/Affine",
+          "version": "1.4.4/3.8.4/3.0.1"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_read_sampling_reference.py"
+        ],
+        "options": {
+          "profile": "lzw_separate_big",
+          "cases": [
+            "profiles/lzw_separate_big/nearest/float64",
+            "profiles/lzw_separate_big/bilinear/float64"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_sampling_reference.py",
+            "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "bigtiff",
+        "width": 7,
+        "height": 5,
+        "components": 3,
+        "dtype": "float64",
+        "sample_bits": 64,
+        "byte_order": "little",
+        "interleave": "band",
+        "organization": "strips",
+        "block": null,
+        "compression": "lzw",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          7,
+          5
+        ],
+        "metadata": {
+          "nodata": null,
+          "selected_image": 0,
+          "selected_shape": [
+            5,
+            7
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL Warp and exact rational model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "case_ids": [
+            "profiles/lzw_separate_big/nearest/float64",
+            "profiles/lzw_separate_big/bilinear/float64"
+          ],
+          "validity": "alpha union for bilinear; per-band preservation for nearest"
+        },
+        "pixels": {
+          "path": "reference.json",
+          "sha256": "0089bbf150571339367af53acd91ec1947de6abcecb29d8de3057d938d6b7883"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-sampling.96570db76fda322cd446b867a02e7ed04b3d7dce64a981aac686a1275924bc04",
+      "artifact": {
+        "path": "96570db76fda322cd446b867a02e7ed04b3d7dce64a981aac686a1275924bc04.tif",
+        "sha256": "96570db76fda322cd446b867a02e7ed04b3d7dce64a981aac686a1275924bc04"
+      },
+      "source": {
+        "id": "deterministic-rational-sampling-grid",
+        "file": {
+          "path": "../../../scripts/generate_read_sampling_reference.py",
+          "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_sampling_reference.py",
+          "revision": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic native-dtype samples; full inputs in reference.json."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-sampling",
+        "version": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/Affine",
+          "version": "1.4.4/3.8.4/3.0.1"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_read_sampling_reference.py"
+        ],
+        "options": {
+          "profile": "uncompressed_big_endian",
+          "cases": [
+            "profiles/uncompressed_big_endian/nearest/int32",
+            "profiles/uncompressed_big_endian/bilinear/int32"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_sampling_reference.py",
+            "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 7,
+        "height": 5,
+        "components": 3,
+        "dtype": "int32",
+        "sample_bits": 32,
+        "byte_order": "big",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          7,
+          5
+        ],
+        "metadata": {
+          "nodata": null,
+          "selected_image": 0,
+          "selected_shape": [
+            5,
+            7
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL Warp and exact rational model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "case_ids": [
+            "profiles/uncompressed_big_endian/nearest/int32",
+            "profiles/uncompressed_big_endian/bilinear/int32"
+          ],
+          "validity": "alpha union for bilinear; per-band preservation for nearest"
+        },
+        "pixels": {
+          "path": "reference.json",
+          "sha256": "0089bbf150571339367af53acd91ec1947de6abcecb29d8de3057d938d6b7883"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-sampling.9c31995a69445c4c4c929cdd37f24cc02caa48b05649499f5d0f4d9530615fdf",
+      "artifact": {
+        "path": "9c31995a69445c4c4c929cdd37f24cc02caa48b05649499f5d0f4d9530615fdf.tif",
+        "sha256": "9c31995a69445c4c4c929cdd37f24cc02caa48b05649499f5d0f4d9530615fdf"
+      },
+      "source": {
+        "id": "deterministic-rational-sampling-grid",
+        "file": {
+          "path": "../../../scripts/generate_read_sampling_reference.py",
+          "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_sampling_reference.py",
+          "revision": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic native-dtype samples; full inputs in reference.json."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-sampling",
+        "version": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/Affine",
+          "version": "1.4.4/3.8.4/3.0.1"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_read_sampling_reference.py"
+        ],
+        "options": {
+          "profile": "uncompressed_strips",
+          "cases": [
+            "bilinear/singleton/1x1"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_sampling_reference.py",
+            "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 1,
+        "height": 1,
+        "components": 3,
+        "dtype": "float32",
+        "sample_bits": 32,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "metadata": {
+          "nodata": null,
+          "selected_image": 0,
+          "selected_shape": [
+            1,
+            1
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL Warp and exact rational model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "case_ids": [
+            "bilinear/singleton/1x1"
+          ],
+          "validity": "alpha union for bilinear; per-band preservation for nearest"
+        },
+        "pixels": {
+          "path": "reference.json",
+          "sha256": "0089bbf150571339367af53acd91ec1947de6abcecb29d8de3057d938d6b7883"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-sampling.9e16f89974d1e7248b754fe0e1e6195815681a64cc810949903b0693dd05409c",
+      "artifact": {
+        "path": "9e16f89974d1e7248b754fe0e1e6195815681a64cc810949903b0693dd05409c.tif",
+        "sha256": "9e16f89974d1e7248b754fe0e1e6195815681a64cc810949903b0693dd05409c"
+      },
+      "source": {
+        "id": "deterministic-rational-sampling-grid",
+        "file": {
+          "path": "../../../scripts/generate_read_sampling_reference.py",
+          "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_sampling_reference.py",
+          "revision": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic native-dtype samples; full inputs in reference.json."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-sampling",
+        "version": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/Affine",
+          "version": "1.4.4/3.8.4/3.0.1"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_read_sampling_reference.py"
+        ],
+        "options": {
+          "profile": "uncompressed_strips",
+          "cases": [
+            "nearest/fractional_odd/int32",
+            "nearest/fractional_default/int32",
+            "nearest/round_half/int32",
+            "nearest/clip_left/int32",
+            "nearest/clip_top/int32",
+            "nearest/clip_right/int32",
+            "nearest/clip_bottom/int32",
+            "nearest/clip_all/int32",
+            "nearest/boundless_partial/int32",
+            "nearest/boundless_resize/int32",
+            "nearest/boundless_default_zero/int32",
+            "nearest/boundless_right_bottom/int32",
+            "nearest/boundless_wholly_left/int32",
+            "nearest/boundless_wholly_right/int32",
+            "nearest/boundless_wholly_top/int32",
+            "nearest/boundless_wholly_bottom/int32",
+            "bilinear/fractional_up/int32",
+            "bilinear/fractional_unit/int32",
+            "bilinear/interior_origin/int32",
+            "bilinear/clip_left/int32",
+            "bilinear/clip_top/int32",
+            "bilinear/clip_right/int32",
+            "bilinear/clip_bottom/int32",
+            "bilinear/physical_edges/int32",
+            "bilinear/thin_roi/int32",
+            "bilinear/single_row_decode_roi/int32",
+            "bilinear/single_col_decode_roi/int32",
+            "bilinear/zero_weight/int32",
+            "empty/zero_width/int32",
+            "empty/zero_height/int32",
+            "empty/both_zero/int32",
+            "empty/disjoint/int32",
+            "empty/rounds_zero/int32",
+            "empty/boundless_empty/int32",
+            "integer_reduction/nearest/int32",
+            "integer_reduction/bilinear/int32"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_sampling_reference.py",
+            "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 7,
+        "height": 5,
+        "components": 3,
+        "dtype": "int32",
+        "sample_bits": 32,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          7,
+          5
+        ],
+        "metadata": {
+          "nodata": null,
+          "selected_image": 0,
+          "selected_shape": [
+            5,
+            7
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL Warp and exact rational model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "case_ids": [
+            "nearest/fractional_odd/int32",
+            "nearest/fractional_default/int32",
+            "nearest/round_half/int32",
+            "nearest/clip_left/int32",
+            "nearest/clip_top/int32",
+            "nearest/clip_right/int32",
+            "nearest/clip_bottom/int32",
+            "nearest/clip_all/int32",
+            "nearest/boundless_partial/int32",
+            "nearest/boundless_resize/int32",
+            "nearest/boundless_default_zero/int32",
+            "nearest/boundless_right_bottom/int32",
+            "nearest/boundless_wholly_left/int32",
+            "nearest/boundless_wholly_right/int32",
+            "nearest/boundless_wholly_top/int32",
+            "nearest/boundless_wholly_bottom/int32",
+            "bilinear/fractional_up/int32",
+            "bilinear/fractional_unit/int32",
+            "bilinear/interior_origin/int32",
+            "bilinear/clip_left/int32",
+            "bilinear/clip_top/int32",
+            "bilinear/clip_right/int32",
+            "bilinear/clip_bottom/int32",
+            "bilinear/physical_edges/int32",
+            "bilinear/thin_roi/int32",
+            "bilinear/single_row_decode_roi/int32",
+            "bilinear/single_col_decode_roi/int32",
+            "bilinear/zero_weight/int32",
+            "empty/zero_width/int32",
+            "empty/zero_height/int32",
+            "empty/both_zero/int32",
+            "empty/disjoint/int32",
+            "empty/rounds_zero/int32",
+            "empty/boundless_empty/int32",
+            "integer_reduction/nearest/int32",
+            "integer_reduction/bilinear/int32"
+          ],
+          "validity": "alpha union for bilinear; per-band preservation for nearest"
+        },
+        "pixels": {
+          "path": "reference.json",
+          "sha256": "0089bbf150571339367af53acd91ec1947de6abcecb29d8de3057d938d6b7883"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-sampling.a18f9951d42afb19e34cc5720a4ee5dd968689e2dc0a77dc67957fe5325a6dba",
+      "artifact": {
+        "path": "a18f9951d42afb19e34cc5720a4ee5dd968689e2dc0a77dc67957fe5325a6dba.tif",
+        "sha256": "a18f9951d42afb19e34cc5720a4ee5dd968689e2dc0a77dc67957fe5325a6dba"
+      },
+      "source": {
+        "id": "deterministic-rational-sampling-grid",
+        "file": {
+          "path": "../../../scripts/generate_read_sampling_reference.py",
+          "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_sampling_reference.py",
+          "revision": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic native-dtype samples; full inputs in reference.json."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-sampling",
+        "version": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/Affine",
+          "version": "1.4.4/3.8.4/3.0.1"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_read_sampling_reference.py"
+        ],
+        "options": {
+          "profile": "overview",
+          "cases": [
+            "selected_image/nearest",
+            "selected_image/bilinear"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_sampling_reference.py",
+            "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 14,
+        "height": 10,
+        "components": 3,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 2,
+        "source_window": [
+          0,
+          0,
+          14,
+          10
+        ],
+        "metadata": {
+          "nodata": null,
+          "selected_image": 1,
+          "selected_shape": [
+            5,
+            7
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL Warp and exact rational model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "case_ids": [
+            "selected_image/nearest",
+            "selected_image/bilinear"
+          ],
+          "validity": "alpha union for bilinear; per-band preservation for nearest"
+        },
+        "pixels": {
+          "path": "reference.json",
+          "sha256": "0089bbf150571339367af53acd91ec1947de6abcecb29d8de3057d938d6b7883"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-sampling.a1fd44fb8cedcc6321634aef4f644fb2e507e0f45465483da6fa0f91d4548787",
+      "artifact": {
+        "path": "a1fd44fb8cedcc6321634aef4f644fb2e507e0f45465483da6fa0f91d4548787.tif",
+        "sha256": "a1fd44fb8cedcc6321634aef4f644fb2e507e0f45465483da6fa0f91d4548787"
+      },
+      "source": {
+        "id": "deterministic-rational-sampling-grid",
+        "file": {
+          "path": "../../../scripts/generate_read_sampling_reference.py",
+          "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_sampling_reference.py",
+          "revision": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic native-dtype samples; full inputs in reference.json."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-sampling",
+        "version": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/Affine",
+          "version": "1.4.4/3.8.4/3.0.1"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_read_sampling_reference.py"
+        ],
+        "options": {
+          "profile": "uncompressed_strips",
+          "cases": [
+            "signed_nodata/int32/-1.5/nearest",
+            "signed_nodata/int32/-1.5/bilinear"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_sampling_reference.py",
+            "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 3,
+        "height": 2,
+        "components": 3,
+        "dtype": "int32",
+        "sample_bits": 32,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          3,
+          2
+        ],
+        "metadata": {
+          "nodata": -1.5,
+          "selected_image": 0,
+          "selected_shape": [
+            2,
+            3
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL Warp and exact rational model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "case_ids": [
+            "signed_nodata/int32/-1.5/nearest",
+            "signed_nodata/int32/-1.5/bilinear"
+          ],
+          "validity": "alpha union for bilinear; per-band preservation for nearest"
+        },
+        "pixels": {
+          "path": "reference.json",
+          "sha256": "0089bbf150571339367af53acd91ec1947de6abcecb29d8de3057d938d6b7883"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-sampling.a226ed54e872339d1c1191cdf96f7746b12c439b2fbdd10d3fafe5c8592e3cce",
+      "artifact": {
+        "path": "a226ed54e872339d1c1191cdf96f7746b12c439b2fbdd10d3fafe5c8592e3cce.tif",
+        "sha256": "a226ed54e872339d1c1191cdf96f7746b12c439b2fbdd10d3fafe5c8592e3cce"
+      },
+      "source": {
+        "id": "deterministic-rational-sampling-grid",
+        "file": {
+          "path": "../../../scripts/generate_read_sampling_reference.py",
+          "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_sampling_reference.py",
+          "revision": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic native-dtype samples; full inputs in reference.json."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-sampling",
+        "version": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/Affine",
+          "version": "1.4.4/3.8.4/3.0.1"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_read_sampling_reference.py"
+        ],
+        "options": {
+          "profile": "deflate_tiles",
+          "cases": [
+            "profiles/deflate_tiles/nearest/uint8",
+            "profiles/deflate_tiles/bilinear/uint8"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_sampling_reference.py",
+            "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 7,
+        "height": 5,
+        "components": 3,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "tiles",
+        "block": {
+          "kind": "tile",
+          "width": 16,
+          "height": 16
+        },
+        "compression": "deflate",
+        "predictor": "2",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          7,
+          5
+        ],
+        "metadata": {
+          "nodata": null,
+          "selected_image": 0,
+          "selected_shape": [
+            5,
+            7
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL Warp and exact rational model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "case_ids": [
+            "profiles/deflate_tiles/nearest/uint8",
+            "profiles/deflate_tiles/bilinear/uint8"
+          ],
+          "validity": "alpha union for bilinear; per-band preservation for nearest"
+        },
+        "pixels": {
+          "path": "reference.json",
+          "sha256": "0089bbf150571339367af53acd91ec1947de6abcecb29d8de3057d938d6b7883"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-sampling.a6febe6e72a08e07362a8162cb9356dbb25143acab412f6e83cb0bd6e1719f48",
+      "artifact": {
+        "path": "a6febe6e72a08e07362a8162cb9356dbb25143acab412f6e83cb0bd6e1719f48.tif",
+        "sha256": "a6febe6e72a08e07362a8162cb9356dbb25143acab412f6e83cb0bd6e1719f48"
+      },
+      "source": {
+        "id": "deterministic-rational-sampling-grid",
+        "file": {
+          "path": "../../../scripts/generate_read_sampling_reference.py",
+          "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_sampling_reference.py",
+          "revision": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic native-dtype samples; full inputs in reference.json."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-sampling",
+        "version": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/Affine",
+          "version": "1.4.4/3.8.4/3.0.1"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_read_sampling_reference.py"
+        ],
+        "options": {
+          "profile": "uncompressed_strips",
+          "cases": [
+            "nearest/fractional_odd/float64",
+            "nearest/fractional_default/float64",
+            "nearest/round_half/float64",
+            "nearest/clip_left/float64",
+            "nearest/clip_top/float64",
+            "nearest/clip_right/float64",
+            "nearest/clip_bottom/float64",
+            "nearest/clip_all/float64",
+            "nearest/boundless_partial/float64",
+            "nearest/boundless_resize/float64",
+            "nearest/boundless_default_zero/float64",
+            "nearest/boundless_right_bottom/float64",
+            "nearest/boundless_wholly_left/float64",
+            "nearest/boundless_wholly_right/float64",
+            "nearest/boundless_wholly_top/float64",
+            "nearest/boundless_wholly_bottom/float64",
+            "bilinear/fractional_up/float64",
+            "bilinear/fractional_unit/float64",
+            "bilinear/interior_origin/float64",
+            "bilinear/clip_left/float64",
+            "bilinear/clip_top/float64",
+            "bilinear/clip_right/float64",
+            "bilinear/clip_bottom/float64",
+            "bilinear/physical_edges/float64",
+            "bilinear/thin_roi/float64",
+            "bilinear/single_row_decode_roi/float64",
+            "bilinear/single_col_decode_roi/float64",
+            "bilinear/zero_weight/float64",
+            "empty/zero_width/float64",
+            "empty/zero_height/float64",
+            "empty/both_zero/float64",
+            "empty/disjoint/float64",
+            "empty/rounds_zero/float64",
+            "empty/boundless_empty/float64",
+            "nonfinite/float64/None/nan/True",
+            "nonfinite/float64/None/inf/True",
+            "nonfinite/float64/None/-inf/True",
+            "integer_reduction/nearest/float64",
+            "integer_reduction/bilinear/float64"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_sampling_reference.py",
+            "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 7,
+        "height": 5,
+        "components": 3,
+        "dtype": "float64",
+        "sample_bits": 64,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          7,
+          5
+        ],
+        "metadata": {
+          "nodata": null,
+          "selected_image": 0,
+          "selected_shape": [
+            5,
+            7
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL Warp and exact rational model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "case_ids": [
+            "nearest/fractional_odd/float64",
+            "nearest/fractional_default/float64",
+            "nearest/round_half/float64",
+            "nearest/clip_left/float64",
+            "nearest/clip_top/float64",
+            "nearest/clip_right/float64",
+            "nearest/clip_bottom/float64",
+            "nearest/clip_all/float64",
+            "nearest/boundless_partial/float64",
+            "nearest/boundless_resize/float64",
+            "nearest/boundless_default_zero/float64",
+            "nearest/boundless_right_bottom/float64",
+            "nearest/boundless_wholly_left/float64",
+            "nearest/boundless_wholly_right/float64",
+            "nearest/boundless_wholly_top/float64",
+            "nearest/boundless_wholly_bottom/float64",
+            "bilinear/fractional_up/float64",
+            "bilinear/fractional_unit/float64",
+            "bilinear/interior_origin/float64",
+            "bilinear/clip_left/float64",
+            "bilinear/clip_top/float64",
+            "bilinear/clip_right/float64",
+            "bilinear/clip_bottom/float64",
+            "bilinear/physical_edges/float64",
+            "bilinear/thin_roi/float64",
+            "bilinear/single_row_decode_roi/float64",
+            "bilinear/single_col_decode_roi/float64",
+            "bilinear/zero_weight/float64",
+            "empty/zero_width/float64",
+            "empty/zero_height/float64",
+            "empty/both_zero/float64",
+            "empty/disjoint/float64",
+            "empty/rounds_zero/float64",
+            "empty/boundless_empty/float64",
+            "nonfinite/float64/None/nan/True",
+            "nonfinite/float64/None/inf/True",
+            "nonfinite/float64/None/-inf/True",
+            "integer_reduction/nearest/float64",
+            "integer_reduction/bilinear/float64"
+          ],
+          "validity": "alpha union for bilinear; per-band preservation for nearest"
+        },
+        "pixels": {
+          "path": "reference.json",
+          "sha256": "0089bbf150571339367af53acd91ec1947de6abcecb29d8de3057d938d6b7883"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-sampling.aeb32753acf292e6b1d23f7070f0ce8b1ccdfe6b1a5346b5631d83fbe1b0c879",
+      "artifact": {
+        "path": "aeb32753acf292e6b1d23f7070f0ce8b1ccdfe6b1a5346b5631d83fbe1b0c879.tif",
+        "sha256": "aeb32753acf292e6b1d23f7070f0ce8b1ccdfe6b1a5346b5631d83fbe1b0c879"
+      },
+      "source": {
+        "id": "deterministic-rational-sampling-grid",
+        "file": {
+          "path": "../../../scripts/generate_read_sampling_reference.py",
+          "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_sampling_reference.py",
+          "revision": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic native-dtype samples; full inputs in reference.json."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-sampling",
+        "version": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/Affine",
+          "version": "1.4.4/3.8.4/3.0.1"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_read_sampling_reference.py"
+        ],
+        "options": {
+          "profile": "uncompressed_strips",
+          "cases": [
+            "boundless_read_observation/minimal"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_sampling_reference.py",
+            "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 1,
+        "height": 3,
+        "components": 1,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          1,
+          3
+        ],
+        "metadata": {
+          "nodata": null,
+          "selected_image": 0,
+          "selected_shape": [
+            3,
+            1
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL Warp and exact rational model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "case_ids": [
+            "boundless_read_observation/minimal"
+          ],
+          "validity": "alpha union for bilinear; per-band preservation for nearest"
+        },
+        "pixels": {
+          "path": "reference.json",
+          "sha256": "0089bbf150571339367af53acd91ec1947de6abcecb29d8de3057d938d6b7883"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-sampling.b55678d51002878e8ce52624ddfadd54e83bcb50ea4801f4ee2a2a2a6720bc2a",
+      "artifact": {
+        "path": "b55678d51002878e8ce52624ddfadd54e83bcb50ea4801f4ee2a2a2a6720bc2a.tif",
+        "sha256": "b55678d51002878e8ce52624ddfadd54e83bcb50ea4801f4ee2a2a2a6720bc2a"
+      },
+      "source": {
+        "id": "deterministic-rational-sampling-grid",
+        "file": {
+          "path": "../../../scripts/generate_read_sampling_reference.py",
+          "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_sampling_reference.py",
+          "revision": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic native-dtype samples; full inputs in reference.json."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-sampling",
+        "version": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/Affine",
+          "version": "1.4.4/3.8.4/3.0.1"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_read_sampling_reference.py"
+        ],
+        "options": {
+          "profile": "lzw_separate_big",
+          "cases": [
+            "profiles/lzw_separate_big/nearest/int32",
+            "profiles/lzw_separate_big/bilinear/int32"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_sampling_reference.py",
+            "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "bigtiff",
+        "width": 7,
+        "height": 5,
+        "components": 3,
+        "dtype": "int32",
+        "sample_bits": 32,
+        "byte_order": "little",
+        "interleave": "band",
+        "organization": "strips",
+        "block": null,
+        "compression": "lzw",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          7,
+          5
+        ],
+        "metadata": {
+          "nodata": null,
+          "selected_image": 0,
+          "selected_shape": [
+            5,
+            7
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL Warp and exact rational model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "case_ids": [
+            "profiles/lzw_separate_big/nearest/int32",
+            "profiles/lzw_separate_big/bilinear/int32"
+          ],
+          "validity": "alpha union for bilinear; per-band preservation for nearest"
+        },
+        "pixels": {
+          "path": "reference.json",
+          "sha256": "0089bbf150571339367af53acd91ec1947de6abcecb29d8de3057d938d6b7883"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-sampling.b970281c3a12fb9f394a00c33b88b210d541105eaca24d1a6cc99573effffd6c",
+      "artifact": {
+        "path": "b970281c3a12fb9f394a00c33b88b210d541105eaca24d1a6cc99573effffd6c.tif",
+        "sha256": "b970281c3a12fb9f394a00c33b88b210d541105eaca24d1a6cc99573effffd6c"
+      },
+      "source": {
+        "id": "deterministic-rational-sampling-grid",
+        "file": {
+          "path": "../../../scripts/generate_read_sampling_reference.py",
+          "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_sampling_reference.py",
+          "revision": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic native-dtype samples; full inputs in reference.json."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-sampling",
+        "version": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/Affine",
+          "version": "1.4.4/3.8.4/3.0.1"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_read_sampling_reference.py"
+        ],
+        "options": {
+          "profile": "uncompressed_strips",
+          "cases": [
+            "nodata/nearest/int16/False",
+            "nodata/nearest/int16/True",
+            "nodata/bilinear/int16/False"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_sampling_reference.py",
+            "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 7,
+        "height": 5,
+        "components": 3,
+        "dtype": "int16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          7,
+          5
+        ],
+        "metadata": {
+          "nodata": 0,
+          "selected_image": 0,
+          "selected_shape": [
+            5,
+            7
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL Warp and exact rational model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "case_ids": [
+            "nodata/nearest/int16/False",
+            "nodata/nearest/int16/True",
+            "nodata/bilinear/int16/False"
+          ],
+          "validity": "alpha union for bilinear; per-band preservation for nearest"
+        },
+        "pixels": {
+          "path": "reference.json",
+          "sha256": "0089bbf150571339367af53acd91ec1947de6abcecb29d8de3057d938d6b7883"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-sampling.bab23ad3cae3bdf4b558b651cbca165c0311a0666217252ac628dca41716f90c",
+      "artifact": {
+        "path": "bab23ad3cae3bdf4b558b651cbca165c0311a0666217252ac628dca41716f90c.tif",
+        "sha256": "bab23ad3cae3bdf4b558b651cbca165c0311a0666217252ac628dca41716f90c"
+      },
+      "source": {
+        "id": "deterministic-rational-sampling-grid",
+        "file": {
+          "path": "../../../scripts/generate_read_sampling_reference.py",
+          "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_sampling_reference.py",
+          "revision": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic native-dtype samples; full inputs in reference.json."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-sampling",
+        "version": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/Affine",
+          "version": "1.4.4/3.8.4/3.0.1"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_read_sampling_reference.py"
+        ],
+        "options": {
+          "profile": "uncompressed_strips",
+          "cases": [
+            "nodata/nearest/uint8/False",
+            "nodata/nearest/uint8/True",
+            "nodata/bilinear/uint8/False"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_sampling_reference.py",
+            "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 7,
+        "height": 5,
+        "components": 3,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          7,
+          5
+        ],
+        "metadata": {
+          "nodata": 0,
+          "selected_image": 0,
+          "selected_shape": [
+            5,
+            7
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL Warp and exact rational model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "case_ids": [
+            "nodata/nearest/uint8/False",
+            "nodata/nearest/uint8/True",
+            "nodata/bilinear/uint8/False"
+          ],
+          "validity": "alpha union for bilinear; per-band preservation for nearest"
+        },
+        "pixels": {
+          "path": "reference.json",
+          "sha256": "0089bbf150571339367af53acd91ec1947de6abcecb29d8de3057d938d6b7883"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-sampling.c2e13748687b11ceca89daeb1d724f1c418ede99677d485b84a3b62dc1cba656",
+      "artifact": {
+        "path": "c2e13748687b11ceca89daeb1d724f1c418ede99677d485b84a3b62dc1cba656.tif",
+        "sha256": "c2e13748687b11ceca89daeb1d724f1c418ede99677d485b84a3b62dc1cba656"
+      },
+      "source": {
+        "id": "deterministic-rational-sampling-grid",
+        "file": {
+          "path": "../../../scripts/generate_read_sampling_reference.py",
+          "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_sampling_reference.py",
+          "revision": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic native-dtype samples; full inputs in reference.json."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-sampling",
+        "version": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/Affine",
+          "version": "1.4.4/3.8.4/3.0.1"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_read_sampling_reference.py"
+        ],
+        "options": {
+          "profile": "deflate_tiles",
+          "cases": [
+            "profiles/deflate_tiles/nearest/float64",
+            "profiles/deflate_tiles/bilinear/float64"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_sampling_reference.py",
+            "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 7,
+        "height": 5,
+        "components": 3,
+        "dtype": "float64",
+        "sample_bits": 64,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "tiles",
+        "block": {
+          "kind": "tile",
+          "width": 16,
+          "height": 16
+        },
+        "compression": "deflate",
+        "predictor": "3",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          7,
+          5
+        ],
+        "metadata": {
+          "nodata": null,
+          "selected_image": 0,
+          "selected_shape": [
+            5,
+            7
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL Warp and exact rational model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "case_ids": [
+            "profiles/deflate_tiles/nearest/float64",
+            "profiles/deflate_tiles/bilinear/float64"
+          ],
+          "validity": "alpha union for bilinear; per-band preservation for nearest"
+        },
+        "pixels": {
+          "path": "reference.json",
+          "sha256": "0089bbf150571339367af53acd91ec1947de6abcecb29d8de3057d938d6b7883"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-sampling.c6907f72ba84b5f3bee238e4a3794a3d842e82c5c373ec6a91fc8ff9f02679df",
+      "artifact": {
+        "path": "c6907f72ba84b5f3bee238e4a3794a3d842e82c5c373ec6a91fc8ff9f02679df.tif",
+        "sha256": "c6907f72ba84b5f3bee238e4a3794a3d842e82c5c373ec6a91fc8ff9f02679df"
+      },
+      "source": {
+        "id": "deterministic-rational-sampling-grid",
+        "file": {
+          "path": "../../../scripts/generate_read_sampling_reference.py",
+          "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_sampling_reference.py",
+          "revision": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic native-dtype samples; full inputs in reference.json."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-sampling",
+        "version": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/Affine",
+          "version": "1.4.4/3.8.4/3.0.1"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_read_sampling_reference.py"
+        ],
+        "options": {
+          "profile": "uncompressed_strips",
+          "cases": [
+            "bilinear/singleton/5x1"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_sampling_reference.py",
+            "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 1,
+        "height": 5,
+        "components": 3,
+        "dtype": "float32",
+        "sample_bits": 32,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          1,
+          5
+        ],
+        "metadata": {
+          "nodata": null,
+          "selected_image": 0,
+          "selected_shape": [
+            5,
+            1
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL Warp and exact rational model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "case_ids": [
+            "bilinear/singleton/5x1"
+          ],
+          "validity": "alpha union for bilinear; per-band preservation for nearest"
+        },
+        "pixels": {
+          "path": "reference.json",
+          "sha256": "0089bbf150571339367af53acd91ec1947de6abcecb29d8de3057d938d6b7883"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-sampling.c71584be8f8c2962b7253120dcbed1ed0440bdd9c86e420226bcae95e23e808a",
+      "artifact": {
+        "path": "c71584be8f8c2962b7253120dcbed1ed0440bdd9c86e420226bcae95e23e808a.tif",
+        "sha256": "c71584be8f8c2962b7253120dcbed1ed0440bdd9c86e420226bcae95e23e808a"
+      },
+      "source": {
+        "id": "deterministic-rational-sampling-grid",
+        "file": {
+          "path": "../../../scripts/generate_read_sampling_reference.py",
+          "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_sampling_reference.py",
+          "revision": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic native-dtype samples; full inputs in reference.json."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-sampling",
+        "version": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/Affine",
+          "version": "1.4.4/3.8.4/3.0.1"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_read_sampling_reference.py"
+        ],
+        "options": {
+          "profile": "uncompressed_big_endian",
+          "cases": [
+            "profiles/uncompressed_big_endian/nearest/float64",
+            "profiles/uncompressed_big_endian/bilinear/float64"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_sampling_reference.py",
+            "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 7,
+        "height": 5,
+        "components": 3,
+        "dtype": "float64",
+        "sample_bits": 64,
+        "byte_order": "big",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          7,
+          5
+        ],
+        "metadata": {
+          "nodata": null,
+          "selected_image": 0,
+          "selected_shape": [
+            5,
+            7
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL Warp and exact rational model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "case_ids": [
+            "profiles/uncompressed_big_endian/nearest/float64",
+            "profiles/uncompressed_big_endian/bilinear/float64"
+          ],
+          "validity": "alpha union for bilinear; per-band preservation for nearest"
+        },
+        "pixels": {
+          "path": "reference.json",
+          "sha256": "0089bbf150571339367af53acd91ec1947de6abcecb29d8de3057d938d6b7883"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-sampling.c7c57eece57875c715642dee4ed7881d2761c96a1370a3fb2af380d2102d7951",
+      "artifact": {
+        "path": "c7c57eece57875c715642dee4ed7881d2761c96a1370a3fb2af380d2102d7951.tif",
+        "sha256": "c7c57eece57875c715642dee4ed7881d2761c96a1370a3fb2af380d2102d7951"
+      },
+      "source": {
+        "id": "deterministic-rational-sampling-grid",
+        "file": {
+          "path": "../../../scripts/generate_read_sampling_reference.py",
+          "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_sampling_reference.py",
+          "revision": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic native-dtype samples; full inputs in reference.json."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-sampling",
+        "version": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/Affine",
+          "version": "1.4.4/3.8.4/3.0.1"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_read_sampling_reference.py"
+        ],
+        "options": {
+          "profile": "uncompressed_big_endian",
+          "cases": [
+            "profiles/uncompressed_big_endian/nearest/int16",
+            "profiles/uncompressed_big_endian/bilinear/int16"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_sampling_reference.py",
+            "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 7,
+        "height": 5,
+        "components": 3,
+        "dtype": "int16",
+        "sample_bits": 16,
+        "byte_order": "big",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          7,
+          5
+        ],
+        "metadata": {
+          "nodata": null,
+          "selected_image": 0,
+          "selected_shape": [
+            5,
+            7
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL Warp and exact rational model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "case_ids": [
+            "profiles/uncompressed_big_endian/nearest/int16",
+            "profiles/uncompressed_big_endian/bilinear/int16"
+          ],
+          "validity": "alpha union for bilinear; per-band preservation for nearest"
+        },
+        "pixels": {
+          "path": "reference.json",
+          "sha256": "0089bbf150571339367af53acd91ec1947de6abcecb29d8de3057d938d6b7883"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-sampling.d4576c2680c87ab5b2571db194c000cd07d34ab757fc2cccaa0142b9e0f3a270",
+      "artifact": {
+        "path": "d4576c2680c87ab5b2571db194c000cd07d34ab757fc2cccaa0142b9e0f3a270.tif",
+        "sha256": "d4576c2680c87ab5b2571db194c000cd07d34ab757fc2cccaa0142b9e0f3a270"
+      },
+      "source": {
+        "id": "deterministic-rational-sampling-grid",
+        "file": {
+          "path": "../../../scripts/generate_read_sampling_reference.py",
+          "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_sampling_reference.py",
+          "revision": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic native-dtype samples; full inputs in reference.json."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-sampling",
+        "version": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/Affine",
+          "version": "1.4.4/3.8.4/3.0.1"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_read_sampling_reference.py"
+        ],
+        "options": {
+          "profile": "uncompressed_big_endian",
+          "cases": [
+            "profiles/uncompressed_big_endian/nearest/uint8",
+            "profiles/uncompressed_big_endian/bilinear/uint8"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_sampling_reference.py",
+            "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 7,
+        "height": 5,
+        "components": 3,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "big",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          7,
+          5
+        ],
+        "metadata": {
+          "nodata": null,
+          "selected_image": 0,
+          "selected_shape": [
+            5,
+            7
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL Warp and exact rational model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "case_ids": [
+            "profiles/uncompressed_big_endian/nearest/uint8",
+            "profiles/uncompressed_big_endian/bilinear/uint8"
+          ],
+          "validity": "alpha union for bilinear; per-band preservation for nearest"
+        },
+        "pixels": {
+          "path": "reference.json",
+          "sha256": "0089bbf150571339367af53acd91ec1947de6abcecb29d8de3057d938d6b7883"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-sampling.d4815d0cb5eeb270528f54518ede638e929069c7e29a30279e75e2ce1cdbe9c9",
+      "artifact": {
+        "path": "d4815d0cb5eeb270528f54518ede638e929069c7e29a30279e75e2ce1cdbe9c9.tif",
+        "sha256": "d4815d0cb5eeb270528f54518ede638e929069c7e29a30279e75e2ce1cdbe9c9"
+      },
+      "source": {
+        "id": "deterministic-rational-sampling-grid",
+        "file": {
+          "path": "../../../scripts/generate_read_sampling_reference.py",
+          "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_sampling_reference.py",
+          "revision": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic native-dtype samples; full inputs in reference.json."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-sampling",
+        "version": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/Affine",
+          "version": "1.4.4/3.8.4/3.0.1"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_read_sampling_reference.py"
+        ],
+        "options": {
+          "profile": "uncompressed_strips",
+          "cases": [
+            "signed_nodata/int32/-1.25/nearest",
+            "signed_nodata/int32/-1.25/bilinear"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_sampling_reference.py",
+            "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 3,
+        "height": 2,
+        "components": 3,
+        "dtype": "int32",
+        "sample_bits": 32,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          3,
+          2
+        ],
+        "metadata": {
+          "nodata": -1.25,
+          "selected_image": 0,
+          "selected_shape": [
+            2,
+            3
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL Warp and exact rational model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "case_ids": [
+            "signed_nodata/int32/-1.25/nearest",
+            "signed_nodata/int32/-1.25/bilinear"
+          ],
+          "validity": "alpha union for bilinear; per-band preservation for nearest"
+        },
+        "pixels": {
+          "path": "reference.json",
+          "sha256": "0089bbf150571339367af53acd91ec1947de6abcecb29d8de3057d938d6b7883"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-sampling.d5331081eed403de57d6f7c526b64df4c315b2b0c61575b657e0d5f65be541ba",
+      "artifact": {
+        "path": "d5331081eed403de57d6f7c526b64df4c315b2b0c61575b657e0d5f65be541ba.tif",
+        "sha256": "d5331081eed403de57d6f7c526b64df4c315b2b0c61575b657e0d5f65be541ba"
+      },
+      "source": {
+        "id": "deterministic-rational-sampling-grid",
+        "file": {
+          "path": "../../../scripts/generate_read_sampling_reference.py",
+          "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_sampling_reference.py",
+          "revision": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic native-dtype samples; full inputs in reference.json."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-sampling",
+        "version": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/Affine",
+          "version": "1.4.4/3.8.4/3.0.1"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_read_sampling_reference.py"
+        ],
+        "options": {
+          "profile": "uncompressed_strips",
+          "cases": [
+            "signed_nodata/int32/0.25/nearest",
+            "signed_nodata/int32/0.25/bilinear"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_sampling_reference.py",
+            "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 3,
+        "height": 2,
+        "components": 3,
+        "dtype": "int32",
+        "sample_bits": 32,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          3,
+          2
+        ],
+        "metadata": {
+          "nodata": 0.25,
+          "selected_image": 0,
+          "selected_shape": [
+            2,
+            3
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL Warp and exact rational model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "case_ids": [
+            "signed_nodata/int32/0.25/nearest",
+            "signed_nodata/int32/0.25/bilinear"
+          ],
+          "validity": "alpha union for bilinear; per-band preservation for nearest"
+        },
+        "pixels": {
+          "path": "reference.json",
+          "sha256": "0089bbf150571339367af53acd91ec1947de6abcecb29d8de3057d938d6b7883"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-sampling.d9d946da003052617915e0b8c8a9e04dafaa197c437f036bb33f19ade11e6a99",
+      "artifact": {
+        "path": "d9d946da003052617915e0b8c8a9e04dafaa197c437f036bb33f19ade11e6a99.tif",
+        "sha256": "d9d946da003052617915e0b8c8a9e04dafaa197c437f036bb33f19ade11e6a99"
+      },
+      "source": {
+        "id": "deterministic-rational-sampling-grid",
+        "file": {
+          "path": "../../../scripts/generate_read_sampling_reference.py",
+          "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_sampling_reference.py",
+          "revision": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic native-dtype samples; full inputs in reference.json."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-sampling",
+        "version": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/Affine",
+          "version": "1.4.4/3.8.4/3.0.1"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_read_sampling_reference.py"
+        ],
+        "options": {
+          "profile": "deflate_tiles",
+          "cases": [
+            "profiles/deflate_tiles/nearest/uint16",
+            "profiles/deflate_tiles/bilinear/uint16"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_sampling_reference.py",
+            "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 7,
+        "height": 5,
+        "components": 3,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "tiles",
+        "block": {
+          "kind": "tile",
+          "width": 16,
+          "height": 16
+        },
+        "compression": "deflate",
+        "predictor": "2",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          7,
+          5
+        ],
+        "metadata": {
+          "nodata": null,
+          "selected_image": 0,
+          "selected_shape": [
+            5,
+            7
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL Warp and exact rational model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "case_ids": [
+            "profiles/deflate_tiles/nearest/uint16",
+            "profiles/deflate_tiles/bilinear/uint16"
+          ],
+          "validity": "alpha union for bilinear; per-band preservation for nearest"
+        },
+        "pixels": {
+          "path": "reference.json",
+          "sha256": "0089bbf150571339367af53acd91ec1947de6abcecb29d8de3057d938d6b7883"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-sampling.e09c73c68abdf5ef7a855d353db5e7ea621bb0fb1eed5fa935bd28a318228e96",
+      "artifact": {
+        "path": "e09c73c68abdf5ef7a855d353db5e7ea621bb0fb1eed5fa935bd28a318228e96.tif",
+        "sha256": "e09c73c68abdf5ef7a855d353db5e7ea621bb0fb1eed5fa935bd28a318228e96"
+      },
+      "source": {
+        "id": "deterministic-rational-sampling-grid",
+        "file": {
+          "path": "../../../scripts/generate_read_sampling_reference.py",
+          "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_sampling_reference.py",
+          "revision": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic native-dtype samples; full inputs in reference.json."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-sampling",
+        "version": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/Affine",
+          "version": "1.4.4/3.8.4/3.0.1"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_read_sampling_reference.py"
+        ],
+        "options": {
+          "profile": "uncompressed_strips",
+          "cases": [
+            "nodata/nearest/float64/False",
+            "nodata/nearest/float64/True",
+            "nodata/bilinear/float64/False"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_sampling_reference.py",
+            "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 7,
+        "height": 5,
+        "components": 3,
+        "dtype": "float64",
+        "sample_bits": 64,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          7,
+          5
+        ],
+        "metadata": {
+          "nodata": 0,
+          "selected_image": 0,
+          "selected_shape": [
+            5,
+            7
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL Warp and exact rational model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "case_ids": [
+            "nodata/nearest/float64/False",
+            "nodata/nearest/float64/True",
+            "nodata/bilinear/float64/False"
+          ],
+          "validity": "alpha union for bilinear; per-band preservation for nearest"
+        },
+        "pixels": {
+          "path": "reference.json",
+          "sha256": "0089bbf150571339367af53acd91ec1947de6abcecb29d8de3057d938d6b7883"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-sampling.e1603401232cfb12425cdcdb05875a39eb09c9030f6d9a4381293610c578b4b2",
+      "artifact": {
+        "path": "e1603401232cfb12425cdcdb05875a39eb09c9030f6d9a4381293610c578b4b2.tif",
+        "sha256": "e1603401232cfb12425cdcdb05875a39eb09c9030f6d9a4381293610c578b4b2"
+      },
+      "source": {
+        "id": "deterministic-rational-sampling-grid",
+        "file": {
+          "path": "../../../scripts/generate_read_sampling_reference.py",
+          "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_sampling_reference.py",
+          "revision": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic native-dtype samples; full inputs in reference.json."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-sampling",
+        "version": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/Affine",
+          "version": "1.4.4/3.8.4/3.0.1"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_read_sampling_reference.py"
+        ],
+        "options": {
+          "profile": "uncompressed_strips",
+          "cases": [
+            "signed_nodata/int16/0.25/nearest",
+            "signed_nodata/int16/0.25/bilinear"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_sampling_reference.py",
+            "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 3,
+        "height": 2,
+        "components": 3,
+        "dtype": "int16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          3,
+          2
+        ],
+        "metadata": {
+          "nodata": 0.25,
+          "selected_image": 0,
+          "selected_shape": [
+            2,
+            3
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL Warp and exact rational model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "case_ids": [
+            "signed_nodata/int16/0.25/nearest",
+            "signed_nodata/int16/0.25/bilinear"
+          ],
+          "validity": "alpha union for bilinear; per-band preservation for nearest"
+        },
+        "pixels": {
+          "path": "reference.json",
+          "sha256": "0089bbf150571339367af53acd91ec1947de6abcecb29d8de3057d938d6b7883"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-sampling.ede042d8d47b723e177bd4d31ccbadcc10305961fd7e91647cf7b235b1b329c7",
+      "artifact": {
+        "path": "ede042d8d47b723e177bd4d31ccbadcc10305961fd7e91647cf7b235b1b329c7.tif",
+        "sha256": "ede042d8d47b723e177bd4d31ccbadcc10305961fd7e91647cf7b235b1b329c7"
+      },
+      "source": {
+        "id": "deterministic-rational-sampling-grid",
+        "file": {
+          "path": "../../../scripts/generate_read_sampling_reference.py",
+          "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_sampling_reference.py",
+          "revision": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic native-dtype samples; full inputs in reference.json."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-sampling",
+        "version": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/Affine",
+          "version": "1.4.4/3.8.4/3.0.1"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_read_sampling_reference.py"
+        ],
+        "options": {
+          "profile": "uncompressed_strips",
+          "cases": [
+            "bilinear/singleton/1x7"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_sampling_reference.py",
+            "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 7,
+        "height": 1,
+        "components": 3,
+        "dtype": "float32",
+        "sample_bits": 32,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          7,
+          1
+        ],
+        "metadata": {
+          "nodata": null,
+          "selected_image": 0,
+          "selected_shape": [
+            1,
+            7
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL Warp and exact rational model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "case_ids": [
+            "bilinear/singleton/1x7"
+          ],
+          "validity": "alpha union for bilinear; per-band preservation for nearest"
+        },
+        "pixels": {
+          "path": "reference.json",
+          "sha256": "0089bbf150571339367af53acd91ec1947de6abcecb29d8de3057d938d6b7883"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-sampling.f57231de54aebcb28469134cb6a3a678ce46af766dce0d946c65a056f68b3877",
+      "artifact": {
+        "path": "f57231de54aebcb28469134cb6a3a678ce46af766dce0d946c65a056f68b3877.tif",
+        "sha256": "f57231de54aebcb28469134cb6a3a678ce46af766dce0d946c65a056f68b3877"
+      },
+      "source": {
+        "id": "deterministic-rational-sampling-grid",
+        "file": {
+          "path": "../../../scripts/generate_read_sampling_reference.py",
+          "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_sampling_reference.py",
+          "revision": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic native-dtype samples; full inputs in reference.json."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-sampling",
+        "version": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/Affine",
+          "version": "1.4.4/3.8.4/3.0.1"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_read_sampling_reference.py"
+        ],
+        "options": {
+          "profile": "uncompressed_strips",
+          "cases": [
+            "nodata/nearest/float32/False",
+            "nodata/nearest/float32/True",
+            "nodata/bilinear/float32/False"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_sampling_reference.py",
+            "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 7,
+        "height": 5,
+        "components": 3,
+        "dtype": "float32",
+        "sample_bits": 32,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          7,
+          5
+        ],
+        "metadata": {
+          "nodata": 0,
+          "selected_image": 0,
+          "selected_shape": [
+            5,
+            7
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL Warp and exact rational model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "case_ids": [
+            "nodata/nearest/float32/False",
+            "nodata/nearest/float32/True",
+            "nodata/bilinear/float32/False"
+          ],
+          "validity": "alpha union for bilinear; per-band preservation for nearest"
+        },
+        "pixels": {
+          "path": "reference.json",
+          "sha256": "0089bbf150571339367af53acd91ec1947de6abcecb29d8de3057d938d6b7883"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-sampling.f932c3d90321c85cec0f6a1f6c36c390b38d6278c913318eeeb18ec67107be45",
+      "artifact": {
+        "path": "f932c3d90321c85cec0f6a1f6c36c390b38d6278c913318eeeb18ec67107be45.tif",
+        "sha256": "f932c3d90321c85cec0f6a1f6c36c390b38d6278c913318eeeb18ec67107be45"
+      },
+      "source": {
+        "id": "deterministic-rational-sampling-grid",
+        "file": {
+          "path": "../../../scripts/generate_read_sampling_reference.py",
+          "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_sampling_reference.py",
+          "revision": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic native-dtype samples; full inputs in reference.json."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-sampling",
+        "version": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/Affine",
+          "version": "1.4.4/3.8.4/3.0.1"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_read_sampling_reference.py"
+        ],
+        "options": {
+          "profile": "lzw_separate_big",
+          "cases": [
+            "profiles/lzw_separate_big/nearest/uint8",
+            "profiles/lzw_separate_big/bilinear/uint8"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_sampling_reference.py",
+            "sha256": "bc2044a0dea4ae6e0761bc09a63c2dd8c2d29e4ccc0970aa9fbbad2fac94a378"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "bigtiff",
+        "width": 7,
+        "height": 5,
+        "components": 3,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "little",
+        "interleave": "band",
+        "organization": "strips",
+        "block": null,
+        "compression": "lzw",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          7,
+          5
+        ],
+        "metadata": {
+          "nodata": null,
+          "selected_image": 0,
+          "selected_shape": [
+            5,
+            7
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL Warp and exact rational model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "case_ids": [
+            "profiles/lzw_separate_big/nearest/uint8",
+            "profiles/lzw_separate_big/bilinear/uint8"
+          ],
+          "validity": "alpha union for bilinear; per-band preservation for nearest"
+        },
+        "pixels": {
+          "path": "reference.json",
+          "sha256": "0089bbf150571339367af53acd91ec1947de6abcecb29d8de3057d938d6b7883"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    }
+  ]
+}

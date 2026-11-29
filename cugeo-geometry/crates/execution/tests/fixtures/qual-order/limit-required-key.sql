@@ -1,0 +1,1 @@
+SELECT id FROM qa ORDER BY a / b LIMIT 1

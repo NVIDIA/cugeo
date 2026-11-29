@@ -1,0 +1,1 @@
+WITH x AS (SELECT p.id, ST_Buffer(ST_GeomFromWKB(p.g), 0.25) AS o, ST_Envelope(ST_GeomFromWKB(a.g)) AS payload FROM join_points p JOIN ra a ON p.id = a.id) SELECT x.id, l.id, x.payload FROM x LEFT JOIN lots l ON ST_Intersects(x.o, ST_Buffer(ST_GeomFromWKB(l.g), 0.5))

@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+parent = "none"
+class = "novel"
+expect = "reference"
+family = "mixed"
+nearest = "Q3"
+why = "SUM over int4 constants per Arizona month: PostgreSQL widens SUM(int4) to int8, and 60+ rows of 2e9 leave the int32 range"
+
+[admission]
+outcome = "admit"
+
+[compare]
+oracle = "sedonadb,duckdb"
+order = "ordered"
+ties = "none"
+values = "exact"
+# PostgreSQL's result types (recorded from psql \gdesc in the pinned reference), checked against the published schema
+pg_types = ["timestamp without time zone", "bigint", "bigint"]

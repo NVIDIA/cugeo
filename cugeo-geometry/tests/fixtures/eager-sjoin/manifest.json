@@ -1,0 +1,66 @@
+{
+ "capture": {
+  "complete_selected_output_comparisons": 421,
+  "input_descriptors": "requests.json",
+  "input_scope": "Four eager tables and the Point corpus coordinate source supply captured inputs. The stored request descriptors seal geometry, index occurrences, schema and options; unrelated measure, predicate and secondary-only corpus checks supply no captured input values.",
+  "operation": "geopandas.sjoin; method/module container behavior; independent geometry authority remains materialized-joins",
+  "point_source_reference": {
+   "build": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+   "data_directory": "/var/lib/postgresql/18/docker",
+   "geos": "3.14.1-CAPI-1.20.5",
+   "initdb": "--locale=C --encoding=UTF8",
+   "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+   "postgis": "3.6.4 94d984b",
+   "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\"",
+   "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+   "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+  },
+  "program_sha256": "158cac6e6ae613948296751f1118ae57fe9bc9d3493ffebb103d2b9566d4360c"
+ },
+ "generator": "not in the repository: pinned GeoPandas container capture; no repository launcher",
+ "input_sha256": {
+  "crates/execution/tests/fixtures/materialized-joins/eager-mixed.parquet": "93a83ff02291d8998f906aad4e2f95d0780f056b0c0664125be110cc2ab0dc45",
+  "crates/execution/tests/fixtures/materialized-joins/eager-multipolygon.parquet": "8ea33788ccea1135d41c7fda606d42b675e3007022d49c3e794770561f1e3c1e",
+  "crates/execution/tests/fixtures/materialized-joins/eager-point.parquet": "e1538f03b081a2eebce0b82956cc868f5f2a1f8516d357132736995232dda7d6",
+  "crates/execution/tests/fixtures/materialized-joins/eager-polygon.parquet": "6f9790092c2a996927d054698429d79666a04bbd0667d0f5851378296cd84538",
+  "crates/execution/tests/fixtures/region-pair-families/point-polygon.parquet": "874e6833c55bc7077bec9f080ce64c86c98a36602d6a586b342aebf3c27ce650"
+ },
+ "reference": {
+  "artifacts": {
+   "geopandas/array.py": "90ed8102f338d8b8ac2b82e500a4190c164ae6e5567fc5e6ecd4a86fa4fdedba",
+   "geopandas/geodataframe.py": "d4ab1effacf8fd4ef69e9c5c4ba9a1628548b15ab2032eeea8b3e68f0f4a0bd5",
+   "geopandas/geoseries.py": "8021e7908ce893a825fd7ada4aacece448ca003eab53a019cacf762f108a44fc",
+   "geopandas/tools/sjoin.py": "0747ad038dae02ecd541d9282fdb3e1d39aeb49aab5aee9a33ee4c1046372258",
+   "pandas/core/frame.py": "a586223dd3d657ce514e6979ed514b8ff9edfb2c4a7d78bae0fba0e69c6e52be",
+   "pandas/core/indexes/base.py": "4d48200c8523162b278b6b662f8db1e6e36a4f62b26c76910c6e9d5bb84a9925",
+   "pandas/core/indexes/range.py": "34ff74c9e83a282d4df1f56e168edb154362e8e2380d2028c0ceed75fcb0b89c",
+   "shapely.libs/libgeos-3ef06f11.so.3.13.1": "59e0139d1ccea9a331b932c60b399974bafdff5c0e07b554c6a5df80edacf150",
+   "shapely.libs/libgeos_c-abcdd5fa.so.1.19.2": "91589f52067072ab661524cf181caf856097fc901c1ecc4a98585d03f5452c02",
+   "shapely/lib.cpython-312-x86_64-linux-gnu.so": "46b1f34f9412923702b6b01f91214253ff2b6f4a33577aac980055e00780c6a9"
+  },
+  "dependencies": {
+   "certifi": "2026.10.23",
+   "geopandas": "1.1.4",
+   "numpy": "2.5.5",
+   "packaging": "26.3",
+   "pandas": "3.0.3",
+   "pyarrow": "25.0.1",
+   "pyogrio": "0.13.0",
+   "pyproj": "3.8.0",
+   "python-dateutil": "4.0.0",
+   "shapely": "2.1.2",
+   "tzdata": "2026.6"
+  },
+  "geopandas": "1.1.4",
+  "geos": "3.13.1",
+  "pandas": "3.0.3",
+  "platform": "Linux",
+  "pyarrow": "25.0.1",
+  "python": "3.12.13",
+  "shapely": "2.1.2"
+ },
+ "sha256": {
+  "containers.json": "4a3e7f90c917eea15c4c40ed1aeac840233c0af9cb145b66330c0c5eec80494e",
+  "requests.json": "e4c8933962f6aad1b889605e5d87b91f8b844728a05b57d50f709979e50b8243"
+ }
+}

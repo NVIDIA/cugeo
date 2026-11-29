@@ -1,0 +1,49 @@
+/*
+ * SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+{
+  global:
+    cugeo_geometry_cudf_get_build_identity;
+    cugeo_geometry_cudf_test_table_validate;
+    cugeo_geometry_cudf_test_provider_spatial_table_validate;
+    cugeo_geometry_cudf_test_program_compile_report;
+    cugeo_geometry_cudf_test_result_lease_release_fail_once;
+    cugeo_geometry_cudf_test_result_to_host_fail_second_copy;
+    cugeo_geometry_cudf_test_result_to_host_fail_event_create_once;
+    cugeo_geometry_cudf_test_result_to_host_fail_event_record_once;
+    cugeo_geometry_cudf_test_result_to_host_fail_event_synchronize_once;
+    cugeo_geometry_cudf_test_result_to_host_fail_temporary_free_once;
+    cugeo_geometry_cudf_test_result_to_host_fail_cleanup_event_record_once;
+    cugeo_geometry_cudf_test_result_to_host_fail_cleanup_event_synchronize_once;
+    cugeo_geometry_cudf_test_result_to_host_fail_cleanup_event_destroy_once;
+    cugeo_geometry_cudf_test_result_to_host_fail_reservation_release_once;
+    cugeo_geometry_cudf_test_result_to_host_fail_context_pop_once;
+    cugeo_geometry_cudf_test_result_to_host_fail_allocate_once;
+    cugeo_geometry_cudf_test_result_export_arrow_device_fail_retirement_once;
+    cugeo_geometry_cudf_test_execute_fail_result_state_once;
+    cugeo_geometry_cudf_test_execute_fail_stage_spatial_call;
+    cugeo_geometry_cudf_test_cudf_consume_arrow_device;
+    cugeo_geometry_cudf_test_context_memory_telemetry;
+    cugeo_geometry_cudf_test_result_memory_telemetry;
+    cugeo_geometry_cudf_test_pinned_resource_capture;
+    cugeo_geometry_cudf_test_pinned_resource_verify;
+    cugeo_geometry_cudf_test_pinned_host_refuse;
+    cugeo_geometry_cudf_test_pinned_host_refusals;
+    cugeo_geometry_cudf_test_pinned_host_pageable_refuse;
+    cugeo_geometry_cudf_test_consumer_context_fail_pop_once;
+    cugeo_geometry_cudf_test_current_resource_observer_create;
+    cugeo_geometry_cudf_test_current_resource_observer_telemetry;
+    cugeo_geometry_cudf_test_current_resource_observer_release;
+    /* RMM's per-device resource registry (function-local statics of inline
+       functions). They stay exported, as RMM requires, so this library and
+       libcudf share one registry: the router installed as the current device
+       resource then also receives libcudf's own temporaries. */
+    _ZZN3rmm*6detail11get_ref_mapEvE*;
+    _ZGVZN3rmm*6detail11get_ref_mapEvE*;
+    _ZZN3rmm*6detail12ref_map_lockEvE*;
+    _ZZN3rmm*6detail16initial_resourceEvE*;
+  local:
+    *;
+};

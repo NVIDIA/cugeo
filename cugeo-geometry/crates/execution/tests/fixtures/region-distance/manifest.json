@@ -1,0 +1,1010 @@
+{
+ "capture_sha256": "b76f559d6358861f3093bbfc6b777912a641b31f4138000b42be031c9a2d94c1",
+ "cases": [
+  {
+   "averages": [],
+   "distances": [
+    2
+   ],
+   "expected": "mixed-pairs-within-6.tsv",
+   "name": "mixed-pairs-within-6",
+   "order": [],
+   "parcels": "parcels-mixed.parquet",
+   "sql": "pairs-within-6.sql",
+   "types": "iif",
+   "zones": "zones-mixed.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [],
+   "expected": "mixed-dwithin-5-per-zone.tsv",
+   "name": "mixed-dwithin-5-per-zone",
+   "order": [
+    [
+     0,
+     "asc"
+    ]
+   ],
+   "parcels": "parcels-mixed.parquet",
+   "sql": "dwithin-5-per-zone.sql",
+   "types": "ii",
+   "zones": "zones-mixed.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [],
+   "expected": "mixed-dwithin-left-count.tsv",
+   "name": "mixed-dwithin-left-count",
+   "order": [],
+   "parcels": "parcels-mixed.parquet",
+   "sql": "dwithin-left-count.sql",
+   "types": "ii",
+   "zones": "zones-mixed.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [
+    2
+   ],
+   "expected": "mixed-zone-pairs-within-10.tsv",
+   "name": "mixed-zone-pairs-within-10",
+   "order": [
+    [
+     0,
+     "asc"
+    ],
+    [
+     1,
+     "asc"
+    ]
+   ],
+   "parcels": "parcels-mixed.parquet",
+   "sql": "zone-pairs-within-10.sql",
+   "types": "iif",
+   "zones": "zones-mixed.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [
+    1
+   ],
+   "expected": "mixed-knn-zone-parcels-k2.tsv",
+   "name": "mixed-knn-zone-parcels-k2",
+   "order": [],
+   "parcels": "parcels-mixed.parquet",
+   "sql": "knn-zone-parcels-k2.sql",
+   "types": "if",
+   "zones": "zones-mixed.parquet"
+  },
+  {
+   "averages": [
+    1
+   ],
+   "distances": [
+    1
+   ],
+   "expected": "mixed-knn-zones-self-k2.tsv",
+   "name": "mixed-knn-zones-self-k2",
+   "order": [
+    [
+     1,
+     "desc"
+    ],
+    [
+     0,
+     "asc"
+    ]
+   ],
+   "parcels": "parcels-mixed.parquet",
+   "sql": "knn-zones-self-k2.sql",
+   "types": "if",
+   "zones": "zones-mixed.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [
+    1
+   ],
+   "expected": "mixed-lateral-zone-parcels-k3.tsv",
+   "name": "mixed-lateral-zone-parcels-k3",
+   "order": [],
+   "parcels": "parcels-mixed.parquet",
+   "sql": "lateral-zone-parcels-k3.sql",
+   "types": "if",
+   "zones": "zones-mixed.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [
+    1
+   ],
+   "expected": "mixed-lateral-parcels-zones-k20.tsv",
+   "name": "mixed-lateral-parcels-zones-k20",
+   "order": [],
+   "parcels": "parcels-mixed.parquet",
+   "sql": "lateral-parcels-zones-k20.sql",
+   "types": "if",
+   "zones": "zones-mixed.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [
+    1
+   ],
+   "expected": "mixed-lateral-filtered-k2.tsv",
+   "name": "mixed-lateral-filtered-k2",
+   "order": [],
+   "parcels": "parcels-mixed.parquet",
+   "sql": "lateral-filtered-k2.sql",
+   "types": "if",
+   "zones": "zones-mixed.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [
+    2
+   ],
+   "expected": "mixed-lateral-joined-count-k2.tsv",
+   "name": "mixed-lateral-joined-count-k2",
+   "order": [
+    [
+     0,
+     "asc"
+    ]
+   ],
+   "parcels": "parcels-mixed.parquet",
+   "sql": "lateral-joined-count-k2.sql",
+   "types": "iif",
+   "zones": "zones-mixed.parquet"
+  },
+  {
+   "averages": [
+    1
+   ],
+   "distances": [
+    1
+   ],
+   "expected": "mixed-lateral-zones-self-k2.tsv",
+   "name": "mixed-lateral-zones-self-k2",
+   "order": [
+    [
+     1,
+     "desc"
+    ],
+    [
+     0,
+     "asc"
+    ]
+   ],
+   "parcels": "parcels-mixed.parquet",
+   "sql": "lateral-zones-self-k2.sql",
+   "types": "if",
+   "zones": "zones-mixed.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [
+    1
+   ],
+   "expected": "mixed-operator-top-5.tsv",
+   "name": "mixed-operator-top-5",
+   "order": [
+    [
+     1,
+     "asc"
+    ],
+    [
+     0,
+     "asc"
+    ]
+   ],
+   "parcels": "parcels-mixed.parquet",
+   "sql": "operator-top-5.sql",
+   "types": "if",
+   "zones": "zones-mixed.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [
+    1
+   ],
+   "expected": "mixed-distance-to-point.tsv",
+   "name": "mixed-distance-to-point",
+   "order": [],
+   "parcels": "parcels-mixed.parquet",
+   "sql": "distance-to-point.sql",
+   "types": "if",
+   "zones": "zones-mixed.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [
+    1
+   ],
+   "expected": "mixed-distance-to-polygon.tsv",
+   "name": "mixed-distance-to-polygon",
+   "order": [],
+   "parcels": "parcels-mixed.parquet",
+   "sql": "distance-to-polygon.sql",
+   "types": "if",
+   "zones": "zones-mixed.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [
+    2
+   ],
+   "expected": "mixed-declared-pairs-within-6.tsv",
+   "name": "mixed-declared-pairs-within-6",
+   "order": [],
+   "parcels": "parcels-mixed-declared.parquet",
+   "sql": "pairs-within-6.sql",
+   "types": "iif",
+   "zones": "zones-mixed-declared.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [],
+   "expected": "mixed-declared-dwithin-5-per-zone.tsv",
+   "name": "mixed-declared-dwithin-5-per-zone",
+   "order": [
+    [
+     0,
+     "asc"
+    ]
+   ],
+   "parcels": "parcels-mixed-declared.parquet",
+   "sql": "dwithin-5-per-zone.sql",
+   "types": "ii",
+   "zones": "zones-mixed-declared.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [],
+   "expected": "mixed-declared-dwithin-left-count.tsv",
+   "name": "mixed-declared-dwithin-left-count",
+   "order": [],
+   "parcels": "parcels-mixed-declared.parquet",
+   "sql": "dwithin-left-count.sql",
+   "types": "ii",
+   "zones": "zones-mixed-declared.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [
+    2
+   ],
+   "expected": "mixed-declared-zone-pairs-within-10.tsv",
+   "name": "mixed-declared-zone-pairs-within-10",
+   "order": [
+    [
+     0,
+     "asc"
+    ],
+    [
+     1,
+     "asc"
+    ]
+   ],
+   "parcels": "parcels-mixed-declared.parquet",
+   "sql": "zone-pairs-within-10.sql",
+   "types": "iif",
+   "zones": "zones-mixed-declared.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [
+    1
+   ],
+   "expected": "mixed-declared-knn-zone-parcels-k2.tsv",
+   "name": "mixed-declared-knn-zone-parcels-k2",
+   "order": [],
+   "parcels": "parcels-mixed-declared.parquet",
+   "sql": "knn-zone-parcels-k2.sql",
+   "types": "if",
+   "zones": "zones-mixed-declared.parquet"
+  },
+  {
+   "averages": [
+    1
+   ],
+   "distances": [
+    1
+   ],
+   "expected": "mixed-declared-knn-zones-self-k2.tsv",
+   "name": "mixed-declared-knn-zones-self-k2",
+   "order": [
+    [
+     1,
+     "desc"
+    ],
+    [
+     0,
+     "asc"
+    ]
+   ],
+   "parcels": "parcels-mixed-declared.parquet",
+   "sql": "knn-zones-self-k2.sql",
+   "types": "if",
+   "zones": "zones-mixed-declared.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [
+    1
+   ],
+   "expected": "mixed-declared-lateral-zone-parcels-k3.tsv",
+   "name": "mixed-declared-lateral-zone-parcels-k3",
+   "order": [],
+   "parcels": "parcels-mixed-declared.parquet",
+   "sql": "lateral-zone-parcels-k3.sql",
+   "types": "if",
+   "zones": "zones-mixed-declared.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [
+    1
+   ],
+   "expected": "mixed-declared-lateral-parcels-zones-k20.tsv",
+   "name": "mixed-declared-lateral-parcels-zones-k20",
+   "order": [],
+   "parcels": "parcels-mixed-declared.parquet",
+   "sql": "lateral-parcels-zones-k20.sql",
+   "types": "if",
+   "zones": "zones-mixed-declared.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [
+    1
+   ],
+   "expected": "mixed-declared-lateral-filtered-k2.tsv",
+   "name": "mixed-declared-lateral-filtered-k2",
+   "order": [],
+   "parcels": "parcels-mixed-declared.parquet",
+   "sql": "lateral-filtered-k2.sql",
+   "types": "if",
+   "zones": "zones-mixed-declared.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [
+    2
+   ],
+   "expected": "mixed-declared-lateral-joined-count-k2.tsv",
+   "name": "mixed-declared-lateral-joined-count-k2",
+   "order": [
+    [
+     0,
+     "asc"
+    ]
+   ],
+   "parcels": "parcels-mixed-declared.parquet",
+   "sql": "lateral-joined-count-k2.sql",
+   "types": "iif",
+   "zones": "zones-mixed-declared.parquet"
+  },
+  {
+   "averages": [
+    1
+   ],
+   "distances": [
+    1
+   ],
+   "expected": "mixed-declared-lateral-zones-self-k2.tsv",
+   "name": "mixed-declared-lateral-zones-self-k2",
+   "order": [
+    [
+     1,
+     "desc"
+    ],
+    [
+     0,
+     "asc"
+    ]
+   ],
+   "parcels": "parcels-mixed-declared.parquet",
+   "sql": "lateral-zones-self-k2.sql",
+   "types": "if",
+   "zones": "zones-mixed-declared.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [
+    1
+   ],
+   "expected": "mixed-declared-operator-top-5.tsv",
+   "name": "mixed-declared-operator-top-5",
+   "order": [
+    [
+     1,
+     "asc"
+    ],
+    [
+     0,
+     "asc"
+    ]
+   ],
+   "parcels": "parcels-mixed-declared.parquet",
+   "sql": "operator-top-5.sql",
+   "types": "if",
+   "zones": "zones-mixed-declared.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [
+    1
+   ],
+   "expected": "mixed-declared-distance-to-point.tsv",
+   "name": "mixed-declared-distance-to-point",
+   "order": [],
+   "parcels": "parcels-mixed-declared.parquet",
+   "sql": "distance-to-point.sql",
+   "types": "if",
+   "zones": "zones-mixed-declared.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [
+    1
+   ],
+   "expected": "mixed-declared-distance-to-polygon.tsv",
+   "name": "mixed-declared-distance-to-polygon",
+   "order": [],
+   "parcels": "parcels-mixed-declared.parquet",
+   "sql": "distance-to-polygon.sql",
+   "types": "if",
+   "zones": "zones-mixed-declared.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [
+    2
+   ],
+   "expected": "mixed-no-statistics-pairs-within-6.tsv",
+   "name": "mixed-no-statistics-pairs-within-6",
+   "order": [],
+   "parcels": "parcels-mixed-no-statistics.parquet",
+   "sql": "pairs-within-6.sql",
+   "types": "iif",
+   "zones": "zones-mixed-no-statistics.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [],
+   "expected": "mixed-no-statistics-dwithin-5-per-zone.tsv",
+   "name": "mixed-no-statistics-dwithin-5-per-zone",
+   "order": [
+    [
+     0,
+     "asc"
+    ]
+   ],
+   "parcels": "parcels-mixed-no-statistics.parquet",
+   "sql": "dwithin-5-per-zone.sql",
+   "types": "ii",
+   "zones": "zones-mixed-no-statistics.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [],
+   "expected": "mixed-no-statistics-dwithin-left-count.tsv",
+   "name": "mixed-no-statistics-dwithin-left-count",
+   "order": [],
+   "parcels": "parcels-mixed-no-statistics.parquet",
+   "sql": "dwithin-left-count.sql",
+   "types": "ii",
+   "zones": "zones-mixed-no-statistics.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [
+    2
+   ],
+   "expected": "mixed-no-statistics-zone-pairs-within-10.tsv",
+   "name": "mixed-no-statistics-zone-pairs-within-10",
+   "order": [
+    [
+     0,
+     "asc"
+    ],
+    [
+     1,
+     "asc"
+    ]
+   ],
+   "parcels": "parcels-mixed-no-statistics.parquet",
+   "sql": "zone-pairs-within-10.sql",
+   "types": "iif",
+   "zones": "zones-mixed-no-statistics.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [
+    1
+   ],
+   "expected": "mixed-no-statistics-knn-zone-parcels-k2.tsv",
+   "name": "mixed-no-statistics-knn-zone-parcels-k2",
+   "order": [],
+   "parcels": "parcels-mixed-no-statistics.parquet",
+   "sql": "knn-zone-parcels-k2.sql",
+   "types": "if",
+   "zones": "zones-mixed-no-statistics.parquet"
+  },
+  {
+   "averages": [
+    1
+   ],
+   "distances": [
+    1
+   ],
+   "expected": "mixed-no-statistics-knn-zones-self-k2.tsv",
+   "name": "mixed-no-statistics-knn-zones-self-k2",
+   "order": [
+    [
+     1,
+     "desc"
+    ],
+    [
+     0,
+     "asc"
+    ]
+   ],
+   "parcels": "parcels-mixed-no-statistics.parquet",
+   "sql": "knn-zones-self-k2.sql",
+   "types": "if",
+   "zones": "zones-mixed-no-statistics.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [
+    1
+   ],
+   "expected": "mixed-no-statistics-lateral-zone-parcels-k3.tsv",
+   "name": "mixed-no-statistics-lateral-zone-parcels-k3",
+   "order": [],
+   "parcels": "parcels-mixed-no-statistics.parquet",
+   "sql": "lateral-zone-parcels-k3.sql",
+   "types": "if",
+   "zones": "zones-mixed-no-statistics.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [
+    1
+   ],
+   "expected": "mixed-no-statistics-lateral-parcels-zones-k20.tsv",
+   "name": "mixed-no-statistics-lateral-parcels-zones-k20",
+   "order": [],
+   "parcels": "parcels-mixed-no-statistics.parquet",
+   "sql": "lateral-parcels-zones-k20.sql",
+   "types": "if",
+   "zones": "zones-mixed-no-statistics.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [
+    1
+   ],
+   "expected": "mixed-no-statistics-lateral-filtered-k2.tsv",
+   "name": "mixed-no-statistics-lateral-filtered-k2",
+   "order": [],
+   "parcels": "parcels-mixed-no-statistics.parquet",
+   "sql": "lateral-filtered-k2.sql",
+   "types": "if",
+   "zones": "zones-mixed-no-statistics.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [
+    2
+   ],
+   "expected": "mixed-no-statistics-lateral-joined-count-k2.tsv",
+   "name": "mixed-no-statistics-lateral-joined-count-k2",
+   "order": [
+    [
+     0,
+     "asc"
+    ]
+   ],
+   "parcels": "parcels-mixed-no-statistics.parquet",
+   "sql": "lateral-joined-count-k2.sql",
+   "types": "iif",
+   "zones": "zones-mixed-no-statistics.parquet"
+  },
+  {
+   "averages": [
+    1
+   ],
+   "distances": [
+    1
+   ],
+   "expected": "mixed-no-statistics-lateral-zones-self-k2.tsv",
+   "name": "mixed-no-statistics-lateral-zones-self-k2",
+   "order": [
+    [
+     1,
+     "desc"
+    ],
+    [
+     0,
+     "asc"
+    ]
+   ],
+   "parcels": "parcels-mixed-no-statistics.parquet",
+   "sql": "lateral-zones-self-k2.sql",
+   "types": "if",
+   "zones": "zones-mixed-no-statistics.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [
+    1
+   ],
+   "expected": "mixed-no-statistics-operator-top-5.tsv",
+   "name": "mixed-no-statistics-operator-top-5",
+   "order": [
+    [
+     1,
+     "asc"
+    ],
+    [
+     0,
+     "asc"
+    ]
+   ],
+   "parcels": "parcels-mixed-no-statistics.parquet",
+   "sql": "operator-top-5.sql",
+   "types": "if",
+   "zones": "zones-mixed-no-statistics.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [
+    1
+   ],
+   "expected": "mixed-no-statistics-distance-to-point.tsv",
+   "name": "mixed-no-statistics-distance-to-point",
+   "order": [],
+   "parcels": "parcels-mixed-no-statistics.parquet",
+   "sql": "distance-to-point.sql",
+   "types": "if",
+   "zones": "zones-mixed-no-statistics.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [
+    1
+   ],
+   "expected": "mixed-no-statistics-distance-to-polygon.tsv",
+   "name": "mixed-no-statistics-distance-to-polygon",
+   "order": [],
+   "parcels": "parcels-mixed-no-statistics.parquet",
+   "sql": "distance-to-polygon.sql",
+   "types": "if",
+   "zones": "zones-mixed-no-statistics.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [
+    2
+   ],
+   "expected": "regions-pairs-within-6.tsv",
+   "name": "regions-pairs-within-6",
+   "order": [],
+   "parcels": "parcels-regions.parquet",
+   "sql": "pairs-within-6.sql",
+   "types": "iif",
+   "zones": "zones-regions.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [],
+   "expected": "regions-dwithin-5-per-zone.tsv",
+   "name": "regions-dwithin-5-per-zone",
+   "order": [
+    [
+     0,
+     "asc"
+    ]
+   ],
+   "parcels": "parcels-regions.parquet",
+   "sql": "dwithin-5-per-zone.sql",
+   "types": "ii",
+   "zones": "zones-regions.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [],
+   "expected": "regions-dwithin-left-count.tsv",
+   "name": "regions-dwithin-left-count",
+   "order": [],
+   "parcels": "parcels-regions.parquet",
+   "sql": "dwithin-left-count.sql",
+   "types": "ii",
+   "zones": "zones-regions.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [
+    2
+   ],
+   "expected": "regions-zone-pairs-within-10.tsv",
+   "name": "regions-zone-pairs-within-10",
+   "order": [
+    [
+     0,
+     "asc"
+    ],
+    [
+     1,
+     "asc"
+    ]
+   ],
+   "parcels": "parcels-regions.parquet",
+   "sql": "zone-pairs-within-10.sql",
+   "types": "iif",
+   "zones": "zones-regions.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [
+    1
+   ],
+   "expected": "regions-knn-zone-parcels-k2.tsv",
+   "name": "regions-knn-zone-parcels-k2",
+   "order": [],
+   "parcels": "parcels-regions.parquet",
+   "sql": "knn-zone-parcels-k2.sql",
+   "types": "if",
+   "zones": "zones-regions.parquet"
+  },
+  {
+   "averages": [
+    1
+   ],
+   "distances": [
+    1
+   ],
+   "expected": "regions-knn-zones-self-k2.tsv",
+   "name": "regions-knn-zones-self-k2",
+   "order": [
+    [
+     1,
+     "desc"
+    ],
+    [
+     0,
+     "asc"
+    ]
+   ],
+   "parcels": "parcels-regions.parquet",
+   "sql": "knn-zones-self-k2.sql",
+   "types": "if",
+   "zones": "zones-regions.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [
+    1
+   ],
+   "expected": "regions-lateral-zone-parcels-k3.tsv",
+   "name": "regions-lateral-zone-parcels-k3",
+   "order": [],
+   "parcels": "parcels-regions.parquet",
+   "sql": "lateral-zone-parcels-k3.sql",
+   "types": "if",
+   "zones": "zones-regions.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [
+    1
+   ],
+   "expected": "regions-lateral-parcels-zones-k20.tsv",
+   "name": "regions-lateral-parcels-zones-k20",
+   "order": [],
+   "parcels": "parcels-regions.parquet",
+   "sql": "lateral-parcels-zones-k20.sql",
+   "types": "if",
+   "zones": "zones-regions.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [
+    1
+   ],
+   "expected": "regions-lateral-filtered-k2.tsv",
+   "name": "regions-lateral-filtered-k2",
+   "order": [],
+   "parcels": "parcels-regions.parquet",
+   "sql": "lateral-filtered-k2.sql",
+   "types": "if",
+   "zones": "zones-regions.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [
+    2
+   ],
+   "expected": "regions-lateral-joined-count-k2.tsv",
+   "name": "regions-lateral-joined-count-k2",
+   "order": [
+    [
+     0,
+     "asc"
+    ]
+   ],
+   "parcels": "parcels-regions.parquet",
+   "sql": "lateral-joined-count-k2.sql",
+   "types": "iif",
+   "zones": "zones-regions.parquet"
+  },
+  {
+   "averages": [
+    1
+   ],
+   "distances": [
+    1
+   ],
+   "expected": "regions-lateral-zones-self-k2.tsv",
+   "name": "regions-lateral-zones-self-k2",
+   "order": [
+    [
+     1,
+     "desc"
+    ],
+    [
+     0,
+     "asc"
+    ]
+   ],
+   "parcels": "parcels-regions.parquet",
+   "sql": "lateral-zones-self-k2.sql",
+   "types": "if",
+   "zones": "zones-regions.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [
+    1
+   ],
+   "expected": "regions-operator-top-5.tsv",
+   "name": "regions-operator-top-5",
+   "order": [
+    [
+     1,
+     "asc"
+    ],
+    [
+     0,
+     "asc"
+    ]
+   ],
+   "parcels": "parcels-regions.parquet",
+   "sql": "operator-top-5.sql",
+   "types": "if",
+   "zones": "zones-regions.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [
+    1
+   ],
+   "expected": "regions-distance-to-point.tsv",
+   "name": "regions-distance-to-point",
+   "order": [],
+   "parcels": "parcels-regions.parquet",
+   "sql": "distance-to-point.sql",
+   "types": "if",
+   "zones": "zones-regions.parquet"
+  },
+  {
+   "averages": [],
+   "distances": [
+    1
+   ],
+   "expected": "regions-distance-to-polygon.tsv",
+   "name": "regions-distance-to-polygon",
+   "order": [],
+   "parcels": "parcels-regions.parquet",
+   "sql": "distance-to-polygon.sql",
+   "types": "if",
+   "zones": "zones-regions.parquet"
+  }
+ ],
+ "distance_scale": 130.0,
+ "generator": "not in the repository: tools/region_distance_file_fixture.py; removed with the live PostGIS reference",
+ "reference": {
+  "build": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\"",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "distance-to-point.sql": "d703fb285df39ef2cd5f3872aac7a2569c3cc82a0ea0cd7720a2e9bbbddaaf8b",
+  "distance-to-polygon.sql": "91d6b51646127406ffff251d138e4349cf883ccaa21ac890eebe56b9edd8c3e0",
+  "dwithin-5-per-zone.sql": "8f82392815dac0bfed05649497a296499ee07e1bfa50d1b8d9465cf92680933f",
+  "dwithin-left-count.sql": "abeee47f56ba1856edb22b4a46dd6e48a8399a966744ec13709a46c12b85519d",
+  "knn-zone-parcels-k2.sql": "bcdf6a53b1a6c232dd82ae6fbbafe7905ee9ebb77017171578d7bb7d09523368",
+  "knn-zones-self-k2.sql": "17faccf5f0b54b34cee50c2876efbaadfe75d9deb514af8f6dfe80eb51d662aa",
+  "lateral-filtered-k2.sql": "84cc1162d6e1716b21652a14d3ecb067339884eaf797ea75bcebb70c2bd88c4f",
+  "lateral-joined-count-k2.sql": "06482cc489f3853da32d423f5aced0f0ec8f5e00a28f78f28157107c1aac3c9a",
+  "lateral-parcels-zones-k20.sql": "0016ba1855d6b309104c6c5811786cd0faab61d92b04056caa01522a2efa02dc",
+  "lateral-zone-parcels-k3.sql": "b78fd643f6c5704903d30c9f814ad0a655380e2b7c1b9bf72de4438a9f1a1ecf",
+  "lateral-zones-self-k2.sql": "0721624cdd51bca840a8f017ceb1d6930d6597d4b16d11939e774c3f3e09aecc",
+  "mixed-declared-distance-to-point.tsv": "0fa99305077e87a096e959bc60d3a810c6d35ae06681a70bbe6e2201bac63016",
+  "mixed-declared-distance-to-polygon.tsv": "8f807cbc3ba0841a3bc11c3ef053fc0894c811be7a0fa7c52b500791ad568de7",
+  "mixed-declared-dwithin-5-per-zone.tsv": "bff736799e75b28b54875c587dad2282264f62436881be431e289b7b2b77d2c3",
+  "mixed-declared-dwithin-left-count.tsv": "101509ad4b26a9291efe771e76b7128512d4a6f68722afb66d94bcf94cbd7e63",
+  "mixed-declared-knn-zone-parcels-k2.tsv": "c0d560d317cc6425aa2bf5ad5ed0b39b67e50482eac12b4334673a12364704e1",
+  "mixed-declared-knn-zones-self-k2.tsv": "d470aed102aa204019447ae37f5cdbb470ff20836c0c0c72e7d8921b3540f53e",
+  "mixed-declared-lateral-filtered-k2.tsv": "236482c22fb45de7b2b5d1fc17b5b9076960f606b719ee571adef049e1fb0d28",
+  "mixed-declared-lateral-joined-count-k2.tsv": "2461d8af2303552859484a65194ba538fd11154fb8fa12961300914cbdea0e8b",
+  "mixed-declared-lateral-parcels-zones-k20.tsv": "f4839f6c6f2e3fd101cb1e934f0611792b0d1d921b003dfa359d550e4c7ec156",
+  "mixed-declared-lateral-zone-parcels-k3.tsv": "fe398151e4fcef2056e260bc22b7a76259e38a4bcb75fa2c25c9be9be97520e6",
+  "mixed-declared-lateral-zones-self-k2.tsv": "7cc84ef19bc25020dd044ff5f9270b9381ed91adb668b006b2845fb72091a754",
+  "mixed-declared-operator-top-5.tsv": "19781910c99d82696571763f630f1dabddfe0965481ce29fc6a0d624d9b353d0",
+  "mixed-declared-pairs-within-6.tsv": "8ac6313a288b3dc3708e30b01f54a431d6b787e0520c682f1b07528f2ed1aac6",
+  "mixed-declared-zone-pairs-within-10.tsv": "6d674a743bf03728c996c7a4adc0f622d60e623edce2a6a4faba851f44bbba88",
+  "mixed-distance-to-point.tsv": "0fa99305077e87a096e959bc60d3a810c6d35ae06681a70bbe6e2201bac63016",
+  "mixed-distance-to-polygon.tsv": "8f807cbc3ba0841a3bc11c3ef053fc0894c811be7a0fa7c52b500791ad568de7",
+  "mixed-dwithin-5-per-zone.tsv": "bff736799e75b28b54875c587dad2282264f62436881be431e289b7b2b77d2c3",
+  "mixed-dwithin-left-count.tsv": "101509ad4b26a9291efe771e76b7128512d4a6f68722afb66d94bcf94cbd7e63",
+  "mixed-knn-zone-parcels-k2.tsv": "c0d560d317cc6425aa2bf5ad5ed0b39b67e50482eac12b4334673a12364704e1",
+  "mixed-knn-zones-self-k2.tsv": "d470aed102aa204019447ae37f5cdbb470ff20836c0c0c72e7d8921b3540f53e",
+  "mixed-lateral-filtered-k2.tsv": "236482c22fb45de7b2b5d1fc17b5b9076960f606b719ee571adef049e1fb0d28",
+  "mixed-lateral-joined-count-k2.tsv": "2461d8af2303552859484a65194ba538fd11154fb8fa12961300914cbdea0e8b",
+  "mixed-lateral-parcels-zones-k20.tsv": "f4839f6c6f2e3fd101cb1e934f0611792b0d1d921b003dfa359d550e4c7ec156",
+  "mixed-lateral-zone-parcels-k3.tsv": "fe398151e4fcef2056e260bc22b7a76259e38a4bcb75fa2c25c9be9be97520e6",
+  "mixed-lateral-zones-self-k2.tsv": "7cc84ef19bc25020dd044ff5f9270b9381ed91adb668b006b2845fb72091a754",
+  "mixed-no-statistics-distance-to-point.tsv": "0fa99305077e87a096e959bc60d3a810c6d35ae06681a70bbe6e2201bac63016",
+  "mixed-no-statistics-distance-to-polygon.tsv": "8f807cbc3ba0841a3bc11c3ef053fc0894c811be7a0fa7c52b500791ad568de7",
+  "mixed-no-statistics-dwithin-5-per-zone.tsv": "bff736799e75b28b54875c587dad2282264f62436881be431e289b7b2b77d2c3",
+  "mixed-no-statistics-dwithin-left-count.tsv": "101509ad4b26a9291efe771e76b7128512d4a6f68722afb66d94bcf94cbd7e63",
+  "mixed-no-statistics-knn-zone-parcels-k2.tsv": "c0d560d317cc6425aa2bf5ad5ed0b39b67e50482eac12b4334673a12364704e1",
+  "mixed-no-statistics-knn-zones-self-k2.tsv": "d470aed102aa204019447ae37f5cdbb470ff20836c0c0c72e7d8921b3540f53e",
+  "mixed-no-statistics-lateral-filtered-k2.tsv": "236482c22fb45de7b2b5d1fc17b5b9076960f606b719ee571adef049e1fb0d28",
+  "mixed-no-statistics-lateral-joined-count-k2.tsv": "2461d8af2303552859484a65194ba538fd11154fb8fa12961300914cbdea0e8b",
+  "mixed-no-statistics-lateral-parcels-zones-k20.tsv": "f4839f6c6f2e3fd101cb1e934f0611792b0d1d921b003dfa359d550e4c7ec156",
+  "mixed-no-statistics-lateral-zone-parcels-k3.tsv": "fe398151e4fcef2056e260bc22b7a76259e38a4bcb75fa2c25c9be9be97520e6",
+  "mixed-no-statistics-lateral-zones-self-k2.tsv": "7cc84ef19bc25020dd044ff5f9270b9381ed91adb668b006b2845fb72091a754",
+  "mixed-no-statistics-operator-top-5.tsv": "19781910c99d82696571763f630f1dabddfe0965481ce29fc6a0d624d9b353d0",
+  "mixed-no-statistics-pairs-within-6.tsv": "8ac6313a288b3dc3708e30b01f54a431d6b787e0520c682f1b07528f2ed1aac6",
+  "mixed-no-statistics-zone-pairs-within-10.tsv": "6d674a743bf03728c996c7a4adc0f622d60e623edce2a6a4faba851f44bbba88",
+  "mixed-operator-top-5.tsv": "19781910c99d82696571763f630f1dabddfe0965481ce29fc6a0d624d9b353d0",
+  "mixed-pairs-within-6.tsv": "8ac6313a288b3dc3708e30b01f54a431d6b787e0520c682f1b07528f2ed1aac6",
+  "mixed-zone-pairs-within-10.tsv": "6d674a743bf03728c996c7a4adc0f622d60e623edce2a6a4faba851f44bbba88",
+  "operator-top-5.sql": "c6143a1e40d348fafadd2dc22d1342163b2e69bf4d2c888248829fe0ab6cf27c",
+  "pairs-within-6.sql": "7d47043b4ed6830b2e778775bfb7620cc7fa575bd1818281b3e126ffa89654d7",
+  "parcels-mixed-declared.parquet": "e5628b7385ba9513907274ecad7795fdac102eb3e2b511d8e01aa0cef5477608",
+  "parcels-mixed-no-statistics.parquet": "d4cc9796f58d331ab036ec8bbc896b315f6bd813fded3d13e49fb9d867756d58",
+  "parcels-mixed.parquet": "e8d1f336ce7d50baa1f571419a1a25fed4652f1341b34c5f1f41b54032306bb4",
+  "parcels-regions.parquet": "efa85c3de215814bbc763fb664f4e9a6513054a34b40a97bffd80f155bf19e48",
+  "regions-distance-to-point.tsv": "48b7234d76be8b2a2761e8c3d13e69fbca45d1868b469d10528e442dc5f42102",
+  "regions-distance-to-polygon.tsv": "65426c9d253a73ecd90297f212bda47d5aa8e0c14ae42132d43951593b6e7968",
+  "regions-dwithin-5-per-zone.tsv": "90bb75c1803a0a9d115bac5035c591c7e9abc14a47ef428f0285d7edce329556",
+  "regions-dwithin-left-count.tsv": "d40aa0b915fc05ca76cd17b3c616d6f776d211cc4c1d1af1a4ddfd8a43d8c340",
+  "regions-knn-zone-parcels-k2.tsv": "37e618e91d5a31e9d0d91d6266484230b62606f0ebbcb7ea7a47bc46c36edae0",
+  "regions-knn-zones-self-k2.tsv": "5a515c4bd26907554231adb41100fc5f7bbc9b1ae4861c0be9958f95140f85e3",
+  "regions-lateral-filtered-k2.tsv": "503c77422648fd6e8c964ecec1cf62ebd0609c9a99b6912af2add9c86f40e887",
+  "regions-lateral-joined-count-k2.tsv": "edfe2a3adac182a4e5e51a9987341650ef296d8ebf50d64d4228f7117420ef87",
+  "regions-lateral-parcels-zones-k20.tsv": "210732402033a3587f02173a7f2ca7eb18240df38e6b0dfe344463217aeddf17",
+  "regions-lateral-zone-parcels-k3.tsv": "529f1f90ac862e629c99a69d62fcbf5486be0ea92f95aa0966d7bfa6eff04288",
+  "regions-lateral-zones-self-k2.tsv": "8c0797a56ec46b7b1d5c8606eb2c6e0219cb1c594c484fd73e2b72af46a6353c",
+  "regions-operator-top-5.tsv": "19781910c99d82696571763f630f1dabddfe0965481ce29fc6a0d624d9b353d0",
+  "regions-pairs-within-6.tsv": "b55a6b3831ac4c094814e7ef3eb8b291949ac3e305acae69c1c48b39a2b025f9",
+  "regions-zone-pairs-within-10.tsv": "402ebd5261dd4f829c462fecf62757c73cc4650c1d5b283f22a5fd859e46d3bb",
+  "zone-pairs-within-10.sql": "d901acc27835b3ec9e0865381bc79ad030583e9d3bafaf133862b3eefdb428fd",
+  "zones-mixed-declared.parquet": "0b3535227a3b9d1b298227a680d762e11cb9216d026c194bf1e7ff62aa45cb37",
+  "zones-mixed-no-statistics.parquet": "94482e91a464d08c24eeaa25ef0745023b601714de601c1a25b4d47dc7e7a34a",
+  "zones-mixed.parquet": "6963f2d4664fc5d2411d1343c5295f9d2c9d3901d8e99efa3e528aea4314a1e5",
+  "zones-regions.parquet": "5f623bad5dc4b41d9296b483776930ccf92a03a9584db880ddebed3801d6280d"
+ }
+}

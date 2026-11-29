@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+parent = "none"
+class = "novel"
+expect = "reference"
+family = "mixed"
+nearest = "none"
+why = "MIN/MAX over text per customer nation: PostgreSQL returns text, ordered by the C collation (byte order: leading spaces and commas sort first)"
+
+[admission]
+outcome = "admit"
+
+[compare]
+oracle = "sedonadb,duckdb"
+order = "bag"
+ties = "none"
+values = "exact"
+# PostgreSQL's result types (recorded from psql \gdesc in the pinned reference), checked against the published schema
+pg_types = ["text", "text", "text", "bigint"]

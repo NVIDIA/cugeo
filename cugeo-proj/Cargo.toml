@@ -1,0 +1,45 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+[package]
+name = "cugeo-proj"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85.1"
+license = "Apache-2.0"
+description = "Strict native CPU and CUDA coordinate transformation core"
+build = "build.rs"
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[features]
+default = []
+cuda = []
+qualification-telemetry = ["cuda"]
+experimental-plan-export = []
+
+[dependencies]
+serde = { version = "=1.0.219", features = ["derive"] }
+# Records and requests carry fp64 values that must parse back bit for bit.
+serde_json = { version = "=1.0.140", features = ["float_roundtrip"] }
+sha2 = "=0.10.8"
+
+[build-dependencies]
+serde = { version = "=1.0.219", features = ["derive"] }
+serde_json = "=1.0.140"
+sha2 = "=0.10.8"
+
+[dev-dependencies]
+
+[[bin]]
+name = "cugeo-proj-qualify"
+path = "src/bin/qualify.rs"
+
+[[bin]]
+name = "cugeo-proj-bench"
+path = "src/bin/bench.rs"
+
+[[bin]]
+name = "cugeo-proj-contract-fields"
+path = "src/bin/contract_fields.rs"

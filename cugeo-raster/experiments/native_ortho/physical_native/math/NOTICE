@@ -1,0 +1,12 @@
+Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This Rust host geometry translates time, rotation, interpolation, transform
+and ellipsoid equations from Orekit 11.3.2, Hipparchus 2.3, Rugged, Sen2VM
+1.3.0 and SXGeo 0.2.1 under the Apache License, Version 2.0. Their notices are
+recorded in ../../physical/NOTICE and the license in ../../physical/LICENSE.
+
+build_erfa.py builds the native ERFA 2.0.1 C sources distributed with
+pyerfa 2.0.1.5; it does not build or load the Python extension. The source
+archive URL and SHA-256 are pinned in that helper. ERFA's BSD-style license is
+retained as ERFA-LICENSE beside each isolated build, together with the source
+archive, extracted source and BUILD.json compilation and identity receipt.

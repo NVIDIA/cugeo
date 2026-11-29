@@ -1,0 +1,10 @@
+--- a/CMake/resolve_dependency_modules/arrow/CMakeLists.txt
++++ b/CMake/resolve_dependency_modules/arrow/CMakeLists.txt
+@@ -48,4 +48,7 @@
+     -DCMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}
+     -DBOOST_ROOT=${BOOST_ROOT}
+     -DBoost_NO_BOOST_CMAKE=TRUE
++    -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF
++    -DCMAKE_FIND_PACKAGE_NO_PACKAGE_REGISTRY=ON
++    -DCMAKE_EXPORT_NO_PACKAGE_REGISTRY=ON
+     -DCMAKE_POLICY_VERSION_MINIMUM=3.5

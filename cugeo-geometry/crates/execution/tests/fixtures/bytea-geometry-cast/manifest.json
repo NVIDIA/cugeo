@@ -1,0 +1,194 @@
+{
+ "cases": [
+  {
+   "name": "geometry-type",
+   "types": "it"
+  },
+  {
+   "name": "scalar-intersects",
+   "types": "ib"
+  },
+  {
+   "name": "filter-intersects",
+   "types": "i"
+  },
+  {
+   "name": "join-intersects",
+   "types": "ii"
+  },
+  {
+   "name": "scalar-dwithin",
+   "types": "ib"
+  },
+  {
+   "name": "join-dwithin",
+   "types": "ii"
+  },
+  {
+   "name": "point-ordinates",
+   "types": "idd"
+  },
+  {
+   "name": "scalar-subquery-implicit",
+   "types": "iddd"
+  },
+  {
+   "name": "scalar-subquery-explicit",
+   "types": "ittt"
+  },
+  {
+   "name": "explicit-area",
+   "types": "if"
+  },
+  {
+   "name": "explicit-buffer",
+   "types": "iff"
+  },
+  {
+   "name": "valid-row-of-bad",
+   "types": "it"
+  },
+  {
+   "name": "ewkb-srid",
+   "types": "itd"
+  }
+ ],
+ "errors": [
+  {
+   "code": "AmbiguousFunction",
+   "divergence": null,
+   "name": "ambiguous-area",
+   "postgresql": {
+    "message": "function st_area(bytea) is not unique",
+    "sqlstate": "42725"
+   },
+   "sqlstate": "42725"
+  },
+  {
+   "code": "AmbiguousFunction",
+   "divergence": null,
+   "name": "ambiguous-buffer",
+   "postgresql": {
+    "message": "function st_buffer(bytea, numeric) is not unique",
+    "sqlstate": "42725"
+   },
+   "sqlstate": "42725"
+  },
+  {
+   "code": "AmbiguousFunction",
+   "divergence": null,
+   "name": "ambiguous-intersects-join",
+   "postgresql": {
+    "message": "function st_intersects(bytea, bytea) is not unique",
+    "sqlstate": "42725"
+   },
+   "sqlstate": "42725"
+  },
+  {
+   "code": "AmbiguousFunction",
+   "divergence": null,
+   "name": "ambiguous-dwithin",
+   "postgresql": {
+    "message": "function st_dwithin(bytea, bytea, numeric) is not unique",
+    "sqlstate": "42725"
+   },
+   "sqlstate": "42725"
+  },
+  {
+   "code": "AmbiguousFunction",
+   "divergence": null,
+   "name": "ambiguous-distance-operator",
+   "postgresql": {
+    "message": "operator is not unique: bytea <-> bytea",
+    "sqlstate": "42725"
+   },
+   "sqlstate": "42725"
+  },
+  {
+   "code": "UndefinedFunction",
+   "divergence": null,
+   "name": "undefined-xmin",
+   "postgresql": {
+    "message": "function st_xmin(bytea) does not exist",
+    "sqlstate": "42883"
+   },
+   "sqlstate": "42883"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_MIXED_SRID",
+   "divergence": null,
+   "name": "ewkb-mixed-srid",
+   "postgresql": {
+    "message": "ST_Intersects: Operation on mixed SRID geometries (Point, 4326) != (Polygon, 0)",
+    "sqlstate": "XX000"
+   },
+   "sqlstate": "XX000"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_INVALID_WKB",
+   "divergence": {
+    "cugeo_message": "truncated record",
+    "reason": "cuGeo names the decoder's row status, not PostGIS's parser message",
+    "wording": true
+   },
+   "name": "invalid-bytes",
+   "postgresql": {
+    "message": "WKB structure does not match expected size!",
+    "sqlstate": "XX000"
+   },
+   "sqlstate": "XX000"
+  }
+ ],
+ "generator": "not in the repository: tools/bytea_geometry_cast_file_fixture.py; removed with the live PostGIS reference",
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\"",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "ambiguous-area.sql": "b5de084310dcdb884e9fdf8e284718f7f6b66972e6d6cae61a2be17bf09e129d",
+  "ambiguous-buffer.sql": "a0ae405d647a31812de4afaaea8b0b54dc2fa44b0a40894dcd9c62fa9e15299d",
+  "ambiguous-distance-operator.sql": "adea5d40e8a67b59c83017000802d0eaf0e8a654d0f88271cdde56ca2150f78c",
+  "ambiguous-dwithin.sql": "2835d53c78cd4a7621ab5b5f798737f6912d4b55c74e0a4d166a3f59b0f555a1",
+  "ambiguous-intersects-join.sql": "dbe8bcb78e1d107eaf28204aecb937fdcab973043c4087d81cf3436f1051f5ea",
+  "bad.parquet": "4b9addca66a07f74a2b35435b537c1e4430aabf82c5172a5368568022f29d026",
+  "ewkb-mixed-srid.sql": "3d56a918d9e2d22b74625a0e1ff5c0c813a39abcfeb9ab64f298a317a068d1ae",
+  "ewkb-srid.sql": "8616379527640b6ea2c774fd03af1360eb9b666989a7ca39984fd9457e02f5e1",
+  "ewkb-srid.tsv": "d17127c17784e9b65741ffbbcfbb3051400eb59453f87e5893aad05a88460fda",
+  "ewkb.parquet": "4e9be49ee13682be76a741ac8770a3168c77e55aba38942e46c9615bd6373b05",
+  "explicit-area.sql": "0029b54b9b441aead33bc543eb21df8da4ba1829fea3ee73a6a080611f0ab9f7",
+  "explicit-area.tsv": "b7c8a2887fea2d309ab014049841394fb57bab4dcebaa3e38d2e77014ffc9102",
+  "explicit-buffer.sql": "e36267719ccabfe20f438b95714ec5c4ad9bf291a06fc34c77964c47631daec8",
+  "explicit-buffer.tsv": "a9a98ea02b93f9daa4e390582d30e9bf5c77b9f0c2aad986c7fd6c4ece754d3c",
+  "filter-intersects.sql": "6c90cddef7ef81a2c79212f9f1c5447cca30499c436dd7f667f42064ac1a9f05",
+  "filter-intersects.tsv": "14c5e74c4b96ccef41cd94db73a9ec3348038ac094feca4fd897cecffa07cdae",
+  "geometry-type.sql": "ee0b2d2362a00979652c8ebd71d5beb13c5fd346060af1cd858526aeb3c84c60",
+  "geometry-type.tsv": "5d83c7f30e0ad9103c63abf71f44660327022349d66b2011ee226cdae863d96b",
+  "invalid-bytes.sql": "64d9b4f3bac92f2bbf359b4a49b320814e7a989e5026901ef14ac1ede5620fea",
+  "join-dwithin.sql": "126fe30a46881183bef512ad5a84a1ca1eb324e92d25bfcd4a57d81ce34a0c53",
+  "join-dwithin.tsv": "ef9e3e4f96b2dc213b1ed04f5abe767f7f27fcdb21b4464641565e49b2f7c7f5",
+  "join-intersects.sql": "4a0aca002861c9365ac60c21718d79efe346b677d44cf270fca9dba7cde87348",
+  "join-intersects.tsv": "ee71116d01834707c8abeb88ce858a7ec86f1877a2557981f7c28272d61749bd",
+  "point-ordinates.sql": "908c37a12dd4ea9cc69364ccde3454e51085aad395b755d1e06639dc17d51a56",
+  "point-ordinates.tsv": "276289d11dd366b47788cdf798dfb9b78d5f18b03b68eca6ada26d542784b839",
+  "points.parquet": "1f12a5445918b7e3418de8e2f3dfe7af9aa78189e8016cfc47295a03af601da9",
+  "scalar-dwithin.sql": "d3b1ee72c250d8fdc28170f2032ed0b9e43119690c56d166181a02d42e81b25e",
+  "scalar-dwithin.tsv": "520060604110b05b4b82388b96e24063a69632ae10b2186f06a3c34e5bcc2dd3",
+  "scalar-intersects.sql": "f15a07a414bb83d685921d1d129054c2d2f2f8d6593ffa081861a8cd25f808cb",
+  "scalar-intersects.tsv": "9a15f6a0def368b5dc2f315db69db8b5ab48d425ab8871ae1e8de3c4531e1660",
+  "scalar-subquery-explicit.sql": "08229ec5388689981a0acd222f7de99cca1e1721caaf8b27ad5c4dc840c373a2",
+  "scalar-subquery-explicit.tsv": "1caaa90068b7538a2208c5e33356403594cb14548e842ffaa8436538dbd6c0c5",
+  "scalar-subquery-implicit.sql": "720c42753ac8488021fecd3580895055e36fca0f4296a4a9460f3797f2a436be",
+  "scalar-subquery-implicit.tsv": "aba554819619bf614e01f9f3e635cb46961f094c34753d9bfd8047d1a549bfd5",
+  "shapes.parquet": "e0e13b3525b3523cda0635dc9174890e6b3d00f284700b29e1d0e5e3de4d186a",
+  "undefined-xmin.sql": "00572ad2a9dfd1ebc5b81ba676a27fbe5633facae4f54c169db86c452a54a48c",
+  "valid-row-of-bad.sql": "e2a593cf88f73fb8541003137fb2e36f103e8fc3b3e065d67b13b57d38fa45df",
+  "valid-row-of-bad.tsv": "0264457054b2d6f58e1ae642dab18215962675cc2b00ada9b6d7696c7b53ce08"
+ }
+}

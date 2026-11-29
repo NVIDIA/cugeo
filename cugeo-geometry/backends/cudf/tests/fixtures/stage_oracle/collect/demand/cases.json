@@ -1,0 +1,202 @@
+[
+  {
+    "name": "nonfinite_guarded_and",
+    "sql": "WITH src(grp,g) AS (SELECT grp,ST_GeomFromWKB(geometry) FROM points) SELECT grp,ST_Area(ST_ConvexHull(ST_Collect(g))) AS area FROM src GROUP BY grp HAVING COUNT(*)>2 AND ST_Area(ST_ConvexHull(ST_Collect(g)))>1 ORDER BY grp;",
+    "kinds": "sa",
+    "source": "nonfinite.parquet",
+    "rows": [
+      [
+        "good",
+        "6"
+      ]
+    ],
+    "sqlstate": "00000",
+    "reference": {
+      "packet": "nonfinite",
+      "query": "nonfinite_guarded_and"
+    }
+  },
+  {
+    "name": "nonfinite_guarded_or",
+    "sql": "WITH src(grp,g) AS (SELECT grp,ST_GeomFromWKB(geometry) FROM points) SELECT grp,COUNT(*) AS n FROM src GROUP BY grp HAVING COUNT(*)<3 OR ST_Area(ST_ConvexHull(ST_Collect(g)))>1 ORDER BY grp;",
+    "kinds": "si",
+    "source": "nonfinite.parquet",
+    "rows": [
+      [
+        "bad",
+        "1"
+      ],
+      [
+        "good",
+        "3"
+      ]
+    ],
+    "sqlstate": "00000",
+    "reference": {
+      "packet": "nonfinite",
+      "query": "nonfinite_guarded_or"
+    }
+  },
+  {
+    "name": "nonfinite_guarded_case",
+    "sql": "WITH src(grp,g) AS (SELECT grp,ST_GeomFromWKB(geometry) FROM points) SELECT grp,CASE WHEN COUNT(*)>2 THEN ST_Area(ST_ConvexHull(ST_Collect(g))) ELSE NULL END AS area FROM src GROUP BY grp ORDER BY grp;",
+    "kinds": "sa",
+    "source": "nonfinite.parquet",
+    "rows": [
+      [
+        "bad",
+        null
+      ],
+      [
+        "good",
+        "6"
+      ]
+    ],
+    "sqlstate": "00000",
+    "reference": {
+      "packet": "nonfinite",
+      "query": "nonfinite_guarded_case"
+    }
+  },
+  {
+    "name": "nonfinite_demanded",
+    "sql": "WITH src(grp,g) AS (SELECT grp,ST_GeomFromWKB(geometry) FROM points) SELECT grp,ST_Area(ST_ConvexHull(ST_Collect(g))) AS area FROM src GROUP BY grp ORDER BY grp;",
+    "kinds": "sa",
+    "source": "nonfinite.parquet",
+    "rows": [
+      [
+        "bad",
+        "0"
+      ],
+      [
+        "good",
+        "6"
+      ]
+    ],
+    "sqlstate": "00000",
+    "reference": {
+      "packet": "nonfinite",
+      "query": "nonfinite_demanded"
+    }
+  },
+  {
+    "name": "mixed_guarded_and",
+    "sql": "WITH src(grp,g) AS (SELECT grp,ST_GeomFromWKB(geometry) FROM points) SELECT grp,ST_Area(ST_ConvexHull(ST_Collect(g))) AS area FROM src GROUP BY grp HAVING COUNT(*)>2 AND ST_Area(ST_ConvexHull(ST_Collect(g)))>1 ORDER BY grp;",
+    "kinds": "sa",
+    "source": "mixed.parquet",
+    "rows": [
+      [
+        "good",
+        "6"
+      ]
+    ],
+    "sqlstate": "00000",
+    "reference": {
+      "packet": "demand_first",
+      "query": "demand_first_and"
+    }
+  },
+  {
+    "name": "mixed_guarded_or",
+    "sql": "WITH src(grp,g) AS (SELECT grp,ST_GeomFromWKB(geometry) FROM points) SELECT grp,COUNT(*) AS n FROM src GROUP BY grp HAVING COUNT(*)<3 OR ST_Area(ST_ConvexHull(ST_Collect(g)))>1 ORDER BY grp;",
+    "kinds": "si",
+    "source": "mixed.parquet",
+    "rows": [
+      [
+        "bad",
+        "2"
+      ],
+      [
+        "good",
+        "3"
+      ]
+    ],
+    "sqlstate": "00000",
+    "reference": {
+      "packet": "demand_first",
+      "query": "demand_first_or"
+    }
+  },
+  {
+    "name": "mixed_guarded_case",
+    "sql": "WITH src(grp,g) AS (SELECT grp,ST_GeomFromWKB(geometry) FROM points) SELECT grp,CASE WHEN COUNT(*)>2 THEN ST_Area(ST_ConvexHull(ST_Collect(g))) ELSE NULL END AS area FROM src GROUP BY grp ORDER BY grp;",
+    "kinds": "sa",
+    "source": "mixed.parquet",
+    "rows": [
+      [
+        "bad",
+        null
+      ],
+      [
+        "good",
+        "6"
+      ]
+    ],
+    "sqlstate": "00000",
+    "reference": {
+      "packet": "demand_first",
+      "query": "demand_first_case"
+    }
+  },
+  {
+    "name": "mixed_demanded",
+    "sql": "WITH src(grp,g) AS (SELECT grp,ST_GeomFromWKB(geometry) FROM points) SELECT grp,ST_Area(ST_ConvexHull(ST_Collect(g))) AS area FROM src GROUP BY grp ORDER BY grp;",
+    "kinds": "sa",
+    "source": "mixed.parquet",
+    "rows": [],
+    "sqlstate": "XX000",
+    "reference": {
+      "packet": "original",
+      "query": "mixed_demanded"
+    }
+  },
+  {
+    "name": "count_gated_topk",
+    "sql": "WITH src(grp,g) AS (SELECT grp,ST_GeomFromWKB(geometry) FROM points) SELECT grp, ST_Area(ST_ConvexHull(ST_Collect(g))) AS area FROM src GROUP BY grp HAVING COUNT(*) > 2 ORDER BY area DESC,grp LIMIT 1;",
+    "kinds": "sa",
+    "source": "mixed-refuted.parquet",
+    "rows": [
+      [
+        "good",
+        "6"
+      ]
+    ],
+    "sqlstate": "00000",
+    "reference": {
+      "packet": "refuted_topk",
+      "query": "demand_first_topk"
+    },
+    "expect_replay": true
+  },
+  {
+    "name": "demanded_topk",
+    "sql": "WITH src(grp,g) AS (SELECT grp,ST_GeomFromWKB(geometry) FROM points) SELECT grp, ST_Area(ST_ConvexHull(ST_Collect(g))) AS area FROM src GROUP BY grp ORDER BY area DESC,grp LIMIT 1;",
+    "kinds": "sa",
+    "source": "mixed-refuted.parquet",
+    "rows": [],
+    "sqlstate": "XX000",
+    "reference": {
+      "packet": "refuted_topk",
+      "query": "demanded_topk"
+    },
+    "expect_replay": true
+  },
+  {
+    "name": "mixed_family_topk",
+    "sql": "WITH src(grp,g) AS (SELECT grp,ST_GeomFromWKB(geometry) FROM points) SELECT grp,ST_Area(ST_ConvexHull(ST_Collect(g))) AS area FROM src GROUP BY grp ORDER BY area DESC,grp LIMIT 1;",
+    "kinds": "sa",
+    "source": "family-refuted.parquet",
+    "rows": [
+      [
+        "good",
+        "6"
+      ]
+    ],
+    "sqlstate": "00000",
+    "reference": {
+      "packet": "refuted_family",
+      "query": "mixed_family_topk"
+    },
+    "expect_replay": true
+  }
+]

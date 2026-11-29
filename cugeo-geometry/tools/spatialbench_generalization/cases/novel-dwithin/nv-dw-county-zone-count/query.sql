@@ -1,0 +1,1 @@
+SELECT c.z_zonekey, COUNT(*) AS zone_count FROM zone c JOIN zone z ON ST_DWithin(ST_GeomFromWKB(c.z_boundary),ST_GeomFromWKB(z.z_boundary),0.001) WHERE c.z_subtype='county' GROUP BY c.z_zonekey ORDER BY c.z_zonekey

@@ -1,0 +1,96 @@
+{
+  "case": {
+    "categories": ["deterministic-schema-fixture"],
+    "generator": "checked-fixture",
+    "id": "minimal"
+  },
+  "environment": {
+    "cuda": {},
+    "cugeo_proj": "fixture",
+    "proj": "fixture",
+    "proj_database": "fixture"
+  },
+  "numerics": {
+    "calculation": "float64",
+    "maximum_horizontal_error_metres": 0.000001,
+    "storage": "float64"
+  },
+  "outcomes": {
+    "result": "pass"
+  },
+  "profiles": [
+    {
+      "directions": {
+        "forward": {
+          "actual_rows_by_status": {"OK": 1},
+          "comparison_rows": 1,
+          "concrete_pairs": 1,
+          "expected_native_support": true,
+          "expected_rows_by_status": {"OK": 1},
+          "failed_row_non_nan_count": 0,
+          "maximum_horizontal_error_metres": 0.0,
+          "pair_results_by_outcome": {"pass": 1},
+          "pairs": [
+            {
+              "comparison_rows": 1,
+              "result": "pass",
+              "rows": 1,
+              "source": "EPSG:4326",
+              "target": "EPSG:3857"
+            }
+          ],
+          "result": "pass",
+          "rows": 1,
+          "status_mismatch_count": 0
+        },
+        "inverse": {
+          "actual_rows_by_status": {"OK": 1},
+          "comparison_rows": 1,
+          "concrete_pairs": 1,
+          "expected_native_support": true,
+          "expected_rows_by_status": {"OK": 1},
+          "failed_row_non_nan_count": 0,
+          "maximum_horizontal_error_metres": 0.0,
+          "pair_results_by_outcome": {"pass": 1},
+          "pairs": [
+            {
+              "comparison_rows": 1,
+              "result": "pass",
+              "rows": 1,
+              "source": "EPSG:3857",
+              "target": "EPSG:4326"
+            }
+          ],
+          "result": "pass",
+          "rows": 1,
+          "status_mismatch_count": 0
+        }
+      },
+      "horizontal_tolerance_metres": 0.000001,
+      "profile_id": "fixture-profile",
+      "registry_status": "implemented",
+      "scope": "supported"
+    }
+  ],
+  "schema_version": 1,
+  "source_identity": {
+    "cuda_source_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "generator_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "git_head": "dddddddddddddddddddddddddddddddddddddddd",
+    "git_status": "",
+    "library": {
+      "path": "fixture/libcugeo_proj.so",
+      "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    "registry_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "source_bundle": {
+      "members": [
+        {
+          "path": "fixture/input.json",
+          "sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      ],
+      "sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    }
+  }
+}

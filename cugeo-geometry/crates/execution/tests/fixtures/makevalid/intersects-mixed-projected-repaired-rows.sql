@@ -1,0 +1,1 @@
+SELECT t.id FROM (SELECT c.id, ST_MakeValid(ST_GeomFromWKB(c.g)) AS g FROM collapsed c) t WHERE ST_Intersects(ST_GeomFromText('POINT(2 3)'), CASE WHEN t.id = 1 THEN ST_GeomFromText('POLYGON((2 -2,5 8,-3 2,7 2,-1 8,2 -2))') ELSE t.g END)

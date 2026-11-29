@@ -1,0 +1,1441 @@
+{
+  "schema_version": 1,
+  "status": "implemented-unqualified",
+  "provider": {
+    "id": 1,
+    "name": "cuda-cpp",
+    "device_selection": "explicit available CUDA device ordinal",
+    "context": "selected CUDA device primary context; borrowed buffers must belong to it",
+    "hardware_execution_evidence": {
+      "device_ordinals": [
+        0
+      ],
+      "gpu": "RTX 4090",
+      "scope": "bounded tests only; additional-device hardware qualification remains unproven"
+    }
+  },
+  "capabilities": [
+    {
+      "operation": "MakeLine",
+      "entry_point": "cugeo_geometry_cuda_geometry_make_line_device",
+      "input": "ordered device row maps over planar XY Point pairs, including NULL and EMPTY",
+      "result": "owned WKB LineStrings preserving SRID and endpoint coordinate bits; EMPTY endpoints contribute no vertices",
+      "installed_interface": "geometry_make_line",
+      "semantic_contract": "make-line.md",
+      "status": "implemented-unqualified"
+    },
+    {
+      "operation": "CollectGroups",
+      "entry_point": "cugeo_geometry_cuda_geometry_collect_groups_device",
+      "input": "XY Point through MultiPolygon members partitioned by device Uint64 group offsets",
+      "result": "owned WKB collections preserving non-NULL member occurrences, typed EMPTY members and SRID; homogeneous simple families give their Multi type",
+      "installed_interface": "geometry_collect_groups",
+      "semantic_contract": "grouped-collect.md",
+      "status": "implemented-unqualified"
+    },
+    {
+      "operation": "GeometryToGeography",
+      "entry_point": "cugeo_geometry_cuda_geometry_to_geography_device",
+      "input": "Point, packed Region or WKB geometry and explicit output identity/context/stream; caller gathers demanded rows",
+      "result": "owned normalized XY with exact active Z/M, row states and member structure; WKB retains encoded dimensions, byte order, empty and nested members",
+      "installed_interface": "geometry_to_geography_device",
+      "semantic_contract": "../include/cugeo/geometry/cuda/cuda_interop/geometry_operations.h",
+      "status": "implemented-unqualified"
+    },
+    {
+      "operation": "SourceGeometryLabel",
+      "entry_point": "cugeo_geometry_cuda_geometry_relabel_device",
+      "input": "completed Point, region or WKB source geometry with CUGEO_GEOMETRY_CUDA_GEOMETRY_RELABEL_SHARE_STORAGE",
+      "result": "independent SRID identity sharing immutable device storage by reference; either handle may be released first",
+      "installed_interface": "geometry_source_label",
+      "semantic_contract": "../include/cugeo/geometry/cuda/cuda_interop/geometry_operations.h",
+      "status": "implemented-unqualified"
+    },
+    {
+      "operation": "Relate",
+      "entry_point": "cugeo_geometry_cuda_evaluate_selected_relate_device",
+      "input": "selected finite XY Point/Point or Point/Polygon/MultiPolygon, either order, actual row facts, all assurance tags, NULL and typed EMPTY",
+      "result": "owned nine row-major ASCII cells F/0/1/2 and validity, Arrow FixedSizeBinary(9), or nullable Boolean canonical-cell matches from the same evaluator",
+      "installed_interface": "selected_relate",
+      "semantic_contract": "selected-relate.md",
+      "status": "implemented-unqualified"
+    },
+    {
+      "operation": "NearestAllMinimum",
+      "entry_point": "cugeo_geometry_cuda_point_region_nearest_cursor_create",
+      "input": "CUGEO_GEOMETRY_CUDA_NEAREST_ALL_MINIMUM, k=0, planar XY Point and Polygon/MultiPolygon, optional inclusive finite nonnegative cutoff",
+      "result": "every exact native binary64 minimum occurrence below FLT_MAX; unresolved demanded nonempty pairs return CUGEO_GEOMETRY_CUDA_UNSUPPORTED",
+      "installed_interface": "nearest_all_minimum",
+      "semantic_contract": "point-region-nearest.md",
+      "status": "implemented-unqualified"
+    },
+    {
+      "operation": "FileGDBDecode",
+      "entry_point": "cugeo_geometry_cuda_geometry_decode_filegdb_device",
+      "input": "bounded device geometry fields with CUGEO_GEOMETRY_CUDA_FILEGDB_ADMIT_REJECTED and required row-status output",
+      "result": "owned geometry retaining valid rows and original positions, with marked NULL placeholders for recoverable malformed rows; bounds and unsupported rows fail the call",
+      "installed_interface": "filegdb_admit_rejected",
+      "semantic_contract": "filegdb-decoding.md",
+      "status": "implemented-unqualified"
+    },
+    {
+      "operation": "GeometryGather",
+      "entry_point": "cugeo_geometry_cuda_geometry_gather_device",
+      "input": "device row selections over mixed CUGEO_GEOMETRY_CUDA_WKB and decoded Point/region source handles with flags 0",
+      "result": "owned CUGEO_GEOMETRY_CUDA_WKB rows preserving coordinate bits, dimensions, NULL/EMPTY, member structure and NONEMPTY NaN-Point facts",
+      "installed_interface": "geometry_gather_wkb_mixed",
+      "semantic_contract": "../include/cugeo/geometry/cuda/cuda_interop/geometry_operations.h",
+      "status": "implemented-unqualified"
+    },
+    {
+      "operation": "GeometryGather",
+      "entry_point": "cugeo_geometry_cuda_geometry_gather_device",
+      "input": "device row selections over Point and region source handles with CUGEO_GEOMETRY_CUDA_GATHER_REGION_LAYOUT",
+      "result": "provider-owned copied rows in REGION storage; default same-kind gathers retain their storage kind",
+      "installed_interface": "geometry_gather_region_layout",
+      "semantic_contract": "../include/cugeo/geometry/cuda/cuda_interop/geometry_operations.h",
+      "status": "implemented-unqualified"
+    },
+    {
+      "operation": "MakeValid",
+      "entry_point": "cugeo_geometry_cuda_geometry_make_valid_device",
+      "input": "XY Polygon and MultiPolygon rows of a region or WKB geometry, through device row maps and selections",
+      "result": "the ST_MakeValid(geometry) default linework repair as CUGEO_GEOMETRY_CUDA_WKB storage: Polygon, MultiPolygon, LineString, MultiLineString, Point, MultiPoint or GeometryCollection rows",
+      "installed_interface": "make_valid_device",
+      "semantic_contract": "makevalid.md",
+      "status": "implemented-unqualified"
+    },
+    {
+      "operation": "IntersectsOperand",
+      "entry_point": "cugeo_geometry_cuda_geometry_derive_device",
+      "input": "rows of any layout and family, including nested GeometryCollections of CUGEO_GEOMETRY_CUDA_WKB storage, through a device selection",
+      "result": "REGION rows CUGEO_GEOMETRY_CUDA_INTERSECTS reads with the input rows' point sets: Point, LineString, Polygon and MultiPolygon rows as stored, a one-Point MultiPoint as its Point, every other row a MultiPolygon of its components with zero-area rings for lines and points; each pair locates Points by the ring rule in a Polygon or MultiPolygon input row and by the region rule in any other; with CUGEO_GEOMETRY_CUDA_GEOMETRY_DERIVE_STORED_ROWS, Point, LineString, Polygon and MultiPolygon rows as stored for any operation and any other selected row CUGEO_GEOMETRY_CUDA_UNSUPPORTED",
+      "installed_interface": "geometry_derive_intersects_operand",
+      "semantic_contract": "intersects-operand.md",
+      "status": "implemented-unqualified"
+    },
+    {
+      "operation": "CollectionExtract",
+      "entry_point": "cugeo_geometry_cuda_geometry_collection_extract_device",
+      "input": "completed or stream-ordered Point, region or WKB rows, including nested GeometryCollections, through device row maps and selections",
+      "result": "stream-ordered CUGEO_GEOMETRY_CUDA_WKB with device totals, validation and failure facts; the row of family 1|2|3 as stored, its EMPTY row, or the Multi of its nonempty components",
+      "installed_interface": "collection_extract_device",
+      "semantic_contract": "collection-extract.md",
+      "status": "implemented-unqualified"
+    },
+    {
+      "operation": "Intersects",
+      "left": ["Point", "Region"],
+      "right": ["Point", "Region"],
+      "input": "demanded Point, LineString, Polygon and MultiPolygon rows in decoded layouts",
+      "result": "paired-nullable-booleans",
+      "entry_point": "cugeo_geometry_cuda_evaluate_selected_region_pairs_device",
+      "semantic_contract": "region-pair-predicates.md",
+      "status": "implemented-unqualified"
+    },
+    {
+      "operation": "Contains",
+      "left": "Region",
+      "right": "Region",
+      "result": "paired-nullable-booleans",
+      "entry_point": "cugeo_geometry_cuda_evaluate_selected_region_pairs_device",
+      "status": "implemented-unqualified"
+    },
+    {
+      "operation": "Intersects",
+      "left": "Point",
+      "right": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "result": "paired-nullable-booleans",
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "pairing": "explicit-original-region-row-per-point",
+      "status": "implemented-unqualified",
+      "entry_point": "cugeo_geometry_cuda_evaluate_pairs (legacy CRS admission), cugeo_geometry_cuda_evaluate_point_region (per-operation guards)",
+      "submission": [
+        "blocking",
+        "asynchronous-job through cugeo_geometry_cuda_evaluate_pairs_submit"
+      ],
+      "pair_domains": [
+        "explicit-M5-region-target-per-point",
+        "equal-length-aligned",
+        "two-original-row-index-maps-with-missing-sentinel",
+        "singleton-point-broadcast",
+        "singleton-region-broadcast"
+      ],
+      "pairing_entry_point": "cugeo_geometry_cuda_evaluate_pairing, cugeo_geometry_cuda_evaluate_pairing_device (indexed device maps)"
+    },
+    {
+      "operation": "Intersects",
+      "left": "Point",
+      "right": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "result": "nullable-key-grouped-counts",
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "preparation": "retained-region-index-and-separately-versioned-host-group-keys",
+      "status": "implemented-unqualified",
+      "entry_points": [
+        "cugeo_geometry_cuda_execute_prepared (operation/domain/version-aware)"
+      ],
+      "submission": [
+        "blocking",
+        "asynchronous-job through cugeo_geometry_cuda_execute_prepared_submit"
+      ]
+    },
+    {
+      "operation": "Intersects",
+      "left": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "right": "Point",
+      "result": "paired-nullable-booleans",
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "pairing": "explicit-original-region-row-per-point",
+      "entry_point": "cugeo_geometry_cuda_evaluate_point_region",
+      "submission": [
+        "blocking"
+      ],
+      "semantic_contract": "point-region-semantics.md",
+      "status": "implemented-unqualified",
+      "pair_domains": [
+        "explicit-M5-region-target-per-point",
+        "equal-length-aligned",
+        "two-original-row-index-maps-with-missing-sentinel",
+        "singleton-point-broadcast",
+        "singleton-region-broadcast"
+      ],
+      "pairing_entry_point": "cugeo_geometry_cuda_evaluate_pairing, cugeo_geometry_cuda_evaluate_pairing_device (indexed device maps)"
+    },
+    {
+      "operation": "Contains",
+      "left": "Point",
+      "right": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "result": "paired-nullable-booleans",
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "pairing": "explicit-original-region-row-per-point",
+      "entry_point": "cugeo_geometry_cuda_evaluate_point_region",
+      "submission": [
+        "blocking"
+      ],
+      "semantic_contract": "point-region-semantics.md",
+      "status": "implemented-unqualified",
+      "pair_domains": [
+        "explicit-M5-region-target-per-point",
+        "equal-length-aligned",
+        "two-original-row-index-maps-with-missing-sentinel",
+        "singleton-point-broadcast",
+        "singleton-region-broadcast"
+      ],
+      "pairing_entry_point": "cugeo_geometry_cuda_evaluate_pairing, cugeo_geometry_cuda_evaluate_pairing_device (indexed device maps)"
+    },
+    {
+      "operation": "Contains",
+      "left": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "right": "Point",
+      "result": "paired-nullable-booleans",
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "pairing": "explicit-original-region-row-per-point",
+      "entry_point": "cugeo_geometry_cuda_evaluate_point_region",
+      "submission": [
+        "blocking"
+      ],
+      "semantic_contract": "point-region-semantics.md",
+      "status": "implemented-unqualified",
+      "pair_domains": [
+        "explicit-M5-region-target-per-point",
+        "equal-length-aligned",
+        "two-original-row-index-maps-with-missing-sentinel",
+        "singleton-point-broadcast",
+        "singleton-region-broadcast"
+      ],
+      "pairing_entry_point": "cugeo_geometry_cuda_evaluate_pairing, cugeo_geometry_cuda_evaluate_pairing_device (indexed device maps)"
+    },
+    {
+      "operation": "Within",
+      "left": "Point",
+      "right": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "result": "paired-nullable-booleans",
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "pairing": "explicit-original-region-row-per-point",
+      "entry_point": "cugeo_geometry_cuda_evaluate_point_region",
+      "submission": [
+        "blocking"
+      ],
+      "semantic_contract": "point-region-semantics.md",
+      "status": "implemented-unqualified",
+      "pair_domains": [
+        "explicit-M5-region-target-per-point",
+        "equal-length-aligned",
+        "two-original-row-index-maps-with-missing-sentinel",
+        "singleton-point-broadcast",
+        "singleton-region-broadcast"
+      ],
+      "pairing_entry_point": "cugeo_geometry_cuda_evaluate_pairing, cugeo_geometry_cuda_evaluate_pairing_device (indexed device maps)"
+    },
+    {
+      "operation": "Within",
+      "left": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "right": "Point",
+      "result": "paired-nullable-booleans",
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "pairing": "explicit-original-region-row-per-point",
+      "entry_point": "cugeo_geometry_cuda_evaluate_point_region",
+      "submission": [
+        "blocking"
+      ],
+      "semantic_contract": "point-region-semantics.md",
+      "status": "implemented-unqualified",
+      "pair_domains": [
+        "explicit-M5-region-target-per-point",
+        "equal-length-aligned",
+        "two-original-row-index-maps-with-missing-sentinel",
+        "singleton-point-broadcast",
+        "singleton-region-broadcast"
+      ],
+      "pairing_entry_point": "cugeo_geometry_cuda_evaluate_pairing, cugeo_geometry_cuda_evaluate_pairing_device (indexed device maps)"
+    },
+    {
+      "operation": "Covers",
+      "left": "Point",
+      "right": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "result": "paired-nullable-booleans",
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "pairing": "explicit-original-region-row-per-point",
+      "entry_point": "cugeo_geometry_cuda_evaluate_point_region",
+      "submission": [
+        "blocking"
+      ],
+      "semantic_contract": "point-region-semantics.md",
+      "status": "implemented-unqualified",
+      "pair_domains": [
+        "explicit-M5-region-target-per-point",
+        "equal-length-aligned",
+        "two-original-row-index-maps-with-missing-sentinel",
+        "singleton-point-broadcast",
+        "singleton-region-broadcast"
+      ],
+      "pairing_entry_point": "cugeo_geometry_cuda_evaluate_pairing, cugeo_geometry_cuda_evaluate_pairing_device (indexed device maps)"
+    },
+    {
+      "operation": "Covers",
+      "left": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "right": "Point",
+      "result": "paired-nullable-booleans",
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "pairing": "explicit-original-region-row-per-point",
+      "entry_point": "cugeo_geometry_cuda_evaluate_point_region",
+      "submission": [
+        "blocking"
+      ],
+      "semantic_contract": "point-region-semantics.md",
+      "status": "implemented-unqualified",
+      "pair_domains": [
+        "explicit-M5-region-target-per-point",
+        "equal-length-aligned",
+        "two-original-row-index-maps-with-missing-sentinel",
+        "singleton-point-broadcast",
+        "singleton-region-broadcast"
+      ],
+      "pairing_entry_point": "cugeo_geometry_cuda_evaluate_pairing, cugeo_geometry_cuda_evaluate_pairing_device (indexed device maps)"
+    },
+    {
+      "operation": "CoveredBy",
+      "left": "Point",
+      "right": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "result": "paired-nullable-booleans",
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "pairing": "explicit-original-region-row-per-point",
+      "entry_point": "cugeo_geometry_cuda_evaluate_point_region",
+      "submission": [
+        "blocking"
+      ],
+      "semantic_contract": "point-region-semantics.md",
+      "status": "implemented-unqualified",
+      "pair_domains": [
+        "explicit-M5-region-target-per-point",
+        "equal-length-aligned",
+        "two-original-row-index-maps-with-missing-sentinel",
+        "singleton-point-broadcast",
+        "singleton-region-broadcast"
+      ],
+      "pairing_entry_point": "cugeo_geometry_cuda_evaluate_pairing, cugeo_geometry_cuda_evaluate_pairing_device (indexed device maps)"
+    },
+    {
+      "operation": "CoveredBy",
+      "left": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "right": "Point",
+      "result": "paired-nullable-booleans",
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "pairing": "explicit-original-region-row-per-point",
+      "entry_point": "cugeo_geometry_cuda_evaluate_point_region",
+      "submission": [
+        "blocking"
+      ],
+      "semantic_contract": "point-region-semantics.md",
+      "status": "implemented-unqualified",
+      "pair_domains": [
+        "explicit-M5-region-target-per-point",
+        "equal-length-aligned",
+        "two-original-row-index-maps-with-missing-sentinel",
+        "singleton-point-broadcast",
+        "singleton-region-broadcast"
+      ],
+      "pairing_entry_point": "cugeo_geometry_cuda_evaluate_pairing, cugeo_geometry_cuda_evaluate_pairing_device (indexed device maps)"
+    },
+    {
+      "operation": "Intersects",
+      "left": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "right": "Point",
+      "result": "nullable-key-grouped-counts",
+      "grouping": "original region keys, preserving NULL and duplicate keys",
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "left_domain": "explicit offset/count in SQL operand orientation",
+      "entry_point": "cugeo_geometry_cuda_execute_prepared",
+      "submission": [
+        "blocking",
+        "asynchronous-job through cugeo_geometry_cuda_execute_prepared_submit"
+      ],
+      "semantic_contract": "point-region-semantics.md",
+      "status": "implemented-unqualified"
+    },
+    {
+      "operation": "Contains",
+      "left": "Point",
+      "right": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "result": "nullable-key-grouped-counts",
+      "grouping": "original region keys, preserving NULL and duplicate keys",
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "left_domain": "explicit offset/count in SQL operand orientation",
+      "entry_point": "cugeo_geometry_cuda_execute_prepared",
+      "submission": [
+        "blocking",
+        "asynchronous-job through cugeo_geometry_cuda_execute_prepared_submit"
+      ],
+      "semantic_contract": "point-region-semantics.md",
+      "status": "implemented-unqualified"
+    },
+    {
+      "operation": "Contains",
+      "left": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "right": "Point",
+      "result": "nullable-key-grouped-counts",
+      "grouping": "original region keys, preserving NULL and duplicate keys",
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "left_domain": "explicit offset/count in SQL operand orientation",
+      "entry_point": "cugeo_geometry_cuda_execute_prepared",
+      "submission": [
+        "blocking",
+        "asynchronous-job through cugeo_geometry_cuda_execute_prepared_submit"
+      ],
+      "semantic_contract": "point-region-semantics.md",
+      "status": "implemented-unqualified"
+    },
+    {
+      "operation": "Within",
+      "left": "Point",
+      "right": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "result": "nullable-key-grouped-counts",
+      "grouping": "original region keys, preserving NULL and duplicate keys",
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "left_domain": "explicit offset/count in SQL operand orientation",
+      "entry_point": "cugeo_geometry_cuda_execute_prepared",
+      "submission": [
+        "blocking",
+        "asynchronous-job through cugeo_geometry_cuda_execute_prepared_submit"
+      ],
+      "semantic_contract": "point-region-semantics.md",
+      "status": "implemented-unqualified"
+    },
+    {
+      "operation": "Within",
+      "left": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "right": "Point",
+      "result": "nullable-key-grouped-counts",
+      "grouping": "original region keys, preserving NULL and duplicate keys",
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "left_domain": "explicit offset/count in SQL operand orientation",
+      "entry_point": "cugeo_geometry_cuda_execute_prepared",
+      "submission": [
+        "blocking",
+        "asynchronous-job through cugeo_geometry_cuda_execute_prepared_submit"
+      ],
+      "semantic_contract": "point-region-semantics.md",
+      "status": "implemented-unqualified"
+    },
+    {
+      "operation": "Covers",
+      "left": "Point",
+      "right": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "result": "nullable-key-grouped-counts",
+      "grouping": "original region keys, preserving NULL and duplicate keys",
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "left_domain": "explicit offset/count in SQL operand orientation",
+      "entry_point": "cugeo_geometry_cuda_execute_prepared",
+      "submission": [
+        "blocking",
+        "asynchronous-job through cugeo_geometry_cuda_execute_prepared_submit"
+      ],
+      "semantic_contract": "point-region-semantics.md",
+      "status": "implemented-unqualified"
+    },
+    {
+      "operation": "Covers",
+      "left": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "right": "Point",
+      "result": "nullable-key-grouped-counts",
+      "grouping": "original region keys, preserving NULL and duplicate keys",
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "left_domain": "explicit offset/count in SQL operand orientation",
+      "entry_point": "cugeo_geometry_cuda_execute_prepared",
+      "submission": [
+        "blocking",
+        "asynchronous-job through cugeo_geometry_cuda_execute_prepared_submit"
+      ],
+      "semantic_contract": "point-region-semantics.md",
+      "status": "implemented-unqualified"
+    },
+    {
+      "operation": "CoveredBy",
+      "left": "Point",
+      "right": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "result": "nullable-key-grouped-counts",
+      "grouping": "original region keys, preserving NULL and duplicate keys",
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "left_domain": "explicit offset/count in SQL operand orientation",
+      "entry_point": "cugeo_geometry_cuda_execute_prepared",
+      "submission": [
+        "blocking",
+        "asynchronous-job through cugeo_geometry_cuda_execute_prepared_submit"
+      ],
+      "semantic_contract": "point-region-semantics.md",
+      "status": "implemented-unqualified"
+    },
+    {
+      "operation": "CoveredBy",
+      "left": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "right": "Point",
+      "result": "nullable-key-grouped-counts",
+      "grouping": "original region keys, preserving NULL and duplicate keys",
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "left_domain": "explicit offset/count in SQL operand orientation",
+      "entry_point": "cugeo_geometry_cuda_execute_prepared",
+      "submission": [
+        "blocking",
+        "asynchronous-job through cugeo_geometry_cuda_execute_prepared_submit"
+      ],
+      "semantic_contract": "point-region-semantics.md",
+      "status": "implemented-unqualified"
+    },
+    {
+      "operation": "Intersects",
+      "left": "Point",
+      "right": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "result": "original-left-row-selection",
+      "consumers": [
+        "EXISTS",
+        "NOT_EXISTS"
+      ],
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "left_domain": "explicit offset/count in SQL operand orientation",
+      "entry_point": "cugeo_geometry_cuda_execute_prepared",
+      "submission": [
+        "blocking",
+        "asynchronous-job"
+      ],
+      "semantic_contract": "query-fragments.md",
+      "status": "implemented-unqualified"
+    },
+    {
+      "operation": "Intersects",
+      "left": "Point",
+      "right": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "result": "bounded-original-row-pair-batches",
+      "consumers": [
+        "EMIT_PAIRS"
+      ],
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "left_domain": "explicit offset/count in SQL operand orientation",
+      "entry_point": "cugeo_geometry_cuda_pair_cursor_create/next",
+      "submission": [
+        "bounded-next-with-atomic-cancellation"
+      ],
+      "semantic_contract": "query-fragments.md",
+      "status": "implemented-unqualified"
+    },
+    {
+      "operation": "Intersects",
+      "left": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "right": "Point",
+      "result": "original-left-row-selection",
+      "consumers": [
+        "EXISTS",
+        "NOT_EXISTS"
+      ],
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "left_domain": "explicit offset/count in SQL operand orientation",
+      "entry_point": "cugeo_geometry_cuda_execute_prepared",
+      "submission": [
+        "blocking",
+        "asynchronous-job"
+      ],
+      "semantic_contract": "query-fragments.md",
+      "status": "implemented-unqualified"
+    },
+    {
+      "operation": "Intersects",
+      "left": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "right": "Point",
+      "result": "bounded-original-row-pair-batches",
+      "consumers": [
+        "EMIT_PAIRS"
+      ],
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "left_domain": "explicit offset/count in SQL operand orientation",
+      "entry_point": "cugeo_geometry_cuda_pair_cursor_create/next",
+      "submission": [
+        "bounded-next-with-atomic-cancellation"
+      ],
+      "semantic_contract": "query-fragments.md",
+      "status": "implemented-unqualified"
+    },
+    {
+      "operation": "Contains",
+      "left": "Point",
+      "right": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "result": "original-left-row-selection",
+      "consumers": [
+        "EXISTS",
+        "NOT_EXISTS"
+      ],
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "left_domain": "explicit offset/count in SQL operand orientation",
+      "entry_point": "cugeo_geometry_cuda_execute_prepared",
+      "submission": [
+        "blocking",
+        "asynchronous-job"
+      ],
+      "semantic_contract": "query-fragments.md",
+      "status": "implemented-unqualified"
+    },
+    {
+      "operation": "Contains",
+      "left": "Point",
+      "right": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "result": "bounded-original-row-pair-batches",
+      "consumers": [
+        "EMIT_PAIRS"
+      ],
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "left_domain": "explicit offset/count in SQL operand orientation",
+      "entry_point": "cugeo_geometry_cuda_pair_cursor_create/next",
+      "submission": [
+        "bounded-next-with-atomic-cancellation"
+      ],
+      "semantic_contract": "query-fragments.md",
+      "status": "implemented-unqualified"
+    },
+    {
+      "operation": "Contains",
+      "left": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "right": "Point",
+      "result": "original-left-row-selection",
+      "consumers": [
+        "EXISTS",
+        "NOT_EXISTS"
+      ],
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "left_domain": "explicit offset/count in SQL operand orientation",
+      "entry_point": "cugeo_geometry_cuda_execute_prepared",
+      "submission": [
+        "blocking",
+        "asynchronous-job"
+      ],
+      "semantic_contract": "query-fragments.md",
+      "status": "implemented-unqualified"
+    },
+    {
+      "operation": "Contains",
+      "left": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "right": "Point",
+      "result": "bounded-original-row-pair-batches",
+      "consumers": [
+        "EMIT_PAIRS"
+      ],
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "left_domain": "explicit offset/count in SQL operand orientation",
+      "entry_point": "cugeo_geometry_cuda_pair_cursor_create/next",
+      "submission": [
+        "bounded-next-with-atomic-cancellation"
+      ],
+      "semantic_contract": "query-fragments.md",
+      "status": "implemented-unqualified"
+    },
+    {
+      "operation": "Within",
+      "left": "Point",
+      "right": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "result": "original-left-row-selection",
+      "consumers": [
+        "EXISTS",
+        "NOT_EXISTS"
+      ],
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "left_domain": "explicit offset/count in SQL operand orientation",
+      "entry_point": "cugeo_geometry_cuda_execute_prepared",
+      "submission": [
+        "blocking",
+        "asynchronous-job"
+      ],
+      "semantic_contract": "query-fragments.md",
+      "status": "implemented-unqualified"
+    },
+    {
+      "operation": "Within",
+      "left": "Point",
+      "right": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "result": "bounded-original-row-pair-batches",
+      "consumers": [
+        "EMIT_PAIRS"
+      ],
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "left_domain": "explicit offset/count in SQL operand orientation",
+      "entry_point": "cugeo_geometry_cuda_pair_cursor_create/next",
+      "submission": [
+        "bounded-next-with-atomic-cancellation"
+      ],
+      "semantic_contract": "query-fragments.md",
+      "status": "implemented-unqualified"
+    },
+    {
+      "operation": "Within",
+      "left": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "right": "Point",
+      "result": "original-left-row-selection",
+      "consumers": [
+        "EXISTS",
+        "NOT_EXISTS"
+      ],
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "left_domain": "explicit offset/count in SQL operand orientation",
+      "entry_point": "cugeo_geometry_cuda_execute_prepared",
+      "submission": [
+        "blocking",
+        "asynchronous-job"
+      ],
+      "semantic_contract": "query-fragments.md",
+      "status": "implemented-unqualified"
+    },
+    {
+      "operation": "Within",
+      "left": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "right": "Point",
+      "result": "bounded-original-row-pair-batches",
+      "consumers": [
+        "EMIT_PAIRS"
+      ],
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "left_domain": "explicit offset/count in SQL operand orientation",
+      "entry_point": "cugeo_geometry_cuda_pair_cursor_create/next",
+      "submission": [
+        "bounded-next-with-atomic-cancellation"
+      ],
+      "semantic_contract": "query-fragments.md",
+      "status": "implemented-unqualified"
+    },
+    {
+      "operation": "Covers",
+      "left": "Point",
+      "right": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "result": "original-left-row-selection",
+      "consumers": [
+        "EXISTS",
+        "NOT_EXISTS"
+      ],
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "left_domain": "explicit offset/count in SQL operand orientation",
+      "entry_point": "cugeo_geometry_cuda_execute_prepared",
+      "submission": [
+        "blocking",
+        "asynchronous-job"
+      ],
+      "semantic_contract": "query-fragments.md",
+      "status": "implemented-unqualified"
+    },
+    {
+      "operation": "Covers",
+      "left": "Point",
+      "right": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "result": "bounded-original-row-pair-batches",
+      "consumers": [
+        "EMIT_PAIRS"
+      ],
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "left_domain": "explicit offset/count in SQL operand orientation",
+      "entry_point": "cugeo_geometry_cuda_pair_cursor_create/next",
+      "submission": [
+        "bounded-next-with-atomic-cancellation"
+      ],
+      "semantic_contract": "query-fragments.md",
+      "status": "implemented-unqualified"
+    },
+    {
+      "operation": "Covers",
+      "left": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "right": "Point",
+      "result": "original-left-row-selection",
+      "consumers": [
+        "EXISTS",
+        "NOT_EXISTS"
+      ],
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "left_domain": "explicit offset/count in SQL operand orientation",
+      "entry_point": "cugeo_geometry_cuda_execute_prepared",
+      "submission": [
+        "blocking",
+        "asynchronous-job"
+      ],
+      "semantic_contract": "query-fragments.md",
+      "status": "implemented-unqualified"
+    },
+    {
+      "operation": "Covers",
+      "left": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "right": "Point",
+      "result": "bounded-original-row-pair-batches",
+      "consumers": [
+        "EMIT_PAIRS"
+      ],
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "left_domain": "explicit offset/count in SQL operand orientation",
+      "entry_point": "cugeo_geometry_cuda_pair_cursor_create/next",
+      "submission": [
+        "bounded-next-with-atomic-cancellation"
+      ],
+      "semantic_contract": "query-fragments.md",
+      "status": "implemented-unqualified"
+    },
+    {
+      "operation": "CoveredBy",
+      "left": "Point",
+      "right": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "result": "original-left-row-selection",
+      "consumers": [
+        "EXISTS",
+        "NOT_EXISTS"
+      ],
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "left_domain": "explicit offset/count in SQL operand orientation",
+      "entry_point": "cugeo_geometry_cuda_execute_prepared",
+      "submission": [
+        "blocking",
+        "asynchronous-job"
+      ],
+      "semantic_contract": "query-fragments.md",
+      "status": "implemented-unqualified"
+    },
+    {
+      "operation": "CoveredBy",
+      "left": "Point",
+      "right": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "result": "bounded-original-row-pair-batches",
+      "consumers": [
+        "EMIT_PAIRS"
+      ],
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "left_domain": "explicit offset/count in SQL operand orientation",
+      "entry_point": "cugeo_geometry_cuda_pair_cursor_create/next",
+      "submission": [
+        "bounded-next-with-atomic-cancellation"
+      ],
+      "semantic_contract": "query-fragments.md",
+      "status": "implemented-unqualified"
+    },
+    {
+      "operation": "CoveredBy",
+      "left": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "right": "Point",
+      "result": "original-left-row-selection",
+      "consumers": [
+        "EXISTS",
+        "NOT_EXISTS"
+      ],
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "left_domain": "explicit offset/count in SQL operand orientation",
+      "entry_point": "cugeo_geometry_cuda_execute_prepared",
+      "submission": [
+        "blocking",
+        "asynchronous-job"
+      ],
+      "semantic_contract": "query-fragments.md",
+      "status": "implemented-unqualified"
+    },
+    {
+      "operation": "CoveredBy",
+      "left": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "right": "Point",
+      "result": "bounded-original-row-pair-batches",
+      "consumers": [
+        "EMIT_PAIRS"
+      ],
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "left_domain": "explicit offset/count in SQL operand orientation",
+      "entry_point": "cugeo_geometry_cuda_pair_cursor_create/next",
+      "submission": [
+        "bounded-next-with-atomic-cancellation"
+      ],
+      "semantic_contract": "query-fragments.md",
+      "status": "implemented-unqualified"
+    },
+    {
+      "operation": "Intersects",
+      "left": "Point",
+      "right": "Point",
+      "result": "paired-nullable-booleans",
+      "status": "implemented-unqualified",
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "semantics": "coordinate equality (-0 equals 0); the right Point geometry pairs as single-vertex region rows",
+      "entry_point": "cugeo_geometry_cuda_evaluate_point_region, cugeo_geometry_cuda_evaluate_pairing, cugeo_geometry_cuda_evaluate_pairing_device (indexed device maps)"
+    },
+    {
+      "operation": "Contains",
+      "left": "Point",
+      "right": "Point",
+      "result": "paired-nullable-booleans",
+      "status": "implemented-unqualified",
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "semantics": "coordinate equality (-0 equals 0); the right Point geometry pairs as single-vertex region rows",
+      "entry_point": "cugeo_geometry_cuda_evaluate_point_region, cugeo_geometry_cuda_evaluate_pairing, cugeo_geometry_cuda_evaluate_pairing_device (indexed device maps)"
+    },
+    {
+      "operation": "Within",
+      "left": "Point",
+      "right": "Point",
+      "result": "paired-nullable-booleans",
+      "status": "implemented-unqualified",
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "semantics": "coordinate equality (-0 equals 0); the right Point geometry pairs as single-vertex region rows",
+      "entry_point": "cugeo_geometry_cuda_evaluate_point_region, cugeo_geometry_cuda_evaluate_pairing, cugeo_geometry_cuda_evaluate_pairing_device (indexed device maps)"
+    },
+    {
+      "operation": "Covers",
+      "left": "Point",
+      "right": "Point",
+      "result": "paired-nullable-booleans",
+      "status": "implemented-unqualified",
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "semantics": "coordinate equality (-0 equals 0); the right Point geometry pairs as single-vertex region rows",
+      "entry_point": "cugeo_geometry_cuda_evaluate_point_region, cugeo_geometry_cuda_evaluate_pairing, cugeo_geometry_cuda_evaluate_pairing_device (indexed device maps)"
+    },
+    {
+      "operation": "CoveredBy",
+      "left": "Point",
+      "right": "Point",
+      "result": "paired-nullable-booleans",
+      "status": "implemented-unqualified",
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "semantics": "coordinate equality (-0 equals 0); the right Point geometry pairs as single-vertex region rows",
+      "entry_point": "cugeo_geometry_cuda_evaluate_point_region, cugeo_geometry_cuda_evaluate_pairing, cugeo_geometry_cuda_evaluate_pairing_device (indexed device maps)"
+    },
+    {
+      "operation": "DWithin",
+      "left": "Point",
+      "right": "Point",
+      "result": "paired-nullable-booleans",
+      "status": "implemented-unqualified",
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "radius": [
+        "scalar-with-explicit-validity",
+        "host-per-occurrence-values-and-validity"
+      ],
+      "entry_point": "cugeo_geometry_cuda_evaluate_dwithin_pairs",
+      "submission": [
+        "blocking",
+        "asynchronous-job-with-copied-host-request-storage"
+      ],
+      "pair_domain": [
+        "aligned",
+        "two-logical-row-index-maps",
+        "singleton-left",
+        "singleton-right"
+      ],
+      "semantic_contract": "proximity-semantics.md"
+    },
+    {
+      "operation": "DWithin",
+      "left": "Point",
+      "right": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "result": "paired-nullable-booleans",
+      "status": "implemented-unqualified",
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "radius": [
+        "scalar-with-explicit-validity",
+        "host-per-occurrence-values-and-validity"
+      ],
+      "entry_point": "cugeo_geometry_cuda_evaluate_dwithin_pairs",
+      "submission": [
+        "blocking",
+        "asynchronous-job-with-copied-host-request-storage"
+      ],
+      "pair_domain": [
+        "aligned",
+        "two-logical-row-index-maps",
+        "singleton-left",
+        "singleton-right"
+      ],
+      "semantic_contract": "proximity-semantics.md"
+    },
+    {
+      "operation": "DWithin",
+      "left": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "right": "Point",
+      "result": "paired-nullable-booleans",
+      "status": "implemented-unqualified",
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "radius": [
+        "scalar-with-explicit-validity",
+        "host-per-occurrence-values-and-validity"
+      ],
+      "entry_point": "cugeo_geometry_cuda_evaluate_dwithin_pairs",
+      "submission": [
+        "blocking",
+        "asynchronous-job-with-copied-host-request-storage"
+      ],
+      "pair_domain": [
+        "aligned",
+        "two-logical-row-index-maps",
+        "singleton-left",
+        "singleton-right"
+      ],
+      "semantic_contract": "proximity-semantics.md"
+    },
+    {
+      "operation": "DWithin",
+      "left": "Point",
+      "right": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "result": "matching-row-pairs",
+      "status": "implemented-unqualified",
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "radius": [
+        "scalar-with-explicit-validity"
+      ],
+      "entry_point": "cugeo_geometry_cuda_pair_cursor_create/next",
+      "submission": "bounded cursor batches with cancellation, capacity retry, and retained result leases",
+      "pair_domain": "prepared region index and explicit SQL-left range; proximity-index traversal emits original logical row IDs",
+      "semantic_contract": "proximity-semantics.md"
+    },
+    {
+      "operation": "DWithin",
+      "left": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "right": "Point",
+      "result": "matching-row-pairs",
+      "status": "implemented-unqualified",
+      "input": [
+        "host-uploaded-immutable-device-geometry",
+        "borrowed-immutable-device-geometry-with-producer-stream",
+        "sdk-owned-wkb-geometry-with-demanded-family-admission"
+      ],
+      "radius": [
+        "scalar-with-explicit-validity"
+      ],
+      "entry_point": "cugeo_geometry_cuda_pair_cursor_create/next",
+      "submission": "bounded cursor batches with cancellation, capacity retry, and retained result leases",
+      "pair_domain": "prepared region index and explicit SQL-left range; proximity-index traversal emits original logical row IDs",
+      "semantic_contract": "proximity-semantics.md"
+    },
+    {
+      "operation": "GeographyDistancePairs",
+      "entry_point": "cugeo_geometry_cuda_measure_distance_pairs_device",
+      "input": "explicit WGS84 sphere or spheroid for the call or per pair; seven simple-feature families in packed or WKB storage; checked row maps or broadcasts; scalar or per-pair meters and validity for DWithin",
+      "result": "caller-owned nullable meter distances or mathematical inclusive radius decisions in pair order",
+      "installed_interface": "point_geography_distance",
+      "semantic_contract": "distance-pairs.md",
+      "status": "implemented-unqualified"
+    },
+    {
+      "operation": "Boundary",
+      "entry_point": "cugeo_geometry_cuda_geometry_derive_device",
+      "input": "selected planar XY Point, Polygon, MultiPolygon, empty and singleton LineString rows in existing normalized or WKB storage",
+      "result": "owned Point EMPTY or WKB LineString/MultiLineString/EMPTY MultiPoint/EMPTY GeometryCollection rows preserving copied XY, order, NULL and logical SRID; validated EMPTY-only collection-root storage fact",
+      "installed_interface": "geometry_derive_boundary",
+      "semantic_contract": "geometry-functions.md",
+      "status": "implemented-unqualified"
+    }
+  ],
+  "unsupported": [
+    "cuda-oxide provider",
+    "arbitrary caller-owned CUDA contexts",
+    "peer-device buffer import",
+    "asynchronous jobs for the new five-predicate point-region request",
+    "device-resident radius columns",
+    "prepared DWithin per-pair radii or selections",
+    "Region/Region DWithin"
+  ],
+  "qualification": "No historical qualification transfers. Exact shared-library and consumer binary execution evidence is required.",
+  "runtime": {
+    "status": "implemented-unqualified",
+    "submission": [
+      "blocking",
+      "asynchronous-job"
+    ],
+    "job_lifecycle": [
+      "query",
+      "wait",
+      "cancel",
+      "retained-inputs",
+      "blocking-final-release"
+    ],
+    "results": [
+      "bounded-blocking-host-export",
+      "device-consumer-lease-on-explicit-stream"
+    ],
+    "memory": "per-context exact owned physical device allocation cap; retained host export/request reservations; global CUDA residency is an admission snapshot",
+    "concurrency": "per-context reservation serialization; distinct SDK contexts may execute concurrently; legacy global-residency calls retain their admission serialization",
+    "interop": "explicit device/context and producer/consumer stream readiness; leases retain provider resources through consumer completion",
+    "ewkb_export": "blocking and stream-ordered root effective Int32 SRIDs per local export row; optional device span overrides uniform identity without normalization or reprojection for normalized and CUGEO_GEOMETRY_CUDA_WKB storage",
+    "row_id_leases": "typed cugeo_geometry_cuda_cuda_row_result_view via cugeo_geometry_cuda_result_borrow_rows_device; original Boolean/count view rejects row-ID result kinds"
+  },
+  "semantic_error_status": {
+    "CUGEO_GEOMETRY_CUDA_CRS_MISMATCH": 12,
+    "sqlstate": "XX000",
+    "scope": "new M5/M6/M7 entry points; legacy status values unchanged",
+    "CUGEO_GEOMETRY_CUDA_NEGATIVE_RADIUS": 13,
+    "CUGEO_GEOMETRY_CUDA_NON_FINITE_DISTANCE": 14,
+    "CUGEO_GEOMETRY_CUDA_DISTANCE_EVALUATION_FAILED": 15,
+    "CUGEO_GEOMETRY_CUDA_GEOMETRY_EVALUATION_FAILED": 16
+  },
+  "proximity_index_selection": "First eligible prepared DWithin cursor may build provider-private fixed1/32 lattice +/-2^19 eligibility flags after semantic checks and mandatory admission. Exact rounded-budget/allocation-only CAPACITY fallback continues exact prepared-region traversal without materializing a Cartesian pair domain; no scan for singleton or sentinel/NaN queries; retained cache charged until index release. Implemented-unqualified; no general-floating-point performance qualification.",
+  "coordinate_constructors": {
+    "entry_point": "cugeo_geometry_cuda_geometry_construct_device",
+    "operations": [
+      "Point",
+      "Envelope"
+    ],
+    "input": "nullable-device-binary64-columns-with-independent-scalar-broadcast-and-demand",
+    "output": "SDK-owned-XY-SRID0-WKB",
+    "status": "implemented-unqualified",
+    "semantic_contract": "geometry-constructors.md"
+  }
+}

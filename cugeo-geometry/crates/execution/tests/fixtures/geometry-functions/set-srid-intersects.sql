@@ -1,0 +1,1 @@
+SELECT id, ST_Intersects(ST_SetSRID(ST_GeomFromWKB(geom), 4326), ST_SetSRID(ST_GeomFromText('POLYGON((0 0, 5 0, 5 5, 0 5, 0 0))'), 4326)) AS i, ST_Contains(ST_SetSRID(ST_GeomFromText('POLYGON((0 0, 5 0, 5 5, 0 5, 0 0))'), 4326), ST_SetSRID(ST_GeomFromWKB(geom), 4326)) AS c FROM join_polygon_nullable ORDER BY id

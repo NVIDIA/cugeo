@@ -1,0 +1,1 @@
+SELECT id, GREATEST(i4, i8) AS k FROM vals WHERE LEAST(i8, 3) >= 1 ORDER BY k DESC, id LIMIT 9

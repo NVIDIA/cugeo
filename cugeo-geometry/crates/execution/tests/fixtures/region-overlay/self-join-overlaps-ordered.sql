@@ -1,0 +1,1 @@
+SELECT a.id, b.id, ST_Area(ST_Intersection(ST_GeomFromWKB(a.g), ST_GeomFromWKB(b.g))) AS o, ST_Difference(ST_GeomFromWKB(a.g), ST_GeomFromWKB(b.g)) AS g FROM ra a JOIN ra b ON a.id < b.id AND ST_Intersects(ST_GeomFromWKB(a.g), ST_GeomFromWKB(b.g)) ORDER BY o DESC, a.id, b.id LIMIT 5

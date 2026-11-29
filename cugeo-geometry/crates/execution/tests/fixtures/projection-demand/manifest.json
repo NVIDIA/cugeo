@@ -1,0 +1,901 @@
+{
+ "capture_sha256": "a186794743670f44a353217b4c37bbbc5c9194adfb0ff7b023f80b14d8288301",
+ "cases": [
+  {
+   "chunks": [
+    1
+   ],
+   "columns": [
+    [
+     "o_id",
+     "bigint"
+    ],
+    [
+     "v",
+     "double precision"
+    ]
+   ],
+   "name": "derived-source-guard",
+   "ordered": true
+  },
+  {
+   "chunks": [
+    1
+   ],
+   "columns": [
+    [
+     "o_id",
+     "bigint"
+    ],
+    [
+     "v",
+     "double precision"
+    ]
+   ],
+   "name": "direct-source-guard",
+   "ordered": true
+  },
+  {
+   "chunks": [
+    1
+   ],
+   "columns": [
+    [
+     "o_id",
+     "bigint"
+    ],
+    [
+     "q_id",
+     "bigint"
+    ],
+    [
+     "v",
+     "double precision"
+    ]
+   ],
+   "name": "derived-alias-and",
+   "ordered": true
+  },
+  {
+   "chunks": [
+    1
+   ],
+   "columns": [
+    [
+     "o_id",
+     "bigint"
+    ],
+    [
+     "q_id",
+     "bigint"
+    ],
+    [
+     "v",
+     "double precision"
+    ]
+   ],
+   "name": "direct-alias-and",
+   "ordered": true
+  },
+  {
+   "chunks": [
+    1
+   ],
+   "columns": [
+    [
+     "o_id",
+     "bigint"
+    ],
+    [
+     "q_id",
+     "bigint"
+    ]
+   ],
+   "name": "derived-alias-or",
+   "ordered": true
+  },
+  {
+   "chunks": [
+    1
+   ],
+   "columns": [
+    [
+     "o_id",
+     "bigint"
+    ],
+    [
+     "v",
+     "double precision"
+    ]
+   ],
+   "name": "derived-alias-case",
+   "ordered": true
+  },
+  {
+   "chunks": [
+    1
+   ],
+   "columns": [
+    [
+     "o_id",
+     "bigint"
+    ],
+    [
+     "q_id",
+     "bigint"
+    ],
+    [
+     "v",
+     "double precision"
+    ]
+   ],
+   "name": "derived-alias-null-case",
+   "ordered": true
+  },
+  {
+   "chunks": [
+    1
+   ],
+   "columns": [
+    [
+     "o_id",
+     "bigint"
+    ],
+    [
+     "q_id",
+     "bigint"
+    ],
+    [
+     "v",
+     "double precision"
+    ]
+   ],
+   "name": "derived-alias-repeated",
+   "ordered": true
+  },
+  {
+   "chunks": [
+    1
+   ],
+   "columns": [
+    [
+     "x",
+     "bigint"
+    ],
+    [
+     "y",
+     "bigint"
+    ],
+    [
+     "w",
+     "double precision"
+    ]
+   ],
+   "name": "derived-alias-chained",
+   "ordered": true
+  },
+  {
+   "chunks": [
+    1
+   ],
+   "columns": [
+    [
+     "o_id",
+     "bigint"
+    ],
+    [
+     "q_id",
+     "bigint"
+    ],
+    [
+     "v",
+     "double precision"
+    ]
+   ],
+   "name": "derived-stacked-filter-guard",
+   "ordered": true
+  },
+  {
+   "chunks": [
+    1
+   ],
+   "columns": [
+    [
+     "o_id",
+     "bigint"
+    ],
+    [
+     "q_id",
+     "bigint"
+    ],
+    [
+     "v",
+     "double precision"
+    ]
+   ],
+   "name": "direct-stacked-filter-guard",
+   "ordered": true
+  },
+  {
+   "chunks": [
+    1
+   ],
+   "columns": [
+    [
+     "o_id",
+     "bigint"
+    ],
+    [
+     "q_id",
+     "bigint"
+    ],
+    [
+     "v",
+     "double precision"
+    ]
+   ],
+   "name": "cte-alias-guard",
+   "ordered": true
+  },
+  {
+   "chunks": [
+    1
+   ],
+   "columns": [
+    [
+     "o_id",
+     "bigint"
+    ],
+    [
+     "v",
+     "double precision"
+    ]
+   ],
+   "name": "derived-alias-sort-guard",
+   "ordered": true
+  },
+  {
+   "chunks": [
+    1
+   ],
+   "columns": [
+    [
+     "o_id",
+     "bigint"
+    ],
+    [
+     "q_id",
+     "bigint"
+    ],
+    [
+     "v",
+     "double precision"
+    ]
+   ],
+   "name": "derived-alias-wrong-row",
+   "ordered": true
+  },
+  {
+   "chunks": [
+    1
+   ],
+   "columns": [
+    [
+     "o_id",
+     "bigint"
+    ],
+    [
+     "q_id",
+     "bigint"
+    ],
+    [
+     "v",
+     "double precision"
+    ]
+   ],
+   "name": "derived-alias-cost-ordered-guard",
+   "ordered": true
+  },
+  {
+   "chunks": [
+    1
+   ],
+   "columns": [
+    [
+     "o_id",
+     "bigint"
+    ],
+    [
+     "q_id",
+     "bigint"
+    ],
+    [
+     "v",
+     "double precision"
+    ]
+   ],
+   "name": "direct-alias-cost-ordered-guard",
+   "ordered": true
+  },
+  {
+   "chunks": [
+    1
+   ],
+   "columns": [
+    [
+     "o_id",
+     "bigint"
+    ],
+    [
+     "v",
+     "double precision"
+    ]
+   ],
+   "name": "derived-consumer-case",
+   "ordered": true
+  },
+  {
+   "chunks": [
+    1
+   ],
+   "columns": [
+    [
+     "o_id",
+     "bigint"
+    ],
+    [
+     "v",
+     "double precision"
+    ]
+   ],
+   "name": "direct-consumer-case",
+   "ordered": true
+  },
+  {
+   "chunks": [
+    1
+   ],
+   "columns": [
+    [
+     "o_id",
+     "bigint"
+    ],
+    [
+     "p",
+     "bigint"
+    ]
+   ],
+   "name": "derived-consumer-and",
+   "ordered": true
+  },
+  {
+   "chunks": [
+    1
+   ],
+   "columns": [
+    [
+     "o_id",
+     "bigint"
+    ],
+    [
+     "p",
+     "bigint"
+    ]
+   ],
+   "name": "derived-consumer-or",
+   "ordered": true
+  },
+  {
+   "chunks": [
+    1
+   ],
+   "columns": [
+    [
+     "o_id",
+     "bigint"
+    ],
+    [
+     "v",
+     "double precision"
+    ]
+   ],
+   "name": "derived-consumer-null-case",
+   "ordered": true
+  },
+  {
+   "chunks": [
+    1
+   ],
+   "columns": [
+    [
+     "o_id",
+     "bigint"
+    ],
+    [
+     "v",
+     "double precision"
+    ]
+   ],
+   "name": "derived-consumer-nested",
+   "ordered": true
+  },
+  {
+   "chunks": [
+    1
+   ],
+   "columns": [
+    [
+     "o_id",
+     "bigint"
+    ],
+    [
+     "q_id",
+     "bigint"
+    ],
+    [
+     "a",
+     "double precision"
+    ],
+    [
+     "b",
+     "double precision"
+    ]
+   ],
+   "name": "derived-consumer-repeated",
+   "ordered": true
+  },
+  {
+   "chunks": [
+    1
+   ],
+   "columns": [
+    [
+     "o_id",
+     "bigint"
+    ],
+    [
+     "v",
+     "double precision"
+    ]
+   ],
+   "name": "derived-consumer-chained",
+   "ordered": true
+  },
+  {
+   "chunks": [
+    1
+   ],
+   "columns": [
+    [
+     "o_id",
+     "bigint"
+    ],
+    [
+     "v",
+     "double precision"
+    ]
+   ],
+   "name": "cte-consumer-case",
+   "ordered": true
+  },
+  {
+   "chunks": [
+    1
+   ],
+   "columns": [
+    [
+     "o_id",
+     "bigint"
+    ],
+    [
+     "v",
+     "double precision"
+    ]
+   ],
+   "name": "derived-consumer-wrong-row",
+   "ordered": true
+  },
+  {
+   "chunks": [
+    1
+   ],
+   "columns": [
+    [
+     "o_id",
+     "bigint"
+    ],
+    [
+     "v",
+     "double precision"
+    ]
+   ],
+   "name": "derived-consumer-over-window-subquery",
+   "ordered": true
+  },
+  {
+   "chunks": [
+    1
+   ],
+   "columns": [
+    [
+     "o_id",
+     "bigint"
+    ],
+    [
+     "q_id",
+     "bigint"
+    ]
+   ],
+   "divergence": {
+    "model": "Input model: only ID 2 has a zero divisor. Its value is excluded by the source guard, the decisive OR operand, or the selected CASE arm; other IDs retain 1/(o_id-2).",
+    "model_sql": "SELECT o_id, q_id FROM (SELECT o_id, q_id, CASE WHEN o_id = 2 THEN NULL::double precision ELSE 1.0::double precision / (o_id::double precision - 2.0::double precision) END AS v FROM outer_rows) d WHERE v > 0 OR o_id = 2 ORDER BY o_id",
+    "postgresql": {
+     "message": "division by zero",
+     "sqlstate": "22012"
+    }
+   },
+   "name": "derived-alias-before-guard-error",
+   "ordered": true
+  },
+  {
+   "chunks": [
+    1
+   ],
+   "columns": [
+    [
+     "o_id",
+     "bigint"
+    ],
+    [
+     "v",
+     "double precision"
+    ],
+    [
+     "rn",
+     "bigint"
+    ]
+   ],
+   "divergence": {
+    "model": "Input model: only ID 2 has a zero divisor. Its value is excluded by the source guard, the decisive OR operand, or the selected CASE arm; other IDs retain 1/(o_id-2).",
+    "model_sql": "SELECT o_id, v, rn FROM (SELECT o_id, CASE WHEN o_id = 2 THEN NULL::double precision ELSE 1.0::double precision / (o_id::double precision - 2.0::double precision) END AS v, o_id + 0 AS c, row_number() OVER (PARTITION BY o_id ORDER BY o_id) AS rn FROM outer_rows) d WHERE c <> 2 ORDER BY o_id",
+    "postgresql": {
+     "message": "division by zero",
+     "sqlstate": "22012"
+    }
+   },
+   "name": "derived-window-alias-error",
+   "ordered": true
+  },
+  {
+   "chunks": [
+    1
+   ],
+   "columns": [
+    [
+     "o_id",
+     "bigint"
+    ],
+    [
+     "v",
+     "double precision"
+    ],
+    [
+     "rn",
+     "bigint"
+    ]
+   ],
+   "divergence": {
+    "model": "Input model: only ID 2 has a zero divisor. Its value is excluded by the source guard, the decisive OR operand, or the selected CASE arm; other IDs retain 1/(o_id-2).",
+    "model_sql": "SELECT o_id, CASE WHEN o_id <> 2 THEN v END AS v, rn FROM (SELECT o_id, CASE WHEN o_id = 2 THEN NULL::double precision ELSE 1.0::double precision / (o_id::double precision - 2.0::double precision) END AS v, row_number() OVER (PARTITION BY o_id ORDER BY o_id) AS rn FROM outer_rows) d ORDER BY o_id",
+    "postgresql": {
+     "message": "division by zero",
+     "sqlstate": "22012"
+    }
+   },
+   "name": "derived-window-consumer-error",
+   "ordered": true
+  },
+  {
+   "chunks": [
+    1
+   ],
+   "columns": [
+    [
+     "o_id",
+     "bigint"
+    ],
+    [
+     "v",
+     "double precision"
+    ],
+    [
+     "c",
+     "bigint"
+    ]
+   ],
+   "divergence": {
+    "model": "Input model: only ID 2 has a zero divisor. Its value is excluded by the source guard, the decisive OR operand, or the selected CASE arm; other IDs retain 1/(o_id-2).",
+    "model_sql": "SELECT o_id, CASE WHEN o_id <> 2 THEN v END AS v, c FROM (SELECT o_id, count(*) AS c, CASE WHEN o_id = 2 THEN NULL::double precision ELSE 1.0::double precision / (o_id::double precision - 2.0::double precision) END AS v FROM outer_rows GROUP BY o_id) d ORDER BY o_id",
+    "postgresql": {
+     "message": "division by zero",
+     "sqlstate": "22012"
+    }
+   },
+   "name": "derived-aggregate-consumer-error",
+   "ordered": true
+  },
+  {
+   "chunks": [
+    1
+   ],
+   "columns": [
+    [
+     "o_id",
+     "bigint"
+    ],
+    [
+     "v",
+     "double precision"
+    ],
+    [
+     "c",
+     "bigint"
+    ]
+   ],
+   "divergence": {
+    "model": "Input model: only ID 2 has a zero divisor. Its value is excluded by the source guard, the decisive OR operand, or the selected CASE arm; other IDs retain 1/(o_id-2).",
+    "model_sql": "SELECT o_id, CASE WHEN o_id <> 2 THEN v END AS v, c FROM (SELECT o_id, count(*) AS c, CASE WHEN o_id = 2 THEN NULL::double precision ELSE 1.0::double precision / (o_id::double precision - 2.0::double precision) END AS v FROM outer_rows GROUP BY o_id HAVING count(*) > 0) d ORDER BY o_id",
+    "postgresql": {
+     "message": "division by zero",
+     "sqlstate": "22012"
+    }
+   },
+   "name": "derived-having-consumer-error",
+   "ordered": true
+  },
+  {
+   "chunks": [],
+   "columns": [
+    [
+     "o_id",
+     "bigint"
+    ],
+    [
+     "v",
+     "double precision"
+    ]
+   ],
+   "divergence": {
+    "model": "Input model: only ID 2 has a zero divisor. Its value is excluded by the source guard, the decisive OR operand, or the selected CASE arm; other IDs retain 1/(o_id-2).",
+    "model_sql": "WITH d AS (SELECT o_id, CASE WHEN o_id = 2 THEN NULL::double precision ELSE 1.0::double precision / (o_id::double precision - 2.0::double precision) END AS v FROM outer_rows) SELECT a.o_id, CASE WHEN a.o_id <> 2 THEN b.v END AS v FROM d a JOIN d b ON a.o_id = b.o_id ORDER BY a.o_id",
+    "postgresql": {
+     "message": "division by zero",
+     "sqlstate": "22012"
+    }
+   },
+   "name": "cte-shared-consumer-error",
+   "ordered": true
+  },
+  {
+   "chunks": [],
+   "columns": [
+    [
+     "o_id",
+     "bigint"
+    ],
+    [
+     "q_id",
+     "bigint"
+    ],
+    [
+     "v",
+     "double precision"
+    ]
+   ],
+   "divergence": {
+    "model": "Input model: only ID 1 can join. Its quotient is 1; IDs 2 and 4 cannot contribute and demand neither division by zero nor overflow.",
+    "model_sql": "WITH d AS (SELECT o_id, q_id, 1::float8 AS v FROM outer_rows), e AS (SELECT * FROM d WHERE v IS NOT NULL) SELECT a.o_id, a.q_id, a.v FROM e a JOIN e b ON a.o_id = b.o_id WHERE a.o_id = 1 ORDER BY a.o_id",
+    "postgresql": {
+     "message": "division by zero",
+     "sqlstate": "22012"
+    }
+   },
+   "name": "shared-filter-mixed-clean",
+   "ordered": true
+  }
+ ],
+ "errors": [
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_DIVISION_BY_ZERO",
+   "divergence": null,
+   "name": "derived-stacked-filter-demanded-error",
+   "postgresql": {
+    "message": "division by zero",
+    "sqlstate": "22012"
+   },
+   "sqlstate": "22012"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_DIVISION_BY_ZERO",
+   "divergence": null,
+   "name": "direct-stacked-filter-demanded-error",
+   "postgresql": {
+    "message": "division by zero",
+    "sqlstate": "22012"
+   },
+   "sqlstate": "22012"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_DIVISION_BY_ZERO",
+   "divergence": null,
+   "name": "derived-kept-row-error",
+   "postgresql": {
+    "message": "division by zero",
+    "sqlstate": "22012"
+   },
+   "sqlstate": "22012"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_DIVISION_BY_ZERO",
+   "divergence": null,
+   "name": "derived-unguarded-alias-error",
+   "postgresql": {
+    "message": "division by zero",
+    "sqlstate": "22012"
+   },
+   "sqlstate": "22012"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_DIVISION_BY_ZERO",
+   "divergence": null,
+   "name": "derived-consumer-selected-error",
+   "postgresql": {
+    "message": "division by zero",
+    "sqlstate": "22012"
+   },
+   "sqlstate": "22012"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_DIVISION_BY_ZERO",
+   "divergence": null,
+   "name": "derived-consumer-condition-error",
+   "postgresql": {
+    "message": "division by zero",
+    "sqlstate": "22012"
+   },
+   "sqlstate": "22012"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_DIVISION_BY_ZERO",
+   "divergence": null,
+   "name": "derived-consumer-beside-arm-error",
+   "postgresql": {
+    "message": "division by zero",
+    "sqlstate": "22012"
+   },
+   "sqlstate": "22012"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_DIVISION_BY_ZERO",
+   "divergence": null,
+   "name": "shared-filter-mixed-division",
+   "postgresql": {
+    "message": "division by zero",
+    "sqlstate": "22012"
+   },
+   "sqlstate": "22012"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_NUMERIC_VALUE_OUT_OF_RANGE",
+   "divergence": null,
+   "input_error_model": {
+    "model": "Input model: only ID 4 can join. Its quotient overflows. ID 2 cannot contribute, so its division by zero cannot decide this error.",
+    "oracle_sql": "SELECT 1e308::float8 / 1e-308::float8 FROM outer_rows WHERE o_id = 4",
+    "postgresql": {
+     "message": "division by zero",
+     "sqlstate": "22012"
+    }
+   },
+   "name": "shared-filter-mixed-overflow",
+   "postgresql": {
+    "message": "value out of range: overflow",
+    "sqlstate": "22003"
+   },
+   "sqlstate": "22003"
+  }
+ ],
+ "generator": "not in the repository: tools/projection_demand_file_fixture.py; removed with the live PostGIS reference",
+ "input_sha256": {
+  "crates/execution/tests/fixtures/lateral-knn/outer_rows.parquet": "b38765e6ec65c6398439e500723556f6a1fae7b40f8c60329f6c05e788d113b7"
+ },
+ "reference": {
+  "build": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\"",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "cte-alias-guard.sql": "c4bdf0cb9961bac20f4b0ceb265194db2cfe295fe9186fbae1e32d1de23db6df",
+  "cte-alias-guard.tsv": "4c7fbf25c8f854a392b97de7ee6baa62488e8f04f5a1dbd109f4a8f34805a4b1",
+  "cte-consumer-case.sql": "5f4ba34b00ea44c28ac6e88025b79dfef832034721fb1484a92de0358d9c4bb9",
+  "cte-consumer-case.tsv": "7e475b3d86690387e1cc8fe52e5bcb496ba09cc777396541adff1faef89f965a",
+  "cte-shared-consumer-error.sql": "0019086b996d94d9a5fb5f5f0e64a7a9a28f3cbebab5d67c3069ecb35a21e13a",
+  "cte-shared-consumer-error.tsv": "7e475b3d86690387e1cc8fe52e5bcb496ba09cc777396541adff1faef89f965a",
+  "derived-aggregate-consumer-error.sql": "951c0003587690181e79e950dff0b76f2d90ce427191f58116d693de1677ca73",
+  "derived-aggregate-consumer-error.tsv": "bdc6979fe388ba626b9649e5fb0a998254d8f4dcfc52851d06b4fb54b96ee2b4",
+  "derived-alias-and.sql": "c3a835e235757ac591a0f2573375cb4cecc8a2bb2d01090add6ba010482ee147",
+  "derived-alias-and.tsv": "4c7fbf25c8f854a392b97de7ee6baa62488e8f04f5a1dbd109f4a8f34805a4b1",
+  "derived-alias-before-guard-error.sql": "df9a67f37d5a247e4fb08306a3ef41a4c61a8ae9c499ebabac3714adaa868242",
+  "derived-alias-before-guard-error.tsv": "4df9c4d560b79d356d021919e02dd1f88b9b3a0397b1010441c7fe5c07fde705",
+  "derived-alias-case.sql": "7a3205da2a004f9814a9991639c735a5a35faba4b010764c89ce9f419be9ce2b",
+  "derived-alias-case.tsv": "ff8b56c2ce2eaae5725ad5250201d43d5944fc11d1e70ebb0d9c0c520cd8813b",
+  "derived-alias-chained.sql": "bf245ba137f6cb52d0982de2c0a91363b10447efbc189d5e33351bc53db2476f",
+  "derived-alias-chained.tsv": "4c7fbf25c8f854a392b97de7ee6baa62488e8f04f5a1dbd109f4a8f34805a4b1",
+  "derived-alias-cost-ordered-guard.sql": "d9d5f990dab64338cdbe945b991b7cba37ab5e5a516fcb20da67b62652dd4d04",
+  "derived-alias-cost-ordered-guard.tsv": "4c7fbf25c8f854a392b97de7ee6baa62488e8f04f5a1dbd109f4a8f34805a4b1",
+  "derived-alias-null-case.sql": "b206c0db1934033b639e37effc08a67fb7eb63a6bcc0452ea1adf0b60f7c0cfd",
+  "derived-alias-null-case.tsv": "4c7fbf25c8f854a392b97de7ee6baa62488e8f04f5a1dbd109f4a8f34805a4b1",
+  "derived-alias-or.sql": "483690bdd4c867df7864d240b3e1b5b20b859dfcbb345bc7034922671d13d40d",
+  "derived-alias-or.tsv": "4df9c4d560b79d356d021919e02dd1f88b9b3a0397b1010441c7fe5c07fde705",
+  "derived-alias-repeated.sql": "1b8ed0754416f4f3eb51ae688ed3ed6bd8cbbf323a78b273a937c4ba2a76c389",
+  "derived-alias-repeated.tsv": "0ef979df52e9718f2827f00a181d05e9183b8e98f5e03ff969bd9deba8ded07e",
+  "derived-alias-sort-guard.sql": "d4c0b5731b4e647ccdccfe000cf91a1bb2ea6728beb5262eb713b9ca66c8c6cf",
+  "derived-alias-sort-guard.tsv": "ff8b56c2ce2eaae5725ad5250201d43d5944fc11d1e70ebb0d9c0c520cd8813b",
+  "derived-alias-wrong-row.sql": "3d7b8275f1e4fbe5aa014e07de76b14464cdf5d0a8ee91cce8f757d757762f2d",
+  "derived-alias-wrong-row.tsv": "67c62d4080ac4a6a637b803e3e8be6ad9a566035a3d75ca621c6ab8f9b1f3a84",
+  "derived-consumer-and.sql": "4668b884efe24a4b524e2f557864c8275fd37bceeb6fb025fcb7ab0656aed352",
+  "derived-consumer-and.tsv": "cf001fa4d1abb8c9f6e71b4ee40ffe3e9631d42db4bcf603c2980a5d527428b6",
+  "derived-consumer-beside-arm-error.sql": "ba83b5eedd0132b4a06f48c7279a6f0cf3682e24f91de9f496daca7b40eefc68",
+  "derived-consumer-case.sql": "cff91460939f14f84948599508988e341b96bdb72a1fad80b236244ee0481389",
+  "derived-consumer-case.tsv": "7e475b3d86690387e1cc8fe52e5bcb496ba09cc777396541adff1faef89f965a",
+  "derived-consumer-chained.sql": "c6dde953e58784c39e4f5233161c292226c6c788eca21aa063a525491dc3440f",
+  "derived-consumer-chained.tsv": "452fd051595245babdfb4007c6051a85b5e5d9e330e5e207d2adc060bdcbdab9",
+  "derived-consumer-condition-error.sql": "0c567c93c57ce3407c195462f9582403c5cd618d1033a7fa6b1e9b6fc152730f",
+  "derived-consumer-nested.sql": "b22d6a705fa3643129629e8a2aae01811123f075122cd51f876a5eda3577a459",
+  "derived-consumer-nested.tsv": "3e05847c7ed4836dda597a2c94cccef16611775ec1c4f845e6258f993166c0e5",
+  "derived-consumer-null-case.sql": "1d5f28cf459d49a42c0f02d8ae147793e5dc75870953e7b6aeb759e6325ab40b",
+  "derived-consumer-null-case.tsv": "7e475b3d86690387e1cc8fe52e5bcb496ba09cc777396541adff1faef89f965a",
+  "derived-consumer-or.sql": "926ce916bed3e8c1d36cd0cd9f8218a91abe4f0fadca2131bb2adc3057908257",
+  "derived-consumer-or.tsv": "64991f413ff1cb06b35ee095ca4e0faaa7075ec7aabdde9d0e34c70ed99dff68",
+  "derived-consumer-over-window-subquery.sql": "1397c8b296ca33749d1faafbc57a0b5c56eb8c51738a1454a377087b867e822b",
+  "derived-consumer-over-window-subquery.tsv": "7e475b3d86690387e1cc8fe52e5bcb496ba09cc777396541adff1faef89f965a",
+  "derived-consumer-repeated.sql": "22d9a0252494c4f935474964696c2accb57a873a39075b96b669a4a9e0da94ce",
+  "derived-consumer-repeated.tsv": "6ba65278641decec97d728663878f8948d6940b601fe49893762a98f96b29ad2",
+  "derived-consumer-selected-error.sql": "cf47ee4ef5b046e32ad5a74fca364ea483613d8fbb1c397f7658c700914c3ea4",
+  "derived-consumer-wrong-row.sql": "0c09d37497a994145de386fe3be7f956b2712d04d50e4ee5638c5ccab89a9254",
+  "derived-consumer-wrong-row.tsv": "e568ff2329723c6b41a06e3fa935bfe18a78678ba0670184978151472f064ff3",
+  "derived-having-consumer-error.sql": "a668f504fa7bd6ef1a5a8141e5167a330de09b770cb5f0d3cc3c8f734ae93bf2",
+  "derived-having-consumer-error.tsv": "bdc6979fe388ba626b9649e5fb0a998254d8f4dcfc52851d06b4fb54b96ee2b4",
+  "derived-kept-row-error.sql": "0772dafae14b28c259a639c618ae00eebc1d41021954ba06a95fab25e62e16a8",
+  "derived-source-guard.sql": "e8005396e4b75d0eadfad81202a249f45aed2ec5d702c8568165f581e7edfdb8",
+  "derived-source-guard.tsv": "b1563808933d69e3629a7c2e494ff5e13cf9b502ea7e6a4929f86a5c1242d43a",
+  "derived-stacked-filter-demanded-error.sql": "a787cf41b43a11b9c9e9c91b49122b7c23b4d223b5f3d28bd6815769bb319aa0",
+  "derived-stacked-filter-guard.sql": "43ee8713b4e229867d5ea9874b9b9ad8b2eb8586356274976435473a469aff83",
+  "derived-stacked-filter-guard.tsv": "f21be8e34090af4b16c1d4eb97099e20ee3f2b6c229b253c0f31d72e83aadee4",
+  "derived-unguarded-alias-error.sql": "09ce0ca18d8756473197a5bce70cb14428515a10e80f3723917d84b04dae47a9",
+  "derived-window-alias-error.sql": "032e7e92f001ed46c28acff70ea7d004d5c96f43b9d8ff438360c5a2dd36e17b",
+  "derived-window-alias-error.tsv": "ecd146e155efe0a7685f11b2f65d6a6b1beaccf032414829701d231bfb9cf4d7",
+  "derived-window-consumer-error.sql": "280946dc7d05b317025d58052fc5f68150fbfa59805319e75226c2053d55911a",
+  "derived-window-consumer-error.tsv": "bdc6979fe388ba626b9649e5fb0a998254d8f4dcfc52851d06b4fb54b96ee2b4",
+  "direct-alias-and.sql": "419737a6c0aac5d6a38e048e097014ab8b9c4a376eaf9ee0d1437914727ae011",
+  "direct-alias-and.tsv": "4c7fbf25c8f854a392b97de7ee6baa62488e8f04f5a1dbd109f4a8f34805a4b1",
+  "direct-alias-cost-ordered-guard.sql": "74f435e8047428b96fd39de2b810d04f92491be985e32a778b2f7e7c30b49da8",
+  "direct-alias-cost-ordered-guard.tsv": "4c7fbf25c8f854a392b97de7ee6baa62488e8f04f5a1dbd109f4a8f34805a4b1",
+  "direct-consumer-case.sql": "6fa577f71d020f4b64ea30be92518ba93ca3bc520e7ad0c521fd09d4a8a1a78b",
+  "direct-consumer-case.tsv": "7e475b3d86690387e1cc8fe52e5bcb496ba09cc777396541adff1faef89f965a",
+  "direct-source-guard.sql": "bb5810b6bc47bc95899a7f3a53aa809c3eb26b31b69c7e03e28ebf45295c1058",
+  "direct-source-guard.tsv": "b1563808933d69e3629a7c2e494ff5e13cf9b502ea7e6a4929f86a5c1242d43a",
+  "direct-stacked-filter-demanded-error.sql": "546cd1a621b75ca79b1887302b2d3f73d4eac0792615256b2fadfb41fa77cfbb",
+  "direct-stacked-filter-guard.sql": "202fabbe9a674acf03520e0ed9030bc5159ec46ca407c4385c70637fd52952a1",
+  "direct-stacked-filter-guard.tsv": "f21be8e34090af4b16c1d4eb97099e20ee3f2b6c229b253c0f31d72e83aadee4",
+  "shared-filter-mixed-clean.sql": "86e608b6412e037aab0498bdefee3c432758ac0ad54a67871f933deec83c7c84",
+  "shared-filter-mixed-clean.tsv": "ba417f5ea29f3b35e46b2724ab3e20ffb94063e1b0d040b55580e594456d8c1e",
+  "shared-filter-mixed-division.sql": "aac4e11815460113d35b15810b41f72037cc5e6ff9fa54810a2a1687b862d53d",
+  "shared-filter-mixed-overflow.sql": "5ae73480b9c1506037fa4e150f3f551950e99c76520e5e5a96809855db737c9c"
+ }
+}

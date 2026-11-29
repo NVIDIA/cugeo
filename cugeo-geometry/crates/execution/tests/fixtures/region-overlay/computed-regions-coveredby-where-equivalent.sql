@@ -1,0 +1,1 @@
+SELECT a.id, b.id, a.k, b.k, ST_Buffer(ST_GeomFromWKB(a.g), 0.25), ST_Buffer(ST_Envelope(ST_GeomFromWKB(b.g)), 0.0) FROM ra a, rb b WHERE ST_CoveredBy(ST_Buffer(ST_GeomFromWKB(a.g), 0.25), ST_Buffer(ST_Envelope(ST_GeomFromWKB(b.g)), 0.0))

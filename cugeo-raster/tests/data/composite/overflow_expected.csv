@@ -1,0 +1,5 @@
+# synthetic checked-state transitions; these are not materialized scene stacks
+case,initial_sum,initial_count,candidate,expected_status,expected_sum,expected_count
+u64_exact_boundary,18446744073709551605,7,10,0,18446744073709551615,8
+u64_sum_overflow,18446744073709551610,7,10,2,0,0
+u32_count_overflow,12,4294967295,1,2,0,0

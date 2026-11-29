@@ -1,0 +1,294 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cugeo-proj.invalid/schemas/cuda-build-evidence.v1.json",
+  "title": "cugeo-proj CUDA preparation and compiled-resource evidence",
+  "type": "object",
+  "required": ["schema", "passed", "identity", "measurement_boundaries", "preparation", "compiled_resources"],
+  "properties": {
+    "schema": {"const": "cugeo.proj.cuda-build-evidence.v1"},
+    "passed": {"type": "boolean"},
+    "identity": {
+      "type": "object",
+      "required": ["commit", "working_tree_status", "source_bundle", "library", "archive", "compiler", "cuobjdump"],
+      "properties": {
+        "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "working_tree_status": {"type": "string"},
+        "source_bundle": {"$ref": "#/$defs/sourceBundle"},
+        "library": {"$ref": "#/$defs/fileIdentity"},
+        "archive": {
+          "allOf": [
+            {"$ref": "#/$defs/fileIdentity"},
+            {
+              "type": "object",
+              "required": ["members"],
+              "properties": {
+                "members": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "_cuda\\.o$"}}
+              }
+            }
+          ]
+        },
+        "compiler": {
+          "type": "object",
+          "required": ["nvcc", "ptxas", "resolved_options", "sass_architectures", "ptx_architecture"],
+          "properties": {
+            "nvcc": {"$ref": "#/$defs/toolIdentity"},
+            "ptxas": {"$ref": "#/$defs/toolIdentity"},
+            "resolved_options": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+            "sass_architectures": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "^sm_[0-9]+$"}},
+            "ptx_architecture": {"type": "string", "pattern": "^compute_[0-9]+$"}
+          },
+          "additionalProperties": false
+        },
+        "cuobjdump": {"$ref": "#/$defs/toolIdentity"}
+      },
+      "additionalProperties": false
+    },
+    "measurement_boundaries": {
+      "type": "object",
+      "required": ["preparation", "compiled_resources", "steady_state_kernel_timing"],
+      "additionalProperties": {"type": "string", "minLength": 1}
+    },
+    "preparation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["measured", "reason", "steady_state_gate_included"],
+          "properties": {
+            "measured": {"const": false},
+            "reason": {"type": "string", "minLength": 1},
+            "steady_state_gate_included": {"const": false}
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["measured", "timer", "cuda_module_loading", "warmup_processes", "sample_processes", "context_establishment", "module_registration_and_load", "operations", "gpu", "steady_state_gate_included"],
+          "properties": {
+            "measured": {"const": true},
+            "timer": {"const": "time.perf_counter_ns wall time"},
+            "cuda_module_loading": {"const": "EAGER"},
+            "warmup_processes": {"type": "integer", "minimum": 5},
+            "sample_processes": {"type": "integer", "minimum": 21},
+            "context_establishment": {"$ref": "#/$defs/distribution"},
+            "module_registration_and_load": {"$ref": "#/$defs/distribution"},
+            "operations": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["profile", "direction", "artifact_ids", "plan_create_crs", "prepare_cuda", "workspace_create", "total"],
+                "properties": {
+                  "profile": {"type": "string", "minLength": 1},
+                  "direction": {"enum": ["forward", "inverse"]},
+                  "artifact_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "^cuda-c-"}},
+                  "plan_create_crs": {"$ref": "#/$defs/distribution"},
+                  "prepare_cuda": {"$ref": "#/$defs/distribution"},
+                  "workspace_create": {"$ref": "#/$defs/distribution"},
+                  "total": {"$ref": "#/$defs/distribution"}
+                },
+                "additionalProperties": false
+              }
+            },
+            "gpu": {"type": "object"},
+            "steady_state_gate_included": {"const": false}
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "compiled_resources": {
+      "type": "object",
+      "required": ["complete", "observed_sass_architectures", "production_manifests", "objects"],
+      "properties": {
+        "complete": {"type": "boolean"},
+        "observed_sass_architectures": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "^sm_[0-9]+$"}},
+        "production_manifests": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["artifact_id", "path", "sha256", "object_members"],
+            "properties": {
+              "artifact_id": {"type": "string", "pattern": "^cuda-c-"},
+              "path": {"type": "string", "pattern": "^artifacts/cuda/.+_manifest\\.json$"},
+              "sha256": {"$ref": "#/$defs/sha256"},
+              "object_members": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "_cuda\\.o$"}}
+            },
+            "additionalProperties": false
+          }
+        },
+        "objects": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["member", "path", "source", "device_function_policy", "sha256", "archive_member_sha256", "size_bytes", "resource_command", "resource_output_sha256", "resource_output", "elf_output_sha256", "sass_output_sha256", "sass_code_sha256", "ptxas_diagnostic", "elf_images", "ptx_images", "architectures"],
+            "properties": {
+              "member": {"type": "string", "pattern": "_cuda\\.o$"},
+              "path": {"type": "string", "minLength": 1},
+              "source": {"type": "string", "pattern": "^kernels/cuda/.+\\.cu$"},
+              "device_function_policy": {"enum": ["required", "host-glue-no-device-functions"]},
+              "sha256": {"$ref": "#/$defs/sha256"},
+              "archive_member_sha256": {"$ref": "#/$defs/sha256"},
+              "size_bytes": {"type": "integer", "minimum": 1},
+              "resource_command": {"type": "array", "minItems": 3, "items": {"type": "string"}},
+              "resource_output_sha256": {"$ref": "#/$defs/sha256"},
+              "resource_output": {"type": "string", "minLength": 1},
+              "elf_output_sha256": {"$ref": "#/$defs/sha256"},
+              "sass_output_sha256": {"$ref": "#/$defs/sha256"},
+              "sass_code_sha256": {"$ref": "#/$defs/sha256"},
+              "ptxas_diagnostic": {
+                "type": "object",
+                "required": ["command", "output_sha256", "output", "diagnostic_object_sha256", "elf_output_sha256", "sass_output_sha256", "sass_code_sha256"],
+                "properties": {
+                  "command": {"type": "array", "minItems": 4, "items": {"type": "string"}},
+                  "output_sha256": {"$ref": "#/$defs/sha256"},
+                  "output": {"type": "string", "minLength": 1},
+                  "diagnostic_object_sha256": {"$ref": "#/$defs/sha256"},
+                  "elf_output_sha256": {"$ref": "#/$defs/sha256"},
+                  "sass_output_sha256": {"$ref": "#/$defs/sha256"},
+                  "sass_code_sha256": {"$ref": "#/$defs/sha256"}
+                },
+                "additionalProperties": false
+              },
+              "elf_images": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+              "ptx_images": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+              "architectures": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": ["architecture", "common", "functions"],
+                  "properties": {
+                    "architecture": {"type": "string", "pattern": "^sm_[0-9]+$"},
+                    "common": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+                    "functions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": ["name", "resources"],
+                        "properties": {
+                          "name": {"type": "string", "minLength": 1},
+                          "resources": {
+                            "type": "object",
+                            "required": ["REG", "STACK", "SHARED", "LOCAL", "CODE", "SPILL_LOAD", "SPILL_STORE"],
+                            "properties": {"CODE": {"type": "integer", "minimum": 1}},
+                            "additionalProperties": {"type": "integer", "minimum": 0}
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            },
+            "allOf": [
+              {
+                "if": {"properties": {"device_function_policy": {"const": "required"}}, "required": ["device_function_policy"]},
+                "then": {
+                  "properties": {
+                    "member": {"not": {"enum": ["arrow_cuda.o", "device_memory_cuda.o", "helmert_plan_cuda.o"]}},
+                    "source": {"not": {"enum": ["kernels/cuda/arrow.cu", "kernels/cuda/resources/device_memory.cu", "kernels/cuda/operations/helmert_plan.cu"]}},
+                    "architectures": {
+                      "items": {"properties": {"functions": {"minItems": 1}}}
+                    }
+                  }
+                }
+              },
+              {
+                "if": {"properties": {"device_function_policy": {"const": "host-glue-no-device-functions"}}, "required": ["device_function_policy"]},
+                "then": {
+                  "oneOf": [
+                    {"properties": {"member": {"const": "arrow_cuda.o"}, "source": {"const": "kernels/cuda/arrow.cu"}}},
+                    {"properties": {"member": {"const": "device_memory_cuda.o"}, "source": {"const": "kernels/cuda/resources/device_memory.cu"}}},
+                    {"properties": {"member": {"const": "helmert_plan_cuda.o"}, "source": {"const": "kernels/cuda/operations/helmert_plan.cu"}}}
+                  ],
+                  "properties": {
+                    "architectures": {
+                      "items": {
+                        "properties": {
+                          "common": {"const": {"GLOBAL": 0}},
+                          "functions": {"maxItems": 0}
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"passed": {"const": true}}, "required": ["passed"]},
+      "then": {
+        "properties": {
+          "identity": {"properties": {"working_tree_status": {"const": ""}}},
+          "preparation": {"properties": {"measured": {"const": true}}, "required": ["measured"]},
+          "compiled_resources": {"properties": {"complete": {"const": true}}, "required": ["complete"]}
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "fileIdentity": {
+      "type": "object",
+      "required": ["path", "sha256", "size_bytes"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "size_bytes": {"type": "integer", "minimum": 1}
+      }
+    },
+    "toolIdentity": {
+      "type": "object",
+      "required": ["path", "sha256", "version_output"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "version_output": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "sourceBundle": {
+      "type": "object",
+      "required": ["sha256", "members"],
+      "properties": {
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "members": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["path", "sha256"],
+            "properties": {
+              "path": {"type": "string", "minLength": 1},
+              "sha256": {"$ref": "#/$defs/sha256"}
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "distribution": {
+      "type": "object",
+      "required": ["raw_ns", "median_ns", "p97_5_ns"],
+      "properties": {
+        "raw_ns": {"type": "array", "minItems": 21, "items": {"type": "integer", "minimum": 0}},
+        "median_ns": {"type": "number", "minimum": 0},
+        "p97_5_ns": {"type": "number", "minimum": 0}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

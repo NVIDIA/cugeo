@@ -1,0 +1,109 @@
+{
+ "capture_sha256": "95bd5cae19867b2ceaf665752841e4cae8e01fff00ca5139c7587c1bd4b1630c",
+ "cases": [
+  {
+   "declared_empty": true,
+   "inset_fraction": 0.2,
+   "name": "default_empty",
+   "parcel_1_pairwise_equals_union_difference": null,
+   "rows": {
+    "bounds": 1,
+    "clipped": 0,
+    "complete": 0,
+    "exclusion_inputs": 2,
+    "exclusion_union": 1,
+    "final": 0,
+    "station_buffers": 3,
+    "study": 1,
+    "suitable": 0,
+    "wrong_difference": 0,
+    "wrong_join": 0
+   }
+  },
+  {
+   "declared_empty": false,
+   "inset_fraction": 0.02,
+   "name": "nonempty",
+   "parcel_1_pairwise_equals_union_difference": false,
+   "rows": {
+    "bounds": 1,
+    "clipped": 4,
+    "complete": 3,
+    "exclusion_inputs": 2,
+    "exclusion_union": 1,
+    "final": 3,
+    "station_buffers": 3,
+    "study": 1,
+    "suitable": 4,
+    "wrong_difference": 6,
+    "wrong_join": 6
+   }
+  }
+ ],
+ "comparison": {
+  "geometry": "PostGIS ST_Equals for parcel 1 pairwise Difference control",
+  "rows": "unordered full typed row multiset, exact scalars and WKB"
+ },
+ "generator": "tools/pilot_site_file_fixture.py",
+ "input_sha256": {
+  "tests/fixtures/pilot-workflow-inputs/exclusion_zones.parquet": "e34dcc52849852a66fbc7828a7bab78e86a54b08c79b1828a43f0779462ed7fa",
+  "tests/fixtures/pilot-workflow-inputs/inputs.json": "2c060ab168c981bd4fd525032d93ad885ee34904246dcc986a8aaa5f48c58313",
+  "tests/fixtures/pilot-workflow-inputs/parcels.parquet": "5f49b565000fef4f2842ff6e865d91b70be3b30be9ff7b4080f8a6670a1520e4",
+  "tests/fixtures/pilot-workflow-inputs/transit.parquet": "108f068186f6286296dcc4e81f77f0c1e52beee15ca3f80dabb2e78a6d574311"
+ },
+ "parameter_sha256": "b10908b4a6dda2cacb40f34bfa93317d871e9b013fedb4ea00a9f03ad0bf5f58",
+ "parameters": {
+  "buffer_segments_per_quadrant": 8,
+  "gap_centroid_radius": 35.0,
+  "gap_transit_radius": 125.0,
+  "network_radius": 25.0,
+  "site_transit_radius": 200.0,
+  "study_area_inset_fraction": 0.2
+ },
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\" TOPOLOGY",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "rows_sha256": "9d1961a30403b6e53ead5a9e9f0923d81a625c562850c2940402eacbf9d181f2",
+ "sha256": {
+  "complete.sql": "e9d47c1f8d12a606dfcf476479942c77e2ee1297252af51d6e82269ee905b13a",
+  "default_empty-bounds.parquet": "85085d58b6c68484b2dfd8281771380a94e3a326f9095fc316243787b50b8a68",
+  "default_empty-clipped.parquet": "9f2db2261add544ad6223ad2328f285dd33936a1a68756a9a53663de024a71c6",
+  "default_empty-complete.parquet": "9f2db2261add544ad6223ad2328f285dd33936a1a68756a9a53663de024a71c6",
+  "default_empty-exclusion_inputs.parquet": "b40da19c667f2d51af2d961a3906fec59eade4e22573cfa1222333fc8ddb7f1a",
+  "default_empty-exclusion_union.parquet": "7c64cd62557c7dde2058a6e10347f218b1af6a81e967a3426ba53cca4e9f5d44",
+  "default_empty-final.parquet": "9f2db2261add544ad6223ad2328f285dd33936a1a68756a9a53663de024a71c6",
+  "default_empty-station_buffers.parquet": "35b0922a8bea73a1dae65f003b74f40bc7253caa5a1f80aa3a3eaf242d61cf25",
+  "default_empty-study.parquet": "1690dc46d455f491f06b5bbe206b225b4f6875a086db462becb6e20043b2a273",
+  "default_empty-suitable.parquet": "9f2db2261add544ad6223ad2328f285dd33936a1a68756a9a53663de024a71c6",
+  "default_empty-wrong_difference.parquet": "9f2db2261add544ad6223ad2328f285dd33936a1a68756a9a53663de024a71c6",
+  "default_empty-wrong_join.parquet": "9f2db2261add544ad6223ad2328f285dd33936a1a68756a9a53663de024a71c6",
+  "nonempty-bounds.parquet": "85085d58b6c68484b2dfd8281771380a94e3a326f9095fc316243787b50b8a68",
+  "nonempty-clipped.parquet": "0b4c5a388bf5dbf866e8bbef296696855b6ecb16f15fa6fb30f1cdb8be9d6679",
+  "nonempty-complete.parquet": "4df03f23107e7a21901f5e1f24a151dd89cd0f6127fcfff929d2ec7e1e9aa145",
+  "nonempty-exclusion_inputs.parquet": "b40da19c667f2d51af2d961a3906fec59eade4e22573cfa1222333fc8ddb7f1a",
+  "nonempty-exclusion_union.parquet": "7c64cd62557c7dde2058a6e10347f218b1af6a81e967a3426ba53cca4e9f5d44",
+  "nonempty-final.parquet": "4df03f23107e7a21901f5e1f24a151dd89cd0f6127fcfff929d2ec7e1e9aa145",
+  "nonempty-station_buffers.parquet": "35b0922a8bea73a1dae65f003b74f40bc7253caa5a1f80aa3a3eaf242d61cf25",
+  "nonempty-study.parquet": "8985d5e2476f0aaa177eb0ac766263862120362c24c970d7813796f63999c2d1",
+  "nonempty-suitable.parquet": "9a6334deed76bd6beb2a06af69c1bc7a4f231078297e49d05e1ec5e9ffaade5c",
+  "nonempty-wrong_difference.parquet": "3fcad14d9fbf3afff3f4581a55ded6e714a7f94de1719bd1736ea08dc19c55ab",
+  "nonempty-wrong_join.parquet": "e95f4839b6a07f02c733785887f8bbff3519d0ae24f3ad4f1b9ce6f7dac931fe",
+  "staged.sql": "def0e3c411972feefd5e9c6b3c1023a1d35fcb3fc1d2fd28c20a7804321299f8"
+ },
+ "space": {
+  "axes": [
+   "x",
+   "y"
+  ],
+  "srid": 0,
+  "units": "coordinate units"
+ }
+}

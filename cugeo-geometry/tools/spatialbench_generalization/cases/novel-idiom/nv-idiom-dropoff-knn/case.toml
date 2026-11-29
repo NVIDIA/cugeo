@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+parent = "none"
+class = "novel"
+expect = "reference"
+family = "idiom"
+nearest = "Q12"
+why = "Q12 CTE idiom on the dropoff column"
+
+[admission]
+outcome = "admit"
+tier0 = true
+
+[compare]
+oracle = "sedonadb,duckdb"
+order = "ordered"
+ties = "final-row"
+values = "float"

@@ -1,0 +1,1 @@
+WITH a AS (SELECT id, k AS payload, ST_GeomFromWKB(g) AS original, ST_Buffer(ST_GeomFromWKB(g), 0.0) AS shape FROM ra), b AS (SELECT ST_Buffer(ST_GeomFromWKB(g), 0.0) AS shape FROM rb) SELECT a.* FROM a WHERE EXISTS (SELECT 1 FROM b WHERE ST_CoveredBy(b.shape, a.shape))

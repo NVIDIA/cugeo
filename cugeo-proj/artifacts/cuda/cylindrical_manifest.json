@@ -1,0 +1,105 @@
+{
+  "argument_layout_version": 3,
+  "artifact_id": "cuda-c-cylindrical-fp64-v1",
+  "calculation_precision": "float64",
+  "combined_source_sha256": "d90d6008d4fd5fac3be67a0b2ddbb273dabe52d761aa5dda4db1954cbbf83250",
+  "compiler": {
+    "executable": {
+      "default": "/usr/local/cuda/bin/nvcc",
+      "environment_override": "CUDACXX"
+    },
+    "name": "nvcc",
+    "options": [
+      "-std=c++17",
+      "-O3",
+      "--prec-div=true",
+      "--prec-sqrt=true",
+      "-Xcompiler",
+      "-fPIC",
+      "-Iinclude",
+      "-c"
+    ]
+  },
+  "directions": [
+    "forward",
+    "inverse"
+  ],
+  "entrypoints": [
+    "cugeo_proj_cuda_enqueue"
+  ],
+  "header": "include/cugeo/proj/proj.h",
+  "header_sha256": "4752e4811ad07731469924539e1bfdc7e2fcd78091053818d8a4f805729e0a23",
+  "projection_methods": [
+    "webmerc",
+    "merc",
+    "eqc"
+  ],
+  "schema_version": 1,
+  "sources": [
+    {
+      "path": "kernels/cuda/projections/cylindrical.cu",
+      "sha256": "b2c285f95350d0a3fa23f73e3d99aeea06145737736d29ecb34188464aacf7fc"
+    },
+    {
+      "path": "config/cuda-build-contract.json",
+      "sha256": "8278e7e6725cdd42e134b7ccc5c5892538e27bd849a6d3106ed73f4e92f28beb"
+    },
+    {
+      "path": "kernels/cuda/common/qualification_telemetry.cuh",
+      "sha256": "03cde9299eeabe6359745e910b43cbfd82ec1f42c95842e7c20cbd256dc097bc"
+    },
+    {
+      "path": "kernels/cuda/common/runtime.cuh",
+      "sha256": "5ecad6ac80ba54a502844d94d094ac9e9475b92794b99daac6190a3cbb7663a6"
+    },
+    {
+      "path": "kernels/cuda/common/launch_safety.cuh",
+      "sha256": "43a860626b2d515f00c1b01ff24628f054c7f537eab2cf126b34fa9dcdf663fa"
+    },
+    {
+      "path": "kernels/cuda/generated/cuda_argument_layouts.cuh",
+      "sha256": "09a38ea6a7b48e037f3dcc8e170d637837c2afdba2036831550e60c768213af4"
+    },
+    {
+      "path": "registry/cuda_argument_layouts.json",
+      "sha256": "6f476ba4ebd1ad095efd54493e3e0423f69ff09637bf7aaa249dad7880fe1551"
+    },
+    {
+      "path": "kernels/cuda/utm.cu",
+      "sha256": "ea2f114820a9a0cdaff160dd96d5d9ec5a882e78072d0f731e39dc6a6b1edd80"
+    },
+    {
+      "path": "kernels/cuda/common/abi_validation.cuh",
+      "sha256": "27e3ed4ff2e8487d67c91b554e722409b9b842ffb473b227cbbf30855fdca0b0"
+    },
+    {
+      "path": "kernels/cuda/common/native_status.cuh",
+      "sha256": "de024d5058fef0857ee4b8de819d3b83fb3ff58d33541ef5fe07525edf30cd77"
+    },
+    {
+      "path": "kernels/cuda/resources/device_memory.cuh",
+      "sha256": "4e6df6f41eb8e0b8ba627c8df02afc828c2cb60d294e50cd01cc820ff20269cf"
+    }
+  ],
+  "storage_dtype": "float64",
+  "target_architectures": {
+    "default_ptx": [
+      "compute_75"
+    ],
+    "default_sass": [
+      "sm_75",
+      "sm_89",
+      "sm_90",
+      "sm_100"
+    ],
+    "environment_override": "CUGEO_PROJ_CUDA_ARCHS",
+    "minimum_toolkit_versions": {
+      "sm_100": "12.8",
+      "sm_75": "10.0",
+      "sm_89": "11.8",
+      "sm_90": "11.8"
+    },
+    "ptx_policy": "first configured architecture",
+    "unsupported_default_policy": "omit targets unsupported by the detected CUDA toolkit"
+  }
+}

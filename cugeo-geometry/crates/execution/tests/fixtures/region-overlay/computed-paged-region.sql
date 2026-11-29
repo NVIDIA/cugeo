@@ -1,0 +1,1 @@
+WITH r AS (SELECT c.id, a.id AS payload, ST_Buffer(ST_GeomFromWKB(c.g), 0.5) AS buffered FROM centers c JOIN ra a ON c.k = a.k) SELECT p.id, r.id, p.k, r.payload FROM join_points p JOIN r ON ST_Intersects(ST_GeomFromWKB(p.g), r.buffered)

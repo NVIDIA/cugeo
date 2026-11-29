@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+[package]
+name = "cugeo-geometry-sql"
+description = "PostgreSQL/PostGIS SQL frontend for the cugeo-geometry-plan binder"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[features]
+reference = []
+
+[dependencies]
+cugeo-geometry-plan = { path = "../plan" }
+pg_query = "=6.1.1"
+sha2 = "0.10"
+serde.workspace = true
+serde_json.workspace = true
+
+
+[[example]]
+name = "sql_frontend"
+required-features = ["reference"]

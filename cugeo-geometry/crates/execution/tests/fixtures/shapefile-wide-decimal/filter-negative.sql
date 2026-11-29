@@ -1,0 +1,1 @@
+SELECT "ID", "W19S", "W38S" FROM ws WHERE "W19S" < 0 OR "W38S" < 0

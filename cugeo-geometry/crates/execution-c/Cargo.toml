@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+[package]
+name = "cugeo-geometry-execution-c"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+cugeo-geometry-plan = { path = "../plan" }
+cugeo-geometry-execution = { path = "../execution", default-features = false }
+
+[dev-dependencies]
+cugeo-geometry-sql = { path = "../sql" }
+serde_json.workspace = true
+toml = { version = "1", default-features = false, features = ["parse", "serde"] }

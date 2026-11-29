@@ -1,0 +1,1 @@
+WITH a AS (SELECT id, k, ST_Buffer(ST_GeomFromWKB(a.g), 0.5) AS shape FROM centers a), b AS (SELECT id, k, ST_Buffer(ST_GeomFromWKB(b.g), 0.25) AS shape FROM ra b) SELECT a.id, b.id, a.k, b.k, a.shape, b.shape FROM a LEFT JOIN b ON ST_Intersects(a.shape, b.shape)

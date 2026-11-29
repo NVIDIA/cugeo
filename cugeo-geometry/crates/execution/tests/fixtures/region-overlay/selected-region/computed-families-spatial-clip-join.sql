@@ -1,0 +1,1 @@
+WITH c AS (SELECT a.id AS aid, b.id AS bid, a.k AS payload, ST_Intersection(ST_GeomFromWKB(a.g), ST_GeomFromWKB(b.g)) AS g FROM ra a JOIN rb b ON ST_Intersects(ST_GeomFromWKB(a.g), ST_GeomFromWKB(b.g))) SELECT c.aid, c.bid, c.payload, d.id FROM c JOIN masks d ON ST_Intersects(c.g, ST_GeomFromWKB(d.g)) WHERE ST_GeometryType(c.g) IN ('ST_Polygon', 'ST_MultiPolygon')

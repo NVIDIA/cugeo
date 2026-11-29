@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+parent = "none"
+class = "novel"
+expect = "reference"
+family = "pip"
+nearest = "Q10"
+why = "PIP join grouped by a non-key zone attribute (z_subtype) instead of the zone key"
+
+[admission]
+outcome = "admit"
+tier0 = true
+
+[compare]
+oracle = "sedonadb,duckdb"
+order = "ordered"
+ties = "none"
+values = "float"

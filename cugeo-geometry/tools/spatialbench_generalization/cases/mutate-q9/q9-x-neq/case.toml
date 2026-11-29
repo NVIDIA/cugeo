@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+parent = "Q9"
+class = "structural"
+expect = "reference"
+why = "b1.id <> b2.id (both pair orientations)"
+
+[admission]
+outcome = "admit"
+
+[compare]
+oracle = "sedonadb,duckdb"
+order = "ordered"
+ties = "final-row"
+values = "float"
+# Mirrored overlap areas can round differently in the captured answers.
+# Compare rows as a bag within the IoU tie tolerance.
+tie_columns = ["iou"]
+tie_atol = 1e-12

@@ -1,0 +1,1 @@
+SELECT id, ST_X(ST_GeomFromWKB(geom)) AS e FROM tt WHERE ts > TIMESTAMP '2024-01-01 06:00' OR tsm IN (TIMESTAMP '2024-01-01 00:00:00.001', '2023-12-31'::timestamp)

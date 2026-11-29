@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+parent = "none"
+class = "novel"
+expect = "reference"
+family = "mixed"
+nearest = "none"
+why = "Geometry ORDER BY key: PostGIS btree order (box-center Hilbert hash, then the serialized geometry)"
+
+[admission]
+outcome = "admit"
+
+[compare]
+# The reference engines do not order geometry as the SQL oracle does; the order is
+# checked against PostgreSQL spatial SQL directly (sdk_geometry_order_key and the
+# native stage tests), so this case has no tier-2 oracle.
+oracle = "none"
+order = "ordered"
+ties = "none"
+values = "exact"
+pg_types = ["bigint"]

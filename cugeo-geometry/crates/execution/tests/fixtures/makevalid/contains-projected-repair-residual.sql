@@ -1,0 +1,1 @@
+WITH r AS (SELECT s.id, s.k, ST_MakeValid(ST_GeomFromWKB(s.g)) AS g FROM shapes s) SELECT r.id, t.id FROM r JOIN shapes t ON t.k = r.k WHERE t.id NOT IN (3, 4, 5, 6, 9, 10, 19, 20) AND (ST_Contains(ST_GeomFromText('POLYGON((0 0,10 0,10 10,0 10,0 0))'), r.g) OR t.owner IS NULL)

@@ -1,0 +1,12 @@
+--- a/cpp/src/groupby/streaming_groupby/insert.cuh
++++ b/cpp/src/groupby/streaming_groupby/insert.cuh
+@@ -108,8 +108,8 @@ streaming_groupby::impl::probe_and_insert_impl(table_view const& batch_keys,
+     auto compacted = cudf::detail::gather(batch_keys,
+                                           batch_local_indices,
+                                           out_of_bounds_policy::DONT_CHECK,
+                                           cudf::negative_index_policy::NOT_ALLOWED,
+                                           stream,
+-                                          temp_mr);
++                                          cudf::memory_resources{temp_mr, temp_mr});
+ 
+     auto preprocessed_compacted =

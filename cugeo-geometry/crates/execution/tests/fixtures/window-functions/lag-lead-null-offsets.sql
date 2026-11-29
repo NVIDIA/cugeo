@@ -1,0 +1,3 @@
+SELECT id, LAG(x, NULL) OVER (ORDER BY id), LEAD(id, NULL, 5) OVER (PARTITION BY g ORDER BY id),
+       LAG(g, NULL, 'z') OVER (ORDER BY id)
+FROM wt

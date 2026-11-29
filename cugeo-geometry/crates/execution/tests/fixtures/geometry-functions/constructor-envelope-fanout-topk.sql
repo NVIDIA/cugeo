@@ -1,0 +1,1 @@
+SELECT id,payload,g,ST_NPoints(g) AS n FROM (SELECT id,payload,x1,y1,x2,y2,ST_MakeEnvelope(x1,y1,x2,y2) AS g FROM (SELECT a.id,a.payload,a.x1,a.y1,b.x2,b.y2,a.geom FROM bounds a LEFT JOIN bounds b ON a.id=b.id) q) q ORDER BY payload,id,x1,y1,x2,y2 LIMIT 7

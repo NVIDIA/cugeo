@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+[build-system]
+requires = []
+build-backend = "backend"
+backend-path = ["."]
+
+[project]
+name = "pylibcudf-cu13"
+version = "26.10.2+cugeo.arrowowner"
+description = "pylibcudf - Python bindings for libcudf"
+requires-python = ">=3.11"
+dependencies = [
+    "cuda-bindings>=13.0.1,<14.0",
+    "libcudf-cu13==26.10.*",
+    "nvtx>=0.2.1",
+    "rmm-cu13==26.10.*",
+]
+
+[project.optional-dependencies]
+numpy = ["numpy>=2.0,<3.0"]
+pyarrow = ["pyarrow>=19.0.0,<24"]
+
+[tool.uv]
+cache-keys = [
+    { file = "pyproject.toml" }, { file = "backend.py" }, { file = "build.py" },
+    { file = "manifest.json" }, { file = "owner-release.patch" },
+    { file = "build-requirements.txt" }, { file = "wheel_paths.py" },
+    { file = "../build_native.sh" },
+    { file = "../../backends/cudf/dependencies/stock-libcudf-linux-64.lock" },
+    { file = "../../backends/cudf/dependencies/stock-libcudf-linux-aarch64.lock" },
+    { env = "CUGEO_PYLIBCUDF_NATIVE_ENV" }, { env = "CUGEO_PYLIBCUDF_ARCH" },
+    { env = "CUGEO_PYLIBCUDF_BUILD_ROOT" },
+]

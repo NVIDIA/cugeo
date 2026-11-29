@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+parent = "none"
+class = "novel"
+expect = "reference"
+family = "multiway"
+nearest = "Q8"
+why = "three-way spatial chain over every county: pickups near buildings in a county (nonzero at SF1)"
+
+[admission]
+# The building side of the trip join is the zone/building join's PAIRS, materialized as a resident region side
+outcome = "admit"
+
+[compare]
+oracle = "sedonadb,duckdb"
+order = "ordered"
+ties = "none"
+values = "float"
+
+[run]
+device_memory_limit = { sf10 = "6656MiB" }

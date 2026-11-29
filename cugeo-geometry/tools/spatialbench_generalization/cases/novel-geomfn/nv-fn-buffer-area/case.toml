@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+parent = "none"
+class = "novel"
+expect = "reference"
+family = "geomfn"
+nearest = "Q9"
+why = "ST_Buffer in the projection with ST_Area"
+
+[admission]
+outcome = "admit"
+
+[compare]
+# The SQL oracle buffers with the geometry oracle, as DuckDB spatial does (equal areas); SedonaDB's
+# ST_Buffer is another algorithm whose areas differ by about 5e-5 relative.
+oracle = "duckdb,sedonadb"
+order = "ordered"
+ties = "none"
+values = "float"

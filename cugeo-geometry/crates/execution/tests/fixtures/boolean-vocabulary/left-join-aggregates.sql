@@ -1,0 +1,1 @@
+SELECT z.key, bool_and(p.b) AS a, bool_or(p.c) AS o, count(p.id) AS n, bool_or(ST_IsEmpty(ST_GeomFromWKB(p.geom))) AS e FROM zns z LEFT JOIN vals p ON ST_Intersects(ST_GeomFromWKB(p.geom), ST_GeomFromWKB(z.geom)) GROUP BY z.key

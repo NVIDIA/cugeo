@@ -1,0 +1,1 @@
+SELECT id, ST_GeometryType(ST_Envelope(ST_GeomFromWKB(geom))) AS t, ST_NPoints(ST_Envelope(ST_GeomFromWKB(geom))) AS n, ST_Area(ST_Envelope(ST_GeomFromWKB(geom))) AS a, ST_XMin(ST_Envelope(ST_GeomFromWKB(geom))) AS x0, ST_YMax(ST_Envelope(ST_GeomFromWKB(geom))) AS y1, ST_X(ST_Centroid(ST_Envelope(ST_GeomFromWKB(geom)))) AS cx FROM shapes

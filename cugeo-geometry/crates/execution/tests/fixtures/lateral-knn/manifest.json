@@ -1,0 +1,360 @@
+{
+ "capture_sha256": "f5bfbed76c3bfd415cf3dcf858daa0315e6be8730dce6463e12641a120a819a3",
+ "cases": [
+  {
+   "averages": [],
+   "distances": [],
+   "expected": "scalar-chained.tsv",
+   "name": "scalar-chained",
+   "ordered": true,
+   "sql": "scalar-chained.sql",
+   "transform": false,
+   "types": "iii"
+  },
+  {
+   "averages": [],
+   "distances": [],
+   "expected": "scalar-qualified-star.tsv",
+   "name": "scalar-qualified-star",
+   "ordered": true,
+   "sql": "scalar-qualified-star.sql",
+   "transform": false,
+   "types": "ii"
+  },
+  {
+   "averages": [],
+   "distances": [],
+   "expected": "scalar-subquery.tsv",
+   "name": "scalar-subquery",
+   "ordered": true,
+   "sql": "scalar-subquery.sql",
+   "transform": false,
+   "types": "ii"
+  },
+  {
+   "averages": [],
+   "distances": [],
+   "expected": "scalar-unread.tsv",
+   "name": "scalar-unread",
+   "ordered": true,
+   "sql": "scalar-unread.sql",
+   "transform": false,
+   "types": "i"
+  },
+  {
+   "averages": [],
+   "distances": [],
+   "expected": "scalar-case.tsv",
+   "name": "scalar-case",
+   "ordered": true,
+   "sql": "scalar-case.sql",
+   "transform": false,
+   "types": "if"
+  },
+  {
+   "averages": [],
+   "distances": [],
+   "expected": "scalar-case-chained.tsv",
+   "name": "scalar-case-chained",
+   "ordered": true,
+   "sql": "scalar-case-chained.sql",
+   "transform": false,
+   "types": "if"
+  },
+  {
+   "averages": [],
+   "distances": [],
+   "expected": "scalar-on-outer.tsv",
+   "name": "scalar-on-outer",
+   "ordered": true,
+   "sql": "scalar-on-outer.sql",
+   "transform": false,
+   "types": "if"
+  },
+  {
+   "averages": [],
+   "distances": [],
+   "expected": "scalar-on-computed.tsv",
+   "name": "scalar-on-computed",
+   "ordered": true,
+   "sql": "scalar-on-computed.sql",
+   "transform": false,
+   "types": "if"
+  },
+  {
+   "averages": [],
+   "distances": [],
+   "expected": "scalar-where.tsv",
+   "name": "scalar-where",
+   "ordered": true,
+   "sql": "scalar-where.sql",
+   "transform": false,
+   "types": "if"
+  },
+  {
+   "averages": [],
+   "distances": [],
+   "expected": "scalar-duplicates.tsv",
+   "name": "scalar-duplicates",
+   "ordered": true,
+   "sql": "scalar-duplicates.sql",
+   "transform": false,
+   "types": "iii"
+  },
+  {
+   "averages": [],
+   "distances": [],
+   "expected": "counts-k5.tsv",
+   "name": "counts-k5",
+   "ordered": true,
+   "sql": "counts-k5.sql",
+   "transform": false,
+   "types": "iii"
+  },
+  {
+   "averages": [],
+   "distances": [
+    1
+   ],
+   "expected": "distances-k3.tsv",
+   "name": "distances-k3",
+   "ordered": false,
+   "sql": "distances-k3.sql",
+   "transform": false,
+   "types": "if"
+  },
+  {
+   "averages": [],
+   "distances": [
+    1
+   ],
+   "expected": "distances-k20.tsv",
+   "name": "distances-k20",
+   "ordered": false,
+   "sql": "distances-k20.sql",
+   "transform": false,
+   "types": "if"
+  },
+  {
+   "averages": [],
+   "distances": [
+    1
+   ],
+   "expected": "null-distance-targets-k2.tsv",
+   "name": "null-distance-targets-k2",
+   "ordered": false,
+   "sql": "null-distance-targets-k2.sql",
+   "transform": false,
+   "types": "if"
+  },
+  {
+   "averages": [],
+   "distances": [
+    1
+   ],
+   "expected": "left-join-k2.tsv",
+   "name": "left-join-k2",
+   "ordered": false,
+   "sql": "left-join-k2.sql",
+   "transform": false,
+   "types": "if"
+  },
+  {
+   "averages": [],
+   "distances": [
+    1
+   ],
+   "expected": "raising-target-k1.tsv",
+   "name": "raising-target-k1",
+   "ordered": false,
+   "sql": "raising-target-k1.sql",
+   "transform": false,
+   "types": "if"
+  },
+  {
+   "averages": [],
+   "distances": [
+    1
+   ],
+   "expected": "st-knn-distances-k20.tsv",
+   "name": "st-knn-distances-k20",
+   "ordered": false,
+   "sql": "st-knn-distances-k20.sql",
+   "transform": false,
+   "types": "if"
+  },
+  {
+   "averages": [],
+   "distances": [
+    1
+   ],
+   "expected": "st-knn-filtered-k2.tsv",
+   "name": "st-knn-filtered-k2",
+   "ordered": false,
+   "sql": "st-knn-filtered-k2.sql",
+   "transform": false,
+   "types": "if"
+  },
+  {
+   "averages": [
+    1
+   ],
+   "distances": [
+    1
+   ],
+   "expected": "st-knn-average-top.tsv",
+   "name": "st-knn-average-top",
+   "ordered": true,
+   "sql": "st-knn-average-top.sql",
+   "transform": false,
+   "types": "if"
+  },
+  {
+   "averages": [],
+   "distances": [
+    1
+   ],
+   "expected": "centroid-target-k2.tsv",
+   "name": "centroid-target-k2",
+   "ordered": false,
+   "sql": "centroid-target-k2.sql",
+   "transform": false,
+   "types": "if"
+  },
+  {
+   "averages": [],
+   "distances": [
+    1
+   ],
+   "expected": "centroid-target-k6.tsv",
+   "name": "centroid-target-k6",
+   "ordered": false,
+   "sql": "centroid-target-k6.sql",
+   "transform": false,
+   "types": "if"
+  },
+  {
+   "averages": [],
+   "distances": [
+    1
+   ],
+   "expected": "point-query-k2.tsv",
+   "name": "point-query-k2",
+   "ordered": false,
+   "sql": "point-query-k2.sql",
+   "transform": false,
+   "types": "if"
+  },
+  {
+   "averages": [],
+   "distances": [
+    1
+   ],
+   "expected": "st-knn-computed-k3.tsv",
+   "name": "st-knn-computed-k3",
+   "ordered": false,
+   "sql": "st-knn-computed-k3.sql",
+   "transform": false,
+   "types": "if"
+  },
+  {
+   "averages": [],
+   "distances": [],
+   "expected": "transform-lateral-k2.tsv",
+   "name": "transform-lateral-k2",
+   "ordered": false,
+   "sql": "transform-lateral-k2.sql",
+   "transform": true,
+   "types": "ii"
+  },
+  {
+   "averages": [],
+   "distances": [],
+   "expected": "transform-st-knn-k2.tsv",
+   "name": "transform-st-knn-k2",
+   "ordered": false,
+   "sql": "transform-st-knn-k2.sql",
+   "transform": true,
+   "types": "ii"
+  }
+ ],
+ "distance_scale": 10.0,
+ "generator": "tools/lateral_knn_file_fixture.py",
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\"",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "centroid-target-k2.sql": "e0171e20dcf57eb9d7bb9145edb7a627e59fef43622399432bd54eb35c867b0b",
+  "centroid-target-k2.tsv": "e93f4fa6c2f36e20554f7e865db6b333dbe623c4ea07f253fd17bb54ad0c6fef",
+  "centroid-target-k6.sql": "799a8882590ce75daf012decc4fe40594affa784224bca179d9bcc585a618056",
+  "centroid-target-k6.tsv": "0429a395ef0b465f525d08109af87bb39994cb01ad9275c911667cf0e458b660",
+  "counts-k5.sql": "cd72109cf872b8653a858dddaab14cdd05bb507bd39dd0955683d9f1369400d1",
+  "counts-k5.tsv": "472adf669a9d52d7392bc10faf460044c8cf3a540979ed81d71b9e7aade04270",
+  "distances-k20.sql": "dfb32b655818e00381262a0fa56ceafa634cf35c54b58b823a35dcb1a52184bb",
+  "distances-k20.tsv": "c6817628bd2dc0dce8abf255804cd77549beb4a4d83e608b55bc44d9c3c55de7",
+  "distances-k3.sql": "365d05bd5fc4c674e42669ca0d9c3b77636c7144577549c9a16e99a0a04070b7",
+  "distances-k3.tsv": "38663122ae4b64454f801a1eb6380b6cf66a4ff80fd954868f706f1dcd12ab4b",
+  "left-join-k2.sql": "d698141e959de539e5af8aa9a05625c34f0009ab547ba2c0422c4b71fa8d4a8f",
+  "left-join-k2.tsv": "917d60c085b658ca3f9655a7ca400adfbfd2f218cf08e098525117a02216657c",
+  "null-distance-targets-k2.sql": "ba82402a255a9367923aea6506143dccaeada9bcd798c8b9583ec812391f335e",
+  "null-distance-targets-k2.tsv": "d2dd53dfec6981a99756e805328c0e496713712e6c1e34a2458b89ca35a3ba56",
+  "outer_rows.parquet": "b38765e6ec65c6398439e500723556f6a1fae7b40f8c60329f6c05e788d113b7",
+  "places.parquet": "a6f079e3cf42ab6564737f62190f8d7a505a4ecbe3310cf4d9805c6208f4fd04",
+  "point-query-k2.sql": "eb45e83eed8ee82c0786770e61f376c4945912181509faed1b3d9beb19ed965a",
+  "point-query-k2.tsv": "0dd514b4b62e4483f1c41e220db2bc55cd9392a02fcc4bd584146c66559c30ce",
+  "queries.parquet": "93ffbbf6123a7a9a9e9550d4ecc5264bd2aa63e72bbc3a895433941777d57a2a",
+  "raising-target-k1.sql": "264a94e2cc6209e3943c5446e931d9d6476cbf8eb8867ecd285a1eb21906081a",
+  "raising-target-k1.tsv": "a1b4c0efd80fb15a38b5b65f397e30373947d6a4700ce86109f0881a8fb84e08",
+  "regions.parquet": "bcc079adf0bda0f05aa6ca2e1935d1b409d6b2b5b04b209fe81b6297dfc00ec3",
+  "scalar-case-chained.sql": "b7b4c60d0aa1aea114dd0062b81cad4ab47820f3eee476fdba30aecb0d455dd1",
+  "scalar-case-chained.tsv": "75db76caccf47525620eb8a953e93a89b8509671700d269174224c2863f66d28",
+  "scalar-case.sql": "0f64ba9ef096678a2b9807a357165f9c7a783ad5c4bd466bb2fb755f0f6f578c",
+  "scalar-case.tsv": "75db76caccf47525620eb8a953e93a89b8509671700d269174224c2863f66d28",
+  "scalar-chained.sql": "94af2e13242198923c556bebe3ba4dcbcaee7408ffe24c46fcea66863ab9a8b8",
+  "scalar-chained.tsv": "d9424fa9e42d29e7e2c57c3124a18aa71c16139fba8ee995777eccde714bbee5",
+  "scalar-duplicates.sql": "caa4be9c9d9a3ef02134fff1b30dddb8aaa2aede0710244a411647037e100758",
+  "scalar-duplicates.tsv": "fdbf04ff17210794698a053efe42d461d3b5691be8c3620d197e17af0a833084",
+  "scalar-on-computed.sql": "bfe5f08b3bcd28a407d7caa0a59e9fd48c47228004e437a71921a78aaeaa66cb",
+  "scalar-on-computed.tsv": "b9ad11423dad326c4ed6757924d790cf898771f509fe1a497fd316b7ef1f13c3",
+  "scalar-on-outer.sql": "afb05a9bd3f9899adc3e24a36f9bd1be1e0368ce95b2effbf01d319ff769e95f",
+  "scalar-on-outer.tsv": "81e5de5a058f0d23fc05f0886d2873cd2c6a8c64a3ca797bc92badc14aad69f0",
+  "scalar-qualified-star.sql": "e4c7bfddc143625560f23ddec703afa153e0cdd9e2251a5c166caf9769f1fa5d",
+  "scalar-qualified-star.tsv": "511590dffede940d20401c0a6161dff42c86ef531c52d2474d0f39419f58ceea",
+  "scalar-subquery.sql": "719aef0cfb5ae54c2f890d4bff9a809528eddad410d18a42558066a6a6550b08",
+  "scalar-subquery.tsv": "003c8d2967d655ca6df7d8fb7d25dc29460ec7aeb955a4b0ce57e90480cac6ce",
+  "scalar-unread.sql": "98b07311aa24e315eae899060a8a0dd7efd8037a2b2a673e5d761ee845d0ed65",
+  "scalar-unread.tsv": "f6b49467f595b1a44e442c198b3df4d221e88efcaabc26254f8e0ad4f79b6242",
+  "scalar-where.sql": "af71bad2018f2b0c11d67166a612f2af108a3b068574857a13e5a4b0825104b8",
+  "scalar-where.tsv": "1aebb8629a67a380bab703349b4c86bb36f455c324a55585c8d7139799586596",
+  "scalar_rows.parquet": "6fb3ffc8e0b802297cf09a09c6fc9b5492c4fba688112eaf9f0de8c52c0cd379",
+  "st-knn-average-top.sql": "62e46ba1ef2dba497ca40320db01ee58c7492e9402d3622ad8a2b7043e03421a",
+  "st-knn-average-top.tsv": "9ef507e3e7f77de877a7dfdf9ca93c1d6d59b9053d50c9fa5a266bd987b3d8dd",
+  "st-knn-computed-k3.sql": "92ff07dde4296c638cac84d09491b8ffc9083353598a7f71b3ef42e65a992280",
+  "st-knn-computed-k3.tsv": "2c9a4d330f0fc3a8f439d200361727dd5349b13e3fffa6e20badd907b9b05aaf",
+  "st-knn-distances-k20.sql": "0a011a99db3ef541e23685390fe9561130060e006e980e284662c9cffb3abefe",
+  "st-knn-distances-k20.tsv": "4a8a57daeaff6eb4c37ea63304592039db9bb8890a94400e54812f09b4b52a70",
+  "st-knn-filtered-k2.sql": "4f8ed317e7ebd2c5ed99c9b481e5140c99a995ed56ecde28f44fd8751e4d4455",
+  "st-knn-filtered-k2.tsv": "99826a172d849860aae92987cc7944e68df855207a2993f2e598b7ae5b3a3a0e",
+  "targets.parquet": "5e4ce527d0fe7fd1578c6f5fff9eff7bcc53578b7957b64d45d1e79cb161a600",
+  "transform-lateral-k2.sql": "deb3ade7ae9c850322d167c652749a85ac5a0e4f50a5e006c5a323c7d6b81f3f",
+  "transform-lateral-k2.tsv": "c4a4ccaf2d7a449d311bdf9a9067369fab73d9e663603d771c29fac3c4e712d4",
+  "transform-st-knn-k2.sql": "80c5da022276223e8d8e5da593c440cbdef63c5e272e28bc6a1a57cb9f4a0693",
+  "transform-st-knn-k2.tsv": "c4a4ccaf2d7a449d311bdf9a9067369fab73d9e663603d771c29fac3c4e712d4"
+ },
+ "tables": [
+  "outer_rows",
+  "places",
+  "queries",
+  "regions",
+  "scalar_rows",
+  "targets"
+ ]
+}

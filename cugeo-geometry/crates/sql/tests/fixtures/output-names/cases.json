@@ -1,0 +1,1983 @@
+{
+ "tables": {
+  "t": [
+   {
+    "name": "a",
+    "type": "bigint"
+   },
+   {
+    "name": "b",
+    "type": "bigint"
+   },
+   {
+    "name": "f",
+    "type": "numeric"
+   },
+   {
+    "name": "ts",
+    "type": "timestamp"
+   }
+  ],
+  "u": [
+   {
+    "name": "a",
+    "type": "bigint"
+   },
+   {
+    "name": "c",
+    "type": "bigint"
+   }
+  ],
+  "p": [
+   {
+    "name": "id",
+    "type": "bigint"
+   },
+   {
+    "name": "v",
+    "type": "bigint"
+   }
+  ],
+  "q": [
+   {
+    "name": "id",
+    "type": "bigint"
+   },
+   {
+    "name": "w",
+    "type": "bigint"
+   }
+  ],
+  "tn": [
+   {
+    "name": "a",
+    "type": "bigint"
+   },
+   {
+    "name": "b",
+    "type": "bigint"
+   }
+  ],
+  "dq": [
+   {
+    "name": "a",
+    "type": "bigint"
+   },
+   {
+    "name": "b.c",
+    "type": "bigint"
+   }
+  ],
+  "trip": [
+   {
+    "name": "t_tripkey",
+    "type": "bigint"
+   },
+   {
+    "name": "t_driverkey",
+    "type": "bigint"
+   }
+  ]
+ },
+ "cases": [
+  {
+   "sql": "SELECT a, a FROM t ORDER BY a",
+   "sqlstate": null,
+   "resolves_like": "SELECT a, a FROM t ORDER BY 1",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT *, a FROM t ORDER BY a",
+   "sqlstate": null,
+   "resolves_like": "SELECT *, a FROM t ORDER BY 1",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT t.a, a FROM t ORDER BY a",
+   "sqlstate": null,
+   "resolves_like": "SELECT t.a, a FROM t ORDER BY 1",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a AS x, a AS x FROM t ORDER BY x",
+   "sqlstate": null,
+   "resolves_like": "SELECT a AS x, a AS x FROM t ORDER BY 1",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a AS x, a AS y FROM t ORDER BY a",
+   "sqlstate": null,
+   "resolves_like": "SELECT a AS x, a AS y FROM t ORDER BY 1",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a + 1 AS x, a + 1 AS x FROM t ORDER BY x",
+   "sqlstate": null,
+   "resolves_like": "SELECT a + 1 AS x, a + 1 AS x FROM t ORDER BY 1",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a, a FROM t ORDER BY a DESC LIMIT 2",
+   "sqlstate": null,
+   "resolves_like": "SELECT a, a FROM t ORDER BY 1 DESC LIMIT 2",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a, a FROM t ORDER BY a, b",
+   "sqlstate": null,
+   "resolves_like": "SELECT a, a FROM t ORDER BY 1, b",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a, a FROM t GROUP BY a ORDER BY a",
+   "sqlstate": null,
+   "resolves_like": "SELECT a, a FROM t GROUP BY a ORDER BY 1",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT DISTINCT a, a FROM t ORDER BY a",
+   "sqlstate": null,
+   "resolves_like": "SELECT DISTINCT a, a FROM t ORDER BY 1",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT p.id, p.id FROM p JOIN q ON p.id = q.id ORDER BY id",
+   "sqlstate": null,
+   "resolves_like": "SELECT p.id, p.id FROM p JOIN q ON p.id = q.id ORDER BY 1",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT p.*, p.id FROM p JOIN q ON p.id = q.id ORDER BY id",
+   "sqlstate": null,
+   "resolves_like": "SELECT p.*, p.id FROM p JOIN q ON p.id = q.id ORDER BY 1",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT p.id, id FROM p ORDER BY id",
+   "sqlstate": null,
+   "resolves_like": "SELECT p.id, id FROM p ORDER BY 1",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT b, a, a FROM t ORDER BY a",
+   "sqlstate": null,
+   "resolves_like": "SELECT b, a, a FROM t ORDER BY 2",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT b, a AS x, a AS x FROM t ORDER BY x",
+   "sqlstate": null,
+   "resolves_like": "SELECT b, a AS x, a AS x FROM t ORDER BY 2",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT b, *, a FROM t ORDER BY a",
+   "sqlstate": null,
+   "resolves_like": "SELECT b, *, a FROM t ORDER BY 2",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT (SELECT 1) AS x, (SELECT 1) AS x FROM t ORDER BY x",
+   "sqlstate": null,
+   "resolves_like": "SELECT (SELECT 1) AS x, (SELECT 1) AS x FROM t ORDER BY 1",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT b, (SELECT max(c) FROM u) AS x, (SELECT max(c) FROM u) AS x FROM t ORDER BY x",
+   "sqlstate": null,
+   "resolves_like": "SELECT b, (SELECT max(c) FROM u) AS x, (SELECT max(c) FROM u) AS x FROM t ORDER BY 2",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a AS x, b AS x FROM t ORDER BY 1",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a AS x, b AS x FROM t ORDER BY t.a",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT t.a, u.a FROM t JOIN u ON true ORDER BY 1",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a::float8 AS x, a::double precision AS x FROM t ORDER BY x",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a, a::bigint FROM t ORDER BY a",
+   "sqlstate": null,
+   "resolves_like": "SELECT a, a::bigint FROM t ORDER BY 1",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a AS x, b AS x FROM t ORDER BY x",
+   "sqlstate": "42702",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a AS x, b AS x FROM t ORDER BY x LIMIT 2",
+   "sqlstate": "42702",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a AS x, b AS x FROM t GROUP BY a, b ORDER BY x",
+   "sqlstate": "42702",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a + 1 AS x, a + 2 AS x FROM t ORDER BY x",
+   "sqlstate": "42702",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a AS x, b AS x, a FROM t ORDER BY x",
+   "sqlstate": "42702",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a AS b, b FROM t ORDER BY b",
+   "sqlstate": "42702",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a AS x, a AS x, b AS x FROM t ORDER BY x",
+   "sqlstate": "42702",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a AS x, b AS x FROM t ORDER BY x + 1",
+   "sqlstate": "42703",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT p.id, q.id FROM p JOIN q ON p.id = q.id ORDER BY id",
+   "sqlstate": "42702",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT * FROM p JOIN q ON p.id = q.id ORDER BY id",
+   "sqlstate": "42702",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT t.a, u.a FROM t JOIN u ON true ORDER BY a",
+   "sqlstate": "42702",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT 'z' AS x, 'z'::text AS x FROM t ORDER BY x",
+   "sqlstate": "42702",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT 'z' AS x, 'z'::text AS x FROM t ORDER BY x LIMIT 1",
+   "sqlstate": "42702",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT 'z'::text AS x, 'z'::varchar AS x FROM t ORDER BY x",
+   "sqlstate": "42702",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a = 1 AS x, a = 1::bigint AS x FROM t ORDER BY x",
+   "sqlstate": "42702",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a AS x, COALESCE(a) AS x FROM t ORDER BY x",
+   "sqlstate": "42702",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a > b AS x, b < a AS x FROM t ORDER BY x",
+   "sqlstate": "42702",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a > b AS x, b < a AS x FROM t ORDER BY x LIMIT 2",
+   "sqlstate": "42702",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a > b AS x, b < a AS x FROM t ORDER BY x, a",
+   "sqlstate": "42702",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT f AS x, f::numeric AS x FROM t ORDER BY x",
+   "sqlstate": null,
+   "resolves_like": "SELECT f AS x, f::numeric AS x FROM t ORDER BY 1",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT ts AS x, ts::timestamp AS x FROM t ORDER BY x",
+   "sqlstate": null,
+   "resolves_like": "SELECT ts AS x, ts::timestamp AS x FROM t ORDER BY 1",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT f::numeric(15,5) AS x, (f::numeric(15,5))::numeric AS x FROM t ORDER BY x",
+   "sqlstate": "42702",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT ts::timestamp(3) AS x, (ts::timestamp(3))::timestamp AS x FROM t ORDER BY x",
+   "sqlstate": "42702",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT ts::timestamp(3) AS x, ts::timestamp(6) AS x FROM t ORDER BY x",
+   "sqlstate": "42702",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a::float8 + 1 AS x, a::float8 + 1.0 AS x FROM t ORDER BY x",
+   "sqlstate": "42702",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT (SELECT max(c) FROM u) AS x, (SELECT max(u.c) FROM u) AS x FROM t ORDER BY x",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT (SELECT max(c) FROM u) AS x, (SELECT min(c) FROM u) AS x FROM t ORDER BY x",
+   "sqlstate": "42702",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT row_number() OVER (ORDER BY a) AS x, rank() OVER (ORDER BY a) AS x FROM t ORDER BY x",
+   "sqlstate": "42702",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT row_number() OVER (ORDER BY a) AS x, row_number() OVER (ORDER BY a) AS x FROM t ORDER BY x",
+   "sqlstate": null,
+   "resolves_like": "SELECT row_number() OVER (ORDER BY a) AS x, row_number() OVER (ORDER BY a) AS x FROM t ORDER BY 1",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT row_number() OVER (ORDER BY a) AS x, row_number() OVER (ORDER BY t.a) AS x FROM t ORDER BY x",
+   "sqlstate": "42702",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT row_number() OVER (ORDER BY a) AS x, row_number() OVER (ORDER BY t.a) AS x FROM t ORDER BY x LIMIT 2",
+   "sqlstate": "42702",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT row_number() OVER (PARTITION BY a) AS x, row_number() OVER (PARTITION BY t.a) AS x FROM t ORDER BY x",
+   "sqlstate": "42702",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT f = NULL AS x, f = NULL::numeric AS x FROM t ORDER BY x",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT f = NULL AS x, f = NULL::numeric AS x FROM t ORDER BY x LIMIT 2",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT COALESCE(f, NULL) AS x, COALESCE(f, NULL::numeric) AS x FROM t ORDER BY x",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT CASE WHEN a > 0 THEN NULL ELSE f END AS x, CASE WHEN a > 0 THEN NULL::numeric ELSE f END AS x FROM t ORDER BY x",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT count(*) AS x, count(*) AS x FROM t ORDER BY x",
+   "sqlstate": null,
+   "resolves_like": "SELECT count(*) AS x, count(*) AS x FROM t ORDER BY 1",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a + 1 AS x, t.a + 1 AS x FROM t ORDER BY x",
+   "sqlstate": null,
+   "resolves_like": "SELECT a + 1 AS x, t.a + 1 AS x FROM t ORDER BY 1",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT 1 AS x, 1 AS x FROM t ORDER BY x",
+   "sqlstate": null,
+   "resolves_like": "SELECT 1 AS x, 1 AS x FROM t ORDER BY 1",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT NULL AS x, NULL AS x FROM t ORDER BY x",
+   "sqlstate": null,
+   "resolves_like": "SELECT NULL AS x, NULL AS x FROM t ORDER BY 1",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT CASE WHEN a > 0 THEN f ELSE 1 END AS x, CASE WHEN a > 0 THEN f ELSE 1 END AS x FROM t ORDER BY x",
+   "sqlstate": null,
+   "resolves_like": "SELECT CASE WHEN a > 0 THEN f ELSE 1 END AS x, CASE WHEN a > 0 THEN f ELSE 1 END AS x FROM t ORDER BY 1",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT COALESCE(f, 0) AS x, COALESCE(f, 0) AS x FROM t ORDER BY x",
+   "sqlstate": null,
+   "resolves_like": "SELECT COALESCE(f, 0) AS x, COALESCE(f, 0) AS x FROM t ORDER BY 1",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT 1 AS x, 2 AS x FROM t ORDER BY x",
+   "sqlstate": "42702",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT 'a' AS x, 'b' AS x FROM t ORDER BY x",
+   "sqlstate": "42702",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT true AS x, false AS x FROM t ORDER BY x",
+   "sqlstate": "42702",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT 1 AS x, 2.5 AS x FROM t ORDER BY x",
+   "sqlstate": "42702",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT NULL AS x, 1 AS x FROM t ORDER BY x",
+   "sqlstate": "42702",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a AS b FROM t ORDER BY b",
+   "sqlstate": null,
+   "resolves_like": "SELECT a AS b FROM t ORDER BY 1",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a AS b, count(*) AS n FROM t GROUP BY a ORDER BY b",
+   "sqlstate": null,
+   "resolves_like": "SELECT a AS b, count(*) AS n FROM t GROUP BY a ORDER BY 1",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT 'z' AS x, 'z' AS y FROM t ORDER BY 'z'",
+   "sqlstate": "42601",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT 'z' AS x, 'z' AS y FROM t ORDER BY 'z' LIMIT 1",
+   "sqlstate": "42601",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM t ORDER BY 1.5",
+   "sqlstate": "42601",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM t ORDER BY 3000000000",
+   "sqlstate": "42601",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM t ORDER BY NULL",
+   "sqlstate": "42601",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM t ORDER BY true",
+   "sqlstate": "42601",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM t ORDER BY '1'",
+   "sqlstate": "42601",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM t ORDER BY 0",
+   "sqlstate": "42P10",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM t ORDER BY -1",
+   "sqlstate": "42P10",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM t ORDER BY 2",
+   "sqlstate": "42P10",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM t ORDER BY 2 LIMIT 1",
+   "sqlstate": "42P10",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT DISTINCT a FROM t ORDER BY 'z'",
+   "sqlstate": "42601",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT count(*) FROM t ORDER BY 'z'",
+   "sqlstate": "42601",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM t GROUP BY a ORDER BY 'z' LIMIT 2",
+   "sqlstate": "42601",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a AS x, count(*) AS n FROM t GROUP BY x ORDER BY 'z'",
+   "sqlstate": "42601",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM t ORDER BY 1 + 1",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT t_tripkey AS x, trip.t_tripkey AS x FROM trip GROUP BY x",
+   "sqlstate": null,
+   "resolves_like": "SELECT t_tripkey AS x, trip.t_tripkey AS x FROM trip GROUP BY 1",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a AS x, a AS x FROM t GROUP BY x",
+   "sqlstate": null,
+   "resolves_like": "SELECT a AS x, a AS x FROM t GROUP BY 1",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a AS x, t.a AS x FROM t GROUP BY x",
+   "sqlstate": null,
+   "resolves_like": "SELECT a AS x, t.a AS x FROM t GROUP BY 1",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT t.a AS x, a AS x FROM t GROUP BY x",
+   "sqlstate": null,
+   "resolves_like": "SELECT t.a AS x, a AS x FROM t GROUP BY 1",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT b, a AS x, a AS x FROM t GROUP BY b, x",
+   "sqlstate": null,
+   "resolves_like": "SELECT b, a AS x, a AS x FROM t GROUP BY b, 2",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a + 1 AS x, a + 1 AS x, count(*) FROM t GROUP BY x",
+   "sqlstate": null,
+   "resolves_like": "SELECT a + 1 AS x, a + 1 AS x, count(*) FROM t GROUP BY 1",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a + 1 AS x, t.a + 1 AS x, count(*) FROM t GROUP BY x",
+   "sqlstate": null,
+   "resolves_like": "SELECT a + 1 AS x, t.a + 1 AS x, count(*) FROM t GROUP BY 1",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT 1 AS x, 1 AS x FROM t GROUP BY x",
+   "sqlstate": null,
+   "resolves_like": "SELECT 1 AS x, 1 AS x FROM t GROUP BY 1",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a AS x FROM t GROUP BY t.a",
+   "sqlstate": null,
+   "resolves_like": "SELECT a AS x FROM t GROUP BY 1",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT *, a FROM t GROUP BY a, b, f, ts",
+   "sqlstate": null,
+   "resolves_like": "SELECT *, a FROM t GROUP BY 1, 2, 3, 4",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT p.*, p.id FROM p JOIN q ON p.id = q.id GROUP BY p.id, p.v",
+   "sqlstate": null,
+   "resolves_like": "SELECT p.*, p.id FROM p JOIN q ON p.id = q.id GROUP BY 1, 2",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT p.id, id FROM p GROUP BY id",
+   "sqlstate": null,
+   "resolves_like": "SELECT p.id, id FROM p GROUP BY 1",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a AS x FROM t GROUP BY t.x",
+   "sqlstate": "42703",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT p.id AS x FROM p JOIN q ON p.id = q.id GROUP BY id",
+   "sqlstate": "42702",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT q.id AS id, p.v FROM p JOIN q ON p.id = q.id GROUP BY id",
+   "sqlstate": "42702",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT * FROM p JOIN q ON p.id = q.id GROUP BY id",
+   "sqlstate": "42702",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a AS x, b AS x FROM t GROUP BY x",
+   "sqlstate": "42702",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a AS x, b AS x, count(*) FROM t GROUP BY x, a, b",
+   "sqlstate": "42702",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT p.id AS x, q.id AS x FROM p JOIN q ON p.id = q.id GROUP BY x",
+   "sqlstate": "42702",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT 1 AS x, 2 AS x FROM t GROUP BY x",
+   "sqlstate": "42702",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a AS x, a + 1 AS x FROM t GROUP BY x",
+   "sqlstate": "42702",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a::float8 AS x, a::double precision AS x FROM t GROUP BY x",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a + 1 AS a, count(*) FROM t GROUP BY a",
+   "sqlstate": null,
+   "resolves_like": "SELECT a + 1 AS a, count(*) FROM t GROUP BY t.a",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT b AS a, a AS b, count(*) FROM t GROUP BY a, b",
+   "sqlstate": null,
+   "resolves_like": "SELECT b AS a, a AS b, count(*) FROM t GROUP BY t.a, t.b",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a + 1 AS x, count(*) FROM t GROUP BY x",
+   "sqlstate": null,
+   "resolves_like": "SELECT a + 1 AS x, count(*) FROM t GROUP BY 1",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a AS b FROM t GROUP BY b",
+   "sqlstate": "42803",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a AS b, count(*) FROM t GROUP BY b",
+   "sqlstate": "42803",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT count(*) AS x FROM t GROUP BY x",
+   "sqlstate": "42803",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a, count(*) FROM t GROUP BY 1",
+   "sqlstate": null,
+   "resolves_like": "SELECT a, count(*) FROM t GROUP BY a",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT b, a, count(*) FROM t GROUP BY 2, 1",
+   "sqlstate": null,
+   "resolves_like": "SELECT b, a, count(*) FROM t GROUP BY a, b",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a, a FROM t GROUP BY 1, 2",
+   "sqlstate": null,
+   "resolves_like": "SELECT a, a FROM t GROUP BY a",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT 1 AS x FROM t GROUP BY 1 + 1",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT count(*) FROM t GROUP BY 1",
+   "sqlstate": "42803",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a, b FROM t GROUP BY 3",
+   "sqlstate": "42P10",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM t GROUP BY 0",
+   "sqlstate": "42P10",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM t GROUP BY -1",
+   "sqlstate": "42P10",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM t GROUP BY 1.5",
+   "sqlstate": "42601",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM t GROUP BY 3000000000",
+   "sqlstate": "42601",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM t GROUP BY 'z'",
+   "sqlstate": "42601",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT 'z' AS x FROM t GROUP BY 'z'",
+   "sqlstate": "42601",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM t GROUP BY NULL",
+   "sqlstate": "42601",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM t GROUP BY true",
+   "sqlstate": "42601",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT DISTINCT a AS x, a AS x FROM t GROUP BY x",
+   "sqlstate": null,
+   "resolves_like": "SELECT DISTINCT a AS x, a AS x FROM t GROUP BY 1",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a AS x, a AS x, count(*) AS n FROM t GROUP BY x ORDER BY x",
+   "sqlstate": null,
+   "resolves_like": "SELECT a AS x, a AS x, count(*) AS n FROM t GROUP BY 1 ORDER BY 1",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a AS x, a AS x, count(*) AS n FROM t GROUP BY x ORDER BY n DESC, x LIMIT 2",
+   "sqlstate": null,
+   "resolves_like": "SELECT a AS x, a AS x, count(*) AS n FROM t GROUP BY 1 ORDER BY 3 DESC, 1 LIMIT 2",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT DISTINCT a AS x FROM t GROUP BY x ORDER BY x LIMIT 2",
+   "sqlstate": null,
+   "resolves_like": "SELECT DISTINCT a AS x FROM t GROUP BY 1 ORDER BY 1 LIMIT 2",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a AS x, b AS x FROM t GROUP BY x ORDER BY x LIMIT 1",
+   "sqlstate": "42702",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT DISTINCT a AS x, b AS x FROM t GROUP BY x",
+   "sqlstate": "42702",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT t_tripkey AS x, t_driverkey AS x FROM trip GROUP BY t_tripkey, t_driverkey HAVING x > 1",
+   "sqlstate": "42703",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a AS x, b AS x FROM t GROUP BY a, b HAVING x > 1",
+   "sqlstate": "42703",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a AS x, a AS x FROM t GROUP BY a HAVING x > 1",
+   "sqlstate": "42703",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM t GROUP BY a HAVING zz > 1",
+   "sqlstate": "42703",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a AS x FROM t GROUP BY a HAVING t.x > 1",
+   "sqlstate": "42703",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT b AS a FROM t GROUP BY b HAVING a > 1",
+   "sqlstate": "42803",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT count(*) AS a FROM t HAVING a > 1",
+   "sqlstate": "42803",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT b AS a, a AS b FROM t GROUP BY a, b HAVING a > 1",
+   "sqlstate": null,
+   "resolves_like": "SELECT b AS a, a AS b FROM t GROUP BY a, b HAVING t.a > 1",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a, count(*) FROM t GROUP BY a HAVING count(*) > 1 AND a > 1",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT DISTINCT a AS x FROM t GROUP BY a HAVING count(*) > 1 ORDER BY x LIMIT 1",
+   "sqlstate": null,
+   "resolves_like": "SELECT DISTINCT a AS x FROM t GROUP BY a HAVING count(*) > 1 ORDER BY 1 LIMIT 1",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a AS x FROM t GROUP BY a HAVING x > 1",
+   "sqlstate": "42703",
+   "resolves_like": "SELECT a AS x FROM t GROUP BY a HAVING a > 1",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": true
+  },
+  {
+   "sql": "SELECT a AS x, count(*) AS n FROM t GROUP BY x HAVING n > 1",
+   "sqlstate": "42703",
+   "resolves_like": "SELECT a AS x, count(*) AS n FROM t GROUP BY 1 HAVING count(*) > 1",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": true
+  },
+  {
+   "sql": "SELECT a AS x, count(*) AS n FROM t GROUP BY a HAVING n > 1 ORDER BY n DESC, x LIMIT 2",
+   "sqlstate": "42703",
+   "resolves_like": "SELECT a AS x, count(*) AS n FROM t GROUP BY a HAVING count(*) > 1 ORDER BY 2 DESC, 1 LIMIT 2",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": true
+  },
+  {
+   "sql": "SELECT a, b AS s FROM t GROUP BY a, b HAVING sum(s) > 1",
+   "sqlstate": "42703",
+   "resolves_like": "SELECT a, b AS s FROM t GROUP BY a, b HAVING sum(b) > 1",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": true
+  },
+  {
+   "sql": "SELECT a, count(*) AS n FROM t GROUP BY a HAVING CASE WHEN n > 1 THEN true ELSE false END",
+   "sqlstate": "42703",
+   "resolves_like": "SELECT a, count(*) AS n FROM t GROUP BY a HAVING CASE WHEN count(*) > 1 THEN true ELSE false END",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": true
+  },
+  {
+   "sql": "SELECT a, count(*) AS n FROM t GROUP BY a HAVING n IS NOT NULL",
+   "sqlstate": "42703",
+   "resolves_like": "SELECT a, count(*) AS n FROM t GROUP BY a HAVING count(*) IS NOT NULL",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": true
+  },
+  {
+   "sql": "SELECT a, count(*) AS n FROM t GROUP BY a HAVING count(n) > 0",
+   "sqlstate": "42703",
+   "resolves_like": "SELECT a, count(*) AS n FROM t GROUP BY a HAVING count(count(*)) > 0",
+   "resolves_like_sqlstate": "42803",
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": true
+  },
+  {
+   "sql": "SELECT a, b AS n FROM t GROUP BY a HAVING n > 1",
+   "sqlstate": "42703",
+   "resolves_like": "SELECT a, b AS n FROM t GROUP BY a HAVING b > 1",
+   "resolves_like_sqlstate": "42803",
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": true
+  },
+  {
+   "sql": "SELECT a, row_number() OVER () AS r FROM t GROUP BY a HAVING r > 1",
+   "sqlstate": "42703",
+   "resolves_like": "SELECT a, row_number() OVER () AS r FROM t GROUP BY a HAVING row_number() OVER () > 1",
+   "resolves_like_sqlstate": "42P20",
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": true
+  },
+  {
+   "sql": "SELECT a FROM t WHERE EXISTS (SELECT 1 AS b FROM u GROUP BY u.a HAVING b > 1)",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": "SELECT a FROM t WHERE EXISTS (SELECT 1 AS b FROM u GROUP BY u.a HAVING 1 > 1)",
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM t WHERE a IN (SELECT max(u.a) AS b FROM u HAVING b > 2)",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": "SELECT a FROM t WHERE a IN (SELECT max(u.a) AS b FROM u HAVING max(u.a) > 2)",
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM t WHERE a IN (SELECT u.a AS b FROM u GROUP BY u.a HAVING b > 1)",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": "SELECT a FROM t WHERE a IN (SELECT u.a AS b FROM u GROUP BY u.a HAVING u.a > 1)",
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a, (SELECT max(c) AS b FROM u HAVING b > 1) AS m FROM t",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": "SELECT a, (SELECT max(c) AS b FROM u HAVING max(c) > 1) AS m FROM t",
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a, b AS tn FROM tn GROUP BY a, b HAVING count(tn) > 0",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": "SELECT a, b AS tn FROM tn GROUP BY a, b HAVING count(b) > 0",
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM t WHERE EXISTS (SELECT 1 FROM (SELECT 1 AS b HAVING b > 1) d)",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": "SELECT a FROM t WHERE EXISTS (SELECT 1 FROM (SELECT 1 AS b HAVING 1 > 1) d)",
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM t WHERE EXISTS (SELECT 1 FROM (SELECT max(u.a) AS m, 1 AS b FROM u HAVING b > 1) d)",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": "SELECT a FROM t WHERE EXISTS (SELECT 1 FROM (SELECT max(u.a) AS m, 1 AS b FROM u HAVING 1 > 1) d)",
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM t WHERE a IN (SELECT d.m FROM (SELECT max(u.a) AS m, 1 AS b FROM u HAVING b > 1) d)",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": "SELECT a FROM t WHERE a IN (SELECT d.m FROM (SELECT max(u.a) AS m, 1 AS b FROM u HAVING 1 > 1) d)",
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM t WHERE a = ANY (SELECT d.m FROM (SELECT max(u.a) AS m, 1 AS b FROM u HAVING b > 1) d)",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": "SELECT a FROM t WHERE a = ANY (SELECT d.m FROM (SELECT max(u.a) AS m, 1 AS b FROM u HAVING 1 > 1) d)",
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a, (SELECT d.m FROM (SELECT max(u.a) AS m, 1 AS b FROM u HAVING b > 1) d) AS s FROM t",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": "SELECT a, (SELECT d.m FROM (SELECT max(u.a) AS m, 1 AS b FROM u HAVING 1 > 1) d) AS s FROM t",
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a, (SELECT 1 AS tn HAVING tn IS NOT NULL) AS s FROM tn",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": "SELECT a, (SELECT 1 AS tn HAVING 1 IS NOT NULL) AS s FROM tn",
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM tn WHERE EXISTS (SELECT 1 AS tn FROM u GROUP BY u.a HAVING tn IS NOT NULL)",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": "SELECT a FROM tn WHERE EXISTS (SELECT 1 AS tn FROM u GROUP BY u.a HAVING 1 IS NOT NULL)",
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM tn WHERE a IN (SELECT a AS tn FROM u GROUP BY a HAVING tn IS NOT NULL)",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": "SELECT a FROM tn WHERE a IN (SELECT a AS tn FROM u GROUP BY a HAVING a IS NOT NULL)",
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM tn WHERE a = ANY (SELECT a AS tn FROM u GROUP BY a HAVING tn IS NOT NULL)",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": "SELECT a FROM tn WHERE a = ANY (SELECT a AS tn FROM u GROUP BY a HAVING a IS NOT NULL)",
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a, (SELECT 1 AS \"t.n\" HAVING \"t.n\" IS NOT NULL) AS s FROM tn AS \"t.n\"",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": "SELECT a, (SELECT 1 AS \"t.n\" HAVING 1 IS NOT NULL) AS s FROM tn AS \"t.n\"",
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM tn AS \"t.n\" WHERE a IN (SELECT a AS \"t.n\" FROM u GROUP BY a HAVING \"t.n\" IS NOT NULL)",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": "SELECT a FROM tn AS \"t.n\" WHERE a IN (SELECT a AS \"t.n\" FROM u GROUP BY a HAVING a IS NOT NULL)",
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM tn AS \"t.n\" WHERE EXISTS (SELECT 1 AS \"t.n\" FROM u GROUP BY u.a HAVING \"t.n\" IS NOT NULL)",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": "SELECT a FROM tn AS \"t.n\" WHERE EXISTS (SELECT 1 AS \"t.n\" FROM u GROUP BY u.a HAVING 1 IS NOT NULL)",
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM tn AS \"t.n\" WHERE EXISTS (SELECT 1 FROM (SELECT 1 AS \"t.n\" HAVING \"t.n\" IS NOT NULL) d)",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": "SELECT a FROM tn AS \"t.n\" WHERE EXISTS (SELECT 1 FROM (SELECT 1 AS \"t.n\" HAVING 1 IS NOT NULL) d)",
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a, (SELECT max(c) AS \"b.c\" FROM u HAVING \"b.c\" > 1) AS m FROM dq",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": "SELECT a, (SELECT max(c) AS \"b.c\" FROM u HAVING max(c) > 1) AS m FROM dq",
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM dq WHERE a IN (SELECT max(u.a) AS \"b.c\" FROM u HAVING \"b.c\" > 1)",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": "SELECT a FROM dq WHERE a IN (SELECT max(u.a) AS \"b.c\" FROM u HAVING max(u.a) > 1)",
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM dq WHERE EXISTS (SELECT 1 AS \"b.c\" FROM u GROUP BY u.a HAVING \"b.c\" > 1)",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": "SELECT a FROM dq WHERE EXISTS (SELECT 1 AS \"b.c\" FROM u GROUP BY u.a HAVING 1 > 1)",
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM dq WHERE EXISTS (SELECT 1 FROM (SELECT 1 AS \"b.c\" HAVING \"b.c\" > 1) d)",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": "SELECT a FROM dq WHERE EXISTS (SELECT 1 FROM (SELECT 1 AS \"b.c\" HAVING 1 > 1) d)",
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a, EXISTS (SELECT star.*) FROM tn AS star",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM tn AS star WHERE EXISTS (SELECT star.*)",
+   "sqlstate": null,
+   "resolves_like": "SELECT a FROM tn AS star WHERE EXISTS (SELECT 1)",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM tn AS star WHERE EXISTS (SELECT star.* FROM u WHERE u.a = star.a)",
+   "sqlstate": null,
+   "resolves_like": "SELECT a FROM tn AS star WHERE EXISTS (SELECT 1 FROM u WHERE u.a = star.a)",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a, (SELECT star.*) AS s FROM (SELECT a FROM tn) AS star",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM (SELECT a FROM tn) AS star WHERE a IN (SELECT star.*)",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM (SELECT a FROM tn) AS star WHERE a = ANY (SELECT star.*)",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a, EXISTS (SELECT 1 FROM (SELECT star.*) AS d) FROM tn AS star",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a, EXISTS (SELECT \"t.n\".*) FROM tn AS \"t.n\"",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM tn AS \"t.n\" WHERE EXISTS (SELECT \"t.n\".*)",
+   "sqlstate": null,
+   "resolves_like": "SELECT a FROM tn AS \"t.n\" WHERE EXISTS (SELECT 1)",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a, (SELECT \"t.n\".*) AS s FROM (SELECT a FROM tn) AS \"t.n\"",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM (SELECT a FROM tn) AS \"t.n\" WHERE a IN (SELECT \"t.n\".*)",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM tn AS star WHERE EXISTS (WITH c AS (SELECT 1) SELECT star.*)",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM tn AS star WHERE EXISTS (SELECT 1 FROM u WHERE EXISTS (WITH c AS (SELECT 1) SELECT star.*))",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a, EXISTS (SELECT a.*) FROM tn",
+   "sqlstate": "42P01",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a, (SELECT a.*) AS s FROM (SELECT a FROM tn) AS q",
+   "sqlstate": "42P01",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM (SELECT a FROM tn) AS s WHERE EXISTS (WITH c AS (SELECT 1) SELECT a.*)",
+   "sqlstate": "42P01",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a, EXISTS (SELECT nosuch.*) FROM tn",
+   "sqlstate": "42P01",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a, (SELECT nosuch.*) AS s FROM (SELECT a FROM tn) AS star",
+   "sqlstate": "42P01",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM (SELECT a FROM tn) AS star WHERE a IN (SELECT nosuch.*)",
+   "sqlstate": "42P01",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a, EXISTS (SELECT t.n.*) FROM tn AS \"t.n\"",
+   "sqlstate": "42P01",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT star.* FROM tn",
+   "sqlstate": "42P01",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a, count(*) AS t FROM t GROUP BY a HAVING count(t) > 0",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM t GROUP BY a HAVING count(t) > 0",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT count(t) FROM t",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT count(*) AS t FROM t HAVING t > 0",
+   "sqlstate": "42883",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a, count(*) AS t FROM t GROUP BY a HAVING t IS NOT NULL",
+   "sqlstate": "42803",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": true,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a FROM t GROUP BY 2 ORDER BY 'z'",
+   "sqlstate": "42601",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a AS x, count(*) FROM t GROUP BY 'z' HAVING zz > 0",
+   "sqlstate": "42703",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a AS x FROM t GROUP BY a HAVING zz > 0 ORDER BY 'z'",
+   "sqlstate": "42703",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT a AS x, b AS x FROM t GROUP BY 2 ORDER BY x",
+   "sqlstate": "42702",
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT (SELECT max(c) FROM u) AS x, (SELECT max(c) FROM u) AS x, count(*) FROM t GROUP BY x",
+   "sqlstate": null,
+   "resolves_like": "SELECT (SELECT max(c) FROM u) AS x, (SELECT max(c) FROM u) AS x, count(*) FROM t GROUP BY 1",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT (SELECT 1) AS x, (SELECT 1) AS x, count(*) FROM t GROUP BY x",
+   "sqlstate": null,
+   "resolves_like": "SELECT (SELECT 1) AS x, (SELECT 1) AS x, count(*) FROM t GROUP BY 1",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT greatest(a, b) AS x, greatest(a, b) AS x FROM t ORDER BY x",
+   "sqlstate": null,
+   "resolves_like": "SELECT greatest(a, b) AS x, greatest(a, b) AS x FROM t ORDER BY 1",
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": false,
+   "extension": false
+  },
+  {
+   "sql": "SELECT ARRAY[a, b] AS x, ARRAY[a, b] AS x FROM t ORDER BY x",
+   "sqlstate": null,
+   "resolves_like": null,
+   "resolves_like_sqlstate": null,
+   "wrong_rewrite": null,
+   "gap": true,
+   "extension": false
+  }
+ ]
+}

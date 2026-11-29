@@ -1,0 +1,104 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+# All handwritten C++ sources of the component are covered.
+# Ordering is a dependency direction, not a license to add unrelated imports.
+[budget]
+warn_lines = 800
+fail_lines = 1500
+driver_target_lines = 400
+
+[[layer]]
+id = "C"
+name = "contracts"
+[[layer]]
+id = "R"
+name = "runtime"
+[[layer]]
+id = "I"
+name = "interop"
+[[layer]]
+id = "T"
+name = "tests"
+
+[includes]
+public_prefixes = ["cugeo/geometry/cudf_interop/"]
+# Engines, frontends, other backends, SDK sources, external geometry headers, the Rust
+# fragment bridge, spatial metadata and cugeo-raster are outside this
+# component's dependency closure; the runtime layer's coordinate operations include the
+# installed cugeo-proj C API (cugeo/proj/).
+forbidden_prefixes = ["velox/", "duckdb", "sirius", "cugeo/geometry/velox/", "cugeo/geometry/fragment.h", "cugeo/geometry/function.h",
+                      "cugeo/geometry/metadata/", "cugeo/raster/",
+                      "cugeo/geometry/cudf/", "backends/cudf/", "cugeo/geometry/cuda/src/",
+                      "geos/", "geos_c.h"]
+
+[rules]
+engine_free_layers = ["C"]
+engine_free_prefixes = ["cudf/", "rmm/", "cuda/", "cuda.h", "cuda_runtime"]
+process_resource_layers = ["T"]
+
+[coverage]
+patterns = ["include/**/*.hpp", "include/**/*.h", "src/**/*.cpp", "src/**/*.hpp",
+            "src/**/*.h", "src/**/*.cu", "src/**/*.cuh", "src/**/*.inl",
+            "tests/**/*.cpp", "tests/**/*.hpp"]
+importers_of_layers = ["C", "R", "I"]
+
+[dependencies]
+C = ["C"]
+R = ["C", "R"]
+I = ["C", "R", "I"]
+T = ["C", "R", "I", "T"]
+
+[files]
+"include/cugeo/geometry/cudf_interop/interop/construct.hpp" = "I"
+"src/interop/construct.cpp" = "I"
+"tests/session_contract_test.cpp" = "T"
+"include/cugeo/geometry/cudf_interop/contracts/columns.hpp" = "C"
+"include/cugeo/geometry/cudf_interop/contracts/session_options.hpp" = "C"
+"include/cugeo/geometry/cudf_interop/contracts/failure.hpp" = "C"
+"include/cugeo/geometry/cudf_interop/runtime/identity.hpp" = "R"
+"src/runtime/identity.cpp" = "R"
+"include/cugeo/geometry/cudf_interop/runtime/lifecycle.hpp" = "R"
+"include/cugeo/geometry/cudf_interop/runtime/resource.hpp" = "R"
+"src/runtime/resource.cpp" = "R"
+"include/cugeo/geometry/cudf_interop/runtime/session.hpp" = "R"
+"src/runtime/session.cpp" = "R"
+"include/cugeo/geometry/cudf_interop/runtime/stream.hpp" = "R"
+"src/runtime/stream.cpp" = "R"
+"include/cugeo/geometry/cudf_interop/runtime/coordinate_operation.hpp" = "R"
+"src/runtime/coordinate_operation.cpp" = "R"
+"include/cugeo/geometry/cudf_interop/interop/bytes.hpp" = "I"
+"src/interop/bytes.cpp" = "I"
+"include/cugeo/geometry/cudf_interop/interop/columns.hpp" = "I"
+"src/interop/columns.cpp" = "I"
+"src/interop/cudf_compat.hpp" = "I"
+"include/cugeo/geometry/cudf_interop/interop/geometry_export.hpp" = "I"
+"src/interop/geometry_export.cpp" = "I"
+"include/cugeo/geometry/cudf_interop/interop/pairs.hpp" = "I"
+"src/interop/pairs.cpp" = "I"
+"include/cugeo/geometry/cudf_interop/interop/wkb.hpp" = "I"
+"src/interop/wkb.cpp" = "I"
+"tests/bytes_test.cpp" = "T"
+"tests/wkb_column_test.cpp" = "T"
+"tests/pair_gather_test.cpp" = "T"
+"tests/test_support.hpp" = "T"
+"tests/check.hpp" = "T"
+"tests/failure_test.cpp" = "T"
+"tests/lifecycle_test.cpp" = "T"
+"tests/identity_test.cpp" = "T"
+"tests/session_options_compile.cpp" = "T"
+"tests/stream_order_test.cpp" = "T"
+"tests/driver_status_test.cpp" = "T"
+"tests/package_consumer/main.cpp" = "T"
+"tests/support/cugeo_geometry_cudf_interop_test_support/counting_resource.hpp" = "T"
+"tests/support/cugeo_geometry_cudf_interop_test_support/lifecycle_fakes.hpp" = "T"
+"tests/support/counting_resource_test.cpp" = "T"
+"tests/support/lifecycle_fakes_test.cpp" = "T"
+"tests/support/late_h2d_cudf.cpp" = "T"
+"tests/support/late_h2d_cudf_test.cpp" = "T"
+
+"tests/support/cugeo_geometry_cudf_interop_test_support/host_allocation.hpp" = "T"
+
+# Headers the build writes from the C headers and status-class tables (tools/abi_mirrors.py).
+[generated]
+"include/cugeo/geometry/cudf_interop/contracts/status_classes.hpp" = "C"

@@ -1,0 +1,293 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cugeo-proj.invalid/schemas/usd-mesh-metadata-v1.schema.json",
+  "title": "cugeo.proj.usd.mesh-metadata.v1",
+  "description": "Canonical keys authored in a projected mesh tile root's cugeo_proj custom-data dictionary.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema", "geometryMode", "adapterVersion", "cugeoProjVersion", "cugeoProjAbi",
+    "planExplain", "preparedExplain", "exportMode", "crsSchemaMode", "axisMapping",
+    "targetXUnitToMetre", "targetYUnitToMetre", "heightPolicy", "invalidRowPolicy",
+    "originPolicy", "hostArrayStorage", "requestedQuantizationErrorMetres",
+    "observedHorizontalQuantizationErrorMetres",
+    "observedVerticalQuantizationErrorMetres", "sourceCount", "authoredCount",
+    "failedCount", "droppedCount", "idsAuthored", "stableVertexIdPrimvar",
+    "sourceFeaturePolicy", "sourceFeatureIdPrimvar", "sourceFeatureCount",
+    "sourceFeatureIds", "sourceFeatureTagCounts", "sourceFeatureTagKeys",
+    "sourceFeatureTagValues", "sourceFeatureTagPolicy",
+    "sourceIdSummaryKind", "sourceIdMinimum", "sourceIdMaximum", "sourceLabel",
+    "tileOriginMetres", "localBoundsMetres", "worldBoundsMetres", "faceCount",
+    "faceVertexCount", "sourceOrientation", "authoredOrientation",
+    "sourceWindingReversed", "normalPolicy", "normalInterpolation",
+    "uvInterpolation", "materialSubsetCount", "materialSubsetPolicy",
+    "materialBindingCount", "materialModel", "materialBindingPolicy",
+    "materialScopePath", "externalMaterialReferenceCount",
+    "externalMaterialAssetPaths", "externalMaterialPrimPaths",
+    "overlayPresentationPolicy", "overlayPresentationConsumer",
+    "overlayDepthBiasConstantFactor", "overlayDepthBiasSlopeScaleFactor",
+    "overlayAffectsAuthoredGeometry", "overlayElevationSemantics",
+    "seamGroup", "seamPolicy"
+  ],
+  "properties": {
+    "schema": { "const": "cugeo.proj.usd.mesh-metadata.v1" },
+    "geometryMode": { "const": "mesh" },
+    "adapterVersion": { "type": "string", "minLength": 1 },
+    "cugeoProjVersion": { "type": "string", "minLength": 1 },
+    "cugeoProjAbi": { "type": "integer", "minimum": 1 },
+    "planExplain": { "type": "string", "minLength": 1 },
+    "preparedExplain": { "type": "string", "minLength": 1 },
+    "exportMode": { "const": "bake-to-target" },
+    "crsSchemaMode": { "enum": ["disabled", "require-compatible", "best-effort"] },
+    "axisMapping": { "type": "string", "minLength": 1 },
+    "targetXUnitToMetre": { "type": "number", "exclusiveMinimum": 0 },
+    "targetYUnitToMetre": { "type": "number", "exclusiveMinimum": 0 },
+    "heightPolicy": {
+      "enum": [
+        "zero", "passthrough-metres", "ellipsoidal-to-ecef",
+        "constant-ellipsoidal-height-to-ecef"
+      ]
+    },
+    "constantEllipsoidalHeightMetres": { "const": 0 },
+    "invalidRowPolicy": { "const": "reject" },
+    "originPolicy": { "enum": ["explicit", "bounds-centre"] },
+    "hostArrayStorage": { "const": "pinned-foreign-vtarray" },
+    "requestedQuantizationErrorMetres": { "type": "number", "minimum": 0 },
+    "observedHorizontalQuantizationErrorMetres": { "type": "number", "minimum": 0 },
+    "observedVerticalQuantizationErrorMetres": { "type": "number", "minimum": 0 },
+    "sourceCount": { "type": "integer", "minimum": 1 },
+    "authoredCount": { "type": "integer", "minimum": 1 },
+    "failedCount": { "const": 0 },
+    "droppedCount": { "const": 0 },
+    "idsAuthored": { "const": true },
+    "stableVertexIdPrimvar": { "const": "primvars:cugeo_proj:sourceVertexId" },
+    "sourceFeaturePolicy": {
+      "enum": ["none", "uniform-element-id-with-root-tag-catalog"]
+    },
+    "sourceFeatureIdPrimvar": { "type": "string" },
+    "sourceFeatureCount": { "type": "integer", "minimum": 0 },
+    "sourceFeatureIds": {
+      "type": "array", "items": { "type": "integer" }, "uniqueItems": true
+    },
+    "sourceFeatureTagCounts": {
+      "type": "array", "items": { "type": "integer", "minimum": 0 }
+    },
+    "sourceFeatureTagKeys": {
+      "type": "array", "items": { "type": "string", "minLength": 1 }
+    },
+    "sourceFeatureTagValues": {
+      "type": "array", "items": { "type": "string" }
+    },
+    "sourceFeatureTagPolicy": {
+      "const": "opaque-caller-supplied-no-parsing-or-styling"
+    },
+    "sourceIdSummaryKind": { "const": "authored-id-min-max" },
+    "sourceIdMinimum": { "type": "integer" },
+    "sourceIdMaximum": { "type": "integer" },
+    "sourceLabel": { "type": "string" },
+    "tileOriginMetres": {
+      "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3
+    },
+    "localBoundsMetres": {
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "items": {
+        "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3
+      }
+    },
+    "worldBoundsMetres": {
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "items": {
+        "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3
+      }
+    },
+    "faceCount": { "type": "integer", "minimum": 1 },
+    "faceVertexCount": { "type": "integer", "minimum": 3 },
+    "sourceOrientation": { "enum": ["rightHanded", "leftHanded"] },
+    "authoredOrientation": { "const": "rightHanded" },
+    "sourceWindingReversed": { "type": "boolean" },
+    "normalPolicy": { "const": "recomputed-from-final-local-points" },
+    "normalInterpolation": { "enum": ["uniform", "vertex", "faceVarying"] },
+    "uvInterpolation": { "enum": ["none", "vertex", "faceVarying"] },
+    "materialSubsetCount": { "type": "integer", "minimum": 0 },
+    "materialSubsetPolicy": { "enum": ["none", "complete-materialBind-face-partition"] },
+    "materialBindingCount": { "type": "integer", "minimum": 0 },
+    "materialModel": {
+      "enum": [
+        "none", "inline-openpbr-with-preview-fallback",
+        "external-library-reference", "mixed-inline-and-external-library"
+      ]
+    },
+    "materialBindingPolicy": { "enum": ["none", "direct-all-purpose-per-subset"] },
+    "materialScopePath": { "type": "string" },
+    "externalMaterialReferenceCount": { "type": "integer", "minimum": 0 },
+    "externalMaterialAssetPaths": {
+      "type": "array", "items": { "type": "string", "minLength": 1 }
+    },
+    "externalMaterialPrimPaths": {
+      "type": "array", "items": { "type": "string", "pattern": "^/" }
+    },
+    "overlayPresentationPolicy": {
+      "enum": ["none", "consumer-defined-depth-bias"]
+    },
+    "overlayPresentationConsumer": { "type": "string" },
+    "overlayDepthBiasConstantFactor": { "type": "number" },
+    "overlayDepthBiasSlopeScaleFactor": { "type": "number" },
+    "overlayAffectsAuthoredGeometry": { "const": false },
+    "overlayElevationSemantics": { "const": "none" },
+    "seamGroup": { "type": "string" },
+    "seamPolicy": { "enum": ["none", "shared-explicit-origin-exact-local-point"] }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "sourceFeaturePolicy": { "const": "none" } },
+        "required": ["sourceFeaturePolicy"]
+      },
+      "then": {
+        "properties": {
+          "sourceFeatureIdPrimvar": { "const": "" },
+          "sourceFeatureCount": { "const": 0 },
+          "sourceFeatureIds": { "maxItems": 0 },
+          "sourceFeatureTagCounts": { "maxItems": 0 },
+          "sourceFeatureTagKeys": { "maxItems": 0 },
+          "sourceFeatureTagValues": { "maxItems": 0 }
+        }
+      },
+      "else": {
+        "properties": {
+          "sourceFeatureIdPrimvar": {
+            "const": "primvars:cugeo_proj:sourceFeatureId"
+          },
+          "sourceFeatureCount": { "minimum": 1 },
+          "sourceFeatureIds": { "minItems": 1 },
+          "sourceFeatureTagCounts": { "minItems": 1 }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "heightPolicy": { "const": "constant-ellipsoidal-height-to-ecef" } },
+        "required": ["heightPolicy"]
+      },
+      "then": { "required": ["constantEllipsoidalHeightMetres"] },
+      "else": { "not": { "required": ["constantEllipsoidalHeightMetres"] } }
+    },
+    {
+      "if": {
+        "properties": { "sourceOrientation": { "const": "leftHanded" } },
+        "required": ["sourceOrientation"]
+      },
+      "then": { "properties": { "sourceWindingReversed": { "const": true } } },
+      "else": { "properties": { "sourceWindingReversed": { "const": false } } }
+    },
+    {
+      "if": {
+        "properties": { "materialSubsetCount": { "const": 0 } },
+        "required": ["materialSubsetCount"]
+      },
+      "then": {
+        "properties": {
+          "materialSubsetPolicy": { "const": "none" },
+          "materialBindingCount": { "const": 0 },
+          "materialModel": { "const": "none" },
+          "materialBindingPolicy": { "const": "none" },
+          "materialScopePath": { "const": "" },
+          "externalMaterialReferenceCount": { "const": 0 },
+          "externalMaterialAssetPaths": { "maxItems": 0 },
+          "externalMaterialPrimPaths": { "maxItems": 0 }
+        }
+      },
+      "else": {
+        "properties": {
+          "materialSubsetPolicy": { "const": "complete-materialBind-face-partition" },
+          "materialBindingCount": { "type": "integer", "minimum": 1 },
+          "materialModel": {
+            "enum": [
+              "inline-openpbr-with-preview-fallback",
+              "external-library-reference",
+              "mixed-inline-and-external-library"
+            ]
+          },
+          "materialBindingPolicy": { "const": "direct-all-purpose-per-subset" },
+          "materialScopePath": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "materialModel": { "const": "inline-openpbr-with-preview-fallback" }
+        },
+        "required": ["materialModel"]
+      },
+      "then": {
+        "properties": {
+          "externalMaterialReferenceCount": { "const": 0 },
+          "externalMaterialAssetPaths": { "maxItems": 0 },
+          "externalMaterialPrimPaths": { "maxItems": 0 }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "materialModel": {
+            "enum": [
+              "external-library-reference",
+              "mixed-inline-and-external-library"
+            ]
+          }
+        },
+        "required": ["materialModel"]
+      },
+      "then": {
+        "properties": {
+          "externalMaterialReferenceCount": { "minimum": 1 },
+          "externalMaterialAssetPaths": { "minItems": 1 },
+          "externalMaterialPrimPaths": { "minItems": 1 }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "overlayPresentationPolicy": { "const": "none" } },
+        "required": ["overlayPresentationPolicy"]
+      },
+      "then": {
+        "properties": {
+          "overlayPresentationConsumer": { "const": "" },
+          "overlayDepthBiasConstantFactor": { "const": 0 },
+          "overlayDepthBiasSlopeScaleFactor": { "const": 0 }
+        }
+      },
+      "else": {
+        "properties": {
+          "overlayPresentationConsumer": { "minLength": 1 }
+        },
+        "not": {
+          "properties": {
+            "overlayDepthBiasConstantFactor": { "const": 0 },
+            "overlayDepthBiasSlopeScaleFactor": { "const": 0 }
+          },
+          "required": [
+            "overlayDepthBiasConstantFactor",
+            "overlayDepthBiasSlopeScaleFactor"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "seamGroup": { "const": "" } },
+        "required": ["seamGroup"]
+      },
+      "then": { "properties": { "seamPolicy": { "const": "none" } } },
+      "else": {
+        "properties": {
+          "originPolicy": { "const": "explicit" },
+          "seamPolicy": { "const": "shared-explicit-origin-exact-local-point" }
+        }
+      }
+    }
+  ]
+}

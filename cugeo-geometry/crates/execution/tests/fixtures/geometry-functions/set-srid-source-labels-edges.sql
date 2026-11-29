@@ -1,0 +1,1 @@
+SELECT id, ST_SetSRID(ST_GeomFromWKB(geom), 4326) AS a, ST_SetSRID(ST_GeomFromWKB(geom), -1) AS b, ST_SetSRID(ST_GeomFromWKB(geom), 1000000) AS d, ST_SetSRID(ST_GeomFromWKB(geom), 0) AS z, ST_SetSRID(ST_GeomFromWKB(geom), NULL) AS n FROM edges ORDER BY id

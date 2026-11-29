@@ -1,0 +1,4369 @@
+{
+  "$schema": "https://curaster.local/schemas/fixture-oracle-manifest-v1.json",
+  "manifest_type": "curaster-fixture-oracle-manifest",
+  "schema_version": 1,
+  "fixtures": [
+    {
+      "id": "jpeg2000.sentinel2-safe-band-10m",
+      "artifact": {
+        "path": "band_10m.jp2",
+        "sha256": "f1bf555021f380fd68bd58e927efe526637075880dcd9c2d42c9cf080487cc4e",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "sentinel2-safe-deterministic-u16",
+        "file": {
+          "path": "band_10m.u16",
+          "sha256": "9d03e342b35f3a8ff0d760a0bba129b24bb430153a8940fcf87171c7770e701a",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_sentinel2_safe_fixtures.py",
+          "revision": "working-tree-2026-09-28",
+          "retrieved_on": "2026-09-28",
+          "description": "Deterministic UInt16 C1 ramp; no random input."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Licensed under the Apache License, Version 2.0."
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "sentinel2-safe-gdal-jp2-v1",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "command": [
+          "python3",
+          "scripts/generate_sentinel2_safe_fixtures.py"
+        ],
+        "options": {
+          "codec": "JP2",
+          "reversible": true,
+          "quality": 100,
+          "resolutions": 1,
+          "ycc": false,
+          "geojp2": true,
+          "gmljp2": false,
+          "creation_options": [
+            "CODEC=JP2",
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=1",
+            "YCC=NO",
+            "GeoJP2=YES",
+            "GMLJP2=NO"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_sentinel2_safe_fixtures.py",
+            "sha256": "f5af1c01be41ce704c8dfd94cc966acbed72973d6f6b4f756035a96ecc9f9b7a",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L1C-full.SAFE/MTD_MSIL1C.xml",
+            "sha256": "d62d13c6e2a4d304bb3738f4a7869a172fd9b53a574b859d56bbed44b8f96076",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L1C-full.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "5bc72ca439202180be7dc2f1f609160da86a955693a8e99752d137bd8080af40",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L1C-full.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B02.jp2",
+            "sha256": "f1bf555021f380fd68bd58e927efe526637075880dcd9c2d42c9cf080487cc4e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L1C-subset.SAFE/MTD_MSIL1C.xml",
+            "sha256": "9a633de5078131581b2a9fa26d1bf3fef50e5b8d9790e91422a60dd08bba70d1",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L1C-subset.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "5bc72ca439202180be7dc2f1f609160da86a955693a8e99752d137bd8080af40",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L1C-subset.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B02.jp2",
+            "sha256": "f1bf555021f380fd68bd58e927efe526637075880dcd9c2d42c9cf080487cc4e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L1C-omitted.SAFE/MTD_MSIL1C.xml",
+            "sha256": "d4fd4b671db44d707e6f4e999cb6748cbb9e852c697be0c7399e18652d57e816",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L1C-omitted.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "5bc72ca439202180be7dc2f1f609160da86a955693a8e99752d137bd8080af40",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L1C-omitted.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B02.jp2",
+            "sha256": "f1bf555021f380fd68bd58e927efe526637075880dcd9c2d42c9cf080487cc4e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L2A-full.SAFE/MTD_MSIL2A.xml",
+            "sha256": "5985090dab067bd025240c18e543546b72c232729b070fa33718b728635a10ab",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L2A-full.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "5a2b0338b8bba5488c486ab9a4594d68cd59f635e04fe0b45e35281b7b5a358c",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L2A-full.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R10m/T19TCJ_20200102T030405_B02_10m.jp2",
+            "sha256": "f1bf555021f380fd68bd58e927efe526637075880dcd9c2d42c9cf080487cc4e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L2A-subset.SAFE/MTD_MSIL2A.xml",
+            "sha256": "3119fb83073840d111a08b71fe814f5267d5d74eac890affd636acf5830306e5",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L2A-subset.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "5a2b0338b8bba5488c486ab9a4594d68cd59f635e04fe0b45e35281b7b5a358c",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L2A-subset.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R10m/T19TCJ_20200102T030405_B02_10m.jp2",
+            "sha256": "f1bf555021f380fd68bd58e927efe526637075880dcd9c2d42c9cf080487cc4e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L2A-omitted.SAFE/MTD_MSIL2A.xml",
+            "sha256": "132826273b96105074c2e652fc64d9892183f855baa1a07f7a02659faf04dae3",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L2A-omitted.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "5a2b0338b8bba5488c486ab9a4594d68cd59f635e04fe0b45e35281b7b5a358c",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L2A-omitted.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R10m/T19TCJ_20200102T030405_B02_10m.jp2",
+            "sha256": "f1bf555021f380fd68bd58e927efe526637075880dcd9c2d42c9cf080487cc4e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L1C-full.SAFE/MTD_MSIL1C.xml",
+            "sha256": "da4f16e1d3e42a6473aeeb1782a8359a0297a2f53e1198d6bde2c6f2a52e8a57",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L1C-full.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "1cbc397773d882c20c54dcda62c21d2c522aa315d26e274ecf2581239cff5e0c",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L1C-full.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B02.jp2",
+            "sha256": "f1bf555021f380fd68bd58e927efe526637075880dcd9c2d42c9cf080487cc4e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L1C-subset.SAFE/MTD_MSIL1C.xml",
+            "sha256": "9e1a08c9c54e31d2fa106c27953fad06df6acaf4522f18b87152f464c5b10027",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L1C-subset.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "1cbc397773d882c20c54dcda62c21d2c522aa315d26e274ecf2581239cff5e0c",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L1C-subset.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B02.jp2",
+            "sha256": "f1bf555021f380fd68bd58e927efe526637075880dcd9c2d42c9cf080487cc4e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L1C-omitted.SAFE/MTD_MSIL1C.xml",
+            "sha256": "a37b1a70024bd6f423a130a07c806bbe03f0467b5f341cd55bc70b64e152e1e9",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L1C-omitted.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "1cbc397773d882c20c54dcda62c21d2c522aa315d26e274ecf2581239cff5e0c",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L1C-omitted.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B02.jp2",
+            "sha256": "f1bf555021f380fd68bd58e927efe526637075880dcd9c2d42c9cf080487cc4e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L2A-full.SAFE/MTD_MSIL2A.xml",
+            "sha256": "e7b1671e0e4384c2eb813c32d11c8de89acea7a75bbda57508c5d59b0c3d3f85",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L2A-full.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "802c7f4f4c25848d4d8f52dba0ff4a8da7c923022efc85e12b77bd0b43714bcb",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L2A-full.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R10m/T19TCJ_20200102T030405_B02_10m.jp2",
+            "sha256": "f1bf555021f380fd68bd58e927efe526637075880dcd9c2d42c9cf080487cc4e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L2A-subset.SAFE/MTD_MSIL2A.xml",
+            "sha256": "e09549ecb337bb9620cbe4d72f9bcdf9489ef159a270c41a97462242c3a53548",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L2A-subset.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "802c7f4f4c25848d4d8f52dba0ff4a8da7c923022efc85e12b77bd0b43714bcb",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L2A-subset.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R10m/T19TCJ_20200102T030405_B02_10m.jp2",
+            "sha256": "f1bf555021f380fd68bd58e927efe526637075880dcd9c2d42c9cf080487cc4e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L2A-omitted.SAFE/MTD_MSIL2A.xml",
+            "sha256": "cae228017e123000e9008a9c72541d7411b5466a441e1c7105a66df36998bc89",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L2A-omitted.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "802c7f4f4c25848d4d8f52dba0ff4a8da7c923022efc85e12b77bd0b43714bcb",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L2A-omitted.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R10m/T19TCJ_20200102T030405_B02_10m.jp2",
+            "sha256": "f1bf555021f380fd68bd58e927efe526637075880dcd9c2d42c9cf080487cc4e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L1C-full.SAFE/MTD_MSIL1C.xml",
+            "sha256": "fda9e08febf94bee4a4726b16b1b5b47bc8e76890c54eee3d7575beb77bf3e14",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L1C-full.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "1b325c1f359fedb099bb9dae3568f65acba70138793ed89d24d199ace5c77aba",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L1C-full.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B02.jp2",
+            "sha256": "f1bf555021f380fd68bd58e927efe526637075880dcd9c2d42c9cf080487cc4e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L1C-subset.SAFE/MTD_MSIL1C.xml",
+            "sha256": "ebca7192880e41bdd25b65af0043430200740cd22700ddccb7c363c6cfff2b25",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L1C-subset.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "1b325c1f359fedb099bb9dae3568f65acba70138793ed89d24d199ace5c77aba",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L1C-subset.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B02.jp2",
+            "sha256": "f1bf555021f380fd68bd58e927efe526637075880dcd9c2d42c9cf080487cc4e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L1C-omitted.SAFE/MTD_MSIL1C.xml",
+            "sha256": "d17c404e590cd1ac53d64c08ac8dee30c2328410abd3ff6b526741973634a092",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L1C-omitted.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "1b325c1f359fedb099bb9dae3568f65acba70138793ed89d24d199ace5c77aba",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L1C-omitted.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B02.jp2",
+            "sha256": "f1bf555021f380fd68bd58e927efe526637075880dcd9c2d42c9cf080487cc4e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L2A-full.SAFE/MTD_MSIL2A.xml",
+            "sha256": "c97d33880f13e8c6e0447fcd829cb5c142dbc848e94c7a63b780c92121938ede",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L2A-full.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "7f7354f24f34c3841b2a978437051e38fec8e88aa50c448d803093b3e579b126",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L2A-full.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R10m/T19TCJ_20200102T030405_B02_10m.jp2",
+            "sha256": "f1bf555021f380fd68bd58e927efe526637075880dcd9c2d42c9cf080487cc4e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L2A-subset.SAFE/MTD_MSIL2A.xml",
+            "sha256": "390e4aca879894d856684c22d0a36638db4d3bb619efe01f277120ad35f156f4",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L2A-subset.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "7f7354f24f34c3841b2a978437051e38fec8e88aa50c448d803093b3e579b126",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L2A-subset.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R10m/T19TCJ_20200102T030405_B02_10m.jp2",
+            "sha256": "f1bf555021f380fd68bd58e927efe526637075880dcd9c2d42c9cf080487cc4e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L2A-omitted.SAFE/MTD_MSIL2A.xml",
+            "sha256": "b54695971661336ac92f96348895d29bf31d363ee086dcc589c51c40a14b0ae1",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L2A-omitted.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "7f7354f24f34c3841b2a978437051e38fec8e88aa50c448d803093b3e579b126",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L2A-omitted.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R10m/T19TCJ_20200102T030405_B02_10m.jp2",
+            "sha256": "f1bf555021f380fd68bd58e927efe526637075880dcd9c2d42c9cf080487cc4e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L1C-full.SAFE/MTD_MSIL1C.xml",
+            "sha256": "1f51e41fc9a082eb51835d10a298ec4f47935858c8c4ee3cba17e2eabce4fde0",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L1C-full.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "03595b1d41d72254ffdaa5bae7e583f237c34427c40e41f4b86b5525ef1dfa65",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L1C-full.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B02.jp2",
+            "sha256": "f1bf555021f380fd68bd58e927efe526637075880dcd9c2d42c9cf080487cc4e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L1C-subset.SAFE/MTD_MSIL1C.xml",
+            "sha256": "fe78be58854775fcb7ca7499170a1544e4831de37b54858234a08eb7da058d1e",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L1C-subset.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "03595b1d41d72254ffdaa5bae7e583f237c34427c40e41f4b86b5525ef1dfa65",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L1C-subset.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B02.jp2",
+            "sha256": "f1bf555021f380fd68bd58e927efe526637075880dcd9c2d42c9cf080487cc4e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L1C-omitted.SAFE/MTD_MSIL1C.xml",
+            "sha256": "34e3b633534afbfc4a87526aa45f31017c6da57d8e52f34851a4c3ec117a6e44",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L1C-omitted.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "03595b1d41d72254ffdaa5bae7e583f237c34427c40e41f4b86b5525ef1dfa65",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L1C-omitted.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B02.jp2",
+            "sha256": "f1bf555021f380fd68bd58e927efe526637075880dcd9c2d42c9cf080487cc4e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L2A-full.SAFE/MTD_MSIL2A.xml",
+            "sha256": "b46f2997b0d4d9901cb140416c46b62b63936f7406cb2d9e1a7ffebe31720373",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L2A-full.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "2b9b0cd5b4a9e4487d588d556d270face662455578eee48b60a1bd19518b1073",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L2A-full.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R10m/T19TCJ_20200102T030405_B02_10m.jp2",
+            "sha256": "f1bf555021f380fd68bd58e927efe526637075880dcd9c2d42c9cf080487cc4e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L2A-subset.SAFE/MTD_MSIL2A.xml",
+            "sha256": "ced4d1e539110e96401dad9d6529668e6b603547393a0ebd3fa49eeeff0bae34",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L2A-subset.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "2b9b0cd5b4a9e4487d588d556d270face662455578eee48b60a1bd19518b1073",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L2A-subset.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R10m/T19TCJ_20200102T030405_B02_10m.jp2",
+            "sha256": "f1bf555021f380fd68bd58e927efe526637075880dcd9c2d42c9cf080487cc4e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L2A-omitted.SAFE/MTD_MSIL2A.xml",
+            "sha256": "835108a9ba01b714f7cf8ecb053c86fabdc9ce7c4e15ef245a62a4ae8331adc2",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L2A-omitted.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "2b9b0cd5b4a9e4487d588d556d270face662455578eee48b60a1bd19518b1073",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L2A-omitted.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R10m/T19TCJ_20200102T030405_B02_10m.jp2",
+            "sha256": "f1bf555021f380fd68bd58e927efe526637075880dcd9c2d42c9cf080487cc4e",
+            "media_type": "image/jp2"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 12,
+        "height": 6,
+        "components": 1,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": null,
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          12,
+          6
+        ],
+        "metadata": {
+          "authority": "geojp2",
+          "transform": [
+            300000.0,
+            10.0,
+            0.0,
+            4700040.0,
+            0.0,
+            -10.0
+          ],
+          "epsg": 32619,
+          "pixel_interpretation": "area",
+          "nodata": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "layout": "row-major",
+          "sample_byte_order": "little-endian"
+        },
+        "pixels": {
+          "path": "band_10m.u16",
+          "sha256": "9d03e342b35f3a8ff0d760a0bba129b24bb430153a8940fcf87171c7770e701a",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "jpeg2000.sentinel2-safe-band-20m",
+      "artifact": {
+        "path": "band_20m.jp2",
+        "sha256": "65937e030e32a8192a7ec5790d3f5fa850cde19f987f0160c73198c59f30a46e",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "sentinel2-safe-deterministic-u16",
+        "file": {
+          "path": "band_20m.u16",
+          "sha256": "38f7c1cb8967bdde7b731b8dc9fe620bf8369f115cd0af00e0cd310f61dbcc96",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_sentinel2_safe_fixtures.py",
+          "revision": "working-tree-2026-09-28",
+          "retrieved_on": "2026-09-28",
+          "description": "Deterministic UInt16 C1 ramp; no random input."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Licensed under the Apache License, Version 2.0."
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "sentinel2-safe-gdal-jp2-v1",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "command": [
+          "python3",
+          "scripts/generate_sentinel2_safe_fixtures.py"
+        ],
+        "options": {
+          "codec": "JP2",
+          "reversible": true,
+          "quality": 100,
+          "resolutions": 1,
+          "ycc": false,
+          "geojp2": true,
+          "gmljp2": false,
+          "creation_options": [
+            "CODEC=JP2",
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=1",
+            "YCC=NO",
+            "GeoJP2=YES",
+            "GMLJP2=NO"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_sentinel2_safe_fixtures.py",
+            "sha256": "f5af1c01be41ce704c8dfd94cc966acbed72973d6f6b4f756035a96ecc9f9b7a",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L1C-full.SAFE/MTD_MSIL1C.xml",
+            "sha256": "d62d13c6e2a4d304bb3738f4a7869a172fd9b53a574b859d56bbed44b8f96076",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L1C-full.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "5bc72ca439202180be7dc2f1f609160da86a955693a8e99752d137bd8080af40",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L1C-full.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B05.jp2",
+            "sha256": "65937e030e32a8192a7ec5790d3f5fa850cde19f987f0160c73198c59f30a46e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L1C-subset.SAFE/MTD_MSIL1C.xml",
+            "sha256": "9a633de5078131581b2a9fa26d1bf3fef50e5b8d9790e91422a60dd08bba70d1",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L1C-subset.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "5bc72ca439202180be7dc2f1f609160da86a955693a8e99752d137bd8080af40",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L1C-subset.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B05.jp2",
+            "sha256": "65937e030e32a8192a7ec5790d3f5fa850cde19f987f0160c73198c59f30a46e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L1C-omitted.SAFE/MTD_MSIL1C.xml",
+            "sha256": "d4fd4b671db44d707e6f4e999cb6748cbb9e852c697be0c7399e18652d57e816",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L1C-omitted.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "5bc72ca439202180be7dc2f1f609160da86a955693a8e99752d137bd8080af40",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L1C-omitted.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B05.jp2",
+            "sha256": "65937e030e32a8192a7ec5790d3f5fa850cde19f987f0160c73198c59f30a46e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L2A-full.SAFE/MTD_MSIL2A.xml",
+            "sha256": "5985090dab067bd025240c18e543546b72c232729b070fa33718b728635a10ab",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L2A-full.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "5a2b0338b8bba5488c486ab9a4594d68cd59f635e04fe0b45e35281b7b5a358c",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L2A-full.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B05_20m.jp2",
+            "sha256": "65937e030e32a8192a7ec5790d3f5fa850cde19f987f0160c73198c59f30a46e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L2A-full.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B02_20m.jp2",
+            "sha256": "65937e030e32a8192a7ec5790d3f5fa850cde19f987f0160c73198c59f30a46e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L2A-subset.SAFE/MTD_MSIL2A.xml",
+            "sha256": "3119fb83073840d111a08b71fe814f5267d5d74eac890affd636acf5830306e5",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L2A-subset.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "5a2b0338b8bba5488c486ab9a4594d68cd59f635e04fe0b45e35281b7b5a358c",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L2A-subset.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B05_20m.jp2",
+            "sha256": "65937e030e32a8192a7ec5790d3f5fa850cde19f987f0160c73198c59f30a46e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L2A-subset.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B02_20m.jp2",
+            "sha256": "65937e030e32a8192a7ec5790d3f5fa850cde19f987f0160c73198c59f30a46e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L2A-omitted.SAFE/MTD_MSIL2A.xml",
+            "sha256": "132826273b96105074c2e652fc64d9892183f855baa1a07f7a02659faf04dae3",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L2A-omitted.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "5a2b0338b8bba5488c486ab9a4594d68cd59f635e04fe0b45e35281b7b5a358c",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L2A-omitted.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B05_20m.jp2",
+            "sha256": "65937e030e32a8192a7ec5790d3f5fa850cde19f987f0160c73198c59f30a46e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L2A-omitted.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B02_20m.jp2",
+            "sha256": "65937e030e32a8192a7ec5790d3f5fa850cde19f987f0160c73198c59f30a46e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L1C-full.SAFE/MTD_MSIL1C.xml",
+            "sha256": "da4f16e1d3e42a6473aeeb1782a8359a0297a2f53e1198d6bde2c6f2a52e8a57",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L1C-full.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "1cbc397773d882c20c54dcda62c21d2c522aa315d26e274ecf2581239cff5e0c",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L1C-full.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B05.jp2",
+            "sha256": "65937e030e32a8192a7ec5790d3f5fa850cde19f987f0160c73198c59f30a46e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L1C-subset.SAFE/MTD_MSIL1C.xml",
+            "sha256": "9e1a08c9c54e31d2fa106c27953fad06df6acaf4522f18b87152f464c5b10027",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L1C-subset.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "1cbc397773d882c20c54dcda62c21d2c522aa315d26e274ecf2581239cff5e0c",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L1C-subset.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B05.jp2",
+            "sha256": "65937e030e32a8192a7ec5790d3f5fa850cde19f987f0160c73198c59f30a46e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L1C-omitted.SAFE/MTD_MSIL1C.xml",
+            "sha256": "a37b1a70024bd6f423a130a07c806bbe03f0467b5f341cd55bc70b64e152e1e9",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L1C-omitted.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "1cbc397773d882c20c54dcda62c21d2c522aa315d26e274ecf2581239cff5e0c",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L1C-omitted.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B05.jp2",
+            "sha256": "65937e030e32a8192a7ec5790d3f5fa850cde19f987f0160c73198c59f30a46e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L2A-full.SAFE/MTD_MSIL2A.xml",
+            "sha256": "e7b1671e0e4384c2eb813c32d11c8de89acea7a75bbda57508c5d59b0c3d3f85",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L2A-full.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "802c7f4f4c25848d4d8f52dba0ff4a8da7c923022efc85e12b77bd0b43714bcb",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L2A-full.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B05_20m.jp2",
+            "sha256": "65937e030e32a8192a7ec5790d3f5fa850cde19f987f0160c73198c59f30a46e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L2A-full.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B02_20m.jp2",
+            "sha256": "65937e030e32a8192a7ec5790d3f5fa850cde19f987f0160c73198c59f30a46e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L2A-subset.SAFE/MTD_MSIL2A.xml",
+            "sha256": "e09549ecb337bb9620cbe4d72f9bcdf9489ef159a270c41a97462242c3a53548",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L2A-subset.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "802c7f4f4c25848d4d8f52dba0ff4a8da7c923022efc85e12b77bd0b43714bcb",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L2A-subset.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B05_20m.jp2",
+            "sha256": "65937e030e32a8192a7ec5790d3f5fa850cde19f987f0160c73198c59f30a46e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L2A-subset.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B02_20m.jp2",
+            "sha256": "65937e030e32a8192a7ec5790d3f5fa850cde19f987f0160c73198c59f30a46e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L2A-omitted.SAFE/MTD_MSIL2A.xml",
+            "sha256": "cae228017e123000e9008a9c72541d7411b5466a441e1c7105a66df36998bc89",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L2A-omitted.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "802c7f4f4c25848d4d8f52dba0ff4a8da7c923022efc85e12b77bd0b43714bcb",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L2A-omitted.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B05_20m.jp2",
+            "sha256": "65937e030e32a8192a7ec5790d3f5fa850cde19f987f0160c73198c59f30a46e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L2A-omitted.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B02_20m.jp2",
+            "sha256": "65937e030e32a8192a7ec5790d3f5fa850cde19f987f0160c73198c59f30a46e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L1C-full.SAFE/MTD_MSIL1C.xml",
+            "sha256": "fda9e08febf94bee4a4726b16b1b5b47bc8e76890c54eee3d7575beb77bf3e14",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L1C-full.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "1b325c1f359fedb099bb9dae3568f65acba70138793ed89d24d199ace5c77aba",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L1C-full.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B05.jp2",
+            "sha256": "65937e030e32a8192a7ec5790d3f5fa850cde19f987f0160c73198c59f30a46e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L1C-subset.SAFE/MTD_MSIL1C.xml",
+            "sha256": "ebca7192880e41bdd25b65af0043430200740cd22700ddccb7c363c6cfff2b25",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L1C-subset.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "1b325c1f359fedb099bb9dae3568f65acba70138793ed89d24d199ace5c77aba",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L1C-subset.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B05.jp2",
+            "sha256": "65937e030e32a8192a7ec5790d3f5fa850cde19f987f0160c73198c59f30a46e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L1C-omitted.SAFE/MTD_MSIL1C.xml",
+            "sha256": "d17c404e590cd1ac53d64c08ac8dee30c2328410abd3ff6b526741973634a092",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L1C-omitted.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "1b325c1f359fedb099bb9dae3568f65acba70138793ed89d24d199ace5c77aba",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L1C-omitted.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B05.jp2",
+            "sha256": "65937e030e32a8192a7ec5790d3f5fa850cde19f987f0160c73198c59f30a46e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L2A-full.SAFE/MTD_MSIL2A.xml",
+            "sha256": "c97d33880f13e8c6e0447fcd829cb5c142dbc848e94c7a63b780c92121938ede",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L2A-full.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "7f7354f24f34c3841b2a978437051e38fec8e88aa50c448d803093b3e579b126",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L2A-full.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B05_20m.jp2",
+            "sha256": "65937e030e32a8192a7ec5790d3f5fa850cde19f987f0160c73198c59f30a46e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L2A-full.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B02_20m.jp2",
+            "sha256": "65937e030e32a8192a7ec5790d3f5fa850cde19f987f0160c73198c59f30a46e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L2A-subset.SAFE/MTD_MSIL2A.xml",
+            "sha256": "390e4aca879894d856684c22d0a36638db4d3bb619efe01f277120ad35f156f4",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L2A-subset.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "7f7354f24f34c3841b2a978437051e38fec8e88aa50c448d803093b3e579b126",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L2A-subset.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B05_20m.jp2",
+            "sha256": "65937e030e32a8192a7ec5790d3f5fa850cde19f987f0160c73198c59f30a46e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L2A-subset.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B02_20m.jp2",
+            "sha256": "65937e030e32a8192a7ec5790d3f5fa850cde19f987f0160c73198c59f30a46e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L2A-omitted.SAFE/MTD_MSIL2A.xml",
+            "sha256": "b54695971661336ac92f96348895d29bf31d363ee086dcc589c51c40a14b0ae1",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L2A-omitted.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "7f7354f24f34c3841b2a978437051e38fec8e88aa50c448d803093b3e579b126",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L2A-omitted.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B05_20m.jp2",
+            "sha256": "65937e030e32a8192a7ec5790d3f5fa850cde19f987f0160c73198c59f30a46e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L2A-omitted.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B02_20m.jp2",
+            "sha256": "65937e030e32a8192a7ec5790d3f5fa850cde19f987f0160c73198c59f30a46e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L1C-full.SAFE/MTD_MSIL1C.xml",
+            "sha256": "1f51e41fc9a082eb51835d10a298ec4f47935858c8c4ee3cba17e2eabce4fde0",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L1C-full.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "03595b1d41d72254ffdaa5bae7e583f237c34427c40e41f4b86b5525ef1dfa65",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L1C-full.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B05.jp2",
+            "sha256": "65937e030e32a8192a7ec5790d3f5fa850cde19f987f0160c73198c59f30a46e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L1C-subset.SAFE/MTD_MSIL1C.xml",
+            "sha256": "fe78be58854775fcb7ca7499170a1544e4831de37b54858234a08eb7da058d1e",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L1C-subset.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "03595b1d41d72254ffdaa5bae7e583f237c34427c40e41f4b86b5525ef1dfa65",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L1C-subset.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B05.jp2",
+            "sha256": "65937e030e32a8192a7ec5790d3f5fa850cde19f987f0160c73198c59f30a46e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L1C-omitted.SAFE/MTD_MSIL1C.xml",
+            "sha256": "34e3b633534afbfc4a87526aa45f31017c6da57d8e52f34851a4c3ec117a6e44",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L1C-omitted.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "03595b1d41d72254ffdaa5bae7e583f237c34427c40e41f4b86b5525ef1dfa65",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L1C-omitted.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B05.jp2",
+            "sha256": "65937e030e32a8192a7ec5790d3f5fa850cde19f987f0160c73198c59f30a46e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L2A-full.SAFE/MTD_MSIL2A.xml",
+            "sha256": "b46f2997b0d4d9901cb140416c46b62b63936f7406cb2d9e1a7ffebe31720373",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L2A-full.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "2b9b0cd5b4a9e4487d588d556d270face662455578eee48b60a1bd19518b1073",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L2A-full.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B05_20m.jp2",
+            "sha256": "65937e030e32a8192a7ec5790d3f5fa850cde19f987f0160c73198c59f30a46e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L2A-full.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B02_20m.jp2",
+            "sha256": "65937e030e32a8192a7ec5790d3f5fa850cde19f987f0160c73198c59f30a46e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L2A-subset.SAFE/MTD_MSIL2A.xml",
+            "sha256": "ced4d1e539110e96401dad9d6529668e6b603547393a0ebd3fa49eeeff0bae34",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L2A-subset.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "2b9b0cd5b4a9e4487d588d556d270face662455578eee48b60a1bd19518b1073",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L2A-subset.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B05_20m.jp2",
+            "sha256": "65937e030e32a8192a7ec5790d3f5fa850cde19f987f0160c73198c59f30a46e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L2A-subset.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B02_20m.jp2",
+            "sha256": "65937e030e32a8192a7ec5790d3f5fa850cde19f987f0160c73198c59f30a46e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L2A-omitted.SAFE/MTD_MSIL2A.xml",
+            "sha256": "835108a9ba01b714f7cf8ecb053c86fabdc9ce7c4e15ef245a62a4ae8331adc2",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L2A-omitted.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "2b9b0cd5b4a9e4487d588d556d270face662455578eee48b60a1bd19518b1073",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L2A-omitted.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B05_20m.jp2",
+            "sha256": "65937e030e32a8192a7ec5790d3f5fa850cde19f987f0160c73198c59f30a46e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L2A-omitted.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B02_20m.jp2",
+            "sha256": "65937e030e32a8192a7ec5790d3f5fa850cde19f987f0160c73198c59f30a46e",
+            "media_type": "image/jp2"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 6,
+        "height": 3,
+        "components": 1,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": null,
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          6,
+          3
+        ],
+        "metadata": {
+          "authority": "geojp2",
+          "transform": [
+            300000.0,
+            20.0,
+            0.0,
+            4700040.0,
+            0.0,
+            -20.0
+          ],
+          "epsg": 32619,
+          "pixel_interpretation": "area",
+          "nodata": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "layout": "row-major",
+          "sample_byte_order": "little-endian"
+        },
+        "pixels": {
+          "path": "band_20m.u16",
+          "sha256": "38f7c1cb8967bdde7b731b8dc9fe620bf8369f115cd0af00e0cd310f61dbcc96",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "jpeg2000.sentinel2-safe-band-60m",
+      "artifact": {
+        "path": "band_60m.jp2",
+        "sha256": "bbb9f867f31fadb2e8ea07e3d76b70bd20b4dd9e86710c71ef1b36ecf245acdd",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "sentinel2-safe-deterministic-u16",
+        "file": {
+          "path": "band_60m.u16",
+          "sha256": "4e94290e8a60f58022a19b30d65eb40d7c4041a7abeebce033240db714eaf574",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_sentinel2_safe_fixtures.py",
+          "revision": "working-tree-2026-09-28",
+          "retrieved_on": "2026-09-28",
+          "description": "Deterministic UInt16 C1 ramp; no random input."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Licensed under the Apache License, Version 2.0."
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "sentinel2-safe-gdal-jp2-v1",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "command": [
+          "python3",
+          "scripts/generate_sentinel2_safe_fixtures.py"
+        ],
+        "options": {
+          "codec": "JP2",
+          "reversible": true,
+          "quality": 100,
+          "resolutions": 1,
+          "ycc": false,
+          "geojp2": true,
+          "gmljp2": false,
+          "creation_options": [
+            "CODEC=JP2",
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=1",
+            "YCC=NO",
+            "GeoJP2=YES",
+            "GMLJP2=NO"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_sentinel2_safe_fixtures.py",
+            "sha256": "f5af1c01be41ce704c8dfd94cc966acbed72973d6f6b4f756035a96ecc9f9b7a",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L1C-full.SAFE/MTD_MSIL1C.xml",
+            "sha256": "d62d13c6e2a4d304bb3738f4a7869a172fd9b53a574b859d56bbed44b8f96076",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L1C-full.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "5bc72ca439202180be7dc2f1f609160da86a955693a8e99752d137bd8080af40",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L1C-full.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B01.jp2",
+            "sha256": "bbb9f867f31fadb2e8ea07e3d76b70bd20b4dd9e86710c71ef1b36ecf245acdd",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L1C-subset.SAFE/MTD_MSIL1C.xml",
+            "sha256": "9a633de5078131581b2a9fa26d1bf3fef50e5b8d9790e91422a60dd08bba70d1",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L1C-subset.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "5bc72ca439202180be7dc2f1f609160da86a955693a8e99752d137bd8080af40",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L1C-subset.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B01.jp2",
+            "sha256": "bbb9f867f31fadb2e8ea07e3d76b70bd20b4dd9e86710c71ef1b36ecf245acdd",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L1C-omitted.SAFE/MTD_MSIL1C.xml",
+            "sha256": "d4fd4b671db44d707e6f4e999cb6748cbb9e852c697be0c7399e18652d57e816",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L1C-omitted.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "5bc72ca439202180be7dc2f1f609160da86a955693a8e99752d137bd8080af40",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L1C-omitted.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B01.jp2",
+            "sha256": "bbb9f867f31fadb2e8ea07e3d76b70bd20b4dd9e86710c71ef1b36ecf245acdd",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L2A-full.SAFE/MTD_MSIL2A.xml",
+            "sha256": "5985090dab067bd025240c18e543546b72c232729b070fa33718b728635a10ab",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L2A-full.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "5a2b0338b8bba5488c486ab9a4594d68cd59f635e04fe0b45e35281b7b5a358c",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L2A-full.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_B01_60m.jp2",
+            "sha256": "bbb9f867f31fadb2e8ea07e3d76b70bd20b4dd9e86710c71ef1b36ecf245acdd",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L2A-full.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_B02_60m.jp2",
+            "sha256": "bbb9f867f31fadb2e8ea07e3d76b70bd20b4dd9e86710c71ef1b36ecf245acdd",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L2A-subset.SAFE/MTD_MSIL2A.xml",
+            "sha256": "3119fb83073840d111a08b71fe814f5267d5d74eac890affd636acf5830306e5",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L2A-subset.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "5a2b0338b8bba5488c486ab9a4594d68cd59f635e04fe0b45e35281b7b5a358c",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L2A-subset.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_B01_60m.jp2",
+            "sha256": "bbb9f867f31fadb2e8ea07e3d76b70bd20b4dd9e86710c71ef1b36ecf245acdd",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L2A-subset.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_B02_60m.jp2",
+            "sha256": "bbb9f867f31fadb2e8ea07e3d76b70bd20b4dd9e86710c71ef1b36ecf245acdd",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L2A-omitted.SAFE/MTD_MSIL2A.xml",
+            "sha256": "132826273b96105074c2e652fc64d9892183f855baa1a07f7a02659faf04dae3",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L2A-omitted.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "5a2b0338b8bba5488c486ab9a4594d68cd59f635e04fe0b45e35281b7b5a358c",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L2A-omitted.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_B01_60m.jp2",
+            "sha256": "bbb9f867f31fadb2e8ea07e3d76b70bd20b4dd9e86710c71ef1b36ecf245acdd",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/14.9/L2A-omitted.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_B02_60m.jp2",
+            "sha256": "bbb9f867f31fadb2e8ea07e3d76b70bd20b4dd9e86710c71ef1b36ecf245acdd",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L1C-full.SAFE/MTD_MSIL1C.xml",
+            "sha256": "da4f16e1d3e42a6473aeeb1782a8359a0297a2f53e1198d6bde2c6f2a52e8a57",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L1C-full.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "1cbc397773d882c20c54dcda62c21d2c522aa315d26e274ecf2581239cff5e0c",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L1C-full.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B01.jp2",
+            "sha256": "bbb9f867f31fadb2e8ea07e3d76b70bd20b4dd9e86710c71ef1b36ecf245acdd",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L1C-subset.SAFE/MTD_MSIL1C.xml",
+            "sha256": "9e1a08c9c54e31d2fa106c27953fad06df6acaf4522f18b87152f464c5b10027",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L1C-subset.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "1cbc397773d882c20c54dcda62c21d2c522aa315d26e274ecf2581239cff5e0c",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L1C-subset.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B01.jp2",
+            "sha256": "bbb9f867f31fadb2e8ea07e3d76b70bd20b4dd9e86710c71ef1b36ecf245acdd",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L1C-omitted.SAFE/MTD_MSIL1C.xml",
+            "sha256": "a37b1a70024bd6f423a130a07c806bbe03f0467b5f341cd55bc70b64e152e1e9",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L1C-omitted.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "1cbc397773d882c20c54dcda62c21d2c522aa315d26e274ecf2581239cff5e0c",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L1C-omitted.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B01.jp2",
+            "sha256": "bbb9f867f31fadb2e8ea07e3d76b70bd20b4dd9e86710c71ef1b36ecf245acdd",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L2A-full.SAFE/MTD_MSIL2A.xml",
+            "sha256": "e7b1671e0e4384c2eb813c32d11c8de89acea7a75bbda57508c5d59b0c3d3f85",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L2A-full.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "802c7f4f4c25848d4d8f52dba0ff4a8da7c923022efc85e12b77bd0b43714bcb",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L2A-full.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_B01_60m.jp2",
+            "sha256": "bbb9f867f31fadb2e8ea07e3d76b70bd20b4dd9e86710c71ef1b36ecf245acdd",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L2A-full.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_B02_60m.jp2",
+            "sha256": "bbb9f867f31fadb2e8ea07e3d76b70bd20b4dd9e86710c71ef1b36ecf245acdd",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L2A-subset.SAFE/MTD_MSIL2A.xml",
+            "sha256": "e09549ecb337bb9620cbe4d72f9bcdf9489ef159a270c41a97462242c3a53548",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L2A-subset.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "802c7f4f4c25848d4d8f52dba0ff4a8da7c923022efc85e12b77bd0b43714bcb",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L2A-subset.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_B01_60m.jp2",
+            "sha256": "bbb9f867f31fadb2e8ea07e3d76b70bd20b4dd9e86710c71ef1b36ecf245acdd",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L2A-subset.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_B02_60m.jp2",
+            "sha256": "bbb9f867f31fadb2e8ea07e3d76b70bd20b4dd9e86710c71ef1b36ecf245acdd",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L2A-omitted.SAFE/MTD_MSIL2A.xml",
+            "sha256": "cae228017e123000e9008a9c72541d7411b5466a441e1c7105a66df36998bc89",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L2A-omitted.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "802c7f4f4c25848d4d8f52dba0ff4a8da7c923022efc85e12b77bd0b43714bcb",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L2A-omitted.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_B01_60m.jp2",
+            "sha256": "bbb9f867f31fadb2e8ea07e3d76b70bd20b4dd9e86710c71ef1b36ecf245acdd",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.0/L2A-omitted.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_B02_60m.jp2",
+            "sha256": "bbb9f867f31fadb2e8ea07e3d76b70bd20b4dd9e86710c71ef1b36ecf245acdd",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L1C-full.SAFE/MTD_MSIL1C.xml",
+            "sha256": "fda9e08febf94bee4a4726b16b1b5b47bc8e76890c54eee3d7575beb77bf3e14",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L1C-full.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "1b325c1f359fedb099bb9dae3568f65acba70138793ed89d24d199ace5c77aba",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L1C-full.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B01.jp2",
+            "sha256": "bbb9f867f31fadb2e8ea07e3d76b70bd20b4dd9e86710c71ef1b36ecf245acdd",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L1C-subset.SAFE/MTD_MSIL1C.xml",
+            "sha256": "ebca7192880e41bdd25b65af0043430200740cd22700ddccb7c363c6cfff2b25",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L1C-subset.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "1b325c1f359fedb099bb9dae3568f65acba70138793ed89d24d199ace5c77aba",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L1C-subset.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B01.jp2",
+            "sha256": "bbb9f867f31fadb2e8ea07e3d76b70bd20b4dd9e86710c71ef1b36ecf245acdd",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L1C-omitted.SAFE/MTD_MSIL1C.xml",
+            "sha256": "d17c404e590cd1ac53d64c08ac8dee30c2328410abd3ff6b526741973634a092",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L1C-omitted.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "1b325c1f359fedb099bb9dae3568f65acba70138793ed89d24d199ace5c77aba",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L1C-omitted.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B01.jp2",
+            "sha256": "bbb9f867f31fadb2e8ea07e3d76b70bd20b4dd9e86710c71ef1b36ecf245acdd",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L2A-full.SAFE/MTD_MSIL2A.xml",
+            "sha256": "c97d33880f13e8c6e0447fcd829cb5c142dbc848e94c7a63b780c92121938ede",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L2A-full.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "7f7354f24f34c3841b2a978437051e38fec8e88aa50c448d803093b3e579b126",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L2A-full.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_B01_60m.jp2",
+            "sha256": "bbb9f867f31fadb2e8ea07e3d76b70bd20b4dd9e86710c71ef1b36ecf245acdd",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L2A-full.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_B02_60m.jp2",
+            "sha256": "bbb9f867f31fadb2e8ea07e3d76b70bd20b4dd9e86710c71ef1b36ecf245acdd",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L2A-subset.SAFE/MTD_MSIL2A.xml",
+            "sha256": "390e4aca879894d856684c22d0a36638db4d3bb619efe01f277120ad35f156f4",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L2A-subset.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "7f7354f24f34c3841b2a978437051e38fec8e88aa50c448d803093b3e579b126",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L2A-subset.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_B01_60m.jp2",
+            "sha256": "bbb9f867f31fadb2e8ea07e3d76b70bd20b4dd9e86710c71ef1b36ecf245acdd",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L2A-subset.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_B02_60m.jp2",
+            "sha256": "bbb9f867f31fadb2e8ea07e3d76b70bd20b4dd9e86710c71ef1b36ecf245acdd",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L2A-omitted.SAFE/MTD_MSIL2A.xml",
+            "sha256": "b54695971661336ac92f96348895d29bf31d363ee086dcc589c51c40a14b0ae1",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L2A-omitted.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "7f7354f24f34c3841b2a978437051e38fec8e88aa50c448d803093b3e579b126",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L2A-omitted.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_B01_60m.jp2",
+            "sha256": "bbb9f867f31fadb2e8ea07e3d76b70bd20b4dd9e86710c71ef1b36ecf245acdd",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.1/L2A-omitted.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_B02_60m.jp2",
+            "sha256": "bbb9f867f31fadb2e8ea07e3d76b70bd20b4dd9e86710c71ef1b36ecf245acdd",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L1C-full.SAFE/MTD_MSIL1C.xml",
+            "sha256": "1f51e41fc9a082eb51835d10a298ec4f47935858c8c4ee3cba17e2eabce4fde0",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L1C-full.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "03595b1d41d72254ffdaa5bae7e583f237c34427c40e41f4b86b5525ef1dfa65",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L1C-full.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B01.jp2",
+            "sha256": "bbb9f867f31fadb2e8ea07e3d76b70bd20b4dd9e86710c71ef1b36ecf245acdd",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L1C-subset.SAFE/MTD_MSIL1C.xml",
+            "sha256": "fe78be58854775fcb7ca7499170a1544e4831de37b54858234a08eb7da058d1e",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L1C-subset.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "03595b1d41d72254ffdaa5bae7e583f237c34427c40e41f4b86b5525ef1dfa65",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L1C-subset.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B01.jp2",
+            "sha256": "bbb9f867f31fadb2e8ea07e3d76b70bd20b4dd9e86710c71ef1b36ecf245acdd",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L1C-omitted.SAFE/MTD_MSIL1C.xml",
+            "sha256": "34e3b633534afbfc4a87526aa45f31017c6da57d8e52f34851a4c3ec117a6e44",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L1C-omitted.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "03595b1d41d72254ffdaa5bae7e583f237c34427c40e41f4b86b5525ef1dfa65",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L1C-omitted.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B01.jp2",
+            "sha256": "bbb9f867f31fadb2e8ea07e3d76b70bd20b4dd9e86710c71ef1b36ecf245acdd",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L2A-full.SAFE/MTD_MSIL2A.xml",
+            "sha256": "b46f2997b0d4d9901cb140416c46b62b63936f7406cb2d9e1a7ffebe31720373",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L2A-full.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "2b9b0cd5b4a9e4487d588d556d270face662455578eee48b60a1bd19518b1073",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L2A-full.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_B01_60m.jp2",
+            "sha256": "bbb9f867f31fadb2e8ea07e3d76b70bd20b4dd9e86710c71ef1b36ecf245acdd",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L2A-full.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_B02_60m.jp2",
+            "sha256": "bbb9f867f31fadb2e8ea07e3d76b70bd20b4dd9e86710c71ef1b36ecf245acdd",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L2A-subset.SAFE/MTD_MSIL2A.xml",
+            "sha256": "ced4d1e539110e96401dad9d6529668e6b603547393a0ebd3fa49eeeff0bae34",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L2A-subset.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "2b9b0cd5b4a9e4487d588d556d270face662455578eee48b60a1bd19518b1073",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L2A-subset.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_B01_60m.jp2",
+            "sha256": "bbb9f867f31fadb2e8ea07e3d76b70bd20b4dd9e86710c71ef1b36ecf245acdd",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L2A-subset.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_B02_60m.jp2",
+            "sha256": "bbb9f867f31fadb2e8ea07e3d76b70bd20b4dd9e86710c71ef1b36ecf245acdd",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L2A-omitted.SAFE/MTD_MSIL2A.xml",
+            "sha256": "835108a9ba01b714f7cf8ecb053c86fabdc9ce7c4e15ef245a62a4ae8331adc2",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L2A-omitted.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "2b9b0cd5b4a9e4487d588d556d270face662455578eee48b60a1bd19518b1073",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L2A-omitted.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_B01_60m.jp2",
+            "sha256": "bbb9f867f31fadb2e8ea07e3d76b70bd20b4dd9e86710c71ef1b36ecf245acdd",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "SCHEMA_VALID/15.2/L2A-omitted.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_B02_60m.jp2",
+            "sha256": "bbb9f867f31fadb2e8ea07e3d76b70bd20b4dd9e86710c71ef1b36ecf245acdd",
+            "media_type": "image/jp2"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 2,
+        "height": 1,
+        "components": 1,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": null,
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          2,
+          1
+        ],
+        "metadata": {
+          "authority": "geojp2",
+          "transform": [
+            300000.0,
+            60.0,
+            0.0,
+            4700040.0,
+            0.0,
+            -60.0
+          ],
+          "epsg": 32619,
+          "pixel_interpretation": "area",
+          "nodata": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "layout": "row-major",
+          "sample_byte_order": "little-endian"
+        },
+        "pixels": {
+          "path": "band_60m.u16",
+          "sha256": "4e94290e8a60f58022a19b30d65eb40d7c4041a7abeebce033240db714eaf574",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "jpeg2000.sentinel2-safe-band-10m-plain",
+      "artifact": {
+        "path": "band_10m_plain.jp2",
+        "sha256": "95817648589599fcb192dc7a44cdd351b7ffed6465d803c5496863003b6de6ae",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "sentinel2-safe-deterministic-u16",
+        "file": {
+          "path": "band_10m_plain.u16",
+          "sha256": "9d03e342b35f3a8ff0d760a0bba129b24bb430153a8940fcf87171c7770e701a",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_sentinel2_safe_fixtures.py",
+          "revision": "working-tree-2026-09-28",
+          "retrieved_on": "2026-09-28",
+          "description": "Deterministic UInt16 C1 ramp; no random input."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Licensed under the Apache License, Version 2.0."
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "sentinel2-safe-gdal-jp2-v1",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "command": [
+          "python3",
+          "scripts/generate_sentinel2_safe_fixtures.py"
+        ],
+        "options": {
+          "codec": "JP2",
+          "reversible": true,
+          "quality": 100,
+          "resolutions": 1,
+          "ycc": false,
+          "geojp2": false,
+          "gmljp2": false,
+          "creation_options": [
+            "CODEC=JP2",
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=1",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_sentinel2_safe_fixtures.py",
+            "sha256": "f5af1c01be41ce704c8dfd94cc966acbed72973d6f6b4f756035a96ecc9f9b7a",
+            "media_type": "text/x-python"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 12,
+        "height": 6,
+        "components": 1,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": null,
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          12,
+          6
+        ],
+        "metadata": {
+          "authority": "none",
+          "transform": null,
+          "epsg": null,
+          "pixel_interpretation": null,
+          "nodata": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "layout": "row-major",
+          "sample_byte_order": "little-endian"
+        },
+        "pixels": {
+          "path": "band_10m_plain.u16",
+          "sha256": "9d03e342b35f3a8ff0d760a0bba129b24bb430153a8940fcf87171c7770e701a",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "jpeg2000.sentinel2-safe-l1b-B01",
+      "artifact": {
+        "path": "l1b_B01.jp2",
+        "sha256": "c07eda66161abf4b2a00153d86de04172a2447af5ac4a2b87501a385af86360e",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "sentinel2-safe-deterministic-u16",
+        "file": {
+          "path": "l1b_B01.u16",
+          "sha256": "4f6bb5c5ee693425816bb3d47a908e181ce96976cea73344f95d69b8c58f259e",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_sentinel2_safe_fixtures.py",
+          "revision": "working-tree-2026-09-28",
+          "retrieved_on": "2026-09-28",
+          "description": "Deterministic UInt16 C1 ramp; no random input."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Licensed under the Apache License, Version 2.0."
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "sentinel2-safe-gdal-jp2-v1",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "command": [
+          "python3",
+          "scripts/generate_sentinel2_safe_fixtures.py"
+        ],
+        "options": {
+          "codec": "JP2",
+          "reversible": true,
+          "quality": 100,
+          "resolutions": 3,
+          "ycc": false,
+          "geojp2": false,
+          "gmljp2": false,
+          "creation_options": [
+            "CODEC=JP2",
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "NBITS=13",
+            "BLOCKXSIZE=512",
+            "BLOCKYSIZE=16",
+            "@BLOCKSIZE_STRICT=YES",
+            "CODEBLOCK_WIDTH=16",
+            "CODEBLOCK_HEIGHT=16"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_sentinel2_safe_fixtures.py",
+            "sha256": "f5af1c01be41ce704c8dfd94cc966acbed72973d6f6b4f756035a96ecc9f9b7a",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "l1b_B01.discard1.u16",
+            "sha256": "281c34e035d9472fc33877049f0ba02b24aed87bac72be160dd6c10c54434df1",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "l1b_B01.discard2.u16",
+            "sha256": "cb1055cde80622a429bebbc60c2432ec2558d473abe056c5babcbb426b67121d",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "L1B_SYNTHETIC/S2A_OPER_MTD_L1B_GR_TEST_20200102T030405_S20200102T030000_D01.xml",
+            "sha256": "dc9fd56c1873088a85b2eba9886b657f02ba4d40207471221f7f43827afee897",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "L1B_SYNTHETIC/manifest.safe",
+            "sha256": "56448356d01954b2852695f82f1c771b71fac8b66e71bf842bc6e19c82c5bc43",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "L1B_SYNTHETIC/IMG_DATA/S2A_OPER_MSI_L1B_GR_TEST_20200102T030405_S20200102T030000_D01_B01.jp2",
+            "sha256": "c07eda66161abf4b2a00153d86de04172a2447af5ac4a2b87501a385af86360e",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1B_SOURCE_METADATA.tsv",
+            "sha256": "174086052a14a2d4aea653fd0af71753877b8c24b3b5736c3efdf4adb41293df",
+            "media_type": "text/tab-separated-values"
+          },
+          {
+            "path": "l1b_class_TEST.xml",
+            "sha256": "8c6a9243575c3f7d0250905e2c810a5195d428b7b4f529306681fdcb919a329f",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "l1b_class_T3ST.xml",
+            "sha256": "e6dc5262d03db4c609fc5764e4bd76148f6301b162a24e88cb06cf1fa0666a0e",
+            "media_type": "application/xml"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 261,
+        "height": 8,
+        "components": 1,
+        "dtype": "uint16",
+        "sample_bits": 13,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "tile",
+          "width": 512,
+          "height": 16
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": [
+          0,
+          0,
+          261,
+          8
+        ],
+        "metadata": {
+          "authority": "none",
+          "transform": null,
+          "epsg": null,
+          "pixel_interpretation": null,
+          "nodata": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "layout": "row-major",
+          "sample_byte_order": "little-endian"
+        },
+        "pixels": {
+          "path": "l1b_B01.u16",
+          "sha256": "4f6bb5c5ee693425816bb3d47a908e181ce96976cea73344f95d69b8c58f259e",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "jpeg2000.sentinel2-safe-l1b-B02",
+      "artifact": {
+        "path": "l1b_B02.jp2",
+        "sha256": "95deef5791655f909a86be9f82ec859b82be9bedfce7d288b924f64c9ec6519f",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "sentinel2-safe-deterministic-u16",
+        "file": {
+          "path": "l1b_B02.u16",
+          "sha256": "7a44c786427dfd16f65ce4a4ce15898c2d358259863ae054a1a92682b9acad06",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_sentinel2_safe_fixtures.py",
+          "revision": "working-tree-2026-09-28",
+          "retrieved_on": "2026-09-28",
+          "description": "Deterministic UInt16 C1 ramp; no random input."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Licensed under the Apache License, Version 2.0."
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "sentinel2-safe-gdal-jp2-v1",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "command": [
+          "python3",
+          "scripts/generate_sentinel2_safe_fixtures.py"
+        ],
+        "options": {
+          "codec": "JP2",
+          "reversible": true,
+          "quality": 100,
+          "resolutions": 3,
+          "ycc": false,
+          "geojp2": false,
+          "gmljp2": false,
+          "creation_options": [
+            "CODEC=JP2",
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "NBITS=13",
+            "BLOCKXSIZE=512",
+            "BLOCKYSIZE=16",
+            "@BLOCKSIZE_STRICT=YES",
+            "CODEBLOCK_WIDTH=16",
+            "CODEBLOCK_HEIGHT=16"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_sentinel2_safe_fixtures.py",
+            "sha256": "f5af1c01be41ce704c8dfd94cc966acbed72973d6f6b4f756035a96ecc9f9b7a",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "l1b_B02.discard1.u16",
+            "sha256": "5838d7d6c819179772a17a5435b4a1522216c7d5dab3c451f5a362fcf068a616",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "l1b_B02.discard2.u16",
+            "sha256": "59f3f78a8012c138b7ca0280ced09939387b3aa133bd44d0ce4ded8cb0a3d11b",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "L1B_SYNTHETIC/S2A_OPER_MTD_L1B_GR_TEST_20200102T030405_S20200102T030000_D01.xml",
+            "sha256": "dc9fd56c1873088a85b2eba9886b657f02ba4d40207471221f7f43827afee897",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "L1B_SYNTHETIC/manifest.safe",
+            "sha256": "56448356d01954b2852695f82f1c771b71fac8b66e71bf842bc6e19c82c5bc43",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "L1B_SYNTHETIC/IMG_DATA/S2A_OPER_MSI_L1B_GR_TEST_20200102T030405_S20200102T030000_D01_B02.jp2",
+            "sha256": "95deef5791655f909a86be9f82ec859b82be9bedfce7d288b924f64c9ec6519f",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1B_SOURCE_METADATA.tsv",
+            "sha256": "174086052a14a2d4aea653fd0af71753877b8c24b3b5736c3efdf4adb41293df",
+            "media_type": "text/tab-separated-values"
+          },
+          {
+            "path": "l1b_class_TEST.xml",
+            "sha256": "8c6a9243575c3f7d0250905e2c810a5195d428b7b4f529306681fdcb919a329f",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "l1b_class_T3ST.xml",
+            "sha256": "e6dc5262d03db4c609fc5764e4bd76148f6301b162a24e88cb06cf1fa0666a0e",
+            "media_type": "application/xml"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 1568,
+        "height": 48,
+        "components": 1,
+        "dtype": "uint16",
+        "sample_bits": 13,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "tile",
+          "width": 512,
+          "height": 16
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": [
+          0,
+          0,
+          1568,
+          48
+        ],
+        "metadata": {
+          "authority": "none",
+          "transform": null,
+          "epsg": null,
+          "pixel_interpretation": null,
+          "nodata": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "layout": "row-major",
+          "sample_byte_order": "little-endian"
+        },
+        "pixels": {
+          "path": "l1b_B02.u16",
+          "sha256": "7a44c786427dfd16f65ce4a4ce15898c2d358259863ae054a1a92682b9acad06",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "jpeg2000.sentinel2-safe-l1b-B03",
+      "artifact": {
+        "path": "l1b_B03.jp2",
+        "sha256": "95bd97e89ffdb4d2b9d3ffc5b3f4e994bc3ec5bece1c4a371ba6e8cf74a8631c",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "sentinel2-safe-deterministic-u16",
+        "file": {
+          "path": "l1b_B03.u16",
+          "sha256": "305eede58027faf90dde9f546df33d5f1e5d3007e5c6c7ec4f553ce3cb2da56b",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_sentinel2_safe_fixtures.py",
+          "revision": "working-tree-2026-09-28",
+          "retrieved_on": "2026-09-28",
+          "description": "Deterministic UInt16 C1 ramp; no random input."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Licensed under the Apache License, Version 2.0."
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "sentinel2-safe-gdal-jp2-v1",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "command": [
+          "python3",
+          "scripts/generate_sentinel2_safe_fixtures.py"
+        ],
+        "options": {
+          "codec": "JP2",
+          "reversible": true,
+          "quality": 100,
+          "resolutions": 3,
+          "ycc": false,
+          "geojp2": false,
+          "gmljp2": false,
+          "creation_options": [
+            "CODEC=JP2",
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "NBITS=13",
+            "BLOCKXSIZE=512",
+            "BLOCKYSIZE=16",
+            "@BLOCKSIZE_STRICT=YES",
+            "CODEBLOCK_WIDTH=16",
+            "CODEBLOCK_HEIGHT=16"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_sentinel2_safe_fixtures.py",
+            "sha256": "f5af1c01be41ce704c8dfd94cc966acbed72973d6f6b4f756035a96ecc9f9b7a",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "l1b_B03.discard1.u16",
+            "sha256": "2ea6485da93125e95c4753fbf26d2fb07a48c7566ef3d1ce3f9e7ff736fe1d3d",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "l1b_B03.discard2.u16",
+            "sha256": "a692419cd0ee3ec69c2f86df0fe77c2bf1d6e18d0caa5c9c6c58da89afc913af",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "L1B_SYNTHETIC/S2A_OPER_MTD_L1B_GR_TEST_20200102T030405_S20200102T030000_D01.xml",
+            "sha256": "dc9fd56c1873088a85b2eba9886b657f02ba4d40207471221f7f43827afee897",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "L1B_SYNTHETIC/manifest.safe",
+            "sha256": "56448356d01954b2852695f82f1c771b71fac8b66e71bf842bc6e19c82c5bc43",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "L1B_SYNTHETIC/IMG_DATA/S2A_OPER_MSI_L1B_GR_TEST_20200102T030405_S20200102T030000_D01_B03.jp2",
+            "sha256": "95bd97e89ffdb4d2b9d3ffc5b3f4e994bc3ec5bece1c4a371ba6e8cf74a8631c",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1B_SOURCE_METADATA.tsv",
+            "sha256": "174086052a14a2d4aea653fd0af71753877b8c24b3b5736c3efdf4adb41293df",
+            "media_type": "text/tab-separated-values"
+          },
+          {
+            "path": "l1b_class_TEST.xml",
+            "sha256": "8c6a9243575c3f7d0250905e2c810a5195d428b7b4f529306681fdcb919a329f",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "l1b_class_T3ST.xml",
+            "sha256": "e6dc5262d03db4c609fc5764e4bd76148f6301b162a24e88cb06cf1fa0666a0e",
+            "media_type": "application/xml"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 1568,
+        "height": 48,
+        "components": 1,
+        "dtype": "uint16",
+        "sample_bits": 13,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "tile",
+          "width": 512,
+          "height": 16
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": [
+          0,
+          0,
+          1568,
+          48
+        ],
+        "metadata": {
+          "authority": "none",
+          "transform": null,
+          "epsg": null,
+          "pixel_interpretation": null,
+          "nodata": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "layout": "row-major",
+          "sample_byte_order": "little-endian"
+        },
+        "pixels": {
+          "path": "l1b_B03.u16",
+          "sha256": "305eede58027faf90dde9f546df33d5f1e5d3007e5c6c7ec4f553ce3cb2da56b",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "jpeg2000.sentinel2-safe-l1b-B04",
+      "artifact": {
+        "path": "l1b_B04.jp2",
+        "sha256": "15d1918ad0d442a9b8cd769e07e7a791cbad83e06a1141358cc15ae394c81240",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "sentinel2-safe-deterministic-u16",
+        "file": {
+          "path": "l1b_B04.u16",
+          "sha256": "eff5f86a5b99cf1ad65ca256fc480e4d092ef17f7c8b0fe908d3882c25f3883e",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_sentinel2_safe_fixtures.py",
+          "revision": "working-tree-2026-09-28",
+          "retrieved_on": "2026-09-28",
+          "description": "Deterministic UInt16 C1 ramp; no random input."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Licensed under the Apache License, Version 2.0."
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "sentinel2-safe-gdal-jp2-v1",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "command": [
+          "python3",
+          "scripts/generate_sentinel2_safe_fixtures.py"
+        ],
+        "options": {
+          "codec": "JP2",
+          "reversible": true,
+          "quality": 100,
+          "resolutions": 3,
+          "ycc": false,
+          "geojp2": false,
+          "gmljp2": false,
+          "creation_options": [
+            "CODEC=JP2",
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "NBITS=13",
+            "BLOCKXSIZE=512",
+            "BLOCKYSIZE=16",
+            "@BLOCKSIZE_STRICT=YES",
+            "CODEBLOCK_WIDTH=16",
+            "CODEBLOCK_HEIGHT=16"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_sentinel2_safe_fixtures.py",
+            "sha256": "f5af1c01be41ce704c8dfd94cc966acbed72973d6f6b4f756035a96ecc9f9b7a",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "l1b_B04.discard1.u16",
+            "sha256": "664ddc226c9c52b75ea75609ab90ca7f654cf912e61556f7348f79e84dca0991",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "l1b_B04.discard2.u16",
+            "sha256": "0a152b1408fed2de0f08384cd1efeb740a72bec045a40d0afc3353ef850e6eac",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "L1B_SYNTHETIC/S2A_OPER_MTD_L1B_GR_TEST_20200102T030405_S20200102T030000_D01.xml",
+            "sha256": "dc9fd56c1873088a85b2eba9886b657f02ba4d40207471221f7f43827afee897",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "L1B_SYNTHETIC/manifest.safe",
+            "sha256": "56448356d01954b2852695f82f1c771b71fac8b66e71bf842bc6e19c82c5bc43",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "L1B_SYNTHETIC/IMG_DATA/S2A_OPER_MSI_L1B_GR_TEST_20200102T030405_S20200102T030000_D01_B04.jp2",
+            "sha256": "15d1918ad0d442a9b8cd769e07e7a791cbad83e06a1141358cc15ae394c81240",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1B_SOURCE_METADATA.tsv",
+            "sha256": "174086052a14a2d4aea653fd0af71753877b8c24b3b5736c3efdf4adb41293df",
+            "media_type": "text/tab-separated-values"
+          },
+          {
+            "path": "l1b_class_TEST.xml",
+            "sha256": "8c6a9243575c3f7d0250905e2c810a5195d428b7b4f529306681fdcb919a329f",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "l1b_class_T3ST.xml",
+            "sha256": "e6dc5262d03db4c609fc5764e4bd76148f6301b162a24e88cb06cf1fa0666a0e",
+            "media_type": "application/xml"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 1568,
+        "height": 48,
+        "components": 1,
+        "dtype": "uint16",
+        "sample_bits": 13,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "tile",
+          "width": 512,
+          "height": 16
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": [
+          0,
+          0,
+          1568,
+          48
+        ],
+        "metadata": {
+          "authority": "none",
+          "transform": null,
+          "epsg": null,
+          "pixel_interpretation": null,
+          "nodata": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "layout": "row-major",
+          "sample_byte_order": "little-endian"
+        },
+        "pixels": {
+          "path": "l1b_B04.u16",
+          "sha256": "eff5f86a5b99cf1ad65ca256fc480e4d092ef17f7c8b0fe908d3882c25f3883e",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "jpeg2000.sentinel2-safe-l1b-B05",
+      "artifact": {
+        "path": "l1b_B05.jp2",
+        "sha256": "e4309fa24cca80232241abb807e74f582c5f0d22c0385309140aec9c950ec24a",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "sentinel2-safe-deterministic-u16",
+        "file": {
+          "path": "l1b_B05.u16",
+          "sha256": "d4e723e5b8ef669a02c7695d8a195cb534ea3f804817e8c4882544910f683550",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_sentinel2_safe_fixtures.py",
+          "revision": "working-tree-2026-09-28",
+          "retrieved_on": "2026-09-28",
+          "description": "Deterministic UInt16 C1 ramp; no random input."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Licensed under the Apache License, Version 2.0."
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "sentinel2-safe-gdal-jp2-v1",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "command": [
+          "python3",
+          "scripts/generate_sentinel2_safe_fixtures.py"
+        ],
+        "options": {
+          "codec": "JP2",
+          "reversible": true,
+          "quality": 100,
+          "resolutions": 3,
+          "ycc": false,
+          "geojp2": false,
+          "gmljp2": false,
+          "creation_options": [
+            "CODEC=JP2",
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "NBITS=13",
+            "BLOCKXSIZE=512",
+            "BLOCKYSIZE=16",
+            "@BLOCKSIZE_STRICT=YES",
+            "CODEBLOCK_WIDTH=16",
+            "CODEBLOCK_HEIGHT=16"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_sentinel2_safe_fixtures.py",
+            "sha256": "f5af1c01be41ce704c8dfd94cc966acbed72973d6f6b4f756035a96ecc9f9b7a",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "l1b_B05.discard1.u16",
+            "sha256": "07d5f744596057a534e78339f126f8472b0e3f48b64c4b0df570ebe120ea2e7f",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "l1b_B05.discard2.u16",
+            "sha256": "b3a019c11316ce0b288aab7b8f505f20690735db4edcd89ecc723b11db8d4f93",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "L1B_SYNTHETIC/S2A_OPER_MTD_L1B_GR_TEST_20200102T030405_S20200102T030000_D01.xml",
+            "sha256": "dc9fd56c1873088a85b2eba9886b657f02ba4d40207471221f7f43827afee897",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "L1B_SYNTHETIC/manifest.safe",
+            "sha256": "56448356d01954b2852695f82f1c771b71fac8b66e71bf842bc6e19c82c5bc43",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "L1B_SYNTHETIC/IMG_DATA/S2A_OPER_MSI_L1B_GR_TEST_20200102T030405_S20200102T030000_D01_B05.jp2",
+            "sha256": "e4309fa24cca80232241abb807e74f582c5f0d22c0385309140aec9c950ec24a",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1B_SOURCE_METADATA.tsv",
+            "sha256": "174086052a14a2d4aea653fd0af71753877b8c24b3b5736c3efdf4adb41293df",
+            "media_type": "text/tab-separated-values"
+          },
+          {
+            "path": "l1b_class_TEST.xml",
+            "sha256": "8c6a9243575c3f7d0250905e2c810a5195d428b7b4f529306681fdcb919a329f",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "l1b_class_T3ST.xml",
+            "sha256": "e6dc5262d03db4c609fc5764e4bd76148f6301b162a24e88cb06cf1fa0666a0e",
+            "media_type": "application/xml"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 784,
+        "height": 24,
+        "components": 1,
+        "dtype": "uint16",
+        "sample_bits": 13,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "tile",
+          "width": 512,
+          "height": 16
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": [
+          0,
+          0,
+          784,
+          24
+        ],
+        "metadata": {
+          "authority": "none",
+          "transform": null,
+          "epsg": null,
+          "pixel_interpretation": null,
+          "nodata": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "layout": "row-major",
+          "sample_byte_order": "little-endian"
+        },
+        "pixels": {
+          "path": "l1b_B05.u16",
+          "sha256": "d4e723e5b8ef669a02c7695d8a195cb534ea3f804817e8c4882544910f683550",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "jpeg2000.sentinel2-safe-l1b-B06",
+      "artifact": {
+        "path": "l1b_B06.jp2",
+        "sha256": "ced2dab6cfc1fb8c52e772995910a8260c13fac83d5af5a714a4143cbc528fbe",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "sentinel2-safe-deterministic-u16",
+        "file": {
+          "path": "l1b_B06.u16",
+          "sha256": "6c95f3ba845344a7ed98ece9c4bdb7c06538674b9005d361a22a059d03bf94b4",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_sentinel2_safe_fixtures.py",
+          "revision": "working-tree-2026-09-28",
+          "retrieved_on": "2026-09-28",
+          "description": "Deterministic UInt16 C1 ramp; no random input."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Licensed under the Apache License, Version 2.0."
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "sentinel2-safe-gdal-jp2-v1",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "command": [
+          "python3",
+          "scripts/generate_sentinel2_safe_fixtures.py"
+        ],
+        "options": {
+          "codec": "JP2",
+          "reversible": true,
+          "quality": 100,
+          "resolutions": 3,
+          "ycc": false,
+          "geojp2": false,
+          "gmljp2": false,
+          "creation_options": [
+            "CODEC=JP2",
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "NBITS=13",
+            "BLOCKXSIZE=512",
+            "BLOCKYSIZE=16",
+            "@BLOCKSIZE_STRICT=YES",
+            "CODEBLOCK_WIDTH=16",
+            "CODEBLOCK_HEIGHT=16"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_sentinel2_safe_fixtures.py",
+            "sha256": "f5af1c01be41ce704c8dfd94cc966acbed72973d6f6b4f756035a96ecc9f9b7a",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "l1b_B06.discard1.u16",
+            "sha256": "3fd7b600a4a69e2fd84a88eb593e3bce1b81c6f80b40245d1ed84d14c2c575a6",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "l1b_B06.discard2.u16",
+            "sha256": "3a57fc60595d622530505192762d25b2ec0ea0e4bd318fdf6cb218c8afcb28ea",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "L1B_SYNTHETIC/S2A_OPER_MTD_L1B_GR_TEST_20200102T030405_S20200102T030000_D01.xml",
+            "sha256": "dc9fd56c1873088a85b2eba9886b657f02ba4d40207471221f7f43827afee897",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "L1B_SYNTHETIC/manifest.safe",
+            "sha256": "56448356d01954b2852695f82f1c771b71fac8b66e71bf842bc6e19c82c5bc43",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "L1B_SYNTHETIC/IMG_DATA/S2A_OPER_MSI_L1B_GR_TEST_20200102T030405_S20200102T030000_D01_B06.jp2",
+            "sha256": "ced2dab6cfc1fb8c52e772995910a8260c13fac83d5af5a714a4143cbc528fbe",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1B_SOURCE_METADATA.tsv",
+            "sha256": "174086052a14a2d4aea653fd0af71753877b8c24b3b5736c3efdf4adb41293df",
+            "media_type": "text/tab-separated-values"
+          },
+          {
+            "path": "l1b_class_TEST.xml",
+            "sha256": "8c6a9243575c3f7d0250905e2c810a5195d428b7b4f529306681fdcb919a329f",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "l1b_class_T3ST.xml",
+            "sha256": "e6dc5262d03db4c609fc5764e4bd76148f6301b162a24e88cb06cf1fa0666a0e",
+            "media_type": "application/xml"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 784,
+        "height": 24,
+        "components": 1,
+        "dtype": "uint16",
+        "sample_bits": 13,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "tile",
+          "width": 512,
+          "height": 16
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": [
+          0,
+          0,
+          784,
+          24
+        ],
+        "metadata": {
+          "authority": "none",
+          "transform": null,
+          "epsg": null,
+          "pixel_interpretation": null,
+          "nodata": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "layout": "row-major",
+          "sample_byte_order": "little-endian"
+        },
+        "pixels": {
+          "path": "l1b_B06.u16",
+          "sha256": "6c95f3ba845344a7ed98ece9c4bdb7c06538674b9005d361a22a059d03bf94b4",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "jpeg2000.sentinel2-safe-l1b-B07",
+      "artifact": {
+        "path": "l1b_B07.jp2",
+        "sha256": "dc28672dcc9c0bc8fad7515f6dd36870ae385e74d0f37d550a23d3efdbd675e1",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "sentinel2-safe-deterministic-u16",
+        "file": {
+          "path": "l1b_B07.u16",
+          "sha256": "0d4fdc01cb1656bd21ba78cec707e53640c935902fc83fa9b962fd6a2b2a8107",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_sentinel2_safe_fixtures.py",
+          "revision": "working-tree-2026-09-28",
+          "retrieved_on": "2026-09-28",
+          "description": "Deterministic UInt16 C1 ramp; no random input."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Licensed under the Apache License, Version 2.0."
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "sentinel2-safe-gdal-jp2-v1",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "command": [
+          "python3",
+          "scripts/generate_sentinel2_safe_fixtures.py"
+        ],
+        "options": {
+          "codec": "JP2",
+          "reversible": true,
+          "quality": 100,
+          "resolutions": 3,
+          "ycc": false,
+          "geojp2": false,
+          "gmljp2": false,
+          "creation_options": [
+            "CODEC=JP2",
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "NBITS=13",
+            "BLOCKXSIZE=512",
+            "BLOCKYSIZE=16",
+            "@BLOCKSIZE_STRICT=YES",
+            "CODEBLOCK_WIDTH=16",
+            "CODEBLOCK_HEIGHT=16"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_sentinel2_safe_fixtures.py",
+            "sha256": "f5af1c01be41ce704c8dfd94cc966acbed72973d6f6b4f756035a96ecc9f9b7a",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "l1b_B07.discard1.u16",
+            "sha256": "ecc6b87d20ed65261ff7574f4d3a39c398d299024a7bfe5186c5a9b7f5f40cd8",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "l1b_B07.discard2.u16",
+            "sha256": "624d2b4ce222733874a36979eb9ea346a618b583914848879a92991921b65129",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "L1B_SYNTHETIC/S2A_OPER_MTD_L1B_GR_TEST_20200102T030405_S20200102T030000_D01.xml",
+            "sha256": "dc9fd56c1873088a85b2eba9886b657f02ba4d40207471221f7f43827afee897",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "L1B_SYNTHETIC/manifest.safe",
+            "sha256": "56448356d01954b2852695f82f1c771b71fac8b66e71bf842bc6e19c82c5bc43",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "L1B_SYNTHETIC/IMG_DATA/S2A_OPER_MSI_L1B_GR_TEST_20200102T030405_S20200102T030000_D01_B07.jp2",
+            "sha256": "dc28672dcc9c0bc8fad7515f6dd36870ae385e74d0f37d550a23d3efdbd675e1",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1B_SOURCE_METADATA.tsv",
+            "sha256": "174086052a14a2d4aea653fd0af71753877b8c24b3b5736c3efdf4adb41293df",
+            "media_type": "text/tab-separated-values"
+          },
+          {
+            "path": "l1b_class_TEST.xml",
+            "sha256": "8c6a9243575c3f7d0250905e2c810a5195d428b7b4f529306681fdcb919a329f",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "l1b_class_T3ST.xml",
+            "sha256": "e6dc5262d03db4c609fc5764e4bd76148f6301b162a24e88cb06cf1fa0666a0e",
+            "media_type": "application/xml"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 784,
+        "height": 24,
+        "components": 1,
+        "dtype": "uint16",
+        "sample_bits": 13,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "tile",
+          "width": 512,
+          "height": 16
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": [
+          0,
+          0,
+          784,
+          24
+        ],
+        "metadata": {
+          "authority": "none",
+          "transform": null,
+          "epsg": null,
+          "pixel_interpretation": null,
+          "nodata": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "layout": "row-major",
+          "sample_byte_order": "little-endian"
+        },
+        "pixels": {
+          "path": "l1b_B07.u16",
+          "sha256": "0d4fdc01cb1656bd21ba78cec707e53640c935902fc83fa9b962fd6a2b2a8107",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "jpeg2000.sentinel2-safe-l1b-B08",
+      "artifact": {
+        "path": "l1b_B08.jp2",
+        "sha256": "12a1ea336f2cb3132fbc25f9e3634b83c9477c406b18aa3d42b6ae203d2ad7da",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "sentinel2-safe-deterministic-u16",
+        "file": {
+          "path": "l1b_B08.u16",
+          "sha256": "0ab9c4955f6ce543e89d23fc350fe687b097b1134ca34dbb1a2d840bf5beb3f8",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_sentinel2_safe_fixtures.py",
+          "revision": "working-tree-2026-09-28",
+          "retrieved_on": "2026-09-28",
+          "description": "Deterministic UInt16 C1 ramp; no random input."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Licensed under the Apache License, Version 2.0."
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "sentinel2-safe-gdal-jp2-v1",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "command": [
+          "python3",
+          "scripts/generate_sentinel2_safe_fixtures.py"
+        ],
+        "options": {
+          "codec": "JP2",
+          "reversible": true,
+          "quality": 100,
+          "resolutions": 3,
+          "ycc": false,
+          "geojp2": false,
+          "gmljp2": false,
+          "creation_options": [
+            "CODEC=JP2",
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "NBITS=13",
+            "BLOCKXSIZE=512",
+            "BLOCKYSIZE=16",
+            "@BLOCKSIZE_STRICT=YES",
+            "CODEBLOCK_WIDTH=16",
+            "CODEBLOCK_HEIGHT=16"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_sentinel2_safe_fixtures.py",
+            "sha256": "f5af1c01be41ce704c8dfd94cc966acbed72973d6f6b4f756035a96ecc9f9b7a",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "l1b_B08.discard1.u16",
+            "sha256": "b8e9e8caa5f37186e43f0a315d146ceb3744fa7b3776b5f39d39c5d38a203136",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "l1b_B08.discard2.u16",
+            "sha256": "989857c024018007b2f3fa2e4667e422ba9c6b220b2cfb56af69880aeffdb805",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "L1B_SYNTHETIC/S2A_OPER_MTD_L1B_GR_TEST_20200102T030405_S20200102T030000_D01.xml",
+            "sha256": "dc9fd56c1873088a85b2eba9886b657f02ba4d40207471221f7f43827afee897",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "L1B_SYNTHETIC/manifest.safe",
+            "sha256": "56448356d01954b2852695f82f1c771b71fac8b66e71bf842bc6e19c82c5bc43",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "L1B_SYNTHETIC/IMG_DATA/S2A_OPER_MSI_L1B_GR_TEST_20200102T030405_S20200102T030000_D01_B08.jp2",
+            "sha256": "12a1ea336f2cb3132fbc25f9e3634b83c9477c406b18aa3d42b6ae203d2ad7da",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1B_SOURCE_METADATA.tsv",
+            "sha256": "174086052a14a2d4aea653fd0af71753877b8c24b3b5736c3efdf4adb41293df",
+            "media_type": "text/tab-separated-values"
+          },
+          {
+            "path": "l1b_class_TEST.xml",
+            "sha256": "8c6a9243575c3f7d0250905e2c810a5195d428b7b4f529306681fdcb919a329f",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "l1b_class_T3ST.xml",
+            "sha256": "e6dc5262d03db4c609fc5764e4bd76148f6301b162a24e88cb06cf1fa0666a0e",
+            "media_type": "application/xml"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 1568,
+        "height": 48,
+        "components": 1,
+        "dtype": "uint16",
+        "sample_bits": 13,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "tile",
+          "width": 512,
+          "height": 16
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": [
+          0,
+          0,
+          1568,
+          48
+        ],
+        "metadata": {
+          "authority": "none",
+          "transform": null,
+          "epsg": null,
+          "pixel_interpretation": null,
+          "nodata": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "layout": "row-major",
+          "sample_byte_order": "little-endian"
+        },
+        "pixels": {
+          "path": "l1b_B08.u16",
+          "sha256": "0ab9c4955f6ce543e89d23fc350fe687b097b1134ca34dbb1a2d840bf5beb3f8",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "jpeg2000.sentinel2-safe-l1b-B8A",
+      "artifact": {
+        "path": "l1b_B8A.jp2",
+        "sha256": "15d7f7fc97de2003591581b50ad3397ed3fce50be63ea382be47eec3adb8f817",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "sentinel2-safe-deterministic-u16",
+        "file": {
+          "path": "l1b_B8A.u16",
+          "sha256": "eef4369142c0be22834952146edd7e65ab76e69731421a1e562274ab4d115872",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_sentinel2_safe_fixtures.py",
+          "revision": "working-tree-2026-09-28",
+          "retrieved_on": "2026-09-28",
+          "description": "Deterministic UInt16 C1 ramp; no random input."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Licensed under the Apache License, Version 2.0."
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "sentinel2-safe-gdal-jp2-v1",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "command": [
+          "python3",
+          "scripts/generate_sentinel2_safe_fixtures.py"
+        ],
+        "options": {
+          "codec": "JP2",
+          "reversible": true,
+          "quality": 100,
+          "resolutions": 3,
+          "ycc": false,
+          "geojp2": false,
+          "gmljp2": false,
+          "creation_options": [
+            "CODEC=JP2",
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "NBITS=13",
+            "BLOCKXSIZE=512",
+            "BLOCKYSIZE=16",
+            "@BLOCKSIZE_STRICT=YES",
+            "CODEBLOCK_WIDTH=16",
+            "CODEBLOCK_HEIGHT=16"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_sentinel2_safe_fixtures.py",
+            "sha256": "f5af1c01be41ce704c8dfd94cc966acbed72973d6f6b4f756035a96ecc9f9b7a",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "l1b_B8A.discard1.u16",
+            "sha256": "d24520fa0cbea44a13c2e28d2ed1af97350a120fbfe3209b64a36791ef0459cc",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "l1b_B8A.discard2.u16",
+            "sha256": "116d710c28ed3dedea411a1f08e7032b1845d888cf7e66aa0bc61f1c26bef937",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "L1B_SYNTHETIC/S2A_OPER_MTD_L1B_GR_TEST_20200102T030405_S20200102T030000_D01.xml",
+            "sha256": "dc9fd56c1873088a85b2eba9886b657f02ba4d40207471221f7f43827afee897",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "L1B_SYNTHETIC/manifest.safe",
+            "sha256": "56448356d01954b2852695f82f1c771b71fac8b66e71bf842bc6e19c82c5bc43",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "L1B_SYNTHETIC/IMG_DATA/S2A_OPER_MSI_L1B_GR_TEST_20200102T030405_S20200102T030000_D01_B8A.jp2",
+            "sha256": "15d7f7fc97de2003591581b50ad3397ed3fce50be63ea382be47eec3adb8f817",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1B_SOURCE_METADATA.tsv",
+            "sha256": "174086052a14a2d4aea653fd0af71753877b8c24b3b5736c3efdf4adb41293df",
+            "media_type": "text/tab-separated-values"
+          },
+          {
+            "path": "l1b_class_TEST.xml",
+            "sha256": "8c6a9243575c3f7d0250905e2c810a5195d428b7b4f529306681fdcb919a329f",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "l1b_class_T3ST.xml",
+            "sha256": "e6dc5262d03db4c609fc5764e4bd76148f6301b162a24e88cb06cf1fa0666a0e",
+            "media_type": "application/xml"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 784,
+        "height": 24,
+        "components": 1,
+        "dtype": "uint16",
+        "sample_bits": 13,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "tile",
+          "width": 512,
+          "height": 16
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": [
+          0,
+          0,
+          784,
+          24
+        ],
+        "metadata": {
+          "authority": "none",
+          "transform": null,
+          "epsg": null,
+          "pixel_interpretation": null,
+          "nodata": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "layout": "row-major",
+          "sample_byte_order": "little-endian"
+        },
+        "pixels": {
+          "path": "l1b_B8A.u16",
+          "sha256": "eef4369142c0be22834952146edd7e65ab76e69731421a1e562274ab4d115872",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "jpeg2000.sentinel2-safe-l1b-B09",
+      "artifact": {
+        "path": "l1b_B09.jp2",
+        "sha256": "1a433aa1bf86368fbf88686358aed1ecad23b3093b58b75401ac1a9003cf8008",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "sentinel2-safe-deterministic-u16",
+        "file": {
+          "path": "l1b_B09.u16",
+          "sha256": "b52a8f44630237dfae82c31aa7dfeb99ffe960521761cd03dcab710008f6becf",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_sentinel2_safe_fixtures.py",
+          "revision": "working-tree-2026-09-28",
+          "retrieved_on": "2026-09-28",
+          "description": "Deterministic UInt16 C1 ramp; no random input."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Licensed under the Apache License, Version 2.0."
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "sentinel2-safe-gdal-jp2-v1",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "command": [
+          "python3",
+          "scripts/generate_sentinel2_safe_fixtures.py"
+        ],
+        "options": {
+          "codec": "JP2",
+          "reversible": true,
+          "quality": 100,
+          "resolutions": 3,
+          "ycc": false,
+          "geojp2": false,
+          "gmljp2": false,
+          "creation_options": [
+            "CODEC=JP2",
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "NBITS=13",
+            "BLOCKXSIZE=512",
+            "BLOCKYSIZE=16",
+            "@BLOCKSIZE_STRICT=YES",
+            "CODEBLOCK_WIDTH=16",
+            "CODEBLOCK_HEIGHT=16"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_sentinel2_safe_fixtures.py",
+            "sha256": "f5af1c01be41ce704c8dfd94cc966acbed72973d6f6b4f756035a96ecc9f9b7a",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "l1b_B09.discard1.u16",
+            "sha256": "ee7c7a1aa7c55c3a9f4e24cafddc52049520d6d5e67d3fdf2d1c6124a2609abe",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "l1b_B09.discard2.u16",
+            "sha256": "fb8adff364ac1ac870313387426d49b22f025c9e71699c6dbebce1291edb7d44",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "L1B_SYNTHETIC/S2A_OPER_MTD_L1B_GR_TEST_20200102T030405_S20200102T030000_D01.xml",
+            "sha256": "dc9fd56c1873088a85b2eba9886b657f02ba4d40207471221f7f43827afee897",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "L1B_SYNTHETIC/manifest.safe",
+            "sha256": "56448356d01954b2852695f82f1c771b71fac8b66e71bf842bc6e19c82c5bc43",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "L1B_SYNTHETIC/IMG_DATA/S2A_OPER_MSI_L1B_GR_TEST_20200102T030405_S20200102T030000_D01_B09.jp2",
+            "sha256": "1a433aa1bf86368fbf88686358aed1ecad23b3093b58b75401ac1a9003cf8008",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1B_SOURCE_METADATA.tsv",
+            "sha256": "174086052a14a2d4aea653fd0af71753877b8c24b3b5736c3efdf4adb41293df",
+            "media_type": "text/tab-separated-values"
+          },
+          {
+            "path": "l1b_class_TEST.xml",
+            "sha256": "8c6a9243575c3f7d0250905e2c810a5195d428b7b4f529306681fdcb919a329f",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "l1b_class_T3ST.xml",
+            "sha256": "e6dc5262d03db4c609fc5764e4bd76148f6301b162a24e88cb06cf1fa0666a0e",
+            "media_type": "application/xml"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 261,
+        "height": 8,
+        "components": 1,
+        "dtype": "uint16",
+        "sample_bits": 13,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "tile",
+          "width": 512,
+          "height": 16
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": [
+          0,
+          0,
+          261,
+          8
+        ],
+        "metadata": {
+          "authority": "none",
+          "transform": null,
+          "epsg": null,
+          "pixel_interpretation": null,
+          "nodata": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "layout": "row-major",
+          "sample_byte_order": "little-endian"
+        },
+        "pixels": {
+          "path": "l1b_B09.u16",
+          "sha256": "b52a8f44630237dfae82c31aa7dfeb99ffe960521761cd03dcab710008f6becf",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "jpeg2000.sentinel2-safe-l1b-B10",
+      "artifact": {
+        "path": "l1b_B10.jp2",
+        "sha256": "28733b6c4505e7089a0596d96c377eb912fc452c8b077c9187980188cff526c2",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "sentinel2-safe-deterministic-u16",
+        "file": {
+          "path": "l1b_B10.u16",
+          "sha256": "1cb351a7867e009bc0b1033c0fd1436bd205f52d6d8fa06f22b58b73094aa365",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_sentinel2_safe_fixtures.py",
+          "revision": "working-tree-2026-09-28",
+          "retrieved_on": "2026-09-28",
+          "description": "Deterministic UInt16 C1 ramp; no random input."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Licensed under the Apache License, Version 2.0."
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "sentinel2-safe-gdal-jp2-v1",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "command": [
+          "python3",
+          "scripts/generate_sentinel2_safe_fixtures.py"
+        ],
+        "options": {
+          "codec": "JP2",
+          "reversible": true,
+          "quality": 100,
+          "resolutions": 3,
+          "ycc": false,
+          "geojp2": false,
+          "gmljp2": false,
+          "creation_options": [
+            "CODEC=JP2",
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "NBITS=13",
+            "BLOCKXSIZE=512",
+            "BLOCKYSIZE=16",
+            "@BLOCKSIZE_STRICT=YES",
+            "CODEBLOCK_WIDTH=16",
+            "CODEBLOCK_HEIGHT=16"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_sentinel2_safe_fixtures.py",
+            "sha256": "f5af1c01be41ce704c8dfd94cc966acbed72973d6f6b4f756035a96ecc9f9b7a",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "l1b_B10.discard1.u16",
+            "sha256": "0bae3dedd001090aad2ce516fc4f943ea9da04565c3a2714291363c40c2bf29c",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "l1b_B10.discard2.u16",
+            "sha256": "f327c691af83544bd79d880182102695aee54221329ea396f8f8814c614143f4",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "L1B_SYNTHETIC/S2A_OPER_MTD_L1B_GR_TEST_20200102T030405_S20200102T030000_D01.xml",
+            "sha256": "dc9fd56c1873088a85b2eba9886b657f02ba4d40207471221f7f43827afee897",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "L1B_SYNTHETIC/manifest.safe",
+            "sha256": "56448356d01954b2852695f82f1c771b71fac8b66e71bf842bc6e19c82c5bc43",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "L1B_SYNTHETIC/IMG_DATA/S2A_OPER_MSI_L1B_GR_TEST_20200102T030405_S20200102T030000_D01_B10.jp2",
+            "sha256": "28733b6c4505e7089a0596d96c377eb912fc452c8b077c9187980188cff526c2",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1B_SOURCE_METADATA.tsv",
+            "sha256": "174086052a14a2d4aea653fd0af71753877b8c24b3b5736c3efdf4adb41293df",
+            "media_type": "text/tab-separated-values"
+          },
+          {
+            "path": "l1b_class_TEST.xml",
+            "sha256": "8c6a9243575c3f7d0250905e2c810a5195d428b7b4f529306681fdcb919a329f",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "l1b_class_T3ST.xml",
+            "sha256": "e6dc5262d03db4c609fc5764e4bd76148f6301b162a24e88cb06cf1fa0666a0e",
+            "media_type": "application/xml"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 261,
+        "height": 8,
+        "components": 1,
+        "dtype": "uint16",
+        "sample_bits": 13,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "tile",
+          "width": 512,
+          "height": 16
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": [
+          0,
+          0,
+          261,
+          8
+        ],
+        "metadata": {
+          "authority": "none",
+          "transform": null,
+          "epsg": null,
+          "pixel_interpretation": null,
+          "nodata": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "layout": "row-major",
+          "sample_byte_order": "little-endian"
+        },
+        "pixels": {
+          "path": "l1b_B10.u16",
+          "sha256": "1cb351a7867e009bc0b1033c0fd1436bd205f52d6d8fa06f22b58b73094aa365",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "jpeg2000.sentinel2-safe-l1b-B11",
+      "artifact": {
+        "path": "l1b_B11.jp2",
+        "sha256": "f72d9d488c323a1e89dca4fd444cf4d7d1c9aece1b6727a8683617076346a282",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "sentinel2-safe-deterministic-u16",
+        "file": {
+          "path": "l1b_B11.u16",
+          "sha256": "df9720bef043635fdc024272545ec5b3b132bcad2bdab3cf2ccefb83cebe0e66",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_sentinel2_safe_fixtures.py",
+          "revision": "working-tree-2026-09-28",
+          "retrieved_on": "2026-09-28",
+          "description": "Deterministic UInt16 C1 ramp; no random input."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Licensed under the Apache License, Version 2.0."
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "sentinel2-safe-gdal-jp2-v1",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "command": [
+          "python3",
+          "scripts/generate_sentinel2_safe_fixtures.py"
+        ],
+        "options": {
+          "codec": "JP2",
+          "reversible": true,
+          "quality": 100,
+          "resolutions": 3,
+          "ycc": false,
+          "geojp2": false,
+          "gmljp2": false,
+          "creation_options": [
+            "CODEC=JP2",
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "NBITS=13",
+            "BLOCKXSIZE=512",
+            "BLOCKYSIZE=16",
+            "@BLOCKSIZE_STRICT=YES",
+            "CODEBLOCK_WIDTH=16",
+            "CODEBLOCK_HEIGHT=16"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_sentinel2_safe_fixtures.py",
+            "sha256": "f5af1c01be41ce704c8dfd94cc966acbed72973d6f6b4f756035a96ecc9f9b7a",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "l1b_B11.discard1.u16",
+            "sha256": "6f7527221a0898c228f10cd9a8ba1f14b6f1d16055621306bcbeaa69ae49d4b9",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "l1b_B11.discard2.u16",
+            "sha256": "7527d522a4a6747fef203be5f91b4ff15c6036b8719449e26af07707a8e6e5f7",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "L1B_SYNTHETIC/S2A_OPER_MTD_L1B_GR_TEST_20200102T030405_S20200102T030000_D01.xml",
+            "sha256": "dc9fd56c1873088a85b2eba9886b657f02ba4d40207471221f7f43827afee897",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "L1B_SYNTHETIC/manifest.safe",
+            "sha256": "56448356d01954b2852695f82f1c771b71fac8b66e71bf842bc6e19c82c5bc43",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "L1B_SYNTHETIC/IMG_DATA/S2A_OPER_MSI_L1B_GR_TEST_20200102T030405_S20200102T030000_D01_B11.jp2",
+            "sha256": "f72d9d488c323a1e89dca4fd444cf4d7d1c9aece1b6727a8683617076346a282",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1B_SOURCE_METADATA.tsv",
+            "sha256": "174086052a14a2d4aea653fd0af71753877b8c24b3b5736c3efdf4adb41293df",
+            "media_type": "text/tab-separated-values"
+          },
+          {
+            "path": "l1b_class_TEST.xml",
+            "sha256": "8c6a9243575c3f7d0250905e2c810a5195d428b7b4f529306681fdcb919a329f",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "l1b_class_T3ST.xml",
+            "sha256": "e6dc5262d03db4c609fc5764e4bd76148f6301b162a24e88cb06cf1fa0666a0e",
+            "media_type": "application/xml"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 784,
+        "height": 24,
+        "components": 1,
+        "dtype": "uint16",
+        "sample_bits": 13,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "tile",
+          "width": 512,
+          "height": 16
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": [
+          0,
+          0,
+          784,
+          24
+        ],
+        "metadata": {
+          "authority": "none",
+          "transform": null,
+          "epsg": null,
+          "pixel_interpretation": null,
+          "nodata": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "layout": "row-major",
+          "sample_byte_order": "little-endian"
+        },
+        "pixels": {
+          "path": "l1b_B11.u16",
+          "sha256": "df9720bef043635fdc024272545ec5b3b132bcad2bdab3cf2ccefb83cebe0e66",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "jpeg2000.sentinel2-safe-l1b-B12",
+      "artifact": {
+        "path": "l1b_B12.jp2",
+        "sha256": "afbc99196135730d70d2c706f34300e34606d17da3f762c12343b6f66d7c9220",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "sentinel2-safe-deterministic-u16",
+        "file": {
+          "path": "l1b_B12.u16",
+          "sha256": "3a15b9c559c3ad5fe93337a3aaf15f6cf0312159a8f2876bbff603702d88f2c2",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_sentinel2_safe_fixtures.py",
+          "revision": "working-tree-2026-09-28",
+          "retrieved_on": "2026-09-28",
+          "description": "Deterministic UInt16 C1 ramp; no random input."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Licensed under the Apache License, Version 2.0."
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "sentinel2-safe-gdal-jp2-v1",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "command": [
+          "python3",
+          "scripts/generate_sentinel2_safe_fixtures.py"
+        ],
+        "options": {
+          "codec": "JP2",
+          "reversible": true,
+          "quality": 100,
+          "resolutions": 3,
+          "ycc": false,
+          "geojp2": false,
+          "gmljp2": false,
+          "creation_options": [
+            "CODEC=JP2",
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "NBITS=13",
+            "BLOCKXSIZE=512",
+            "BLOCKYSIZE=16",
+            "@BLOCKSIZE_STRICT=YES",
+            "CODEBLOCK_WIDTH=16",
+            "CODEBLOCK_HEIGHT=16"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_sentinel2_safe_fixtures.py",
+            "sha256": "f5af1c01be41ce704c8dfd94cc966acbed72973d6f6b4f756035a96ecc9f9b7a",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "l1b_B12.discard1.u16",
+            "sha256": "1ef45abac10de849bc8f94023b482975679e0278104768b26f4c6bdd19e40ea9",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "l1b_B12.discard2.u16",
+            "sha256": "9b725066858324996c3783a71f01d9f8374968f13a36a0a16a24a690e9f668cf",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "L1B_SYNTHETIC/S2A_OPER_MTD_L1B_GR_TEST_20200102T030405_S20200102T030000_D01.xml",
+            "sha256": "dc9fd56c1873088a85b2eba9886b657f02ba4d40207471221f7f43827afee897",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "L1B_SYNTHETIC/manifest.safe",
+            "sha256": "56448356d01954b2852695f82f1c771b71fac8b66e71bf842bc6e19c82c5bc43",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "L1B_SYNTHETIC/IMG_DATA/S2A_OPER_MSI_L1B_GR_TEST_20200102T030405_S20200102T030000_D01_B12.jp2",
+            "sha256": "afbc99196135730d70d2c706f34300e34606d17da3f762c12343b6f66d7c9220",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1B_SOURCE_METADATA.tsv",
+            "sha256": "174086052a14a2d4aea653fd0af71753877b8c24b3b5736c3efdf4adb41293df",
+            "media_type": "text/tab-separated-values"
+          },
+          {
+            "path": "l1b_class_TEST.xml",
+            "sha256": "8c6a9243575c3f7d0250905e2c810a5195d428b7b4f529306681fdcb919a329f",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "l1b_class_T3ST.xml",
+            "sha256": "e6dc5262d03db4c609fc5764e4bd76148f6301b162a24e88cb06cf1fa0666a0e",
+            "media_type": "application/xml"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 784,
+        "height": 24,
+        "components": 1,
+        "dtype": "uint16",
+        "sample_bits": 13,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "tile",
+          "width": 512,
+          "height": 16
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": [
+          0,
+          0,
+          784,
+          24
+        ],
+        "metadata": {
+          "authority": "none",
+          "transform": null,
+          "epsg": null,
+          "pixel_interpretation": null,
+          "nodata": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "layout": "row-major",
+          "sample_byte_order": "little-endian"
+        },
+        "pixels": {
+          "path": "l1b_B12.u16",
+          "sha256": "3a15b9c559c3ad5fe93337a3aaf15f6cf0312159a8f2876bbff603702d88f2c2",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "jpeg2000.sentinel2-safe-l1b-B10-12bit",
+      "artifact": {
+        "path": "l1b_B10_12bit.jp2",
+        "sha256": "22b3f71e75ef31db84f8b3ec76c1be17a63e8b836d1f923475bcb0bc765edab2",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "sentinel2-safe-deterministic-u16",
+        "file": {
+          "path": "l1b_B10_12bit.u16",
+          "sha256": "7be5f1431cefdcf66b3d0aecd58f309c717be3d9fcebbcf68adaad52c654b098",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_sentinel2_safe_fixtures.py",
+          "revision": "working-tree-2026-09-28",
+          "retrieved_on": "2026-09-28",
+          "description": "Deterministic UInt16 C1 ramp; no random input."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Licensed under the Apache License, Version 2.0."
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "sentinel2-safe-gdal-jp2-v1",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "command": [
+          "python3",
+          "scripts/generate_sentinel2_safe_fixtures.py"
+        ],
+        "options": {
+          "codec": "JP2",
+          "reversible": true,
+          "quality": 100,
+          "resolutions": 3,
+          "ycc": false,
+          "geojp2": false,
+          "gmljp2": false,
+          "creation_options": [
+            "CODEC=JP2",
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "NBITS=12",
+            "BLOCKXSIZE=512",
+            "BLOCKYSIZE=16",
+            "@BLOCKSIZE_STRICT=YES",
+            "CODEBLOCK_WIDTH=16",
+            "CODEBLOCK_HEIGHT=16"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_sentinel2_safe_fixtures.py",
+            "sha256": "f5af1c01be41ce704c8dfd94cc966acbed72973d6f6b4f756035a96ecc9f9b7a",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "l1b_B10_12bit.discard1.u16",
+            "sha256": "5b0abb6e4d02246ab03ceb3be03c303a78af82510c481ec2134fc389f79d890d",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "l1b_B10_12bit.discard2.u16",
+            "sha256": "04a6ec7a59d50e8f08e9569b9671940ebd96152442e37d93d3be1ae06e2deb79",
+            "media_type": "application/octet-stream"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 261,
+        "height": 8,
+        "components": 1,
+        "dtype": "uint16",
+        "sample_bits": 12,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "tile",
+          "width": 512,
+          "height": 16
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": [
+          0,
+          0,
+          261,
+          8
+        ],
+        "metadata": {
+          "authority": "none",
+          "transform": null,
+          "epsg": null,
+          "pixel_interpretation": null,
+          "nodata": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "layout": "row-major",
+          "sample_byte_order": "little-endian"
+        },
+        "pixels": {
+          "path": "l1b_B10_12bit.u16",
+          "sha256": "7be5f1431cefdcf66b3d0aecd58f309c717be3d9fcebbcf68adaad52c654b098",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "jpeg2000.sentinel2-safe-l1b-B10-16bit",
+      "artifact": {
+        "path": "l1b_B10_16bit.jp2",
+        "sha256": "d9cb5f8add92859595f299529c4124dad549055c9aec529210d2a574943ad08d",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "sentinel2-safe-deterministic-u16",
+        "file": {
+          "path": "l1b_B10_16bit.u16",
+          "sha256": "1cb351a7867e009bc0b1033c0fd1436bd205f52d6d8fa06f22b58b73094aa365",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_sentinel2_safe_fixtures.py",
+          "revision": "working-tree-2026-09-28",
+          "retrieved_on": "2026-09-28",
+          "description": "Deterministic UInt16 C1 ramp; no random input."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Licensed under the Apache License, Version 2.0."
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "sentinel2-safe-gdal-jp2-v1",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "command": [
+          "python3",
+          "scripts/generate_sentinel2_safe_fixtures.py"
+        ],
+        "options": {
+          "codec": "JP2",
+          "reversible": true,
+          "quality": 100,
+          "resolutions": 3,
+          "ycc": false,
+          "geojp2": false,
+          "gmljp2": false,
+          "creation_options": [
+            "CODEC=JP2",
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "NBITS=16",
+            "BLOCKXSIZE=512",
+            "BLOCKYSIZE=16",
+            "@BLOCKSIZE_STRICT=YES",
+            "CODEBLOCK_WIDTH=16",
+            "CODEBLOCK_HEIGHT=16"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_sentinel2_safe_fixtures.py",
+            "sha256": "f5af1c01be41ce704c8dfd94cc966acbed72973d6f6b4f756035a96ecc9f9b7a",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "l1b_B10_16bit.discard1.u16",
+            "sha256": "aaa2d7cf9e796c28c8660a6f7726d0879c8263c024a87693444294064e545027",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "l1b_B10_16bit.discard2.u16",
+            "sha256": "dd9ba5101e15f83d2943d7995e26a156f83e9eb634bd1e8a851f65ee7aaa523a",
+            "media_type": "application/octet-stream"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 261,
+        "height": 8,
+        "components": 1,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "tile",
+          "width": 512,
+          "height": 16
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": [
+          0,
+          0,
+          261,
+          8
+        ],
+        "metadata": {
+          "authority": "none",
+          "transform": null,
+          "epsg": null,
+          "pixel_interpretation": null,
+          "nodata": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "layout": "row-major",
+          "sample_byte_order": "little-endian"
+        },
+        "pixels": {
+          "path": "l1b_B10_16bit.u16",
+          "sha256": "1cb351a7867e009bc0b1033c0fd1436bd205f52d6d8fa06f22b58b73094aa365",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    }
+  ]
+}

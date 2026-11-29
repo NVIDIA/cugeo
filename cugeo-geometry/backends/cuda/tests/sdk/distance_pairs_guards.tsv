@@ -1,0 +1,16 @@
+distance-every-point	distance	4326	MULTIPOINT(EMPTY,EMPTY)	4326	POINT(0 3)	-	NULL	-	-
+distance-every-line-right	distance	4326	POINT(0 3)	4326	MULTILINESTRING(EMPTY,EMPTY)	-	NULL	-	-
+dwithin-every-zero	dwithin	4326	MULTIPOINT(EMPTY,EMPTY)	4326	POINT(0 3)	0x0.0p+0	f	-	-
+dwithin-every-nan	dwithin	4326	MULTILINESTRING(EMPTY,EMPTY)	4326	POINT(0 3)	nan	f	-	-
+dwithin-every-infinity	dwithin	4326	POINT(0 3)	4326	MULTIPOINT(EMPTY,EMPTY)	inf	f	-	-
+dwithin-every-null-radius	dwithin	4326	MULTIPOINT(EMPTY,EMPTY)	4326	POINT(0 3)	NULL	NULL	-	-
+dwithin-null-left-negative	dwithin	4326	NULL	4326	MULTILINESTRING(EMPTY,EMPTY)	-0x1.0000000000000p+0	NULL	-	-
+dwithin-null-right-mixed-srid	dwithin	4326	MULTIPOINT(EMPTY,EMPTY)	3857	NULL	0x1.0000000000000p+0	NULL	-	-
+dwithin-null-radius-mixed-srid	dwithin	4326	MULTIPOINT(EMPTY,EMPTY)	3857	POINT(0 3)	NULL	NULL	-	-
+distance-null-left-mixed-srid	distance	4326	NULL	3857	MULTILINESTRING(EMPTY,EMPTY)	-	NULL	-	-
+dwithin-every-negative	dwithin	4326	MULTIPOINT(EMPTY,EMPTY)	4326	POINT(0 3)	-0x1.0000000000000p+0	error	radius	Tolerance cannot be less than zero\n
+dwithin-every-negative-mixed-srid	dwithin	4326	MULTILINESTRING(EMPTY,EMPTY)	3857	POINT(0 3)	-0x1.0000000000000p+0	error	radius	Tolerance cannot be less than zero\n
+dwithin-every-mixed-srid	dwithin	4326	MULTIPOINT(EMPTY,EMPTY)	3857	POINT(0 3)	0x1.0000000000000p+0	error	srid	LWGEOM_dwithin: Operation on mixed SRID geometries (MultiPoint, 4326) != (Point, 3857)
+distance-every-mixed-srid	distance	4326	MULTILINESTRING(EMPTY,EMPTY)	3857	POINT(0 3)	-	error	srid	ST_Distance: Operation on mixed SRID geometries (MultiLineString, 4326) != (Point, 3857)
+dwithin-last-negative	dwithin	4326	MULTIPOINT((1 1),(4 0),EMPTY)	4326	POINT(0 3)	-0x1.0000000000000p+0	error	radius	Tolerance cannot be less than zero\n
+dwithin-middle-mixed-srid	dwithin	4326	MULTILINESTRING((0 0,1 0),EMPTY,(5 5,6 7))	3857	POLYGON((2 -1,6 -1,6 2,2 2,2 -1))	0x1.0000000000000p+0	error	srid	LWGEOM_dwithin: Operation on mixed SRID geometries (MultiLineString, 4326) != (Polygon, 3857)

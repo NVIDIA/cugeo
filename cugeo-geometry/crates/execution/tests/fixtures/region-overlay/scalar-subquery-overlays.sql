@@ -1,0 +1,1 @@
+SELECT a.id, (SELECT ST_Intersection(ST_GeomFromWKB(n.g), ST_GeomFromWKB(n.g)) FROM ra n WHERE n.id = 8) AS n, (SELECT ST_Difference(ST_GeomFromWKB(p.g), ST_GeomFromText('POLYGON((1 1, 9 1, 9 2.5, 1 2.5, 1 1))')) FROM ra p WHERE p.id = 1) AS p FROM ra a ORDER BY a.id

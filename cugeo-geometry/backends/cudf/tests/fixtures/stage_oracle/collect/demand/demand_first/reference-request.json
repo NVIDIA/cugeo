@@ -1,0 +1,26 @@
+{
+  "reference_pin": {
+    "schema_version": 1,
+    "image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+    "image_tag": "postgis/postgis:18-3.6 (Debian 13 trixie, PGDG packages)",
+    "data_mount": "/var/lib/postgresql",
+    "postgresql": "18.6",
+    "postgis": "3.6.4 94d984b",
+    "geos": "3.14.1-CAPI-1.20.5",
+    "proj": "9.8.1",
+    "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\" TOPOLOGY",
+    "gpu": "NVIDIA RTX 6000 Ada Generation",
+    "compute_capability": "8.9",
+    "gpu_memory_mib": 49140,
+    "driver": "580.126.16",
+    "cuda_compiler": "13.1.115",
+    "host_compiler": "GNU 13.3.0",
+    "cpu_baseline": "Pinned PostGIS ST_Intersects with PostgreSQL grouped COUNT(*)",
+    "status": "Numerical feasibility reference only; integrated performance gates are pending."
+  },
+  "queries": {
+    "demand_first_and": "WITH src(grp,g) AS (\n VALUES ('good',ST_GeomFromText('POINT(0 0)')),\n        ('good',ST_GeomFromText('POINT(4 0)')),\n        ('good',ST_GeomFromText('POINT(0 3)')),\n        ('bad',ST_GeomFromText('POINT(0 0)')),\n        ('bad',ST_GeomFromText('POINT Z (1 1 2)'))\n) , counts AS MATERIALIZED (\n    SELECT grp,COUNT(*) AS n FROM src GROUP BY grp\n), demanded AS MATERIALIZED (\n    SELECT grp,ST_Area(ST_ConvexHull(ST_Collect(g))) AS area\n    FROM src WHERE grp IN (SELECT grp FROM counts WHERE n>2) GROUP BY grp\n)\nSELECT grp,area FROM demanded WHERE area>1 ORDER BY grp",
+    "demand_first_or": "WITH src(grp,g) AS (\n VALUES ('good',ST_GeomFromText('POINT(0 0)')),\n        ('good',ST_GeomFromText('POINT(4 0)')),\n        ('good',ST_GeomFromText('POINT(0 3)')),\n        ('bad',ST_GeomFromText('POINT(0 0)')),\n        ('bad',ST_GeomFromText('POINT Z (1 1 2)'))\n) , counts AS MATERIALIZED (\n    SELECT grp,COUNT(*) AS n FROM src GROUP BY grp\n), demanded AS MATERIALIZED (\n    SELECT grp,ST_Area(ST_ConvexHull(ST_Collect(g))) AS area\n    FROM src WHERE grp IN (SELECT grp FROM counts WHERE n>2) GROUP BY grp\n)\nSELECT counts.grp,n FROM counts LEFT JOIN demanded USING(grp) WHERE n<3 OR area>1 ORDER BY counts.grp",
+    "demand_first_case": "WITH src(grp,g) AS (\n VALUES ('good',ST_GeomFromText('POINT(0 0)')),\n        ('good',ST_GeomFromText('POINT(4 0)')),\n        ('good',ST_GeomFromText('POINT(0 3)')),\n        ('bad',ST_GeomFromText('POINT(0 0)')),\n        ('bad',ST_GeomFromText('POINT Z (1 1 2)'))\n) , counts AS MATERIALIZED (\n    SELECT grp,COUNT(*) AS n FROM src GROUP BY grp\n), demanded AS MATERIALIZED (\n    SELECT grp,ST_Area(ST_ConvexHull(ST_Collect(g))) AS area\n    FROM src WHERE grp IN (SELECT grp FROM counts WHERE n>2) GROUP BY grp\n)\nSELECT counts.grp,area FROM counts LEFT JOIN demanded USING(grp) ORDER BY counts.grp"
+  }
+}

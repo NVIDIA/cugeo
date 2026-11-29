@@ -1,0 +1,29 @@
+diff --git a/CMake/Findre2.cmake b/CMake/Findre2.cmake
+index ff8b484..98f0ec4 100644
+--- a/CMake/Findre2.cmake
++++ b/CMake/Findre2.cmake
+@@ -51,3 +51,3 @@ if(RE2_FOUND)
+   if(RE2_LDFLAGS)
+-    set_property(TARGET re2::re2 PROPERTY INTERFACE_LINK_LIBRARIES "${RE2_LDFLAGS}")
++    set_property(TARGET re2::re2 PROPERTY INTERFACE_LINK_LIBRARIES "${RE2_LINK_LIBRARIES}")
+   endif()
+diff --git a/velox/common/process/CMakeLists.txt b/velox/common/process/CMakeLists.txt
+index 2c4dc58..a74f19d 100644
+--- a/velox/common/process/CMakeLists.txt
++++ b/velox/common/process/CMakeLists.txt
+@@ -33,3 +33,3 @@ velox_link_libraries(
+   PUBLIC velox_file velox_flag_definitions Folly::folly
+-  PRIVATE fmt::fmt gflags::gflags
++  PRIVATE fmt::fmt gflags::gflags xsimd
+ )
+diff --git a/velox/exec/CMakeLists.txt b/velox/exec/CMakeLists.txt
+index 9a9901a..593e282 100644
+--- a/velox/exec/CMakeLists.txt
++++ b/velox/exec/CMakeLists.txt
+@@ -292,3 +292,5 @@ endif()
+ add_subdirectory(prefixsort)
+-add_subdirectory(rpc)
++if(VELOX_NEEDS_FBTHRIFT)
++  add_subdirectory(rpc)
++endif()
+ add_subdirectory(trace)

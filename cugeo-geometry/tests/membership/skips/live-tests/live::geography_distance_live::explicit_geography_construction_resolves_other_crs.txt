@@ -1,0 +1,1 @@
+skips for a missing CUGEO_PROJ_LIBRARY: the gate's cugeo-geometry-cudf build links no cugeo-proj, which resolves a geography CRS other than SRID 0 and 4326; the frozen SRID 4269 cast bytes, the mixed-SRID ST_Distance status and the SRID 3857 geography cast error (22023) are then unchecked

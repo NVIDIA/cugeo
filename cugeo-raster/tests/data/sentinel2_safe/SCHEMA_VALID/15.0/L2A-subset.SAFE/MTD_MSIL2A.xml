@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+SPDX-License-Identifier: Apache-2.0
+-->
+
+<n1:Level-2A_User_Product xmlns:n1="https://psd-15.sentinel2.eo.esa.int/PSD/User_Product_Level-2A.xsd">
+  <n1:General_Info>
+    <Product_Info>
+      <PRODUCT_START_TIME>2020-01-02T03:04:05.000Z</PRODUCT_START_TIME>
+      <PRODUCT_STOP_TIME>2020-01-02T03:04:05.000Z</PRODUCT_STOP_TIME>
+      <PRODUCT_URI>S2A_MSIL2A_20200102T030405_N0511_R001_T19TCJ_20200102T030405.SAFE</PRODUCT_URI>
+      <PROCESSING_LEVEL>Level-2A</PROCESSING_LEVEL>
+      <PRODUCT_TYPE>S2MSI2A</PRODUCT_TYPE>
+      <PROCESSING_BASELINE>05.11</PROCESSING_BASELINE>
+      <PRODUCT_DOI>10.0000/synthetic</PRODUCT_DOI>
+      <GENERATION_TIME>2020-01-02T03:04:05.000Z</GENERATION_TIME>
+      <PREVIEW_IMAGE_URL>https://example.invalid/preview</PREVIEW_IMAGE_URL>
+      <PREVIEW_GEO_INFO>Not applicable</PREVIEW_GEO_INFO>
+      <Datatake datatakeIdentifier="GS2A_20200102T030405_000001_N05.11">
+        <SPACECRAFT_NAME>Sentinel-2A</SPACECRAFT_NAME>
+        <DATATAKE_TYPE>INS-NOBS</DATATAKE_TYPE>
+        <DATATAKE_SENSING_START>2020-01-02T03:04:05.000Z</DATATAKE_SENSING_START>
+        <SENSING_ORBIT_NUMBER>1</SENSING_ORBIT_NUMBER>
+        <SENSING_ORBIT_DIRECTION>DESCENDING</SENSING_ORBIT_DIRECTION>
+      </Datatake>
+      <Query_Options completeSingleTile="true">
+        <PRODUCT_FORMAT>SAFE_COMPACT</PRODUCT_FORMAT>
+      </Query_Options>
+      <Product_Organisation>
+        <Granule_List>
+          <Granule granuleIdentifier="S2A_OPER_MSI_L2A_TL_TEST_20200102T030405_A000001_T19TCJ_N05.11" imageFormat="JPEG2000">
+            <IMAGE_FILE>GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R10m/T19TCJ_20200102T030405_B02_10m</IMAGE_FILE>
+            <IMAGE_FILE>GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B05_20m</IMAGE_FILE>
+            <IMAGE_FILE>GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_B01_60m</IMAGE_FILE>
+            <IMAGE_FILE>GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B02_20m</IMAGE_FILE>
+            <IMAGE_FILE>GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_B02_60m</IMAGE_FILE>
+          </Granule>
+        </Granule_List>
+      </Product_Organisation>
+    </Product_Info>
+    <Product_Image_Characteristics>
+      <Special_Values>
+        <SPECIAL_VALUE_TEXT>NODATA</SPECIAL_VALUE_TEXT>
+        <SPECIAL_VALUE_INDEX>0</SPECIAL_VALUE_INDEX>
+      </Special_Values>
+      <Special_Values>
+        <SPECIAL_VALUE_TEXT>SATURATED</SPECIAL_VALUE_TEXT>
+        <SPECIAL_VALUE_INDEX>65535</SPECIAL_VALUE_INDEX>
+      </Special_Values>
+      <Image_Display_Order>
+        <RED_CHANNEL>3</RED_CHANNEL>
+        <GREEN_CHANNEL>2</GREEN_CHANNEL>
+        <BLUE_CHANNEL>1</BLUE_CHANNEL>
+      </Image_Display_Order>
+      <QUANTIFICATION_VALUES_LIST>
+        <BOA_QUANTIFICATION_VALUE unit="none">10000</BOA_QUANTIFICATION_VALUE>
+        <AOT_QUANTIFICATION_VALUE unit="none">1000</AOT_QUANTIFICATION_VALUE>
+        <WVP_QUANTIFICATION_VALUE unit="cm">1000</WVP_QUANTIFICATION_VALUE>
+      </QUANTIFICATION_VALUES_LIST>
+      <BOA_ADD_OFFSET_VALUES_LIST>
+        <BOA_ADD_OFFSET band_id="0">-1000</BOA_ADD_OFFSET>
+        <BOA_ADD_OFFSET band_id="1">-1000</BOA_ADD_OFFSET>
+        <BOA_ADD_OFFSET band_id="2">-1000</BOA_ADD_OFFSET>
+        <BOA_ADD_OFFSET band_id="3">-1000</BOA_ADD_OFFSET>
+        <BOA_ADD_OFFSET band_id="4">-1000</BOA_ADD_OFFSET>
+        <BOA_ADD_OFFSET band_id="5">-1000</BOA_ADD_OFFSET>
+        <BOA_ADD_OFFSET band_id="6">-1000</BOA_ADD_OFFSET>
+        <BOA_ADD_OFFSET band_id="7">-1000</BOA_ADD_OFFSET>
+        <BOA_ADD_OFFSET band_id="8">-1000</BOA_ADD_OFFSET>
+        <BOA_ADD_OFFSET band_id="9">-1000</BOA_ADD_OFFSET>
+        <BOA_ADD_OFFSET band_id="10">-1000</BOA_ADD_OFFSET>
+        <BOA_ADD_OFFSET band_id="11">-1000</BOA_ADD_OFFSET>
+        <BOA_ADD_OFFSET band_id="12">-1000</BOA_ADD_OFFSET>
+      </BOA_ADD_OFFSET_VALUES_LIST>
+      <Reflectance_Conversion>
+        <U>1</U>
+        <Solar_Irradiance_List>
+          <SOLAR_IRRADIANCE bandId="1" unit="W/m²/µm">1000</SOLAR_IRRADIANCE>
+        </Solar_Irradiance_List>
+      </Reflectance_Conversion>
+      <Spectral_Information_List>
+        <Spectral_Information physicalBand="B2" bandId="1">
+          <RESOLUTION>10</RESOLUTION>
+          <Wavelength>
+            <MIN unit="nm">510</MIN>
+            <MAX unit="nm">530</MAX>
+            <CENTRAL unit="nm">520</CENTRAL>
+          </Wavelength>
+          <Spectral_Response>
+            <STEP unit="nm">10</STEP>
+            <VALUES>0 1 0</VALUES>
+          </Spectral_Response>
+        </Spectral_Information>
+      </Spectral_Information_List>
+      <PHYSICAL_GAINS bandId="1">1</PHYSICAL_GAINS>
+      <Scene_Classification_List>
+        <Scene_Classification_ID>
+          <SCENE_CLASSIFICATION_TEXT>SC_NODATA</SCENE_CLASSIFICATION_TEXT>
+          <SCENE_CLASSIFICATION_INDEX>0</SCENE_CLASSIFICATION_INDEX>
+        </Scene_Classification_ID>
+        <Scene_Classification_ID>
+          <SCENE_CLASSIFICATION_TEXT>SC_SATURATED_DEFECTIVE</SCENE_CLASSIFICATION_TEXT>
+          <SCENE_CLASSIFICATION_INDEX>1</SCENE_CLASSIFICATION_INDEX>
+        </Scene_Classification_ID>
+        <Scene_Classification_ID>
+          <SCENE_CLASSIFICATION_TEXT>SC_CAST_SHADOW</SCENE_CLASSIFICATION_TEXT>
+          <SCENE_CLASSIFICATION_INDEX>2</SCENE_CLASSIFICATION_INDEX>
+        </Scene_Classification_ID>
+        <Scene_Classification_ID>
+          <SCENE_CLASSIFICATION_TEXT>SC_CLOUD_SHADOW</SCENE_CLASSIFICATION_TEXT>
+          <SCENE_CLASSIFICATION_INDEX>3</SCENE_CLASSIFICATION_INDEX>
+        </Scene_Classification_ID>
+        <Scene_Classification_ID>
+          <SCENE_CLASSIFICATION_TEXT>SC_VEGETATION</SCENE_CLASSIFICATION_TEXT>
+          <SCENE_CLASSIFICATION_INDEX>4</SCENE_CLASSIFICATION_INDEX>
+        </Scene_Classification_ID>
+        <Scene_Classification_ID>
+          <SCENE_CLASSIFICATION_TEXT>SC_NOT_VEGETATED</SCENE_CLASSIFICATION_TEXT>
+          <SCENE_CLASSIFICATION_INDEX>5</SCENE_CLASSIFICATION_INDEX>
+        </Scene_Classification_ID>
+        <Scene_Classification_ID>
+          <SCENE_CLASSIFICATION_TEXT>SC_WATER</SCENE_CLASSIFICATION_TEXT>
+          <SCENE_CLASSIFICATION_INDEX>6</SCENE_CLASSIFICATION_INDEX>
+        </Scene_Classification_ID>
+        <Scene_Classification_ID>
+          <SCENE_CLASSIFICATION_TEXT>SC_UNCLASSIFIED</SCENE_CLASSIFICATION_TEXT>
+          <SCENE_CLASSIFICATION_INDEX>7</SCENE_CLASSIFICATION_INDEX>
+        </Scene_Classification_ID>
+        <Scene_Classification_ID>
+          <SCENE_CLASSIFICATION_TEXT>SC_CLOUD_MEDIUM_PROBA</SCENE_CLASSIFICATION_TEXT>
+          <SCENE_CLASSIFICATION_INDEX>8</SCENE_CLASSIFICATION_INDEX>
+        </Scene_Classification_ID>
+        <Scene_Classification_ID>
+          <SCENE_CLASSIFICATION_TEXT>SC_CLOUD_HIGH_PROBA</SCENE_CLASSIFICATION_TEXT>
+          <SCENE_CLASSIFICATION_INDEX>9</SCENE_CLASSIFICATION_INDEX>
+        </Scene_Classification_ID>
+        <Scene_Classification_ID>
+          <SCENE_CLASSIFICATION_TEXT>SC_THIN_CIRRUS</SCENE_CLASSIFICATION_TEXT>
+          <SCENE_CLASSIFICATION_INDEX>10</SCENE_CLASSIFICATION_INDEX>
+        </Scene_Classification_ID>
+        <Scene_Classification_ID>
+          <SCENE_CLASSIFICATION_TEXT>SC_SNOW_ICE</SCENE_CLASSIFICATION_TEXT>
+          <SCENE_CLASSIFICATION_INDEX>11</SCENE_CLASSIFICATION_INDEX>
+        </Scene_Classification_ID>
+      </Scene_Classification_List>
+    </Product_Image_Characteristics>
+  </n1:General_Info>
+  <n1:Geometric_Info>
+    <Product_Footprint>
+      <Product_Footprint>
+        <Global_Footprint>
+          <EXT_POS_LIST>42 -71 42 -70 41 -70 41 -71 42 -71</EXT_POS_LIST>
+        </Global_Footprint>
+      </Product_Footprint>
+      <RASTER_CS_TYPE>POINT</RASTER_CS_TYPE>
+      <PIXEL_ORIGIN>1</PIXEL_ORIGIN>
+    </Product_Footprint>
+    <Coordinate_Reference_System>
+      <GEO_TABLES version="1.0">EPSG</GEO_TABLES>
+      <HORIZONTAL_CS_TYPE>PROJECTED</HORIZONTAL_CS_TYPE>
+    </Coordinate_Reference_System>
+  </n1:Geometric_Info>
+  <n1:Auxiliary_Data_Info>
+    <GIPP_List>
+      <GIPP_FILENAME type="GIP_TILPAR">S2A_OPER_GIP_TILPAR_TEST_20200102T030405_V20200102T030405_21000101T000000_B00</GIPP_FILENAME>
+    </GIPP_List>
+    <PRODUCTION_DEM_TYPE>None</PRODUCTION_DEM_TYPE>
+    <IERS_BULLETIN_FILENAME>None</IERS_BULLETIN_FILENAME>
+    <GRI_List />
+    <LUT_List>
+      <LUT_FILENAME>synthetic</LUT_FILENAME>
+    </LUT_List>
+    <SNOW_CLIMATOLOGY_MAP>None</SNOW_CLIMATOLOGY_MAP>
+    <ESACCI_WaterBodies_Map>None</ESACCI_WaterBodies_Map>
+    <ESACCI_LandCover_Map>None</ESACCI_LandCover_Map>
+    <ESACCI_SnowCondition_Map_Dir>None</ESACCI_SnowCondition_Map_Dir>
+  </n1:Auxiliary_Data_Info>
+  <n1:Quality_Indicators_Info>
+    <Cloud_Coverage_Assessment>0</Cloud_Coverage_Assessment>
+    <Technical_Quality_Assessment>
+      <DEGRADED_ANC_DATA_PERCENTAGE>0</DEGRADED_ANC_DATA_PERCENTAGE>
+      <DEGRADED_MSI_DATA_PERCENTAGE>0</DEGRADED_MSI_DATA_PERCENTAGE>
+    </Technical_Quality_Assessment>
+    <Quality_Control_Checks>
+      <Quality_Inspections />
+      <Failed_Inspections />
+    </Quality_Control_Checks>
+    <Image_Content_QI>
+      <CLOUDY_PIXEL_OVER_LAND_PERCENTAGE>0</CLOUDY_PIXEL_OVER_LAND_PERCENTAGE>
+      <NODATA_PIXEL_PERCENTAGE>0</NODATA_PIXEL_PERCENTAGE>
+      <SATURATED_DEFECTIVE_PIXEL_PERCENTAGE>0</SATURATED_DEFECTIVE_PIXEL_PERCENTAGE>
+      <CAST_SHADOW_PERCENTAGE>0</CAST_SHADOW_PERCENTAGE>
+      <CLOUD_SHADOW_PERCENTAGE>0</CLOUD_SHADOW_PERCENTAGE>
+      <VEGETATION_PERCENTAGE>0</VEGETATION_PERCENTAGE>
+      <NOT_VEGETATED_PERCENTAGE>0</NOT_VEGETATED_PERCENTAGE>
+      <WATER_PERCENTAGE>0</WATER_PERCENTAGE>
+      <UNCLASSIFIED_PERCENTAGE>0</UNCLASSIFIED_PERCENTAGE>
+      <MEDIUM_PROBA_CLOUDS_PERCENTAGE>0</MEDIUM_PROBA_CLOUDS_PERCENTAGE>
+      <HIGH_PROBA_CLOUDS_PERCENTAGE>0</HIGH_PROBA_CLOUDS_PERCENTAGE>
+      <THIN_CIRRUS_PERCENTAGE>0</THIN_CIRRUS_PERCENTAGE>
+      <SNOW_ICE_PERCENTAGE>0</SNOW_ICE_PERCENTAGE>
+      <RADIATIVE_TRANSFER_ACCURACY>0</RADIATIVE_TRANSFER_ACCURACY>
+      <WATER_VAPOUR_RETRIEVAL_ACCURACY>0</WATER_VAPOUR_RETRIEVAL_ACCURACY>
+      <AOT_RETRIEVAL_ACCURACY>0</AOT_RETRIEVAL_ACCURACY>
+      <AOT_RETRIEVAL_METHOD>DEFAULT</AOT_RETRIEVAL_METHOD>
+      <GRANULE_MEAN_AOT>0</GRANULE_MEAN_AOT>
+      <GRANULE_MEAN_WV>0</GRANULE_MEAN_WV>
+      <OZONE_SOURCE>CONFIG</OZONE_SOURCE>
+      <OZONE_VALUE>0</OZONE_VALUE>
+    </Image_Content_QI>
+  </n1:Quality_Indicators_Info>
+</n1:Level-2A_User_Product>

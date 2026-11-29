@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+# Every environment variable a cugeo-geometry-cases test reads is listed in
+# cugeo_geometry_cases::SWITCHES, which the merge gate's refusal guard reads.
+disallowed-methods = [
+  { path = "std::env::var", reason = "read through cugeo_geometry_cases::switch, whose SWITCHES lists the name" },
+  { path = "std::env::var_os", reason = "read through cugeo_geometry_cases::switch, whose SWITCHES lists the name" },
+  { path = "std::env::vars", reason = "read through cugeo_geometry_cases::switch, whose SWITCHES lists the name" },
+  { path = "std::env::vars_os", reason = "read through cugeo_geometry_cases::switch, whose SWITCHES lists the name" },
+]
+disallowed-macros = [
+  { path = "std::env", reason = "use cugeo_geometry_cases::MANIFEST_DIR; run-time reads go through cugeo_geometry_cases::switch" },
+  { path = "std::option_env", reason = "run-time reads go through cugeo_geometry_cases::switch" },
+]

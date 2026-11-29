@@ -1,0 +1,2331 @@
+{
+  "$schema": "https://curaster.local/schemas/fixture-oracle-manifest-v1.json",
+  "manifest_type": "curaster-fixture-oracle-manifest",
+  "schema_version": 1,
+  "fixtures": [
+    {
+      "id": "u1-c1",
+      "artifact": {
+        "path": "u1-c1.jp2",
+        "sha256": "d4a037ca8c0ee82b79088273df955c0f09a92f556e8f0b82abb248a61961333d",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "synthetic-u1-c1",
+        "file": {
+          "path": "u1-c1.source.bip",
+          "sha256": "59762f59af7647c3dac899008c6285c719d50d0ab825cfe59b96197c0ad23e59",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cuGeo repository",
+          "revision": "09e89b0275182dd402b38ae3e25bc72aedff3ab0e29b729dae6fb20fad518c99",
+          "retrieved_on": "2026-10-29",
+          "description": "Deterministic x/y/component integer samples; synthetic codec evidence."
+        },
+        "license": {
+          "name": "Apache License 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "u1-c1",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_components",
+          "--output",
+          "."
+        ],
+        "options": {
+          "creation_options": [
+            "CODEC=JP2",
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "YCC=NO",
+            "RESOLUTIONS=2",
+            "BLOCKXSIZE=32",
+            "BLOCKYSIZE=32",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "NBITS=1"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "u1-c1.source.bip",
+            "sha256": "59762f59af7647c3dac899008c6285c719d50d0ab825cfe59b96197c0ad23e59",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "generate_jpeg2000_components.py",
+            "sha256": "09e89b0275182dd402b38ae3e25bc72aedff3ab0e29b729dae6fb20fad518c99",
+            "media_type": "text/x-python"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 37,
+        "height": 23,
+        "components": 1,
+        "dtype": "uint8",
+        "sample_bits": 1,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "codestream-tile",
+          "width": 32,
+          "height": 32
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 2,
+        "source_window": null,
+        "metadata": {
+          "authority": "none"
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "layout": "tight-bip",
+          "color_conversion": "none"
+        },
+        "pixels": {
+          "path": "u1-c1.oracle.bip",
+          "sha256": "59762f59af7647c3dac899008c6285c719d50d0ab825cfe59b96197c0ad23e59",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "qualified-candidate",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "u1-c1-raw",
+      "artifact": {
+        "path": "u1-c1-raw.j2k",
+        "sha256": "9d1ae2f5b93dba833fe77681d58e769ea6b2ea727040c9e588599d8ed45440c8",
+        "media_type": "image/j2c"
+      },
+      "source": {
+        "id": "synthetic-u1-c1-raw",
+        "file": {
+          "path": "u1-c1-raw.source.bip",
+          "sha256": "59762f59af7647c3dac899008c6285c719d50d0ab825cfe59b96197c0ad23e59",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cuGeo repository",
+          "revision": "09e89b0275182dd402b38ae3e25bc72aedff3ab0e29b729dae6fb20fad518c99",
+          "retrieved_on": "2026-10-29",
+          "description": "Deterministic x/y/component integer samples; synthetic codec evidence."
+        },
+        "license": {
+          "name": "Apache License 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "u1-c1-raw",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_components",
+          "--output",
+          "."
+        ],
+        "options": {
+          "creation_options": [
+            "CODEC=J2K",
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "YCC=NO",
+            "RESOLUTIONS=2",
+            "BLOCKXSIZE=32",
+            "BLOCKYSIZE=32",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "NBITS=1"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "u1-c1-raw.source.bip",
+            "sha256": "59762f59af7647c3dac899008c6285c719d50d0ab825cfe59b96197c0ad23e59",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "generate_jpeg2000_components.py",
+            "sha256": "09e89b0275182dd402b38ae3e25bc72aedff3ab0e29b729dae6fb20fad518c99",
+            "media_type": "text/x-python"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "j2k",
+        "width": 37,
+        "height": 23,
+        "components": 1,
+        "dtype": "uint8",
+        "sample_bits": 1,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "codestream-tile",
+          "width": 32,
+          "height": 32
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 2,
+        "source_window": null,
+        "metadata": {
+          "authority": "none"
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "layout": "tight-bip",
+          "color_conversion": "none"
+        },
+        "pixels": {
+          "path": "u1-c1-raw.oracle.bip",
+          "sha256": "59762f59af7647c3dac899008c6285c719d50d0ab825cfe59b96197c0ad23e59",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "qualified-candidate",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "u1-c3",
+      "artifact": {
+        "path": "u1-c3.jp2",
+        "sha256": "dd1cab82d7956f03646824e7f5aeac6119dd9161a4e4763a23d2b7b7d938ec46",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "synthetic-u1-c3",
+        "file": {
+          "path": "u1-c3.source.bip",
+          "sha256": "0e6f47b0185e34de8e62ae8324837016d981871b7cf65643f2e313722ca101ea",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cuGeo repository",
+          "revision": "09e89b0275182dd402b38ae3e25bc72aedff3ab0e29b729dae6fb20fad518c99",
+          "retrieved_on": "2026-10-29",
+          "description": "Deterministic x/y/component integer samples; synthetic codec evidence."
+        },
+        "license": {
+          "name": "Apache License 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "u1-c3",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_components",
+          "--output",
+          "."
+        ],
+        "options": {
+          "creation_options": [
+            "CODEC=JP2",
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "YCC=NO",
+            "RESOLUTIONS=2",
+            "BLOCKXSIZE=32",
+            "BLOCKYSIZE=32",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "NBITS=1"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "u1-c3.source.bip",
+            "sha256": "0e6f47b0185e34de8e62ae8324837016d981871b7cf65643f2e313722ca101ea",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "generate_jpeg2000_components.py",
+            "sha256": "09e89b0275182dd402b38ae3e25bc72aedff3ab0e29b729dae6fb20fad518c99",
+            "media_type": "text/x-python"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 37,
+        "height": 23,
+        "components": 3,
+        "dtype": "uint8",
+        "sample_bits": 1,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "codestream-tile",
+          "width": 32,
+          "height": 32
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 2,
+        "source_window": null,
+        "metadata": {
+          "authority": "none"
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "layout": "tight-bip",
+          "color_conversion": "none"
+        },
+        "pixels": {
+          "path": "u1-c3.oracle.bip",
+          "sha256": "0e6f47b0185e34de8e62ae8324837016d981871b7cf65643f2e313722ca101ea",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "qualified-candidate",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "u1-c3-raw",
+      "artifact": {
+        "path": "u1-c3-raw.j2k",
+        "sha256": "446bd4d84d839985960233edb16dc3546f6a9834b1e121e405c55f4ef547ccbd",
+        "media_type": "image/j2c"
+      },
+      "source": {
+        "id": "synthetic-u1-c3-raw",
+        "file": {
+          "path": "u1-c3-raw.source.bip",
+          "sha256": "0e6f47b0185e34de8e62ae8324837016d981871b7cf65643f2e313722ca101ea",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cuGeo repository",
+          "revision": "09e89b0275182dd402b38ae3e25bc72aedff3ab0e29b729dae6fb20fad518c99",
+          "retrieved_on": "2026-10-29",
+          "description": "Deterministic x/y/component integer samples; synthetic codec evidence."
+        },
+        "license": {
+          "name": "Apache License 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "u1-c3-raw",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_components",
+          "--output",
+          "."
+        ],
+        "options": {
+          "creation_options": [
+            "CODEC=J2K",
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "YCC=NO",
+            "RESOLUTIONS=2",
+            "BLOCKXSIZE=32",
+            "BLOCKYSIZE=32",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "NBITS=1"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "u1-c3-raw.source.bip",
+            "sha256": "0e6f47b0185e34de8e62ae8324837016d981871b7cf65643f2e313722ca101ea",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "generate_jpeg2000_components.py",
+            "sha256": "09e89b0275182dd402b38ae3e25bc72aedff3ab0e29b729dae6fb20fad518c99",
+            "media_type": "text/x-python"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "j2k",
+        "width": 37,
+        "height": 23,
+        "components": 3,
+        "dtype": "uint8",
+        "sample_bits": 1,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "codestream-tile",
+          "width": 32,
+          "height": 32
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 2,
+        "source_window": null,
+        "metadata": {
+          "authority": "none"
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "layout": "tight-bip",
+          "color_conversion": "none"
+        },
+        "pixels": {
+          "path": "u1-c3-raw.oracle.bip",
+          "sha256": "0e6f47b0185e34de8e62ae8324837016d981871b7cf65643f2e313722ca101ea",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "qualified-candidate",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "u1-c4",
+      "artifact": {
+        "path": "u1-c4.jp2",
+        "sha256": "df2f9bee82fa992b0fe8a416f82b628c64ed87a88e3fe89e79232da3ab8a3558",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "synthetic-u1-c4",
+        "file": {
+          "path": "u1-c4.source.bip",
+          "sha256": "be815b8ada1318dcd1074674e07bf5977edc1b28ed7a271c9ba747c5758ff9c0",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cuGeo repository",
+          "revision": "09e89b0275182dd402b38ae3e25bc72aedff3ab0e29b729dae6fb20fad518c99",
+          "retrieved_on": "2026-10-29",
+          "description": "Deterministic x/y/component integer samples; synthetic codec evidence."
+        },
+        "license": {
+          "name": "Apache License 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "u1-c4",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_components",
+          "--output",
+          "."
+        ],
+        "options": {
+          "creation_options": [
+            "CODEC=JP2",
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "YCC=NO",
+            "RESOLUTIONS=2",
+            "BLOCKXSIZE=32",
+            "BLOCKYSIZE=32",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "NBITS=1"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "u1-c4.source.bip",
+            "sha256": "be815b8ada1318dcd1074674e07bf5977edc1b28ed7a271c9ba747c5758ff9c0",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "generate_jpeg2000_components.py",
+            "sha256": "09e89b0275182dd402b38ae3e25bc72aedff3ab0e29b729dae6fb20fad518c99",
+            "media_type": "text/x-python"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 37,
+        "height": 23,
+        "components": 4,
+        "dtype": "uint8",
+        "sample_bits": 1,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "codestream-tile",
+          "width": 32,
+          "height": 32
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 2,
+        "source_window": null,
+        "metadata": {
+          "authority": "none"
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "layout": "tight-bip",
+          "color_conversion": "none"
+        },
+        "pixels": {
+          "path": "u1-c4.oracle.bip",
+          "sha256": "be815b8ada1318dcd1074674e07bf5977edc1b28ed7a271c9ba747c5758ff9c0",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "qualified-candidate",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "u1-c4-raw",
+      "artifact": {
+        "path": "u1-c4-raw.j2k",
+        "sha256": "c431625fa0c27de9a8fa666a776069a792442b934633fa3adad5acc2421dbf65",
+        "media_type": "image/j2c"
+      },
+      "source": {
+        "id": "synthetic-u1-c4-raw",
+        "file": {
+          "path": "u1-c4-raw.source.bip",
+          "sha256": "be815b8ada1318dcd1074674e07bf5977edc1b28ed7a271c9ba747c5758ff9c0",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cuGeo repository",
+          "revision": "09e89b0275182dd402b38ae3e25bc72aedff3ab0e29b729dae6fb20fad518c99",
+          "retrieved_on": "2026-10-29",
+          "description": "Deterministic x/y/component integer samples; synthetic codec evidence."
+        },
+        "license": {
+          "name": "Apache License 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "u1-c4-raw",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_components",
+          "--output",
+          "."
+        ],
+        "options": {
+          "creation_options": [
+            "CODEC=J2K",
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "YCC=NO",
+            "RESOLUTIONS=2",
+            "BLOCKXSIZE=32",
+            "BLOCKYSIZE=32",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "NBITS=1"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "u1-c4-raw.source.bip",
+            "sha256": "be815b8ada1318dcd1074674e07bf5977edc1b28ed7a271c9ba747c5758ff9c0",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "generate_jpeg2000_components.py",
+            "sha256": "09e89b0275182dd402b38ae3e25bc72aedff3ab0e29b729dae6fb20fad518c99",
+            "media_type": "text/x-python"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "j2k",
+        "width": 37,
+        "height": 23,
+        "components": 4,
+        "dtype": "uint8",
+        "sample_bits": 1,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "codestream-tile",
+          "width": 32,
+          "height": 32
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 2,
+        "source_window": null,
+        "metadata": {
+          "authority": "none"
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "layout": "tight-bip",
+          "color_conversion": "none"
+        },
+        "pixels": {
+          "path": "u1-c4-raw.oracle.bip",
+          "sha256": "be815b8ada1318dcd1074674e07bf5977edc1b28ed7a271c9ba747c5758ff9c0",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "qualified-candidate",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "u1-c9",
+      "artifact": {
+        "path": "u1-c9.jp2",
+        "sha256": "9cc09857ab131dee0896436183f6b30850917c2ec81178c8df0f51d94b5241e8",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "synthetic-u1-c9",
+        "file": {
+          "path": "u1-c9.source.bip",
+          "sha256": "c9bae037e03a2152e21b73eed3dd4d0e5331dec0bc9bd57ddd066faf6bb8d8de",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cuGeo repository",
+          "revision": "09e89b0275182dd402b38ae3e25bc72aedff3ab0e29b729dae6fb20fad518c99",
+          "retrieved_on": "2026-10-29",
+          "description": "Deterministic x/y/component integer samples; synthetic codec evidence."
+        },
+        "license": {
+          "name": "Apache License 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "u1-c9",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_components",
+          "--output",
+          "."
+        ],
+        "options": {
+          "creation_options": [
+            "CODEC=JP2",
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "YCC=NO",
+            "RESOLUTIONS=2",
+            "BLOCKXSIZE=32",
+            "BLOCKYSIZE=32",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "NBITS=1"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "u1-c9.source.bip",
+            "sha256": "c9bae037e03a2152e21b73eed3dd4d0e5331dec0bc9bd57ddd066faf6bb8d8de",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "generate_jpeg2000_components.py",
+            "sha256": "09e89b0275182dd402b38ae3e25bc72aedff3ab0e29b729dae6fb20fad518c99",
+            "media_type": "text/x-python"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 37,
+        "height": 23,
+        "components": 9,
+        "dtype": "uint8",
+        "sample_bits": 1,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "codestream-tile",
+          "width": 32,
+          "height": 32
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 2,
+        "source_window": null,
+        "metadata": {
+          "authority": "none"
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "layout": "tight-bip",
+          "color_conversion": "none"
+        },
+        "pixels": {
+          "path": "u1-c9.oracle.bip",
+          "sha256": "c9bae037e03a2152e21b73eed3dd4d0e5331dec0bc9bd57ddd066faf6bb8d8de",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "qualified-candidate",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "u1-c9-raw",
+      "artifact": {
+        "path": "u1-c9-raw.j2k",
+        "sha256": "36b611c7156ffd4524e97349a9f36f9b5258ac287d67283142a88fdd9de07a40",
+        "media_type": "image/j2c"
+      },
+      "source": {
+        "id": "synthetic-u1-c9-raw",
+        "file": {
+          "path": "u1-c9-raw.source.bip",
+          "sha256": "c9bae037e03a2152e21b73eed3dd4d0e5331dec0bc9bd57ddd066faf6bb8d8de",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cuGeo repository",
+          "revision": "09e89b0275182dd402b38ae3e25bc72aedff3ab0e29b729dae6fb20fad518c99",
+          "retrieved_on": "2026-10-29",
+          "description": "Deterministic x/y/component integer samples; synthetic codec evidence."
+        },
+        "license": {
+          "name": "Apache License 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "u1-c9-raw",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_components",
+          "--output",
+          "."
+        ],
+        "options": {
+          "creation_options": [
+            "CODEC=J2K",
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "YCC=NO",
+            "RESOLUTIONS=2",
+            "BLOCKXSIZE=32",
+            "BLOCKYSIZE=32",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "NBITS=1"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "u1-c9-raw.source.bip",
+            "sha256": "c9bae037e03a2152e21b73eed3dd4d0e5331dec0bc9bd57ddd066faf6bb8d8de",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "generate_jpeg2000_components.py",
+            "sha256": "09e89b0275182dd402b38ae3e25bc72aedff3ab0e29b729dae6fb20fad518c99",
+            "media_type": "text/x-python"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "j2k",
+        "width": 37,
+        "height": 23,
+        "components": 9,
+        "dtype": "uint8",
+        "sample_bits": 1,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "codestream-tile",
+          "width": 32,
+          "height": 32
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 2,
+        "source_window": null,
+        "metadata": {
+          "authority": "none"
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "layout": "tight-bip",
+          "color_conversion": "none"
+        },
+        "pixels": {
+          "path": "u1-c9-raw.oracle.bip",
+          "sha256": "c9bae037e03a2152e21b73eed3dd4d0e5331dec0bc9bd57ddd066faf6bb8d8de",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "qualified-candidate",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "u8-c1",
+      "artifact": {
+        "path": "u8-c1.jp2",
+        "sha256": "3a76f38e9921bd554561174b5bc37018fca08e2e0d50310bcf5e9550aeb1e7d7",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "synthetic-u8-c1",
+        "file": {
+          "path": "u8-c1.source.bip",
+          "sha256": "a1f8813e5f28379d455abd436f038b134bb8af536899ebd0fea40199c9d3ce61",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cuGeo repository",
+          "revision": "09e89b0275182dd402b38ae3e25bc72aedff3ab0e29b729dae6fb20fad518c99",
+          "retrieved_on": "2026-10-29",
+          "description": "Deterministic x/y/component integer samples; synthetic codec evidence."
+        },
+        "license": {
+          "name": "Apache License 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "u8-c1",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_components",
+          "--output",
+          "."
+        ],
+        "options": {
+          "creation_options": [
+            "CODEC=JP2",
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "YCC=NO",
+            "RESOLUTIONS=2",
+            "BLOCKXSIZE=32",
+            "BLOCKYSIZE=32",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "NBITS=8"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "u8-c1.source.bip",
+            "sha256": "a1f8813e5f28379d455abd436f038b134bb8af536899ebd0fea40199c9d3ce61",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "generate_jpeg2000_components.py",
+            "sha256": "09e89b0275182dd402b38ae3e25bc72aedff3ab0e29b729dae6fb20fad518c99",
+            "media_type": "text/x-python"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 37,
+        "height": 23,
+        "components": 1,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "codestream-tile",
+          "width": 32,
+          "height": 32
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 2,
+        "source_window": null,
+        "metadata": {
+          "authority": "none"
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "layout": "tight-bip",
+          "color_conversion": "none"
+        },
+        "pixels": {
+          "path": "u8-c1.oracle.bip",
+          "sha256": "a1f8813e5f28379d455abd436f038b134bb8af536899ebd0fea40199c9d3ce61",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "qualified-candidate",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "u8-c1-raw",
+      "artifact": {
+        "path": "u8-c1-raw.j2k",
+        "sha256": "d5e45474f52c97f83b1d03b0a9b4f3e6e2d17bb396a9b41d0a0723efcc720f5d",
+        "media_type": "image/j2c"
+      },
+      "source": {
+        "id": "synthetic-u8-c1-raw",
+        "file": {
+          "path": "u8-c1-raw.source.bip",
+          "sha256": "a1f8813e5f28379d455abd436f038b134bb8af536899ebd0fea40199c9d3ce61",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cuGeo repository",
+          "revision": "09e89b0275182dd402b38ae3e25bc72aedff3ab0e29b729dae6fb20fad518c99",
+          "retrieved_on": "2026-10-29",
+          "description": "Deterministic x/y/component integer samples; synthetic codec evidence."
+        },
+        "license": {
+          "name": "Apache License 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "u8-c1-raw",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_components",
+          "--output",
+          "."
+        ],
+        "options": {
+          "creation_options": [
+            "CODEC=J2K",
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "YCC=NO",
+            "RESOLUTIONS=2",
+            "BLOCKXSIZE=32",
+            "BLOCKYSIZE=32",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "NBITS=8"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "u8-c1-raw.source.bip",
+            "sha256": "a1f8813e5f28379d455abd436f038b134bb8af536899ebd0fea40199c9d3ce61",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "generate_jpeg2000_components.py",
+            "sha256": "09e89b0275182dd402b38ae3e25bc72aedff3ab0e29b729dae6fb20fad518c99",
+            "media_type": "text/x-python"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "j2k",
+        "width": 37,
+        "height": 23,
+        "components": 1,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "codestream-tile",
+          "width": 32,
+          "height": 32
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 2,
+        "source_window": null,
+        "metadata": {
+          "authority": "none"
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "layout": "tight-bip",
+          "color_conversion": "none"
+        },
+        "pixels": {
+          "path": "u8-c1-raw.oracle.bip",
+          "sha256": "a1f8813e5f28379d455abd436f038b134bb8af536899ebd0fea40199c9d3ce61",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "qualified-candidate",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "u8-c3",
+      "artifact": {
+        "path": "u8-c3.jp2",
+        "sha256": "8d4b137a18d7b3505a7bad2bc9d1088bc5f328e460ecac338d7353d0ba1238a9",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "synthetic-u8-c3",
+        "file": {
+          "path": "u8-c3.source.bip",
+          "sha256": "e8c27149daf8a8e838efded5901b3f16151bb78faaa4a5ad092fe8a9a54fc89c",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cuGeo repository",
+          "revision": "09e89b0275182dd402b38ae3e25bc72aedff3ab0e29b729dae6fb20fad518c99",
+          "retrieved_on": "2026-10-29",
+          "description": "Deterministic x/y/component integer samples; synthetic codec evidence."
+        },
+        "license": {
+          "name": "Apache License 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "u8-c3",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_components",
+          "--output",
+          "."
+        ],
+        "options": {
+          "creation_options": [
+            "CODEC=JP2",
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "YCC=NO",
+            "RESOLUTIONS=2",
+            "BLOCKXSIZE=32",
+            "BLOCKYSIZE=32",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "NBITS=8"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "u8-c3.source.bip",
+            "sha256": "e8c27149daf8a8e838efded5901b3f16151bb78faaa4a5ad092fe8a9a54fc89c",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "generate_jpeg2000_components.py",
+            "sha256": "09e89b0275182dd402b38ae3e25bc72aedff3ab0e29b729dae6fb20fad518c99",
+            "media_type": "text/x-python"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 37,
+        "height": 23,
+        "components": 3,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "codestream-tile",
+          "width": 32,
+          "height": 32
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 2,
+        "source_window": null,
+        "metadata": {
+          "authority": "none"
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "layout": "tight-bip",
+          "color_conversion": "none"
+        },
+        "pixels": {
+          "path": "u8-c3.oracle.bip",
+          "sha256": "e8c27149daf8a8e838efded5901b3f16151bb78faaa4a5ad092fe8a9a54fc89c",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "qualified-candidate",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "u8-c3-raw",
+      "artifact": {
+        "path": "u8-c3-raw.j2k",
+        "sha256": "0af443b59118d15c048aa612ec17ab986e12e39a6aeb8c21dcf9440d81d9b481",
+        "media_type": "image/j2c"
+      },
+      "source": {
+        "id": "synthetic-u8-c3-raw",
+        "file": {
+          "path": "u8-c3-raw.source.bip",
+          "sha256": "e8c27149daf8a8e838efded5901b3f16151bb78faaa4a5ad092fe8a9a54fc89c",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cuGeo repository",
+          "revision": "09e89b0275182dd402b38ae3e25bc72aedff3ab0e29b729dae6fb20fad518c99",
+          "retrieved_on": "2026-10-29",
+          "description": "Deterministic x/y/component integer samples; synthetic codec evidence."
+        },
+        "license": {
+          "name": "Apache License 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "u8-c3-raw",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_components",
+          "--output",
+          "."
+        ],
+        "options": {
+          "creation_options": [
+            "CODEC=J2K",
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "YCC=NO",
+            "RESOLUTIONS=2",
+            "BLOCKXSIZE=32",
+            "BLOCKYSIZE=32",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "NBITS=8"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "u8-c3-raw.source.bip",
+            "sha256": "e8c27149daf8a8e838efded5901b3f16151bb78faaa4a5ad092fe8a9a54fc89c",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "generate_jpeg2000_components.py",
+            "sha256": "09e89b0275182dd402b38ae3e25bc72aedff3ab0e29b729dae6fb20fad518c99",
+            "media_type": "text/x-python"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "j2k",
+        "width": 37,
+        "height": 23,
+        "components": 3,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "codestream-tile",
+          "width": 32,
+          "height": 32
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 2,
+        "source_window": null,
+        "metadata": {
+          "authority": "none"
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "layout": "tight-bip",
+          "color_conversion": "none"
+        },
+        "pixels": {
+          "path": "u8-c3-raw.oracle.bip",
+          "sha256": "e8c27149daf8a8e838efded5901b3f16151bb78faaa4a5ad092fe8a9a54fc89c",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "qualified-candidate",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "u8-c4",
+      "artifact": {
+        "path": "u8-c4.jp2",
+        "sha256": "84d73f9088d6750a0d273a057ee0da66493cd8fa35fdbf2228a1c66594dc4783",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "synthetic-u8-c4",
+        "file": {
+          "path": "u8-c4.source.bip",
+          "sha256": "d7e2389c9e386ff036a20b143d185963705074db361a8191b1189746a3fa1c94",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cuGeo repository",
+          "revision": "09e89b0275182dd402b38ae3e25bc72aedff3ab0e29b729dae6fb20fad518c99",
+          "retrieved_on": "2026-10-29",
+          "description": "Deterministic x/y/component integer samples; synthetic codec evidence."
+        },
+        "license": {
+          "name": "Apache License 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "u8-c4",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_components",
+          "--output",
+          "."
+        ],
+        "options": {
+          "creation_options": [
+            "CODEC=JP2",
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "YCC=NO",
+            "RESOLUTIONS=2",
+            "BLOCKXSIZE=32",
+            "BLOCKYSIZE=32",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "NBITS=8"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "u8-c4.source.bip",
+            "sha256": "d7e2389c9e386ff036a20b143d185963705074db361a8191b1189746a3fa1c94",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "generate_jpeg2000_components.py",
+            "sha256": "09e89b0275182dd402b38ae3e25bc72aedff3ab0e29b729dae6fb20fad518c99",
+            "media_type": "text/x-python"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 37,
+        "height": 23,
+        "components": 4,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "codestream-tile",
+          "width": 32,
+          "height": 32
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 2,
+        "source_window": null,
+        "metadata": {
+          "authority": "none"
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "layout": "tight-bip",
+          "color_conversion": "none"
+        },
+        "pixels": {
+          "path": "u8-c4.oracle.bip",
+          "sha256": "d7e2389c9e386ff036a20b143d185963705074db361a8191b1189746a3fa1c94",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "qualified-candidate",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "u8-c4-raw",
+      "artifact": {
+        "path": "u8-c4-raw.j2k",
+        "sha256": "7acf6dce0e39572b72774db8f47acf002b49a733dcfa38b4ea75f383a92cb77b",
+        "media_type": "image/j2c"
+      },
+      "source": {
+        "id": "synthetic-u8-c4-raw",
+        "file": {
+          "path": "u8-c4-raw.source.bip",
+          "sha256": "d7e2389c9e386ff036a20b143d185963705074db361a8191b1189746a3fa1c94",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cuGeo repository",
+          "revision": "09e89b0275182dd402b38ae3e25bc72aedff3ab0e29b729dae6fb20fad518c99",
+          "retrieved_on": "2026-10-29",
+          "description": "Deterministic x/y/component integer samples; synthetic codec evidence."
+        },
+        "license": {
+          "name": "Apache License 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "u8-c4-raw",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_components",
+          "--output",
+          "."
+        ],
+        "options": {
+          "creation_options": [
+            "CODEC=J2K",
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "YCC=NO",
+            "RESOLUTIONS=2",
+            "BLOCKXSIZE=32",
+            "BLOCKYSIZE=32",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "NBITS=8"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "u8-c4-raw.source.bip",
+            "sha256": "d7e2389c9e386ff036a20b143d185963705074db361a8191b1189746a3fa1c94",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "generate_jpeg2000_components.py",
+            "sha256": "09e89b0275182dd402b38ae3e25bc72aedff3ab0e29b729dae6fb20fad518c99",
+            "media_type": "text/x-python"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "j2k",
+        "width": 37,
+        "height": 23,
+        "components": 4,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "codestream-tile",
+          "width": 32,
+          "height": 32
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 2,
+        "source_window": null,
+        "metadata": {
+          "authority": "none"
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "layout": "tight-bip",
+          "color_conversion": "none"
+        },
+        "pixels": {
+          "path": "u8-c4-raw.oracle.bip",
+          "sha256": "d7e2389c9e386ff036a20b143d185963705074db361a8191b1189746a3fa1c94",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "qualified-candidate",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "u8-c9",
+      "artifact": {
+        "path": "u8-c9.jp2",
+        "sha256": "e97cf804cb6e1195a08c6004914a61d6ad0674f0c43375031461d25f3a4d7184",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "synthetic-u8-c9",
+        "file": {
+          "path": "u8-c9.source.bip",
+          "sha256": "3359f333ed0c8a985d3032c86547f9cb8898f063109be2eba66c071050d6d5fd",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cuGeo repository",
+          "revision": "09e89b0275182dd402b38ae3e25bc72aedff3ab0e29b729dae6fb20fad518c99",
+          "retrieved_on": "2026-10-29",
+          "description": "Deterministic x/y/component integer samples; synthetic codec evidence."
+        },
+        "license": {
+          "name": "Apache License 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "u8-c9",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_components",
+          "--output",
+          "."
+        ],
+        "options": {
+          "creation_options": [
+            "CODEC=JP2",
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "YCC=NO",
+            "RESOLUTIONS=2",
+            "BLOCKXSIZE=32",
+            "BLOCKYSIZE=32",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "NBITS=8"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "u8-c9.source.bip",
+            "sha256": "3359f333ed0c8a985d3032c86547f9cb8898f063109be2eba66c071050d6d5fd",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "generate_jpeg2000_components.py",
+            "sha256": "09e89b0275182dd402b38ae3e25bc72aedff3ab0e29b729dae6fb20fad518c99",
+            "media_type": "text/x-python"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 37,
+        "height": 23,
+        "components": 9,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "codestream-tile",
+          "width": 32,
+          "height": 32
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 2,
+        "source_window": null,
+        "metadata": {
+          "authority": "none"
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "layout": "tight-bip",
+          "color_conversion": "none"
+        },
+        "pixels": {
+          "path": "u8-c9.oracle.bip",
+          "sha256": "3359f333ed0c8a985d3032c86547f9cb8898f063109be2eba66c071050d6d5fd",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "qualified-candidate",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "u8-c9-raw",
+      "artifact": {
+        "path": "u8-c9-raw.j2k",
+        "sha256": "babe53ff3e795d414bdd21848c987ed8b25cd0159e33f52108371e0a5919ea97",
+        "media_type": "image/j2c"
+      },
+      "source": {
+        "id": "synthetic-u8-c9-raw",
+        "file": {
+          "path": "u8-c9-raw.source.bip",
+          "sha256": "3359f333ed0c8a985d3032c86547f9cb8898f063109be2eba66c071050d6d5fd",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cuGeo repository",
+          "revision": "09e89b0275182dd402b38ae3e25bc72aedff3ab0e29b729dae6fb20fad518c99",
+          "retrieved_on": "2026-10-29",
+          "description": "Deterministic x/y/component integer samples; synthetic codec evidence."
+        },
+        "license": {
+          "name": "Apache License 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "u8-c9-raw",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_components",
+          "--output",
+          "."
+        ],
+        "options": {
+          "creation_options": [
+            "CODEC=J2K",
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "YCC=NO",
+            "RESOLUTIONS=2",
+            "BLOCKXSIZE=32",
+            "BLOCKYSIZE=32",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "NBITS=8"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "u8-c9-raw.source.bip",
+            "sha256": "3359f333ed0c8a985d3032c86547f9cb8898f063109be2eba66c071050d6d5fd",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "generate_jpeg2000_components.py",
+            "sha256": "09e89b0275182dd402b38ae3e25bc72aedff3ab0e29b729dae6fb20fad518c99",
+            "media_type": "text/x-python"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "j2k",
+        "width": 37,
+        "height": 23,
+        "components": 9,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "codestream-tile",
+          "width": 32,
+          "height": 32
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 2,
+        "source_window": null,
+        "metadata": {
+          "authority": "none"
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "layout": "tight-bip",
+          "color_conversion": "none"
+        },
+        "pixels": {
+          "path": "u8-c9-raw.oracle.bip",
+          "sha256": "3359f333ed0c8a985d3032c86547f9cb8898f063109be2eba66c071050d6d5fd",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "qualified-candidate",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "large-u1-c9",
+      "artifact": {
+        "path": "large-u1-c9.jp2",
+        "sha256": "183fa4f3204415f5b9a309ad8b936147b146e884f6c3a52228d5b399ab8a515b",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "synthetic-large-u1-c9",
+        "file": {
+          "path": "large-u1-c9.source.bip",
+          "sha256": "616d73dd0deff78b0987144d8be98068a825c710dfee9f01f7035328780a8c82",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cuGeo repository",
+          "revision": "09e89b0275182dd402b38ae3e25bc72aedff3ab0e29b729dae6fb20fad518c99",
+          "retrieved_on": "2026-10-29",
+          "description": "Deterministic x/y/component integer samples; synthetic codec evidence."
+        },
+        "license": {
+          "name": "Apache License 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "large-u1-c9",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_components",
+          "--output",
+          "."
+        ],
+        "options": {
+          "creation_options": [
+            "CODEC=JP2",
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "YCC=NO",
+            "RESOLUTIONS=2",
+            "BLOCKXSIZE=128",
+            "BLOCKYSIZE=128",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "NBITS=1"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "large-u1-c9.source.bip",
+            "sha256": "616d73dd0deff78b0987144d8be98068a825c710dfee9f01f7035328780a8c82",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "generate_jpeg2000_components.py",
+            "sha256": "09e89b0275182dd402b38ae3e25bc72aedff3ab0e29b729dae6fb20fad518c99",
+            "media_type": "text/x-python"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 257,
+        "height": 193,
+        "components": 9,
+        "dtype": "uint8",
+        "sample_bits": 1,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "codestream-tile",
+          "width": 128,
+          "height": 128
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 2,
+        "source_window": null,
+        "metadata": {
+          "authority": "none"
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "layout": "tight-bip",
+          "color_conversion": "none",
+          "reduced_pixels": {
+            "path": "large-u1-c9.reduced.bip",
+            "sha256": "27ff0a520446a68559ed6ea6f9d8e87dfbd9b9ff7ee02ea7fee68e28411af4e7",
+            "media_type": "application/octet-stream"
+          },
+          "reduced_shape": [
+            97,
+            129,
+            9
+          ]
+        },
+        "pixels": {
+          "path": "large-u1-c9.oracle.bip",
+          "sha256": "616d73dd0deff78b0987144d8be98068a825c710dfee9f01f7035328780a8c82",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "qualified-candidate",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "large-u8-c9",
+      "artifact": {
+        "path": "large-u8-c9.jp2",
+        "sha256": "46074b32301f77662664efa15adb3929d505e8378ab981d43e8cba6a6eb73cf0",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "synthetic-large-u8-c9",
+        "file": {
+          "path": "large-u8-c9.source.bip",
+          "sha256": "68cff8c80ab299ba022efc95eecaf0b815b0f94a2af919a856dbe6b8239382a1",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cuGeo repository",
+          "revision": "09e89b0275182dd402b38ae3e25bc72aedff3ab0e29b729dae6fb20fad518c99",
+          "retrieved_on": "2026-10-29",
+          "description": "Deterministic x/y/component integer samples; synthetic codec evidence."
+        },
+        "license": {
+          "name": "Apache License 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "large-u8-c9",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_components",
+          "--output",
+          "."
+        ],
+        "options": {
+          "creation_options": [
+            "CODEC=JP2",
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "YCC=NO",
+            "RESOLUTIONS=2",
+            "BLOCKXSIZE=128",
+            "BLOCKYSIZE=128",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "NBITS=8"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "large-u8-c9.source.bip",
+            "sha256": "68cff8c80ab299ba022efc95eecaf0b815b0f94a2af919a856dbe6b8239382a1",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "generate_jpeg2000_components.py",
+            "sha256": "09e89b0275182dd402b38ae3e25bc72aedff3ab0e29b729dae6fb20fad518c99",
+            "media_type": "text/x-python"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 257,
+        "height": 193,
+        "components": 9,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "codestream-tile",
+          "width": 128,
+          "height": 128
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 2,
+        "source_window": null,
+        "metadata": {
+          "authority": "none"
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "layout": "tight-bip",
+          "color_conversion": "none",
+          "reduced_pixels": {
+            "path": "large-u8-c9.reduced.bip",
+            "sha256": "e72c370adea1cfc8da7d2645a3283e00ebfd6e1cba66552a02816462bfe610f3",
+            "media_type": "application/octet-stream"
+          },
+          "reduced_shape": [
+            97,
+            129,
+            9
+          ]
+        },
+        "pixels": {
+          "path": "large-u8-c9.oracle.bip",
+          "sha256": "68cff8c80ab299ba022efc95eecaf0b815b0f94a2af919a856dbe6b8239382a1",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "qualified-candidate",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    }
+  ]
+}

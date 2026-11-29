@@ -1,0 +1,12 @@
+{
+  "implementation": "cugeo-geometry-cuda:point-zone-counts",
+  "implementation_version": 2,
+  "profile": "postgis:3.6.4:geometry:xy",
+  "profile_version": 1,
+  "kernel_source_sha256": "generated-from-complete-package-inputs",
+  "floating_point_source_overrides": {"src/device/point_pair_metric.cu": "--fmad=true"},
+  "floating_point_flags": "--fmad=false;--ftz=false;--prec-div=true;--prec-sqrt=true",
+  "sources": {},
+  "qualification_status": "implemented-unqualified",
+  "qualified_baseline": "contracts/qualified-baseline.json"
+}

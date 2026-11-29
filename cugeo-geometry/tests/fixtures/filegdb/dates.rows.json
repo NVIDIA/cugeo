@@ -1,0 +1,64 @@
+[
+  {
+    "name": "Dates",
+    "oracle": {
+      "kind": "gdal",
+      "status": "passed"
+    },
+    "rows": [
+      {
+        "attributes": {
+          "observed": "1969-12-31T23:59:59.000"
+        },
+        "coordinates": [],
+        "dimensions": null,
+        "fid": 1,
+        "wkb": null,
+        "wkt": null
+      },
+      {
+        "attributes": {
+          "observed": "2000-02-29T12:34:57.000"
+        },
+        "coordinates": [],
+        "dimensions": null,
+        "fid": 2,
+        "wkb": null,
+        "wkt": null
+      },
+      {
+        "attributes": {
+          "observed": null
+        },
+        "coordinates": [],
+        "dimensions": null,
+        "fid": 3,
+        "wkb": null,
+        "wkt": null
+      }
+    ],
+    "schema": {
+      "arrow": "OBJECTID: int64 not null\nobserved: timestamp[ms]",
+      "arrow_metadata": {
+        "OBJECTID": {},
+        "observed": {}
+      },
+      "crs": null,
+      "encoding": "UTF-8",
+      "fid_column": "OBJECTID",
+      "fields": [
+        "observed"
+      ],
+      "geometry_type": null,
+      "layer_metadata": {
+        "ALIAS_NAME": "display alias"
+      },
+      "ogr_subtypes": [
+        "OFSTNone"
+      ],
+      "ogr_types": [
+        "OFTDateTime"
+      ]
+    }
+  }
+]

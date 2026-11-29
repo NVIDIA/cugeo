@@ -1,0 +1,1 @@
+SELECT id, ST_DWithin(ST_SetSRID(g, 4326), ST_SetSRID(g, 4326), 1) AS w, ST_Distance(ST_SetSRID(g, 3857), ST_SetSRID(g, 3857)) AS d, ST_SetSRID(g, 4326) AS labeled, g AS original FROM (SELECT id, ST_GeomFromWKB(geom) AS g FROM flat) p ORDER BY id

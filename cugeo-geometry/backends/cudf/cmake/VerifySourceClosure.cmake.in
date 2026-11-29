@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+cmake_minimum_required(VERSION 3.28)
+include("@CMAKE_CURRENT_SOURCE_DIR@/cmake/SourceClosureIdentity.cmake")
+if(NOT CUGEO_GEOMETRY_CUDF_SOURCE_FILE_COUNT EQUAL @CUGEO_GEOMETRY_CUDF_SOURCE_FILE_COUNT@ OR
+   NOT CUGEO_GEOMETRY_CUDF_SOURCE_TREE_SHA256 STREQUAL "@CUGEO_GEOMETRY_CUDF_SOURCE_TREE_SHA256@")
+  message(FATAL_ERROR "cugeo-geometry-cudf source closure changed without identity regeneration")
+endif()
+set(_generated_pins "@CUGEO_GEOMETRY_CUDF_GENERATED_IDENTITY_PINS@")
+foreach(_pin IN LISTS _generated_pins)
+  string(REPLACE "|" ";" _pin "${_pin}")
+  list(GET _pin 0 _path)
+  list(GET _pin 1 _expected)
+  if(NOT EXISTS "${_path}")
+    message(FATAL_ERROR "generated SDK identity file is missing: ${_path}")
+  endif()
+  file(SHA256 "${_path}" _actual)
+  if(NOT _actual STREQUAL _expected)
+    message(FATAL_ERROR "generated SDK identity file changed after configure: ${_path}")
+  endif()
+endforeach()

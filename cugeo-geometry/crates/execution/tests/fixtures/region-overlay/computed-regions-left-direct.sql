@@ -1,0 +1,1 @@
+SELECT a.id, b.id, a.k, b.k, ST_Buffer(ST_GeomFromWKB(a.g), 0.5), ST_Buffer(ST_GeomFromWKB(b.g), 0.25) FROM centers a LEFT JOIN ra b ON ST_Intersects(ST_Buffer(ST_GeomFromWKB(a.g), 0.5), ST_Buffer(ST_GeomFromWKB(b.g), 0.25))

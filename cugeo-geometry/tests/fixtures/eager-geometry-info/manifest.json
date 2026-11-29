@@ -1,0 +1,29 @@
+{
+ "cases": [
+  "point-geom_type",
+  "point-count_coordinates",
+  "polygonal-geom_type",
+  "polygonal-count_coordinates"
+ ],
+ "generator": "tools/eager_geometry_info_fixture.py",
+ "input_sha256": {
+  "crates/execution/tests/fixtures/geometry-functions/measures.tsv": "9a8761183cd8c63617682b6056091ce0f0f5552139388ce854bec1a7cd2a10df",
+  "crates/execution/tests/fixtures/geometry-functions/shapes.parquet": "730b8b92a5c1e8a7cb49acbf27ee10f277ae9a4a6538e66245fcf547f4ac884f"
+ },
+ "reference": {
+  "artifacts": {
+   "lib.cpython-312-aarch64-linux-gnu.so": "01c590445b0852726de4a833f57ef41aeee697b22bc83986b480d5dd97d73d42",
+   "libgeos-9c5cb28e.so.3.13.1": "ff5ec5bbedb286bfa5fa63ef44385a3f6b26d297e64e21b75eb19985f31bf63a",
+   "libgeos_c-42bdf9a9.so.1.19.2": "882f6aaa28e24418fd1ed695b0fb3a36362ffa386c4ca840526962c2aab21eb3"
+  },
+  "geopandas": "1.1.4",
+  "geos": "3.13.1",
+  "numpy": "2.4.6",
+  "pandas": "3.0.3",
+  "pyarrow": "25.0.1",
+  "shapely": "2.1.2"
+ },
+ "sha256": {
+  "answers.json": "3c9241a8e20f236476511362933ce2149f843bbc491b381c4040bbfc1272d2ef"
+ }
+}

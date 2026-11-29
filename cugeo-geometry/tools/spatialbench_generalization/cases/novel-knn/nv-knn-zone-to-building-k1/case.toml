@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+parent = "none"
+class = "novel"
+expect = "reference"
+family = "knn"
+nearest = "Q12"
+why = "ST_KNN with polygon queries (zones filtered) and polygon objects (buildings)"
+
+# Several counties intersect multiple buildings at distance zero; ref.sql selects
+# the smallest target row to resolve the 1-NN tie.
+[admission]
+outcome = "admit"
+
+[compare]
+oracle = "sedonadb,duckdb"
+order = "ordered"
+ties = "none"
+values = "float"

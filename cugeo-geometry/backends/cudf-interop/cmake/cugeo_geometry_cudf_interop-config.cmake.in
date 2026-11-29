@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+@PACKAGE_INIT@
+# The archive calls libcudf and RMM inside their RAPIDS ABI namespaces
+# (major.minor), and calls the batch_null_count overload that takes a
+# resource only when it was built against a libcudf that declares it. Only
+# libcudf and RMM of the recorded series, with the recorded overload set, link.
+set(_cugeo_geometry_cudf_interop_cudf_series "@CUGEO_GEOMETRY_CUDF_INTEROP_CUDF_SERIES@")
+set(_cugeo_geometry_cudf_interop_rmm_series "@CUGEO_GEOMETRY_CUDF_INTEROP_RMM_SERIES@")
+set(_cugeo_geometry_cudf_interop_null_count_resource @CUGEO_GEOMETRY_CUDF_INTEROP_NULL_COUNT_RESOURCE@)
+set(_cugeo_geometry_cudf_interop_built "cugeo_geometry_cudf_interop @PROJECT_VERSION@ was built against libcudf ${_cugeo_geometry_cudf_interop_cudf_series} and RMM ${_cugeo_geometry_cudf_interop_rmm_series}")
+include(CMakeFindDependencyMacro)
+find_dependency(CUDAToolkit 13)
+foreach(_cugeo_geometry_cudf_interop_dependency rmm cudf)
+  set(_cugeo_geometry_cudf_interop_series "${_cugeo_geometry_cudf_interop_${_cugeo_geometry_cudf_interop_dependency}_series}")
+  find_package(${_cugeo_geometry_cudf_interop_dependency} ${_cugeo_geometry_cudf_interop_series} CONFIG QUIET)
+  if(NOT ${_cugeo_geometry_cudf_interop_dependency}_FOUND)
+    set(cugeo_geometry_cudf_interop_NOT_FOUND_MESSAGE "${_cugeo_geometry_cudf_interop_built} and links only with ${_cugeo_geometry_cudf_interop_dependency} ${_cugeo_geometry_cudf_interop_series}.x, the same RAPIDS ABI namespace; found none (considered: ${${_cugeo_geometry_cudf_interop_dependency}_CONSIDERED_VERSIONS} at ${${_cugeo_geometry_cudf_interop_dependency}_CONSIDERED_CONFIGS})")
+    set(cugeo_geometry_cudf_interop_FOUND FALSE)
+    return()
+  endif()
+endforeach()
+include("${CMAKE_CURRENT_LIST_DIR}/CudfApi.cmake")
+cugeo_geometry_cudf_interop_describe_cudf(_cugeo_geometry_cudf_interop_found)
+if(NOT _cugeo_geometry_cudf_interop_found_NULL_COUNT_RESOURCE EQUAL _cugeo_geometry_cudf_interop_null_count_resource)
+  set(cugeo_geometry_cudf_interop_NOT_FOUND_MESSAGE "${_cugeo_geometry_cudf_interop_built} with the batch_null_count resource overload ${_cugeo_geometry_cudf_interop_null_count_resource} (1: cuGeo's patched libcudf); ${cudf_DIR} has ${_cugeo_geometry_cudf_interop_found_NULL_COUNT_RESOURCE}")
+  set(cugeo_geometry_cudf_interop_FOUND FALSE)
+  return()
+endif()
+find_dependency(cugeo_geometry_cuda CONFIG COMPONENTS contract_digest geoarrow_declared_type geoarrow_stream_ordered ewkb_effective_srids)
+if(@CUGEO_GEOMETRY_CUDF_INTEROP_WITH_CUGEO_PROJ@)
+  find_dependency(cugeo_proj CONFIG)
+endif()
+include("${CMAKE_CURRENT_LIST_DIR}/cugeo_geometry_cudf_interop-targets.cmake")
+check_required_components(cugeo_geometry_cudf_interop)

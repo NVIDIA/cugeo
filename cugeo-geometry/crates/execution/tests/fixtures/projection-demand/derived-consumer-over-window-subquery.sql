@@ -1,0 +1,1 @@
+SELECT o_id, CASE WHEN o_id <> 2 THEN v END AS v FROM (SELECT o_id, 1.0::double precision / (o_id::double precision - 2.0::double precision) AS v FROM (SELECT o_id, row_number() OVER (PARTITION BY o_id ORDER BY o_id) AS rn FROM outer_rows) w) d ORDER BY o_id

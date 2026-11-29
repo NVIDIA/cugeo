@@ -1,0 +1,42 @@
+{
+ "capture_recipe": [
+  "Export the existing Linux lock without product installs: uv export --project cugeo-geometry --locked --extra geopandas --no-default-groups --no-emit-project --prune cugeo-proj --format requirements-txt --output-file reference-requirements.txt.",
+  "Create a separate CPython 3.12 venv; uv pip sync --python VENV/bin/python --require-hashes reference-requirements.txt. Use this environment only for explicit external capture.",
+  "Import geopandas, geopandas.array, geopandas.base, geopandas.testing, geopandas.tools, geopandas.sindex, pandas, both pandas GroupBy classes, ArrowTable, GeoArrowArray and GeoplotAccessor. Import no optional plotting/service packages and run no geometry operation.",
+  "For the six primary classes (GeoDataFrame, GeoSeries, GeoPandasBase, GeometryArray, GeometryDtype, SpatialIndex), enumerate nonunderscore class-namespace declarations. Also include effective GeoPandasBase public names on both concrete containers.",
+  "For geopandas, geopandas.tools, geopandas.testing and geopandas.sindex, enumerate __all__ when present, otherwise public namespace bindings after the listed imports. Retain imported bindings with their actual callable origin.",
+  "Add the finite inherited and documented support/protocol spellings listed in observations.profile. Inspect each with inspect.getattr_static. Options are the three declared public configuration keys. Omit statically absent candidate spellings; never fabricate an owner.",
+  "Determine class declaration owners from the first defining MRO namespace. Record module bindings separately from underlying callable __module__ and __qualname__. CachedAccessor signatures come from _accessor.__call__, properties from fget/fset, classmethods from __func__; other callables use inspect.signature. Record None when no callable signature exists; replace hexadecimal object addresses in signatures with 0xADDRESS.",
+  "Sort receiver/member identities. Record all Python sources from each distribution RECORD as file-relative SHA-256 hashes, the Python/system/machine versions, Shapely GEOS version and library hashes. Select the compatible wheels from uv.lock using packaging.tags.sys_tags and verify each downloaded wheel against its locked SHA-256. Retain exact wheel and source archive URLs/digests in observations.distributions.",
+  "Repeat the independent static capture; compare member identities and profiles byte-for-byte. No semantic manifest is read by capture. Classify every identity into the explicit contract rules, keeping component, participation, receiver/operand, result/index/CRS, missing/EMPTY, dimension and exception rules separate from runtime qualification.",
+  "Freeze observations.json and contract.json with tools/oracle_manifest.py seal; retain reference identity and field digests. Ordinary audit reads only stored JSON, uv.lock, distribution metadata and source files."
+ ],
+ "capture_tools": {
+  "capture.py": "115d97bba0310ca67df62653c9171892994f9c6bc628597c029e18a348fcedd7",
+  "classify.py": "f1aadd75758746e5c741abcbfff0c8d5436bfc13409c814c26854590e9872823",
+  "provenance.py": "83c70850142bbb704a7d6d7c35747c4266531277f36562e7ffa4f818271944fd"
+ },
+ "comparison": "Exact receiver/member, declaring owner, callable origin, descriptor and signature/getter/setter identity; semantic rules classify reference contracts and do not establish method behavior or runtime scope.",
+ "generator": "not in the repository: isolated CPython static GeoPandas namespace capture and offline semantic classification; run outside the repository",
+ "reference": {
+  "artifacts": {
+   "shapely.libs/libgeos-9c5cb28e.so.3.13.1": "ff5ec5bbedb286bfa5fa63ef44385a3f6b26d297e64e21b75eb19985f31bf63a",
+   "shapely.libs/libgeos_c-42bdf9a9.so.1.19.2": "882f6aaa28e24418fd1ed695b0fb3a36362ffa386c4ca840526962c2aab21eb3",
+   "shapely/_geometry_helpers.cpython-312-aarch64-linux-gnu.so": "430631914e122f2c0947b78e6bac70eec000a9d5b748dd8412cd1319429c131b",
+   "shapely/_geos.cpython-312-aarch64-linux-gnu.so": "aec0b456e164535e77ea8c30658ed13d1c6420faed6a86111d04a12e40ab90e5",
+   "shapely/lib.cpython-312-aarch64-linux-gnu.so": "01c590445b0852726de4a833f57ef41aeee697b22bc83986b480d5dd97d73d42"
+  },
+  "components": {
+   "geopandas": "1.1.4",
+   "pandas": "3.0.3",
+   "pyarrow": "25.0.1",
+   "shapely": "2.1.2"
+  },
+  "geos": "3.13.1",
+  "shapely": "2.1.2"
+ },
+ "sha256": {
+  "contract.json": "aa3c8e2a8ace1e6351e3bddd8db508fbc9a839804643311775e20b80af0c9fc4",
+  "observations.json": "2ecf6065e2c561fa15895e7cdfcdc31cbbf1c1e4e0329fdebf1e0128a48618ec"
+ }
+}

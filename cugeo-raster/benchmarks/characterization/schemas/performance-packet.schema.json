@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cugeo-raster.local/schemas/performance-packet-v1.json",
+  "title": "cugeo-raster performance packet",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "packet_type", "row_id", "status", "identity", "environment",
+    "fixture", "workload", "routes", "correctness", "timing", "bytes", "memory", "configuration", "evidence"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "packet_type": {"const": "performance-packet"},
+    "row_id": {"type": "string"},
+    "status": {"enum": ["passed", "unsupported", "unmeasured", "failed", "capacity-rejected", "deferred-contended", "contaminated"]},
+    "reason": {"type": ["string", "null"]},
+    "identity": {
+      "type": "object",
+      "required": ["revision", "dirty", "dirty_source_sha256", "cargo_lock_sha256", "native_library_path", "native_library_sha256", "compiled_sms", "features"],
+      "properties": {
+        "revision": {"type": ["string", "null"]},
+        "dirty": {"type": "boolean"},
+        "dirty_source_sha256": {"type": "string"},
+        "cargo_lock_sha256": {"type": ["string", "null"]},
+        "native_library_path": {"type": ["string", "null"]},
+        "native_library_sha256": {"type": ["string", "null"]},
+        "compiled_sms": {"type": ["array", "null"]},
+        "features": {"type": "array"}
+      }
+    },
+    "environment": {
+      "type": "object",
+      "required": ["host", "os", "architecture", "cpu_model", "cpu_topology", "logical_cpu_count", "memory_bytes", "python", "rustc", "cargo", "cuda_toolkit", "gpu_probe", "storage", "dependencies", "sha256", "comparison_sha256"]
+    },
+    "fixture": {
+      "type": "object",
+      "required": ["recipe", "seed", "sha256", "metadata"],
+      "properties": {
+        "recipe": {"type": ["string", "null"]},
+        "seed": {"type": ["integer", "null"]},
+        "sha256": {"type": ["string", "null"]},
+        "metadata": {"type": "object"}
+      }
+    },
+    "workload": {
+      "type": "object",
+      "required": ["operation", "semantic_variant", "implementation", "comparison_group", "parameters", "timing_boundary"],
+      "properties": {
+        "operation": {"type": "string"},
+        "semantic_variant": {"type": "string"},
+        "implementation": {"type": "string"},
+        "comparison_group": {"type": ["string", "null"]},
+        "parameters": {"type": "object"},
+        "timing_boundary": {"type": "string"}
+      }
+    },
+    "routes": {
+      "type": "object",
+      "required": ["storage", "parser", "codec", "conversion", "geometry", "compute", "fallback"],
+      "properties": {
+        "storage": {"type": "string"},
+        "parser": {"type": "string"},
+        "codec": {"type": "string"},
+        "conversion": {"type": "string"},
+        "geometry": {"type": "string"},
+        "compute": {"type": "string"},
+        "fallback": {"type": "boolean"}
+      }
+    },
+    "correctness": {
+      "type": "object",
+      "required": ["status", "output_sha256", "validity_sha256", "status_sha256", "provenance_sha256", "tolerance"],
+      "properties": {
+        "status": {"enum": ["passed", "failed", "not-run"]},
+        "output_sha256": {"type": ["string", "null"]},
+        "validity_sha256": {"type": ["string", "null"]},
+        "status_sha256": {"type": ["string", "null"]},
+        "provenance_sha256": {"type": ["string", "null"]},
+        "tolerance": {"type": ["object", "null"]}
+      }
+    },
+    "timing": {
+      "type": "object",
+      "required": ["clock", "cold_wall_seconds", "warmups", "repetitions", "raw_samples_seconds", "summary_seconds", "stages", "included"],
+      "properties": {
+        "clock": {"type": "string"},
+        "cold_wall_seconds": {"type": ["number", "null"], "minimum": 0},
+        "warmups": {"type": "integer", "minimum": 0},
+        "repetitions": {"type": "integer", "minimum": 0},
+        "raw_samples_seconds": {"type": "array", "items": {"type": "number", "minimum": 0}},
+        "summary_seconds": {
+          "type": "object",
+          "required": ["median", "p10", "p90", "mad", "count"],
+          "properties": {
+            "median": {"type": ["number", "null"]},
+            "p10": {"type": ["number", "null"]},
+            "p90": {"type": ["number", "null"]},
+            "mad": {"type": ["number", "null"]},
+            "count": {"type": "integer", "minimum": 0}
+          }
+        },
+        "stages": {"type": "object"},
+        "included": {
+          "type": "object",
+          "required": ["open", "parse", "allocation", "io", "decode", "conversion", "transfer", "synchronization", "finalization", "python"],
+          "properties": {
+            "open": {"type": "boolean"},
+            "parse": {"type": "boolean"},
+            "allocation": {"type": "boolean"},
+            "io": {"type": "boolean"},
+            "decode": {"type": "boolean"},
+            "conversion": {"type": "boolean"},
+            "transfer": {"type": "boolean"},
+            "synchronization": {"type": "boolean"},
+            "finalization": {"type": "boolean"},
+            "python": {"type": "boolean"}
+          }
+        }
+      }
+    },
+    "bytes": {
+      "type": "object",
+      "required": ["logical", "physical", "encoded", "decoded", "transferred", "scratch"],
+      "properties": {
+        "logical": {"type": ["integer", "null"]},
+        "physical": {"type": ["integer", "null"]},
+        "encoded": {"type": ["integer", "null"]},
+        "decoded": {"type": ["integer", "null"]},
+        "transferred": {"type": ["integer", "null"]},
+        "scratch": {"type": ["integer", "null"]}
+      }
+    },
+    "memory": {
+      "type": "object",
+      "required": ["peak_rss_bytes", "peak_device_bytes", "planned_live_bytes", "foreign_exclusions"],
+      "properties": {
+        "peak_rss_bytes": {"type": ["integer", "null"]},
+        "peak_device_bytes": {"type": ["integer", "null"]},
+        "planned_live_bytes": {"type": ["integer", "null"]},
+        "foreign_exclusions": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "configuration": {
+      "type": "object",
+      "required": ["cache_policy", "threads", "streams", "affinity", "tile_size", "memory_budget_bytes"]
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["source", "raw_result", "measured_at", "qualifies_capability"]
+    }
+  }
+}

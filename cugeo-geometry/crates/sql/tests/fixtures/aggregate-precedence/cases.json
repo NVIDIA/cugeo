@@ -1,0 +1,904 @@
+{
+  "capture_sha256": "137607390f2c7a616ba76c74a23c3d9e0d77c59625529e8da5c6ff6aa2dc8ee0",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)",
+  "excluded": [
+    {
+      "id": "C7",
+      "reason": "WHERE Boolean coercion is outside aggregate target and HAVING analysis"
+    },
+    {
+      "id": "G1",
+      "reason": "the frontend requires a declaration for this untyped parameter use"
+    },
+    {
+      "id": "G2",
+      "reason": "the frontend requires a declaration for this untyped parameter use"
+    },
+    {
+      "id": "G4",
+      "reason": "the frontend requires a declaration for this untyped parameter use"
+    },
+    {
+      "id": "G5",
+      "reason": "the frontend requires a declaration for this untyped parameter use"
+    },
+    {
+      "id": "G6",
+      "reason": "the frontend requires a declaration for this untyped parameter use"
+    },
+    {
+      "id": "G9",
+      "reason": "the frontend requires a declaration for this untyped parameter use"
+    },
+    {
+      "id": "G10",
+      "reason": "the frontend requires a declaration for this untyped parameter use"
+    },
+    {
+      "id": "G13",
+      "reason": "the frontend requires a declaration for this untyped parameter use"
+    },
+    {
+      "id": "G15",
+      "reason": "the frontend requires a declaration for this untyped parameter use"
+    }
+  ],
+  "cases": [
+    {
+      "id": "A1",
+      "sql": "SELECT i4, max(nope) FROM numbers",
+      "sqlstate": "42703",
+      "position": "16",
+      "routine": "errorMissingColumn",
+      "parameterized": false
+    },
+    {
+      "id": "A2",
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0 ORDER BY max(nope)",
+      "sqlstate": "42703",
+      "position": "74",
+      "routine": "errorMissingColumn",
+      "parameterized": false
+    },
+    {
+      "id": "B1",
+      "sql": "SELECT max(nope), i4 FROM numbers",
+      "sqlstate": "42703",
+      "position": "12",
+      "routine": "errorMissingColumn",
+      "parameterized": false
+    },
+    {
+      "id": "B2",
+      "sql": "SELECT i4, nope FROM numbers GROUP BY i8",
+      "sqlstate": "42703",
+      "position": "12",
+      "routine": "errorMissingColumn",
+      "parameterized": false
+    },
+    {
+      "id": "B3",
+      "sql": "SELECT nope, i4 FROM numbers GROUP BY i8",
+      "sqlstate": "42703",
+      "position": "8",
+      "routine": "errorMissingColumn",
+      "parameterized": false
+    },
+    {
+      "id": "B4",
+      "sql": "SELECT i4 + nope FROM numbers GROUP BY i8",
+      "sqlstate": "42703",
+      "position": "13",
+      "routine": "errorMissingColumn",
+      "parameterized": false
+    },
+    {
+      "id": "B5",
+      "sql": "SELECT nope + i4 FROM numbers GROUP BY i8",
+      "sqlstate": "42703",
+      "position": "8",
+      "routine": "errorMissingColumn",
+      "parameterized": false
+    },
+    {
+      "id": "B6",
+      "sql": "SELECT i4, count(*) FROM numbers WHERE nope > 0",
+      "sqlstate": "42703",
+      "position": "40",
+      "routine": "errorMissingColumn",
+      "parameterized": false
+    },
+    {
+      "id": "B7",
+      "sql": "SELECT i4, count(*) FROM numbers GROUP BY nope",
+      "sqlstate": "42703",
+      "position": "43",
+      "routine": "errorMissingColumn",
+      "parameterized": false
+    },
+    {
+      "id": "B8",
+      "sql": "SELECT i4, count(*) FROM numbers ORDER BY nope",
+      "sqlstate": "42703",
+      "position": "43",
+      "routine": "errorMissingColumn",
+      "parameterized": false
+    },
+    {
+      "id": "B9",
+      "sql": "SELECT i4, count(*) FROM numbers GROUP BY i8 ORDER BY nope",
+      "sqlstate": "42703",
+      "position": "55",
+      "routine": "errorMissingColumn",
+      "parameterized": false
+    },
+    {
+      "id": "B10",
+      "sql": "SELECT i4, max(x.i4) FROM numbers",
+      "sqlstate": "42P01",
+      "position": "16",
+      "routine": "errorMissingRTE",
+      "parameterized": false
+    },
+    {
+      "id": "B11",
+      "sql": "SELECT i4, max(numbers.nope) FROM numbers",
+      "sqlstate": "42703",
+      "position": "16",
+      "routine": "errorMissingColumn",
+      "parameterized": false
+    },
+    {
+      "id": "B12",
+      "sql": "SELECT nope, max(alsonope) FROM numbers",
+      "sqlstate": "42703",
+      "position": "8",
+      "routine": "errorMissingColumn",
+      "parameterized": false
+    },
+    {
+      "id": "B13",
+      "sql": "SELECT max(alsonope), nope FROM numbers",
+      "sqlstate": "42703",
+      "position": "12",
+      "routine": "errorMissingColumn",
+      "parameterized": false
+    },
+    {
+      "id": "C1",
+      "sql": "SELECT i4, max(name) + 1 FROM numbers",
+      "sqlstate": "42883",
+      "position": "22",
+      "routine": "op_error",
+      "parameterized": false
+    },
+    {
+      "id": "C2",
+      "sql": "SELECT max(name) + 1, i4 FROM numbers",
+      "sqlstate": "42883",
+      "position": "18",
+      "routine": "op_error",
+      "parameterized": false
+    },
+    {
+      "id": "C3",
+      "sql": "SELECT i4, sum(name) FROM numbers",
+      "sqlstate": "42883",
+      "position": "12",
+      "routine": "ParseFuncOrColumn",
+      "parameterized": false
+    },
+    {
+      "id": "C4",
+      "sql": "SELECT i4 + name FROM numbers GROUP BY i8",
+      "sqlstate": "42883",
+      "position": "11",
+      "routine": "op_error",
+      "parameterized": false
+    },
+    {
+      "id": "C5",
+      "sql": "SELECT name + i4 FROM numbers GROUP BY i8",
+      "sqlstate": "42883",
+      "position": "13",
+      "routine": "op_error",
+      "parameterized": false
+    },
+    {
+      "id": "C6",
+      "sql": "SELECT i4, count(*) FROM numbers WHERE name > 0",
+      "sqlstate": "42883",
+      "position": "45",
+      "routine": "op_error",
+      "parameterized": false
+    },
+    {
+      "id": "C8",
+      "sql": "SELECT i4, max(i4) FILTER (WHERE name) FROM numbers",
+      "sqlstate": "42804",
+      "position": "34",
+      "routine": "coerce_to_boolean",
+      "parameterized": false
+    },
+    {
+      "id": "C9",
+      "sql": "SELECT i4, max(CASE WHEN f8 > 0 THEN name ELSE i8 END) FROM numbers",
+      "sqlstate": "42804",
+      "position": "38",
+      "routine": "select_common_type",
+      "parameterized": false
+    },
+    {
+      "id": "C10",
+      "sql": "SELECT max(name) + 1, nope FROM numbers",
+      "sqlstate": "42883",
+      "position": "18",
+      "routine": "op_error",
+      "parameterized": false
+    },
+    {
+      "id": "C11",
+      "sql": "SELECT nope, max(name) + 1 FROM numbers",
+      "sqlstate": "42703",
+      "position": "8",
+      "routine": "errorMissingColumn",
+      "parameterized": false
+    },
+    {
+      "id": "D1",
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0",
+      "sqlstate": "42803",
+      "position": "54",
+      "routine": "substitute_grouped_columns_mutator",
+      "parameterized": false
+    },
+    {
+      "id": "D2",
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0 AND max(nope) > 0",
+      "sqlstate": "42703",
+      "position": "69",
+      "routine": "errorMissingColumn",
+      "parameterized": false
+    },
+    {
+      "id": "D3",
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING max(nope) > 0 AND i4 > 0",
+      "sqlstate": "42703",
+      "position": "58",
+      "routine": "errorMissingColumn",
+      "parameterized": false
+    },
+    {
+      "id": "D4",
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > nope",
+      "sqlstate": "42703",
+      "position": "59",
+      "routine": "errorMissingColumn",
+      "parameterized": false
+    },
+    {
+      "id": "D5",
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING nope > i4",
+      "sqlstate": "42703",
+      "position": "54",
+      "routine": "errorMissingColumn",
+      "parameterized": false
+    },
+    {
+      "id": "D6",
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0 AND max(name) + 1 > 0",
+      "sqlstate": "42883",
+      "position": "75",
+      "routine": "op_error",
+      "parameterized": false
+    },
+    {
+      "id": "D7",
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING max(name) + 1 > 0 AND i4 > 0",
+      "sqlstate": "42883",
+      "position": "64",
+      "routine": "op_error",
+      "parameterized": false
+    },
+    {
+      "id": "D8",
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4",
+      "sqlstate": "42804",
+      "position": "54",
+      "routine": "coerce_to_boolean",
+      "parameterized": false
+    },
+    {
+      "id": "D9",
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING max(i8)",
+      "sqlstate": "42804",
+      "position": "54",
+      "routine": "coerce_to_boolean",
+      "parameterized": false
+    },
+    {
+      "id": "D10",
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING max(count(*)) > 0",
+      "sqlstate": "42803",
+      "position": "58",
+      "routine": "check_agg_arguments",
+      "parameterized": false
+    },
+    {
+      "id": "D11",
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0 AND max(count(*)) > 0",
+      "sqlstate": "42803",
+      "position": "69",
+      "routine": "check_agg_arguments",
+      "parameterized": false
+    },
+    {
+      "id": "D12",
+      "sql": "SELECT i4, count(*) FROM numbers GROUP BY i8 HAVING max(nope) > 0",
+      "sqlstate": "42703",
+      "position": "57",
+      "routine": "errorMissingColumn",
+      "parameterized": false
+    },
+    {
+      "id": "D13",
+      "sql": "SELECT nope, count(*) FROM numbers GROUP BY i8 HAVING max(alsonope) > 0",
+      "sqlstate": "42703",
+      "position": "8",
+      "routine": "errorMissingColumn",
+      "parameterized": false
+    },
+    {
+      "id": "D14",
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING nope > 0 ORDER BY alsonope",
+      "sqlstate": "42703",
+      "position": "54",
+      "routine": "errorMissingColumn",
+      "parameterized": false
+    },
+    {
+      "id": "D15",
+      "sql": "SELECT count(*) FROM numbers GROUP BY nope ORDER BY alsonope",
+      "sqlstate": "42703",
+      "position": "53",
+      "routine": "errorMissingColumn",
+      "parameterized": false
+    },
+    {
+      "id": "D16",
+      "sql": "SELECT count(*) AS n FROM numbers WHERE nope GROUP BY i8 HAVING alsonope",
+      "sqlstate": "42703",
+      "position": "41",
+      "routine": "errorMissingColumn",
+      "parameterized": false
+    },
+    {
+      "id": "D17",
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0 ORDER BY max(name) + 1",
+      "sqlstate": "42883",
+      "position": "80",
+      "routine": "op_error",
+      "parameterized": false
+    },
+    {
+      "id": "D18",
+      "sql": "SELECT i4, count(*) FROM numbers GROUP BY i8 HAVING max(name) + 1 > 0",
+      "sqlstate": "42883",
+      "position": "63",
+      "routine": "op_error",
+      "parameterized": false
+    },
+    {
+      "id": "D19",
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0 ORDER BY i4",
+      "sqlstate": "42803",
+      "position": "70",
+      "routine": "substitute_grouped_columns_mutator",
+      "parameterized": false
+    },
+    {
+      "id": "D20",
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0 ORDER BY max(count(*))",
+      "sqlstate": "42803",
+      "position": "74",
+      "routine": "check_agg_arguments",
+      "parameterized": false
+    },
+    {
+      "id": "E1",
+      "sql": "SELECT i4, max(count(*)) FROM numbers",
+      "sqlstate": "42803",
+      "position": "16",
+      "routine": "check_agg_arguments",
+      "parameterized": false
+    },
+    {
+      "id": "E2",
+      "sql": "SELECT max(count(*)), nope FROM numbers",
+      "sqlstate": "42803",
+      "position": "12",
+      "routine": "check_agg_arguments",
+      "parameterized": false
+    },
+    {
+      "id": "E3",
+      "sql": "SELECT nope, max(count(*)) FROM numbers",
+      "sqlstate": "42703",
+      "position": "8",
+      "routine": "errorMissingColumn",
+      "parameterized": false
+    },
+    {
+      "id": "E4",
+      "sql": "SELECT i4, max(count(nope)) FROM numbers",
+      "sqlstate": "42703",
+      "position": "22",
+      "routine": "errorMissingColumn",
+      "parameterized": false
+    },
+    {
+      "id": "E5",
+      "sql": "SELECT i4, count(*) FROM numbers WHERE max(i8) > 0",
+      "sqlstate": "42803",
+      "position": "40",
+      "routine": "check_agglevels_and_constraints",
+      "parameterized": false
+    },
+    {
+      "id": "E6",
+      "sql": "SELECT i4, count(*) FROM numbers GROUP BY count(*)",
+      "sqlstate": "42803",
+      "position": "43",
+      "routine": "check_agglevels_and_constraints",
+      "parameterized": false
+    },
+    {
+      "id": "E7",
+      "sql": "SELECT max(count(*)), max(name) + 1 FROM numbers",
+      "sqlstate": "42803",
+      "position": "12",
+      "routine": "check_agg_arguments",
+      "parameterized": false
+    },
+    {
+      "id": "E8",
+      "sql": "SELECT max(name) + 1, max(count(*)) FROM numbers",
+      "sqlstate": "42883",
+      "position": "18",
+      "routine": "op_error",
+      "parameterized": false
+    },
+    {
+      "id": "F1",
+      "sql": "SELECT i4, count(*) FROM numbers",
+      "sqlstate": "42803",
+      "position": "8",
+      "routine": "substitute_grouped_columns_mutator",
+      "parameterized": false
+    },
+    {
+      "id": "F2",
+      "sql": "SELECT count(*) AS n FROM numbers ORDER BY i4",
+      "sqlstate": "42803",
+      "position": "44",
+      "routine": "substitute_grouped_columns_mutator",
+      "parameterized": false
+    },
+    {
+      "id": "F3",
+      "sql": "SELECT i8, count(*) AS n FROM numbers GROUP BY i8 ORDER BY i8 NULLS FIRST",
+      "sqlstate": null,
+      "position": null,
+      "routine": null,
+      "parameterized": false
+    },
+    {
+      "id": "F4",
+      "sql": "SELECT i8, count(*) AS n FROM numbers GROUP BY i8 HAVING max(i4) > 0 ORDER BY i8 NULLS FIRST",
+      "sqlstate": null,
+      "position": null,
+      "routine": null,
+      "parameterized": false
+    },
+    {
+      "id": "F5",
+      "sql": "SELECT i8 AS k, max(i4) AS m FROM numbers GROUP BY k ORDER BY k NULLS FIRST",
+      "sqlstate": null,
+      "position": null,
+      "routine": null,
+      "parameterized": false
+    },
+    {
+      "id": "F6",
+      "sql": "SELECT count(*) AS n FROM numbers ORDER BY max(i8)",
+      "sqlstate": null,
+      "position": null,
+      "routine": null,
+      "parameterized": false
+    },
+    {
+      "id": "F7",
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING count(*) > 0 ORDER BY max(i4) NULLS FIRST, n",
+      "sqlstate": null,
+      "position": null,
+      "routine": null,
+      "parameterized": false
+    },
+    {
+      "id": "F8",
+      "sql": "SELECT count(*) AS n FROM numbers ORDER BY n, 1 DESC",
+      "sqlstate": null,
+      "position": null,
+      "routine": null,
+      "parameterized": false
+    },
+    {
+      "id": "F9",
+      "sql": "SELECT i8 + 1 AS k, count(*) AS n FROM numbers GROUP BY i8 + 1 ORDER BY k NULLS FIRST",
+      "sqlstate": null,
+      "position": null,
+      "routine": null,
+      "parameterized": false
+    },
+    {
+      "id": "F10",
+      "sql": "SELECT i8, max(name) AS m FROM numbers GROUP BY i8 ORDER BY i8 NULLS FIRST",
+      "sqlstate": null,
+      "position": null,
+      "routine": null,
+      "parameterized": false
+    },
+    {
+      "id": "F11",
+      "sql": "SELECT count(*) AS n, max(i4) AS m FROM numbers",
+      "sqlstate": null,
+      "position": null,
+      "routine": null,
+      "parameterized": false
+    },
+    {
+      "id": "G3",
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > $1",
+      "sqlstate": "42803",
+      "position": "54",
+      "routine": "substitute_grouped_columns_mutator",
+      "parameterized": true
+    },
+    {
+      "id": "G7",
+      "sql": "SELECT i8, max(i4) + $1 AS m FROM numbers GROUP BY i8 ORDER BY i8 NULLS FIRST",
+      "sqlstate": null,
+      "position": null,
+      "routine": null,
+      "parameterized": true
+    },
+    {
+      "id": "G8",
+      "sql": "SELECT i8, count(*) AS n FROM numbers GROUP BY i8 HAVING max(i4) > $1 ORDER BY i8 NULLS FIRST",
+      "sqlstate": null,
+      "position": null,
+      "routine": null,
+      "parameterized": true
+    },
+    {
+      "id": "G11",
+      "sql": "SELECT count(*) AS n FROM numbers ORDER BY i4, max($1::int8)",
+      "sqlstate": "42803",
+      "position": "44",
+      "routine": "substitute_grouped_columns_mutator",
+      "parameterized": true
+    },
+    {
+      "id": "G12",
+      "sql": "SELECT count(*) AS n FROM numbers ORDER BY max($1::int8)",
+      "sqlstate": null,
+      "position": null,
+      "routine": null,
+      "parameterized": true
+    },
+    {
+      "id": "G14",
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > $1 AND max(nope) > 0",
+      "sqlstate": "42703",
+      "position": "70",
+      "routine": "errorMissingColumn",
+      "parameterized": true
+    },
+    {
+      "id": "H1",
+      "sql": "SELECT numbers.*, max(nope) FROM numbers",
+      "sqlstate": "42703",
+      "position": "23",
+      "routine": "errorMissingColumn",
+      "parameterized": false
+    },
+    {
+      "id": "H2",
+      "sql": "SELECT numbers.*, count(*) FROM numbers",
+      "sqlstate": "42803",
+      "position": "8",
+      "routine": "substitute_grouped_columns_mutator",
+      "parameterized": false
+    },
+    {
+      "id": "H3",
+      "sql": "SELECT numbers.* FROM numbers",
+      "sqlstate": null,
+      "position": null,
+      "routine": null,
+      "parameterized": false
+    },
+    {
+      "id": "H4",
+      "sql": "SELECT *, max(nope) FROM numbers",
+      "sqlstate": "42703",
+      "position": "15",
+      "routine": "errorMissingColumn",
+      "parameterized": false
+    },
+    {
+      "id": "H5",
+      "sql": "SELECT *, count(*) FROM numbers",
+      "sqlstate": "42803",
+      "position": "8",
+      "routine": "substitute_grouped_columns_mutator",
+      "parameterized": false
+    },
+    {
+      "id": "H6",
+      "sql": "SELECT numbers.*, max(nope) FROM numbers HAVING count(*) > 0",
+      "sqlstate": "42703",
+      "position": "23",
+      "routine": "errorMissingColumn",
+      "parameterized": false
+    },
+    {
+      "id": "I1",
+      "sql": "SELECT bool_and(bool_or(nope)) FROM numbers",
+      "sqlstate": "42703",
+      "position": "25",
+      "routine": "errorMissingColumn",
+      "parameterized": false
+    },
+    {
+      "id": "I2",
+      "sql": "SELECT bool_or(bool_and(nope)) FROM numbers",
+      "sqlstate": "42703",
+      "position": "25",
+      "routine": "errorMissingColumn",
+      "parameterized": false
+    },
+    {
+      "id": "I3",
+      "sql": "SELECT bool_and(bool_or(i4 > 0)) FROM numbers",
+      "sqlstate": "42803",
+      "position": "17",
+      "routine": "check_agg_arguments",
+      "parameterized": false
+    },
+    {
+      "id": "I4",
+      "sql": "SELECT bool_or(bool_and(i4 > 0)) FROM numbers",
+      "sqlstate": "42803",
+      "position": "16",
+      "routine": "check_agg_arguments",
+      "parameterized": false
+    },
+    {
+      "id": "I5",
+      "sql": "SELECT count(*) AS n FROM numbers ORDER BY row_number() OVER ()",
+      "sqlstate": null,
+      "position": null,
+      "routine": null,
+      "parameterized": false
+    },
+    {
+      "id": "I6",
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 ORDER BY sum(count(*)) OVER ()",
+      "sqlstate": null,
+      "position": null,
+      "routine": null,
+      "parameterized": false
+    },
+    {
+      "id": "I7",
+      "sql": "SELECT i4, count(*) FROM numbers ORDER BY row_number() OVER ()",
+      "sqlstate": "42803",
+      "position": "8",
+      "routine": "substitute_grouped_columns_mutator",
+      "parameterized": false
+    },
+    {
+      "id": "I8",
+      "sql": "SELECT i4, count(*) FROM numbers GROUP BY i8 ORDER BY sum(count(*)) OVER ()",
+      "sqlstate": "42803",
+      "position": "8",
+      "routine": "substitute_grouped_columns_mutator",
+      "parameterized": false
+    },
+    {
+      "id": "I9",
+      "sql": "SELECT max(name) + 1 FROM numbers GROUP BY i8 HAVING nope > 0",
+      "sqlstate": "42883",
+      "position": "18",
+      "routine": "op_error",
+      "parameterized": false
+    },
+    {
+      "id": "I10",
+      "sql": "SELECT i4 + name, count(*) FROM numbers GROUP BY i8 HAVING max(alsonope) > 0",
+      "sqlstate": "42883",
+      "position": "11",
+      "routine": "op_error",
+      "parameterized": false
+    },
+    {
+      "id": "I11",
+      "sql": "SELECT i4 + name, count(*) FROM numbers GROUP BY i8 HAVING i4 > nope",
+      "sqlstate": "42883",
+      "position": "11",
+      "routine": "op_error",
+      "parameterized": false
+    },
+    {
+      "id": "J1",
+      "sql": "SELECT count(*) FROM numbers ORDER BY max(count(*)), nope",
+      "sqlstate": "42803",
+      "position": "43",
+      "routine": "check_agg_arguments",
+      "parameterized": false
+    },
+    {
+      "id": "J2",
+      "sql": "SELECT count(*) FROM numbers ORDER BY nope, max(count(*))",
+      "sqlstate": "42703",
+      "position": "39",
+      "routine": "errorMissingColumn",
+      "parameterized": false
+    },
+    {
+      "id": "J3",
+      "sql": "SELECT count(*) FROM numbers ORDER BY max(name) + 1, nope",
+      "sqlstate": "42883",
+      "position": "49",
+      "routine": "op_error",
+      "parameterized": false
+    },
+    {
+      "id": "J4",
+      "sql": "SELECT count(*) FROM numbers ORDER BY nope, max(name) + 1",
+      "sqlstate": "42703",
+      "position": "39",
+      "routine": "errorMissingColumn",
+      "parameterized": false
+    },
+    {
+      "id": "J5",
+      "sql": "SELECT count(*) FROM numbers GROUP BY nope ORDER BY max(count(*)), alsnope",
+      "sqlstate": "42803",
+      "position": "57",
+      "routine": "check_agg_arguments",
+      "parameterized": false
+    },
+    {
+      "id": "J6",
+      "sql": "SELECT count(*) FROM numbers GROUP BY nope ORDER BY max(name) + 1, alsnope",
+      "sqlstate": "42883",
+      "position": "63",
+      "routine": "op_error",
+      "parameterized": false
+    },
+    {
+      "id": "K1",
+      "sql": "SELECT count(*) FROM points ORDER BY max(nope) OVER ()",
+      "sqlstate": "42703",
+      "position": "42",
+      "routine": "errorMissingColumn",
+      "parameterized": false
+    },
+    {
+      "id": "K2",
+      "sql": "SELECT count(*) FROM points ORDER BY max(id) OVER ()",
+      "sqlstate": "42803",
+      "position": "42",
+      "routine": "substitute_grouped_columns_mutator",
+      "parameterized": false
+    },
+    {
+      "id": "K3",
+      "sql": "SELECT count(*) FROM points p ORDER BY max(p.nope) OVER ()",
+      "sqlstate": "42703",
+      "position": "44",
+      "routine": "errorMissingColumn",
+      "parameterized": false
+    },
+    {
+      "id": "K4",
+      "sql": "SELECT DISTINCT count(*) FROM points p, points q ORDER BY max(id)",
+      "sqlstate": "42702",
+      "position": "63",
+      "routine": "colNameToVar",
+      "parameterized": false
+    },
+    {
+      "id": "K5",
+      "sql": "SELECT DISTINCT count(*) FROM points p, points q ORDER BY max(p.id)",
+      "sqlstate": "42P10",
+      "position": "59",
+      "routine": "transformDistinctClause",
+      "parameterized": false
+    },
+    {
+      "id": "K6",
+      "sql": "SELECT DISTINCT count(*) AS c FROM points p, points q ORDER BY c",
+      "sqlstate": null,
+      "position": null,
+      "routine": null,
+      "parameterized": false
+    },
+    {
+      "id": "K7",
+      "sql": "SELECT count(*) FROM points p, points q ORDER BY max(id)",
+      "sqlstate": "42702",
+      "position": "54",
+      "routine": "colNameToVar",
+      "parameterized": false
+    },
+    {
+      "id": "K8",
+      "sql": "SELECT DISTINCT count(*) FROM points ORDER BY nope",
+      "sqlstate": "42703",
+      "position": "47",
+      "routine": "errorMissingColumn",
+      "parameterized": false
+    },
+    {
+      "id": "L1",
+      "sql": "SELECT count(*) FROM points ORDER BY row_number() OVER (ORDER BY nope), max(label) + 1",
+      "sqlstate": "42883",
+      "position": "84",
+      "routine": "op_error",
+      "parameterized": false
+    },
+    {
+      "id": "L2",
+      "sql": "SELECT count(*) FROM points ORDER BY max(label) + 1, row_number() OVER (ORDER BY nope)",
+      "sqlstate": "42883",
+      "position": "49",
+      "routine": "op_error",
+      "parameterized": false
+    },
+    {
+      "id": "L3",
+      "sql": "SELECT count(*) FROM points ORDER BY row_number() OVER (ORDER BY nope), max(id) + 1",
+      "sqlstate": "42703",
+      "position": "66",
+      "routine": "errorMissingColumn",
+      "parameterized": false
+    },
+    {
+      "id": "L4",
+      "sql": "SELECT DISTINCT count(*) FROM points ORDER BY id",
+      "sqlstate": "42P10",
+      "position": "47",
+      "routine": "transformDistinctClause",
+      "parameterized": false
+    },
+    {
+      "id": "L5",
+      "sql": "SELECT count(*) FROM points ORDER BY id",
+      "sqlstate": "42803",
+      "position": "38",
+      "routine": "substitute_grouped_columns_mutator",
+      "parameterized": false
+    },
+    {
+      "id": "L7",
+      "sql": "SELECT DISTINCT count(*) FROM points ORDER BY max(id)",
+      "sqlstate": "42P10",
+      "position": "47",
+      "routine": "transformDistinctClause",
+      "parameterized": false
+    }
+  ]
+}

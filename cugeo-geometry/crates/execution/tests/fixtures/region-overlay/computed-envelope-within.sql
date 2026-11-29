@@ -1,0 +1,1 @@
+SELECT a.id, b.id, a.k, b.k, ST_Envelope(ST_Buffer(ST_GeomFromWKB(a.g), 0.5)), ST_Buffer(ST_GeomFromWKB(b.g), 0.25) FROM ra a JOIN rb b ON ST_Within(ST_Envelope(ST_Buffer(ST_GeomFromWKB(a.g), 0.5)), ST_Buffer(ST_GeomFromWKB(b.g), 0.25))

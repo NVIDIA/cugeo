@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+parent = "none"
+class = "novel"
+expect = "reference"
+family = "mixed"
+nearest = "none"
+why = "Boolean ORDER BY key (FALSE before TRUE) with a TopK"
+
+[admission]
+outcome = "admit"
+tier0 = true
+
+[compare]
+oracle = "sedonadb,duckdb"
+order = "ordered"
+ties = "none"
+values = "exact"
+# PostgreSQL's result types (recorded from psql \gdesc in the pinned reference), checked against the published schema
+pg_types = ["bigint", "boolean"]

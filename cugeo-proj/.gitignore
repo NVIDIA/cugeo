@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+# Local pre-implementation planning material. Keep it out of repository history.
+/.planning/
+/.baselines/
+/.local-evidence/
+
+# Build, package, and local tool output.
+/target/
+**/target/
+/dist/
+/build/
+/.deps/
+/.venv/
+/.pytest_cache/
+/.ruff_cache/
+*.egg-info/
+__pycache__/
+*.py[cod]
+compile_commands.json
+
+# Compiler intermediates from the isolated Rust SIMT experiment.
+/experiments/rust-simt/*.ll
+/experiments/rust-simt/*.ptx

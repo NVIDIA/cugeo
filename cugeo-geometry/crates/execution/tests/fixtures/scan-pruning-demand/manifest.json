@@ -1,0 +1,545 @@
+{
+ "capture_sha256": "1f047dcbd830bbe1ddcb1ba46a227d718639cf14bc8fd36dab9c618f5fbfdce9",
+ "cases": [
+  {
+   "divergence": {
+    "model": "Input model: both spatial predicates reject (100,100) and accept (0,0). A rejected row demands no divisor. Accepted rows preserve their ID, divisor and multiplicity.",
+    "postgresql": {
+     "kind": "error",
+     "location": "int48div, int8.c:1050",
+     "message": "division by zero",
+     "sqlstate": "22012"
+    }
+   },
+   "expected": {
+    "columns": [
+     "id",
+     "divisor"
+    ],
+    "kind": "rows",
+    "rows": [
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ]
+   },
+   "name": "dwithin/raising_first/unguarded",
+   "sql": "SELECT id, divisor FROM scan_demand\nWHERE 1 / divisor > 0\n  AND ST_DWithin(ST_GeomFromWKB(geom), ST_GeomFromText('POINT(0 0)'), 1.0);",
+   "state": "base"
+  },
+  {
+   "expected": {
+    "columns": [
+     "id",
+     "divisor"
+    ],
+    "kind": "rows",
+    "rows": [
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ]
+   },
+   "name": "dwithin/raising_first/guard_at_1",
+   "sql": "SELECT id, divisor FROM scan_demand\nWHERE id = 2\n  AND 1 / divisor > 0\n  AND ST_DWithin(ST_GeomFromWKB(geom), ST_GeomFromText('POINT(0 0)'), 1.0);",
+   "state": "base"
+  },
+  {
+   "expected": {
+    "columns": [
+     "id",
+     "divisor"
+    ],
+    "kind": "rows",
+    "rows": [
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ]
+   },
+   "name": "dwithin/raising_first/guard_at_2",
+   "sql": "SELECT id, divisor FROM scan_demand\nWHERE 1 / divisor > 0\n  AND id = 2\n  AND ST_DWithin(ST_GeomFromWKB(geom), ST_GeomFromText('POINT(0 0)'), 1.0);",
+   "state": "base"
+  },
+  {
+   "expected": {
+    "columns": [
+     "id",
+     "divisor"
+    ],
+    "kind": "rows",
+    "rows": [
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ]
+   },
+   "name": "dwithin/raising_first/guard_at_3",
+   "sql": "SELECT id, divisor FROM scan_demand\nWHERE 1 / divisor > 0\n  AND ST_DWithin(ST_GeomFromWKB(geom), ST_GeomFromText('POINT(0 0)'), 1.0)\n  AND id = 2;",
+   "state": "base"
+  },
+  {
+   "expected": {
+    "columns": [
+     "id",
+     "divisor"
+    ],
+    "kind": "rows",
+    "rows": [
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ]
+   },
+   "name": "dwithin/raising_first/divisor_control",
+   "sql": "SELECT id, divisor FROM scan_demand\nWHERE 1 / divisor > 0\n  AND ST_DWithin(ST_GeomFromWKB(geom), ST_GeomFromText('POINT(0 0)'), 1.0);",
+   "state": "control"
+  },
+  {
+   "expected": {
+    "kind": "error",
+    "location": "int48div, int8.c:1050",
+    "message": "division by zero",
+    "sqlstate": "22012"
+   },
+   "name": "dwithin/raising_first/required_error",
+   "sql": "SELECT id, divisor FROM scan_demand\nWHERE 1 / divisor > 0\n  AND ST_DWithin(ST_GeomFromWKB(geom), ST_GeomFromText('POINT(0 0)'), 1.0);",
+   "state": "required"
+  },
+  {
+   "divergence": {
+    "model": "Input model: both spatial predicates reject (100,100) and accept (0,0). A rejected row demands no divisor. Accepted rows preserve their ID, divisor and multiplicity.",
+    "postgresql": {
+     "kind": "error",
+     "location": "int48div, int8.c:1050",
+     "message": "division by zero",
+     "sqlstate": "22012"
+    }
+   },
+   "expected": {
+    "columns": [
+     "id",
+     "divisor"
+    ],
+    "kind": "rows",
+    "rows": [
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ]
+   },
+   "name": "dwithin/spatial_first/unguarded",
+   "sql": "SELECT id, divisor FROM scan_demand\nWHERE ST_DWithin(ST_GeomFromWKB(geom), ST_GeomFromText('POINT(0 0)'), 1.0)\n  AND 1 / divisor > 0;",
+   "state": "base"
+  },
+  {
+   "expected": {
+    "columns": [
+     "id",
+     "divisor"
+    ],
+    "kind": "rows",
+    "rows": [
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ]
+   },
+   "name": "dwithin/spatial_first/guard_at_1",
+   "sql": "SELECT id, divisor FROM scan_demand\nWHERE id = 2\n  AND ST_DWithin(ST_GeomFromWKB(geom), ST_GeomFromText('POINT(0 0)'), 1.0)\n  AND 1 / divisor > 0;",
+   "state": "base"
+  },
+  {
+   "expected": {
+    "columns": [
+     "id",
+     "divisor"
+    ],
+    "kind": "rows",
+    "rows": [
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ]
+   },
+   "name": "dwithin/spatial_first/guard_at_2",
+   "sql": "SELECT id, divisor FROM scan_demand\nWHERE ST_DWithin(ST_GeomFromWKB(geom), ST_GeomFromText('POINT(0 0)'), 1.0)\n  AND id = 2\n  AND 1 / divisor > 0;",
+   "state": "base"
+  },
+  {
+   "expected": {
+    "columns": [
+     "id",
+     "divisor"
+    ],
+    "kind": "rows",
+    "rows": [
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ]
+   },
+   "name": "dwithin/spatial_first/guard_at_3",
+   "sql": "SELECT id, divisor FROM scan_demand\nWHERE ST_DWithin(ST_GeomFromWKB(geom), ST_GeomFromText('POINT(0 0)'), 1.0)\n  AND 1 / divisor > 0\n  AND id = 2;",
+   "state": "base"
+  },
+  {
+   "expected": {
+    "columns": [
+     "id",
+     "divisor"
+    ],
+    "kind": "rows",
+    "rows": [
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ]
+   },
+   "name": "dwithin/spatial_first/divisor_control",
+   "sql": "SELECT id, divisor FROM scan_demand\nWHERE ST_DWithin(ST_GeomFromWKB(geom), ST_GeomFromText('POINT(0 0)'), 1.0)\n  AND 1 / divisor > 0;",
+   "state": "control"
+  },
+  {
+   "expected": {
+    "kind": "error",
+    "location": "int48div, int8.c:1050",
+    "message": "division by zero",
+    "sqlstate": "22012"
+   },
+   "name": "dwithin/spatial_first/required_error",
+   "sql": "SELECT id, divisor FROM scan_demand\nWHERE ST_DWithin(ST_GeomFromWKB(geom), ST_GeomFromText('POINT(0 0)'), 1.0)\n  AND 1 / divisor > 0;",
+   "state": "required"
+  },
+  {
+   "divergence": {
+    "model": "Input model: both spatial predicates reject (100,100) and accept (0,0). A rejected row demands no divisor. Accepted rows preserve their ID, divisor and multiplicity.",
+    "postgresql": {
+     "kind": "error",
+     "location": "int48div, int8.c:1050",
+     "message": "division by zero",
+     "sqlstate": "22012"
+    }
+   },
+   "expected": {
+    "columns": [
+     "id",
+     "divisor"
+    ],
+    "kind": "rows",
+    "rows": [
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ]
+   },
+   "name": "intersects/raising_first/unguarded",
+   "sql": "SELECT id, divisor FROM scan_demand\nWHERE 1 / divisor > 0\n  AND ST_Intersects(ST_GeomFromWKB(geom), ST_GeomFromText('POINT(0 0)'));",
+   "state": "base"
+  },
+  {
+   "expected": {
+    "columns": [
+     "id",
+     "divisor"
+    ],
+    "kind": "rows",
+    "rows": [
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ]
+   },
+   "name": "intersects/raising_first/guard_at_1",
+   "sql": "SELECT id, divisor FROM scan_demand\nWHERE id = 2\n  AND 1 / divisor > 0\n  AND ST_Intersects(ST_GeomFromWKB(geom), ST_GeomFromText('POINT(0 0)'));",
+   "state": "base"
+  },
+  {
+   "expected": {
+    "columns": [
+     "id",
+     "divisor"
+    ],
+    "kind": "rows",
+    "rows": [
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ]
+   },
+   "name": "intersects/raising_first/guard_at_2",
+   "sql": "SELECT id, divisor FROM scan_demand\nWHERE 1 / divisor > 0\n  AND id = 2\n  AND ST_Intersects(ST_GeomFromWKB(geom), ST_GeomFromText('POINT(0 0)'));",
+   "state": "base"
+  },
+  {
+   "expected": {
+    "columns": [
+     "id",
+     "divisor"
+    ],
+    "kind": "rows",
+    "rows": [
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ]
+   },
+   "name": "intersects/raising_first/guard_at_3",
+   "sql": "SELECT id, divisor FROM scan_demand\nWHERE 1 / divisor > 0\n  AND ST_Intersects(ST_GeomFromWKB(geom), ST_GeomFromText('POINT(0 0)'))\n  AND id = 2;",
+   "state": "base"
+  },
+  {
+   "expected": {
+    "columns": [
+     "id",
+     "divisor"
+    ],
+    "kind": "rows",
+    "rows": [
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ]
+   },
+   "name": "intersects/raising_first/divisor_control",
+   "sql": "SELECT id, divisor FROM scan_demand\nWHERE 1 / divisor > 0\n  AND ST_Intersects(ST_GeomFromWKB(geom), ST_GeomFromText('POINT(0 0)'));",
+   "state": "control"
+  },
+  {
+   "expected": {
+    "kind": "error",
+    "location": "int48div, int8.c:1050",
+    "message": "division by zero",
+    "sqlstate": "22012"
+   },
+   "name": "intersects/raising_first/required_error",
+   "sql": "SELECT id, divisor FROM scan_demand\nWHERE 1 / divisor > 0\n  AND ST_Intersects(ST_GeomFromWKB(geom), ST_GeomFromText('POINT(0 0)'));",
+   "state": "required"
+  },
+  {
+   "divergence": {
+    "model": "Input model: both spatial predicates reject (100,100) and accept (0,0). A rejected row demands no divisor. Accepted rows preserve their ID, divisor and multiplicity.",
+    "postgresql": {
+     "kind": "error",
+     "location": "int48div, int8.c:1050",
+     "message": "division by zero",
+     "sqlstate": "22012"
+    }
+   },
+   "expected": {
+    "columns": [
+     "id",
+     "divisor"
+    ],
+    "kind": "rows",
+    "rows": [
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ]
+   },
+   "name": "intersects/spatial_first/unguarded",
+   "sql": "SELECT id, divisor FROM scan_demand\nWHERE ST_Intersects(ST_GeomFromWKB(geom), ST_GeomFromText('POINT(0 0)'))\n  AND 1 / divisor > 0;",
+   "state": "base"
+  },
+  {
+   "expected": {
+    "columns": [
+     "id",
+     "divisor"
+    ],
+    "kind": "rows",
+    "rows": [
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ]
+   },
+   "name": "intersects/spatial_first/guard_at_1",
+   "sql": "SELECT id, divisor FROM scan_demand\nWHERE id = 2\n  AND ST_Intersects(ST_GeomFromWKB(geom), ST_GeomFromText('POINT(0 0)'))\n  AND 1 / divisor > 0;",
+   "state": "base"
+  },
+  {
+   "expected": {
+    "columns": [
+     "id",
+     "divisor"
+    ],
+    "kind": "rows",
+    "rows": [
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ]
+   },
+   "name": "intersects/spatial_first/guard_at_2",
+   "sql": "SELECT id, divisor FROM scan_demand\nWHERE ST_Intersects(ST_GeomFromWKB(geom), ST_GeomFromText('POINT(0 0)'))\n  AND id = 2\n  AND 1 / divisor > 0;",
+   "state": "base"
+  },
+  {
+   "expected": {
+    "columns": [
+     "id",
+     "divisor"
+    ],
+    "kind": "rows",
+    "rows": [
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ]
+   },
+   "name": "intersects/spatial_first/guard_at_3",
+   "sql": "SELECT id, divisor FROM scan_demand\nWHERE ST_Intersects(ST_GeomFromWKB(geom), ST_GeomFromText('POINT(0 0)'))\n  AND 1 / divisor > 0\n  AND id = 2;",
+   "state": "base"
+  },
+  {
+   "expected": {
+    "columns": [
+     "id",
+     "divisor"
+    ],
+    "kind": "rows",
+    "rows": [
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ]
+   },
+   "name": "intersects/spatial_first/divisor_control",
+   "sql": "SELECT id, divisor FROM scan_demand\nWHERE ST_Intersects(ST_GeomFromWKB(geom), ST_GeomFromText('POINT(0 0)'))\n  AND 1 / divisor > 0;",
+   "state": "control"
+  },
+  {
+   "expected": {
+    "kind": "error",
+    "location": "int48div, int8.c:1050",
+    "message": "division by zero",
+    "sqlstate": "22012"
+   },
+   "name": "intersects/spatial_first/required_error",
+   "sql": "SELECT id, divisor FROM scan_demand\nWHERE ST_Intersects(ST_GeomFromWKB(geom), ST_GeomFromText('POINT(0 0)'))\n  AND 1 / divisor > 0;",
+   "state": "required"
+  }
+ ],
+ "generator": "not in the repository: tools/scan_pruning_demand_fixture.py; removed with the live PostGIS reference",
+ "reference": {
+  "build": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\" TOPOLOGY",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "base-covered.parquet": "143a2a9e4edb42b59c3796cd1a1f677cff719d0c0a52d04d224dee4aae9b0cab",
+  "base-uncovered.parquet": "52d460dcb1cecdccd1da5455b83dd93fda43210cffa4aa127b066dd43d2a943f",
+  "control-covered.parquet": "560aed37725a0fed6a9329a5275283b097d4420fb8e7314275b009094cf04555",
+  "control-uncovered.parquet": "f6781e738f6008887f1bae1e18be1bad8b535f536b3c74f0beac3e8bcb42c806",
+  "required-covered.parquet": "4dc8deaf7826fd193204d34ee84a32d24a34188a459f7d032987119ee49c1177",
+  "required-uncovered.parquet": "ca554cf5182fcf51b2ba4bbd91b95d45368188ce0b05a12fde680b92b7000bdf"
+ }
+}

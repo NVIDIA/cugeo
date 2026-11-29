@@ -1,0 +1,19 @@
+/*
+ * SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+{
+  global:
+    cugeo_geometry_cudf_*;
+    /* RMM's per-device resource registry (function-local statics of inline
+       functions). They stay exported, as RMM requires, so this library and
+       libcudf share one registry: the router installed as the current device
+       resource then also receives libcudf's own temporaries. */
+    _ZZN3rmm*6detail11get_ref_mapEvE*;
+    _ZGVZN3rmm*6detail11get_ref_mapEvE*;
+    _ZZN3rmm*6detail12ref_map_lockEvE*;
+    _ZZN3rmm*6detail16initial_resourceEvE*;
+  local:
+    *;
+};

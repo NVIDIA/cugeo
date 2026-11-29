@@ -1,0 +1,953 @@
+{
+  "manifest_type": "curaster-fixture-oracle-manifest",
+  "schema_version": 1,
+  "fixtures": [
+    {
+      "id": "rpc.ordinary-warp",
+      "artifact": {
+        "path": "rpc_reproject.json",
+        "sha256": "d0fef21068f3c74d04f133e80cd4e65904785bf3d5bf06cacf357e271ac9a588"
+      },
+      "source": {
+        "id": "analytic-rpc-warp-inputs",
+        "file": {
+          "path": "../../scripts/generate_rpc_reproject.py",
+          "sha256": "2a54e8327d5100aa77c123c835f1af6bd180ce938a5517d43e9fa4e0f9777f64"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_rpc_reproject.py",
+          "revision": "2a54e8327d5100aa77c123c835f1af6bd180ce938a5517d43e9fa4e0f9777f64",
+          "retrieved_on": "2026-11-20",
+          "description": "Analytic nonlinear height-sensitive rational sensors, independent whole GDAL warps and point-footprint models."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "rpc-warp-reference",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL",
+          "version": "1.4.4/3.8.4"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_rpc_reproject.py"
+        ],
+        "options": {
+          "gdal": "3.8.4",
+          "rasterio": "1.4.4",
+          "rasterio_gdal": "3.8.4",
+          "gdal_sha256": "ea0cc2d10ca69e428cc4d70ea9c1e7e2f5af2108bc2339e7ed653f6508655ebb",
+          "geometry": "GDAL RPC transformer at every destination center; exact mapping, no approximation",
+          "pixels": "GDAL whole nearest warp and independent point-footprint nearest/bilinear interpolation; all bands unify nodata",
+          "generator_sha256": "2a54e8327d5100aa77c123c835f1af6bd180ce938a5517d43e9fa4e0f9777f64"
+        },
+        "inputs": [
+          {
+            "path": "../../scripts/generate_rpc_reproject.py",
+            "sha256": "2a54e8327d5100aa77c123c835f1af6bd180ce938a5517d43e9fa4e0f9777f64"
+          },
+          {
+            "path": "rpc_manifest.json",
+            "sha256": "5168b88c1986bd4638036b226e1db02c8f51a101777c74ddca7c0110ebe728fe"
+          },
+          {
+            "path": "rpc_suggested_output.json",
+            "sha256": "65d7bb8347332a8764bf634cb06ea8b9ddc8cce87c5b3eda07099d91b35799b0"
+          },
+          {
+            "path": "rpc_transforms.json",
+            "sha256": "c1e21601cbc7c35979bed25cf920177077601021a952dd59478727d448f2eec4"
+          },
+          {
+            "path": "rpc_reproject/0000.json",
+            "sha256": "82a77c920072f4989eadd984f83ccacdbb79cc4b202b5d48cbe8a14f2231c5cc"
+          },
+          {
+            "path": "rpc_reproject/0001.json",
+            "sha256": "5e5d4f9fe469f26382a4ac4700812fe9b6f59bb7f81cfaa1195f24c25fdb2c7b"
+          },
+          {
+            "path": "rpc_reproject/0002.json",
+            "sha256": "69112b31d4bf07c1b88bcb7d183b79eb47b92042d9d591aff79a6c85659917af"
+          },
+          {
+            "path": "rpc_reproject/0003.json",
+            "sha256": "3ee009457104fb0c2828e7cb74f67858bfd29104514da356f3f165211ab15630"
+          },
+          {
+            "path": "rpc_reproject/0004.json",
+            "sha256": "bf0979386f5dd997912837c30cbaa5723f408b8b83e93bbcce58dd28ba7cca11"
+          },
+          {
+            "path": "rpc_reproject/0005.json",
+            "sha256": "fb02d42707d9032a908600fb110d81b5de71a3759dd0e570cc5fb8cbf87e3e8d"
+          },
+          {
+            "path": "rpc_reproject/0006.json",
+            "sha256": "cbae36d9a68a4f8a58ca174b903219e48fc93a0807623d412a981687c3596f44"
+          },
+          {
+            "path": "rpc_reproject/0007.json",
+            "sha256": "0fc1c3eb1eb37ef1017a345d549685f05f5d78c1a1c55550759b2bd8a4c2b418"
+          },
+          {
+            "path": "rpc_reproject/0008.json",
+            "sha256": "434f72b77820cec96deb32c2da272076076adfdd0813d383f1a41e8ef3ea1705"
+          },
+          {
+            "path": "rpc_reproject/0009.json",
+            "sha256": "e050e614b1e142eb0767388d6b7b52f4e24652f70bab979a78a9325f3eb97f07"
+          },
+          {
+            "path": "rpc_reproject/0010.json",
+            "sha256": "1e9cd05d5af4c14f88d574036a0bd6837a81a7c49a8fba86715b6dd102214a14"
+          },
+          {
+            "path": "rpc_reproject/0011.json",
+            "sha256": "5a94174fa871a0049f2550a204e58b1b659eb826d0afbc4645722f22507e4e33"
+          },
+          {
+            "path": "rpc_reproject/0012.json",
+            "sha256": "ba9699e244baa522fe43c7ac7fad118f472f153f4ec51431b14055e1b56fbeee"
+          },
+          {
+            "path": "rpc_reproject/0013.json",
+            "sha256": "91f5805dd2445b96e47ccef673b0707c65a386526f643126c38a589dbb7f7117"
+          },
+          {
+            "path": "rpc_reproject/0014.json",
+            "sha256": "917caa4e9973831a95f569773c9b0ed934786c79d23cd83ace9f125282816b99"
+          },
+          {
+            "path": "rpc_reproject/0015.json",
+            "sha256": "534f81c60ce48011d50e294d0d85c14e62e8410934643cbd7ff52963552ded2e"
+          },
+          {
+            "path": "rpc_reproject/0016.json",
+            "sha256": "36310329608eea0fac6f14e0dc49293adc543c69037ec4412f8aa26b47e9bfb0"
+          },
+          {
+            "path": "rpc_reproject/0017.json",
+            "sha256": "e8adfa4b80d0baca51d68580953dea7f4bd8bf2e6b690f3fb59868ec2d265db8"
+          },
+          {
+            "path": "rpc_reproject/0018.json",
+            "sha256": "ddeb8170b6f62d9ca0e8d1c8ae086113764a0b3594cf7e7b87cd27f3b58318fc"
+          },
+          {
+            "path": "rpc_reproject/0019.json",
+            "sha256": "874489cfceec23dc0c6620a1428d8e549b53d342cc445020bc8a78c7bf7fa610"
+          },
+          {
+            "path": "rpc_reproject/0020.json",
+            "sha256": "7ddd11554f947ee33164e6f6e1b275cea30836807130de65b49e9cfc748a8e33"
+          },
+          {
+            "path": "rpc_reproject/0021.json",
+            "sha256": "8e5a7c580acb99bd9f57e3b5389357ef17879c64d413030a86978e1780cdd39b"
+          },
+          {
+            "path": "rpc_reproject/0022.json",
+            "sha256": "f76d41a97ae03d72c062e95cf135155cfb97ddb57a968cfff6dfc692254a7f82"
+          },
+          {
+            "path": "rpc_reproject/0023.json",
+            "sha256": "de0925f5b985de582b66ca01e86200bec46cd0ee4dfa4805471d4543e03a6775"
+          },
+          {
+            "path": "rpc_reproject/0024.json",
+            "sha256": "4c999e23b4d0b62b2dc612368e0e83df0e1394c8eec9ce344c32722202b45830"
+          },
+          {
+            "path": "rpc_reproject/0025.json",
+            "sha256": "a4f827908b262dc226e39c8871eb7f35cdd746b02a81ebf5e240d451acfed56d"
+          },
+          {
+            "path": "rpc_reproject/0026.json",
+            "sha256": "c9be449feaacfde86e0df53989c62ab60287319ee8451ad0a7ee2d115b646d92"
+          },
+          {
+            "path": "rpc_reproject/0027.json",
+            "sha256": "4b96474117b87052f2181747838f261c0fe34a99cdafd280884bfc32c9b6cb9f"
+          },
+          {
+            "path": "rpc_reproject/0028.json",
+            "sha256": "d6ebc85f695abccdda97ed4abf0925cdaf007448618bb25d572864e89f75fe95"
+          },
+          {
+            "path": "rpc_reproject/0029.json",
+            "sha256": "7c5d46ec497c1dd2d29e74da864da93f9770ef044977b8afdd168d6f1f3ed894"
+          },
+          {
+            "path": "rpc_reproject/0030.json",
+            "sha256": "f9833cd25ec05d8fb20e5ebc3a4a5520df565ecab01225069550f163ac6085ad"
+          },
+          {
+            "path": "rpc_reproject/0031.json",
+            "sha256": "7fa3f38ef6323e4fdeb1e64b671cbcbdf33386e5414dbd28d73f91e24b4eabae"
+          },
+          {
+            "path": "rpc_reproject/0032.json",
+            "sha256": "116096cfee431ac727e5faf4929403f0b48de4f2c6885652af17c9f387724150"
+          },
+          {
+            "path": "rpc_reproject/0033.json",
+            "sha256": "95819f0daeb427bd23cfbb3a4b037dd03a633e9f11863769a09fdf2bfd5e38c0"
+          },
+          {
+            "path": "rpc_reproject/0034.json",
+            "sha256": "9df6967231fdb53d026015f2057b0b96e2d3c9e0d7b391158b9b8219345a3ae5"
+          },
+          {
+            "path": "rpc_reproject/0035.json",
+            "sha256": "d026b7c896bac036ff639aed139688f1345f64e587ded9e04812c9c6c5165319"
+          },
+          {
+            "path": "rpc_reproject/0036.json",
+            "sha256": "106c7255cf3053ac8e02e4040aabaa80cdadce99cc480ab10b60ed9f7310e0d2"
+          },
+          {
+            "path": "rpc_reproject/0037.json",
+            "sha256": "bea0691f23608509e66aa60e8b65ab1c948391a36982070bd15f857220eddd2a"
+          },
+          {
+            "path": "rpc_reproject/0038.json",
+            "sha256": "3cd84f94eb205cccac58a527a5b2c90df35f4be9607352ff55d16df05cbed729"
+          },
+          {
+            "path": "rpc_reproject/0039.json",
+            "sha256": "bae770665cc95f27a5579ac23b34c62d2193a13091a2fd66a34284cc7f82e9cc"
+          },
+          {
+            "path": "rpc_reproject/0040.json",
+            "sha256": "5d1dfb56cb1eb4bd08d04343ce2d8c14a43165a77d337eb12227bc074bfa7c31"
+          },
+          {
+            "path": "rpc_reproject/0041.json",
+            "sha256": "4e7558644751a0eac56ef5b600ff12af7a47c099c4308ba966d500066b40086e"
+          },
+          {
+            "path": "rpc_reproject/0042.json",
+            "sha256": "477c624fb2030efb5e3f560f313dc0c6c461983ea92cacc25eb34d2698574df2"
+          },
+          {
+            "path": "rpc_reproject/0043.json",
+            "sha256": "a6c125e67b994a444b9b499abdc0a0e7b0f666952778aff5a5c44abbf1f48266"
+          },
+          {
+            "path": "rpc_reproject/0044.json",
+            "sha256": "a3ba6cae1f08f31e192ff9d2adc72bb1c758f2799d994cf42ae28fa40a51c513"
+          },
+          {
+            "path": "rpc_reproject/0045.json",
+            "sha256": "eab719ec339b6fec1dce94e08211013ac7cee7d70760015b9b779365eecafd28"
+          },
+          {
+            "path": "rpc_reproject/0046.json",
+            "sha256": "71cae9db5d54bbf5efde9d26b562396deb06afc7fa2d74fd5abc089ec33fd1d2"
+          },
+          {
+            "path": "rpc_reproject/0047.json",
+            "sha256": "c81fba93d3f970584db16796915c5cf299c58349c1806d19c8228261f371c67e"
+          },
+          {
+            "path": "rpc_reproject/0048.json",
+            "sha256": "b274d74e828c4b7e63928a5521bf0c7c84ec503c7cbcb2d342ea8a647407cf1b"
+          },
+          {
+            "path": "rpc_reproject/0049.json",
+            "sha256": "3f71756bb9739292081f70d1e62a8aafe6b9747e1d487b4e781a648326041baf"
+          },
+          {
+            "path": "rpc_reproject/0050.json",
+            "sha256": "d6ade08f758c3bd9355f7e93961b7af9d38135b2356decfbe39aacd689da9831"
+          },
+          {
+            "path": "rpc_reproject/0051.json",
+            "sha256": "92f4686d7670dec5dfd29baafd4f8be9ba5c9442f9e5d4b12d87d8d49a1513c9"
+          },
+          {
+            "path": "rpc_reproject/0052.json",
+            "sha256": "a90bc6b05cb9cc9d88ee8b52ba8165e2145290706ea99d20fa4c9b220967dae5"
+          },
+          {
+            "path": "rpc_reproject/0053.json",
+            "sha256": "e8fbc6822e415abfb78ac844c3d7941789b4e583fad36be0c6f50e03c3596d92"
+          },
+          {
+            "path": "rpc_reproject/0054.json",
+            "sha256": "7b414a8cdea62a79522b757f331a8a5d88f7a320baa0ee5481adf0c2dcce940a"
+          },
+          {
+            "path": "rpc_reproject/0055.json",
+            "sha256": "146b844ac484ca042c30beb1da96d49e4b178ff398a3845af74eac82df6d84a3"
+          },
+          {
+            "path": "rpc_reproject/0056.json",
+            "sha256": "778ce9ca71d8b617eaf6868c7b2cd4cfb94b6eb77d547a658b0aab611c9964a9"
+          },
+          {
+            "path": "rpc_reproject/0057.json",
+            "sha256": "27b4fcf5f944db11ed602ff40fe51b496d87ef826aa2bfe09d79033f7eb48dee"
+          },
+          {
+            "path": "rpc_reproject/0058.json",
+            "sha256": "c60c92932fa4d187d4fb63ca7d1a092e9598e29d07466c55d5c0e83f47b0bd6c"
+          },
+          {
+            "path": "rpc_reproject/0059.json",
+            "sha256": "5fc2fbbe4cb0de966170b59d31f0091d7486cb15474948ee10446f5086784625"
+          },
+          {
+            "path": "rpc_reproject/0060.json",
+            "sha256": "65c9f685420dc7bd8c6becc9ebb498c0f1cf4610e1bd6fa01cdf5f0d5452148e"
+          },
+          {
+            "path": "rpc_reproject/0061.json",
+            "sha256": "0394ae885803a340c663b203db9aca6b6b5ac7898853a8b2519a008037d54818"
+          },
+          {
+            "path": "rpc_reproject/0062.json",
+            "sha256": "f0c4ef2e19501ae574bd441ff4f88ac0d4837f2edc4bfb647200d025fe6e81d2"
+          },
+          {
+            "path": "rpc_reproject/0063.json",
+            "sha256": "d4281155735738240c8ef2595a79d5a1a690c1ba6dd603e4e163aea341199fe6"
+          },
+          {
+            "path": "rpc_reproject/0064.json",
+            "sha256": "b828c05ca0a5e564f0753e344495ed420505bdaea340eb482c378d26f876ee90"
+          },
+          {
+            "path": "rpc_reproject/0065.json",
+            "sha256": "6a8d1939b70cac12cb5485bc37e02427a998c9410bed8baefc6cac62f3eebf7c"
+          },
+          {
+            "path": "rpc_reproject/0066.json",
+            "sha256": "3b8788e393d6e857fc0b8a9edb559d2d213f20ffcf81948831e9708256c83e19"
+          },
+          {
+            "path": "rpc_reproject/0067.json",
+            "sha256": "44cbb149d767f952aa5a6fc59ff4ca7c634c588f1becd99b326fe94c891f5b42"
+          },
+          {
+            "path": "rpc_reproject/0068.json",
+            "sha256": "8671b861de630c759e6c70996a552aca3f10e33a20e091d1d9cda0e128b48166"
+          },
+          {
+            "path": "rpc_reproject/0069.json",
+            "sha256": "39c588dc5b5cedbfd334495755c6ed801e652b88f96fbe66fb99ed4f8d48f631"
+          },
+          {
+            "path": "rpc_reproject/0070.json",
+            "sha256": "5f4e604d98cfae04ab3d25e677fa6912d5a35289c0a2d38f16e7c64c5dce71ff"
+          },
+          {
+            "path": "rpc_reproject/0071.json",
+            "sha256": "900fa5616eaa897d3e5da0e64731dd74266859bcc85f23db66d55c74fa41a3ab"
+          },
+          {
+            "path": "rpc_reproject/0072.json",
+            "sha256": "9c0f6a6bb27bc32393cbfcfd64cb0b766d9347d967d67509cfd66f95b06490ea"
+          },
+          {
+            "path": "rpc_reproject/0073.json",
+            "sha256": "ed8f7a9e058730fe2a9b3e3c7a0e10117edb405ec3cc993ff23e5ea017938154"
+          },
+          {
+            "path": "rpc_reproject/0074.json",
+            "sha256": "b2a0af582ea8e77b41913b09a45f787f8e73e89a889986efe34cbd7aa125ceb1"
+          },
+          {
+            "path": "rpc_reproject/0075.json",
+            "sha256": "6e5e69f0069afb51d798709ec1bce9e9bf4c14908b0771ef9bc0d21b942af94d"
+          },
+          {
+            "path": "rpc_reproject/0076.json",
+            "sha256": "de5f0f746f3b80e11d6375bf7d0adc11b419ffbdb3407fad52f0796202a6a7b6"
+          },
+          {
+            "path": "rpc_reproject/0077.json",
+            "sha256": "62ef729372879068e55e279a852d61add7abb3cf475c61763624fe60c0066423"
+          },
+          {
+            "path": "rpc_reproject/0078.json",
+            "sha256": "a6f389c710b42fc3a2dc310c8dc0fa39bbacdd9eea41dd1e7e7efaa670b67645"
+          },
+          {
+            "path": "rpc_reproject/0079.json",
+            "sha256": "0e485a0907d03c6f17532e02b8e8540b0b8fbce57da21d244ff0dcc78aa120e3"
+          },
+          {
+            "path": "rpc_reproject/0080.json",
+            "sha256": "303c2395e3f5e53e7e895b41caa67a72e44c6590998f14d6807706609e6d495e"
+          },
+          {
+            "path": "rpc_reproject/0081.json",
+            "sha256": "4bc0de6702792c84fbb1fde0e9ae2bf9acfd5db3b0a7433793db22380d1bfd32"
+          },
+          {
+            "path": "rpc_reproject/0082.json",
+            "sha256": "b89d86577c19fa2083de1e373f4dcfefdd55f77313f9ea830d273e5bd06a04a8"
+          },
+          {
+            "path": "rpc_reproject/0083.json",
+            "sha256": "ea3c64a4211fc266f345f6f5c9090a54c3e69f6bbb01f75638120ef600e6ff9b"
+          },
+          {
+            "path": "rpc_reproject/0084.json",
+            "sha256": "5dbfc4d2a8da2078ced8573ea65a6e5a7cf76fa27ff1c8f5aee65924cf4d2666"
+          },
+          {
+            "path": "rpc_reproject/0085.json",
+            "sha256": "45572e310b1585b0f405b417c62e993185ee973ac3c402757539d04fcfa08a41"
+          },
+          {
+            "path": "rpc_reproject/0086.json",
+            "sha256": "32c5e46f38a7564c07d091a1a275ff6f96573b32ccbc0765bc67cfe908515219"
+          },
+          {
+            "path": "rpc_reproject/0087.json",
+            "sha256": "be6fb5d067753ec66cea9a889be2984ca8214697b61ebe56512b86e716987661"
+          },
+          {
+            "path": "rpc_reproject/0088.json",
+            "sha256": "d0837a3a66b560d88e5179f8d4a66156316226f0a090e8d626dea5d9b27d4648"
+          },
+          {
+            "path": "rpc_reproject/0089.json",
+            "sha256": "5a9fa71c59673b5975f2bc4dcb28e70986d2cae17acb64cc09777d361135f0dc"
+          },
+          {
+            "path": "rpc_reproject/0090.json",
+            "sha256": "23534b7c35e2b46aa6d25ee23138aff818c9480e2474f76cf22b40fca508c272"
+          },
+          {
+            "path": "rpc_reproject/0091.json",
+            "sha256": "d4ff5f00d854be93cea1b2db5e6063f893d2cb1101cc340d930583f14c4a277f"
+          },
+          {
+            "path": "rpc_reproject/0092.json",
+            "sha256": "a23aee403a9f3c264baf9aaafe780337a82d1f385a55e00abaa0e6a4d96c2165"
+          },
+          {
+            "path": "rpc_reproject/0093.json",
+            "sha256": "3f242b9694a2f520cde5752d24234d03bcad2857eccba152183c190943b15565"
+          },
+          {
+            "path": "rpc_reproject/0094.json",
+            "sha256": "adad48311ecabe93cb239863c13f36c7df88f783cdfc80134bd17aa752edc0fb"
+          },
+          {
+            "path": "rpc_reproject/0095.json",
+            "sha256": "a4694f68b091f7d0efcac2f78a32706a9443fdb012ab8951e4b9fcef4ae9873a"
+          },
+          {
+            "path": "rpc_reproject/0096.json",
+            "sha256": "ed86d75f64519bb66813e875e47fad1457cac32adc0dd4d5cf094169ba074d07"
+          },
+          {
+            "path": "rpc_reproject/0097.json",
+            "sha256": "b4514ad2c655f3418af17356970681665c1bf2c77fba2fad29c2e4fd9d267fa0"
+          },
+          {
+            "path": "rpc_reproject/0098.json",
+            "sha256": "11a179ca96cbe9c32518924e2ce2f826ed993fae18f20136734bcd2c918663a5"
+          },
+          {
+            "path": "rpc_reproject/0099.json",
+            "sha256": "f194e40d8c0f9c2b5b95e4f6e292fc1fcf9f4caef444bc162053c5cb44bfdc31"
+          },
+          {
+            "path": "rpc_reproject/0100.json",
+            "sha256": "9542429350298bf58ff75c7e8d56fb8e5499e2da9b2bb1e5cc0264e5ed405781"
+          },
+          {
+            "path": "rpc_reproject/0101.json",
+            "sha256": "4ed1fa467dfd12f9f1896353210e6275570b0a12e4d2613744f4e0f0a3756252"
+          },
+          {
+            "path": "rpc_reproject/0102.json",
+            "sha256": "003e352b48f3e06c70d967f29c6770c194870122d7d4ee66ad6f1b9c401a6afc"
+          },
+          {
+            "path": "rpc_reproject/0103.json",
+            "sha256": "c35cbb9200c480244f84980a1cffc6013731a04cbb5513f1dc3fa1b1992782c8"
+          },
+          {
+            "path": "rpc_reproject/0104.json",
+            "sha256": "95da77d038da1af23be9bf6cba953923922732b2d5849e3a2c4c92d2bb315371"
+          },
+          {
+            "path": "rpc_reproject/0105.json",
+            "sha256": "9f2c7c8b07dd1b6673f04eee6e6d6f3b0464d06cd9834bccf309d00ab759ddf6"
+          },
+          {
+            "path": "rpc_reproject/0106.json",
+            "sha256": "14c8567dc26e99f2c2d442a937a06df89f53ad4c902fa351d28fc1c1994bcc0b"
+          },
+          {
+            "path": "rpc_reproject/0107.json",
+            "sha256": "037597951acbc56ce9e90710ceba1aebe72d21d9e9103da6fca8264ecee50181"
+          },
+          {
+            "path": "rpc_reproject/0108.json",
+            "sha256": "c39aaa13313937eeb403f653251fab495f9e7d7efd1209879a4bc6ea9648f688"
+          },
+          {
+            "path": "rpc_reproject/0109.json",
+            "sha256": "0a8cdcb8f1d4666f183e1e24ab7239eb5d5cebdfd34dc7a88a7cd28bc26edca6"
+          },
+          {
+            "path": "rpc_reproject/0110.json",
+            "sha256": "23fb7ccfbef5d954d9c70bf734ca7d05a9acf59cdf4669521b67962931d328b5"
+          },
+          {
+            "path": "rpc_reproject/0111.json",
+            "sha256": "5f84b2033f4aa71ccc09c50173da42f03a6f3b58680ef7e5dd592a127a87fcd7"
+          },
+          {
+            "path": "rpc_reproject/0112.json",
+            "sha256": "0655a030391dfc8fcec5a4a58b941be8047e9b3bc2112e6cf655add8d12dfa77"
+          },
+          {
+            "path": "rpc_reproject/0113.json",
+            "sha256": "e024eaf614a1aac0b8afc1fe8c29714d50049dcf110a4e00524540bb9da52563"
+          },
+          {
+            "path": "rpc_reproject/0114.json",
+            "sha256": "3dac475e7ea005150e151994031207efb14fccc5bdd425eba630a8f409b40c7a"
+          },
+          {
+            "path": "rpc_reproject/0115.json",
+            "sha256": "21689eb8970c21c3e24449fb588e859ef20783534085e12c67ad1775754bc57a"
+          },
+          {
+            "path": "rpc_reproject/0116.json",
+            "sha256": "da9f4e050e1260758643e5c86397cb1fc9fa8d33392774486b8244e02ffc4422"
+          },
+          {
+            "path": "rpc_reproject/0117.json",
+            "sha256": "a1853189f6e002f1a9ae0386df3cb82db89ba4decfa4a65a3ba6ac723f5646a4"
+          },
+          {
+            "path": "rpc_reproject/0118.json",
+            "sha256": "8c88c28411e85f0815e9b803af83ec049f477f9fa18e002913f6d238187813c7"
+          },
+          {
+            "path": "rpc_reproject/0119.json",
+            "sha256": "e5b3f20658ed21d41a86f4072f0a64b09249764234f6ecfc67f5824596fb6a53"
+          },
+          {
+            "path": "rpc_reproject/0120.json",
+            "sha256": "a53e73fcb3bd9c68ae30a4b24cd429ae1dd9670af85373b498a2fec2480f4361"
+          },
+          {
+            "path": "rpc_reproject/0121.json",
+            "sha256": "7942b98b365c9eb4b9b5a418b1c9ec26ee07aee60c99e9fda0e80d87ce56ce66"
+          },
+          {
+            "path": "rpc_reproject/0122.json",
+            "sha256": "2078390f9cbc996397c1b3bd4a7d59296c9cab4d96629800bd59c0238ff6ed01"
+          },
+          {
+            "path": "rpc_reproject/0123.json",
+            "sha256": "e974b8ca303cca2a739c730c2c2ce3a963d36785342a64f0018f2fc84fe61752"
+          },
+          {
+            "path": "rpc_reproject/0124.json",
+            "sha256": "b8d3646ce8710581590839d765fa90e2f201ff19f32c4a6076f503df1b8dba32"
+          },
+          {
+            "path": "rpc_reproject/0125.json",
+            "sha256": "e703d08f92208c64e4204ae8165bdff8f9b14525ae76bc617846e475e4a5247c"
+          },
+          {
+            "path": "rpc_reproject/0126.json",
+            "sha256": "1261f673f63c19f24a2738573b5d3abf2050dfcd951ec8c1c624bd01d8ddf41e"
+          },
+          {
+            "path": "rpc_reproject/0127.json",
+            "sha256": "f233d44adff797b40c46c5015955b5dfcf4a10ba9e8a48b801b60f8f882a71b4"
+          },
+          {
+            "path": "rpc_reproject/0128.json",
+            "sha256": "2ded8a58bd3b566cdbaed673c8a4fbc645da0aa031b9090ce1792c7451904462"
+          },
+          {
+            "path": "rpc_reproject/0129.json",
+            "sha256": "f780fe03ae8e83d1d5b3dae6f45ae56f17e04f9c15367b2e79589fe7dac7cd8d"
+          },
+          {
+            "path": "rpc_reproject/0130.json",
+            "sha256": "6f80dca659ac65d49770a8413e32d03232f7d48c8fa1990e98cfe41354282ee1"
+          },
+          {
+            "path": "rpc_reproject/0131.json",
+            "sha256": "2348dc2278d4811ef2717a9420eb06899b5534f7b4efab8d07a5512c39244397"
+          },
+          {
+            "path": "rpc_reproject/0132.json",
+            "sha256": "d97d551705f62d7de95c92d595f88e67f77c1d3af014546364486b83c68ac34a"
+          },
+          {
+            "path": "rpc_reproject/0133.json",
+            "sha256": "626bbc5c1cb6f0f289c280f4d95d88cf3b24c657f1e9e080d2321b811f6bf706"
+          },
+          {
+            "path": "rpc_reproject/0134.json",
+            "sha256": "66b7d7291d7a8afe5a088a9137e1b8e1bfc246f2b82865e261b89160f059e92a"
+          },
+          {
+            "path": "rpc_reproject/0135.json",
+            "sha256": "532936f9e2b23bfefe9d61c9f0645e6edda6c6c72d3ebb030207030cc246606c"
+          },
+          {
+            "path": "rpc_reproject/0136.json",
+            "sha256": "0f24e8d169f68bed83eff684e5443f3decb8941cabc32f8e8cc1071f0c3c7321"
+          },
+          {
+            "path": "rpc_reproject/0137.json",
+            "sha256": "e0f4e18f22480392b8a0b6bd4697b2aff4bebab1638e3385ff57e8ae5fcba66f"
+          },
+          {
+            "path": "rpc_reproject/0138.json",
+            "sha256": "23dc4aaa4ce94234842b3fceaf8ebe351fcf1e979b948b325bfcad914f278f63"
+          },
+          {
+            "path": "rpc_reproject/0139.json",
+            "sha256": "cd2515490347b745c6fed94d6568f3bdfbe8992caa6d707b0436a3d882bd9153"
+          },
+          {
+            "path": "rpc_reproject/0140.json",
+            "sha256": "6a07f52727480e6f4d66844b4da887d50c326747bdbe2719f40bb36fbf1471a1"
+          },
+          {
+            "path": "rpc_reproject/0141.json",
+            "sha256": "7c10907f17cb895dfb9834f68305308ffaaa07909578d11f0882eb46ca5fa455"
+          },
+          {
+            "path": "rpc_reproject/0142.json",
+            "sha256": "f4acc1f4e2cefbbea2ea384bedb1ea10d4cd32c0625f354991e8a79c9e5b9905"
+          },
+          {
+            "path": "rpc_reproject/0143.json",
+            "sha256": "335c1ee6d3e4ff96af3400fbc5127cafde66f45421c1568c2d8e2f167eebc5b8"
+          },
+          {
+            "path": "rpc_reproject/0144.json",
+            "sha256": "8d1a1eaa7bbcf96cb905310da9d51b10916d3a2d4f83521ff8399e34d397f38a"
+          },
+          {
+            "path": "rpc_reproject/0145.json",
+            "sha256": "f4abba89f7a557652f70a6d7e028f14f2e7af61e27b46a7da5e45f16bd72bcea"
+          },
+          {
+            "path": "rpc_reproject/0146.json",
+            "sha256": "c1262b7530f793d5c898fd8a40e4f8f8e052fd6b0338a4102b6bbb674c45569a"
+          },
+          {
+            "path": "rpc_reproject/0147.json",
+            "sha256": "33037206e5771759d56114b26d06d3ceff0c764ec6481eeb112bdd2a160c8acb"
+          },
+          {
+            "path": "rpc_reproject/0148.json",
+            "sha256": "67a1dcafe86902bdd3679380d0a3960f19ba24a11cca5b27217c58013e2c990d"
+          },
+          {
+            "path": "rpc_reproject/0149.json",
+            "sha256": "9fada49b903dbc47be351869418f15fdda06e0ae6c2f7b3714fff2db92d754ce"
+          },
+          {
+            "path": "rpc_reproject/0150.json",
+            "sha256": "84a379dedffdf87f401702cc9b52602fa821bd5fedfb23975ac31f8b956adfb9"
+          },
+          {
+            "path": "rpc_reproject/0151.json",
+            "sha256": "fa891f6ba23a22f5e0070066ecc3f266594f8ee13fa994ad319de3950aeccd48"
+          },
+          {
+            "path": "rpc_reproject/0152.json",
+            "sha256": "7830b014e108cb7ad159c68c9e6ecb75e8fd55d732936e4b92b11a3aa4e3d281"
+          },
+          {
+            "path": "rpc_reproject/0153.json",
+            "sha256": "066adfcfdac55722389934d077f48d1fc7415722bf9f924aa10b430dd7efd8cd"
+          },
+          {
+            "path": "rpc_reproject/0154.json",
+            "sha256": "428e4b35fa3373112b192fd931680773f7f4419015e3ee55b5c1824a3288e4f4"
+          },
+          {
+            "path": "rpc_reproject/0155.json",
+            "sha256": "90a47b5cc3360e1da717f4345bbc838d6964fb554ecefb0184a06e229a991885"
+          },
+          {
+            "path": "rpc_reproject/0156.json",
+            "sha256": "e08c863c505622b78dc874d0e4a33ca799dd3c6680c5c11b9fdbefd10c73fc4d"
+          },
+          {
+            "path": "rpc_reproject/0157.json",
+            "sha256": "8b997a8059fb3abf603216724ed274899dee027b16d046bcdb67f5b85a703512"
+          },
+          {
+            "path": "rpc_reproject/0158.json",
+            "sha256": "c20bbf061b2bcd2bf99520459a4a85262aeb00a5d477babfe9231a0f61c17bdb"
+          },
+          {
+            "path": "rpc_reproject/0159.json",
+            "sha256": "110bddce49f31125debdca3b793fe3eed8413c3bfe64e7e7f8127ca1c864adf8"
+          },
+          {
+            "path": "rpc_reproject/0160.json",
+            "sha256": "3887176eb3352bcf8f91e43048a937a727950aecb1422a46fdaf2d5557c89f06"
+          },
+          {
+            "path": "rpc_reproject/0161.json",
+            "sha256": "c69559724626b686e6f98405bb46c7a2342eda4839a975ddf5a5d6d53a4b979f"
+          },
+          {
+            "path": "rpc_reproject/0162.json",
+            "sha256": "7b77ea5e7077c65c1161c14825e64c1dde235488b4a1499457520bc562143a65"
+          },
+          {
+            "path": "rpc_reproject/0163.json",
+            "sha256": "eeabf72a22ad109b485b7711bf6ff0efc89fb1706da8bf4bf211f4a3cc43a9d5"
+          },
+          {
+            "path": "rpc_reproject/0164.json",
+            "sha256": "2f8b9287a6ac1606f1f1e588cee3d948c1aa4117eff70210e0acbb9adbbbfaf5"
+          },
+          {
+            "path": "rpc_reproject/0165.json",
+            "sha256": "3c349712d0b7d23d0768cb89450b3f28c781f69e0635e40f0247b15a577ef437"
+          },
+          {
+            "path": "rpc_reproject/0166.json",
+            "sha256": "53f31700febdeb4bedaffb4de1ef662e571d85da3b738d2d6396fbe0a9df57a3"
+          },
+          {
+            "path": "rpc_reproject/0167.json",
+            "sha256": "dfcae05880807f704e050eb5af9b5e52694d8e553464eb96be4647e27b3cca07"
+          },
+          {
+            "path": "rpc_reproject/0168.json",
+            "sha256": "3323c9ec0f9f6ca3f7516a2cb5510db23a083b840e60a6a3e5c855a792a0f842"
+          },
+          {
+            "path": "rpc_reproject/0169.json",
+            "sha256": "0c28fefab4083268d74d5f38be46832b0a18e7b5c6f58dd122f7b21b4f061dce"
+          },
+          {
+            "path": "rpc_reproject/0170.json",
+            "sha256": "5760767cc5fe8fa965e96be8a4480b6b6f89e8e8a2dc1b9146db3cf7988112dc"
+          },
+          {
+            "path": "rpc_reproject/0171.json",
+            "sha256": "8586d0154e3a7e3c2d0d1016d3f9133c7eb24bb04d2ea34b42c15e8438e3c574"
+          },
+          {
+            "path": "rpc_reproject/0172.json",
+            "sha256": "fedf91ecb1e78a1ead10480743983e0ce0ecf7753430ed8cd4f413ce2766e2db"
+          },
+          {
+            "path": "rpc_reproject/0173.json",
+            "sha256": "60f430821a8e133142f7b2e08d9303eb2fc67f914098acd8db7b9ffc89e9a255"
+          },
+          {
+            "path": "rpc_reproject/0174.json",
+            "sha256": "92d0b428a51523f6858d65abe8943018d784102d90274dafa5ce6a9b2737c591"
+          },
+          {
+            "path": "rpc_reproject/0175.json",
+            "sha256": "ad7d7b0f99673bd51a7847f0632d35f4fde5568a49c5b52be9c295e1803f18bd"
+          },
+          {
+            "path": "rpc_reproject/0176.json",
+            "sha256": "6bfb1d8a02dd2a7a7c7e7e15a66a8f06355e0b256e9a926b794d9bf137806301"
+          },
+          {
+            "path": "rpc_reproject/0177.json",
+            "sha256": "d6ef2e0e8ca2ceb36235647698de0a10863579ad189b90307a66eabf18f6eddc"
+          },
+          {
+            "path": "rpc_reproject/0178.json",
+            "sha256": "405311a3094dacefc68c1ed3ae91956f9510146eca07bfd999acd1e72c2a1f7a"
+          },
+          {
+            "path": "rpc_reproject/0179.json",
+            "sha256": "f54137b93ece7127fe168ae0042d92bdc74066e3bae81a094e925184360bcc5c"
+          },
+          {
+            "path": "rpc_reproject/0180.json",
+            "sha256": "efdf71ff242f5a9893767bb524d3fd0a49c4a524f67fd32e034918f23c83a91d"
+          },
+          {
+            "path": "rpc_reproject/0181.json",
+            "sha256": "61accb9e0b51e2fea8b4f3791f79335f15812bc6874d36f4dcbf57d47077900c"
+          },
+          {
+            "path": "rpc_reproject/0182.json",
+            "sha256": "02669450c92d4e5b3cf4d29f5ab0d183234e21d4718cf04396788839144da81b"
+          },
+          {
+            "path": "rpc_reproject/0183.json",
+            "sha256": "109fa6bdbaff222d5d9b270ed1fc63a40c573de6ef994c4865ad6f4292ae731c"
+          },
+          {
+            "path": "rpc_reproject/0184.json",
+            "sha256": "92138cdb2ab9e96ba5a692613c5939291cf1c493bea6b009093b222dda6a0f6c"
+          },
+          {
+            "path": "rpc_reproject/0185.json",
+            "sha256": "5b603850b57d2ac7d73e9c5da9216d44e956b5099419b9257a4d7f9fa5961de1"
+          },
+          {
+            "path": "rpc_reproject/0186.json",
+            "sha256": "9dc75035db69aaae6f81c3eacad72d2fef7a8049d55437a3b516756d7068deba"
+          },
+          {
+            "path": "rpc_reproject/0187.json",
+            "sha256": "cc1cfe5e741e1cc4fdc63693634b399e11b11923ab718ebd82862f85bf6dc1dc"
+          },
+          {
+            "path": "rpc_reproject/0188.json",
+            "sha256": "e3481fe0040f7303deba09b253b6999d371b82b02bdf8fdc3056402d00b1e374"
+          },
+          {
+            "path": "rpc_reproject/0189.json",
+            "sha256": "8785633752c3a6929d7f4cd85c72afe359106d6e26a387264a5904689c7f3792"
+          },
+          {
+            "path": "rpc_reproject/0190.json",
+            "sha256": "33dae188265c31c578c1c8659bec6667f57f3238f535667166ef2d6d258a2b96"
+          },
+          {
+            "path": "rpc_reproject/0191.json",
+            "sha256": "a8db2b4f18fb5b804a4862098834a02955dce17be49b8effa4f863764d88b142"
+          },
+          {
+            "path": "rpc_reproject/0192.json",
+            "sha256": "6939ad018ba609e551b45bbc3d6f16091cdaad69797d5c28f18242edbfec688a"
+          },
+          {
+            "path": "rpc_reproject/0193.json",
+            "sha256": "c878d3584e7f16b3e468eb85ca7b202b7df5d3ed48206058db8368eb5fccd629"
+          },
+          {
+            "path": "rpc_reproject/0194.json",
+            "sha256": "a1fe2895e77b9a935fa43751086f3f3138809ba066711c4de9271729305bc48e"
+          },
+          {
+            "path": "rpc_reproject/0195.json",
+            "sha256": "4ec4d87e7561092862b5a7a20f65ddcc65c61257ba6b156b986b54f9964b7717"
+          },
+          {
+            "path": "rpc_reproject/0196.json",
+            "sha256": "995627133c9fedeff6db3b1761ca60cfd6cd934f0920594cd8b5787c06e57537"
+          },
+          {
+            "path": "rpc_reproject/0197.json",
+            "sha256": "f873aed35336e4ac2483aee86ca68913a0cf5166929d567888c0bcd0fc094be1"
+          },
+          {
+            "path": "rpc_reproject/0198.json",
+            "sha256": "c23275b737d5a5896c92c80a5acdbc1714629d321e594a4415dfaac84fe9af9b"
+          },
+          {
+            "path": "rpc_reproject/0199.json",
+            "sha256": "a48d600fbc64fc2203665ced1b7472d398d60f1b779f7688b01e47ab71eb2748"
+          },
+          {
+            "path": "rpc_reproject/0200.json",
+            "sha256": "1e2102030bf583c57933cc58e7cd6059f8c7a80ab4845409d10c69f8430eef83"
+          },
+          {
+            "path": "rpc_reproject/0201.json",
+            "sha256": "1f42feac7560a2b605c20e5a03238ace2217014f4096b815cab40a9c1b79acbb"
+          },
+          {
+            "path": "rpc_reproject/0202.json",
+            "sha256": "cba669d8cea231fb84b30b6ff986c15aabb6abb9634ee17d34a844d2bf0bf14e"
+          },
+          {
+            "path": "rpc_reproject/0203.json",
+            "sha256": "4e67b8dd618fd168e53d20e44d78422733fcce5a03159aa801920cfd8717f92a"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "raster",
+        "container": "json-case-index-with-encoded-native-tiff-resources",
+        "width": 929052,
+        "height": 1,
+        "components": 1,
+        "dtype": "uint8/uint16/float32",
+        "sample_bits": 32,
+        "byte_order": "json-numbers",
+        "interleave": "case-CHW",
+        "organization": "analytic-oracle",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "seed": 0,
+          "cases": 204,
+          "scope": "complete ordinary warp pixels/status/grids/footprints"
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "Rasterio/GDAL",
+          "version": "1.4.4/3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "gdal": "3.8.4",
+          "rasterio": "1.4.4",
+          "rasterio_gdal": "3.8.4",
+          "gdal_sha256": "ea0cc2d10ca69e428cc4d70ea9c1e7e2f5af2108bc2339e7ed653f6508655ebb",
+          "geometry": "GDAL RPC transformer at every destination center; exact mapping, no approximation",
+          "pixels": "GDAL whole nearest warp and independent point-footprint nearest/bilinear interpolation; all bands unify nodata",
+          "generator_sha256": "2a54e8327d5100aa77c123c835f1af6bd180ce938a5517d43e9fa4e0f9777f64"
+        },
+        "pixels": {
+          "path": "rpc_reproject.json",
+          "sha256": "d0fef21068f3c74d04f133e80cd4e65904785bf3d5bf06cacf357e271ac9a588"
+        },
+        "status": {
+          "path": "rpc_reproject.json",
+          "sha256": "d0fef21068f3c74d04f133e80cd4e65904785bf3d5bf06cacf357e271ac9a588"
+        },
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "qualified-candidate",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    }
+  ],
+  "$schema": "https://curaster.local/schemas/fixture-oracle-manifest-v1.json"
+}

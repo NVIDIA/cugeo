@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+parent = "Q10"
+class = "surface"
+expect = "same-as-parent"
+why = "trip RIGHT JOIN zone (same as zone LEFT JOIN trip)"
+
+[admission]
+outcome = "admit"
+tier0 = true
+
+[compare]
+oracle = "sedonadb,duckdb"
+order = "ordered"
+ties = "final-row"
+values = "float"
+equivalence = "universal"

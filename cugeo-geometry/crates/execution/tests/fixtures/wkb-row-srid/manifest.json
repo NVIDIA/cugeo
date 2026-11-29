@@ -1,0 +1,393 @@
+{
+ "capture_sha256": "2642ab715b0d6664145e603e9410daad979509eaf245e9267072b92a1e61650b",
+ "cases": [
+  {
+   "coordinate_tolerance": null,
+   "error": null,
+   "geometry": true,
+   "name": "publish-iso",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "coordinate_tolerance": null,
+   "error": null,
+   "geometry": true,
+   "name": "publish-wgs",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "coordinate_tolerance": null,
+   "error": null,
+   "geometry": true,
+   "name": "publish-nonpositive",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "coordinate_tolerance": null,
+   "error": null,
+   "geometry": true,
+   "name": "publish-beyond",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "coordinate_tolerance": null,
+   "error": null,
+   "geometry": false,
+   "name": "functions-wgs",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "coordinate_tolerance": 1e-12,
+   "error": null,
+   "geometry": true,
+   "name": "centroid-wgs",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "coordinate_tolerance": null,
+   "error": null,
+   "geometry": false,
+   "name": "literal-iso",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "coordinate_tolerance": null,
+   "error": {
+    "code": "CUGEO_GEOMETRY_CUDF_MIXED_SRID",
+    "divergence": null,
+    "postgresql": {
+     "message": "ST_Intersects: Operation on mixed SRID geometries (Point, 4326) != (Polygon, 0)",
+     "sqlstate": "XX000"
+    },
+    "sqlstate": "XX000"
+   },
+   "geometry": false,
+   "name": "literal-mismatch",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "coordinate_tolerance": null,
+   "error": null,
+   "geometry": false,
+   "name": "join-wgs",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "coordinate_tolerance": null,
+   "error": null,
+   "geometry": false,
+   "name": "join-iso",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "coordinate_tolerance": null,
+   "error": {
+    "code": "CUGEO_GEOMETRY_CUDF_MIXED_SRID",
+    "divergence": null,
+    "postgresql": {
+     "message": "ST_Intersects: Operation on mixed SRID geometries (Point, 4326) != (Polygon, 0)",
+     "sqlstate": "XX000"
+    },
+    "sqlstate": "XX000"
+   },
+   "geometry": false,
+   "name": "join-mismatch",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "coordinate_tolerance": null,
+   "error": null,
+   "geometry": true,
+   "name": "case-iso",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "coordinate_tolerance": null,
+   "error": null,
+   "geometry": true,
+   "name": "case-wgs",
+   "ordered": false,
+   "refusal": {
+    "chunked_code": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+    "chunked_reason": "a geometry CASE selects rows of different SRIDs",
+    "code": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+    "reason": "a geometry CASE selects rows of different SRIDs"
+   }
+  },
+  {
+   "coordinate_tolerance": null,
+   "error": null,
+   "geometry": false,
+   "name": "emptiness-mixed",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "coordinate_tolerance": null,
+   "error": null,
+   "geometry": true,
+   "name": "publish-mixed",
+   "ordered": false,
+   "refusal": {
+    "chunked_code": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+    "chunked_reason": "streamed chunks of a geometry column carry different SRIDs",
+    "code": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+    "reason": "WKB rows carry different SRIDs"
+   }
+  },
+  {
+   "coordinate_tolerance": null,
+   "error": null,
+   "geometry": false,
+   "name": "functions-mixed",
+   "ordered": false,
+   "refusal": {
+    "chunked_code": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+    "chunked_reason": "streamed chunks of a geometry column carry different SRIDs",
+    "code": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+    "reason": "WKB rows carry different SRIDs"
+   }
+  },
+  {
+   "coordinate_tolerance": null,
+   "error": null,
+   "geometry": true,
+   "name": "publish-collections",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "coordinate_tolerance": null,
+   "error": null,
+   "geometry": true,
+   "name": "publish-collections-beyond",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "coordinate_tolerance": null,
+   "error": null,
+   "geometry": true,
+   "name": "publish-collections-mixed",
+   "ordered": false,
+   "refusal": {
+    "chunked_code": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+    "chunked_reason": "WKB rows carry different SRIDs",
+    "code": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+    "reason": "WKB rows carry different SRIDs"
+   }
+  },
+  {
+   "coordinate_tolerance": null,
+   "error": null,
+   "geometry": true,
+   "name": "setsrid-collections",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "coordinate_tolerance": null,
+   "error": null,
+   "geometry": true,
+   "name": "setsrid-wgs",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "coordinate_tolerance": null,
+   "error": null,
+   "geometry": true,
+   "name": "publish-nullfirst",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "coordinate_tolerance": null,
+   "error": null,
+   "geometry": true,
+   "name": "publish-nullmiddle",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "coordinate_tolerance": null,
+   "error": null,
+   "geometry": true,
+   "name": "publish-nulllast",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "coordinate_tolerance": null,
+   "error": null,
+   "geometry": false,
+   "name": "functions-nullfirst",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "coordinate_tolerance": null,
+   "error": null,
+   "geometry": false,
+   "name": "join-nullfirst",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "coordinate_tolerance": null,
+   "error": null,
+   "geometry": true,
+   "name": "ordered-nullfirst",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "coordinate_tolerance": null,
+   "error": null,
+   "geometry": true,
+   "name": "case-nulls",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "coordinate_tolerance": null,
+   "error": null,
+   "geometry": true,
+   "name": "coalesce-nulls",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "coordinate_tolerance": null,
+   "error": null,
+   "geometry": true,
+   "name": "transform-wgs",
+   "ordered": false,
+   "refusal": {
+    "chunked_code": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+    "chunked_reason": "requires a coordinate transformation executor",
+    "code": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+    "reason": "requires a coordinate transformation executor"
+   }
+  }
+ ],
+ "generator": "not in the repository: tools/wkb_row_srid_file_fixture.py; never committed to this repository",
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\"",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "beyond.parquet": "33fcd5d5b776fb59b8799b4fa2a2865ed99f282c0c7d47ac2b3d81975a73a321",
+  "case-iso-iso.tsv": "646b231398a980be9c4f3aa2207f0bd987da063a650a6d1a3fa3692ab9ab8f95",
+  "case-iso.sql": "613d75ef811249b470978af4cc36d84867e5fc93ef2a90b6430c4fd9f00cd03d",
+  "case-iso.tsv": "6100a40211d2d1e8f44c17705bbf317a22947bf605c0786ca10a2fe65e9f23e3",
+  "case-nulls-iso.tsv": "72f6cfa0880bc6346ec61735b7a4cad7857f88f7dbac013315364c6bb15617cf",
+  "case-nulls.sql": "7f20209e6b8ec82f1ea7756bebe5deb39899c6e144ef5ca9bf218699148690ed",
+  "case-nulls.tsv": "ef283090d6827ddb2350f022a7b491873174ff1b946b0a9622ab9ea5b126a04f",
+  "case-wgs-iso.tsv": "646b231398a980be9c4f3aa2207f0bd987da063a650a6d1a3fa3692ab9ab8f95",
+  "case-wgs.sql": "09461e357c0b1ea099ecbfa19320873fa8d97f86ef848299fe30f2fd61133267",
+  "case-wgs.tsv": "453f611f4c64f5cdf007955c889102c57b0107eaeed16cf0ae77a8fa7c0b3972",
+  "centroid-wgs-iso.tsv": "a4020c9959ff46c9c218147308274f520c84b5244c9e488a16247dfecf32fdaf",
+  "centroid-wgs.sql": "08a6cd547fcad6637782da7bbc4d414f7a62065ec5963e71ebeb294e4aa364ef",
+  "centroid-wgs.tsv": "165538390b04840876ae13cc6f5743fc1c3bdd189152f6f52836204176935eda",
+  "coalesce-nulls-iso.tsv": "72f6cfa0880bc6346ec61735b7a4cad7857f88f7dbac013315364c6bb15617cf",
+  "coalesce-nulls.sql": "e22f36c8fa0527192f2b5b3c9cdb4451b8b5f64ac63a461cc848c8b216d6cf0d",
+  "coalesce-nulls.tsv": "ef283090d6827ddb2350f022a7b491873174ff1b946b0a9622ab9ea5b126a04f",
+  "collections.parquet": "4ed2a35e4b74dc774304a274dee1f3fbb2b3f33108a107e027a60e2fac606697",
+  "collectionsbeyond.parquet": "0ece452dc0047afdb1d1559ec20b08314ced29cc0e8fc1382f35f4c1e3ca8dd7",
+  "collectionsmixed.parquet": "e5f248d1db0f72f517d0454960c943048fc5a2a94f98dce0a7084e04eab42a51",
+  "emptiness-mixed.sql": "f7961edb8fbe57ddf676c86b5fcb57a5a3c13a023a34e148c7548a2467f833f8",
+  "emptiness-mixed.tsv": "e8fb5cf71968004cb31f58cd49ffa44415e86a98a5e1d940eec56f0f65f2398b",
+  "functions-mixed.sql": "cf347dacc64ba858443a158c876173f75fce6c35e3997e934e1fd9dcf089611c",
+  "functions-mixed.tsv": "aba5b3bbef255e55a50bd23ef14e9bf947e0df552f7005337d7f467ce8b82a8b",
+  "functions-nullfirst.sql": "86959666a6b631caa2c1c69537c9035858ac041835631235578b35af953de8f1",
+  "functions-nullfirst.tsv": "8baf1edc1b395a46b6fb4e15a5d74b0ceb4dbd92d50ae3347b1b033727443011",
+  "functions-wgs.sql": "eb3841282e598874404c1f7a00bb366e3c140a16dc7fe64fa890830a135431e8",
+  "functions-wgs.tsv": "a339fc39d0463314171beadee84bd77ce5a878b443251becc8f5a238ff5645ab",
+  "iso.parquet": "c2705830f3d9b140250e59cdcb6e8273aaef868b57e5fa0f8760ade59dd36fda",
+  "join-iso.sql": "fa0df4f5904f8d0c9e5454117139358f02a0cd31a88b16bb64f362a2b2e78255",
+  "join-iso.tsv": "1517ebdd70e8638b5364976c425d73a4db7079060a7508a11bcd03d5a49e985d",
+  "join-mismatch.sql": "580d22e3e28f05a762c8ba6a0193ef0e1788b22010f354036f677bc3ba1d2fbb",
+  "join-nullfirst.sql": "4131e3db1ca5ec65d3b4035bba5a1f5998c168d6e462888defe9c664d4c8d915",
+  "join-nullfirst.tsv": "4c821143126a495675c9df94e9fc0202a50782773384389991aa4528e7c00394",
+  "join-wgs.sql": "b50e5e7a459eb4015ee9c42c9d84dc3fb50c6a78aca0745c4be01ccf94ccc2d6",
+  "join-wgs.tsv": "1517ebdd70e8638b5364976c425d73a4db7079060a7508a11bcd03d5a49e985d",
+  "literal-iso.sql": "451504a3a58d23a9fbfdc2dd853eeba1cc894ec1fd2f8679a07872b108330141",
+  "literal-iso.tsv": "14c5e74c4b96ccef41cd94db73a9ec3348038ac094feca4fd897cecffa07cdae",
+  "literal-mismatch.sql": "d3626484f14d9c9d54bf3c83923d0bb8bc8bf1ced75dab37c0caf00310a6e826",
+  "mercnull.parquet": "6617ce7f3724e10cf83772a73381b924329c7fb8e69307c721eecf7937dfe89b",
+  "mixed.parquet": "2e43c0f0a2daf449ee11ec22d13f457c802db3949883232e0ca57585a7b99259",
+  "nonpositive.parquet": "4ff04b1d9a14c47a25d1ecee148f1bb53154229addc4ecd0874bd6dd467fcf9e",
+  "nullfirst.parquet": "c3ec1bf7bb158fccf8d6ac1ba17f3155934850903c742e7e259323a8f828d635",
+  "nulllast.parquet": "14e9391d9078ca2a4e526aa2cbee3e731be7a0bdb30fd477bc416e0f4ec98ef2",
+  "nullmiddle.parquet": "4cfc2689a9bf6853661453c860217f0d7bb6e82c4356ab8f1f704cd9a58ca2b8",
+  "ordered-nullfirst-iso.tsv": "8c3a177e885aae09a637e4f8d62d11cfd3113f2736b18dabcedaeb1b5ee3fe4f",
+  "ordered-nullfirst.sql": "a6dce66b5f1e618ffa3b6a6d12413bb4185131148c66372223146252fd09c0cc",
+  "ordered-nullfirst.tsv": "803841443924c2f791a7a9b066634090fb974f0945c0c385cba8c3e4c63eb81a",
+  "publish-beyond-iso.tsv": "1fc23d2b29bce635d65ca0af6635f930fe919b0a48f8d28d17be628700d6fdaa",
+  "publish-beyond.sql": "435cc3abbdadcd7b459b1405c235e2188217de8e89f7f53fbd4cb2fb76d38202",
+  "publish-beyond.tsv": "8892aaccb017f93948bc3036666d84a8f8b7b4066a15a5862120769e7e5a5d88",
+  "publish-collections-beyond-iso.tsv": "56c6d4415ab1984fd1b9d2366cac428c3dc544e0e59af65aac79fd87e4e6a0a9",
+  "publish-collections-beyond.sql": "52cb87263a246f81aa7bd468cb49052777924a9698c1011634185684c38af21c",
+  "publish-collections-beyond.tsv": "81f4a60a6c6c1aae1eb58269c5ab778a5a3244afd2ba91cbce91d67966170c12",
+  "publish-collections-iso.tsv": "35523052ec82490e099097dd1689a91d3ae1a30bbfb4788456d5190c7dd766e7",
+  "publish-collections-mixed-iso.tsv": "56c6d4415ab1984fd1b9d2366cac428c3dc544e0e59af65aac79fd87e4e6a0a9",
+  "publish-collections-mixed.sql": "df1a76b7e680fa23a45a3477747e1314c30b2705973011f6db90c71d5f6e55c4",
+  "publish-collections-mixed.tsv": "c788868d9a47d33c181a2a321442b5f788a5ead8c64d2cbc33fe217d03d2d23b",
+  "publish-collections.sql": "6a0fea245ee2e863ca7ed33f12682b58e036aba66e16705a6f55a07f0a109644",
+  "publish-collections.tsv": "5d9e8dcbe2e3962bdf1632d20a0f55c7b74967282d54008d826ca383c916e2f8",
+  "publish-iso-iso.tsv": "37c84a08067dd675ea84387eb386dc8cc32d6f9d34b7917299aae861e3f9c6ce",
+  "publish-iso.sql": "e7be2106b2a7b200b26e7d94bb4aa2647803fda02032fdab1bea41a76835faa1",
+  "publish-iso.tsv": "87a739a2f31ad0280d78c3edec4cc454f464293fe3eadeb21f4bd36c9005ac17",
+  "publish-mixed-iso.tsv": "9429c12bfc43b7554b5bcd6f7d9f28ba3a3942005e44640f94f4fa0403b9c4c0",
+  "publish-mixed.sql": "cb647a8bc1927bcd2db155ae04b3a4cb71decb96833ea64a8d14da6ab7999743",
+  "publish-mixed.tsv": "b642c2dfc9204470c3e507700fe893d9fc8f0702aeb6d6b3528af886db9259c1",
+  "publish-nonpositive-iso.tsv": "6d8084558e18623144690f81d37579d3c077514080d41c514dcb8256e5514ea0",
+  "publish-nonpositive.sql": "e11b3a397b41511b3eee1fb6640dd52ba865f4764ae989345dcbbb5cb2f49cd3",
+  "publish-nonpositive.tsv": "b5af5a4616fe9d1db70527bad224cdc9dba62ec9e972bd429658253293b49695",
+  "publish-nullfirst-iso.tsv": "65be590137318d7e3ac90d438e2f20a41ecf299e51997f54c21bae9b6d6916d4",
+  "publish-nullfirst.sql": "b8215fb0b67ec9bb12c64f6cec2436adbd00c2d084a99325f7bf243ea2059207",
+  "publish-nullfirst.tsv": "c9311fc1c7b44417650f1464f7aa7981f12c48f68eb01fb0335e1a523453f715",
+  "publish-nulllast-iso.tsv": "49aa1c3258fca14e728707b4e9397a722e3053a8419623065d49a47064401428",
+  "publish-nulllast.sql": "65b210d5f010c2f406dca1cf0340d819bda7b5c56acf014901a846359b1ae60c",
+  "publish-nulllast.tsv": "31ab7ab7945261310a33f4d90aa78bd680532daf703ffd659904be82b8212841",
+  "publish-nullmiddle-iso.tsv": "863e72c735ece438dc7a439eddc10fdb726bd6b0685c0bcde63a3d979bd25141",
+  "publish-nullmiddle.sql": "f0b7332696db6a89f065050f6c6c2e3930f3c0e6f252543275b4f56545dbaa00",
+  "publish-nullmiddle.tsv": "f69aca587c8696c5172a811ac63908ad44e2a3fc2af1caad51893fd7dceb78bf",
+  "publish-wgs-iso.tsv": "37c84a08067dd675ea84387eb386dc8cc32d6f9d34b7917299aae861e3f9c6ce",
+  "publish-wgs.sql": "af0d8ae0a8fa432da2c5bbcd26163be0606af9822643a760522cdce12bd019ad",
+  "publish-wgs.tsv": "2ffec588c4914a4d15679de45e4d167895408965a74c1bfe3ce7c04a157dcf7b",
+  "regions.parquet": "5cb19d6f8058025b0a8543466f3cd13a0807b91ab21f42f5fbb36d346de8189c",
+  "regions0.parquet": "80a6e52d8c31eab1586756662c41d5a8afaa970f8d659c264cec383c25fe0ee1",
+  "setsrid-collections-iso.tsv": "35523052ec82490e099097dd1689a91d3ae1a30bbfb4788456d5190c7dd766e7",
+  "setsrid-collections.sql": "7080b6a963ef3cfec07c1fb9a889f22677e2f85a356707e39695922bbb51d1e1",
+  "setsrid-collections.tsv": "5aef8c73d813a22a403b6136412a94e6efc98cf1f2e594e831c20a1a5f5bdc06",
+  "setsrid-wgs-iso.tsv": "37c84a08067dd675ea84387eb386dc8cc32d6f9d34b7917299aae861e3f9c6ce",
+  "setsrid-wgs.sql": "cfe5c75f7c7699a46f6e2c4ac809981aa97e107d11ca2e7a4ab4ba72f2f10876",
+  "setsrid-wgs.tsv": "9bf2eca782fb38980abf3d1d2f40f1d5051d937333be786ff3eb0f8cdf8dae10",
+  "transform-wgs-iso.tsv": "7e6a8194c2d726cb2279d4c477a435aaffbdfcb5ff8af3ca21031708ab703085",
+  "transform-wgs.sql": "7246f9306032050ebcb0d89a294957984ebeadb09d2a8602424076112cd1d6b3",
+  "transform-wgs.tsv": "6e59733350d1d516338a7cb3eb61145c8ff7ae9899e79fb07dff7ec816f87f8f",
+  "wgs.parquet": "270e31991992a6fd0f7e3de5b6c1b58fd74f9ff5998b2eecc68c2980daece5b6",
+  "wgsnull.parquet": "cbf662a9431242932bc6015d9a762f601cfce25ab64163b5da5928ba42f7409b"
+ }
+}

@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "source": "sedona-spatialbench/benchmark/answers/sf1/q9.csv",
+  "source_parquet": "sedona-spatialbench/benchmark/answers/sf1/q9.parquet",
+  "source_query": "sedona-spatialbench/spatialbench-queries/print_queries.py::SpatialBenchBenchmark.q9",
+  "source_revision": "02572d236839e91a02625ea7c0b0e607452c3556",
+  "source_query_file_sha256": "cef659dd50fef5bab479fe27e6e5af757fc991df6067727cd51b298a73d5e7ab",
+  "source_sql_sha256": "cf8da1c85945a1c6cef8e1b63e62110d30bbae2e2ec6ebba64a9e4248ad39b3b",
+  "source_sql_hash_format": "Exact UTF-8 bytes returned by SpatialBenchBenchmark.q9(), including its leading newline and trailing whitespace",
+  "source_csv_sha256": "3e76e40bd91d591263a8366cb3641a44a70b2679cdce5aab015147a800e6b6b5",
+  "source_parquet_sha256": "0cff7a37a45c1f4e62b1de27b5b594cfd602dd6747628acff7192d50417128ab",
+  "canonical_sql_sha256": "74687dbcf70721ef17a0bd0f5a2d1d45c0db3a92d15859aba58d373cfa59d086",
+  "canonical_sql_format": "Exact UTF-8 bytes returned by SpatialBenchBenchmark.q9().strip(), followed by one LF",
+  "rows_artifact": "sf1-expected.tsv",
+  "canonical_tsv_sha256": "e779e16e741079c944db6f5968e1346b7846dba482132b1504f6971b16b4033a",
+  "canonical_tsv_format": "UTF-8, LF, header included; fields joined by ASCII TAB in source column order",
+  "float_normalization": "All floating fields are finite IEEE-754 binary64 values, each spelled as its shortest round-trip decimal lexeme with a lowercase exponent.",
+  "runtime_comparison": "Compare integer keys and row order exactly. Parse each preserved float lexeme as binary64. area1, area2 and overlap_area each lie within 8 eps x S^2 of it (backends/cuda/contracts/geometry-overlay.md, Numerics), S the pair's largest coordinate magnitude in backends/cuda/tests/geometry/fixtures/spatialbench-q9-sf1.tsv; iou is the query's binary64 expression over the result's own areas, bit for bit. Do not compare against Rust Display output.",
+  "python_repr_formatter_status": "Not a product contract: Rust Display expands these donor scientific lexemes (for example 2.437378022996454e-05 becomes 0.00002437378022996454), while Rust standard formatting exposes no Python-repr compatibility guarantee. Keep source-byte evidence separate from numeric result verification unless a dedicated, versioned formatter is adopted.",
+  "row_count": 37,
+  "columns": [
+    { "name": "building_1", "type": "int64", "nullable": true, "null_count": 0 },
+    { "name": "building_2", "type": "int64", "nullable": true, "null_count": 0 },
+    { "name": "area1", "type": "float64", "nullable": true, "null_count": 0 },
+    { "name": "area2", "type": "float64", "nullable": true, "null_count": 0 },
+    { "name": "overlap_area", "type": "float64", "nullable": true, "null_count": 0 },
+    { "name": "iou", "type": "float64", "nullable": true, "null_count": 0 }
+  ],
+  "first_row": [7562, 18534, 2.437378022996454e-05, 2.548706725980828e-05, 2.2785758541344757e-05, 0.8415764980401906],
+  "last_row": [11203, 16747, 2.0772158108026702e-05, 8.622864622288611e-07, 1.4747429671394298e-07, 0.006863429084533998]
+}

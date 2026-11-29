@@ -1,0 +1,1 @@
+SELECT id, ST_X(ST_GeomFromWKB(geom)) AS e FROM tt WHERE dt BETWEEN '2023-12-30' AND '2024-01-02'

@@ -1,0 +1,263 @@
+{
+ "capture_sha256": "3efcff3708356b617a5e41395cc08cae2940b97bc9f733c873baded957985a0a",
+ "cases": [
+  {
+   "name": "overlay-line-text",
+   "ordered": true,
+   "streams": false
+  },
+  {
+   "name": "overlay-line-ewkt",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "overlay-point-text",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "source-collection-text",
+   "ordered": true,
+   "streams": false
+  },
+  {
+   "name": "shapes-astext",
+   "ordered": false,
+   "streams": false
+  },
+  {
+   "name": "shapes-astext-digits",
+   "ordered": false,
+   "streams": false
+  },
+  {
+   "name": "shapes-asewkt",
+   "ordered": false,
+   "streams": false
+  },
+  {
+   "name": "shapes-null-digits",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "points-astext",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "constant-geometry",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "filtered",
+   "ordered": false,
+   "streams": false
+  },
+  {
+   "name": "joined",
+   "ordered": false,
+   "streams": false
+  },
+  {
+   "name": "left-join-on-astext",
+   "ordered": true,
+   "streams": false
+  },
+  {
+   "name": "right-join-on-asewkt",
+   "ordered": true,
+   "streams": false
+  },
+  {
+   "name": "top-k",
+   "ordered": true,
+   "streams": false
+  },
+  {
+   "name": "text-filter",
+   "ordered": false,
+   "streams": false
+  },
+  {
+   "name": "text-groups",
+   "ordered": false,
+   "streams": false
+  },
+  {
+   "name": "point-text-groups",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "text-count",
+   "ordered": false,
+   "streams": false
+  },
+  {
+   "name": "point-text-count",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "pair-text-multirow-literal",
+   "ordered": false,
+   "streams": false
+  },
+  {
+   "name": "pair-text-broadcast",
+   "ordered": false,
+   "streams": false
+  }
+ ],
+ "generator": "not in the repository: tools/geometry_text_file_fixture.py; removed with the live PostGIS reference",
+ "reference": {
+  "build": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\"",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "refusals": [
+  {
+   "code": null,
+   "name": "per-row-digits",
+   "reason": "maxdecimaldigits must be constant over the rows"
+  },
+  {
+   "code": null,
+   "name": "left-join-digits-astext",
+   "reason": "maxdecimaldigits must be constant over the rows"
+  },
+  {
+   "code": null,
+   "name": "left-join-digits-asewkt",
+   "reason": "maxdecimaldigits must be constant over the rows"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+   "name": "solids-astext",
+   "reason": "would keep the Z or M ordinates"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+   "name": "solids-asewkt",
+   "reason": "would keep the Z or M ordinates"
+  },
+  {
+   "code": null,
+   "name": "pair-text-inner",
+   "reason": "maxdecimaldigits must be constant over the rows"
+  },
+  {
+   "code": null,
+   "name": "pair-text-inner-reversed",
+   "reason": "maxdecimaldigits must be constant over the rows"
+  },
+  {
+   "code": null,
+   "name": "pair-text-both-one",
+   "reason": "maxdecimaldigits must be constant over the rows"
+  },
+  {
+   "code": null,
+   "name": "pair-text-left",
+   "reason": "maxdecimaldigits must be constant over the rows"
+  },
+  {
+   "code": null,
+   "name": "pair-text-global-aggregate",
+   "reason": "maxdecimaldigits must be constant over the rows"
+  },
+  {
+   "code": null,
+   "name": "pair-text-aggregate-argument",
+   "reason": "maxdecimaldigits must be constant over the rows"
+  },
+  {
+   "code": null,
+   "name": "pair-text-where",
+   "reason": "maxdecimaldigits must be constant over the rows"
+  },
+  {
+   "code": null,
+   "name": "pair-text-left-one-digits-on",
+   "reason": "maxdecimaldigits must be constant over the rows"
+  },
+  {
+   "code": null,
+   "name": "pair-text-zero-rows",
+   "reason": "maxdecimaldigits must be constant over the rows"
+  }
+ ],
+ "sha256": {
+  "collections.parquet": "48198fccd0637533d9220fcd0c7ea93a14112fae508ead66b92d21ab0be54e08",
+  "constant-geometry.sql": "d791750f2d3008f07fbc66611be9c5106a2aab213f9e8abab1799aa48f40408b",
+  "constant-geometry.tsv": "6453059e1b38d450ce4c1e8b6302ce9b701db05dde389f37873dfa2f0d05db9b",
+  "filtered.sql": "90ddf158acfff5633cb93aed6fb0cf92fdd6783dd23371d47d8efdebecdbd09a",
+  "filtered.tsv": "e98786cf0e5b6d0b61f3167cf6d929c85d59e8ddd976aa77569e7c8b8fa4eadd",
+  "joined.sql": "0b63d8c30417d392932f238aa61ef4495dcddc2013405c35161bd914a4106def",
+  "joined.tsv": "50b7ccbf501e5b3d3ac191e192ab03a11e1080d7994bdf697baad6bd68774d15",
+  "left-join-digits-asewkt.sql": "1c985e286d1135b000a68eccdacd72018b30e406e02cda38ab45d27538daf643",
+  "left-join-digits-astext.sql": "d955e3f3a9df82217bf7879fdea417a5416f50171ff758f0247f6720602bc38b",
+  "left-join-on-astext.sql": "0395814dc44f345230e002010e67360ce1482f97add1f088cb67ce9531429308",
+  "left-join-on-astext.tsv": "a4fcda447798229f0e651af2151799d8359f70e8b10eee9ea8b7615e8db3535b",
+  "overlay-line-ewkt.sql": "8792fcf2058c362e4c16925ddb495a13f096b7d663809087cfaf4df7d0cb2dfd",
+  "overlay-line-ewkt.tsv": "7088b2a79703119ac4abffe9f3a9efc71e0bbb25965350e7f74453857d1e2f4b",
+  "overlay-line-text.sql": "7908874d87e9010701eb45c30a5987cd344d870375afddfb9eff2d5b813f25b9",
+  "overlay-line-text.tsv": "4ca3dc728eb087258bb2fe7a65fcbf4fa59f5aef13f9f54a30d907f530f42d1c",
+  "overlay-point-text.sql": "ae206c959a66017198b6aa90fa39783391a724b72d76cf77dc41ef1af033cc2c",
+  "overlay-point-text.tsv": "fb9299f355c624830aaf38665103dae792d2a2b68c962b1daf221c7e54475013",
+  "pair-text-aggregate-argument.sql": "6e2579334737a9da89012a56387bc07577d35a43bb756e7b83cc2141dc77a528",
+  "pair-text-both-one.sql": "3c2104ca3a5bae2655baee6db6559afe9497122a2f930a8cd21d0ad133eecedb",
+  "pair-text-broadcast.sql": "36751320c228536504ed4a333267184624c229c0d338726c18967f6e2ee502e0",
+  "pair-text-broadcast.tsv": "7bc81c3cca476b3df11043cc505a7e4e7caa3fbd3b4bab3fdf6358cf06056e34",
+  "pair-text-global-aggregate.sql": "935ed2fe1ec67f084a081f9528185523db933eb7f3c9b68c0fc1efb10c0db4a8",
+  "pair-text-inner-reversed.sql": "f093fdfef0681d49c0484cb0a5a938bd70ba0213fff5ca7931cda6a3b91bdedf",
+  "pair-text-inner.sql": "2d5e3941414b4585517f023ef2a76e5790fa27f1c44cdde48b4fd60bad0c9390",
+  "pair-text-left-one-digits-on.sql": "2f85387d99d44e4979e9564f6c2d3ffea73be4727f742a36c0145770ef4dbe1a",
+  "pair-text-left.sql": "1237b31c352daa06ddb8a3b56d93f52fa125c43e0346e7f97a8781dd1f8029cc",
+  "pair-text-multirow-literal.sql": "39b0c631a788550911e5c1e0062160de6e1042504c89038a3565a16e994cc028",
+  "pair-text-multirow-literal.tsv": "b12f3be5f20e260288c1805b6acec89f3d46ff1fb47a37cb40b502335766f576",
+  "pair-text-where.sql": "3491bf30f489f221b15601ec969ccbcb2bbb8651b8f0c6e548398bf559aaa711",
+  "pair-text-zero-rows.sql": "b6b1688db45891e79c53550a961b56c34a85f1c43705db8d84e7a563445c0c97",
+  "per-row-digits.sql": "acd3c8e643d02378cfb23f730e220af3bb5cc52693981b1ff99ad6177f027b36",
+  "point-text-count.sql": "c1ff54177f240916a35d7cebd22845c20d4717647306dc6032f18b97a778a10d",
+  "point-text-count.tsv": "c1602acec9f229c7b0dcdc1851f693cb33cb4c1c24650126be367b4e9ec4ecef",
+  "point-text-groups.sql": "fc3c8208defb67ad23242f0d777bfe6134680ae4c773fa272dab091da0f6097e",
+  "point-text-groups.tsv": "a159f8dedb105baf16c7dd90e38181b7742db4aaeb3eec5e1d0399602d5728b6",
+  "points-astext.sql": "c590d457f66b365b05b9ab15b1a0644c2e9abd42c80f110de30c8767c69a23bb",
+  "points-astext.tsv": "1f379a4d4176f57471747c2e9df08464f5f99a8fe5f14361c6e3891ad3e0cd7f",
+  "points.parquet": "fa752cf52d7a9112d4282b4ce636aebab67e3dfac2bea63c27fb45d144f82f0a",
+  "right-join-on-asewkt.sql": "5f89b70c2f99e8e3780e33c8f693b3e32ef78d4e690daf5dcf3cc79b28bddba8",
+  "right-join-on-asewkt.tsv": "36090883355cf2892520ada0f4726d4128d9717e9ed5770e69436544fc24ffb8",
+  "shapes-asewkt.sql": "7abc3ab4f6aa011c607a306db83cad138547ebd97136b92d1206f8ca37ca77ac",
+  "shapes-asewkt.tsv": "c139fc482acd3e51a0ba60e12c78af528fd50709dd363ebf1fdd7c968fef8605",
+  "shapes-astext-digits.sql": "736f12150dee18df055c9945d3fb32738bd184c135dbcaf0b1445506c947eb28",
+  "shapes-astext-digits.tsv": "2cea5138fd9ac9d5812aa9b5b3c245174dff6bd7e1bff411ccf7836b192dbe5a",
+  "shapes-astext.sql": "5830765e2cf655ebcb3ffd2a7212699e73ba6308c2a857143ce3eaa46be4fe54",
+  "shapes-astext.tsv": "47d38d8d95bac5f2f1d65318c1cf62429ee356d4a80f596d0760aade11bf8c03",
+  "shapes-null-digits.sql": "298c93b39b1c2d0ed6819e6c3f69cc1d5764bb3045a5d5a7c15c2b0c02e4abe6",
+  "shapes-null-digits.tsv": "5e35a3c2dad31980be487649d8386470ac1e46bb6c00e8ba2300543998604dfd",
+  "shapes.parquet": "ef9189bf77e4115470fd21e9274f2dde2829e41898a65594d2ee18a52c9b7abb",
+  "solids-asewkt.sql": "36110f0a2db8a4e7cc2fd62e39bba3a4060e66505734ec7468743ef7ce998313",
+  "solids-astext.sql": "5c4f9eac097dede1928790e917195fe4d45361625d6a551342ae345c3d2dcefb",
+  "solids.parquet": "a7e75455ce3caa49ef69c7e64f845fd2a77e061185dc9a843cfe6da147a9a406",
+  "source-collection-text.sql": "2ca52de8940e7a5237f15edf7dfdbafa7c6cd90f1d947be537c62484b7463102",
+  "source-collection-text.tsv": "adc309c1ef0d540fd1a8232ba16ec188beb7952fd43e58f59fd470af8646b063",
+  "text-count.sql": "b7792ccd5c6f10623b0c20d63ca6df8fa029e656a4d71998b7cb91c448e4653f",
+  "text-count.tsv": "928c3b673ea33336498d5e7db2fa0a0185534de39d2a447ca7c064c4fcba9b79",
+  "text-filter.sql": "1e651a28873067a78f9eb2fc22535000a018a45073c761d6aa04240f6e2be047",
+  "text-filter.tsv": "d87d55a5561481b9cbca35f97b722714cc841525078d633ce54dd09818f8cbf7",
+  "text-groups.sql": "2f647a8d5eda263aa7956d979c30285bf9dd840016bd528b512ab52b031c9d67",
+  "text-groups.tsv": "15917c0d5076471689fbb71d914c20f50aef97356a9964da2129c79fe2df8944",
+  "top-k.sql": "e0e6c307fc51c2765d430ec1a5d0e765ce36ba5519233edfb12f8e19c74716ba",
+  "top-k.tsv": "92171bc3c6fc9f0f1b5d7f3b29ba3a0d568c7ff3effce6c2e98672a18ef53afc"
+ }
+}

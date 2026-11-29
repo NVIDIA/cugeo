@@ -1,0 +1,65 @@
+========= COMPUTE-SANITIZER
+========= Host API memory access error at host access to 0xf6040c400200 of size 64 bytes
+=========     Uninitialized access to 0xf6040c400200 on access by cudaMemcpy source
+=========     Saved host backtrace up to driver entry point at error
+=========         Host Frame: cuMemcpyAsync [0x34438f] in libcuda.so.1
+=========         Host Frame:  [0xa26f7] in librmm.so
+=========         Host Frame:  [0x72a0b] in librmm.so
+=========         Host Frame:  [0xcbbbb] in librmm.so
+=========         Host Frame: rmm::_RMM_26_10::detail::memcpy_async(void*, void const*, unsigned long, cuda::__4::stream_ref) [0x32947] in librmm.so
+=========         Host Frame: rmm::_RMM_26_10::device_buffer::copy_async(void const*, unsigned long) [0x34d47] in librmm.so
+=========         Host Frame: rmm::_RMM_26_10::device_buffer::device_buffer(void const*, unsigned long, unsigned long, cuda::__4::stream_ref, cuda::mr::__4::__version_bump_ver4_::any_resource<cuda::mr::__4::device_accessible>) [0x35cb7] in librmm.so
+=========         Host Frame: rmm::_RMM_26_10::device_buffer::device_buffer(void const*, unsigned long, cuda::__4::stream_ref, cuda::mr::__4::__version_bump_ver4_::any_resource<cuda::mr::__4::device_accessible>) [0x3636f] in librmm.so
+=========         Host Frame:  [0x7dca4b] in libcudf.so
+=========         Host Frame: cudf::copy_bitmask(unsigned int const*, int, int, cuda::__4::stream_ref, cuda::mr::__4::__version_bump_ver4_::resource_ref<cuda::mr::__4::device_accessible>) [0x7dcc77] in libcudf.so
+=========         Host Frame: (anonymous namespace)::copyBitmask(cuda::__4::stream_ref, cuda::mr::__4::__version_bump_ver4_::resource_ref<cuda::mr::__4::device_accessible>) [0xb613] in cugeo_geometry_cudf_libcudf_defect_reproducers
+=========         Host Frame: main [0x7b87] in cugeo_geometry_cudf_libcudf_defect_reproducers
+========= 
+========= Host API memory access error at host access to 0xf6040c400200 of size 64 bytes
+=========     Uninitialized access to 0xf6040c400220 on access by cudaMemcpy source
+=========     Saved host backtrace up to driver entry point at error
+=========         Host Frame: cuMemcpyAsync [0x34438f] in libcuda.so.1
+=========         Host Frame:  [0xa26f7] in librmm.so
+=========         Host Frame:  [0x72a0b] in librmm.so
+=========         Host Frame:  [0xcbbbb] in librmm.so
+=========         Host Frame: rmm::_RMM_26_10::detail::memcpy_async(void*, void const*, unsigned long, cuda::__4::stream_ref) [0x32947] in librmm.so
+=========         Host Frame: rmm::_RMM_26_10::device_buffer::copy_async(void const*, unsigned long) [0x34d47] in librmm.so
+=========         Host Frame: rmm::_RMM_26_10::device_buffer::device_buffer(void const*, unsigned long, unsigned long, cuda::__4::stream_ref, cuda::mr::__4::__version_bump_ver4_::any_resource<cuda::mr::__4::device_accessible>) [0x35cb7] in librmm.so
+=========         Host Frame: rmm::_RMM_26_10::device_buffer::device_buffer(void const*, unsigned long, cuda::__4::stream_ref, cuda::mr::__4::__version_bump_ver4_::any_resource<cuda::mr::__4::device_accessible>) [0x3636f] in librmm.so
+=========         Host Frame:  [0x7dca4b] in libcudf.so
+=========         Host Frame: cudf::copy_bitmask(unsigned int const*, int, int, cuda::__4::stream_ref, cuda::mr::__4::__version_bump_ver4_::resource_ref<cuda::mr::__4::device_accessible>) [0x7dcc77] in libcudf.so
+=========         Host Frame: (anonymous namespace)::copyBitmask(cuda::__4::stream_ref, cuda::mr::__4::__version_bump_ver4_::resource_ref<cuda::mr::__4::device_accessible>) [0xb613] in cugeo_geometry_cudf_libcudf_defect_reproducers
+=========         Host Frame: main [0x7b87] in cugeo_geometry_cudf_libcudf_defect_reproducers
+========= 
+========= Host API memory access error at host access to 0xf6040c400400 of size 64 bytes
+=========     Uninitialized access to 0xf6040c400400 on access by cudaMemcpy source
+=========     Saved host backtrace up to driver entry point at error
+=========         Host Frame: cuMemcpyAsync [0x34438f] in libcuda.so.1
+=========         Host Frame:  [0x3c70ce7] in libcudf.so
+=========         Host Frame:  [0x3c40ffb] in libcudf.so
+=========         Host Frame:  [0x3c9a1ab] in libcudf.so
+=========         Host Frame: cudf::detail::memcpy_batch_async(void* const*, void const* const*, unsigned long const*, unsigned long, cuda::__4::stream_ref) [0x3b643d3] in libcudf.so
+=========         Host Frame: cudf::detail::memcpy_async(void*, void const*, unsigned long, cuda::__4::stream_ref) [0x3b64a4f] in libcudf.so
+=========         Host Frame:  [0x12376c7] in libcudf.so
+=========         Host Frame:  [0x123a29f] in libcudf.so
+=========         Host Frame: cudf::to_arrow_host(cudf::column_view const&, cuda::__4::stream_ref, cuda::mr::__4::__version_bump_ver4_::resource_ref<cuda::mr::__4::device_accessible>) [0x123a613] in libcudf.so
+=========         Host Frame: (anonymous namespace)::copyBitmask(cuda::__4::stream_ref, cuda::mr::__4::__version_bump_ver4_::resource_ref<cuda::mr::__4::device_accessible>) [0xb763] in cugeo_geometry_cudf_libcudf_defect_reproducers
+=========         Host Frame: main [0x7b87] in cugeo_geometry_cudf_libcudf_defect_reproducers
+========= 
+========= Host API memory access error at host access to 0xf6040c400400 of size 64 bytes
+=========     Uninitialized access to 0xf6040c400420 on access by cudaMemcpy source
+=========     Saved host backtrace up to driver entry point at error
+=========         Host Frame: cuMemcpyAsync [0x34438f] in libcuda.so.1
+=========         Host Frame:  [0x3c70ce7] in libcudf.so
+=========         Host Frame:  [0x3c40ffb] in libcudf.so
+=========         Host Frame:  [0x3c9a1ab] in libcudf.so
+=========         Host Frame: cudf::detail::memcpy_batch_async(void* const*, void const* const*, unsigned long const*, unsigned long, cuda::__4::stream_ref) [0x3b643d3] in libcudf.so
+=========         Host Frame: cudf::detail::memcpy_async(void*, void const*, unsigned long, cuda::__4::stream_ref) [0x3b64a4f] in libcudf.so
+=========         Host Frame:  [0x12376c7] in libcudf.so
+=========         Host Frame:  [0x123a29f] in libcudf.so
+=========         Host Frame: cudf::to_arrow_host(cudf::column_view const&, cuda::__4::stream_ref, cuda::mr::__4::__version_bump_ver4_::resource_ref<cuda::mr::__4::device_accessible>) [0x123a613] in libcudf.so
+=========         Host Frame: (anonymous namespace)::copyBitmask(cuda::__4::stream_ref, cuda::mr::__4::__version_bump_ver4_::resource_ref<cuda::mr::__4::device_accessible>) [0xb763] in cugeo_geometry_cudf_libcudf_defect_reproducers
+=========         Host Frame: main [0x7b87] in cugeo_geometry_cudf_libcudf_defect_reproducers
+========= 
+copy-bitmask: PASS
+========= ERROR SUMMARY: 4 errors

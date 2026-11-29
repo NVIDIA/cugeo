@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "kind": "spatialbench-q1-local-files",
+  "sql": "-- Q1: Find trips starting within 50km of Sedona city center, ordered by distance\nSELECT\n   t.t_tripkey, ST_X(ST_GeomFromWKB(t.t_pickuploc)) AS pickup_lon, ST_Y(ST_GeomFromWKB(t.t_pickuploc)) AS pickup_lat, t.t_pickuptime,\n   ST_Distance(ST_GeomFromWKB(t.t_pickuploc), ST_GeomFromText('POINT (-111.7610 34.8697)')) AS distance_to_center\nFROM trip t\nWHERE ST_DWithin(ST_GeomFromWKB(t.t_pickuploc), ST_GeomFromText('POINT (-111.7610 34.8697)'), 0.45) -- 50km radius around Sedona center\nORDER BY distance_to_center ASC, t.t_tripkey ASC\nLIMIT 100 -- Return only the 100 closest trips (bounded result set)\n",
+  "tables": {
+    "trip": {
+      "path": "trip.parquet",
+      "format": "parquet",
+      "geometry_encoding": {
+        "t_pickuploc": "WKB"
+      },
+      "projected_columns": [
+        "t_tripkey",
+        "t_pickuploc",
+        "t_pickuptime"
+      ]
+    },
+    "journey": {
+      "path": "journey-renamed.parquet",
+      "format": "parquet",
+      "geometry_encoding": {
+        "origin_wkb": "WKB"
+      },
+      "projected_columns": [
+        "ride_key",
+        "origin_wkb",
+        "started_at"
+      ]
+    }
+  },
+  "inputs": {
+    "trip": {
+      "role": "global TopK, cross-row-group merge, and cutoff tiebreak",
+      "row_count": 129,
+      "qualifying_row_count": 126,
+      "parquet_row_group_size": 17,
+      "parquet_row_group_count": 8
+    },
+    "journey": {
+      "role": "under-limit spatial filtering",
+      "row_count": 10,
+      "qualifying_row_count": 7,
+      "parquet_row_group_size": 4,
+      "parquet_row_group_count": 3,
+      "excluded_cases": [
+        "NULL geometry",
+        "empty Point",
+        "outside radius"
+      ]
+    }
+  },
+  "parquet_layout": {
+    "data_page_size_bytes": 256,
+    "write_batch_size": 8
+  },
+  "expected": {
+    "canonical": {
+      "path": "q1-expected.json",
+      "row_count": 100,
+      "order_by": [
+        "distance_to_center ASC",
+        "t_tripkey ASC"
+      ]
+    },
+    "renamed_under_limit": {
+      "path": "renamed-q1-expected.json",
+      "row_count": 7,
+      "order_by": [
+        "distance_to_center ASC",
+        "t_tripkey ASC"
+      ]
+    },
+    "comparison": "exact IEEE-754 bits and signed Unix epoch milliseconds"
+  }
+}

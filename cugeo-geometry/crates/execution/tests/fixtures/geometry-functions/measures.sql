@@ -1,0 +1,1 @@
+SELECT id, ST_NPoints(ST_GeomFromWKB(geom)) AS n, ST_GeometryType(ST_GeomFromWKB(geom)) AS st, ST_XMin(ST_GeomFromWKB(geom)) AS x0, ST_YMin(ST_GeomFromWKB(geom)) AS y0, ST_XMax(ST_GeomFromWKB(geom)) AS x1, ST_YMax(ST_GeomFromWKB(geom)) AS y1, ST_Area(ST_GeomFromWKB(geom)) AS a FROM shapes ORDER BY id

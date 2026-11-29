@@ -1,0 +1,1 @@
+SELECT id, ST_GeometryType(ST_GeomFromWKB((SELECT geom FROM points WHERE id = 1))), ST_GeometryType((SELECT geom FROM points WHERE id = 3)::geometry), ST_GeometryType((SELECT geom FROM points WHERE id = 4)::geometry) FROM points

@@ -1,0 +1,145 @@
+{
+ "capture_sha256": "a951cd376e9ab6543834d76015e72ea0b88375991cf31f4d84f5f438efc8d094",
+ "cases": [
+  {
+   "declared_empty": false,
+   "lines": "lines.parquet",
+   "name": "default",
+   "rows": {
+    "buffered": 5,
+    "centroid_buffers": 6,
+    "clipped": 6,
+    "complete": 6,
+    "corridor": 1,
+    "dissolved": 1,
+    "intersected": 7,
+    "pole_join": 6,
+    "vegetation": 10,
+    "wrong_pole_once": 5,
+    "wrong_undissolved": 9,
+    "wrong_unrepaired": 6
+   }
+  },
+  {
+   "declared_empty": true,
+   "lines": "lines_far.parquet",
+   "name": "disjoint_corridor",
+   "rows": {
+    "buffered": 1,
+    "centroid_buffers": 0,
+    "clipped": 0,
+    "complete": 0,
+    "corridor": 1,
+    "dissolved": 1,
+    "intersected": 0,
+    "pole_join": 0,
+    "vegetation": 10,
+    "wrong_pole_once": 0,
+    "wrong_undissolved": 0,
+    "wrong_unrepaired": 0
+   }
+  },
+  {
+   "declared_empty": true,
+   "lines": "lines_empty.parquet",
+   "name": "no_lines",
+   "rows": {
+    "buffered": 0,
+    "centroid_buffers": 0,
+    "clipped": 0,
+    "complete": 0,
+    "corridor": 0,
+    "dissolved": 0,
+    "intersected": 0,
+    "pole_join": 0,
+    "vegetation": 10,
+    "wrong_pole_once": 0,
+    "wrong_undissolved": 0,
+    "wrong_unrepaired": 0
+   }
+  }
+ ],
+ "comparison": {
+  "controls": "each control differs from its answer, on the control's columns, as a full-row WKB bag",
+  "rows": "unordered full typed row multiset, exact scalars and WKB"
+ },
+ "donor": {
+  "_data.py": "e97e459dbd26fd7b2194629712ea17eaa84413cf9fb1f5875e106e7e48546897",
+  "revision": "df04ce715479c9480714db70a4c06245020653f2",
+  "vegetation_corridor.py": "188a17d1214b60ffe0090ce8e655f031c2937f3f45e71bc7847ad8cbc47464f0"
+ },
+ "generator": "tools/vegetation_corridor_file_fixture.py",
+ "input_sha256": {
+  "tests/fixtures/pilot-workflow-inputs/inputs.json": "2c060ab168c981bd4fd525032d93ad885ee34904246dcc986a8aaa5f48c58313"
+ },
+ "parameters": {
+  "centroid_radius": 1.0,
+  "corridor_radius": 10.0,
+  "segments_per_quadrant": 8
+ },
+ "reference": {
+  "build": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\" TOPOLOGY",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "rows_sha256": "f5476c7b3d481b18bb8fa23f5a2e6c672daec53639da8a2633a299a9ce19df8b",
+ "sha256": {
+  "complete.sql": "38c394bc0800771a5dd6f4820beacb20382dacb6f228dfd07495fede941dadf4",
+  "default-buffered.parquet": "ec3b3c78942ab789dab8664df8c1c003a6d32519394be0561a2c7fb92cbbd2b7",
+  "default-centroid_buffers.parquet": "b0c861e7917d5e654ac753e389332045ed9b729e1130c425b2d9c57c1192e806",
+  "default-clipped.parquet": "de2162a442ff41b694b1d3f4f27d8c420e3f17c691469209b0c28d35c22f2c08",
+  "default-complete.parquet": "de2162a442ff41b694b1d3f4f27d8c420e3f17c691469209b0c28d35c22f2c08",
+  "default-corridor.parquet": "0643c8e3a8feb2951cc251ae89d0c8c824235bfc4b5cf7e7d96775235cc4cbf2",
+  "default-dissolved.parquet": "0643c8e3a8feb2951cc251ae89d0c8c824235bfc4b5cf7e7d96775235cc4cbf2",
+  "default-intersected.parquet": "899d6e281a75f18730ee5d150652f3711b5df9e429c1ba6269dafc00d9a6ed1c",
+  "default-pole_join.parquet": "adcde72f9c67924eb243fbdd2c2b7f53ae3b104eedcbd483335ddb10eb6fe01f",
+  "default-vegetation.parquet": "097d62853b7d27054e7057724a173e78f718c3eca77f5a37dcec5fdb615346e3",
+  "default-wrong_pole_once.parquet": "dee7b1902980f60eb0c96f88be11adc8394822dae0d34aebe1c74dd7f684457a",
+  "default-wrong_undissolved.parquet": "5716dd9dc1f8caadae936cba31e4474a086132597916f36161dc6481d43b4b2f",
+  "default-wrong_unrepaired.parquet": "5f190c1ec719b11c7cba5da440974cd6dcd568413a14d2061b5f93a0a16460db",
+  "disjoint_corridor-buffered.parquet": "9e03c43a2088fd9e49f44f80f6f974308466749de22293e2ada3e00113128b91",
+  "disjoint_corridor-centroid_buffers.parquet": "baa74515e110135078438e62220618c1107dd3cac4b01013598887751b70a413",
+  "disjoint_corridor-clipped.parquet": "3a6391a533b5246c6eb802004045c75ee824f9f3ccddfea0c88dc290cf66b63d",
+  "disjoint_corridor-complete.parquet": "3a6391a533b5246c6eb802004045c75ee824f9f3ccddfea0c88dc290cf66b63d",
+  "disjoint_corridor-corridor.parquet": "cb41643d74cc2c41839bce37ec5a1248730d95b3937aa84382bc49ae8888f3f3",
+  "disjoint_corridor-dissolved.parquet": "cb41643d74cc2c41839bce37ec5a1248730d95b3937aa84382bc49ae8888f3f3",
+  "disjoint_corridor-intersected.parquet": "3a6391a533b5246c6eb802004045c75ee824f9f3ccddfea0c88dc290cf66b63d",
+  "disjoint_corridor-pole_join.parquet": "3c32c5109a256cd0ec295a57e14df40b3a03e010e44aea8bc87792d8b0abf1c6",
+  "disjoint_corridor-vegetation.parquet": "097d62853b7d27054e7057724a173e78f718c3eca77f5a37dcec5fdb615346e3",
+  "disjoint_corridor-wrong_pole_once.parquet": "b32887d0d1a43f4db12fd294595dcefe2c3d185fd61e454d32ad5ef39d1c0542",
+  "disjoint_corridor-wrong_undissolved.parquet": "3a6391a533b5246c6eb802004045c75ee824f9f3ccddfea0c88dc290cf66b63d",
+  "disjoint_corridor-wrong_unrepaired.parquet": "3a6391a533b5246c6eb802004045c75ee824f9f3ccddfea0c88dc290cf66b63d",
+  "lines.parquet": "5ce55ff16b16f763a97f1edf43b8835b596257fcea6c22f8a8aa734d5ef3646b",
+  "lines_empty.parquet": "ff273260a6821d3f8e4c49938efedf6bcef8a436f1557b155af2faf572168a97",
+  "lines_far.parquet": "7724f6edae232c2f6f0aa8194494b6e175762a1d3324b6eb5979bedff7d0331d",
+  "no_lines-buffered.parquet": "92f7e48360a6e4fd4e1f13f7c4043520dcc4a4386c47058df56e7a36c7ff502e",
+  "no_lines-centroid_buffers.parquet": "baa74515e110135078438e62220618c1107dd3cac4b01013598887751b70a413",
+  "no_lines-clipped.parquet": "3a6391a533b5246c6eb802004045c75ee824f9f3ccddfea0c88dc290cf66b63d",
+  "no_lines-complete.parquet": "3a6391a533b5246c6eb802004045c75ee824f9f3ccddfea0c88dc290cf66b63d",
+  "no_lines-corridor.parquet": "39a7289c78f611207f6ab06e0d2d3e9e0e422210e099590f17fe7a8ecd447874",
+  "no_lines-dissolved.parquet": "39a7289c78f611207f6ab06e0d2d3e9e0e422210e099590f17fe7a8ecd447874",
+  "no_lines-intersected.parquet": "3a6391a533b5246c6eb802004045c75ee824f9f3ccddfea0c88dc290cf66b63d",
+  "no_lines-pole_join.parquet": "3c32c5109a256cd0ec295a57e14df40b3a03e010e44aea8bc87792d8b0abf1c6",
+  "no_lines-vegetation.parquet": "097d62853b7d27054e7057724a173e78f718c3eca77f5a37dcec5fdb615346e3",
+  "no_lines-wrong_pole_once.parquet": "b32887d0d1a43f4db12fd294595dcefe2c3d185fd61e454d32ad5ef39d1c0542",
+  "no_lines-wrong_undissolved.parquet": "3a6391a533b5246c6eb802004045c75ee824f9f3ccddfea0c88dc290cf66b63d",
+  "no_lines-wrong_unrepaired.parquet": "3a6391a533b5246c6eb802004045c75ee824f9f3ccddfea0c88dc290cf66b63d",
+  "poles.parquet": "0a9520f50b8987574da3f9568f1422f7509b849f8b5dc12cbe8849f04f68f001",
+  "staged.sql": "0594ea7637a7a5163e480a3f42a9b499e446661cc9352a633894f6e5c30a6034",
+  "vegetation.parquet": "687ea8ce710204f259109fafeca04734d5083c599f0a3a9ac444d07c072403c8"
+ },
+ "space": {
+  "axes": [
+   "x",
+   "y"
+  ],
+  "srid": 0,
+  "units": "coordinate units"
+ }
+}

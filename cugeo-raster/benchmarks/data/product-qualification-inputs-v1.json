@@ -1,0 +1,727 @@
+{
+  "schema": "cugeo.raster.product-qualification-inputs-v1",
+  "schema_version": 1,
+  "recorded_on": "2026-09-18",
+  "purpose": "Exact external acquisition contracts for product-plan qualification inputs; large third-party bytes are never checked in.",
+  "qualification_eligibility_semantics": "true means the source input packet is authenticated and ready to feed the stated qualification work; it does not mean a cugeo-raster route, decoded pixels, performance, or product workflow is qualified.",
+  "verification_receipt_schema": {
+    "version": 1,
+    "source_passes": 1,
+    "temporary_snapshot_storage": "private-unlinked-tempfile",
+    "temporary_snapshot_directory_policy": "TMPDIR-or-system-default",
+    "archive_extracted": false
+  },
+  "datasets": [
+    {
+      "id": "sentinel2.l2a-s2b-31udq-20200624-n0500",
+      "state": "ready-external",
+      "qualification_eligible": true,
+      "blockers": [],
+      "source": {
+        "collection": "Sentinel-2 Level-2A",
+        "product_uri": "S2B_MSIL2A_20200624T104629_N0500_R051_T31UDQ_20230507T071809.SAFE",
+        "product_name": "S2B_MSIL2A_20200624T104629_N0500_R051_T31UDQ_20230507T071809",
+        "stac_item": "S2B_31UDQ_20200624_1_L2A",
+        "stac_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_31UDQ_20200624_1_L2A",
+        "bucket": "s3://sentinel-s2-l2a",
+        "bucket_registry": "https://registry.opendata.aws/sentinel-2/",
+        "bucket_documentation": "https://roda.sentinel-hub.com/sentinel-s2-l2a/readme.html",
+        "platform": "Sentinel-2B",
+        "instrument": "MSI",
+        "product_type": "S2MSI2A",
+        "processing_baseline": "05.00",
+        "sensing_time": "2020-06-24T10:57:30.949068Z",
+        "generation_time": "2023-05-07T07:18:09.000000Z",
+        "tile_id": "S2B_OPER_MSI_L2A_TL_S2RP_20230507T071809_A017237_T31UDQ_N05.00",
+        "datastrip_id": "S2B_OPER_MSI_L2A_DS_S2RP_20230507T071809_S20200624T104627_N05.00",
+        "mgrs_tile": "31UDQ",
+        "cloudy_pixel_percentage": 0.000733,
+        "data_coverage_percentage": 100.0
+      },
+      "licensing": {
+        "name": "Copernicus Sentinel Data Legal Notice",
+        "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+        "redistribution": "allowed-with-notice",
+        "required_notice": "Contains modified Copernicus Sentinel data 2020",
+        "repository_policy": "Keep this representative 159 MB qualification slice external despite redistribution permission."
+      },
+      "qualification": {
+        "claim_boundary": "Raw single-component UInt16/15-bit Sentinel-2 L2A JPEG2000 decode at native and codestream-reduced resolution; no radiometric conversion or GIS band reordering.",
+        "asset_refs": [
+          "b02-10m-jp2",
+          "b05-20m-jp2",
+          "b01-60m-jp2",
+          "tile-metadata",
+          "product-metadata",
+          "product-info",
+          "sentinel-legal-notice"
+        ],
+        "native": {
+          "asset": "b02-10m-jp2",
+          "band": "B02 blue",
+          "spatial_resolution_m": 10,
+          "width": 10980,
+          "height": 10980,
+          "dtype": "uint16",
+          "precision_bits": 15,
+          "components": 1,
+          "crs": "EPSG:32631",
+          "transform": [
+            399960.0,
+            10.0,
+            0.0,
+            5500020.0,
+            0.0,
+            -10.0
+          ]
+        },
+        "reduced": [
+          {
+            "asset": "b02-10m-jp2",
+            "discard_levels": 1,
+            "width": 5490,
+            "height": 5490
+          },
+          {
+            "asset": "b02-10m-jp2",
+            "discard_levels": 2,
+            "width": 2745,
+            "height": 2745
+          },
+          {
+            "asset": "b02-10m-jp2",
+            "discard_levels": 3,
+            "width": 1373,
+            "height": 1373
+          },
+          {
+            "asset": "b02-10m-jp2",
+            "discard_levels": 4,
+            "width": 687,
+            "height": 687
+          }
+        ],
+        "radiometry": {
+          "nodata_dn": 0,
+          "boa_quantification_value": 10000,
+          "boa_add_offset": -1000,
+          "reflectance_formula": "(DN + BOA_ADD_OFFSET) / BOA_QUANTIFICATION_VALUE",
+          "decode_contract": "Preserve raw DN; scale, offset, nodata, and band meaning are metadata and are not applied implicitly."
+        }
+      },
+      "assets": [
+        {
+          "id": "b02-10m-jp2",
+          "role": "native-and-reduced-resolution-qualification",
+          "path": "sentinel2-s2b-31udq-20200624/R10m/B02.jp2",
+          "urls": [
+            "https://sentinel-s2-l2a.s3.eu-central-1.amazonaws.com/tiles/31/U/DQ/2020/6/24/1/R10m/B02.jp2"
+          ],
+          "bytes": 120874117,
+          "sha256": "4a08d2f457c075aafa31effb2c798c414f04a3f3742766b96c4cabb07a96fb25",
+          "md5": "adb194afdcb4fa9863f359a6815a49e4",
+          "etag": "adb194afdcb4fa9863f359a6815a49e4",
+          "last_modified": "2023-09-10T15:33:08Z",
+          "jpeg2000": {
+            "width": 10980,
+            "height": 10980,
+            "tile_width": 1024,
+            "tile_height": 1024,
+            "components": 1,
+            "precision": [
+              15
+            ],
+            "signed": [
+              false
+            ],
+            "progression": "LRCP",
+            "layers": 1,
+            "resolution_levels": 5,
+            "reversible": true
+          }
+        },
+        {
+          "id": "b05-20m-jp2",
+          "role": "native-20m-profile",
+          "path": "sentinel2-s2b-31udq-20200624/R20m/B05.jp2",
+          "urls": [
+            "https://sentinel-s2-l2a.s3.eu-central-1.amazonaws.com/tiles/31/U/DQ/2020/6/24/1/R20m/B05.jp2"
+          ],
+          "bytes": 33856036,
+          "sha256": "50718c7d78e195fefcbf742612bca01f5dfd1dd7a44c0a421f2512513615d722",
+          "md5": "1ed76ade43ce5d753ca129f5f077e2f2",
+          "etag": "1ed76ade43ce5d753ca129f5f077e2f2",
+          "last_modified": "2023-09-10T15:33:08Z",
+          "jpeg2000": {
+            "width": 5490,
+            "height": 5490,
+            "tile_width": 640,
+            "tile_height": 640,
+            "components": 1,
+            "precision": [
+              15
+            ],
+            "signed": [
+              false
+            ],
+            "progression": "LRCP",
+            "layers": 1,
+            "resolution_levels": 5,
+            "reversible": true
+          }
+        },
+        {
+          "id": "b01-60m-jp2",
+          "role": "native-60m-profile",
+          "path": "sentinel2-s2b-31udq-20200624/R60m/B01.jp2",
+          "urls": [
+            "https://sentinel-s2-l2a.s3.eu-central-1.amazonaws.com/tiles/31/U/DQ/2020/6/24/1/R60m/B01.jp2"
+          ],
+          "bytes": 3755583,
+          "sha256": "33cad036e5e8e4d8c4e7b2409d26c1318270ad4bcd444dc571669d38960eea8d",
+          "md5": "aca5ac43a22a7de8fdd50ed5b1de7a85",
+          "etag": "aca5ac43a22a7de8fdd50ed5b1de7a85",
+          "last_modified": "2023-09-10T15:33:08Z",
+          "jpeg2000": {
+            "width": 1830,
+            "height": 1830,
+            "tile_width": 192,
+            "tile_height": 192,
+            "components": 1,
+            "precision": [
+              15
+            ],
+            "signed": [
+              false
+            ],
+            "progression": "LRCP",
+            "layers": 1,
+            "resolution_levels": 5,
+            "reversible": true
+          }
+        },
+        {
+          "id": "tile-metadata",
+          "role": "tile-metadata-authority",
+          "path": "sentinel2-s2b-31udq-20200624/metadata.xml",
+          "urls": [
+            "https://sentinel-s2-l2a.s3.eu-central-1.amazonaws.com/tiles/31/U/DQ/2020/6/24/1/metadata.xml"
+          ],
+          "bytes": 626656,
+          "sha256": "ab097c3ce4b8cb2d3ca53f520a44f305b73c01420ab4884f0055095fa1aeae93",
+          "md5": "c7f67eb9307222e38ac8378a677ca223",
+          "etag": "c7f67eb9307222e38ac8378a677ca223",
+          "last_modified": "2023-09-10T15:33:08Z"
+        },
+        {
+          "id": "product-metadata",
+          "role": "product-metadata-authority",
+          "path": "sentinel2-s2b-31udq-20200624/product-metadata.xml",
+          "urls": [
+            "https://sentinel-s2-l2a.s3.eu-central-1.amazonaws.com/products/2020/6/24/S2B_MSIL2A_20200624T104629_N0500_R051_T31UDQ_20230507T071809/metadata.xml"
+          ],
+          "bytes": 54716,
+          "sha256": "f737a95873a8b146c5b8c23d066ee5768e0ece35f4945293b8eafb359cb5a80e",
+          "md5": "72e73c7f548f76defb05c810fd6f09cd",
+          "etag": "72e73c7f548f76defb05c810fd6f09cd",
+          "last_modified": "2023-09-10T15:33:08Z"
+        },
+        {
+          "id": "product-info",
+          "role": "tile-to-product-binding",
+          "path": "sentinel2-s2b-31udq-20200624/productInfo.json",
+          "urls": [
+            "https://sentinel-s2-l2a.s3.eu-central-1.amazonaws.com/tiles/31/U/DQ/2020/6/24/1/productInfo.json"
+          ],
+          "bytes": 1035,
+          "sha256": "52d3549fce3e502e8e7e22a4147c9a624c85731b7dcf9a4b5b3696f74734abd8",
+          "md5": "c0ceb169972b810eb742417d35741e98",
+          "etag": "c0ceb169972b810eb742417d35741e98",
+          "last_modified": "2023-09-10T15:33:10Z"
+        },
+        {
+          "id": "sentinel-legal-notice",
+          "role": "license-record",
+          "path": "sentinel2-s2b-31udq-20200624/Sentinel_Data_Legal_Notice.pdf",
+          "urls": [
+            "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice"
+          ],
+          "bytes": 115881,
+          "sha256": "fa2955ff48a1d82e77fc7296d63681670ecdb9d2811a0505ae60d0683b62fa64",
+          "last_modified": "2016-04-28T14:32:37Z"
+        }
+      ]
+    },
+    {
+      "id": "sentinel2.l1c-s2a-19tcg-20260912-n0512",
+      "state": "ready-external",
+      "qualification_eligible": true,
+      "blockers": [],
+      "source": {
+        "collection": "Sentinel-2 Level-1C",
+        "product_uri": "S2A_MSIL1C_20260912T153711_N0512_R111_T19TCG_20260912T204527.SAFE",
+        "product_type": "S2MSI1C",
+        "product_format": "SAFE_COMPACT",
+        "platform": "Sentinel-2A",
+        "instrument": "MSI",
+        "processing_baseline": "05.12",
+        "product_start_time": "2026-09-12T15:37:11.024Z",
+        "tile_sensing_time": "2026-09-12T15:41:43.139454Z",
+        "generation_time": "2026-09-12T20:45:27.000000Z",
+        "relative_orbit": 111,
+        "absolute_orbit": 58624,
+        "orbit_direction": "DESCENDING",
+        "mgrs_tile": "19TCG",
+        "tile_id": "S2A_OPER_MSI_L1C_TL_2APS_20260912T204527_A058624_T19TCG_N05.12",
+        "datastrip_id": "S2A_OPER_MSI_L1C_DS_2APS_20260912T204527_S20260912T153709_N05.12",
+        "cloudy_pixel_percentage": 3.18624025799516,
+        "degraded_msi_data_percentage": 0.0005,
+        "catalog": {
+          "authority": "Copernicus Data Space Ecosystem OData catalogue",
+          "product_id": "5c799cec-427d-4537-ad35-b015e30bca66",
+          "record_url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products(5c799cec-427d-4537-ad35-b015e30bca66)?$expand=Attributes",
+          "exact_name_query": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products?$filter=Name%20eq%20%27S2A_MSIL1C_20260912T153711_N0512_R111_T19TCG_20260912T204527.SAFE%27&$expand=Attributes",
+          "origin": "ESA",
+          "origin_date": "2026-09-12T21:55:33.000000Z",
+          "publication_date": "2026-09-12T22:02:18.675503Z",
+          "online_observed_on": "2026-09-18",
+          "content_length": 728358807,
+          "md5": "9dedc6ac4376145896457341adfa57c6",
+          "md5_checksum_date": "2026-09-12T22:02:16.523906Z",
+          "blake3_recorded_not_locally_recomputed": "c7440b18421296490180656e197946270c56dd6e5cb26ab55358a1e79a730c7c",
+          "blake3_checksum_date": "2026-09-12T22:02:17.711456Z",
+          "s3_path": "/eodata/Sentinel-2/MSI/L1C/2026/09/12/S2A_MSIL1C_20260912T153711_N0512_R111_T19TCG_20260912T204527.SAFE",
+          "authenticated_download_url": "https://download.dataspace.copernicus.eu/odata/v1/Products(5c799cec-427d-4537-ad35-b015e30bca66)/$value",
+          "authentication": "Copernicus Data Space bearer token required; the repository verifier does not acquire this asset or accept credentials."
+        },
+        "provenance_finding": "The local archive's exact name, byte count, and MD5 equal the authoritative ESA-origin CDSE catalog record. Its SHA-256 additionally pins the local bytes; no user download receipt is needed to distinguish the accepted object, but acquisition credentials and large bytes remain external."
+      },
+      "licensing": {
+        "name": "Copernicus Sentinel Data Legal Notice",
+        "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+        "redistribution": "allowed-with-notice",
+        "required_notice": "Copernicus Sentinel data 2026",
+        "adapted_data_notice": "Contains modified Copernicus Sentinel data 2026",
+        "notice_bytes": 115881,
+        "notice_sha256": "fa2955ff48a1d82e77fc7296d63681670ecdb9d2811a0505ae60d0683b62fa64",
+        "repository_policy": "The 728 MB authenticated source archive remains external despite redistribution permission."
+      },
+      "qualification": {
+        "claim_boundary": "Authenticated real Sentinel-2A L1C B02 JPEG2000 input for native and codestream-reduced decode qualification; the archive contract does not itself qualify any cugeo-raster route or validate decoded pixels.",
+        "asset_refs": [
+          "safe-archive"
+        ],
+        "native": {
+          "asset": "safe-archive",
+          "member": "S2A_MSIL1C_20260912T153711_N0512_R111_T19TCG_20260912T204527.SAFE/GRANULE/L1C_T19TCG_A058624_20260912T153709/IMG_DATA/T19TCG_20260912T153711_B02.jp2",
+          "band": "B02 blue",
+          "spatial_resolution_m": 10,
+          "width": 10980,
+          "height": 10980,
+          "dtype": "uint16",
+          "precision_bits": 15,
+          "components": 1,
+          "crs": "EPSG:32619",
+          "transform": [
+            300000.0,
+            10.0,
+            0.0,
+            4700040.0,
+            0.0,
+            -10.0
+          ]
+        },
+        "reduced": [
+          {
+            "asset": "safe-archive",
+            "member": "S2A_MSIL1C_20260912T153711_N0512_R111_T19TCG_20260912T204527.SAFE/GRANULE/L1C_T19TCG_A058624_20260912T153709/IMG_DATA/T19TCG_20260912T153711_B02.jp2",
+            "discard_levels": 1,
+            "width": 5490,
+            "height": 5490
+          },
+          {
+            "asset": "safe-archive",
+            "member": "S2A_MSIL1C_20260912T153711_N0512_R111_T19TCG_20260912T204527.SAFE/GRANULE/L1C_T19TCG_A058624_20260912T153709/IMG_DATA/T19TCG_20260912T153711_B02.jp2",
+            "discard_levels": 2,
+            "width": 2745,
+            "height": 2745
+          },
+          {
+            "asset": "safe-archive",
+            "member": "S2A_MSIL1C_20260912T153711_N0512_R111_T19TCG_20260912T204527.SAFE/GRANULE/L1C_T19TCG_A058624_20260912T153709/IMG_DATA/T19TCG_20260912T153711_B02.jp2",
+            "discard_levels": 3,
+            "width": 1373,
+            "height": 1373
+          },
+          {
+            "asset": "safe-archive",
+            "member": "S2A_MSIL1C_20260912T153711_N0512_R111_T19TCG_20260912T204527.SAFE/GRANULE/L1C_T19TCG_A058624_20260912T153709/IMG_DATA/T19TCG_20260912T153711_B02.jp2",
+            "discard_levels": 4,
+            "width": 687,
+            "height": 687
+          }
+        ],
+        "radiometry": {
+          "nodata_dn": 0,
+          "saturated_dn": 65535,
+          "toa_quantification_value": 10000,
+          "radio_add_offset": -1000,
+          "reflectance_formula": "(DN + RADIO_ADD_OFFSET) / QUANTIFICATION_VALUE",
+          "decode_contract": "Preserve raw DN; offset, quantification, special values, and spectral meaning are metadata and are not applied implicitly."
+        }
+      },
+      "assets": [
+        {
+          "id": "safe-archive",
+          "role": "local-authenticated-native-and-reduced-resolution-qualification-source",
+          "path": "sentinel2-s2a-19tcg-20260912/S2A_MSIL1C_20260912T153711_N0512_R111_T19TCG_20260912T204527.SAFE.zip",
+          "local_only": true,
+          "expected_filename": "S2A_MSIL1C_20260912T153711_N0512_R111_T19TCG_20260912T204527.SAFE.zip",
+          "urls": [],
+          "bytes": 728358807,
+          "sha256": "613f32927914f13e922c8e4b256e684b4b1da77b0e3414036cf15fc7793fcde3",
+          "md5": "9dedc6ac4376145896457341adfa57c6",
+          "archive_members": [
+            {
+              "name": "S2A_MSIL1C_20260912T153711_N0512_R111_T19TCG_20260912T204527.SAFE/manifest.safe",
+              "bytes": 48688,
+              "sha256": "b0e2a828592ccc2ab62ff8f09b392f17caeb665693d4038f387441c467234fd3"
+            },
+            {
+              "name": "S2A_MSIL1C_20260912T153711_N0512_R111_T19TCG_20260912T204527.SAFE/MTD_MSIL1C.xml",
+              "bytes": 45848,
+              "sha256": "7611a65ed87462be5cb9eabe2013d495d0b6c166b445164882a452e445dc0a40"
+            },
+            {
+              "name": "S2A_MSIL1C_20260912T153711_N0512_R111_T19TCG_20260912T204527.SAFE/GRANULE/L1C_T19TCG_A058624_20260912T153709/MTD_TL.xml",
+              "bytes": 546017,
+              "sha256": "fb4a43d0ca5a929c4575699c117ecf876d6ab240c06501a1e56b7c16ccc44f5a"
+            },
+            {
+              "name": "S2A_MSIL1C_20260912T153711_N0512_R111_T19TCG_20260912T204527.SAFE/GRANULE/L1C_T19TCG_A058624_20260912T153709/IMG_DATA/T19TCG_20260912T153711_B02.jp2",
+              "bytes": 96062271,
+              "sha256": "20cc8b4a5a81f91f83fdf2e1ed2acec1e27b18401bb38229c244ad3c71304ac0",
+              "jpeg2000": {
+                "width": 10980,
+                "height": 10980,
+                "tile_width": 1024,
+                "tile_height": 1024,
+                "components": 1,
+                "precision": [
+                  15
+                ],
+                "signed": [
+                  false
+                ],
+                "progression": "LRCP",
+                "layers": 1,
+                "resolution_levels": 5,
+                "reversible": true
+              }
+            }
+          ],
+          "safe_manifest": {
+            "member": "S2A_MSIL1C_20260912T153711_N0512_R111_T19TCG_20260912T204527.SAFE/manifest.safe",
+            "checksum_algorithm": "SHA3-256",
+            "expected_zip_members": 66,
+            "expected_zip_uncompressed_bytes": 728335435,
+            "zip_compression": "stored",
+            "expected_records": 59,
+            "verified_payload_bytes": 728125449,
+            "allowed_unlisted_members": [
+              "S2A_MSIL1C_20260912T153711_N0512_R111_T19TCG_20260912T204527.SAFE/HTML/banner_1.png",
+              "S2A_MSIL1C_20260912T153711_N0512_R111_T19TCG_20260912T204527.SAFE/HTML/banner_2.png",
+              "S2A_MSIL1C_20260912T153711_N0512_R111_T19TCG_20260912T204527.SAFE/HTML/banner_3.png",
+              "S2A_MSIL1C_20260912T153711_N0512_R111_T19TCG_20260912T204527.SAFE/HTML/star_bg.jpg",
+              "S2A_MSIL1C_20260912T153711_N0512_R111_T19TCG_20260912T204527.SAFE/S2A_MSIL1C_20260912T153711_N0512_R111_T19TCG_20260912T204527-ql.jpg",
+              "S2A_MSIL1C_20260912T153711_N0512_R111_T19TCG_20260912T204527.SAFE/rep_info/S2_User_Product_Level-1C_Metadata.xsd"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sentinel2.l1b-s2b-d06-20260915-n0512",
+      "state": "ready-external",
+      "qualification_eligible": true,
+      "blockers": [],
+      "source": {
+        "collection": "Sentinel-2 Level-1B standalone granule PDI",
+        "id": "S2B_OPER_MSI_L1B_GR_2BPS_20260915T222237_S20260915T190402_D06_N05.12",
+        "processing_level": "Level-1B",
+        "processing_baseline": "05.12",
+        "spacecraft": "Sentinel-2B",
+        "detector": "D06",
+        "sensing_datetime": "2026-09-15T19:04:02.326845Z",
+        "root_metadata": "S2B_OPER_MTD_L1B_GR_2BPS_20260915T222237_S20260915T190402_D06.xml",
+        "source_archive_size": 26603520,
+        "source_archive_sha256": "4bf614db07b480d54f7fa88044e6b14485ca339a8282f630da89159e82f12d3b",
+        "archive_verification": "Recorded archive provenance only; the TAR is not available for rehashing.",
+        "datastrip": "Referenced datastrip payload is absent; it is not required for raw band reading."
+      },
+      "licensing": {
+        "redistribution": "allowed-with-notice",
+        "license_url": "https://cds.climate.copernicus.eu/licences/ec-sentinel",
+        "required_notice": "Copernicus Sentinel data 2026"
+      },
+      "assets": [
+        {
+          "id": "corpus-manifest",
+          "path": "sentinel2-l1b/safe/manifest.json",
+          "local_only": true,
+          "expected_filename": "manifest.json",
+          "urls": [],
+          "bytes": 84261,
+          "sha256": "8652ce5d071cb8afc0ce44b229ce07199d654021b33c683d478ddd97c6ec386b",
+          "materialized_product": {
+            "id": "S2B_OPER_MSI_L1B_GR_2BPS_20260915T222237_S20260915T190402_D06_N05.12",
+            "expected_records": 36,
+            "expected_payload_bytes": 26532155,
+            "required_members": [
+              "manifest.safe",
+              "S2B_OPER_MTD_L1B_GR_2BPS_20260915T222237_S20260915T190402_D06.xml",
+              "IMG_DATA/S2B_OPER_MSI_L1B_GR_2BPS_20260915T222237_S20260915T190402_D06_B01.jp2",
+              "IMG_DATA/S2B_OPER_MSI_L1B_GR_2BPS_20260915T222237_S20260915T190402_D06_B02.jp2",
+              "IMG_DATA/S2B_OPER_MSI_L1B_GR_2BPS_20260915T222237_S20260915T190402_D06_B03.jp2",
+              "IMG_DATA/S2B_OPER_MSI_L1B_GR_2BPS_20260915T222237_S20260915T190402_D06_B04.jp2",
+              "IMG_DATA/S2B_OPER_MSI_L1B_GR_2BPS_20260915T222237_S20260915T190402_D06_B05.jp2",
+              "IMG_DATA/S2B_OPER_MSI_L1B_GR_2BPS_20260915T222237_S20260915T190402_D06_B06.jp2",
+              "IMG_DATA/S2B_OPER_MSI_L1B_GR_2BPS_20260915T222237_S20260915T190402_D06_B07.jp2",
+              "IMG_DATA/S2B_OPER_MSI_L1B_GR_2BPS_20260915T222237_S20260915T190402_D06_B08.jp2",
+              "IMG_DATA/S2B_OPER_MSI_L1B_GR_2BPS_20260915T222237_S20260915T190402_D06_B09.jp2",
+              "IMG_DATA/S2B_OPER_MSI_L1B_GR_2BPS_20260915T222237_S20260915T190402_D06_B10.jp2",
+              "IMG_DATA/S2B_OPER_MSI_L1B_GR_2BPS_20260915T222237_S20260915T190402_D06_B11.jp2",
+              "IMG_DATA/S2B_OPER_MSI_L1B_GR_2BPS_20260915T222237_S20260915T190402_D06_B12.jp2",
+              "IMG_DATA/S2B_OPER_MSI_L1B_GR_2BPS_20260915T222237_S20260915T190402_D06_B8A.jp2"
+            ]
+          }
+        }
+      ],
+      "qualification": {
+        "asset_refs": [
+          "corpus-manifest"
+        ],
+        "claim_boundary": "Authenticates the complete 36-member manifest provenance and required original manifest.safe, granule XML and all 13 analytical images. Quality masks, schemas and datastrip data are not required. No pixel decoding, schema validation, native reader or device qualification is established."
+      }
+    },
+    {
+      "id": "sentinel2.l1c-s2a-t18twl-20260918-n0512",
+      "state": "ready-external",
+      "qualification_eligible": true,
+      "blockers": [],
+      "source": {
+        "collection": "Sentinel-2 Level-1C SAFE_COMPACT",
+        "id": "S2A_MSIL1C_20260918T155701_N0512_R054_T18TWL_20260918T224310.SAFE",
+        "processing_level": "Level-1C",
+        "processing_baseline": "05.12",
+        "tile": "T18TWL",
+        "acquisition_datetime": "2026-09-18T15:57:01Z",
+        "root_metadata": "MTD_MSIL1C.xml"
+      },
+      "licensing": {
+        "redistribution": "allowed-with-notice",
+        "license_url": "https://cds.climate.copernicus.eu/licences/ec-sentinel",
+        "required_notice": "Copernicus Sentinel data 2026"
+      },
+      "assets": [
+        {
+          "id": "esa-safe-manifest",
+          "path": "sentinel2-l1c-t18twl/safe/S2A_MSIL1C_20260918T155701_N0512_R054_T18TWL_20260918T224310.SAFE/manifest.safe",
+          "local_only": true,
+          "expected_filename": "manifest.safe",
+          "urls": [],
+          "bytes": 48803,
+          "sha256": "4b832f8f90e3b7d26bb2569a6ccffbd9b64deaadf1ecc5f38adf6b742e126e18",
+          "materialized_product": {
+            "id": "S2A_MSIL1C_20260918T155701_N0512_R054_T18TWL_20260918T224310.SAFE",
+            "format": "esa-safe",
+            "expected_records": 66,
+            "expected_payload_bytes": 827258483,
+            "esa_records": 59,
+            "required_members": [
+              "manifest.safe",
+              "MTD_MSIL1C.xml"
+            ],
+            "unlisted_members": [
+              {
+                "name": "HTML/banner_1.png",
+                "bytes": 42377,
+                "sha256": "0eaa36728d31cf79962cdeb6a05da78b6c1e521bbf789557480222c515ed21d6"
+              },
+              {
+                "name": "HTML/banner_2.png",
+                "bytes": 58643,
+                "sha256": "4c2576d3ac0478a9db1eabae875434dbb613590d0cd345f2c865d2104d145e58"
+              },
+              {
+                "name": "HTML/banner_3.png",
+                "bytes": 44797,
+                "sha256": "829c5947a8f16b3449ba9b230b90abdfb02f1e3212a7b2b0253ffc1004c5284d"
+              },
+              {
+                "name": "HTML/star_bg.jpg",
+                "bytes": 1890,
+                "sha256": "9e2bd37bcddbbd3dc3adbce8a1561af88c401df618dbeacfa21f647f0e60f193"
+              },
+              {
+                "name": "S2A_MSIL1C_20260918T155701_N0512_R054_T18TWL_20260918T224310-ql.jpg",
+                "bytes": 22741,
+                "sha256": "60908686446eca5dc03f4985708971905bb2f293aa2f996d0d0439eb97169bcf"
+              },
+              {
+                "name": "rep_info/S2_User_Product_Level-1C_Metadata.xsd",
+                "bytes": 1139,
+                "sha256": "b08843af47f723d6c8bdbad4359d3b46dd1b707fbdbf2686de8181d44611ce55"
+              }
+            ]
+          }
+        }
+      ],
+      "qualification": {
+        "claim_boundary": "Complete authentic T18TWL Level-1C SAFE input for grouped discovery, metadata, indexed device reads and standalone 10 m TCI. The ESA manifest and pinned corpus extras authenticate the input bytes. Codec comparisons qualify the reader separately.",
+        "asset_refs": [
+          "esa-safe-manifest"
+        ]
+      }
+    },
+    {
+      "id": "sentinel2.l2a-s2a-t18twl-20260918-n0512",
+      "state": "ready-external",
+      "qualification_eligible": true,
+      "blockers": [],
+      "source": {
+        "collection": "Sentinel-2 Level-2A SAFE_COMPACT",
+        "id": "S2A_MSIL2A_20260918T155701_N0512_R054_T18TWL_20260918T235909.SAFE",
+        "processing_level": "Level-2A",
+        "processing_baseline": "05.12",
+        "tile": "T18TWL",
+        "acquisition_datetime": "2026-09-18T15:57:01Z",
+        "root_metadata": "MTD_MSIL2A.xml"
+      },
+      "licensing": {
+        "redistribution": "allowed-with-notice",
+        "license_url": "https://cds.climate.copernicus.eu/licences/ec-sentinel",
+        "required_notice": "Copernicus Sentinel data 2026"
+      },
+      "assets": [
+        {
+          "id": "corpus-manifest",
+          "path": "sentinel2-l2a-t18twl/safe/manifest.json",
+          "local_only": true,
+          "expected_filename": "manifest.json",
+          "urls": [],
+          "bytes": 305093,
+          "sha256": "1c7a27493e8d9c921b2c6593166a98877fed00169e19ca95fd42aa1341377b41",
+          "materialized_product": {
+            "id": "S2A_MSIL2A_20260918T155701_N0512_R054_T18TWL_20260918T235909.SAFE",
+            "expected_records": 95,
+            "expected_payload_bytes": 1180990671,
+            "required_members": [
+              "DATASTRIP/DS_2APS_20260918T235909_S20260918T155804/MTD_DS.xml",
+              "DATASTRIP/DS_2APS_20260918T235909_S20260918T155804/QI_DATA/FORMAT_CORRECTNESS.xml",
+              "DATASTRIP/DS_2APS_20260918T235909_S20260918T155804/QI_DATA/GENERAL_QUALITY.xml",
+              "DATASTRIP/DS_2APS_20260918T235909_S20260918T155804/QI_DATA/GEOMETRIC_QUALITY.xml",
+              "DATASTRIP/DS_2APS_20260918T235909_S20260918T155804/QI_DATA/RADIOMETRIC_QUALITY.xml",
+              "DATASTRIP/DS_2APS_20260918T235909_S20260918T155804/QI_DATA/SENSOR_QUALITY.xml",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/AUX_DATA/AUX_CAMSFO",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/AUX_DATA/AUX_ECMWFT",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/IMG_DATA/R10m/T18TWL_20260918T155701_AOT_10m.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/IMG_DATA/R10m/T18TWL_20260918T155701_B02_10m.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/IMG_DATA/R10m/T18TWL_20260918T155701_B03_10m.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/IMG_DATA/R10m/T18TWL_20260918T155701_B04_10m.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/IMG_DATA/R10m/T18TWL_20260918T155701_B08_10m.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/IMG_DATA/R10m/T18TWL_20260918T155701_TCI_10m.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/IMG_DATA/R10m/T18TWL_20260918T155701_WVP_10m.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/IMG_DATA/R20m/T18TWL_20260918T155701_AOT_20m.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/IMG_DATA/R20m/T18TWL_20260918T155701_B01_20m.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/IMG_DATA/R20m/T18TWL_20260918T155701_B02_20m.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/IMG_DATA/R20m/T18TWL_20260918T155701_B03_20m.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/IMG_DATA/R20m/T18TWL_20260918T155701_B04_20m.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/IMG_DATA/R20m/T18TWL_20260918T155701_B05_20m.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/IMG_DATA/R20m/T18TWL_20260918T155701_B06_20m.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/IMG_DATA/R20m/T18TWL_20260918T155701_B07_20m.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/IMG_DATA/R20m/T18TWL_20260918T155701_B11_20m.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/IMG_DATA/R20m/T18TWL_20260918T155701_B12_20m.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/IMG_DATA/R20m/T18TWL_20260918T155701_B8A_20m.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/IMG_DATA/R20m/T18TWL_20260918T155701_SCL_20m.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/IMG_DATA/R20m/T18TWL_20260918T155701_TCI_20m.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/IMG_DATA/R20m/T18TWL_20260918T155701_WVP_20m.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/IMG_DATA/R60m/T18TWL_20260918T155701_AOT_60m.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/IMG_DATA/R60m/T18TWL_20260918T155701_B01_60m.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/IMG_DATA/R60m/T18TWL_20260918T155701_B02_60m.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/IMG_DATA/R60m/T18TWL_20260918T155701_B03_60m.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/IMG_DATA/R60m/T18TWL_20260918T155701_B04_60m.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/IMG_DATA/R60m/T18TWL_20260918T155701_B05_60m.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/IMG_DATA/R60m/T18TWL_20260918T155701_B06_60m.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/IMG_DATA/R60m/T18TWL_20260918T155701_B07_60m.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/IMG_DATA/R60m/T18TWL_20260918T155701_B09_60m.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/IMG_DATA/R60m/T18TWL_20260918T155701_B11_60m.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/IMG_DATA/R60m/T18TWL_20260918T155701_B12_60m.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/IMG_DATA/R60m/T18TWL_20260918T155701_B8A_60m.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/IMG_DATA/R60m/T18TWL_20260918T155701_SCL_60m.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/IMG_DATA/R60m/T18TWL_20260918T155701_TCI_60m.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/IMG_DATA/R60m/T18TWL_20260918T155701_WVP_60m.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/MTD_TL.xml",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/QI_DATA/FORMAT_CORRECTNESS.xml",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/QI_DATA/GENERAL_QUALITY.xml",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/QI_DATA/GEOMETRIC_QUALITY.xml",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/QI_DATA/L2A_QUALITY.xml",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/QI_DATA/MSK_CLASSI_B00.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/QI_DATA/MSK_CLDPRB_20m.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/QI_DATA/MSK_CLDPRB_60m.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/QI_DATA/MSK_DETFOO_B01.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/QI_DATA/MSK_DETFOO_B02.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/QI_DATA/MSK_DETFOO_B03.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/QI_DATA/MSK_DETFOO_B04.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/QI_DATA/MSK_DETFOO_B05.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/QI_DATA/MSK_DETFOO_B06.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/QI_DATA/MSK_DETFOO_B07.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/QI_DATA/MSK_DETFOO_B08.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/QI_DATA/MSK_DETFOO_B09.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/QI_DATA/MSK_DETFOO_B10.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/QI_DATA/MSK_DETFOO_B11.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/QI_DATA/MSK_DETFOO_B12.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/QI_DATA/MSK_DETFOO_B8A.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/QI_DATA/MSK_QUALIT_B01.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/QI_DATA/MSK_QUALIT_B02.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/QI_DATA/MSK_QUALIT_B03.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/QI_DATA/MSK_QUALIT_B04.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/QI_DATA/MSK_QUALIT_B05.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/QI_DATA/MSK_QUALIT_B06.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/QI_DATA/MSK_QUALIT_B07.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/QI_DATA/MSK_QUALIT_B08.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/QI_DATA/MSK_QUALIT_B09.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/QI_DATA/MSK_QUALIT_B10.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/QI_DATA/MSK_QUALIT_B11.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/QI_DATA/MSK_QUALIT_B12.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/QI_DATA/MSK_QUALIT_B8A.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/QI_DATA/MSK_SNWPRB_20m.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/QI_DATA/MSK_SNWPRB_60m.jp2",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/QI_DATA/SENSOR_QUALITY.xml",
+              "GRANULE/L2A_T18TWL_A058710_20260918T155804/QI_DATA/T18TWL_20260918T155701_PVI.jp2",
+              "HTML/UserProduct_index.html",
+              "HTML/UserProduct_index.xsl",
+              "HTML/banner_1.png",
+              "HTML/banner_2.png",
+              "HTML/banner_3.png",
+              "HTML/star_bg.jpg",
+              "INSPIRE.xml",
+              "MTD_MSIL2A.xml",
+              "S2A_MSIL2A_20260918T155701_N0512_R054_T18TWL_20260918T235909-ql.jpg",
+              "manifest.safe",
+              "rep_info/S2_PDI_Level-2A_Datastrip_Metadata.xsd",
+              "rep_info/S2_PDI_Level-2A_Tile_Metadata.xsd",
+              "rep_info/S2_User_Product_Level-2A_Metadata.xsd"
+            ]
+          }
+        }
+      ],
+      "qualification": {
+        "asset_refs": [
+          "corpus-manifest"
+        ],
+        "claim_boundary": "Authenticates every retained member of the complete 95-file SAFE_COMPACT product, including original product and tile XML, spectral bands, TCI, and auxiliary JP2 files. Reading and device qualification are checked separately."
+      }
+    }
+  ]
+}

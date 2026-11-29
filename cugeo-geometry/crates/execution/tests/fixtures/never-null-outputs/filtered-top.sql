@@ -1,0 +1,1 @@
+SELECT id, geom IS NULL AS b, label IS NULL AS l FROM pts WHERE id IS NOT NULL ORDER BY id LIMIT 12

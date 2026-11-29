@@ -1,0 +1,236 @@
+{
+  "AreaOfUse": [
+    "longitude_degrees",
+    "latitude_degrees"
+  ],
+  "CoordinateContract": [
+    "computational_domain_authority",
+    "normalization_and_boundary_tolerance",
+    "area_of_use",
+    "validation_coverage",
+    "maximum_horizontal_error_metres",
+    "failure_semantics",
+    "execution_selection"
+  ],
+  "CoordinateImplementationLimits": [
+    "reference_equivalence",
+    "bounds"
+  ],
+  "FailureSemantics": [
+    "nonfinite_input",
+    "computational_domain",
+    "numerical_inability"
+  ],
+  "FrameImplementationBounds": [
+    "endpoints",
+    "forward_input",
+    "inverse_input",
+    "inverse_input_is_forward_image_envelope",
+    "rectangle_membership_guaranteed"
+  ],
+  "FrameProfile": [
+    "id",
+    "status",
+    "scope",
+    "source",
+    "target",
+    "dimensions",
+    "directions",
+    "axis_semantics",
+    "storage_dtype",
+    "calculation_precision",
+    "selected_operation",
+    "pipelines",
+    "row_statuses",
+    "numerical_budget",
+    "fallback",
+    "implementation",
+    "qualification_cases",
+    "implementation_limits"
+  ],
+  "GeocentricImplementationBounds": [
+    "endpoints",
+    "forward_input",
+    "inverse_input"
+  ],
+  "GeocentricInputBounds": [
+    "x_metres",
+    "y_metres",
+    "z_metres",
+    "radius_metres",
+    "recovered_height_metres"
+  ],
+  "GeocentricProfile": [
+    "id",
+    "status",
+    "scope",
+    "source",
+    "target",
+    "operation",
+    "method",
+    "dimensions",
+    "directions",
+    "axis_semantics",
+    "ellipsoid",
+    "pipelines",
+    "implementation_limits",
+    "storage_dtype",
+    "calculation_precision",
+    "row_statuses",
+    "numerical_budget",
+    "fallback",
+    "implementation",
+    "qualification_cases"
+  ],
+  "GeocentricProjectedBounds": [
+    "x_metres",
+    "y_metres",
+    "height_metres",
+    "recovered_longitude_degrees",
+    "recovered_latitude_degrees"
+  ],
+  "GeographicInputBounds": [
+    "longitude_degrees",
+    "latitude_degrees",
+    "height_metres",
+    "epoch_decimal_years"
+  ],
+  "GeographicLimits": [
+    "latitude_degrees",
+    "latitude_north_degrees",
+    "latitude_south_degrees",
+    "longitude_representation_degrees",
+    "zone_delta_degrees"
+  ],
+  "HelmertImplementationBounds": [
+    "endpoints",
+    "forward_input",
+    "inverse_input",
+    "maximum_absolute_epoch_delta_years"
+  ],
+  "HelmertProfile": [
+    "id",
+    "status",
+    "scope",
+    "source",
+    "target",
+    "operation",
+    "method",
+    "selected_raw_method",
+    "convention",
+    "epoch_modes",
+    "dimensions",
+    "pipeline",
+    "implementation_limits",
+    "directions",
+    "axis_semantics",
+    "storage_dtype",
+    "calculation_precision",
+    "row_statuses",
+    "numerical_budget",
+    "fallback",
+    "implementation",
+    "qualification_cases"
+  ],
+  "ImplementationLimits": [
+    "reference_equivalence",
+    "geographic",
+    "forward",
+    "inverse"
+  ],
+  "LongitudeUnion": [
+    "union"
+  ],
+  "Profile": [
+    "id",
+    "method_identifiers",
+    "user_coordinate_convention",
+    "status",
+    "scope",
+    "minimum_cuda_proj_version",
+    "unsupported_reason",
+    "geometry",
+    "source",
+    "target",
+    "targets",
+    "directions",
+    "axis_policy",
+    "dimensions",
+    "storage_dtype",
+    "calculation_precision",
+    "parameters",
+    "forbidden_parameters",
+    "axis_semantics",
+    "setup_validity",
+    "implementation_limits",
+    "validation_sample_bounds",
+    "area_of_use",
+    "row_statuses",
+    "numerical_budget",
+    "status_contract",
+    "oracle_corpora",
+    "stages",
+    "implementations",
+    "qualification_cases"
+  ],
+  "ProjectedInputBounds": [
+    "x_metres",
+    "y_metres",
+    "height_metres"
+  ],
+  "ProjectionLimits": [
+    "antipode",
+    "apex",
+    "budgets",
+    "centre",
+    "centre_max_normalized_rho",
+    "central_meridian_degrees",
+    "conditioning",
+    "datum",
+    "easting_metres",
+    "guard",
+    "latitude_degrees",
+    "latitude_recovery_degrees",
+    "longitude_degrees",
+    "longitude_representation_degrees",
+    "maximum_normalized_rho",
+    "maximum_projected_radius",
+    "minimum_cos_c",
+    "minimum_cos_latitude_squared",
+    "normalized_easting_guard",
+    "northing_metres",
+    "opposite_pole",
+    "pole",
+    "pole_rule",
+    "predicate",
+    "radial_boundary_evaluation",
+    "recovered_latitude_predicate",
+    "unit",
+    "unit_to_metre",
+    "unit_vector_discriminant_minimum",
+    "units",
+    "x_native_units",
+    "y_native_units"
+  ],
+  "ProjectionNumericalBudget": [
+    "target_horizontal_metres",
+    "status"
+  ],
+  "Registry": [
+    "schema_version",
+    "semantic_schema",
+    "coordinate_contract",
+    "target_families",
+    "coordinate_operations",
+    "utm_convergence",
+    "operations"
+  ],
+  "UserCoordinateConvention": [
+    "ordinates",
+    "angular_unit",
+    "axis_policy",
+    "interpretation",
+    "datum_equivalence_claimed"
+  ],
+  "reference_algorithm_profile": "wgs84-utm"
+}

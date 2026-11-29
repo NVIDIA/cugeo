@@ -1,0 +1,414 @@
+{
+ "capture_sha256": "463448b755d9817d7861cf68d5e46d53d1dbaffff04aa1bbd8dd3c17a4405327",
+ "cases": [
+  {
+   "name": "int4-int8",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "int8-int4-left",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "decimal-scales",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "decimal-scales-left",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "decimal-past-38-digits",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "decimal-same-type",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "decimal-integer-scales",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "numeric-wide-products",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "numeric-wide-not-distinct",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "numeric-average",
+   "payloads": false,
+   "streams": false
+  },
+  {
+   "name": "int-numeric",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "int-float",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "numeric-float",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "float-nan-zero",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "float-left",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "float-not-distinct",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "timestamp-units",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "timestamp-left-preserves-right",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "date",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "date-not-distinct-left",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "boolean",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "boolean-not-distinct-mixed",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "expression-int",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "expression-text",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "expression-decimal",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "expression-float-left",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "text-binary-payloads",
+   "payloads": true,
+   "streams": true
+  },
+  {
+   "name": "text-binary-payloads-left",
+   "payloads": true,
+   "streams": true
+  },
+  {
+   "name": "keys-and-residual",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "many-key-types",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "left-aggregate",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "hull-not-distinct",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "hull-decimal-scales",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "hull-area-twice",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "hull-having-alias",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "hull-having-alias-top-k",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "self-float",
+   "payloads": false,
+   "streams": false
+  },
+  {
+   "name": "keyless-cross",
+   "payloads": true,
+   "streams": true
+  },
+  {
+   "name": "keyless-comma",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "keyless-residual",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "keyless-residuals",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "keyless-where",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "keyless-left",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "keyless-left-preserves-right",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "keyless-exists",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "keyless-not-exists",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "keyless-grouped",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "keyless-self",
+   "payloads": false,
+   "streams": false
+  },
+  {
+   "name": "keyless-chain",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "keyless-zero-right",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "keyless-zero-left",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "keyless-left-zero-right",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "keyless-not-exists-zero",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "keyless-true-and",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "keyless-left-true",
+   "payloads": false,
+   "streams": true
+  },
+  {
+   "name": "keyless-left-true-zero",
+   "payloads": false,
+   "streams": true
+  }
+ ],
+ "generator": "not in the repository: tools/equi_join_keys_file_fixture.py; removed with the live PostGIS reference",
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\"",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "boolean-not-distinct-mixed.sql": "af384720cd0203da650876a606cbdf9302d86bd645216533006f89effa875e10",
+  "boolean-not-distinct-mixed.tsv": "e234a658ae17f807e159058fb70ecb41cb6ea5edb17e726e752535f2eba16945",
+  "boolean.sql": "1781d4fc61e7eae1903f49205d91b0de245b8cf83a7393e3b9deb45e7149b360",
+  "boolean.tsv": "d78cceed61793f0e5af21976fd4f94148ac65fc9eb3a3a7ad44b31474c1c768b",
+  "date-not-distinct-left.sql": "97592593440e8d96fc02b08578b632f8d2a9247b690f80ef6ac2a8f6a6bff41e",
+  "date-not-distinct-left.tsv": "8221ab8577db83bec57b8fa1b406bbadb15d1567e35fb74d3b02a5067c45caf0",
+  "date.sql": "412d378b0e8fafd70fcf1696c08e67b51ff6f8fb0a838686b68cce3e27cf98c5",
+  "date.tsv": "c7a8f6181dad345dcf09832eba390949c6588b22832cda56517b1fad53d3903c",
+  "decimal-integer-scales.sql": "037753a9731e15a64f7cb6086dc2797a1f34eb217bade55ae09368b66e9320be",
+  "decimal-integer-scales.tsv": "445cddd932472b93bbbfa00669b67af6755c56d554d3b107dd30b01f14f59eb7",
+  "decimal-past-38-digits.sql": "ae83f54a3df6ca8b7c31e3e8f1a8cb600ba796ea1ace8412a00edaa9f5aebacf",
+  "decimal-past-38-digits.tsv": "e94fe420000766062f343e0342535909484af4fff5e6d3758590f589795d7120",
+  "decimal-same-type.sql": "f5889333221719275394fed2e81280af0a00b991977973168ce0c6267b417ae8",
+  "decimal-same-type.tsv": "d92805281be6a097370845e6592853720b3c7be7cdd18bd9c33402094ea82d5b",
+  "decimal-scales-left.sql": "72bbf5b4d27a21d00fd4d53e7c075f310b89a1394b392923a7206d3953cb6ab3",
+  "decimal-scales-left.tsv": "7c269f884fed527eee4f3c2b7551444359b3889690a6349af79d3bfdcb84e2dc",
+  "decimal-scales.sql": "147d1681a22a3168a0f2468aea3e83d3c475b8a97df1733c4fa882282227e6b2",
+  "decimal-scales.tsv": "77792ecfca41b8d375ac3a27304c093f9b3f527a5ec5efe82b2bf506ddecabdc",
+  "ek.parquet": "d7e0a5ccbf27205b4ecce91c02a3ba6cd1424f37abf19f52362e3b58d506d90c",
+  "expression-decimal.sql": "f5f897c547e3d28b546c11b24617b2a5d79b45b9dbb48ede1549a3a4deccd966",
+  "expression-decimal.tsv": "cd37ae0b2f206283d7433fe962d620f9a46a7522d5576c297d6a48fcbed1bc66",
+  "expression-float-left.sql": "efd9a10459b9f38e06701fc896f0abb767ccb2582e07d6606b09a85a4faad17d",
+  "expression-float-left.tsv": "9d69569976f522ccd266531bb05d422c78f3175306b1073e7acce4e40c1015bc",
+  "expression-int.sql": "1abac5256ae271eb8b00df5e825eeecc94ebc9e8ad8e26f61943c5ab63e08652",
+  "expression-int.tsv": "3524f1e18b25e735a41a246d158deba95bc0e70ce86a81a2e4e2530474dd55b1",
+  "expression-text.sql": "d7d4e6b085fccb18430c68e8fa1b5e1bc32be1339e4141bdebb764a2db683329",
+  "expression-text.tsv": "85c797562ebea70fa4767c600833a39fcacb86027278b31012c37462a2e382b9",
+  "float-left.sql": "4c30220369e23c974f7127c347c5832d766a4893311a79cf1269231dd995a335",
+  "float-left.tsv": "15317829afd83f06c4b2675271efae112f60bf80584ba96161f5d8f40bfe611a",
+  "float-nan-zero.sql": "bac05c1c1cbf260cbb9f31a9daa52ce5a435c2e147442bf8456ff80263bb14ef",
+  "float-nan-zero.tsv": "43543fb0fbe0e9d753d81a261626eed73a55e8bab310da0a0bc0660c5d2d376e",
+  "float-not-distinct.sql": "5aeb925d5186d28a4c551e1f400d4acdee62960d20df6a045a279b34c068613e",
+  "float-not-distinct.tsv": "556d8d755f568f88303793e18392d9da92077f49ad58d1031a163dba1a7c99c2",
+  "hull-area-twice.sql": "cd6a324f5b07e4e20d2a7cecba0d2dd502169c7b4e75ff529254140eea7462c2",
+  "hull-area-twice.tsv": "ac5e23e11ece51bb8495e9aa8895297d41d9291c8d6857165d65a7562ecb0e43",
+  "hull-decimal-scales.sql": "a29ae77afd44e65cbab217d884ac375581d2aeafe1447c2fc899c70a88187ffd",
+  "hull-decimal-scales.tsv": "78b1031af2e55c0c7f8f606742534128df44b79b3e3fb656c738d6c64f324673",
+  "hull-having-alias-top-k.sql": "43ac6b259b50b31d02e6a2279fb96779d7b90f2599a522f9121d12d488723b5f",
+  "hull-having-alias-top-k.tsv": "87341e3a53d86bdb693cfb4340ebe05f37821573c79d7e52a4da86453100fc6c",
+  "hull-having-alias.sql": "faa518b82edfb3bf1ae70425ccee51fb9273147beaadc29f62f46dd232c6ac10",
+  "hull-having-alias.tsv": "e3d4579924e5a63391a167685e32a4393d28b4e498b0be6b5d6bbd008d952166",
+  "hull-not-distinct.sql": "dc9ee734adc9d311771769319619e68fb2fe7449ff5184f96c7f32c4432bb6e0",
+  "hull-not-distinct.tsv": "933fa3b99df4c0e57062d4094ce89010a468000d1f123720fc4a93563a839f97",
+  "int-float.sql": "06872cdb179c1c430ce3f1a4f8f5a99b82643a911b113395b0b3b5a9d65239e3",
+  "int-float.tsv": "a534b7b934aaa98b6a63bc9be016a57513a6f22eebdeb1e90d307581f745dd9d",
+  "int-numeric.sql": "1e8ca26bb354884f0a0718eba8969667e4f1417b6e3cf5a8755bef8ad3e57056",
+  "int-numeric.tsv": "5bb07db2f4b69656d6b7b0d14baaec61fe683a9f709d6576c9dd6166e836b0fc",
+  "int4-int8.sql": "c1559fc72539b0c82d1904a57df281bdec136bcbb0edfbf9076e3f72100c41ef",
+  "int4-int8.tsv": "f55aace628d8bd813f6968000737e27d3c4f984aa544347c25c37868d02ae9ba",
+  "int8-int4-left.sql": "b552bf2821a523d22f9b77efb7db1769e344ad9c759dbaddb7a02afb5b156185",
+  "int8-int4-left.tsv": "5b311dabd53fbcd73abeb7ff5298aea2b1303b38762791788893b5fd1ba4ce44",
+  "keyless-chain.sql": "ac24bf75eb77ebad8e1868ba5c03aa20d6bb149cb21a8be9476be9a001fcfae9",
+  "keyless-chain.tsv": "f60ff275afff96b3869ededed2b0116a800e8196e08d0b0a6dad169b2baa470e",
+  "keyless-comma.sql": "84666c8c981862811e85b02e6402c6140a60645266339082c2b266d48b09d23e",
+  "keyless-comma.tsv": "dfbd6d0f53048b6bf482940905c72367e72dc7cf7f90449cffeb2efab1880d2a",
+  "keyless-cross.sql": "89a0f9243136bb10feb23086097b52463d44d6574dc19531c3ad32d58fbe9f42",
+  "keyless-cross.tsv": "8b14a083d1ebc569072c573c53d51c72c036e6adc5443ff752e4822ebc841411",
+  "keyless-exists.sql": "7537d3b9e34ee413684610f41fa46b50b03aed2908dab26a1de5fe2308ea1e5a",
+  "keyless-exists.tsv": "e57367f6faaa8f57d92cc4cdfd5d7a8a7fc93b4ed4239b85f563f288df93c8c1",
+  "keyless-grouped.sql": "3fd7c6137019a530959435c39c4d8eedcd1c8eda02247c1d74ed1cf8a4104c0e",
+  "keyless-grouped.tsv": "2bd7f36b1dd7d973d37097b1dadc8f3245c65c96df5b9a8edb1b9f3820bb1afa",
+  "keyless-left-preserves-right.sql": "e9bd5d20c9432648e0e83263c01747ca007f1277c19b92755056a63cc41c9fad",
+  "keyless-left-preserves-right.tsv": "a9244d193006313b5d44bf6f62f7d5428dd6d3c4664a6dffaa3abf13c4e63ed9",
+  "keyless-left-true-zero.sql": "783ee89934a8a20ba691c656925564ab90d623ca72af940e0afecbedf7072ecc",
+  "keyless-left-true-zero.tsv": "ad3f57df8b7fdebb358b2f0bc67dfa8bbb1d1acbd5d75b11a787c335948e6afc",
+  "keyless-left-true.sql": "18171ee9170f5cced48045fdbdfb35f9a067331130b9306ced1c73a1f0107f5f",
+  "keyless-left-true.tsv": "442520aed59a23b3722539c734a1a58e902e640ccad2037abc7d7a1b18107669",
+  "keyless-left-zero-right.sql": "0fffabb979aaa854babb21c0cfb20e0ad614bf86b5ff36f6b1af14259a95889d",
+  "keyless-left-zero-right.tsv": "ad3f57df8b7fdebb358b2f0bc67dfa8bbb1d1acbd5d75b11a787c335948e6afc",
+  "keyless-left.sql": "49cf38c30fcd2156423164167a6c6f105b5e216cf7cf67834d4c3a81c2de85cd",
+  "keyless-left.tsv": "3b311292360c4164bcddd0e68ccc7a26e14c168e63fe9b2fef905cd6897fc238",
+  "keyless-not-exists-zero.sql": "3feb88303b294aefbb2e9dac67f88358d76bf7c043a0ba39480763b628cbb613",
+  "keyless-not-exists-zero.tsv": "f26fa362807509e6ec5dd1c07e967a23258b2648fa9025fbdf699fd90b609bf5",
+  "keyless-not-exists.sql": "02a94f3293532f0798333a4c0ca6335ae425a40ba3801ac6093bbcc4348af045",
+  "keyless-not-exists.tsv": "fbd7a71743430be2726a102036d941d5cd502fc7445fb69caaf5598af9eeec55",
+  "keyless-residual.sql": "6ad3a743e0d44548255cf1d20518f7e0f73d95f261c0de68da18181029306dd7",
+  "keyless-residual.tsv": "61acacf3bb41b5481c6532260e24d8465b8704bdcfa83ae045872c5a52036a1e",
+  "keyless-residuals.sql": "03df4d8a1188c44c07e91d34f9f45b2178c3be5159ff9331d7935c8b84bacbbb",
+  "keyless-residuals.tsv": "98fa71abb451e21ee82665671c5875aff6dab34af61d0e710ede202aea15792f",
+  "keyless-self.sql": "3f75c6a379159e7ee585f32aa4fb4a60405a723413e6e3eec7948e429711ad33",
+  "keyless-self.tsv": "3aedaeb2f8f08c942a6bd4ef1f324e6cf0dabd0e48bcf2eb27c5a8e175fd3e56",
+  "keyless-true-and.sql": "1155f14c57ddfd06c708364e92694c6853f9ee3add4b656da5477fe6507b2a72",
+  "keyless-true-and.tsv": "61acacf3bb41b5481c6532260e24d8465b8704bdcfa83ae045872c5a52036a1e",
+  "keyless-where.sql": "bfeaa385cf5fb8ce4c4f0cde7597308bd9eb1eb3ddfff8608294aaae985949f9",
+  "keyless-where.tsv": "3863f1d9b1aa90f3370f79b44b25491ec3aa9f885071296e01e6b62456f59720",
+  "keyless-zero-left.sql": "a814855c988ce3fa44dfcebcd00678d245b1972d028b007e99f39e9dadded8c6",
+  "keyless-zero-left.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "keyless-zero-right.sql": "bb44f98d544a074f0f79974301fd9f748dc15ac884d45e6bfee17700fceabc62",
+  "keyless-zero-right.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "keys-and-residual.sql": "9fb2c4a2c6ca329033dfeb8a80a8121234255da4c8860c30756954fc15706484",
+  "keys-and-residual.tsv": "163311b8172de8eaa3edc7922d038c5ac1251fae979d6a9dd8ba20602d9377af",
+  "left-aggregate.sql": "33cfd5694ada0ffa1d11ecba7829ccdf2c998020896f7b9a0f49267291af3393",
+  "left-aggregate.tsv": "094d93ce79089fc29bf7d85f65dc7190cff78436d9c3a9e3644e21d7ec1de6e2",
+  "lk.parquet": "5a8153b97132a0fc9d647202c5fc2728e4d986b585ce0b0053481a88c88fc009",
+  "many-key-types.sql": "71091d4a4ab2b8f610944c4aa0f6b7b98153d523412feccadae44cc0fe530f2f",
+  "many-key-types.tsv": "2f613f69a8fb825822210f8771e3f45d73715a0431eeb3274f9b32ccaa5a3e1a",
+  "numeric-average.sql": "b7baa7721c08d7a32d8d486d2229401c70eb9b45b7d5418a5baf1ab440b1fce7",
+  "numeric-average.tsv": "54141866168593573c66961abcb84d4adf0e5e6f4c97f17e1e140164adb641ff",
+  "numeric-float.sql": "c969afe0f723694881a6fd1088fcaea2023ede256bb2c2a991922ef4b75aebee",
+  "numeric-float.tsv": "b647a153f9a87d8533d07146f3f945849c1d61cb894dfc17e41bceb2a5f81761",
+  "numeric-wide-not-distinct.sql": "44d2091a7b86e5a62fda4843afcfe3d72a24c078adfa883b48a2258e3e57433b",
+  "numeric-wide-not-distinct.tsv": "d11761f71e138cc5592875c52a1f4ceb5fc7f31d2666c41e871425b1938503b6",
+  "numeric-wide-products.sql": "a49bbfa606526cbe0cd60a0c0b0acb8400b2b0f1180407b85526f51f98546e34",
+  "numeric-wide-products.tsv": "d92805281be6a097370845e6592853720b3c7be7cdd18bd9c33402094ea82d5b",
+  "rk.parquet": "bda1ce49bf088a9da59f061d6ef479bf40fbc3757bfa28282433750bb9224c27",
+  "self-float.sql": "4f67d1852084176c4ee43c1aaea81d3795c38f5a05457d63f316f87003fac97b",
+  "self-float.tsv": "cd93f2fc43b10ca3e1445efd60b250e26f21f7fef0ab79514d41a0dc155fac79",
+  "text-binary-payloads-left.sql": "ca7e12ad59c4797fb8e941337a2868e51fd72c0e12a8a0171e065f4f4405c91e",
+  "text-binary-payloads-left.tsv": "3251960ea9d111132aadf99d83773054d7b28343ea75e3fb424e63b7ab1191a4",
+  "text-binary-payloads.sql": "d006a769c7a37c69c87379b845acb4831df1e010c2cb2b3ea57a62f0bc481bd6",
+  "text-binary-payloads.tsv": "5107e962d423cf802380a1e12457d8478fbdcc6960f3d75d686e1c2d272e8807",
+  "timestamp-left-preserves-right.sql": "2013e5ec6a8c518275443517767b620c3a58fec51561d9582d11c24a386c0fe0",
+  "timestamp-left-preserves-right.tsv": "1a5c41450ad9af178d8aca1d00028b9c8db0391982b27164d3e063bf19b05ebf",
+  "timestamp-units.sql": "cd751e4fca927acda22e37250048afb807b6c3e3640e481c340c26845562e0ef",
+  "timestamp-units.tsv": "dc910a4d5f332598f3f411ccecd1360ac09f21abfc10f9347490c8954f652e73"
+ }
+}

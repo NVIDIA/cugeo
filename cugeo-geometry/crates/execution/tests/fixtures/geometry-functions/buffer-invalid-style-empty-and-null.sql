@@ -1,0 +1,1 @@
+SELECT id, ST_Buffer(ST_GeomFromWKB(geom), 'NaN'::float8, 'unknown=8') AS g, ST_IsEmpty(ST_Buffer(ST_GeomFromWKB(geom), 0.5, 'unknown=8')) AS e FROM shapes WHERE ST_NPoints(ST_GeomFromWKB(geom)) = 0 OR id = 15 ORDER BY id

@@ -1,0 +1,162 @@
+<!--
+SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+SPDX-License-Identifier: Apache-2.0
+-->
+
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+  <title id="title">cugeo-raster execution architecture</title>
+  <desc id="desc">File metadata and request validation precede host TIFF reads into NumPy or supported GPU codec reads into caller-owned CUDA arrays. The diagram also shows CUDA operations, resource ownership, synchronization, and memory reporting.</desc>
+  <defs>
+    <marker id="data-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#65a30d"/>
+    </marker>
+    <marker id="control-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#0284c7"/>
+    </marker>
+    <marker id="host-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#64748b"/>
+    </marker>
+    <style>
+      .box { fill: #f8fafc; stroke: rgb(71,85,105); stroke-width: 1.5; }
+      .gpu-box { fill: #f7fee7; stroke: #65a30d; stroke-width: 1.5; }
+      .control-box { fill: #f0f9ff; stroke: #0284c7; stroke-width: 1.5; }
+      .host-box { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.5; }
+      .gpu-boundary { fill: #f7fee7; fill-opacity: .28; stroke: #65a30d; stroke-width: 1.5; stroke-dasharray: 7 5; }
+      .host-boundary { fill: #f8fafc; fill-opacity: .32; stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 7 5; }
+      .divider { stroke: #cbd5e1; stroke-width: 1; }
+      .data { fill: none; stroke: #65a30d; stroke-width: 2.5; marker-end: url(#data-arrow); }
+      .control { fill: none; stroke: #0284c7; stroke-width: 2; stroke-dasharray: 6 5; marker-end: url(#control-arrow); }
+      .host { fill: none; stroke: #64748b; stroke-width: 2; marker-end: url(#host-arrow); }
+      .ink { fill: rgb(23,32,51); }
+      .muted { fill: rgb(82,97,116); }
+      .gpu-ink { fill: #3f6212; }
+      .control-ink { fill: rgb(7,89,133); }
+      .heading { font: 700 16px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .035em; }
+      .label { font: 700 15px ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .body { font: 500 13px ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .small { font: 500 12px ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .micro { font: 650 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .06em; }
+      @media (prefers-color-scheme: dark) {
+        .box, .host-box { fill: rgb(17,24,39); stroke: #94a3b8; }
+        .gpu-box { fill: #14210d; stroke: #84cc16; }
+        .control-box { fill: #0c2535; stroke: #38bdf8; }
+        .gpu-boundary { fill: #14210d; fill-opacity: .4; stroke: #84cc16; }
+        .host-boundary { fill: rgb(17,24,39); fill-opacity: .4; stroke: #94a3b8; }
+        .divider { stroke: rgb(71,85,105); }
+        .ink { fill: #e5edf5; }
+        .muted { fill: #bac6d3; }
+        .gpu-ink { fill: #bef264; }
+        .control-ink { fill: #7dd3fc; }
+      }
+    </style>
+  </defs>
+
+  <!-- Input and native planning -->
+  <g>
+    <rect x="24" y="54" width="180" height="132" rx="8" class="box"/>
+    <text x="42" y="80" class="heading ink">INPUT</text>
+    <line x1="42" y1="91" x2="186" y2="91" class="divider"/>
+    <text x="42" y="116" class="label ink">TIFF / BigTIFF</text>
+    <text x="42" y="140" class="label ink">JP2 / raw J2K</text>
+    <text x="42" y="166" class="small muted">container / codestream</text>
+  </g>
+
+  <path d="M204 120H246" class="control"/>
+
+  <g>
+    <rect x="258" y="42" width="250" height="156" rx="8" class="control-box"/>
+    <text x="278" y="70" class="heading control-ink">NATIVE REQUEST PLAN</text>
+    <line x1="278" y1="82" x2="488" y2="82" class="divider"/>
+    <text x="278" y="107" class="body ink">metadata · image / overview</text>
+    <text x="278" y="130" class="body ink">window · bands · dtype · layout</text>
+    <text x="278" y="153" class="body ink">residency · strides · byte extents</text>
+    <text x="278" y="176" class="body ink">route eligibility · resource bounds</text>
+  </g>
+
+  <!-- GPU execution boundary -->
+  <rect x="548" y="22" width="628" height="464" rx="12" class="gpu-boundary"/>
+  <text x="568" y="50" class="heading gpu-ink">GPU EXECUTION BOUNDARY</text>
+
+  <path d="M508 105H584" class="control"/>
+
+  <g>
+    <rect x="596" y="74" width="190" height="136" rx="8" class="gpu-box"/>
+    <text x="614" y="100" class="micro gpu-ink">CODEC / STORAGE</text>
+    <line x1="614" y1="111" x2="768" y2="111" class="divider"/>
+    <text x="614" y="136" class="body ink">direct nvTIFF</text>
+    <text x="614" y="158" class="body ink">direct nvJPEG2000</text>
+    <text x="614" y="180" class="body ink">optional cuFile reads</text>
+    <text x="614" y="200" class="small muted">no codec substitution</text>
+  </g>
+
+  <path d="M786 142H826" class="data"/>
+
+  <g>
+    <rect x="838" y="74" width="154" height="136" rx="8" class="gpu-box"/>
+    <text x="856" y="100" class="micro gpu-ink">DEVICE STORAGE</text>
+    <line x1="856" y1="111" x2="974" y2="111" class="divider"/>
+    <text x="856" y="136" class="body ink">caller output</text>
+    <text x="856" y="158" class="small muted">or</text>
+    <text x="856" y="180" class="body ink">bounded scratch</text>
+    <text x="856" y="200" class="small muted">pitched BIP</text>
+  </g>
+
+  <path d="M992 142H1032" class="data"/>
+
+  <g>
+    <rect x="1044" y="74" width="108" height="136" rx="8" class="gpu-box"/>
+    <text x="1062" y="100" class="micro gpu-ink">OUTPUT</text>
+    <line x1="1062" y1="111" x2="1134" y2="111" class="divider"/>
+    <text x="1062" y="137" class="body ink">caller-owned</text>
+    <text x="1062" y="159" class="body ink">CUDA Array</text>
+    <text x="1062" y="181" class="body ink">Interface</text>
+  </g>
+
+  <!-- Transform-required branch -->
+  <path d="M915 210V247" class="data"/>
+
+  <g>
+    <rect x="716" y="252" width="328" height="132" rx="8" class="gpu-box"/>
+    <text x="736" y="278" class="micro gpu-ink">CUDA OPERATIONS</text>
+    <line x1="736" y1="289" x2="1024" y2="289" class="divider"/>
+    <text x="736" y="312" class="body ink">cugeo-proj coordinate operations</text>
+    <text x="736" y="333" class="body ink">cugeo-raster grid / RPC / DEM geometry</text>
+    <text x="736" y="354" class="body ink">affine sampling · layout conversion</text>
+    <text x="736" y="375" class="body ink">temporal reducers</text>
+  </g>
+
+  <text x="929" y="238" class="small gpu-ink">transform required</text>
+  <path d="M1044 318H1098V210" class="data"/>
+
+  <!-- GPU lifecycle and accounting -->
+  <g>
+    <rect x="574" y="408" width="270" height="56" rx="7" class="control-box"/>
+    <text x="590" y="431" class="micro control-ink">LIFECYCLE / COMPLETION</text>
+    <text x="590" y="451" class="small ink">prepared → enqueue → event → wait / close</text>
+  </g>
+
+  <g>
+    <rect x="862" y="408" width="290" height="56" rx="7" class="control-box"/>
+    <text x="878" y="431" class="micro control-ink">MEMORY / ACCOUNTING</text>
+    <text x="878" y="451" class="small ink">device / pinned limits; codec memory unknown</text>
+  </g>
+
+  <path d="M691 210V396" class="control"/>
+  <path d="M915 384V396" class="control"/>
+
+  <path d="M383 198V516H548" class="host"/>
+  <rect x="560" y="504" width="616" height="72" rx="9" class="host-boundary"/>
+  <text x="580" y="532" class="heading muted">HOST READ PATH</text>
+  <text x="580" y="557" class="body ink">selected explicitly</text>
+  <path d="M730 540H792" class="host"/>
+  <text x="810" y="536" class="label ink">native TIFF</text>
+  <path d="M908 540H970" class="host"/>
+  <text x="988" y="536" class="label ink">NumPy</text>
+  <text x="988" y="557" class="small muted">caller output</text>
+
+  <!-- Engineering legend -->
+  <line x1="24" y1="604" x2="62" y2="604" class="data"/>
+  <text x="74" y="608" class="small muted">device data</text>
+  <line x1="177" y1="604" x2="215" y2="604" class="control"/>
+  <text x="227" y="608" class="small muted">planning / ownership / completion</text>
+</svg>

@@ -1,0 +1,2411 @@
+{
+  "reference": {
+    "rasterio": "1.4.4",
+    "gdal": "3.8.4",
+    "numpy": "2.2.6"
+  },
+  "cases": [
+    {
+      "id": "uint8->uint8",
+      "source": "uint8.tif",
+      "oracle": "uint8.npz",
+      "source_dtype": "uint8",
+      "destination_dtype": "uint8",
+      "owner": "docs/array-contract.md#types-and-numerical-rules"
+    },
+    {
+      "id": "uint8->uint16",
+      "source": "uint8.tif",
+      "oracle": "uint8.npz",
+      "source_dtype": "uint8",
+      "destination_dtype": "uint16",
+      "owner": "docs/array-contract.md#types-and-numerical-rules"
+    },
+    {
+      "id": "uint8->int16",
+      "source": "uint8.tif",
+      "oracle": "uint8.npz",
+      "source_dtype": "uint8",
+      "destination_dtype": "int16",
+      "owner": "docs/array-contract.md#types-and-numerical-rules"
+    },
+    {
+      "id": "uint8->int32",
+      "source": "uint8.tif",
+      "oracle": "uint8.npz",
+      "source_dtype": "uint8",
+      "destination_dtype": "int32",
+      "owner": "docs/array-contract.md#types-and-numerical-rules"
+    },
+    {
+      "id": "uint8->float32",
+      "source": "uint8.tif",
+      "oracle": "uint8.npz",
+      "source_dtype": "uint8",
+      "destination_dtype": "float32",
+      "owner": "docs/array-contract.md#types-and-numerical-rules"
+    },
+    {
+      "id": "uint8->float64",
+      "source": "uint8.tif",
+      "oracle": "uint8.npz",
+      "source_dtype": "uint8",
+      "destination_dtype": "float64",
+      "owner": "docs/array-contract.md#types-and-numerical-rules"
+    },
+    {
+      "id": "uint16->uint8",
+      "source": "uint16.tif",
+      "oracle": "uint16.npz",
+      "source_dtype": "uint16",
+      "destination_dtype": "uint8",
+      "owner": "docs/array-contract.md#types-and-numerical-rules"
+    },
+    {
+      "id": "uint16->uint16",
+      "source": "uint16.tif",
+      "oracle": "uint16.npz",
+      "source_dtype": "uint16",
+      "destination_dtype": "uint16",
+      "owner": "docs/array-contract.md#types-and-numerical-rules"
+    },
+    {
+      "id": "uint16->int16",
+      "source": "uint16.tif",
+      "oracle": "uint16.npz",
+      "source_dtype": "uint16",
+      "destination_dtype": "int16",
+      "owner": "docs/array-contract.md#types-and-numerical-rules"
+    },
+    {
+      "id": "uint16->int32",
+      "source": "uint16.tif",
+      "oracle": "uint16.npz",
+      "source_dtype": "uint16",
+      "destination_dtype": "int32",
+      "owner": "docs/array-contract.md#types-and-numerical-rules"
+    },
+    {
+      "id": "uint16->float32",
+      "source": "uint16.tif",
+      "oracle": "uint16.npz",
+      "source_dtype": "uint16",
+      "destination_dtype": "float32",
+      "owner": "docs/array-contract.md#types-and-numerical-rules"
+    },
+    {
+      "id": "uint16->float64",
+      "source": "uint16.tif",
+      "oracle": "uint16.npz",
+      "source_dtype": "uint16",
+      "destination_dtype": "float64",
+      "owner": "docs/array-contract.md#types-and-numerical-rules"
+    },
+    {
+      "id": "int16->uint8",
+      "source": "int16.tif",
+      "oracle": "int16.npz",
+      "source_dtype": "int16",
+      "destination_dtype": "uint8",
+      "owner": "docs/array-contract.md#types-and-numerical-rules"
+    },
+    {
+      "id": "int16->uint16",
+      "source": "int16.tif",
+      "oracle": "int16.npz",
+      "source_dtype": "int16",
+      "destination_dtype": "uint16",
+      "owner": "docs/array-contract.md#types-and-numerical-rules"
+    },
+    {
+      "id": "int16->int16",
+      "source": "int16.tif",
+      "oracle": "int16.npz",
+      "source_dtype": "int16",
+      "destination_dtype": "int16",
+      "owner": "docs/array-contract.md#types-and-numerical-rules"
+    },
+    {
+      "id": "int16->int32",
+      "source": "int16.tif",
+      "oracle": "int16.npz",
+      "source_dtype": "int16",
+      "destination_dtype": "int32",
+      "owner": "docs/array-contract.md#types-and-numerical-rules"
+    },
+    {
+      "id": "int16->float32",
+      "source": "int16.tif",
+      "oracle": "int16.npz",
+      "source_dtype": "int16",
+      "destination_dtype": "float32",
+      "owner": "docs/array-contract.md#types-and-numerical-rules"
+    },
+    {
+      "id": "int16->float64",
+      "source": "int16.tif",
+      "oracle": "int16.npz",
+      "source_dtype": "int16",
+      "destination_dtype": "float64",
+      "owner": "docs/array-contract.md#types-and-numerical-rules"
+    },
+    {
+      "id": "int32->uint8",
+      "source": "int32.tif",
+      "oracle": "int32.npz",
+      "source_dtype": "int32",
+      "destination_dtype": "uint8",
+      "owner": "docs/array-contract.md#types-and-numerical-rules"
+    },
+    {
+      "id": "int32->uint16",
+      "source": "int32.tif",
+      "oracle": "int32.npz",
+      "source_dtype": "int32",
+      "destination_dtype": "uint16",
+      "owner": "docs/array-contract.md#types-and-numerical-rules"
+    },
+    {
+      "id": "int32->int16",
+      "source": "int32.tif",
+      "oracle": "int32.npz",
+      "source_dtype": "int32",
+      "destination_dtype": "int16",
+      "owner": "docs/array-contract.md#types-and-numerical-rules"
+    },
+    {
+      "id": "int32->int32",
+      "source": "int32.tif",
+      "oracle": "int32.npz",
+      "source_dtype": "int32",
+      "destination_dtype": "int32",
+      "owner": "docs/array-contract.md#types-and-numerical-rules"
+    },
+    {
+      "id": "int32->float32",
+      "source": "int32.tif",
+      "oracle": "int32.npz",
+      "source_dtype": "int32",
+      "destination_dtype": "float32",
+      "owner": "docs/array-contract.md#types-and-numerical-rules"
+    },
+    {
+      "id": "int32->float64",
+      "source": "int32.tif",
+      "oracle": "int32.npz",
+      "source_dtype": "int32",
+      "destination_dtype": "float64",
+      "owner": "docs/array-contract.md#types-and-numerical-rules"
+    },
+    {
+      "id": "float32->uint8",
+      "source": "float32.tif",
+      "oracle": "float32.npz",
+      "source_dtype": "float32",
+      "destination_dtype": "uint8",
+      "owner": "docs/array-contract.md#types-and-numerical-rules"
+    },
+    {
+      "id": "float32->uint16",
+      "source": "float32.tif",
+      "oracle": "float32.npz",
+      "source_dtype": "float32",
+      "destination_dtype": "uint16",
+      "owner": "docs/array-contract.md#types-and-numerical-rules"
+    },
+    {
+      "id": "float32->int16",
+      "source": "float32.tif",
+      "oracle": "float32.npz",
+      "source_dtype": "float32",
+      "destination_dtype": "int16",
+      "owner": "docs/array-contract.md#types-and-numerical-rules"
+    },
+    {
+      "id": "float32->int32",
+      "source": "float32.tif",
+      "oracle": "float32.npz",
+      "source_dtype": "float32",
+      "destination_dtype": "int32",
+      "owner": "docs/array-contract.md#types-and-numerical-rules"
+    },
+    {
+      "id": "float32->float32",
+      "source": "float32.tif",
+      "oracle": "float32.npz",
+      "source_dtype": "float32",
+      "destination_dtype": "float32",
+      "owner": "docs/array-contract.md#types-and-numerical-rules"
+    },
+    {
+      "id": "float32->float64",
+      "source": "float32.tif",
+      "oracle": "float32.npz",
+      "source_dtype": "float32",
+      "destination_dtype": "float64",
+      "owner": "docs/array-contract.md#types-and-numerical-rules"
+    },
+    {
+      "id": "float64->uint8",
+      "source": "float64.tif",
+      "oracle": "float64.npz",
+      "source_dtype": "float64",
+      "destination_dtype": "uint8",
+      "owner": "docs/array-contract.md#types-and-numerical-rules"
+    },
+    {
+      "id": "float64->uint16",
+      "source": "float64.tif",
+      "oracle": "float64.npz",
+      "source_dtype": "float64",
+      "destination_dtype": "uint16",
+      "owner": "docs/array-contract.md#types-and-numerical-rules"
+    },
+    {
+      "id": "float64->int16",
+      "source": "float64.tif",
+      "oracle": "float64.npz",
+      "source_dtype": "float64",
+      "destination_dtype": "int16",
+      "owner": "docs/array-contract.md#types-and-numerical-rules"
+    },
+    {
+      "id": "float64->int32",
+      "source": "float64.tif",
+      "oracle": "float64.npz",
+      "source_dtype": "float64",
+      "destination_dtype": "int32",
+      "owner": "docs/array-contract.md#types-and-numerical-rules"
+    },
+    {
+      "id": "float64->float32",
+      "source": "float64.tif",
+      "oracle": "float64.npz",
+      "source_dtype": "float64",
+      "destination_dtype": "float32",
+      "owner": "docs/array-contract.md#types-and-numerical-rules"
+    },
+    {
+      "id": "float64->float64",
+      "source": "float64.tif",
+      "oracle": "float64.npz",
+      "source_dtype": "float64",
+      "destination_dtype": "float64",
+      "owner": "docs/array-contract.md#types-and-numerical-rules"
+    }
+  ],
+  "workflows": [
+    {
+      "id": "ramp_uint8",
+      "kind": "ramp",
+      "source": "ramp_uint8.tif",
+      "oracle": "ramp_uint8.npz",
+      "source_dtype": "uint8"
+    },
+    {
+      "id": "ramp_uint16",
+      "kind": "ramp",
+      "source": "ramp_uint16.tif",
+      "oracle": "ramp_uint16.npz",
+      "source_dtype": "uint16"
+    },
+    {
+      "id": "ramp_int16",
+      "kind": "ramp",
+      "source": "ramp_int16.tif",
+      "oracle": "ramp_int16.npz",
+      "source_dtype": "int16"
+    },
+    {
+      "id": "ramp_int32",
+      "kind": "ramp",
+      "source": "ramp_int32.tif",
+      "oracle": "ramp_int32.npz",
+      "source_dtype": "int32"
+    },
+    {
+      "id": "ramp_float32",
+      "kind": "ramp",
+      "source": "ramp_float32.tif",
+      "oracle": "ramp_float32.npz",
+      "source_dtype": "float32"
+    },
+    {
+      "id": "ramp_float64",
+      "kind": "ramp",
+      "source": "ramp_float64.tif",
+      "oracle": "ramp_float64.npz",
+      "source_dtype": "float64"
+    },
+    {
+      "id": "fill_uint8",
+      "kind": "fill",
+      "source": "fill_uint8.tif",
+      "oracle": "fill_uint8.npz",
+      "source_dtype": "uint8"
+    },
+    {
+      "id": "fill_uint16",
+      "kind": "fill",
+      "source": "fill_uint16.tif",
+      "oracle": "fill_uint16.npz",
+      "source_dtype": "uint16"
+    },
+    {
+      "id": "fill_int16",
+      "kind": "fill",
+      "source": "fill_int16.tif",
+      "oracle": "fill_int16.npz",
+      "source_dtype": "int16"
+    },
+    {
+      "id": "fill_int32",
+      "kind": "fill",
+      "source": "fill_int32.tif",
+      "oracle": "fill_int32.npz",
+      "source_dtype": "int32"
+    },
+    {
+      "id": "fill_float32",
+      "kind": "fill",
+      "source": "fill_float32.tif",
+      "oracle": "fill_float32.npz",
+      "source_dtype": "float32"
+    },
+    {
+      "id": "fill_float64",
+      "kind": "fill",
+      "source": "fill_float64.tif",
+      "oracle": "fill_float64.npz",
+      "source_dtype": "float64"
+    },
+    {
+      "id": "overview",
+      "kind": "overview",
+      "source": "overview.tif",
+      "oracle": "overview.npz",
+      "source_dtype": "uint16"
+    },
+    {
+      "id": "precision_float32",
+      "kind": "precision",
+      "source": "precision_float32.tif",
+      "oracle": "precision_float32.npz",
+      "source_dtype": "float32"
+    }
+  ],
+  "defects": [
+    {
+      "source": "float32",
+      "destination": "uint8",
+      "index": 41,
+      "kind": "inexact_half_addition",
+      "observed": 1,
+      "expected": 0
+    },
+    {
+      "source": "float32",
+      "destination": "uint8",
+      "index": 86,
+      "kind": "inexact_half_addition",
+      "observed": 1,
+      "expected": 0
+    },
+    {
+      "source": "float32",
+      "destination": "uint8",
+      "index": 170,
+      "kind": "inexact_half_addition",
+      "observed": 1,
+      "expected": 0
+    },
+    {
+      "source": "float32",
+      "destination": "uint8",
+      "index": 215,
+      "kind": "inexact_half_addition",
+      "observed": 1,
+      "expected": 0
+    },
+    {
+      "source": "float32",
+      "destination": "uint8",
+      "index": 299,
+      "kind": "inexact_half_addition",
+      "observed": 1,
+      "expected": 0
+    },
+    {
+      "source": "float32",
+      "destination": "uint8",
+      "index": 344,
+      "kind": "inexact_half_addition",
+      "observed": 1,
+      "expected": 0
+    },
+    {
+      "source": "float32",
+      "destination": "uint16",
+      "index": 41,
+      "kind": "inexact_half_addition",
+      "observed": 1,
+      "expected": 0
+    },
+    {
+      "source": "float32",
+      "destination": "uint16",
+      "index": 86,
+      "kind": "inexact_half_addition",
+      "observed": 1,
+      "expected": 0
+    },
+    {
+      "source": "float32",
+      "destination": "uint16",
+      "index": 170,
+      "kind": "inexact_half_addition",
+      "observed": 1,
+      "expected": 0
+    },
+    {
+      "source": "float32",
+      "destination": "uint16",
+      "index": 215,
+      "kind": "inexact_half_addition",
+      "observed": 1,
+      "expected": 0
+    },
+    {
+      "source": "float32",
+      "destination": "uint16",
+      "index": 299,
+      "kind": "inexact_half_addition",
+      "observed": 1,
+      "expected": 0
+    },
+    {
+      "source": "float32",
+      "destination": "uint16",
+      "index": 344,
+      "kind": "inexact_half_addition",
+      "observed": 1,
+      "expected": 0
+    },
+    {
+      "source": "float32",
+      "destination": "int16",
+      "index": 2,
+      "kind": "vectorized_nan_clamp",
+      "observed": -32768,
+      "expected": 0
+    },
+    {
+      "source": "float32",
+      "destination": "int16",
+      "index": 40,
+      "kind": "inexact_half_addition",
+      "observed": -1,
+      "expected": 0
+    },
+    {
+      "source": "float32",
+      "destination": "int16",
+      "index": 87,
+      "kind": "inexact_half_addition",
+      "observed": -1,
+      "expected": 0
+    },
+    {
+      "source": "float32",
+      "destination": "int16",
+      "index": 125,
+      "kind": "vectorized_nan_clamp",
+      "observed": -32768,
+      "expected": 0
+    },
+    {
+      "source": "float32",
+      "destination": "int16",
+      "index": 131,
+      "kind": "vectorized_nan_clamp",
+      "observed": -32768,
+      "expected": 0
+    },
+    {
+      "source": "float32",
+      "destination": "int16",
+      "index": 169,
+      "kind": "inexact_half_addition",
+      "observed": -1,
+      "expected": 0
+    },
+    {
+      "source": "float32",
+      "destination": "int16",
+      "index": 216,
+      "kind": "inexact_half_addition",
+      "observed": -1,
+      "expected": 0
+    },
+    {
+      "source": "float32",
+      "destination": "int16",
+      "index": 254,
+      "kind": "vectorized_nan_clamp",
+      "observed": -32768,
+      "expected": 0
+    },
+    {
+      "source": "float32",
+      "destination": "int16",
+      "index": 260,
+      "kind": "vectorized_nan_clamp",
+      "observed": -32768,
+      "expected": 0
+    },
+    {
+      "source": "float32",
+      "destination": "int16",
+      "index": 298,
+      "kind": "inexact_half_addition",
+      "observed": -1,
+      "expected": 0
+    },
+    {
+      "source": "float32",
+      "destination": "int16",
+      "index": 345,
+      "kind": "inexact_half_addition",
+      "observed": -1,
+      "expected": 0
+    },
+    {
+      "source": "float32",
+      "destination": "int16",
+      "index": 383,
+      "kind": "vectorized_nan_clamp",
+      "observed": -32768,
+      "expected": 0
+    },
+    {
+      "source": "float32",
+      "destination": "int32",
+      "index": 2,
+      "kind": "missing_nan_guard",
+      "observed": -2147483648,
+      "expected": 0
+    },
+    {
+      "source": "float32",
+      "destination": "int32",
+      "index": 5,
+      "kind": "inexact_half_addition",
+      "observed": -8388610,
+      "expected": -8388609
+    },
+    {
+      "source": "float32",
+      "destination": "int32",
+      "index": 6,
+      "kind": "inexact_half_addition",
+      "observed": 8388610,
+      "expected": 8388609
+    },
+    {
+      "source": "float32",
+      "destination": "int32",
+      "index": 40,
+      "kind": "inexact_half_addition",
+      "observed": -1,
+      "expected": 0
+    },
+    {
+      "source": "float32",
+      "destination": "int32",
+      "index": 41,
+      "kind": "inexact_half_addition",
+      "observed": 1,
+      "expected": 0
+    },
+    {
+      "source": "float32",
+      "destination": "int32",
+      "index": 86,
+      "kind": "inexact_half_addition",
+      "observed": 1,
+      "expected": 0
+    },
+    {
+      "source": "float32",
+      "destination": "int32",
+      "index": 87,
+      "kind": "inexact_half_addition",
+      "observed": -1,
+      "expected": 0
+    },
+    {
+      "source": "float32",
+      "destination": "int32",
+      "index": 121,
+      "kind": "inexact_half_addition",
+      "observed": 8388610,
+      "expected": 8388609
+    },
+    {
+      "source": "float32",
+      "destination": "int32",
+      "index": 122,
+      "kind": "inexact_half_addition",
+      "observed": -8388610,
+      "expected": -8388609
+    },
+    {
+      "source": "float32",
+      "destination": "int32",
+      "index": 125,
+      "kind": "missing_nan_guard",
+      "observed": -2147483648,
+      "expected": 0
+    },
+    {
+      "source": "float32",
+      "destination": "int32",
+      "index": 131,
+      "kind": "missing_nan_guard",
+      "observed": -2147483648,
+      "expected": 0
+    },
+    {
+      "source": "float32",
+      "destination": "int32",
+      "index": 134,
+      "kind": "inexact_half_addition",
+      "observed": -8388610,
+      "expected": -8388609
+    },
+    {
+      "source": "float32",
+      "destination": "int32",
+      "index": 135,
+      "kind": "inexact_half_addition",
+      "observed": 8388610,
+      "expected": 8388609
+    },
+    {
+      "source": "float32",
+      "destination": "int32",
+      "index": 169,
+      "kind": "inexact_half_addition",
+      "observed": -1,
+      "expected": 0
+    },
+    {
+      "source": "float32",
+      "destination": "int32",
+      "index": 170,
+      "kind": "inexact_half_addition",
+      "observed": 1,
+      "expected": 0
+    },
+    {
+      "source": "float32",
+      "destination": "int32",
+      "index": 215,
+      "kind": "inexact_half_addition",
+      "observed": 1,
+      "expected": 0
+    },
+    {
+      "source": "float32",
+      "destination": "int32",
+      "index": 216,
+      "kind": "inexact_half_addition",
+      "observed": -1,
+      "expected": 0
+    },
+    {
+      "source": "float32",
+      "destination": "int32",
+      "index": 250,
+      "kind": "inexact_half_addition",
+      "observed": 8388610,
+      "expected": 8388609
+    },
+    {
+      "source": "float32",
+      "destination": "int32",
+      "index": 251,
+      "kind": "inexact_half_addition",
+      "observed": -8388610,
+      "expected": -8388609
+    },
+    {
+      "source": "float32",
+      "destination": "int32",
+      "index": 254,
+      "kind": "missing_nan_guard",
+      "observed": -2147483648,
+      "expected": 0
+    },
+    {
+      "source": "float32",
+      "destination": "int32",
+      "index": 260,
+      "kind": "missing_nan_guard",
+      "observed": -2147483648,
+      "expected": 0
+    },
+    {
+      "source": "float32",
+      "destination": "int32",
+      "index": 263,
+      "kind": "inexact_half_addition",
+      "observed": -8388610,
+      "expected": -8388609
+    },
+    {
+      "source": "float32",
+      "destination": "int32",
+      "index": 264,
+      "kind": "inexact_half_addition",
+      "observed": 8388610,
+      "expected": 8388609
+    },
+    {
+      "source": "float32",
+      "destination": "int32",
+      "index": 298,
+      "kind": "inexact_half_addition",
+      "observed": -1,
+      "expected": 0
+    },
+    {
+      "source": "float32",
+      "destination": "int32",
+      "index": 299,
+      "kind": "inexact_half_addition",
+      "observed": 1,
+      "expected": 0
+    },
+    {
+      "source": "float32",
+      "destination": "int32",
+      "index": 344,
+      "kind": "inexact_half_addition",
+      "observed": 1,
+      "expected": 0
+    },
+    {
+      "source": "float32",
+      "destination": "int32",
+      "index": 345,
+      "kind": "inexact_half_addition",
+      "observed": -1,
+      "expected": 0
+    },
+    {
+      "source": "float32",
+      "destination": "int32",
+      "index": 379,
+      "kind": "inexact_half_addition",
+      "observed": 8388610,
+      "expected": 8388609
+    },
+    {
+      "source": "float32",
+      "destination": "int32",
+      "index": 380,
+      "kind": "inexact_half_addition",
+      "observed": -8388610,
+      "expected": -8388609
+    },
+    {
+      "source": "float32",
+      "destination": "int32",
+      "index": 383,
+      "kind": "missing_nan_guard",
+      "observed": -2147483648,
+      "expected": 0
+    },
+    {
+      "source": "float64",
+      "destination": "uint8",
+      "index": 41,
+      "kind": "inexact_half_addition",
+      "observed": 1,
+      "expected": 0
+    },
+    {
+      "source": "float64",
+      "destination": "uint8",
+      "index": 98,
+      "kind": "inexact_half_addition",
+      "observed": 1,
+      "expected": 0
+    },
+    {
+      "source": "float64",
+      "destination": "uint8",
+      "index": 182,
+      "kind": "inexact_half_addition",
+      "observed": 1,
+      "expected": 0
+    },
+    {
+      "source": "float64",
+      "destination": "uint8",
+      "index": 239,
+      "kind": "inexact_half_addition",
+      "observed": 1,
+      "expected": 0
+    },
+    {
+      "source": "float64",
+      "destination": "uint8",
+      "index": 323,
+      "kind": "inexact_half_addition",
+      "observed": 1,
+      "expected": 0
+    },
+    {
+      "source": "float64",
+      "destination": "uint8",
+      "index": 380,
+      "kind": "inexact_half_addition",
+      "observed": 1,
+      "expected": 0
+    },
+    {
+      "source": "float64",
+      "destination": "uint16",
+      "index": 41,
+      "kind": "inexact_half_addition",
+      "observed": 1,
+      "expected": 0
+    },
+    {
+      "source": "float64",
+      "destination": "uint16",
+      "index": 98,
+      "kind": "inexact_half_addition",
+      "observed": 1,
+      "expected": 0
+    },
+    {
+      "source": "float64",
+      "destination": "uint16",
+      "index": 182,
+      "kind": "inexact_half_addition",
+      "observed": 1,
+      "expected": 0
+    },
+    {
+      "source": "float64",
+      "destination": "uint16",
+      "index": 239,
+      "kind": "inexact_half_addition",
+      "observed": 1,
+      "expected": 0
+    },
+    {
+      "source": "float64",
+      "destination": "uint16",
+      "index": 323,
+      "kind": "inexact_half_addition",
+      "observed": 1,
+      "expected": 0
+    },
+    {
+      "source": "float64",
+      "destination": "uint16",
+      "index": 380,
+      "kind": "inexact_half_addition",
+      "observed": 1,
+      "expected": 0
+    },
+    {
+      "source": "float64",
+      "destination": "int16",
+      "index": 40,
+      "kind": "inexact_half_addition",
+      "observed": -1,
+      "expected": 0
+    },
+    {
+      "source": "float64",
+      "destination": "int16",
+      "index": 41,
+      "kind": "inexact_half_addition",
+      "observed": 1,
+      "expected": 0
+    },
+    {
+      "source": "float64",
+      "destination": "int16",
+      "index": 98,
+      "kind": "inexact_half_addition",
+      "observed": 1,
+      "expected": 0
+    },
+    {
+      "source": "float64",
+      "destination": "int16",
+      "index": 99,
+      "kind": "inexact_half_addition",
+      "observed": -1,
+      "expected": 0
+    },
+    {
+      "source": "float64",
+      "destination": "int16",
+      "index": 181,
+      "kind": "inexact_half_addition",
+      "observed": -1,
+      "expected": 0
+    },
+    {
+      "source": "float64",
+      "destination": "int16",
+      "index": 182,
+      "kind": "inexact_half_addition",
+      "observed": 1,
+      "expected": 0
+    },
+    {
+      "source": "float64",
+      "destination": "int16",
+      "index": 239,
+      "kind": "inexact_half_addition",
+      "observed": 1,
+      "expected": 0
+    },
+    {
+      "source": "float64",
+      "destination": "int16",
+      "index": 240,
+      "kind": "inexact_half_addition",
+      "observed": -1,
+      "expected": 0
+    },
+    {
+      "source": "float64",
+      "destination": "int16",
+      "index": 322,
+      "kind": "inexact_half_addition",
+      "observed": -1,
+      "expected": 0
+    },
+    {
+      "source": "float64",
+      "destination": "int16",
+      "index": 323,
+      "kind": "inexact_half_addition",
+      "observed": 1,
+      "expected": 0
+    },
+    {
+      "source": "float64",
+      "destination": "int16",
+      "index": 380,
+      "kind": "inexact_half_addition",
+      "observed": 1,
+      "expected": 0
+    },
+    {
+      "source": "float64",
+      "destination": "int16",
+      "index": 381,
+      "kind": "inexact_half_addition",
+      "observed": -1,
+      "expected": 0
+    },
+    {
+      "source": "float64",
+      "destination": "int32",
+      "index": 40,
+      "kind": "inexact_half_addition",
+      "observed": -1,
+      "expected": 0
+    },
+    {
+      "source": "float64",
+      "destination": "int32",
+      "index": 41,
+      "kind": "inexact_half_addition",
+      "observed": 1,
+      "expected": 0
+    },
+    {
+      "source": "float64",
+      "destination": "int32",
+      "index": 98,
+      "kind": "inexact_half_addition",
+      "observed": 1,
+      "expected": 0
+    },
+    {
+      "source": "float64",
+      "destination": "int32",
+      "index": 99,
+      "kind": "inexact_half_addition",
+      "observed": -1,
+      "expected": 0
+    },
+    {
+      "source": "float64",
+      "destination": "int32",
+      "index": 181,
+      "kind": "inexact_half_addition",
+      "observed": -1,
+      "expected": 0
+    },
+    {
+      "source": "float64",
+      "destination": "int32",
+      "index": 182,
+      "kind": "inexact_half_addition",
+      "observed": 1,
+      "expected": 0
+    },
+    {
+      "source": "float64",
+      "destination": "int32",
+      "index": 239,
+      "kind": "inexact_half_addition",
+      "observed": 1,
+      "expected": 0
+    },
+    {
+      "source": "float64",
+      "destination": "int32",
+      "index": 240,
+      "kind": "inexact_half_addition",
+      "observed": -1,
+      "expected": 0
+    },
+    {
+      "source": "float64",
+      "destination": "int32",
+      "index": 322,
+      "kind": "inexact_half_addition",
+      "observed": -1,
+      "expected": 0
+    },
+    {
+      "source": "float64",
+      "destination": "int32",
+      "index": 323,
+      "kind": "inexact_half_addition",
+      "observed": 1,
+      "expected": 0
+    },
+    {
+      "source": "float64",
+      "destination": "int32",
+      "index": 380,
+      "kind": "inexact_half_addition",
+      "observed": 1,
+      "expected": 0
+    },
+    {
+      "source": "float64",
+      "destination": "int32",
+      "index": 381,
+      "kind": "inexact_half_addition",
+      "observed": -1,
+      "expected": 0
+    }
+  ],
+  "nan_observations": [
+    {
+      "width": 1,
+      "destination": "int16",
+      "observed": [
+        [
+          [
+            0
+          ]
+        ]
+      ],
+      "expected_zero": true,
+      "classifications": [
+        null
+      ]
+    },
+    {
+      "width": 1,
+      "destination": "int32",
+      "observed": [
+        [
+          [
+            -2147483648
+          ]
+        ]
+      ],
+      "expected_zero": true,
+      "classifications": [
+        "missing_nan_guard"
+      ]
+    },
+    {
+      "width": 3,
+      "destination": "int16",
+      "observed": [
+        [
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "expected_zero": true,
+      "classifications": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "width": 3,
+      "destination": "int32",
+      "observed": [
+        [
+          [
+            -2147483648,
+            -2147483648,
+            -2147483648
+          ]
+        ]
+      ],
+      "expected_zero": true,
+      "classifications": [
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard"
+      ]
+    },
+    {
+      "width": 4,
+      "destination": "int16",
+      "observed": [
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "expected_zero": true,
+      "classifications": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "width": 4,
+      "destination": "int32",
+      "observed": [
+        [
+          [
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648
+          ]
+        ]
+      ],
+      "expected_zero": true,
+      "classifications": [
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard"
+      ]
+    },
+    {
+      "width": 8,
+      "destination": "int16",
+      "observed": [
+        [
+          [
+            -32768,
+            -32768,
+            -32768,
+            -32768,
+            -32768,
+            -32768,
+            -32768,
+            -32768
+          ]
+        ]
+      ],
+      "expected_zero": true,
+      "classifications": [
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp"
+      ]
+    },
+    {
+      "width": 8,
+      "destination": "int32",
+      "observed": [
+        [
+          [
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648
+          ]
+        ]
+      ],
+      "expected_zero": true,
+      "classifications": [
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard"
+      ]
+    },
+    {
+      "width": 17,
+      "destination": "int16",
+      "observed": [
+        [
+          [
+            -32768,
+            -32768,
+            -32768,
+            -32768,
+            -32768,
+            -32768,
+            -32768,
+            -32768,
+            -32768,
+            -32768,
+            -32768,
+            -32768,
+            -32768,
+            -32768,
+            -32768,
+            -32768,
+            0
+          ]
+        ]
+      ],
+      "expected_zero": true,
+      "classifications": [
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        null
+      ]
+    },
+    {
+      "width": 17,
+      "destination": "int32",
+      "observed": [
+        [
+          [
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648
+          ]
+        ]
+      ],
+      "expected_zero": true,
+      "classifications": [
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard"
+      ]
+    },
+    {
+      "width": 32,
+      "destination": "int16",
+      "observed": [
+        [
+          [
+            -32768,
+            -32768,
+            -32768,
+            -32768,
+            -32768,
+            -32768,
+            -32768,
+            -32768,
+            -32768,
+            -32768,
+            -32768,
+            -32768,
+            -32768,
+            -32768,
+            -32768,
+            -32768,
+            -32768,
+            -32768,
+            -32768,
+            -32768,
+            -32768,
+            -32768,
+            -32768,
+            -32768,
+            -32768,
+            -32768,
+            -32768,
+            -32768,
+            -32768,
+            -32768,
+            -32768,
+            -32768
+          ]
+        ]
+      ],
+      "expected_zero": true,
+      "classifications": [
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp",
+        "vectorized_nan_clamp"
+      ]
+    },
+    {
+      "width": 32,
+      "destination": "int32",
+      "observed": [
+        [
+          [
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648,
+            -2147483648
+          ]
+        ]
+      ],
+      "expected_zero": true,
+      "classifications": [
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard",
+        "missing_nan_guard"
+      ]
+    }
+  ],
+  "fill_observations": [
+    {
+      "source": "uint8",
+      "uniform": false,
+      "boundless": false,
+      "fill": "-1",
+      "reference": {
+        "error": "TypeError"
+      },
+      "model": [
+        4,
+        0,
+        7
+      ],
+      "difference": true
+    },
+    {
+      "source": "uint8",
+      "uniform": false,
+      "boundless": true,
+      "fill": "-1",
+      "reference": {
+        "values": [
+          [
+            [
+              0,
+              4,
+              0,
+              7,
+              0
+            ]
+          ]
+        ]
+      },
+      "model": [
+        0,
+        4,
+        0,
+        7,
+        0
+      ],
+      "difference": false
+    },
+    {
+      "source": "uint8",
+      "uniform": false,
+      "boundless": false,
+      "fill": "300",
+      "reference": {
+        "error": "TypeError"
+      },
+      "model": [
+        4,
+        255,
+        7
+      ],
+      "difference": true
+    },
+    {
+      "source": "uint8",
+      "uniform": false,
+      "boundless": true,
+      "fill": "300",
+      "reference": {
+        "values": [
+          [
+            [
+              255,
+              4,
+              0,
+              7,
+              255
+            ]
+          ]
+        ]
+      },
+      "model": [
+        255,
+        4,
+        0,
+        7,
+        255
+      ],
+      "difference": false
+    },
+    {
+      "source": "uint8",
+      "uniform": false,
+      "boundless": false,
+      "fill": "1.5",
+      "reference": {
+        "values": [
+          [
+            [
+              4,
+              1,
+              7
+            ]
+          ]
+        ]
+      },
+      "model": [
+        4,
+        2,
+        7
+      ],
+      "difference": true
+    },
+    {
+      "source": "uint8",
+      "uniform": false,
+      "boundless": true,
+      "fill": "1.5",
+      "reference": {
+        "values": [
+          [
+            [
+              2,
+              4,
+              0,
+              7,
+              2
+            ]
+          ]
+        ]
+      },
+      "model": [
+        2,
+        4,
+        0,
+        7,
+        2
+      ],
+      "difference": false
+    },
+    {
+      "source": "uint8",
+      "uniform": false,
+      "boundless": false,
+      "fill": "nan",
+      "reference": {
+        "error": "TypeError"
+      },
+      "model": [
+        4,
+        0,
+        7
+      ],
+      "difference": true
+    },
+    {
+      "source": "uint8",
+      "uniform": false,
+      "boundless": true,
+      "fill": "nan",
+      "reference": {
+        "values": [
+          [
+            [
+              0,
+              4,
+              0,
+              7,
+              0
+            ]
+          ]
+        ]
+      },
+      "model": [
+        0,
+        4,
+        0,
+        7,
+        0
+      ],
+      "difference": false
+    },
+    {
+      "source": "uint8",
+      "uniform": false,
+      "boundless": false,
+      "fill": "inf",
+      "reference": {
+        "error": "TypeError"
+      },
+      "model": [
+        4,
+        255,
+        7
+      ],
+      "difference": true
+    },
+    {
+      "source": "uint8",
+      "uniform": false,
+      "boundless": true,
+      "fill": "inf",
+      "reference": {
+        "values": [
+          [
+            [
+              255,
+              4,
+              0,
+              7,
+              255
+            ]
+          ]
+        ]
+      },
+      "model": [
+        255,
+        4,
+        0,
+        7,
+        255
+      ],
+      "difference": false
+    },
+    {
+      "source": "uint8",
+      "uniform": true,
+      "boundless": false,
+      "fill": "-1",
+      "reference": {
+        "error": "TypeError"
+      },
+      "model": [
+        0,
+        0,
+        0
+      ],
+      "difference": true
+    },
+    {
+      "source": "uint8",
+      "uniform": true,
+      "boundless": true,
+      "fill": "-1",
+      "reference": {
+        "values": [
+          [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "model": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "difference": false
+    },
+    {
+      "source": "uint8",
+      "uniform": true,
+      "boundless": false,
+      "fill": "300",
+      "reference": {
+        "error": "TypeError"
+      },
+      "model": [
+        255,
+        255,
+        255
+      ],
+      "difference": true
+    },
+    {
+      "source": "uint8",
+      "uniform": true,
+      "boundless": true,
+      "fill": "300",
+      "reference": {
+        "values": [
+          [
+            [
+              255,
+              0,
+              0,
+              0,
+              255
+            ]
+          ]
+        ]
+      },
+      "model": [
+        255,
+        0,
+        0,
+        0,
+        255
+      ],
+      "difference": false
+    },
+    {
+      "source": "uint8",
+      "uniform": true,
+      "boundless": false,
+      "fill": "1.5",
+      "reference": {
+        "values": [
+          [
+            [
+              1,
+              1,
+              1
+            ]
+          ]
+        ]
+      },
+      "model": [
+        2,
+        2,
+        2
+      ],
+      "difference": true
+    },
+    {
+      "source": "uint8",
+      "uniform": true,
+      "boundless": true,
+      "fill": "1.5",
+      "reference": {
+        "values": [
+          [
+            [
+              2,
+              0,
+              0,
+              0,
+              2
+            ]
+          ]
+        ]
+      },
+      "model": [
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      "difference": false
+    },
+    {
+      "source": "uint8",
+      "uniform": true,
+      "boundless": false,
+      "fill": "nan",
+      "reference": {
+        "error": "TypeError"
+      },
+      "model": [
+        0,
+        0,
+        0
+      ],
+      "difference": true
+    },
+    {
+      "source": "uint8",
+      "uniform": true,
+      "boundless": true,
+      "fill": "nan",
+      "reference": {
+        "values": [
+          [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "model": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "difference": false
+    },
+    {
+      "source": "uint8",
+      "uniform": true,
+      "boundless": false,
+      "fill": "inf",
+      "reference": {
+        "error": "TypeError"
+      },
+      "model": [
+        255,
+        255,
+        255
+      ],
+      "difference": true
+    },
+    {
+      "source": "uint8",
+      "uniform": true,
+      "boundless": true,
+      "fill": "inf",
+      "reference": {
+        "values": [
+          [
+            [
+              255,
+              0,
+              0,
+              0,
+              255
+            ]
+          ]
+        ]
+      },
+      "model": [
+        255,
+        0,
+        0,
+        0,
+        255
+      ],
+      "difference": false
+    },
+    {
+      "source": "float32",
+      "uniform": false,
+      "boundless": false,
+      "fill": "-1",
+      "reference": {
+        "error": "TypeError"
+      },
+      "model": [
+        4,
+        0,
+        7
+      ],
+      "difference": true
+    },
+    {
+      "source": "float32",
+      "uniform": false,
+      "boundless": true,
+      "fill": "-1",
+      "reference": {
+        "values": [
+          [
+            [
+              0,
+              4,
+              0,
+              7,
+              0
+            ]
+          ]
+        ]
+      },
+      "model": [
+        0,
+        4,
+        0,
+        7,
+        0
+      ],
+      "difference": false
+    },
+    {
+      "source": "float32",
+      "uniform": false,
+      "boundless": false,
+      "fill": "300",
+      "reference": {
+        "error": "TypeError"
+      },
+      "model": [
+        4,
+        255,
+        7
+      ],
+      "difference": true
+    },
+    {
+      "source": "float32",
+      "uniform": false,
+      "boundless": true,
+      "fill": "300",
+      "reference": {
+        "values": [
+          [
+            [
+              255,
+              4,
+              0,
+              7,
+              255
+            ]
+          ]
+        ]
+      },
+      "model": [
+        255,
+        4,
+        0,
+        7,
+        255
+      ],
+      "difference": false
+    },
+    {
+      "source": "float32",
+      "uniform": false,
+      "boundless": false,
+      "fill": "1.5",
+      "reference": {
+        "values": [
+          [
+            [
+              4,
+              1,
+              7
+            ]
+          ]
+        ]
+      },
+      "model": [
+        4,
+        2,
+        7
+      ],
+      "difference": true
+    },
+    {
+      "source": "float32",
+      "uniform": false,
+      "boundless": true,
+      "fill": "1.5",
+      "reference": {
+        "values": [
+          [
+            [
+              2,
+              4,
+              0,
+              7,
+              2
+            ]
+          ]
+        ]
+      },
+      "model": [
+        2,
+        4,
+        0,
+        7,
+        2
+      ],
+      "difference": false
+    },
+    {
+      "source": "float32",
+      "uniform": false,
+      "boundless": false,
+      "fill": "nan",
+      "reference": {
+        "error": "TypeError"
+      },
+      "model": [
+        4,
+        0,
+        7
+      ],
+      "difference": true
+    },
+    {
+      "source": "float32",
+      "uniform": false,
+      "boundless": true,
+      "fill": "nan",
+      "reference": {
+        "values": [
+          [
+            [
+              0,
+              4,
+              0,
+              7,
+              0
+            ]
+          ]
+        ]
+      },
+      "model": [
+        0,
+        4,
+        0,
+        7,
+        0
+      ],
+      "difference": false
+    },
+    {
+      "source": "float32",
+      "uniform": false,
+      "boundless": false,
+      "fill": "inf",
+      "reference": {
+        "error": "TypeError"
+      },
+      "model": [
+        4,
+        255,
+        7
+      ],
+      "difference": true
+    },
+    {
+      "source": "float32",
+      "uniform": false,
+      "boundless": true,
+      "fill": "inf",
+      "reference": {
+        "values": [
+          [
+            [
+              255,
+              4,
+              0,
+              7,
+              255
+            ]
+          ]
+        ]
+      },
+      "model": [
+        255,
+        4,
+        0,
+        7,
+        255
+      ],
+      "difference": false
+    },
+    {
+      "source": "float32",
+      "uniform": true,
+      "boundless": false,
+      "fill": "-1",
+      "reference": {
+        "error": "TypeError"
+      },
+      "model": [
+        0,
+        0,
+        0
+      ],
+      "difference": true
+    },
+    {
+      "source": "float32",
+      "uniform": true,
+      "boundless": true,
+      "fill": "-1",
+      "reference": {
+        "values": [
+          [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "model": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "difference": false
+    },
+    {
+      "source": "float32",
+      "uniform": true,
+      "boundless": false,
+      "fill": "300",
+      "reference": {
+        "error": "TypeError"
+      },
+      "model": [
+        255,
+        255,
+        255
+      ],
+      "difference": true
+    },
+    {
+      "source": "float32",
+      "uniform": true,
+      "boundless": true,
+      "fill": "300",
+      "reference": {
+        "values": [
+          [
+            [
+              255,
+              0,
+              0,
+              0,
+              255
+            ]
+          ]
+        ]
+      },
+      "model": [
+        255,
+        0,
+        0,
+        0,
+        255
+      ],
+      "difference": false
+    },
+    {
+      "source": "float32",
+      "uniform": true,
+      "boundless": false,
+      "fill": "1.5",
+      "reference": {
+        "values": [
+          [
+            [
+              1,
+              1,
+              1
+            ]
+          ]
+        ]
+      },
+      "model": [
+        2,
+        2,
+        2
+      ],
+      "difference": true
+    },
+    {
+      "source": "float32",
+      "uniform": true,
+      "boundless": true,
+      "fill": "1.5",
+      "reference": {
+        "values": [
+          [
+            [
+              2,
+              0,
+              0,
+              0,
+              2
+            ]
+          ]
+        ]
+      },
+      "model": [
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      "difference": false
+    },
+    {
+      "source": "float32",
+      "uniform": true,
+      "boundless": false,
+      "fill": "nan",
+      "reference": {
+        "error": "TypeError"
+      },
+      "model": [
+        0,
+        0,
+        0
+      ],
+      "difference": true
+    },
+    {
+      "source": "float32",
+      "uniform": true,
+      "boundless": true,
+      "fill": "nan",
+      "reference": {
+        "values": [
+          [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "model": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "difference": false
+    },
+    {
+      "source": "float32",
+      "uniform": true,
+      "boundless": false,
+      "fill": "inf",
+      "reference": {
+        "error": "TypeError"
+      },
+      "model": [
+        255,
+        255,
+        255
+      ],
+      "difference": true
+    },
+    {
+      "source": "float32",
+      "uniform": true,
+      "boundless": true,
+      "fill": "inf",
+      "reference": {
+        "values": [
+          [
+            [
+              255,
+              0,
+              0,
+              0,
+              255
+            ]
+          ]
+        ]
+      },
+      "model": [
+        255,
+        0,
+        0,
+        0,
+        255
+      ],
+      "difference": false
+    }
+  ]
+}

@@ -1,0 +1,6435 @@
+{
+ "columns": [
+  {
+   "name": "i4",
+   "type": "integer"
+  },
+  {
+   "name": "i8",
+   "type": "bigint"
+  },
+  {
+   "name": "f8",
+   "type": "double precision"
+  },
+  {
+   "name": "n",
+   "type": "numeric"
+  },
+  {
+   "name": "b",
+   "type": "boolean"
+  }
+ ],
+ "lexical": [
+  {
+   "type": "integer",
+   "text": "",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "  ",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "abc",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "1",
+   "sqlstate": null
+  },
+  {
+   "type": "integer",
+   "text": "+1",
+   "sqlstate": null
+  },
+  {
+   "type": "integer",
+   "text": "-1",
+   "sqlstate": null
+  },
+  {
+   "type": "integer",
+   "text": " 1 ",
+   "sqlstate": null
+  },
+  {
+   "type": "integer",
+   "text": "\t1\n",
+   "sqlstate": null
+  },
+  {
+   "type": "integer",
+   "text": "1.",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": ".5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "-.5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": ".",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "+.",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "1.2.3",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "1e",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "1e5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "1e+5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "1E-5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "1e+",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "e5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "1e 5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "1e5x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "1e400",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "1e-400",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "1e-310",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "1e5000",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "1e1000000",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "1_000",
+   "sqlstate": null
+  },
+  {
+   "type": "integer",
+   "text": "1__000",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "_1",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "1_",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "1._5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "1_.5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "1.5_",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "1.5_5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "1e1_0",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "1e_10",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "0x10",
+   "sqlstate": null
+  },
+  {
+   "type": "integer",
+   "text": "0X1F",
+   "sqlstate": null
+  },
+  {
+   "type": "integer",
+   "text": "0x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "0x_1",
+   "sqlstate": null
+  },
+  {
+   "type": "integer",
+   "text": "0x__1",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "0x1_",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "0x1_0",
+   "sqlstate": null
+  },
+  {
+   "type": "integer",
+   "text": "-0x10",
+   "sqlstate": null
+  },
+  {
+   "type": "integer",
+   "text": "0o17",
+   "sqlstate": null
+  },
+  {
+   "type": "integer",
+   "text": "0b101",
+   "sqlstate": null
+  },
+  {
+   "type": "integer",
+   "text": "0b2",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "0x1.5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "0x1p3",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "0x1.8p1",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "0X.8",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "0x1p",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "0x.p1",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "0x1P-2",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "NaN",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "nan",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "+NaN",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "-NaN",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "nan()",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "nan(abc_1)",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "nan(",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "nan(a b)",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "NaNx",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "nan x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "Infinity",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "-Infinity",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "+Infinity",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "INFINITY",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "inf",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "-inf",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "+inf",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "Inf ",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "infinit",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "infx",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "1 2",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "1x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "x1",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "- 1",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "++1",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "+-1",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "１",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "2147483647",
+   "sqlstate": null
+  },
+  {
+   "type": "integer",
+   "text": "2147483648",
+   "sqlstate": "22003"
+  },
+  {
+   "type": "integer",
+   "text": "-2147483648",
+   "sqlstate": null
+  },
+  {
+   "type": "integer",
+   "text": "-2147483649",
+   "sqlstate": "22003"
+  },
+  {
+   "type": "integer",
+   "text": "9223372036854775807",
+   "sqlstate": "22003"
+  },
+  {
+   "type": "integer",
+   "text": "9223372036854775808",
+   "sqlstate": "22003"
+  },
+  {
+   "type": "integer",
+   "text": "t",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "tr",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "true",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "truee",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "f",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "false",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "y",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "yes",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "n",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "no",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "o",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "on",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "of",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "off",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "offf",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "0",
+   "sqlstate": null
+  },
+  {
+   "type": "integer",
+   "text": "01",
+   "sqlstate": null
+  },
+  {
+   "type": "integer",
+   "text": "2",
+   "sqlstate": null
+  },
+  {
+   "type": "integer",
+   "text": "10",
+   "sqlstate": null
+  },
+  {
+   "type": "integer",
+   "text": " TRUE ",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "yes no",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "true x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "1e400x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "-1e400x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "1e-400x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "0e-400x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "4e574E",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "1e-310x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "1e400 ",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "0x1p99999x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "0x1p-1075",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "0x1p-1075x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "0x1.8p-1075",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "0x1.8p-1075x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "0x.8p-1074",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "0x0p99999",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "0x1p1024",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "0x1.fffffffffffffp1023",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "0x1.fffffffffffff7p1023",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "0x1.fffffffffffff8p1023",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "1e1073741823",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "1e1073741823x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "1e1073741824x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "1e1_073_741_824x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "1e1073741824_",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "1_e1073741824",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "0e1073741823",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "1e131071",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "1e131072",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "10e131071",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "0.1e131072",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "1e-16383",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "1.0e-16383",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "0e-16383",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "0e-16384",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "0e131072",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "1e+1_0",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "1e-5000",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "1_0.",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "integer",
+   "text": "1_0.e5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "  ",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "abc",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "1",
+   "sqlstate": null
+  },
+  {
+   "type": "bigint",
+   "text": "+1",
+   "sqlstate": null
+  },
+  {
+   "type": "bigint",
+   "text": "-1",
+   "sqlstate": null
+  },
+  {
+   "type": "bigint",
+   "text": " 1 ",
+   "sqlstate": null
+  },
+  {
+   "type": "bigint",
+   "text": "\t1\n",
+   "sqlstate": null
+  },
+  {
+   "type": "bigint",
+   "text": "1.",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": ".5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "-.5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": ".",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "+.",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "1.2.3",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "1e",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "1e5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "1e+5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "1E-5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "1e+",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "e5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "1e 5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "1e5x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "1e400",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "1e-400",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "1e-310",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "1e5000",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "1e1000000",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "1_000",
+   "sqlstate": null
+  },
+  {
+   "type": "bigint",
+   "text": "1__000",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "_1",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "1_",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "1._5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "1_.5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "1.5_",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "1.5_5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "1e1_0",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "1e_10",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "0x10",
+   "sqlstate": null
+  },
+  {
+   "type": "bigint",
+   "text": "0X1F",
+   "sqlstate": null
+  },
+  {
+   "type": "bigint",
+   "text": "0x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "0x_1",
+   "sqlstate": null
+  },
+  {
+   "type": "bigint",
+   "text": "0x__1",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "0x1_",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "0x1_0",
+   "sqlstate": null
+  },
+  {
+   "type": "bigint",
+   "text": "-0x10",
+   "sqlstate": null
+  },
+  {
+   "type": "bigint",
+   "text": "0o17",
+   "sqlstate": null
+  },
+  {
+   "type": "bigint",
+   "text": "0b101",
+   "sqlstate": null
+  },
+  {
+   "type": "bigint",
+   "text": "0b2",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "0x1.5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "0x1p3",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "0x1.8p1",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "0X.8",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "0x1p",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "0x.p1",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "0x1P-2",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "NaN",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "nan",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "+NaN",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "-NaN",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "nan()",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "nan(abc_1)",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "nan(",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "nan(a b)",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "NaNx",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "nan x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "Infinity",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "-Infinity",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "+Infinity",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "INFINITY",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "inf",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "-inf",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "+inf",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "Inf ",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "infinit",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "infx",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "1 2",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "1x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "x1",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "- 1",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "++1",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "+-1",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "１",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "2147483647",
+   "sqlstate": null
+  },
+  {
+   "type": "bigint",
+   "text": "2147483648",
+   "sqlstate": null
+  },
+  {
+   "type": "bigint",
+   "text": "-2147483648",
+   "sqlstate": null
+  },
+  {
+   "type": "bigint",
+   "text": "-2147483649",
+   "sqlstate": null
+  },
+  {
+   "type": "bigint",
+   "text": "9223372036854775807",
+   "sqlstate": null
+  },
+  {
+   "type": "bigint",
+   "text": "9223372036854775808",
+   "sqlstate": "22003"
+  },
+  {
+   "type": "bigint",
+   "text": "t",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "tr",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "true",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "truee",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "f",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "false",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "y",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "yes",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "n",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "no",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "o",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "on",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "of",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "off",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "offf",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "0",
+   "sqlstate": null
+  },
+  {
+   "type": "bigint",
+   "text": "01",
+   "sqlstate": null
+  },
+  {
+   "type": "bigint",
+   "text": "2",
+   "sqlstate": null
+  },
+  {
+   "type": "bigint",
+   "text": "10",
+   "sqlstate": null
+  },
+  {
+   "type": "bigint",
+   "text": " TRUE ",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "yes no",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "true x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "1e400x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "-1e400x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "1e-400x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "0e-400x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "4e574E",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "1e-310x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "1e400 ",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "0x1p99999x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "0x1p-1075",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "0x1p-1075x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "0x1.8p-1075",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "0x1.8p-1075x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "0x.8p-1074",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "0x0p99999",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "0x1p1024",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "0x1.fffffffffffffp1023",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "0x1.fffffffffffff7p1023",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "0x1.fffffffffffff8p1023",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "1e1073741823",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "1e1073741823x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "1e1073741824x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "1e1_073_741_824x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "1e1073741824_",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "1_e1073741824",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "0e1073741823",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "1e131071",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "1e131072",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "10e131071",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "0.1e131072",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "1e-16383",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "1.0e-16383",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "0e-16383",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "0e-16384",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "0e131072",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "1e+1_0",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "1e-5000",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "1_0.",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "bigint",
+   "text": "1_0.e5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "  ",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "abc",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "1",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "+1",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "-1",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": " 1 ",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "\t1\n",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "1.",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": ".5",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "-.5",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": ".",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "+.",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "1.2.3",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "1e",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "1e5",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "1e+5",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "1E-5",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "1e+",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "e5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "1e 5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "1e5x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "1e400",
+   "sqlstate": "22003"
+  },
+  {
+   "type": "double precision",
+   "text": "1e-400",
+   "sqlstate": "22003"
+  },
+  {
+   "type": "double precision",
+   "text": "1e-310",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "1e5000",
+   "sqlstate": "22003"
+  },
+  {
+   "type": "double precision",
+   "text": "1e1000000",
+   "sqlstate": "22003"
+  },
+  {
+   "type": "double precision",
+   "text": "1_000",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "1__000",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "_1",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "1_",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "1._5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "1_.5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "1.5_",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "1.5_5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "1e1_0",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "1e_10",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "0x10",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "0X1F",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "0x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "0x_1",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "0x__1",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "0x1_",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "0x1_0",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "-0x10",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "0o17",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "0b101",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "0b2",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "0x1.5",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "0x1p3",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "0x1.8p1",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "0X.8",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "0x1p",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "0x.p1",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "0x1P-2",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "NaN",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "nan",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "+NaN",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "-NaN",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "nan()",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "nan(abc_1)",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "nan(",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "nan(a b)",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "NaNx",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "nan x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "Infinity",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "-Infinity",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "+Infinity",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "INFINITY",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "inf",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "-inf",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "+inf",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "Inf ",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "infinit",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "infx",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "1 2",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "1x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "x1",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "- 1",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "++1",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "+-1",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "１",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "2147483647",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "2147483648",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "-2147483648",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "-2147483649",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "9223372036854775807",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "9223372036854775808",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "t",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "tr",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "true",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "truee",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "f",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "false",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "y",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "yes",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "n",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "no",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "o",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "on",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "of",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "off",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "offf",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "0",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "01",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "2",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "10",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": " TRUE ",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "yes no",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "true x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "1e400x",
+   "sqlstate": "22003"
+  },
+  {
+   "type": "double precision",
+   "text": "-1e400x",
+   "sqlstate": "22003"
+  },
+  {
+   "type": "double precision",
+   "text": "1e-400x",
+   "sqlstate": "22003"
+  },
+  {
+   "type": "double precision",
+   "text": "0e-400x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "4e574E",
+   "sqlstate": "22003"
+  },
+  {
+   "type": "double precision",
+   "text": "1e-310x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "1e400 ",
+   "sqlstate": "22003"
+  },
+  {
+   "type": "double precision",
+   "text": "0x1p99999x",
+   "sqlstate": "22003"
+  },
+  {
+   "type": "double precision",
+   "text": "0x1p-1075",
+   "sqlstate": "22003"
+  },
+  {
+   "type": "double precision",
+   "text": "0x1p-1075x",
+   "sqlstate": "22003"
+  },
+  {
+   "type": "double precision",
+   "text": "0x1.8p-1075",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "0x1.8p-1075x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "0x.8p-1074",
+   "sqlstate": "22003"
+  },
+  {
+   "type": "double precision",
+   "text": "0x0p99999",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "0x1p1024",
+   "sqlstate": "22003"
+  },
+  {
+   "type": "double precision",
+   "text": "0x1.fffffffffffffp1023",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "0x1.fffffffffffff7p1023",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "0x1.fffffffffffff8p1023",
+   "sqlstate": "22003"
+  },
+  {
+   "type": "double precision",
+   "text": "1e1073741823",
+   "sqlstate": "22003"
+  },
+  {
+   "type": "double precision",
+   "text": "1e1073741823x",
+   "sqlstate": "22003"
+  },
+  {
+   "type": "double precision",
+   "text": "1e1073741824x",
+   "sqlstate": "22003"
+  },
+  {
+   "type": "double precision",
+   "text": "1e1_073_741_824x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "1e1073741824_",
+   "sqlstate": "22003"
+  },
+  {
+   "type": "double precision",
+   "text": "1_e1073741824",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "0e1073741823",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "1e131071",
+   "sqlstate": "22003"
+  },
+  {
+   "type": "double precision",
+   "text": "1e131072",
+   "sqlstate": "22003"
+  },
+  {
+   "type": "double precision",
+   "text": "10e131071",
+   "sqlstate": "22003"
+  },
+  {
+   "type": "double precision",
+   "text": "0.1e131072",
+   "sqlstate": "22003"
+  },
+  {
+   "type": "double precision",
+   "text": "1e-16383",
+   "sqlstate": "22003"
+  },
+  {
+   "type": "double precision",
+   "text": "1.0e-16383",
+   "sqlstate": "22003"
+  },
+  {
+   "type": "double precision",
+   "text": "0e-16383",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "0e-16384",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "0e131072",
+   "sqlstate": null
+  },
+  {
+   "type": "double precision",
+   "text": "1e+1_0",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "1e-5000",
+   "sqlstate": "22003"
+  },
+  {
+   "type": "double precision",
+   "text": "1_0.",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "double precision",
+   "text": "1_0.e5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "  ",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "abc",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "1",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "+1",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "-1",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": " 1 ",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "\t1\n",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "1.",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": ".5",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "-.5",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": ".",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "+.",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "1.2.3",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "1e",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "1e5",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "1e+5",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "1E-5",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "1e+",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "e5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "1e 5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "1e5x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "1e400",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "1e-400",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "1e-310",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "1e5000",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "1e1000000",
+   "sqlstate": "22003"
+  },
+  {
+   "type": "numeric",
+   "text": "1_000",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "1__000",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "_1",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "1_",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "1._5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "1_.5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "1.5_",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "1.5_5",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "1e1_0",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "1e_10",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "0x10",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "0X1F",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "0x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "0x_1",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "0x__1",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "0x1_",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "0x1_0",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "-0x10",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "0o17",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "0b101",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "0b2",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "0x1.5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "0x1p3",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "0x1.8p1",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "0X.8",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "0x1p",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "0x.p1",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "0x1P-2",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "NaN",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "nan",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "+NaN",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "-NaN",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "nan()",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "nan(abc_1)",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "nan(",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "nan(a b)",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "NaNx",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "nan x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "Infinity",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "-Infinity",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "+Infinity",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "INFINITY",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "inf",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "-inf",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "+inf",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "Inf ",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "infinit",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "infx",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "1 2",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "1x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "x1",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "- 1",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "++1",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "+-1",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "１",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "2147483647",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "2147483648",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "-2147483648",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "-2147483649",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "9223372036854775807",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "9223372036854775808",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "t",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "tr",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "true",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "truee",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "f",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "false",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "y",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "yes",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "n",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "no",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "o",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "on",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "of",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "off",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "offf",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "0",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "01",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "2",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "10",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": " TRUE ",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "yes no",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "true x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "1e400x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "-1e400x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "1e-400x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "0e-400x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "4e574E",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "1e-310x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "1e400 ",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "0x1p99999x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "0x1p-1075",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "0x1p-1075x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "0x1.8p-1075",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "0x1.8p-1075x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "0x.8p-1074",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "0x0p99999",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "0x1p1024",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "0x1.fffffffffffffp1023",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "0x1.fffffffffffff7p1023",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "0x1.fffffffffffff8p1023",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "1e1073741823",
+   "sqlstate": "22003"
+  },
+  {
+   "type": "numeric",
+   "text": "1e1073741823x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "1e1073741824x",
+   "sqlstate": "22003"
+  },
+  {
+   "type": "numeric",
+   "text": "1e1_073_741_824x",
+   "sqlstate": "22003"
+  },
+  {
+   "type": "numeric",
+   "text": "1e1073741824_",
+   "sqlstate": "22003"
+  },
+  {
+   "type": "numeric",
+   "text": "1_e1073741824",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "numeric",
+   "text": "0e1073741823",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "1e131071",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "1e131072",
+   "sqlstate": "22003"
+  },
+  {
+   "type": "numeric",
+   "text": "10e131071",
+   "sqlstate": "22003"
+  },
+  {
+   "type": "numeric",
+   "text": "0.1e131072",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "1e-16383",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "1.0e-16383",
+   "sqlstate": "22003"
+  },
+  {
+   "type": "numeric",
+   "text": "0e-16383",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "0e-16384",
+   "sqlstate": "22003"
+  },
+  {
+   "type": "numeric",
+   "text": "0e131072",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "1e+1_0",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "1e-5000",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "1_0.",
+   "sqlstate": null
+  },
+  {
+   "type": "numeric",
+   "text": "1_0.e5",
+   "sqlstate": null
+  },
+  {
+   "type": "boolean",
+   "text": "",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "  ",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "abc",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "1",
+   "sqlstate": null
+  },
+  {
+   "type": "boolean",
+   "text": "+1",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "-1",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": " 1 ",
+   "sqlstate": null
+  },
+  {
+   "type": "boolean",
+   "text": "\t1\n",
+   "sqlstate": null
+  },
+  {
+   "type": "boolean",
+   "text": "1.",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": ".5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "-.5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": ".",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "+.",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "1.2.3",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "1e",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "1e5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "1e+5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "1E-5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "1e+",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "e5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "1e 5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "1e5x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "1e400",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "1e-400",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "1e-310",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "1e5000",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "1e1000000",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "1_000",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "1__000",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "_1",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "1_",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "1._5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "1_.5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "1.5_",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "1.5_5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "1e1_0",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "1e_10",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "0x10",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "0X1F",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "0x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "0x_1",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "0x__1",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "0x1_",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "0x1_0",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "-0x10",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "0o17",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "0b101",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "0b2",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "0x1.5",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "0x1p3",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "0x1.8p1",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "0X.8",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "0x1p",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "0x.p1",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "0x1P-2",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "NaN",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "nan",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "+NaN",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "-NaN",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "nan()",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "nan(abc_1)",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "nan(",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "nan(a b)",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "NaNx",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "nan x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "Infinity",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "-Infinity",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "+Infinity",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "INFINITY",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "inf",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "-inf",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "+inf",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "Inf ",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "infinit",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "infx",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "1 2",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "1x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "x1",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "- 1",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "++1",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "+-1",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "１",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "2147483647",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "2147483648",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "-2147483648",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "-2147483649",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "9223372036854775807",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "9223372036854775808",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "t",
+   "sqlstate": null
+  },
+  {
+   "type": "boolean",
+   "text": "tr",
+   "sqlstate": null
+  },
+  {
+   "type": "boolean",
+   "text": "true",
+   "sqlstate": null
+  },
+  {
+   "type": "boolean",
+   "text": "truee",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "f",
+   "sqlstate": null
+  },
+  {
+   "type": "boolean",
+   "text": "false",
+   "sqlstate": null
+  },
+  {
+   "type": "boolean",
+   "text": "y",
+   "sqlstate": null
+  },
+  {
+   "type": "boolean",
+   "text": "yes",
+   "sqlstate": null
+  },
+  {
+   "type": "boolean",
+   "text": "n",
+   "sqlstate": null
+  },
+  {
+   "type": "boolean",
+   "text": "no",
+   "sqlstate": null
+  },
+  {
+   "type": "boolean",
+   "text": "o",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "on",
+   "sqlstate": null
+  },
+  {
+   "type": "boolean",
+   "text": "of",
+   "sqlstate": null
+  },
+  {
+   "type": "boolean",
+   "text": "off",
+   "sqlstate": null
+  },
+  {
+   "type": "boolean",
+   "text": "offf",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "0",
+   "sqlstate": null
+  },
+  {
+   "type": "boolean",
+   "text": "01",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "2",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "10",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": " TRUE ",
+   "sqlstate": null
+  },
+  {
+   "type": "boolean",
+   "text": "yes no",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "true x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "1e400x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "-1e400x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "1e-400x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "0e-400x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "4e574E",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "1e-310x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "1e400 ",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "0x1p99999x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "0x1p-1075",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "0x1p-1075x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "0x1.8p-1075",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "0x1.8p-1075x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "0x.8p-1074",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "0x0p99999",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "0x1p1024",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "0x1.fffffffffffffp1023",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "0x1.fffffffffffff7p1023",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "0x1.fffffffffffff8p1023",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "1e1073741823",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "1e1073741823x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "1e1073741824x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "1e1_073_741_824x",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "1e1073741824_",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "1_e1073741824",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "0e1073741823",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "1e131071",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "1e131072",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "10e131071",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "0.1e131072",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "1e-16383",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "1.0e-16383",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "0e-16383",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "0e-16384",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "0e131072",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "1e+1_0",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "1e-5000",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "1_0.",
+   "sqlstate": "22P02"
+  },
+  {
+   "type": "boolean",
+   "text": "1_0.e5",
+   "sqlstate": "22P02"
+  }
+ ],
+ "constants": [
+  {
+   "sql": "SELECT 1.5::integer",
+   "sqlstate": null
+  },
+  {
+   "sql": "SELECT 1_000::integer",
+   "sqlstate": null
+  },
+  {
+   "sql": "SELECT 1_000.5::integer",
+   "sqlstate": null
+  },
+  {
+   "sql": "SELECT 1e1_0::integer",
+   "sqlstate": "22003"
+  },
+  {
+   "sql": "SELECT 0x10::integer",
+   "sqlstate": null
+  },
+  {
+   "sql": "SELECT 0b101::integer",
+   "sqlstate": null
+  },
+  {
+   "sql": "SELECT 0o17::integer",
+   "sqlstate": null
+  },
+  {
+   "sql": "SELECT 0x7FFFFFFFFFFFFFFFF::integer",
+   "sqlstate": "22003"
+  },
+  {
+   "sql": "SELECT 1e400::integer",
+   "sqlstate": "22003"
+  },
+  {
+   "sql": "SELECT 1.5::bigint",
+   "sqlstate": null
+  },
+  {
+   "sql": "SELECT 1_000::bigint",
+   "sqlstate": null
+  },
+  {
+   "sql": "SELECT 1_000.5::bigint",
+   "sqlstate": null
+  },
+  {
+   "sql": "SELECT 1e1_0::bigint",
+   "sqlstate": null
+  },
+  {
+   "sql": "SELECT 0x10::bigint",
+   "sqlstate": null
+  },
+  {
+   "sql": "SELECT 0b101::bigint",
+   "sqlstate": null
+  },
+  {
+   "sql": "SELECT 0o17::bigint",
+   "sqlstate": null
+  },
+  {
+   "sql": "SELECT 0x7FFFFFFFFFFFFFFFF::bigint",
+   "sqlstate": "22003"
+  },
+  {
+   "sql": "SELECT 1e400::bigint",
+   "sqlstate": "22003"
+  },
+  {
+   "sql": "SELECT 1.5::double precision",
+   "sqlstate": null
+  },
+  {
+   "sql": "SELECT 1_000::double precision",
+   "sqlstate": null
+  },
+  {
+   "sql": "SELECT 1_000.5::double precision",
+   "sqlstate": null
+  },
+  {
+   "sql": "SELECT 1e1_0::double precision",
+   "sqlstate": null
+  },
+  {
+   "sql": "SELECT 0x10::double precision",
+   "sqlstate": null
+  },
+  {
+   "sql": "SELECT 0b101::double precision",
+   "sqlstate": null
+  },
+  {
+   "sql": "SELECT 0o17::double precision",
+   "sqlstate": null
+  },
+  {
+   "sql": "SELECT 0x7FFFFFFFFFFFFFFFF::double precision",
+   "sqlstate": null
+  },
+  {
+   "sql": "SELECT 1e400::double precision",
+   "sqlstate": "22003"
+  },
+  {
+   "sql": "SELECT 1.5::numeric",
+   "sqlstate": null
+  },
+  {
+   "sql": "SELECT 1_000::numeric",
+   "sqlstate": null
+  },
+  {
+   "sql": "SELECT 1_000.5::numeric",
+   "sqlstate": null
+  },
+  {
+   "sql": "SELECT 1e1_0::numeric",
+   "sqlstate": null
+  },
+  {
+   "sql": "SELECT 0x10::numeric",
+   "sqlstate": null
+  },
+  {
+   "sql": "SELECT 0b101::numeric",
+   "sqlstate": null
+  },
+  {
+   "sql": "SELECT 0o17::numeric",
+   "sqlstate": null
+  },
+  {
+   "sql": "SELECT 0x7FFFFFFFFFFFFFFFF::numeric",
+   "sqlstate": null
+  },
+  {
+   "sql": "SELECT 1e400::numeric",
+   "sqlstate": null
+  }
+ ],
+ "positions": [
+  {
+   "sql": "SELECT 'abc'::integer FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT '7'::integer FROM t"
+  },
+  {
+   "sql": "SELECT ''::integer FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT '7'::integer FROM t"
+  },
+  {
+   "sql": "SELECT CAST('abc' AS integer) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT CAST('7' AS integer) FROM t"
+  },
+  {
+   "sql": "SELECT CAST('' AS integer) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT CAST('7' AS integer) FROM t"
+  },
+  {
+   "sql": "SELECT i4 = 'abc' FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT i4 = '7' FROM t"
+  },
+  {
+   "sql": "SELECT i4 = '' FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT i4 = '7' FROM t"
+  },
+  {
+   "sql": "SELECT 'abc' <> i4 FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT '7' <> i4 FROM t"
+  },
+  {
+   "sql": "SELECT '' <> i4 FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT '7' <> i4 FROM t"
+  },
+  {
+   "sql": "SELECT i4 < 'abc' FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT i4 < '7' FROM t"
+  },
+  {
+   "sql": "SELECT i4 < '' FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT i4 < '7' FROM t"
+  },
+  {
+   "sql": "SELECT i4 IS DISTINCT FROM 'abc' FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT i4 IS DISTINCT FROM '7' FROM t"
+  },
+  {
+   "sql": "SELECT i4 IS DISTINCT FROM '' FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT i4 IS DISTINCT FROM '7' FROM t"
+  },
+  {
+   "sql": "SELECT i4 IN ('abc', i4) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT i4 IN ('7', i4) FROM t"
+  },
+  {
+   "sql": "SELECT i4 IN ('', i4) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT i4 IN ('7', i4) FROM t"
+  },
+  {
+   "sql": "SELECT i4 BETWEEN 'abc' AND i4 FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT i4 BETWEEN '7' AND i4 FROM t"
+  },
+  {
+   "sql": "SELECT i4 BETWEEN '' AND i4 FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT i4 BETWEEN '7' AND i4 FROM t"
+  },
+  {
+   "sql": "SELECT COALESCE(i4, 'abc') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT COALESCE(i4, '7') FROM t"
+  },
+  {
+   "sql": "SELECT COALESCE(i4, '') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT COALESCE(i4, '7') FROM t"
+  },
+  {
+   "sql": "SELECT COALESCE('abc', i4) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT COALESCE('7', i4) FROM t"
+  },
+  {
+   "sql": "SELECT COALESCE('', i4) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT COALESCE('7', i4) FROM t"
+  },
+  {
+   "sql": "SELECT GREATEST(i4, 'abc') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT GREATEST(i4, '7') FROM t"
+  },
+  {
+   "sql": "SELECT GREATEST(i4, '') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT GREATEST(i4, '7') FROM t"
+  },
+  {
+   "sql": "SELECT LEAST('abc', i4) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT LEAST('7', i4) FROM t"
+  },
+  {
+   "sql": "SELECT LEAST('', i4) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT LEAST('7', i4) FROM t"
+  },
+  {
+   "sql": "SELECT NULLIF(i4, 'abc') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT NULLIF(i4, '7') FROM t"
+  },
+  {
+   "sql": "SELECT NULLIF(i4, '') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT NULLIF(i4, '7') FROM t"
+  },
+  {
+   "sql": "SELECT CASE WHEN i4 IS NULL THEN 'abc' ELSE i4 END FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT CASE WHEN i4 IS NULL THEN '7' ELSE i4 END FROM t"
+  },
+  {
+   "sql": "SELECT CASE WHEN i4 IS NULL THEN '' ELSE i4 END FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT CASE WHEN i4 IS NULL THEN '7' ELSE i4 END FROM t"
+  },
+  {
+   "sql": "SELECT CASE i4 WHEN 'abc' THEN 1 ELSE 0 END FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT CASE i4 WHEN '7' THEN 1 ELSE 0 END FROM t"
+  },
+  {
+   "sql": "SELECT CASE i4 WHEN '' THEN 1 ELSE 0 END FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT CASE i4 WHEN '7' THEN 1 ELSE 0 END FROM t"
+  },
+  {
+   "sql": "SELECT count(*) FROM t WHERE i4 = 'abc'",
+   "sqlstate": "22P02",
+   "valid": "SELECT count(*) FROM t WHERE i4 = '7'"
+  },
+  {
+   "sql": "SELECT count(*) FROM t WHERE i4 = ''",
+   "sqlstate": "22P02",
+   "valid": "SELECT count(*) FROM t WHERE i4 = '7'"
+  },
+  {
+   "sql": "SELECT count(*) FROM t GROUP BY i4 HAVING i4 = 'abc'",
+   "sqlstate": "22P02",
+   "valid": "SELECT count(*) FROM t GROUP BY i4 HAVING i4 = '7'"
+  },
+  {
+   "sql": "SELECT count(*) FROM t GROUP BY i4 HAVING i4 = ''",
+   "sqlstate": "22P02",
+   "valid": "SELECT count(*) FROM t GROUP BY i4 HAVING i4 = '7'"
+  },
+  {
+   "sql": "SELECT s.x = 'abc' FROM (SELECT i4 AS x FROM t) s",
+   "sqlstate": "22P02",
+   "valid": "SELECT s.x = '7' FROM (SELECT i4 AS x FROM t) s"
+  },
+  {
+   "sql": "SELECT s.x = '' FROM (SELECT i4 AS x FROM t) s",
+   "sqlstate": "22P02",
+   "valid": "SELECT s.x = '7' FROM (SELECT i4 AS x FROM t) s"
+  },
+  {
+   "sql": "SELECT i4 = ANY(ARRAY[i4, 'abc']) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT i4 = ANY(ARRAY[i4, '7']) FROM t"
+  },
+  {
+   "sql": "SELECT i4 = ANY(ARRAY[i4, '']) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT i4 = ANY(ARRAY[i4, '7']) FROM t"
+  },
+  {
+   "sql": "SELECT lag(i4, 1, 'abc') OVER (ORDER BY i4) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT lag(i4, 1, '7') OVER (ORDER BY i4) FROM t"
+  },
+  {
+   "sql": "SELECT lag(i4, 1, '') OVER (ORDER BY i4) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT lag(i4, 1, '7') OVER (ORDER BY i4) FROM t"
+  },
+  {
+   "sql": "SELECT i4 + 'abc' FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT i4 + '7' FROM t"
+  },
+  {
+   "sql": "SELECT i4 + '' FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT i4 + '7' FROM t"
+  },
+  {
+   "sql": "SELECT 'abc' * i4 FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT '7' * i4 FROM t"
+  },
+  {
+   "sql": "SELECT '' * i4 FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT '7' * i4 FROM t"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 RANGE 'abc' PRECEDING) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT count(*) OVER (ORDER BY i4 RANGE '7' PRECEDING) FROM t"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 RANGE '' PRECEDING) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT count(*) OVER (ORDER BY i4 RANGE '7' PRECEDING) FROM t"
+  },
+  {
+   "sql": "SELECT -('abc'::integer) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT -('7'::integer) FROM t"
+  },
+  {
+   "sql": "SELECT -(''::integer) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT -('7'::integer) FROM t"
+  },
+  {
+   "sql": "SELECT abs(i4 + 'abc') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT abs(i4 + '7') FROM t"
+  },
+  {
+   "sql": "SELECT abs(i4 + '') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT abs(i4 + '7') FROM t"
+  },
+  {
+   "sql": "SELECT (i4 + 'abc') = ANY(ARRAY[i4]) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT (i4 + '7') = ANY(ARRAY[i4]) FROM t"
+  },
+  {
+   "sql": "SELECT (i4 + '') = ANY(ARRAY[i4]) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT (i4 + '7') = ANY(ARRAY[i4]) FROM t"
+  },
+  {
+   "sql": "SELECT count(abs(i4 + 'abc')) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT count(abs(i4 + '7')) FROM t"
+  },
+  {
+   "sql": "SELECT count(abs(i4 + '')) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT count(abs(i4 + '7')) FROM t"
+  },
+  {
+   "sql": "SELECT i4 FROM t ORDER BY abs(i4 + 'abc')",
+   "sqlstate": "22P02",
+   "valid": "SELECT i4 FROM t ORDER BY abs(i4 + '7')"
+  },
+  {
+   "sql": "SELECT i4 FROM t ORDER BY abs(i4 + '')",
+   "sqlstate": "22P02",
+   "valid": "SELECT i4 FROM t ORDER BY abs(i4 + '7')"
+  },
+  {
+   "sql": "SELECT 'abc'::bigint FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT '7'::bigint FROM t"
+  },
+  {
+   "sql": "SELECT ''::bigint FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT '7'::bigint FROM t"
+  },
+  {
+   "sql": "SELECT CAST('abc' AS bigint) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT CAST('7' AS bigint) FROM t"
+  },
+  {
+   "sql": "SELECT CAST('' AS bigint) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT CAST('7' AS bigint) FROM t"
+  },
+  {
+   "sql": "SELECT i8 = 'abc' FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT i8 = '7' FROM t"
+  },
+  {
+   "sql": "SELECT i8 = '' FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT i8 = '7' FROM t"
+  },
+  {
+   "sql": "SELECT 'abc' <> i8 FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT '7' <> i8 FROM t"
+  },
+  {
+   "sql": "SELECT '' <> i8 FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT '7' <> i8 FROM t"
+  },
+  {
+   "sql": "SELECT i8 < 'abc' FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT i8 < '7' FROM t"
+  },
+  {
+   "sql": "SELECT i8 < '' FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT i8 < '7' FROM t"
+  },
+  {
+   "sql": "SELECT i8 IS DISTINCT FROM 'abc' FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT i8 IS DISTINCT FROM '7' FROM t"
+  },
+  {
+   "sql": "SELECT i8 IS DISTINCT FROM '' FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT i8 IS DISTINCT FROM '7' FROM t"
+  },
+  {
+   "sql": "SELECT i8 IN ('abc', i8) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT i8 IN ('7', i8) FROM t"
+  },
+  {
+   "sql": "SELECT i8 IN ('', i8) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT i8 IN ('7', i8) FROM t"
+  },
+  {
+   "sql": "SELECT i8 BETWEEN 'abc' AND i8 FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT i8 BETWEEN '7' AND i8 FROM t"
+  },
+  {
+   "sql": "SELECT i8 BETWEEN '' AND i8 FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT i8 BETWEEN '7' AND i8 FROM t"
+  },
+  {
+   "sql": "SELECT COALESCE(i8, 'abc') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT COALESCE(i8, '7') FROM t"
+  },
+  {
+   "sql": "SELECT COALESCE(i8, '') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT COALESCE(i8, '7') FROM t"
+  },
+  {
+   "sql": "SELECT COALESCE('abc', i8) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT COALESCE('7', i8) FROM t"
+  },
+  {
+   "sql": "SELECT COALESCE('', i8) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT COALESCE('7', i8) FROM t"
+  },
+  {
+   "sql": "SELECT GREATEST(i8, 'abc') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT GREATEST(i8, '7') FROM t"
+  },
+  {
+   "sql": "SELECT GREATEST(i8, '') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT GREATEST(i8, '7') FROM t"
+  },
+  {
+   "sql": "SELECT LEAST('abc', i8) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT LEAST('7', i8) FROM t"
+  },
+  {
+   "sql": "SELECT LEAST('', i8) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT LEAST('7', i8) FROM t"
+  },
+  {
+   "sql": "SELECT NULLIF(i8, 'abc') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT NULLIF(i8, '7') FROM t"
+  },
+  {
+   "sql": "SELECT NULLIF(i8, '') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT NULLIF(i8, '7') FROM t"
+  },
+  {
+   "sql": "SELECT CASE WHEN i8 IS NULL THEN 'abc' ELSE i8 END FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT CASE WHEN i8 IS NULL THEN '7' ELSE i8 END FROM t"
+  },
+  {
+   "sql": "SELECT CASE WHEN i8 IS NULL THEN '' ELSE i8 END FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT CASE WHEN i8 IS NULL THEN '7' ELSE i8 END FROM t"
+  },
+  {
+   "sql": "SELECT CASE i8 WHEN 'abc' THEN 1 ELSE 0 END FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT CASE i8 WHEN '7' THEN 1 ELSE 0 END FROM t"
+  },
+  {
+   "sql": "SELECT CASE i8 WHEN '' THEN 1 ELSE 0 END FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT CASE i8 WHEN '7' THEN 1 ELSE 0 END FROM t"
+  },
+  {
+   "sql": "SELECT count(*) FROM t WHERE i8 = 'abc'",
+   "sqlstate": "22P02",
+   "valid": "SELECT count(*) FROM t WHERE i8 = '7'"
+  },
+  {
+   "sql": "SELECT count(*) FROM t WHERE i8 = ''",
+   "sqlstate": "22P02",
+   "valid": "SELECT count(*) FROM t WHERE i8 = '7'"
+  },
+  {
+   "sql": "SELECT count(*) FROM t GROUP BY i8 HAVING i8 = 'abc'",
+   "sqlstate": "22P02",
+   "valid": "SELECT count(*) FROM t GROUP BY i8 HAVING i8 = '7'"
+  },
+  {
+   "sql": "SELECT count(*) FROM t GROUP BY i8 HAVING i8 = ''",
+   "sqlstate": "22P02",
+   "valid": "SELECT count(*) FROM t GROUP BY i8 HAVING i8 = '7'"
+  },
+  {
+   "sql": "SELECT s.x = 'abc' FROM (SELECT i8 AS x FROM t) s",
+   "sqlstate": "22P02",
+   "valid": "SELECT s.x = '7' FROM (SELECT i8 AS x FROM t) s"
+  },
+  {
+   "sql": "SELECT s.x = '' FROM (SELECT i8 AS x FROM t) s",
+   "sqlstate": "22P02",
+   "valid": "SELECT s.x = '7' FROM (SELECT i8 AS x FROM t) s"
+  },
+  {
+   "sql": "SELECT i8 = ANY(ARRAY[i8, 'abc']) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT i8 = ANY(ARRAY[i8, '7']) FROM t"
+  },
+  {
+   "sql": "SELECT i8 = ANY(ARRAY[i8, '']) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT i8 = ANY(ARRAY[i8, '7']) FROM t"
+  },
+  {
+   "sql": "SELECT lag(i8, 1, 'abc') OVER (ORDER BY i4) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT lag(i8, 1, '7') OVER (ORDER BY i4) FROM t"
+  },
+  {
+   "sql": "SELECT lag(i8, 1, '') OVER (ORDER BY i4) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT lag(i8, 1, '7') OVER (ORDER BY i4) FROM t"
+  },
+  {
+   "sql": "SELECT i8 + 'abc' FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT i8 + '7' FROM t"
+  },
+  {
+   "sql": "SELECT i8 + '' FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT i8 + '7' FROM t"
+  },
+  {
+   "sql": "SELECT 'abc' * i8 FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT '7' * i8 FROM t"
+  },
+  {
+   "sql": "SELECT '' * i8 FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT '7' * i8 FROM t"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i8 RANGE 'abc' PRECEDING) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT count(*) OVER (ORDER BY i8 RANGE '7' PRECEDING) FROM t"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i8 RANGE '' PRECEDING) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT count(*) OVER (ORDER BY i8 RANGE '7' PRECEDING) FROM t"
+  },
+  {
+   "sql": "SELECT -('abc'::bigint) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT -('7'::bigint) FROM t"
+  },
+  {
+   "sql": "SELECT -(''::bigint) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT -('7'::bigint) FROM t"
+  },
+  {
+   "sql": "SELECT abs(i8 + 'abc') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT abs(i8 + '7') FROM t"
+  },
+  {
+   "sql": "SELECT abs(i8 + '') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT abs(i8 + '7') FROM t"
+  },
+  {
+   "sql": "SELECT (i8 + 'abc') = ANY(ARRAY[i8]) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT (i8 + '7') = ANY(ARRAY[i8]) FROM t"
+  },
+  {
+   "sql": "SELECT (i8 + '') = ANY(ARRAY[i8]) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT (i8 + '7') = ANY(ARRAY[i8]) FROM t"
+  },
+  {
+   "sql": "SELECT count(abs(i8 + 'abc')) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT count(abs(i8 + '7')) FROM t"
+  },
+  {
+   "sql": "SELECT count(abs(i8 + '')) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT count(abs(i8 + '7')) FROM t"
+  },
+  {
+   "sql": "SELECT i8 FROM t ORDER BY abs(i8 + 'abc')",
+   "sqlstate": "22P02",
+   "valid": "SELECT i8 FROM t ORDER BY abs(i8 + '7')"
+  },
+  {
+   "sql": "SELECT i8 FROM t ORDER BY abs(i8 + '')",
+   "sqlstate": "22P02",
+   "valid": "SELECT i8 FROM t ORDER BY abs(i8 + '7')"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i8 ROWS 'abc' PRECEDING) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT count(*) OVER (ORDER BY i8 ROWS '7' PRECEDING) FROM t"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i8 ROWS '' PRECEDING) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT count(*) OVER (ORDER BY i8 ROWS '7' PRECEDING) FROM t"
+  },
+  {
+   "sql": "SELECT 'abc'::double precision FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT '7.5'::double precision FROM t"
+  },
+  {
+   "sql": "SELECT ''::double precision FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT '7.5'::double precision FROM t"
+  },
+  {
+   "sql": "SELECT '1e400x'::double precision FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT '7.5'::double precision FROM t"
+  },
+  {
+   "sql": "SELECT CAST('abc' AS double precision) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT CAST('7.5' AS double precision) FROM t"
+  },
+  {
+   "sql": "SELECT CAST('' AS double precision) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT CAST('7.5' AS double precision) FROM t"
+  },
+  {
+   "sql": "SELECT CAST('1e400x' AS double precision) FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT CAST('7.5' AS double precision) FROM t"
+  },
+  {
+   "sql": "SELECT f8 = 'abc' FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT f8 = '7.5' FROM t"
+  },
+  {
+   "sql": "SELECT f8 = '' FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT f8 = '7.5' FROM t"
+  },
+  {
+   "sql": "SELECT f8 = '1e400x' FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT f8 = '7.5' FROM t"
+  },
+  {
+   "sql": "SELECT 'abc' <> f8 FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT '7.5' <> f8 FROM t"
+  },
+  {
+   "sql": "SELECT '' <> f8 FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT '7.5' <> f8 FROM t"
+  },
+  {
+   "sql": "SELECT '1e400x' <> f8 FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT '7.5' <> f8 FROM t"
+  },
+  {
+   "sql": "SELECT f8 < 'abc' FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT f8 < '7.5' FROM t"
+  },
+  {
+   "sql": "SELECT f8 < '' FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT f8 < '7.5' FROM t"
+  },
+  {
+   "sql": "SELECT f8 < '1e400x' FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT f8 < '7.5' FROM t"
+  },
+  {
+   "sql": "SELECT f8 IS DISTINCT FROM 'abc' FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT f8 IS DISTINCT FROM '7.5' FROM t"
+  },
+  {
+   "sql": "SELECT f8 IS DISTINCT FROM '' FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT f8 IS DISTINCT FROM '7.5' FROM t"
+  },
+  {
+   "sql": "SELECT f8 IS DISTINCT FROM '1e400x' FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT f8 IS DISTINCT FROM '7.5' FROM t"
+  },
+  {
+   "sql": "SELECT f8 IN ('abc', f8) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT f8 IN ('7.5', f8) FROM t"
+  },
+  {
+   "sql": "SELECT f8 IN ('', f8) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT f8 IN ('7.5', f8) FROM t"
+  },
+  {
+   "sql": "SELECT f8 IN ('1e400x', f8) FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT f8 IN ('7.5', f8) FROM t"
+  },
+  {
+   "sql": "SELECT f8 BETWEEN 'abc' AND f8 FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT f8 BETWEEN '7.5' AND f8 FROM t"
+  },
+  {
+   "sql": "SELECT f8 BETWEEN '' AND f8 FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT f8 BETWEEN '7.5' AND f8 FROM t"
+  },
+  {
+   "sql": "SELECT f8 BETWEEN '1e400x' AND f8 FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT f8 BETWEEN '7.5' AND f8 FROM t"
+  },
+  {
+   "sql": "SELECT COALESCE(f8, 'abc') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT COALESCE(f8, '7.5') FROM t"
+  },
+  {
+   "sql": "SELECT COALESCE(f8, '') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT COALESCE(f8, '7.5') FROM t"
+  },
+  {
+   "sql": "SELECT COALESCE(f8, '1e400x') FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT COALESCE(f8, '7.5') FROM t"
+  },
+  {
+   "sql": "SELECT COALESCE('abc', f8) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT COALESCE('7.5', f8) FROM t"
+  },
+  {
+   "sql": "SELECT COALESCE('', f8) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT COALESCE('7.5', f8) FROM t"
+  },
+  {
+   "sql": "SELECT COALESCE('1e400x', f8) FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT COALESCE('7.5', f8) FROM t"
+  },
+  {
+   "sql": "SELECT GREATEST(f8, 'abc') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT GREATEST(f8, '7.5') FROM t"
+  },
+  {
+   "sql": "SELECT GREATEST(f8, '') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT GREATEST(f8, '7.5') FROM t"
+  },
+  {
+   "sql": "SELECT GREATEST(f8, '1e400x') FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT GREATEST(f8, '7.5') FROM t"
+  },
+  {
+   "sql": "SELECT LEAST('abc', f8) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT LEAST('7.5', f8) FROM t"
+  },
+  {
+   "sql": "SELECT LEAST('', f8) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT LEAST('7.5', f8) FROM t"
+  },
+  {
+   "sql": "SELECT LEAST('1e400x', f8) FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT LEAST('7.5', f8) FROM t"
+  },
+  {
+   "sql": "SELECT NULLIF(f8, 'abc') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT NULLIF(f8, '7.5') FROM t"
+  },
+  {
+   "sql": "SELECT NULLIF(f8, '') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT NULLIF(f8, '7.5') FROM t"
+  },
+  {
+   "sql": "SELECT NULLIF(f8, '1e400x') FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT NULLIF(f8, '7.5') FROM t"
+  },
+  {
+   "sql": "SELECT CASE WHEN f8 IS NULL THEN 'abc' ELSE f8 END FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT CASE WHEN f8 IS NULL THEN '7.5' ELSE f8 END FROM t"
+  },
+  {
+   "sql": "SELECT CASE WHEN f8 IS NULL THEN '' ELSE f8 END FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT CASE WHEN f8 IS NULL THEN '7.5' ELSE f8 END FROM t"
+  },
+  {
+   "sql": "SELECT CASE WHEN f8 IS NULL THEN '1e400x' ELSE f8 END FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT CASE WHEN f8 IS NULL THEN '7.5' ELSE f8 END FROM t"
+  },
+  {
+   "sql": "SELECT CASE f8 WHEN 'abc' THEN 1 ELSE 0 END FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT CASE f8 WHEN '7.5' THEN 1 ELSE 0 END FROM t"
+  },
+  {
+   "sql": "SELECT CASE f8 WHEN '' THEN 1 ELSE 0 END FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT CASE f8 WHEN '7.5' THEN 1 ELSE 0 END FROM t"
+  },
+  {
+   "sql": "SELECT CASE f8 WHEN '1e400x' THEN 1 ELSE 0 END FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT CASE f8 WHEN '7.5' THEN 1 ELSE 0 END FROM t"
+  },
+  {
+   "sql": "SELECT count(*) FROM t WHERE f8 = 'abc'",
+   "sqlstate": "22P02",
+   "valid": "SELECT count(*) FROM t WHERE f8 = '7.5'"
+  },
+  {
+   "sql": "SELECT count(*) FROM t WHERE f8 = ''",
+   "sqlstate": "22P02",
+   "valid": "SELECT count(*) FROM t WHERE f8 = '7.5'"
+  },
+  {
+   "sql": "SELECT count(*) FROM t WHERE f8 = '1e400x'",
+   "sqlstate": "22003",
+   "valid": "SELECT count(*) FROM t WHERE f8 = '7.5'"
+  },
+  {
+   "sql": "SELECT count(*) FROM t GROUP BY f8 HAVING f8 = 'abc'",
+   "sqlstate": "22P02",
+   "valid": "SELECT count(*) FROM t GROUP BY f8 HAVING f8 = '7.5'"
+  },
+  {
+   "sql": "SELECT count(*) FROM t GROUP BY f8 HAVING f8 = ''",
+   "sqlstate": "22P02",
+   "valid": "SELECT count(*) FROM t GROUP BY f8 HAVING f8 = '7.5'"
+  },
+  {
+   "sql": "SELECT count(*) FROM t GROUP BY f8 HAVING f8 = '1e400x'",
+   "sqlstate": "22003",
+   "valid": "SELECT count(*) FROM t GROUP BY f8 HAVING f8 = '7.5'"
+  },
+  {
+   "sql": "SELECT s.x = 'abc' FROM (SELECT f8 AS x FROM t) s",
+   "sqlstate": "22P02",
+   "valid": "SELECT s.x = '7.5' FROM (SELECT f8 AS x FROM t) s"
+  },
+  {
+   "sql": "SELECT s.x = '' FROM (SELECT f8 AS x FROM t) s",
+   "sqlstate": "22P02",
+   "valid": "SELECT s.x = '7.5' FROM (SELECT f8 AS x FROM t) s"
+  },
+  {
+   "sql": "SELECT s.x = '1e400x' FROM (SELECT f8 AS x FROM t) s",
+   "sqlstate": "22003",
+   "valid": "SELECT s.x = '7.5' FROM (SELECT f8 AS x FROM t) s"
+  },
+  {
+   "sql": "SELECT f8 = ANY(ARRAY[f8, 'abc']) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT f8 = ANY(ARRAY[f8, '7.5']) FROM t"
+  },
+  {
+   "sql": "SELECT f8 = ANY(ARRAY[f8, '']) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT f8 = ANY(ARRAY[f8, '7.5']) FROM t"
+  },
+  {
+   "sql": "SELECT f8 = ANY(ARRAY[f8, '1e400x']) FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT f8 = ANY(ARRAY[f8, '7.5']) FROM t"
+  },
+  {
+   "sql": "SELECT lag(f8, 1, 'abc') OVER (ORDER BY i4) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT lag(f8, 1, '7.5') OVER (ORDER BY i4) FROM t"
+  },
+  {
+   "sql": "SELECT lag(f8, 1, '') OVER (ORDER BY i4) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT lag(f8, 1, '7.5') OVER (ORDER BY i4) FROM t"
+  },
+  {
+   "sql": "SELECT lag(f8, 1, '1e400x') OVER (ORDER BY i4) FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT lag(f8, 1, '7.5') OVER (ORDER BY i4) FROM t"
+  },
+  {
+   "sql": "SELECT f8 + 'abc' FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT f8 + '7.5' FROM t"
+  },
+  {
+   "sql": "SELECT f8 + '' FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT f8 + '7.5' FROM t"
+  },
+  {
+   "sql": "SELECT f8 + '1e400x' FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT f8 + '7.5' FROM t"
+  },
+  {
+   "sql": "SELECT 'abc' * f8 FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT '7.5' * f8 FROM t"
+  },
+  {
+   "sql": "SELECT '' * f8 FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT '7.5' * f8 FROM t"
+  },
+  {
+   "sql": "SELECT '1e400x' * f8 FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT '7.5' * f8 FROM t"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 RANGE 'abc' PRECEDING) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT count(*) OVER (ORDER BY f8 RANGE '7.5' PRECEDING) FROM t"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 RANGE '' PRECEDING) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT count(*) OVER (ORDER BY f8 RANGE '7.5' PRECEDING) FROM t"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 RANGE '1e400x' PRECEDING) FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT count(*) OVER (ORDER BY f8 RANGE '7.5' PRECEDING) FROM t"
+  },
+  {
+   "sql": "SELECT -('abc'::double precision) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT -('7.5'::double precision) FROM t"
+  },
+  {
+   "sql": "SELECT -(''::double precision) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT -('7.5'::double precision) FROM t"
+  },
+  {
+   "sql": "SELECT -('1e400x'::double precision) FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT -('7.5'::double precision) FROM t"
+  },
+  {
+   "sql": "SELECT abs(f8 + 'abc') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT abs(f8 + '7.5') FROM t"
+  },
+  {
+   "sql": "SELECT abs(f8 + '') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT abs(f8 + '7.5') FROM t"
+  },
+  {
+   "sql": "SELECT abs(f8 + '1e400x') FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT abs(f8 + '7.5') FROM t"
+  },
+  {
+   "sql": "SELECT (f8 + 'abc') = ANY(ARRAY[f8]) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT (f8 + '7.5') = ANY(ARRAY[f8]) FROM t"
+  },
+  {
+   "sql": "SELECT (f8 + '') = ANY(ARRAY[f8]) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT (f8 + '7.5') = ANY(ARRAY[f8]) FROM t"
+  },
+  {
+   "sql": "SELECT (f8 + '1e400x') = ANY(ARRAY[f8]) FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT (f8 + '7.5') = ANY(ARRAY[f8]) FROM t"
+  },
+  {
+   "sql": "SELECT count(abs(f8 + 'abc')) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT count(abs(f8 + '7.5')) FROM t"
+  },
+  {
+   "sql": "SELECT count(abs(f8 + '')) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT count(abs(f8 + '7.5')) FROM t"
+  },
+  {
+   "sql": "SELECT count(abs(f8 + '1e400x')) FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT count(abs(f8 + '7.5')) FROM t"
+  },
+  {
+   "sql": "SELECT f8 FROM t ORDER BY abs(f8 + 'abc')",
+   "sqlstate": "22P02",
+   "valid": "SELECT f8 FROM t ORDER BY abs(f8 + '7.5')"
+  },
+  {
+   "sql": "SELECT f8 FROM t ORDER BY abs(f8 + '')",
+   "sqlstate": "22P02",
+   "valid": "SELECT f8 FROM t ORDER BY abs(f8 + '7.5')"
+  },
+  {
+   "sql": "SELECT f8 FROM t ORDER BY abs(f8 + '1e400x')",
+   "sqlstate": "22003",
+   "valid": "SELECT f8 FROM t ORDER BY abs(f8 + '7.5')"
+  },
+  {
+   "sql": "SELECT 'abc'::numeric FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT '7.5'::numeric FROM t"
+  },
+  {
+   "sql": "SELECT ''::numeric FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT '7.5'::numeric FROM t"
+  },
+  {
+   "sql": "SELECT '1e1073741824x'::numeric FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT '7.5'::numeric FROM t"
+  },
+  {
+   "sql": "SELECT CAST('abc' AS numeric) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT CAST('7.5' AS numeric) FROM t"
+  },
+  {
+   "sql": "SELECT CAST('' AS numeric) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT CAST('7.5' AS numeric) FROM t"
+  },
+  {
+   "sql": "SELECT CAST('1e1073741824x' AS numeric) FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT CAST('7.5' AS numeric) FROM t"
+  },
+  {
+   "sql": "SELECT n = 'abc' FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT n = '7.5' FROM t"
+  },
+  {
+   "sql": "SELECT n = '' FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT n = '7.5' FROM t"
+  },
+  {
+   "sql": "SELECT n = '1e1073741824x' FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT n = '7.5' FROM t"
+  },
+  {
+   "sql": "SELECT 'abc' <> n FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT '7.5' <> n FROM t"
+  },
+  {
+   "sql": "SELECT '' <> n FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT '7.5' <> n FROM t"
+  },
+  {
+   "sql": "SELECT '1e1073741824x' <> n FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT '7.5' <> n FROM t"
+  },
+  {
+   "sql": "SELECT n < 'abc' FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT n < '7.5' FROM t"
+  },
+  {
+   "sql": "SELECT n < '' FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT n < '7.5' FROM t"
+  },
+  {
+   "sql": "SELECT n < '1e1073741824x' FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT n < '7.5' FROM t"
+  },
+  {
+   "sql": "SELECT n IS DISTINCT FROM 'abc' FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT n IS DISTINCT FROM '7.5' FROM t"
+  },
+  {
+   "sql": "SELECT n IS DISTINCT FROM '' FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT n IS DISTINCT FROM '7.5' FROM t"
+  },
+  {
+   "sql": "SELECT n IS DISTINCT FROM '1e1073741824x' FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT n IS DISTINCT FROM '7.5' FROM t"
+  },
+  {
+   "sql": "SELECT n IN ('abc', n) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT n IN ('7.5', n) FROM t"
+  },
+  {
+   "sql": "SELECT n IN ('', n) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT n IN ('7.5', n) FROM t"
+  },
+  {
+   "sql": "SELECT n IN ('1e1073741824x', n) FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT n IN ('7.5', n) FROM t"
+  },
+  {
+   "sql": "SELECT n BETWEEN 'abc' AND n FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT n BETWEEN '7.5' AND n FROM t"
+  },
+  {
+   "sql": "SELECT n BETWEEN '' AND n FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT n BETWEEN '7.5' AND n FROM t"
+  },
+  {
+   "sql": "SELECT n BETWEEN '1e1073741824x' AND n FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT n BETWEEN '7.5' AND n FROM t"
+  },
+  {
+   "sql": "SELECT COALESCE(n, 'abc') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT COALESCE(n, '7.5') FROM t"
+  },
+  {
+   "sql": "SELECT COALESCE(n, '') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT COALESCE(n, '7.5') FROM t"
+  },
+  {
+   "sql": "SELECT COALESCE(n, '1e1073741824x') FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT COALESCE(n, '7.5') FROM t"
+  },
+  {
+   "sql": "SELECT COALESCE('abc', n) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT COALESCE('7.5', n) FROM t"
+  },
+  {
+   "sql": "SELECT COALESCE('', n) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT COALESCE('7.5', n) FROM t"
+  },
+  {
+   "sql": "SELECT COALESCE('1e1073741824x', n) FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT COALESCE('7.5', n) FROM t"
+  },
+  {
+   "sql": "SELECT GREATEST(n, 'abc') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT GREATEST(n, '7.5') FROM t"
+  },
+  {
+   "sql": "SELECT GREATEST(n, '') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT GREATEST(n, '7.5') FROM t"
+  },
+  {
+   "sql": "SELECT GREATEST(n, '1e1073741824x') FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT GREATEST(n, '7.5') FROM t"
+  },
+  {
+   "sql": "SELECT LEAST('abc', n) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT LEAST('7.5', n) FROM t"
+  },
+  {
+   "sql": "SELECT LEAST('', n) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT LEAST('7.5', n) FROM t"
+  },
+  {
+   "sql": "SELECT LEAST('1e1073741824x', n) FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT LEAST('7.5', n) FROM t"
+  },
+  {
+   "sql": "SELECT NULLIF(n, 'abc') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT NULLIF(n, '7.5') FROM t"
+  },
+  {
+   "sql": "SELECT NULLIF(n, '') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT NULLIF(n, '7.5') FROM t"
+  },
+  {
+   "sql": "SELECT NULLIF(n, '1e1073741824x') FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT NULLIF(n, '7.5') FROM t"
+  },
+  {
+   "sql": "SELECT CASE WHEN n IS NULL THEN 'abc' ELSE n END FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT CASE WHEN n IS NULL THEN '7.5' ELSE n END FROM t"
+  },
+  {
+   "sql": "SELECT CASE WHEN n IS NULL THEN '' ELSE n END FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT CASE WHEN n IS NULL THEN '7.5' ELSE n END FROM t"
+  },
+  {
+   "sql": "SELECT CASE WHEN n IS NULL THEN '1e1073741824x' ELSE n END FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT CASE WHEN n IS NULL THEN '7.5' ELSE n END FROM t"
+  },
+  {
+   "sql": "SELECT CASE n WHEN 'abc' THEN 1 ELSE 0 END FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT CASE n WHEN '7.5' THEN 1 ELSE 0 END FROM t"
+  },
+  {
+   "sql": "SELECT CASE n WHEN '' THEN 1 ELSE 0 END FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT CASE n WHEN '7.5' THEN 1 ELSE 0 END FROM t"
+  },
+  {
+   "sql": "SELECT CASE n WHEN '1e1073741824x' THEN 1 ELSE 0 END FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT CASE n WHEN '7.5' THEN 1 ELSE 0 END FROM t"
+  },
+  {
+   "sql": "SELECT count(*) FROM t WHERE n = 'abc'",
+   "sqlstate": "22P02",
+   "valid": "SELECT count(*) FROM t WHERE n = '7.5'"
+  },
+  {
+   "sql": "SELECT count(*) FROM t WHERE n = ''",
+   "sqlstate": "22P02",
+   "valid": "SELECT count(*) FROM t WHERE n = '7.5'"
+  },
+  {
+   "sql": "SELECT count(*) FROM t WHERE n = '1e1073741824x'",
+   "sqlstate": "22003",
+   "valid": "SELECT count(*) FROM t WHERE n = '7.5'"
+  },
+  {
+   "sql": "SELECT count(*) FROM t GROUP BY n HAVING n = 'abc'",
+   "sqlstate": "22P02",
+   "valid": "SELECT count(*) FROM t GROUP BY n HAVING n = '7.5'"
+  },
+  {
+   "sql": "SELECT count(*) FROM t GROUP BY n HAVING n = ''",
+   "sqlstate": "22P02",
+   "valid": "SELECT count(*) FROM t GROUP BY n HAVING n = '7.5'"
+  },
+  {
+   "sql": "SELECT count(*) FROM t GROUP BY n HAVING n = '1e1073741824x'",
+   "sqlstate": "22003",
+   "valid": "SELECT count(*) FROM t GROUP BY n HAVING n = '7.5'"
+  },
+  {
+   "sql": "SELECT s.x = 'abc' FROM (SELECT n AS x FROM t) s",
+   "sqlstate": "22P02",
+   "valid": "SELECT s.x = '7.5' FROM (SELECT n AS x FROM t) s"
+  },
+  {
+   "sql": "SELECT s.x = '' FROM (SELECT n AS x FROM t) s",
+   "sqlstate": "22P02",
+   "valid": "SELECT s.x = '7.5' FROM (SELECT n AS x FROM t) s"
+  },
+  {
+   "sql": "SELECT s.x = '1e1073741824x' FROM (SELECT n AS x FROM t) s",
+   "sqlstate": "22003",
+   "valid": "SELECT s.x = '7.5' FROM (SELECT n AS x FROM t) s"
+  },
+  {
+   "sql": "SELECT n = ANY(ARRAY[n, 'abc']) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT n = ANY(ARRAY[n, '7.5']) FROM t"
+  },
+  {
+   "sql": "SELECT n = ANY(ARRAY[n, '']) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT n = ANY(ARRAY[n, '7.5']) FROM t"
+  },
+  {
+   "sql": "SELECT n = ANY(ARRAY[n, '1e1073741824x']) FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT n = ANY(ARRAY[n, '7.5']) FROM t"
+  },
+  {
+   "sql": "SELECT lag(n, 1, 'abc') OVER (ORDER BY i4) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT lag(n, 1, '7.5') OVER (ORDER BY i4) FROM t"
+  },
+  {
+   "sql": "SELECT lag(n, 1, '') OVER (ORDER BY i4) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT lag(n, 1, '7.5') OVER (ORDER BY i4) FROM t"
+  },
+  {
+   "sql": "SELECT lag(n, 1, '1e1073741824x') OVER (ORDER BY i4) FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT lag(n, 1, '7.5') OVER (ORDER BY i4) FROM t"
+  },
+  {
+   "sql": "SELECT n + 'abc' FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT n + '7.5' FROM t"
+  },
+  {
+   "sql": "SELECT n + '' FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT n + '7.5' FROM t"
+  },
+  {
+   "sql": "SELECT n + '1e1073741824x' FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT n + '7.5' FROM t"
+  },
+  {
+   "sql": "SELECT 'abc' * n FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT '7.5' * n FROM t"
+  },
+  {
+   "sql": "SELECT '' * n FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT '7.5' * n FROM t"
+  },
+  {
+   "sql": "SELECT '1e1073741824x' * n FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT '7.5' * n FROM t"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n RANGE 'abc' PRECEDING) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT count(*) OVER (ORDER BY n RANGE '7.5' PRECEDING) FROM t"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n RANGE '' PRECEDING) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT count(*) OVER (ORDER BY n RANGE '7.5' PRECEDING) FROM t"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n RANGE '1e1073741824x' PRECEDING) FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT count(*) OVER (ORDER BY n RANGE '7.5' PRECEDING) FROM t"
+  },
+  {
+   "sql": "SELECT -('abc'::numeric) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT -('7.5'::numeric) FROM t"
+  },
+  {
+   "sql": "SELECT -(''::numeric) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT -('7.5'::numeric) FROM t"
+  },
+  {
+   "sql": "SELECT -('1e1073741824x'::numeric) FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT -('7.5'::numeric) FROM t"
+  },
+  {
+   "sql": "SELECT abs(n + 'abc') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT abs(n + '7.5') FROM t"
+  },
+  {
+   "sql": "SELECT abs(n + '') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT abs(n + '7.5') FROM t"
+  },
+  {
+   "sql": "SELECT abs(n + '1e1073741824x') FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT abs(n + '7.5') FROM t"
+  },
+  {
+   "sql": "SELECT (n + 'abc') = ANY(ARRAY[n]) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT (n + '7.5') = ANY(ARRAY[n]) FROM t"
+  },
+  {
+   "sql": "SELECT (n + '') = ANY(ARRAY[n]) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT (n + '7.5') = ANY(ARRAY[n]) FROM t"
+  },
+  {
+   "sql": "SELECT (n + '1e1073741824x') = ANY(ARRAY[n]) FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT (n + '7.5') = ANY(ARRAY[n]) FROM t"
+  },
+  {
+   "sql": "SELECT count(abs(n + 'abc')) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT count(abs(n + '7.5')) FROM t"
+  },
+  {
+   "sql": "SELECT count(abs(n + '')) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT count(abs(n + '7.5')) FROM t"
+  },
+  {
+   "sql": "SELECT count(abs(n + '1e1073741824x')) FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT count(abs(n + '7.5')) FROM t"
+  },
+  {
+   "sql": "SELECT n FROM t ORDER BY abs(n + 'abc')",
+   "sqlstate": "22P02",
+   "valid": "SELECT n FROM t ORDER BY abs(n + '7.5')"
+  },
+  {
+   "sql": "SELECT n FROM t ORDER BY abs(n + '')",
+   "sqlstate": "22P02",
+   "valid": "SELECT n FROM t ORDER BY abs(n + '7.5')"
+  },
+  {
+   "sql": "SELECT n FROM t ORDER BY abs(n + '1e1073741824x')",
+   "sqlstate": "22003",
+   "valid": "SELECT n FROM t ORDER BY abs(n + '7.5')"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n ROWS 'abc'::numeric PRECEDING) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT count(*) OVER (ORDER BY n ROWS '7.5'::numeric PRECEDING) FROM t"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n ROWS ''::numeric PRECEDING) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT count(*) OVER (ORDER BY n ROWS '7.5'::numeric PRECEDING) FROM t"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n ROWS '1e1073741824x'::numeric PRECEDING) FROM t",
+   "sqlstate": "22003",
+   "valid": "SELECT count(*) OVER (ORDER BY n ROWS '7.5'::numeric PRECEDING) FROM t"
+  },
+  {
+   "sql": "SELECT 'abc'::boolean FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT 'true'::boolean FROM t"
+  },
+  {
+   "sql": "SELECT ''::boolean FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT 'true'::boolean FROM t"
+  },
+  {
+   "sql": "SELECT CAST('abc' AS boolean) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT CAST('true' AS boolean) FROM t"
+  },
+  {
+   "sql": "SELECT CAST('' AS boolean) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT CAST('true' AS boolean) FROM t"
+  },
+  {
+   "sql": "SELECT b = 'abc' FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT b = 'true' FROM t"
+  },
+  {
+   "sql": "SELECT b = '' FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT b = 'true' FROM t"
+  },
+  {
+   "sql": "SELECT 'abc' <> b FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT 'true' <> b FROM t"
+  },
+  {
+   "sql": "SELECT '' <> b FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT 'true' <> b FROM t"
+  },
+  {
+   "sql": "SELECT b < 'abc' FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT b < 'true' FROM t"
+  },
+  {
+   "sql": "SELECT b < '' FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT b < 'true' FROM t"
+  },
+  {
+   "sql": "SELECT b IS DISTINCT FROM 'abc' FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT b IS DISTINCT FROM 'true' FROM t"
+  },
+  {
+   "sql": "SELECT b IS DISTINCT FROM '' FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT b IS DISTINCT FROM 'true' FROM t"
+  },
+  {
+   "sql": "SELECT b IN ('abc', b) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT b IN ('true', b) FROM t"
+  },
+  {
+   "sql": "SELECT b IN ('', b) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT b IN ('true', b) FROM t"
+  },
+  {
+   "sql": "SELECT b BETWEEN 'abc' AND b FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT b BETWEEN 'true' AND b FROM t"
+  },
+  {
+   "sql": "SELECT b BETWEEN '' AND b FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT b BETWEEN 'true' AND b FROM t"
+  },
+  {
+   "sql": "SELECT COALESCE(b, 'abc') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT COALESCE(b, 'true') FROM t"
+  },
+  {
+   "sql": "SELECT COALESCE(b, '') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT COALESCE(b, 'true') FROM t"
+  },
+  {
+   "sql": "SELECT COALESCE('abc', b) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT COALESCE('true', b) FROM t"
+  },
+  {
+   "sql": "SELECT COALESCE('', b) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT COALESCE('true', b) FROM t"
+  },
+  {
+   "sql": "SELECT GREATEST(b, 'abc') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT GREATEST(b, 'true') FROM t"
+  },
+  {
+   "sql": "SELECT GREATEST(b, '') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT GREATEST(b, 'true') FROM t"
+  },
+  {
+   "sql": "SELECT LEAST('abc', b) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT LEAST('true', b) FROM t"
+  },
+  {
+   "sql": "SELECT LEAST('', b) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT LEAST('true', b) FROM t"
+  },
+  {
+   "sql": "SELECT NULLIF(b, 'abc') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT NULLIF(b, 'true') FROM t"
+  },
+  {
+   "sql": "SELECT NULLIF(b, '') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT NULLIF(b, 'true') FROM t"
+  },
+  {
+   "sql": "SELECT CASE WHEN b IS NULL THEN 'abc' ELSE b END FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT CASE WHEN b IS NULL THEN 'true' ELSE b END FROM t"
+  },
+  {
+   "sql": "SELECT CASE WHEN b IS NULL THEN '' ELSE b END FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT CASE WHEN b IS NULL THEN 'true' ELSE b END FROM t"
+  },
+  {
+   "sql": "SELECT CASE b WHEN 'abc' THEN 1 ELSE 0 END FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT CASE b WHEN 'true' THEN 1 ELSE 0 END FROM t"
+  },
+  {
+   "sql": "SELECT CASE b WHEN '' THEN 1 ELSE 0 END FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT CASE b WHEN 'true' THEN 1 ELSE 0 END FROM t"
+  },
+  {
+   "sql": "SELECT count(*) FROM t WHERE b = 'abc'",
+   "sqlstate": "22P02",
+   "valid": "SELECT count(*) FROM t WHERE b = 'true'"
+  },
+  {
+   "sql": "SELECT count(*) FROM t WHERE b = ''",
+   "sqlstate": "22P02",
+   "valid": "SELECT count(*) FROM t WHERE b = 'true'"
+  },
+  {
+   "sql": "SELECT count(*) FROM t GROUP BY b HAVING b = 'abc'",
+   "sqlstate": "22P02",
+   "valid": "SELECT count(*) FROM t GROUP BY b HAVING b = 'true'"
+  },
+  {
+   "sql": "SELECT count(*) FROM t GROUP BY b HAVING b = ''",
+   "sqlstate": "22P02",
+   "valid": "SELECT count(*) FROM t GROUP BY b HAVING b = 'true'"
+  },
+  {
+   "sql": "SELECT s.x = 'abc' FROM (SELECT b AS x FROM t) s",
+   "sqlstate": "22P02",
+   "valid": "SELECT s.x = 'true' FROM (SELECT b AS x FROM t) s"
+  },
+  {
+   "sql": "SELECT s.x = '' FROM (SELECT b AS x FROM t) s",
+   "sqlstate": "22P02",
+   "valid": "SELECT s.x = 'true' FROM (SELECT b AS x FROM t) s"
+  },
+  {
+   "sql": "SELECT b = ANY(ARRAY[b, 'abc']) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT b = ANY(ARRAY[b, 'true']) FROM t"
+  },
+  {
+   "sql": "SELECT b = ANY(ARRAY[b, '']) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT b = ANY(ARRAY[b, 'true']) FROM t"
+  },
+  {
+   "sql": "SELECT lag(b, 1, 'abc') OVER (ORDER BY i4) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT lag(b, 1, 'true') OVER (ORDER BY i4) FROM t"
+  },
+  {
+   "sql": "SELECT lag(b, 1, '') OVER (ORDER BY i4) FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT lag(b, 1, 'true') OVER (ORDER BY i4) FROM t"
+  },
+  {
+   "sql": "SELECT i4 FROM t LIMIT 'abc'",
+   "sqlstate": "22P02",
+   "valid": "SELECT i4 FROM t LIMIT '1'"
+  },
+  {
+   "sql": "SELECT i4 FROM t LIMIT ''",
+   "sqlstate": "22P02",
+   "valid": "SELECT i4 FROM t LIMIT '1'"
+  },
+  {
+   "sql": "SELECT i4 FROM t ORDER BY i4 LIMIT 'abc'",
+   "sqlstate": "22P02",
+   "valid": "SELECT i4 FROM t ORDER BY i4 LIMIT '1'"
+  },
+  {
+   "sql": "SELECT i4 FROM t ORDER BY i4 LIMIT ''",
+   "sqlstate": "22P02",
+   "valid": "SELECT i4 FROM t ORDER BY i4 LIMIT '1'"
+  },
+  {
+   "sql": "SELECT i4 FROM t ORDER BY i4 FETCH FIRST 'abc' ROWS ONLY",
+   "sqlstate": "22P02",
+   "valid": "SELECT i4 FROM t ORDER BY i4 FETCH FIRST '1' ROWS ONLY"
+  },
+  {
+   "sql": "SELECT i4 FROM t ORDER BY i4 FETCH FIRST '' ROWS ONLY",
+   "sqlstate": "22P02",
+   "valid": "SELECT i4 FROM t ORDER BY i4 FETCH FIRST '1' ROWS ONLY"
+  },
+  {
+   "sql": "SELECT i4 FROM t OFFSET 'abc'",
+   "sqlstate": "22P02",
+   "valid": "SELECT i4 FROM t OFFSET '1'"
+  },
+  {
+   "sql": "SELECT i4 FROM t OFFSET ''",
+   "sqlstate": "22P02",
+   "valid": "SELECT i4 FROM t OFFSET '1'"
+  },
+  {
+   "sql": "SELECT count(*) FROM t WHERE i4 IN (SELECT i4 FROM t ORDER BY i4 LIMIT 'abc')",
+   "sqlstate": "22P02",
+   "valid": "SELECT count(*) FROM t WHERE i4 IN (SELECT i4 FROM t ORDER BY i4 LIMIT '1')"
+  },
+  {
+   "sql": "SELECT count(*) FROM t WHERE i4 IN (SELECT i4 FROM t ORDER BY i4 LIMIT '')",
+   "sqlstate": "22P02",
+   "valid": "SELECT count(*) FROM t WHERE i4 IN (SELECT i4 FROM t ORDER BY i4 LIMIT '1')"
+  },
+  {
+   "sql": "SELECT ST_GeomFromText('POINT(0 0)', 'abc') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT ST_GeomFromText('POINT(0 0)', '0') FROM t"
+  },
+  {
+   "sql": "SELECT ST_GeomFromText('POINT(0 0)', '') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT ST_GeomFromText('POINT(0 0)', '0') FROM t"
+  },
+  {
+   "sql": "SELECT ST_SetSRID(ST_GeomFromText('POINT(0 0)'), 'abc') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT ST_SetSRID(ST_GeomFromText('POINT(0 0)'), '4326') FROM t"
+  },
+  {
+   "sql": "SELECT ST_SetSRID(ST_GeomFromText('POINT(0 0)'), '') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT ST_SetSRID(ST_GeomFromText('POINT(0 0)'), '4326') FROM t"
+  },
+  {
+   "sql": "SELECT ST_MakeEnvelope(0, 0, 1, 1, 'abc') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT ST_MakeEnvelope(0, 0, 1, 1, '0') FROM t"
+  },
+  {
+   "sql": "SELECT ST_MakeEnvelope(0, 0, 1, 1, '') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT ST_MakeEnvelope(0, 0, 1, 1, '0') FROM t"
+  },
+  {
+   "sql": "SELECT round(n, 'abc') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT round(n, '2') FROM t"
+  },
+  {
+   "sql": "SELECT round(n, '') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT round(n, '2') FROM t"
+  },
+  {
+   "sql": "SELECT left('abc', 'abc') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT left('abc', '1') FROM t"
+  },
+  {
+   "sql": "SELECT left('abc', '') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT left('abc', '1') FROM t"
+  },
+  {
+   "sql": "SELECT power(f8, 'abc') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT power(f8, '2') FROM t"
+  },
+  {
+   "sql": "SELECT power(f8, '') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT power(f8, '2') FROM t"
+  },
+  {
+   "sql": "SELECT bool_and('abc') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT bool_and('true') FROM t"
+  },
+  {
+   "sql": "SELECT bool_and('') FROM t",
+   "sqlstate": "22P02",
+   "valid": "SELECT bool_and('true') FROM t"
+  }
+ ],
+ "casts": [
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 RANGE 'abc'::integer PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 RANGE ''::integer PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 RANGE '2147483648'::integer PRECEDING) FROM t",
+   "sqlstate": "22003"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 RANGE 'abc'::bigint PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 RANGE ''::bigint PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 RANGE '9223372036854775808'::bigint PRECEDING) FROM t",
+   "sqlstate": "22003"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 RANGE 'abc'::double precision PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 RANGE ''::double precision PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 RANGE '1e400x'::double precision PRECEDING) FROM t",
+   "sqlstate": "22003"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 RANGE 'abc'::numeric PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 RANGE ''::numeric PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 RANGE '1e1073741824x'::numeric PRECEDING) FROM t",
+   "sqlstate": "22003"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 RANGE 'abc'::boolean PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 RANGE ''::boolean PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 RANGE 'abc'::numeric::double precision PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 RANGE ''::numeric::double precision PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 RANGE 'abc'::double precision::numeric PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 RANGE ''::double precision::numeric PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 RANGE 'abc'::integer::bigint PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 RANGE ''::integer::bigint PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 RANGE 'abc'::numeric(5, 2) PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 RANGE ''::numeric(5, 2) PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 ROWS 'abc'::integer PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 ROWS ''::integer PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 ROWS '2147483648'::integer PRECEDING) FROM t",
+   "sqlstate": "22003"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 ROWS 'abc'::bigint PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 ROWS ''::bigint PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 ROWS '9223372036854775808'::bigint PRECEDING) FROM t",
+   "sqlstate": "22003"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 ROWS 'abc'::double precision PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 ROWS ''::double precision PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 ROWS '1e400x'::double precision PRECEDING) FROM t",
+   "sqlstate": "22003"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 ROWS 'abc'::numeric PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 ROWS ''::numeric PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 ROWS '1e1073741824x'::numeric PRECEDING) FROM t",
+   "sqlstate": "22003"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 ROWS 'abc'::boolean PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 ROWS ''::boolean PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 ROWS 'abc'::numeric::double precision PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 ROWS ''::numeric::double precision PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 ROWS 'abc'::double precision::numeric PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 ROWS ''::double precision::numeric PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 ROWS 'abc'::integer::bigint PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 ROWS ''::integer::bigint PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 ROWS 'abc'::numeric(5, 2) PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY i4 ROWS ''::numeric(5, 2) PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 RANGE 'abc'::integer PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 RANGE ''::integer PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 RANGE '2147483648'::integer PRECEDING) FROM t",
+   "sqlstate": "22003"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 RANGE 'abc'::bigint PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 RANGE ''::bigint PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 RANGE '9223372036854775808'::bigint PRECEDING) FROM t",
+   "sqlstate": "22003"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 RANGE 'abc'::double precision PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 RANGE ''::double precision PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 RANGE '1e400x'::double precision PRECEDING) FROM t",
+   "sqlstate": "22003"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 RANGE 'abc'::numeric PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 RANGE ''::numeric PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 RANGE '1e1073741824x'::numeric PRECEDING) FROM t",
+   "sqlstate": "22003"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 RANGE 'abc'::boolean PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 RANGE ''::boolean PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 RANGE 'abc'::numeric::double precision PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 RANGE ''::numeric::double precision PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 RANGE 'abc'::double precision::numeric PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 RANGE ''::double precision::numeric PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 RANGE 'abc'::integer::bigint PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 RANGE ''::integer::bigint PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 RANGE 'abc'::numeric(5, 2) PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 RANGE ''::numeric(5, 2) PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 ROWS 'abc'::integer PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 ROWS ''::integer PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 ROWS '2147483648'::integer PRECEDING) FROM t",
+   "sqlstate": "22003"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 ROWS 'abc'::bigint PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 ROWS ''::bigint PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 ROWS '9223372036854775808'::bigint PRECEDING) FROM t",
+   "sqlstate": "22003"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 ROWS 'abc'::double precision PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 ROWS ''::double precision PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 ROWS '1e400x'::double precision PRECEDING) FROM t",
+   "sqlstate": "22003"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 ROWS 'abc'::numeric PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 ROWS ''::numeric PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 ROWS '1e1073741824x'::numeric PRECEDING) FROM t",
+   "sqlstate": "22003"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 ROWS 'abc'::boolean PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 ROWS ''::boolean PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 ROWS 'abc'::numeric::double precision PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 ROWS ''::numeric::double precision PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 ROWS 'abc'::double precision::numeric PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 ROWS ''::double precision::numeric PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 ROWS 'abc'::integer::bigint PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 ROWS ''::integer::bigint PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 ROWS 'abc'::numeric(5, 2) PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY f8 ROWS ''::numeric(5, 2) PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n RANGE 'abc'::integer PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n RANGE ''::integer PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n RANGE '2147483648'::integer PRECEDING) FROM t",
+   "sqlstate": "22003"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n RANGE 'abc'::bigint PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n RANGE ''::bigint PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n RANGE '9223372036854775808'::bigint PRECEDING) FROM t",
+   "sqlstate": "22003"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n RANGE 'abc'::double precision PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n RANGE ''::double precision PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n RANGE '1e400x'::double precision PRECEDING) FROM t",
+   "sqlstate": "22003"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n RANGE 'abc'::numeric PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n RANGE ''::numeric PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n RANGE '1e1073741824x'::numeric PRECEDING) FROM t",
+   "sqlstate": "22003"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n RANGE 'abc'::boolean PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n RANGE ''::boolean PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n RANGE 'abc'::numeric::double precision PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n RANGE ''::numeric::double precision PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n RANGE 'abc'::double precision::numeric PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n RANGE ''::double precision::numeric PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n RANGE 'abc'::integer::bigint PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n RANGE ''::integer::bigint PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n RANGE 'abc'::numeric(5, 2) PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n RANGE ''::numeric(5, 2) PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n ROWS 'abc'::integer PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n ROWS ''::integer PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n ROWS '2147483648'::integer PRECEDING) FROM t",
+   "sqlstate": "22003"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n ROWS 'abc'::bigint PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n ROWS ''::bigint PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n ROWS '9223372036854775808'::bigint PRECEDING) FROM t",
+   "sqlstate": "22003"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n ROWS 'abc'::double precision PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n ROWS ''::double precision PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n ROWS '1e400x'::double precision PRECEDING) FROM t",
+   "sqlstate": "22003"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n ROWS 'abc'::numeric PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n ROWS ''::numeric PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n ROWS '1e1073741824x'::numeric PRECEDING) FROM t",
+   "sqlstate": "22003"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n ROWS 'abc'::boolean PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n ROWS ''::boolean PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n ROWS 'abc'::numeric::double precision PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n ROWS ''::numeric::double precision PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n ROWS 'abc'::double precision::numeric PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n ROWS ''::double precision::numeric PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n ROWS 'abc'::integer::bigint PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n ROWS ''::integer::bigint PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n ROWS 'abc'::numeric(5, 2) PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT count(*) OVER (ORDER BY n ROWS ''::numeric(5, 2) PRECEDING) FROM t",
+   "sqlstate": "22P02"
+  }
+ ],
+ "precedence": [
+  {
+   "sql": "SELECT lag(i4, 1, b) OVER (ORDER BY i4) FROM t",
+   "sqlstate": "42883"
+  },
+  {
+   "sql": "SELECT GREATEST(i4, b) FROM t",
+   "sqlstate": "42804"
+  },
+  {
+   "sql": "SELECT COALESCE(i4, b) FROM t",
+   "sqlstate": "42804"
+  },
+  {
+   "sql": "SELECT COALESCE(i4, b, 'abc') FROM t",
+   "sqlstate": "42804"
+  },
+  {
+   "sql": "SELECT GREATEST(i4, 'abc') FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT COALESCE(i4, 'abc', b) FROM t",
+   "sqlstate": "42804"
+  },
+  {
+   "sql": "SELECT GREATEST(i4, 'abc', b) FROM t",
+   "sqlstate": "42804"
+  },
+  {
+   "sql": "SELECT LEAST('abc', i4, b) FROM t",
+   "sqlstate": "42804"
+  },
+  {
+   "sql": "SELECT CASE WHEN b THEN i4 WHEN b THEN 'abc' ELSE b END FROM t",
+   "sqlstate": "42804"
+  },
+  {
+   "sql": "SELECT ARRAY[i4, 'abc', b] FROM t",
+   "sqlstate": "42804"
+  },
+  {
+   "sql": "SELECT NULLIF(i4, 'abc') FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT * FROM (VALUES (1::integer), ('abc'), (true)) AS v(x)",
+   "sqlstate": "42804"
+  },
+  {
+   "sql": "SELECT * FROM (VALUES (1::integer, true), ('abc', 1::integer)) AS v(x, y)",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT i4 FROM t UNION SELECT b FROM t UNION SELECT 'abc'",
+   "sqlstate": "42804"
+  },
+  {
+   "sql": "SELECT i4 FROM t UNION SELECT 'abc' UNION SELECT b FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT i4 FROM t INTERSECT (SELECT 'abc' EXCEPT SELECT b FROM t)",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT COALESCE(f8, 'abc', b) FROM t",
+   "sqlstate": "42804"
+  },
+  {
+   "sql": "SELECT GREATEST(f8, 'abc', b) FROM t",
+   "sqlstate": "42804"
+  },
+  {
+   "sql": "SELECT LEAST('abc', f8, b) FROM t",
+   "sqlstate": "42804"
+  },
+  {
+   "sql": "SELECT CASE WHEN b THEN f8 WHEN b THEN 'abc' ELSE b END FROM t",
+   "sqlstate": "42804"
+  },
+  {
+   "sql": "SELECT ARRAY[f8, 'abc', b] FROM t",
+   "sqlstate": "42804"
+  },
+  {
+   "sql": "SELECT NULLIF(f8, 'abc') FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT * FROM (VALUES (1::double precision), ('abc'), (true)) AS v(x)",
+   "sqlstate": "42804"
+  },
+  {
+   "sql": "SELECT * FROM (VALUES (1::double precision, true), ('abc', 1::double precision)) AS v(x, y)",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT f8 FROM t UNION SELECT b FROM t UNION SELECT 'abc'",
+   "sqlstate": "42804"
+  },
+  {
+   "sql": "SELECT f8 FROM t UNION SELECT 'abc' UNION SELECT b FROM t",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT f8 FROM t INTERSECT (SELECT 'abc' EXCEPT SELECT b FROM t)",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT COALESCE(i4, '2147483648', b) FROM t",
+   "sqlstate": "42804"
+  },
+  {
+   "sql": "SELECT GREATEST(i4, '2147483648', b) FROM t",
+   "sqlstate": "42804"
+  },
+  {
+   "sql": "SELECT LEAST('2147483648', i4, b) FROM t",
+   "sqlstate": "42804"
+  },
+  {
+   "sql": "SELECT CASE WHEN b THEN i4 WHEN b THEN '2147483648' ELSE b END FROM t",
+   "sqlstate": "42804"
+  },
+  {
+   "sql": "SELECT ARRAY[i4, '2147483648', b] FROM t",
+   "sqlstate": "42804"
+  },
+  {
+   "sql": "SELECT NULLIF(i4, '2147483648') FROM t",
+   "sqlstate": "22003"
+  },
+  {
+   "sql": "SELECT * FROM (VALUES (1::integer), ('2147483648'), (true)) AS v(x)",
+   "sqlstate": "42804"
+  },
+  {
+   "sql": "SELECT * FROM (VALUES (1::integer, true), ('2147483648', 1::integer)) AS v(x, y)",
+   "sqlstate": "22003"
+  },
+  {
+   "sql": "SELECT i4 FROM t UNION SELECT b FROM t UNION SELECT '2147483648'",
+   "sqlstate": "42804"
+  },
+  {
+   "sql": "SELECT i4 FROM t UNION SELECT '2147483648' UNION SELECT b FROM t",
+   "sqlstate": "22003"
+  },
+  {
+   "sql": "SELECT i4 FROM t INTERSECT (SELECT '2147483648' EXCEPT SELECT b FROM t)",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT COALESCE(i8, '9223372036854775808', b) FROM t",
+   "sqlstate": "42804"
+  },
+  {
+   "sql": "SELECT GREATEST(i8, '9223372036854775808', b) FROM t",
+   "sqlstate": "42804"
+  },
+  {
+   "sql": "SELECT LEAST('9223372036854775808', i8, b) FROM t",
+   "sqlstate": "42804"
+  },
+  {
+   "sql": "SELECT CASE WHEN b THEN i8 WHEN b THEN '9223372036854775808' ELSE b END FROM t",
+   "sqlstate": "42804"
+  },
+  {
+   "sql": "SELECT ARRAY[i8, '9223372036854775808', b] FROM t",
+   "sqlstate": "42804"
+  },
+  {
+   "sql": "SELECT NULLIF(i8, '9223372036854775808') FROM t",
+   "sqlstate": "22003"
+  },
+  {
+   "sql": "SELECT * FROM (VALUES (1::bigint), ('9223372036854775808'), (true)) AS v(x)",
+   "sqlstate": "42804"
+  },
+  {
+   "sql": "SELECT * FROM (VALUES (1::bigint, true), ('9223372036854775808', 1::bigint)) AS v(x, y)",
+   "sqlstate": "22003"
+  },
+  {
+   "sql": "SELECT i8 FROM t UNION SELECT b FROM t UNION SELECT '9223372036854775808'",
+   "sqlstate": "42804"
+  },
+  {
+   "sql": "SELECT i8 FROM t UNION SELECT '9223372036854775808' UNION SELECT b FROM t",
+   "sqlstate": "22003"
+  },
+  {
+   "sql": "SELECT i8 FROM t INTERSECT (SELECT '9223372036854775808' EXCEPT SELECT b FROM t)",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT COALESCE(f8, '1e400x', b) FROM t",
+   "sqlstate": "42804"
+  },
+  {
+   "sql": "SELECT GREATEST(f8, '1e400x', b) FROM t",
+   "sqlstate": "42804"
+  },
+  {
+   "sql": "SELECT LEAST('1e400x', f8, b) FROM t",
+   "sqlstate": "42804"
+  },
+  {
+   "sql": "SELECT CASE WHEN b THEN f8 WHEN b THEN '1e400x' ELSE b END FROM t",
+   "sqlstate": "42804"
+  },
+  {
+   "sql": "SELECT ARRAY[f8, '1e400x', b] FROM t",
+   "sqlstate": "42804"
+  },
+  {
+   "sql": "SELECT NULLIF(f8, '1e400x') FROM t",
+   "sqlstate": "22003"
+  },
+  {
+   "sql": "SELECT * FROM (VALUES (1::double precision), ('1e400x'), (true)) AS v(x)",
+   "sqlstate": "42804"
+  },
+  {
+   "sql": "SELECT * FROM (VALUES (1::double precision, true), ('1e400x', 1::double precision)) AS v(x, y)",
+   "sqlstate": "22003"
+  },
+  {
+   "sql": "SELECT f8 FROM t UNION SELECT b FROM t UNION SELECT '1e400x'",
+   "sqlstate": "42804"
+  },
+  {
+   "sql": "SELECT f8 FROM t UNION SELECT '1e400x' UNION SELECT b FROM t",
+   "sqlstate": "22003"
+  },
+  {
+   "sql": "SELECT f8 FROM t INTERSECT (SELECT '1e400x' EXCEPT SELECT b FROM t)",
+   "sqlstate": "22P02"
+  },
+  {
+   "sql": "SELECT COALESCE(n, '1e1073741824x', b) FROM t",
+   "sqlstate": "42804"
+  },
+  {
+   "sql": "SELECT GREATEST(n, '1e1073741824x', b) FROM t",
+   "sqlstate": "42804"
+  },
+  {
+   "sql": "SELECT LEAST('1e1073741824x', n, b) FROM t",
+   "sqlstate": "42804"
+  },
+  {
+   "sql": "SELECT CASE WHEN b THEN n WHEN b THEN '1e1073741824x' ELSE b END FROM t",
+   "sqlstate": "42804"
+  },
+  {
+   "sql": "SELECT ARRAY[n, '1e1073741824x', b] FROM t",
+   "sqlstate": "42804"
+  },
+  {
+   "sql": "SELECT NULLIF(n, '1e1073741824x') FROM t",
+   "sqlstate": "22003"
+  },
+  {
+   "sql": "SELECT * FROM (VALUES (1::numeric), ('1e1073741824x'), (true)) AS v(x)",
+   "sqlstate": "42804"
+  },
+  {
+   "sql": "SELECT * FROM (VALUES (1::numeric, true), ('1e1073741824x', 1::numeric)) AS v(x, y)",
+   "sqlstate": "22003"
+  },
+  {
+   "sql": "SELECT n FROM t UNION SELECT b FROM t UNION SELECT '1e1073741824x'",
+   "sqlstate": "42804"
+  },
+  {
+   "sql": "SELECT n FROM t UNION SELECT '1e1073741824x' UNION SELECT b FROM t",
+   "sqlstate": "22003"
+  },
+  {
+   "sql": "SELECT n FROM t INTERSECT (SELECT '1e1073741824x' EXCEPT SELECT b FROM t)",
+   "sqlstate": "22P02"
+  }
+ ]
+}

@@ -1,0 +1,456 @@
+{
+  "shapes": [
+    {
+      "name": "rotated-native-multiline",
+      "atoms": [
+        [
+          [
+            1.852,
+            10.529
+          ],
+          [
+            1.852,
+            10.529
+          ],
+          [
+            1.852,
+            10.673
+          ],
+          [
+            1.706,
+            10.673
+          ]
+        ],
+        [
+          [
+            1.852,
+            10.529
+          ],
+          [
+            1.852,
+            10.529
+          ],
+          [
+            1.998,
+            10.383
+          ],
+          [
+            1.998,
+            10.529
+          ]
+        ]
+      ],
+      "model": "north",
+      "latitudes": [
+        10.529,
+        10.673
+      ]
+    },
+    {
+      "name": "authored-equator-interior",
+      "atoms": [
+        [
+          [
+            0.0,
+            0.002
+          ],
+          [
+            0.0,
+            0.002
+          ],
+          [
+            -0.003,
+            0.0
+          ],
+          [
+            0.003,
+            0.0
+          ]
+        ]
+      ],
+      "model": "meridian",
+      "latitudes": [
+        0.0,
+        0.002
+      ]
+    },
+    {
+      "name": "authored-separated-arcs",
+      "atoms": [
+        [
+          [
+            0.0,
+            10.0
+          ],
+          [
+            0.0,
+            10.01
+          ],
+          [
+            0.0,
+            10.02
+          ],
+          [
+            0.0,
+            10.03
+          ]
+        ]
+      ],
+      "model": "meridian",
+      "latitudes": [
+        10.01,
+        10.02
+      ]
+    },
+    {
+      "name": "authored-positive-tiny",
+      "atoms": [
+        [
+          [
+            0.0,
+            2.842170943040401e-14
+          ],
+          [
+            0.0,
+            2.842170943040401e-14
+          ],
+          [
+            -0.001,
+            0.0
+          ],
+          [
+            0.001,
+            0.0
+          ]
+        ]
+      ],
+      "model": "meridian",
+      "latitudes": [
+        0.0,
+        2.842170943040401e-14
+      ]
+    },
+    {
+      "name": "authored-crossing",
+      "atoms": [
+        [
+          [
+            -0.01,
+            0.0
+          ],
+          [
+            0.02,
+            0.0
+          ],
+          [
+            0.0,
+            -0.03
+          ],
+          [
+            0.0,
+            0.04
+          ]
+        ]
+      ],
+      "model": "zero",
+      "latitudes": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "authored-long-collinear-equator",
+      "atoms": [
+        [
+          [
+            -0.09,
+            0.0
+          ],
+          [
+            -0.09,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            31.5,
+            0.0
+          ]
+        ]
+      ],
+      "model": "equator",
+      "longitudes": [
+        -0.09,
+        0.0
+      ]
+    },
+    {
+      "name": "authored-ellipsoid-interior",
+      "atoms": [
+        [
+          [
+            12.25,
+            38.75
+          ],
+          [
+            12.25,
+            38.75
+          ],
+          [
+            -3.5,
+            28.25
+          ],
+          [
+            40.125,
+            47.75
+          ]
+        ]
+      ],
+      "model": "numerical",
+      "numerical": {
+        "minimum": 17260.780142256506,
+        "fraction": 0.4319813671960227,
+        "spherical_fraction": 0.4319964427934539,
+        "spherical_witness_distance": 17260.90308841026
+      }
+    }
+  ],
+  "cases": [
+    {
+      "name": "rotated-native-multiline-below",
+      "shape": "rotated-native-multiline",
+      "radius": 15928.108574301177,
+      "truth": false,
+      "fine": "outside",
+      "require_refine": false,
+      "topology": "disjoint"
+    },
+    {
+      "name": "rotated-native-multiline-above",
+      "shape": "rotated-native-multiline",
+      "radius": 15928.108774301178,
+      "truth": true,
+      "fine": "within",
+      "require_refine": false,
+      "topology": "disjoint"
+    },
+    {
+      "name": "rotated-native-multiline-adjacent-below",
+      "shape": "rotated-native-multiline",
+      "radius": 15928.108674301175,
+      "truth": false,
+      "fine": "outside",
+      "require_refine": false,
+      "topology": "disjoint"
+    },
+    {
+      "name": "rotated-native-multiline-adjacent-floor",
+      "shape": "rotated-native-multiline",
+      "radius": 15928.108674301177,
+      "truth": false,
+      "fine": "refine",
+      "require_refine": true,
+      "topology": "disjoint"
+    },
+    {
+      "name": "rotated-native-multiline-adjacent-ceiling",
+      "shape": "rotated-native-multiline",
+      "radius": 15928.108674301178,
+      "truth": true,
+      "fine": "within",
+      "require_refine": false,
+      "topology": "disjoint"
+    },
+    {
+      "name": "rotated-native-multiline-native",
+      "shape": "rotated-native-multiline",
+      "radius": 15950.0,
+      "truth": true,
+      "fine": "within",
+      "require_refine": false,
+      "topology": "disjoint"
+    },
+    {
+      "name": "authored-equator-interior-below",
+      "shape": "authored-equator-interior",
+      "radius": 221.14845164409064,
+      "truth": false,
+      "fine": "outside",
+      "require_refine": false,
+      "topology": "disjoint"
+    },
+    {
+      "name": "authored-equator-interior-above",
+      "shape": "authored-equator-interior",
+      "radius": 221.14865164409068,
+      "truth": true,
+      "fine": "within",
+      "require_refine": false,
+      "topology": "disjoint"
+    },
+    {
+      "name": "authored-equator-interior-adjacent-below",
+      "shape": "authored-equator-interior",
+      "radius": 221.14855164409062,
+      "truth": false,
+      "fine": "outside",
+      "require_refine": false,
+      "topology": "disjoint"
+    },
+    {
+      "name": "authored-equator-interior-adjacent-floor",
+      "shape": "authored-equator-interior",
+      "radius": 221.14855164409065,
+      "truth": false,
+      "fine": "refine",
+      "require_refine": true,
+      "topology": "disjoint"
+    },
+    {
+      "name": "authored-equator-interior-adjacent-ceiling",
+      "shape": "authored-equator-interior",
+      "radius": 221.14855164409067,
+      "truth": true,
+      "fine": "within",
+      "require_refine": false,
+      "topology": "disjoint"
+    },
+    {
+      "name": "authored-separated-arcs-below",
+      "shape": "authored-separated-arcs",
+      "radius": 1106.0785464411622,
+      "truth": false,
+      "fine": "outside",
+      "require_refine": false,
+      "topology": "disjoint"
+    },
+    {
+      "name": "authored-separated-arcs-above",
+      "shape": "authored-separated-arcs",
+      "radius": 1106.0787464411624,
+      "truth": true,
+      "fine": "within",
+      "require_refine": false,
+      "topology": "disjoint"
+    },
+    {
+      "name": "authored-separated-arcs-adjacent-below",
+      "shape": "authored-separated-arcs",
+      "radius": 1106.078646441162,
+      "truth": false,
+      "fine": "outside",
+      "require_refine": false,
+      "topology": "disjoint"
+    },
+    {
+      "name": "authored-separated-arcs-adjacent-floor",
+      "shape": "authored-separated-arcs",
+      "radius": 1106.0786464411622,
+      "truth": false,
+      "fine": "refine",
+      "require_refine": true,
+      "topology": "disjoint"
+    },
+    {
+      "name": "authored-separated-arcs-adjacent-ceiling",
+      "shape": "authored-separated-arcs",
+      "radius": 1106.0786464411624,
+      "truth": true,
+      "fine": "within",
+      "require_refine": false,
+      "topology": "disjoint"
+    },
+    {
+      "name": "authored-positive-tiny-zero-radius",
+      "shape": "authored-positive-tiny",
+      "radius": 0.0,
+      "truth": false,
+      "fine": "outside",
+      "require_refine": false,
+      "topology": "disjoint"
+    },
+    {
+      "name": "authored-positive-tiny-adjacent-below",
+      "shape": "authored-positive-tiny",
+      "radius": 3.142709937878702e-09,
+      "truth": false,
+      "fine": "outside",
+      "require_refine": false,
+      "topology": "disjoint"
+    },
+    {
+      "name": "authored-positive-tiny-adjacent-floor",
+      "shape": "authored-positive-tiny",
+      "radius": 3.1427099378787023e-09,
+      "truth": false,
+      "fine": "refine",
+      "require_refine": true,
+      "topology": "disjoint"
+    },
+    {
+      "name": "authored-positive-tiny-adjacent-ceiling",
+      "shape": "authored-positive-tiny",
+      "radius": 3.1427099378787027e-09,
+      "truth": true,
+      "fine": "within",
+      "require_refine": false,
+      "topology": "disjoint"
+    },
+    {
+      "name": "authored-crossing-zero",
+      "shape": "authored-crossing",
+      "radius": 0.0,
+      "truth": true,
+      "fine": "within",
+      "require_refine": false,
+      "topology": "intersects"
+    },
+    {
+      "name": "authored-long-collinear-equator-below",
+      "shape": "authored-long-collinear-equator",
+      "radius": 5000.0,
+      "truth": false,
+      "fine": "outside",
+      "require_refine": false,
+      "topology": "disjoint"
+    },
+    {
+      "name": "authored-long-collinear-equator-above",
+      "shape": "authored-long-collinear-equator",
+      "radius": 12000.0,
+      "truth": true,
+      "fine": "within",
+      "require_refine": false,
+      "topology": "disjoint"
+    },
+    {
+      "name": "authored-ellipsoid-interior-below",
+      "shape": "authored-ellipsoid-interior",
+      "radius": 17259.780142256506,
+      "truth": false,
+      "fine": "outside",
+      "require_refine": false,
+      "topology": "disjoint"
+    },
+    {
+      "name": "authored-ellipsoid-interior-above",
+      "shape": "authored-ellipsoid-interior",
+      "radius": 17261.780142256506,
+      "truth": true,
+      "fine": "within",
+      "require_refine": false,
+      "topology": "disjoint"
+    },
+    {
+      "name": "authored-ellipsoid-interior-near-above",
+      "shape": "authored-ellipsoid-interior",
+      "radius": 17260.800142256507,
+      "truth": true,
+      "fine": "refine",
+      "require_refine": true,
+      "topology": "disjoint"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+SELECT id, NTILE(0) OVER (ORDER BY id) FROM wt

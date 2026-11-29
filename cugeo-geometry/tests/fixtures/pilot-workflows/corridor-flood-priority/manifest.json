@@ -1,0 +1,157 @@
+{
+ "capture_sha256": "2fe123b13c98ca5e732e17956a9ba2f4379a2ee57d784e9a6364dbf31e5e8b0d",
+ "cases": [
+  {
+   "declared_empty": false,
+   "flood_zones": "flood_zones.parquet",
+   "name": "default",
+   "network": "network.parquet",
+   "rows": {
+    "admin_area": 1,
+    "admin_corridor": 1,
+    "clipped_corridor": 1,
+    "complete": 6,
+    "corridor": 1,
+    "near_priority_poles": 3,
+    "network_buffers": 3,
+    "priority": 6,
+    "priority_buffers": 6,
+    "vegetation_in_corridor": 4,
+    "wrong_line_priority": 9,
+    "wrong_pole_join": 11,
+    "wrong_unclipped_vegetation": 5
+   }
+  },
+  {
+   "declared_empty": true,
+   "flood_zones": "flood_zones.parquet",
+   "name": "clip_touch",
+   "network": "network_touch.parquet",
+   "rows": {
+    "admin_area": 1,
+    "admin_corridor": 0,
+    "clipped_corridor": 1,
+    "complete": 0,
+    "corridor": 1,
+    "near_priority_poles": 0,
+    "network_buffers": 4,
+    "priority": 0,
+    "priority_buffers": 0,
+    "vegetation_in_corridor": 0,
+    "wrong_unclipped_vegetation": 5,
+    "wrong_unfiltered_clip": 1
+   }
+  },
+  {
+   "declared_empty": true,
+   "flood_zones": "flood_zones_edge.parquet",
+   "name": "edge_flood",
+   "network": "network.parquet",
+   "rows": {
+    "admin_area": 1,
+    "admin_corridor": 1,
+    "clipped_corridor": 1,
+    "complete": 0,
+    "corridor": 1,
+    "near_priority_poles": 0,
+    "network_buffers": 3,
+    "priority": 0,
+    "priority_buffers": 0,
+    "vegetation_in_corridor": 4,
+    "wrong_line_priority": 2,
+    "wrong_unclipped_vegetation": 5
+   }
+  }
+ ],
+ "comparison": {
+  "controls": "each stored control's row bag, geometry by WKB bytes, differs from the answer it controls",
+  "rows": "unordered full typed row multiset, exact Int64/Int32 scalars and WKB"
+ },
+ "donor": {
+  "revision": "df04ce715479c9480714db70a4c06245020653f2",
+  "sha256": {
+   "_data.py": "e97e459dbd26fd7b2194629712ea17eaa84413cf9fb1f5875e106e7e48546897",
+   "corridor_flood_priority.py": "080565df90ef0d5da0e58ada111abba2dbc810313a9f57d7fa580cbb686ff05f"
+  }
+ },
+ "generator": "not in the repository: tools/corridor_flood_priority_file_fixture.py; removed with the live PostGIS reference",
+ "input_sha256": {
+  "tests/fixtures/pilot-workflow-inputs/admin_boundary.parquet": "352deaf57f937925fb55a391ab41e01349e61a85770c6bbec2b9b158a3e659c8",
+  "tests/fixtures/pilot-workflow-inputs/inputs.json": "2c060ab168c981bd4fd525032d93ad885ee34904246dcc986a8aaa5f48c58313",
+  "tests/fixtures/pilot-workflow-inputs/network.parquet": "94bf8d53fd7e8c75af25321fe85545fd738ce54f4f076bac67168f1511c5a4eb"
+ },
+ "parameters": {
+  "network_radius": 18.0,
+  "priority_radius": 12.0,
+  "segments_per_quadrant": 8,
+  "srid": 0,
+  "units": "coordinate units"
+ },
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\" TOPOLOGY",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "rows_sha256": "9fd3083145a09f8875bbc3461429a01838748bfa2638d650b61017b2370a6728",
+ "sha256": {
+  "clip_touch-admin_area.parquet": "0f6eeccd7bf50d7dcb65c4542693e1c5dc374ff63d36c3d9e44956407073d127",
+  "clip_touch-admin_corridor.parquet": "ebbad326e293c601b15420461f560d3c83f63e9c0f0f62027f434970570a43c3",
+  "clip_touch-clipped_corridor.parquet": "ba8a04af3e8db4f79b5e8c72ea7fad71d057d8bd1a6420368dcb143c5cf3da2d",
+  "clip_touch-complete.parquet": "85362f886251006a7217c7f3b1a88345bcf031b67c34355c426598cff60e0e10",
+  "clip_touch-corridor.parquet": "22d18883b910c78f04819633d40eba1a63db6576fa395a1a2ddc8f8deb2ec696",
+  "clip_touch-near_priority_poles.parquet": "3be8657c64e14fb4ca87b32cc43c5f382ae03bebf2837a2ed9744d680d0a5dc1",
+  "clip_touch-network_buffers.parquet": "0f1ad6a39dc19143da66d47270256996266614c1a818aae425f083c8ff9594a4",
+  "clip_touch-priority.parquet": "85362f886251006a7217c7f3b1a88345bcf031b67c34355c426598cff60e0e10",
+  "clip_touch-priority_buffers.parquet": "85362f886251006a7217c7f3b1a88345bcf031b67c34355c426598cff60e0e10",
+  "clip_touch-vegetation_in_corridor.parquet": "b45005340623a2a28c1d82a138296d0dfefb783428d125cda374c2c440b3fbe1",
+  "clip_touch-wrong_unclipped_vegetation.parquet": "6cc8310f5e3ac46bfea83edd153aa08a67b05260c1f060691724588339b51b02",
+  "clip_touch-wrong_unfiltered_clip.parquet": "ba8a04af3e8db4f79b5e8c72ea7fad71d057d8bd1a6420368dcb143c5cf3da2d",
+  "complete.sql": "9bbe74daf42478c684d1c1ed377275bebd2068897235ae4df16c01376cdfc8e0",
+  "controls.sql": "0426299b2b1cfbb318d8cc21b013553e0e492e43d5dfd4d6a32f1c74e164ac73",
+  "default-admin_area.parquet": "0f6eeccd7bf50d7dcb65c4542693e1c5dc374ff63d36c3d9e44956407073d127",
+  "default-admin_corridor.parquet": "47ddea6e2bb1ae6aafd4a28fdcb7f777f5f49c2b4fad863b3e1aaf4819e74751",
+  "default-clipped_corridor.parquet": "f4f1fd5069997cc2035de252854e73809928f46bcdda423dde4028055d0db688",
+  "default-complete.parquet": "1c3c6b460a1e7b2428343c65029e7631feca0c3f68fe7b0f04eee87871b8bcad",
+  "default-corridor.parquet": "e928d2d08579e5b8ad10ae2587cc963dba0e607cddf53ef937dd547b5ad10718",
+  "default-near_priority_poles.parquet": "0eb557c75328ce198f24edc5b2e5ae3a7feeae8e64ea024247d1a44b0bc7d650",
+  "default-network_buffers.parquet": "fd5a1cb3f624c975aaf1846f4f0624e21d2e244c58ea50edcbd933b92bb26b9f",
+  "default-priority.parquet": "1c3c6b460a1e7b2428343c65029e7631feca0c3f68fe7b0f04eee87871b8bcad",
+  "default-priority_buffers.parquet": "cf9ccb7045e6ec48e5e30abee00e9677e1b1c902d7c5d9d36abd62d0c22ca2bc",
+  "default-vegetation_in_corridor.parquet": "2ab6c1bd2a2cfe60a4c538d5e57e8fc713e182f11e54b19440579be3e4e97c03",
+  "default-wrong_line_priority.parquet": "4268e081833a79dd2b7fb09d7a3c6f4ac681a7f2c66687aeedd0195e9af5cd2b",
+  "default-wrong_pole_join.parquet": "2e285001be284260117f32d3ce92c989137986f10f7acab942eb8c8a56ba4519",
+  "default-wrong_unclipped_vegetation.parquet": "6cc8310f5e3ac46bfea83edd153aa08a67b05260c1f060691724588339b51b02",
+  "edge_flood-admin_area.parquet": "0f6eeccd7bf50d7dcb65c4542693e1c5dc374ff63d36c3d9e44956407073d127",
+  "edge_flood-admin_corridor.parquet": "47ddea6e2bb1ae6aafd4a28fdcb7f777f5f49c2b4fad863b3e1aaf4819e74751",
+  "edge_flood-clipped_corridor.parquet": "f4f1fd5069997cc2035de252854e73809928f46bcdda423dde4028055d0db688",
+  "edge_flood-complete.parquet": "85362f886251006a7217c7f3b1a88345bcf031b67c34355c426598cff60e0e10",
+  "edge_flood-corridor.parquet": "e928d2d08579e5b8ad10ae2587cc963dba0e607cddf53ef937dd547b5ad10718",
+  "edge_flood-near_priority_poles.parquet": "3be8657c64e14fb4ca87b32cc43c5f382ae03bebf2837a2ed9744d680d0a5dc1",
+  "edge_flood-network_buffers.parquet": "fd5a1cb3f624c975aaf1846f4f0624e21d2e244c58ea50edcbd933b92bb26b9f",
+  "edge_flood-priority.parquet": "85362f886251006a7217c7f3b1a88345bcf031b67c34355c426598cff60e0e10",
+  "edge_flood-priority_buffers.parquet": "85362f886251006a7217c7f3b1a88345bcf031b67c34355c426598cff60e0e10",
+  "edge_flood-vegetation_in_corridor.parquet": "2ab6c1bd2a2cfe60a4c538d5e57e8fc713e182f11e54b19440579be3e4e97c03",
+  "edge_flood-wrong_line_priority.parquet": "bc929f31f9f1bcebcb7077279004f6a1dd6bc99ecceac338d1a121c2bb2fcacd",
+  "edge_flood-wrong_unclipped_vegetation.parquet": "6cc8310f5e3ac46bfea83edd153aa08a67b05260c1f060691724588339b51b02",
+  "flood_zones.parquet": "2045fa4386c943243821c83260e23c0b1c45eca7920a60ae1bb9f83bf21e0011",
+  "flood_zones_edge.parquet": "aceba3f141f485c6f22d368c12feef13bfad09ab90036340c735b470c564bebd",
+  "network_touch.parquet": "514ee405cd24e8852001ee3d689358367440f60aec39a7d367fee362740376a9",
+  "poles.parquet": "fc86e835307593e2da24e0302a565c2ebaf561d46bf4c873ded8a6d5e74d7c02",
+  "staged.sql": "596aae2396d10b3621ca834e46f711837226d788b990d3aee82c257be87190ce",
+  "vegetation.parquet": "c516dc3e8eb7ba0be6691b38dea1853f8505dd16144046ff322af385e9de622d"
+ },
+ "space": {
+  "axes": [
+   "x",
+   "y"
+  ],
+  "srid": 0,
+  "units": "coordinate units"
+ }
+}

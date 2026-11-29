@@ -1,0 +1,1385 @@
+{
+  "schema": 1,
+  "limit": 100,
+  "count_threshold": 5,
+  "input_rows": {
+    "trip": 661,
+    "customer": 113
+  },
+  "counts": {
+    "joined_rows": 671,
+    "groups": 111,
+    "qualifying_groups": 110,
+    "qualifying_members": 666,
+    "nonqualifying_rows_elided": 5,
+    "final_rows": 100
+  },
+  "result_schema": {
+    "canonical": [
+      {
+        "name": "c_custkey",
+        "type": "int64",
+        "nullable": true
+      },
+      {
+        "name": "customer_name",
+        "type": "text",
+        "nullable": false
+      },
+      {
+        "name": "pickup_month",
+        "type": "timestamp[us]",
+        "nullable": true
+      },
+      {
+        "name": "monthly_travel_hull_area",
+        "type": "float64",
+        "nullable": true
+      },
+      {
+        "name": "dropoff_count",
+        "type": "int64",
+        "nullable": false
+      }
+    ],
+    "renamed": [
+      {
+        "name": "geographic_spread",
+        "type": "float64",
+        "nullable": true
+      },
+      {
+        "name": "ride_total",
+        "type": "int64",
+        "nullable": false
+      },
+      {
+        "name": "account_label",
+        "type": "text",
+        "nullable": true
+      },
+      {
+        "name": "month_bucket",
+        "type": "timestamp[us]",
+        "nullable": true
+      },
+      {
+        "name": "account_id",
+        "type": "int64",
+        "nullable": true
+      }
+    ]
+  },
+  "rows": [
+    {
+      "c_custkey": 1,
+      "customer_name": "all-null",
+      "pickup_month": {
+        "text": "2026-01-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1767225600000000
+      },
+      "monthly_travel_hull_area": null,
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1089,
+      "customer_name": "bulk-089",
+      "pickup_month": {
+        "text": "2026-03-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1772323200000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "189.0",
+        "ieee754_bits": "4067a00000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1088,
+      "customer_name": "bulk-088",
+      "pickup_month": {
+        "text": "2026-02-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1769904000000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "188.0",
+        "ieee754_bits": "4067800000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1087,
+      "customer_name": "bulk-087",
+      "pickup_month": {
+        "text": "2026-01-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1767225600000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "187.0",
+        "ieee754_bits": "4067600000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1086,
+      "customer_name": "bulk-086",
+      "pickup_month": {
+        "text": "2026-03-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1772323200000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "186.0",
+        "ieee754_bits": "4067400000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1085,
+      "customer_name": "bulk-085",
+      "pickup_month": {
+        "text": "2026-02-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1769904000000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "185.0",
+        "ieee754_bits": "4067200000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1084,
+      "customer_name": "bulk-084",
+      "pickup_month": {
+        "text": "2026-01-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1767225600000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "184.0",
+        "ieee754_bits": "4067000000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1083,
+      "customer_name": "bulk-083",
+      "pickup_month": {
+        "text": "2026-03-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1772323200000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "183.0",
+        "ieee754_bits": "4066e00000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1082,
+      "customer_name": "bulk-082",
+      "pickup_month": {
+        "text": "2026-02-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1769904000000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "182.0",
+        "ieee754_bits": "4066c00000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1081,
+      "customer_name": "bulk-081",
+      "pickup_month": {
+        "text": "2026-01-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1767225600000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "181.0",
+        "ieee754_bits": "4066a00000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1080,
+      "customer_name": "bulk-080",
+      "pickup_month": {
+        "text": "2026-03-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1772323200000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "180.0",
+        "ieee754_bits": "4066800000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1079,
+      "customer_name": "bulk-079",
+      "pickup_month": {
+        "text": "2026-02-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1769904000000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "179.0",
+        "ieee754_bits": "4066600000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1078,
+      "customer_name": "bulk-078",
+      "pickup_month": {
+        "text": "2026-01-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1767225600000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "178.0",
+        "ieee754_bits": "4066400000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1077,
+      "customer_name": "bulk-077",
+      "pickup_month": {
+        "text": "2026-03-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1772323200000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "177.0",
+        "ieee754_bits": "4066200000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1076,
+      "customer_name": "bulk-076",
+      "pickup_month": {
+        "text": "2026-02-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1769904000000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "176.0",
+        "ieee754_bits": "4066000000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1075,
+      "customer_name": "bulk-075",
+      "pickup_month": {
+        "text": "2026-01-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1767225600000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "175.0",
+        "ieee754_bits": "4065e00000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1074,
+      "customer_name": "bulk-074",
+      "pickup_month": {
+        "text": "2026-03-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1772323200000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "174.0",
+        "ieee754_bits": "4065c00000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1073,
+      "customer_name": "bulk-073",
+      "pickup_month": {
+        "text": "2026-02-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1769904000000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "173.0",
+        "ieee754_bits": "4065a00000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1072,
+      "customer_name": "bulk-072",
+      "pickup_month": {
+        "text": "2026-01-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1767225600000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "172.0",
+        "ieee754_bits": "4065800000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1071,
+      "customer_name": "bulk-071",
+      "pickup_month": {
+        "text": "2026-03-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1772323200000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "171.0",
+        "ieee754_bits": "4065600000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1070,
+      "customer_name": "bulk-070",
+      "pickup_month": {
+        "text": "2026-02-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1769904000000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "170.0",
+        "ieee754_bits": "4065400000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1069,
+      "customer_name": "bulk-069",
+      "pickup_month": {
+        "text": "2026-01-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1767225600000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "169.0",
+        "ieee754_bits": "4065200000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1068,
+      "customer_name": "bulk-068",
+      "pickup_month": {
+        "text": "2026-03-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1772323200000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "168.0",
+        "ieee754_bits": "4065000000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1067,
+      "customer_name": "bulk-067",
+      "pickup_month": {
+        "text": "2026-02-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1769904000000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "167.0",
+        "ieee754_bits": "4064e00000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1066,
+      "customer_name": "bulk-066",
+      "pickup_month": {
+        "text": "2026-01-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1767225600000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "166.0",
+        "ieee754_bits": "4064c00000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1065,
+      "customer_name": "bulk-065",
+      "pickup_month": {
+        "text": "2026-03-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1772323200000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "165.0",
+        "ieee754_bits": "4064a00000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1064,
+      "customer_name": "bulk-064",
+      "pickup_month": {
+        "text": "2026-02-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1769904000000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "164.0",
+        "ieee754_bits": "4064800000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1063,
+      "customer_name": "bulk-063",
+      "pickup_month": {
+        "text": "2026-01-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1767225600000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "163.0",
+        "ieee754_bits": "4064600000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1062,
+      "customer_name": "bulk-062",
+      "pickup_month": {
+        "text": "2026-03-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1772323200000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "162.0",
+        "ieee754_bits": "4064400000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1061,
+      "customer_name": "bulk-061",
+      "pickup_month": {
+        "text": "2026-02-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1769904000000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "161.0",
+        "ieee754_bits": "4064200000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1060,
+      "customer_name": "bulk-060",
+      "pickup_month": {
+        "text": "2026-01-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1767225600000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "160.0",
+        "ieee754_bits": "4064000000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1059,
+      "customer_name": "bulk-059",
+      "pickup_month": {
+        "text": "2026-03-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1772323200000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "159.0",
+        "ieee754_bits": "4063e00000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1058,
+      "customer_name": "bulk-058",
+      "pickup_month": {
+        "text": "2026-02-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1769904000000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "158.0",
+        "ieee754_bits": "4063c00000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1057,
+      "customer_name": "bulk-057",
+      "pickup_month": {
+        "text": "2026-01-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1767225600000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "157.0",
+        "ieee754_bits": "4063a00000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1056,
+      "customer_name": "bulk-056",
+      "pickup_month": {
+        "text": "2026-03-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1772323200000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "156.0",
+        "ieee754_bits": "4063800000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1055,
+      "customer_name": "bulk-055",
+      "pickup_month": {
+        "text": "2026-02-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1769904000000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "155.0",
+        "ieee754_bits": "4063600000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1054,
+      "customer_name": "bulk-054",
+      "pickup_month": {
+        "text": "2026-01-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1767225600000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "154.0",
+        "ieee754_bits": "4063400000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1053,
+      "customer_name": "bulk-053",
+      "pickup_month": {
+        "text": "2026-03-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1772323200000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "153.0",
+        "ieee754_bits": "4063200000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1052,
+      "customer_name": "bulk-052",
+      "pickup_month": {
+        "text": "2026-02-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1769904000000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "152.0",
+        "ieee754_bits": "4063000000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1051,
+      "customer_name": "bulk-051",
+      "pickup_month": {
+        "text": "2026-01-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1767225600000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "151.0",
+        "ieee754_bits": "4062e00000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1050,
+      "customer_name": "bulk-050",
+      "pickup_month": {
+        "text": "2026-03-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1772323200000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "150.0",
+        "ieee754_bits": "4062c00000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1049,
+      "customer_name": "bulk-049",
+      "pickup_month": {
+        "text": "2026-02-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1769904000000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "149.0",
+        "ieee754_bits": "4062a00000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1048,
+      "customer_name": "bulk-048",
+      "pickup_month": {
+        "text": "2026-01-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1767225600000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "148.0",
+        "ieee754_bits": "4062800000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1047,
+      "customer_name": "bulk-047",
+      "pickup_month": {
+        "text": "2026-03-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1772323200000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "147.0",
+        "ieee754_bits": "4062600000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1046,
+      "customer_name": "bulk-046",
+      "pickup_month": {
+        "text": "2026-02-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1769904000000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "146.0",
+        "ieee754_bits": "4062400000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1045,
+      "customer_name": "bulk-045",
+      "pickup_month": {
+        "text": "2026-01-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1767225600000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "145.0",
+        "ieee754_bits": "4062200000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1044,
+      "customer_name": "bulk-044",
+      "pickup_month": {
+        "text": "2026-03-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1772323200000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "144.0",
+        "ieee754_bits": "4062000000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1043,
+      "customer_name": "bulk-043",
+      "pickup_month": {
+        "text": "2026-02-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1769904000000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "143.0",
+        "ieee754_bits": "4061e00000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1042,
+      "customer_name": "bulk-042",
+      "pickup_month": {
+        "text": "2026-01-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1767225600000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "142.0",
+        "ieee754_bits": "4061c00000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1041,
+      "customer_name": "bulk-041",
+      "pickup_month": {
+        "text": "2026-03-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1772323200000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "141.0",
+        "ieee754_bits": "4061a00000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1040,
+      "customer_name": "bulk-040",
+      "pickup_month": {
+        "text": "2026-02-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1769904000000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "140.0",
+        "ieee754_bits": "4061800000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1039,
+      "customer_name": "bulk-039",
+      "pickup_month": {
+        "text": "2026-01-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1767225600000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "139.0",
+        "ieee754_bits": "4061600000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1038,
+      "customer_name": "bulk-038",
+      "pickup_month": {
+        "text": "2026-03-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1772323200000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "138.0",
+        "ieee754_bits": "4061400000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1037,
+      "customer_name": "bulk-037",
+      "pickup_month": {
+        "text": "2026-02-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1769904000000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "137.0",
+        "ieee754_bits": "4061200000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1036,
+      "customer_name": "bulk-036",
+      "pickup_month": {
+        "text": "2026-01-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1767225600000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "136.0",
+        "ieee754_bits": "4061000000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1035,
+      "customer_name": "bulk-035",
+      "pickup_month": {
+        "text": "2026-03-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1772323200000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "135.0",
+        "ieee754_bits": "4060e00000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1034,
+      "customer_name": "bulk-034",
+      "pickup_month": {
+        "text": "2026-02-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1769904000000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "134.0",
+        "ieee754_bits": "4060c00000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1033,
+      "customer_name": "bulk-033",
+      "pickup_month": {
+        "text": "2026-01-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1767225600000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "133.0",
+        "ieee754_bits": "4060a00000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1032,
+      "customer_name": "bulk-032",
+      "pickup_month": {
+        "text": "2026-03-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1772323200000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "132.0",
+        "ieee754_bits": "4060800000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1031,
+      "customer_name": "bulk-031",
+      "pickup_month": {
+        "text": "2026-02-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1769904000000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "131.0",
+        "ieee754_bits": "4060600000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1030,
+      "customer_name": "bulk-030",
+      "pickup_month": {
+        "text": "2026-01-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1767225600000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "130.0",
+        "ieee754_bits": "4060400000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1029,
+      "customer_name": "bulk-029",
+      "pickup_month": {
+        "text": "2026-03-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1772323200000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "129.0",
+        "ieee754_bits": "4060200000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1028,
+      "customer_name": "bulk-028",
+      "pickup_month": {
+        "text": "2026-02-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1769904000000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "128.0",
+        "ieee754_bits": "4060000000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1027,
+      "customer_name": "bulk-027",
+      "pickup_month": {
+        "text": "2026-01-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1767225600000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "127.0",
+        "ieee754_bits": "405fc00000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1026,
+      "customer_name": "bulk-026",
+      "pickup_month": {
+        "text": "2026-03-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1772323200000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "126.0",
+        "ieee754_bits": "405f800000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1025,
+      "customer_name": "bulk-025",
+      "pickup_month": {
+        "text": "2026-02-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1769904000000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "125.0",
+        "ieee754_bits": "405f400000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1024,
+      "customer_name": "bulk-024",
+      "pickup_month": {
+        "text": "2026-01-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1767225600000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "124.0",
+        "ieee754_bits": "405f000000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1023,
+      "customer_name": "bulk-023",
+      "pickup_month": {
+        "text": "2026-03-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1772323200000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "123.0",
+        "ieee754_bits": "405ec00000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1022,
+      "customer_name": "bulk-022",
+      "pickup_month": {
+        "text": "2026-02-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1769904000000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "122.0",
+        "ieee754_bits": "405e800000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1021,
+      "customer_name": "bulk-021",
+      "pickup_month": {
+        "text": "2026-01-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1767225600000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "121.0",
+        "ieee754_bits": "405e400000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1020,
+      "customer_name": "bulk-020",
+      "pickup_month": {
+        "text": "2026-03-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1772323200000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "120.0",
+        "ieee754_bits": "405e000000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1019,
+      "customer_name": "bulk-019",
+      "pickup_month": {
+        "text": "2026-02-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1769904000000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "119.0",
+        "ieee754_bits": "405dc00000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1018,
+      "customer_name": "bulk-018",
+      "pickup_month": {
+        "text": "2026-01-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1767225600000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "118.0",
+        "ieee754_bits": "405d800000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1017,
+      "customer_name": "bulk-017",
+      "pickup_month": {
+        "text": "2026-03-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1772323200000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "117.0",
+        "ieee754_bits": "405d400000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1016,
+      "customer_name": "bulk-016",
+      "pickup_month": {
+        "text": "2026-02-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1769904000000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "116.0",
+        "ieee754_bits": "405d000000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1015,
+      "customer_name": "bulk-015",
+      "pickup_month": {
+        "text": "2026-01-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1767225600000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "115.0",
+        "ieee754_bits": "405cc00000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1014,
+      "customer_name": "bulk-014",
+      "pickup_month": {
+        "text": "2026-03-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1772323200000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "114.0",
+        "ieee754_bits": "405c800000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1013,
+      "customer_name": "bulk-013",
+      "pickup_month": {
+        "text": "2026-02-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1769904000000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "113.0",
+        "ieee754_bits": "405c400000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1012,
+      "customer_name": "bulk-012",
+      "pickup_month": {
+        "text": "2026-01-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1767225600000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "112.0",
+        "ieee754_bits": "405c000000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1011,
+      "customer_name": "bulk-011",
+      "pickup_month": {
+        "text": "2026-03-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1772323200000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "111.0",
+        "ieee754_bits": "405bc00000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1010,
+      "customer_name": "bulk-010",
+      "pickup_month": {
+        "text": "2026-02-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1769904000000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "110.0",
+        "ieee754_bits": "405b800000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1009,
+      "customer_name": "bulk-009",
+      "pickup_month": {
+        "text": "2026-01-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1767225600000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "109.0",
+        "ieee754_bits": "405b400000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1008,
+      "customer_name": "bulk-008",
+      "pickup_month": {
+        "text": "2026-03-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1772323200000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "108.0",
+        "ieee754_bits": "405b000000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1007,
+      "customer_name": "bulk-007",
+      "pickup_month": {
+        "text": "2026-02-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1769904000000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "107.0",
+        "ieee754_bits": "405ac00000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1006,
+      "customer_name": "bulk-006",
+      "pickup_month": {
+        "text": "2026-01-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1767225600000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "106.0",
+        "ieee754_bits": "405a800000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1005,
+      "customer_name": "bulk-005",
+      "pickup_month": {
+        "text": "2026-03-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1772323200000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "105.0",
+        "ieee754_bits": "405a400000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1004,
+      "customer_name": "bulk-004",
+      "pickup_month": {
+        "text": "2026-02-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1769904000000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "104.0",
+        "ieee754_bits": "405a000000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1003,
+      "customer_name": "bulk-003",
+      "pickup_month": {
+        "text": "2026-01-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1767225600000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "103.0",
+        "ieee754_bits": "4059c00000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1002,
+      "customer_name": "bulk-002",
+      "pickup_month": {
+        "text": "2026-03-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1772323200000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "102.0",
+        "ieee754_bits": "4059800000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1001,
+      "customer_name": "bulk-001",
+      "pickup_month": {
+        "text": "2026-02-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1769904000000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "101.0",
+        "ieee754_bits": "4059400000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 1000,
+      "customer_name": "bulk-000",
+      "pickup_month": {
+        "text": "2026-01-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1767225600000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 7,
+      "customer_name": "concave-interior-duplicate",
+      "pickup_month": {
+        "text": "2026-01-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1767225600000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "16.0",
+        "ieee754_bits": "4030000000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 8,
+      "customer_name": "null-month",
+      "pickup_month": null,
+      "monthly_travel_hull_area": {
+        "text": "8.0",
+        "ieee754_bits": "4020000000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 9,
+      "customer_name": "different-name",
+      "pickup_month": {
+        "text": "2026-01-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1767225600000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "2.0",
+        "ieee754_bits": "4000000000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 9,
+      "customer_name": "same-name",
+      "pickup_month": {
+        "text": "2026-01-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1767225600000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "2.0",
+        "ieee754_bits": "4000000000000000"
+      },
+      "dropoff_count": 12
+    },
+    {
+      "c_custkey": 2,
+      "customer_name": "all-empty",
+      "pickup_month": {
+        "text": "2026-01-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1767225600000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "0.0",
+        "ieee754_bits": "0000000000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 3,
+      "customer_name": "identical",
+      "pickup_month": {
+        "text": "2026-01-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1767225600000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "0.0",
+        "ieee754_bits": "0000000000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 4,
+      "customer_name": "two-point",
+      "pickup_month": {
+        "text": "2026-01-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1767225600000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "0.0",
+        "ieee754_bits": "0000000000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 5,
+      "customer_name": "collinear",
+      "pickup_month": {
+        "text": "2026-01-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1767225600000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "0.0",
+        "ieee754_bits": "0000000000000000"
+      },
+      "dropoff_count": 6
+    },
+    {
+      "c_custkey": 6,
+      "customer_name": "equal-x",
+      "pickup_month": {
+        "text": "2026-01-01T00:00:00.000000",
+        "unix_epoch_microseconds": 1767225600000000
+      },
+      "monthly_travel_hull_area": {
+        "text": "0.0",
+        "ieee754_bits": "0000000000000000"
+      },
+      "dropoff_count": 6
+    }
+  ],
+  "observable_cases": {
+    "all_null_area_key": 1,
+    "included_zero_area_keys": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "concave_interior_duplicate_key": 7,
+    "null_month_key": 8,
+    "duplicate_customer_key": 9,
+    "excluded_exactly_five_key": 5000,
+    "total_qualifying_groups": 110,
+    "discarded_after_limit": 10
+  }
+}

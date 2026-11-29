@@ -1,0 +1,1 @@
+exits 77 when the file it writes under the build tree cannot be evicted from the page cache (a build tree on tmpfs, or a filesystem that ignores POSIX_FADV_DONTNEED), after its extent and request checks have passed; that the next read's row group becomes resident, and the one after it does not, is then unchecked

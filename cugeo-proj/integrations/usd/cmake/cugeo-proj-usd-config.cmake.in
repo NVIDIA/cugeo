@@ -1,0 +1,70 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+set(_cugeo_proj_usd_package_prefix "${PACKAGE_PREFIX_DIR}")
+
+if(NOT DEFINED CUGEO_PROJ_USDEX_DEPS_ROOT)
+  message(FATAL_ERROR
+    "cugeo-proj-usd requires CUGEO_PROJ_USDEX_DEPS_ROOT to identify the exact "
+    "usd-exchange staging dependency tree recorded in dependency-lock.json")
+endif()
+
+set(_cugeo_proj_usdex_root "${CUGEO_PROJ_USDEX_DEPS_ROOT}/usd-exchange/release")
+set(USDEX_USD_ROOT "${CUGEO_PROJ_USDEX_DEPS_ROOT}/usd/release")
+set(USDEX_TBB_ROOT "${CUGEO_PROJ_USDEX_DEPS_ROOT}/tbb/release")
+set(USDEX_MATERIALX_ROOT "${CUGEO_PROJ_USDEX_DEPS_ROOT}/materialx/release")
+find_dependency(usd-exchange CONFIG REQUIRED
+  PATHS "${_cugeo_proj_usdex_root}"
+  NO_DEFAULT_PATH
+)
+if(NOT USDEX_USD_MONOLITHIC)
+  message(FATAL_ERROR
+    "cugeo-proj-usd requires the pinned monolithic usd-minimal dependency flavor")
+endif()
+if(NOT PXR_VERSION STREQUAL "@CUGEO_PROJ_OPENUSD_PXR_VERSION@")
+  message(FATAL_ERROR
+    "cugeo-proj-usd requires OpenUSD @CUGEO_PROJ_OPENUSD_VERSION@ "
+    "(PXR_VERSION=@CUGEO_PROJ_OPENUSD_PXR_VERSION@), found ${PXR_VERSION}")
+endif()
+set(_cugeo_proj_usdex_version_header
+  "${_cugeo_proj_usdex_root}/include/usdex/core/Version.h")
+if(NOT EXISTS "${_cugeo_proj_usdex_version_header}")
+  message(FATAL_ERROR "cugeo-proj-usd could not inspect the Exchange SDK version header")
+endif()
+file(STRINGS "${_cugeo_proj_usdex_version_header}" _cugeo_proj_usdex_version_line
+  REGEX "^#define[ \t]+USDEX_VERSION_STRING[ \t]+\"[^\"]+\"$")
+if(NOT _cugeo_proj_usdex_version_line MATCHES
+   "USDEX_VERSION_STRING[ \t]+\"@CUGEO_PROJ_USDEX_VERSION@\"")
+  message(FATAL_ERROR
+    "cugeo-proj-usd requires OpenUSD Exchange SDK @CUGEO_PROJ_USDEX_VERSION@")
+endif()
+find_dependency(CUDAToolkit REQUIRED)
+find_dependency(Threads REQUIRED)
+find_dependency(cugeo_proj CONFIG REQUIRED)
+
+find_library(_cugeo_proj_usd_openusd_library
+  NAMES usd_usd_ms usd_ms
+  PATHS "${USDEX_USD_ROOT}/lib"
+  NO_DEFAULT_PATH
+  REQUIRED
+)
+find_library(_cugeo_proj_usd_tbb_library
+  NAMES tbb
+  PATHS "${USDEX_TBB_ROOT}/lib"
+  NO_DEFAULT_PATH
+  REQUIRED
+)
+
+if(NOT TARGET cugeo::proj_openusd_runtime)
+  add_library(cugeo::proj_openusd_runtime INTERFACE IMPORTED)
+  set_target_properties(cugeo::proj_openusd_runtime PROPERTIES
+    INTERFACE_LINK_LIBRARIES
+      "${_cugeo_proj_usd_openusd_library};${_cugeo_proj_usd_tbb_library}"
+  )
+endif()
+
+include("${CMAKE_CURRENT_LIST_DIR}/cugeo-proj-usd-targets.cmake")
+check_required_components(cugeo-proj-usd)

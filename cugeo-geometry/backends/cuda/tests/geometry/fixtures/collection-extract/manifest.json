@@ -1,0 +1,22 @@
+{
+ "capture_sha256": "b981bbe916ec493b7188e4497c12a1dd2ce349b478d9743b087f3a846b20db90",
+ "generator": "not in the repository: tools/geometry_collection_extract_oracle.py; removed with the live PostGIS reference",
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\" TOPOLOGY",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "capture.sql": "b2b8dd95c15f8473e469d9eeaa79bdd4044fcf26a06329c60ba1df96cefcbd60",
+  "cases.json": "0b38883d9dcfbbc4ddc910b4744826bc7b45c09b92dd1ea17a1f8f5414f8be03",
+  "paged-labels.parquet": "cce923fa7f682fc073047388d69b5df802fd1267e87f7da8ca95d41889ba4594",
+  "paged-shapes.parquet": "4c429166c764146808ff2c8acf1fe6281b24b01bda5e510ba3a949135ab21713",
+  "point-rule.json": "df7ac9529dc29b339e5067bda3cad9a266ea0cf776a33ca624390593912bdf14"
+ }
+}

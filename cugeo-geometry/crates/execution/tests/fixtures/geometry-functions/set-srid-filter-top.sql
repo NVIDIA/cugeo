@@ -1,0 +1,1 @@
+SELECT id, ST_SetSRID(ST_GeomFromWKB(geom), 4326) AS g FROM join_point_nullable WHERE ST_Intersects(ST_SetSRID(ST_GeomFromWKB(geom), 4326), ST_SetSRID(ST_GeomFromText('POLYGON((0 0, 5 0, 5 5, 0 5, 0 0))'), 4326)) ORDER BY id DESC LIMIT 3

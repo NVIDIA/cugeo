@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+parent = "none"
+class = "novel"
+expect = "reference"
+family = "selfjoin"
+nearest = "Q9"
+why = "building self-join on ST_DWithin at radius 0, each pair once by a strict key comparison, split by ST_Touches"
+
+[admission]
+# The region x region ST_DWithin SPATIAL_JOIN with keyed self-pairs: one index
+# of the building rows, the key comparison applied by the pair cursor.
+outcome = "admit"
+
+[compare]
+oracle = "sedonadb,duckdb"
+order = "ordered"
+ties = "none"
+values = "exact"

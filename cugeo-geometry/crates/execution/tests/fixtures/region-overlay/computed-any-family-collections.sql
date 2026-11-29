@@ -1,0 +1,1 @@
+SELECT c.aid, c.bid, m.id FROM (SELECT a.id AS aid, b.id AS bid, ST_Intersection(ST_GeomFromWKB(a.g), ST_GeomFromWKB(b.g)) AS g FROM ra a JOIN ra b ON ST_Intersects(ST_GeomFromWKB(a.g), ST_GeomFromWKB(b.g))) c JOIN masks m ON ST_Intersects(c.g, ST_GeomFromWKB(m.g))

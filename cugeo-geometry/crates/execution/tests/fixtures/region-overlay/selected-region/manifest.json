@@ -1,0 +1,1689 @@
+{
+ "capture_sha256": "412bd8c9b7474f47de40fecd3f2e9016cae5a53693c343b191fb97593b333ee9",
+ "cases": [
+  {
+   "kinds": "ib",
+   "name": "original-tenth",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiit",
+   "name": "computed-families-False-False-join",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "computed-families-False-False-scalar",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiit",
+   "name": "computed-families-False-True-join",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "computed-families-False-True-scalar",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiit",
+   "name": "computed-families-True-False-join",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "computed-families-True-False-scalar",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiit",
+   "name": "computed-families-True-True-join",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "computed-families-True-True-scalar",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "computed-families-spatial-clip-join",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iii",
+   "name": "computed-families-spatial-clip-exists",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiibb",
+   "name": "computed-families-point-pairs",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "computed-families-carried-self",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiib",
+   "name": "computed-families-guarded",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iibb",
+   "name": "computed-families-constant",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiag",
+   "name": "computed-families-polygon-overlay",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiig",
+   "name": "computed-families-point-overlay",
+   "ordered": false,
+   "refusal": {
+    "message": "Point",
+    "native_status": "CUGEO_GEOMETRY_CUDF_BACKEND_MISMATCH",
+    "refusal_class": "missing_capability"
+   }
+  },
+  {
+   "kinds": "iiiib",
+   "name": "intersects-False-0-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "intersects-False-0-cte",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "intersects-False-0-carried",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "intersects-False-0-filter",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "intersects-True-0-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "intersects-True-0-cte",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "intersects-True-0-carried",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "intersects-True-0-filter",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "contains-False-0-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "contains-False-0-cte",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "contains-False-0-carried",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "contains-False-0-filter",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "contains-True-0-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "contains-True-0-cte",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "contains-True-0-carried",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "contains-True-0-filter",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "within-False-0-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "within-False-0-cte",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "within-False-0-carried",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "within-False-0-filter",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "within-True-0-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "within-True-0-cte",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "within-True-0-carried",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "within-True-0-filter",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "intersects-False-0.1-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "intersects-False-0.1-cte",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "intersects-False-0.1-carried",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "intersects-False-0.1-filter",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "intersects-True-0.1-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "intersects-True-0.1-cte",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "intersects-True-0.1-carried",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "intersects-True-0.1-filter",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "contains-False-0.1-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "contains-False-0.1-cte",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "contains-False-0.1-carried",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "contains-False-0.1-filter",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "contains-True-0.1-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "contains-True-0.1-cte",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "contains-True-0.1-carried",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "contains-True-0.1-filter",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "within-False-0.1-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "within-False-0.1-cte",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "within-False-0.1-carried",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "within-False-0.1-filter",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "within-True-0.1-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "within-True-0.1-cte",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "within-True-0.1-carried",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "within-True-0.1-filter",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-intersects-False-0-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-intersects-False-0-cte",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-intersects-False-0-carried",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-intersects-False-0-filter",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-intersects-True-0-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-intersects-True-0-cte",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-intersects-True-0-carried",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-intersects-True-0-filter",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-contains-False-0-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-contains-False-0-cte",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-contains-False-0-carried",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-contains-False-0-filter",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-contains-True-0-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-contains-True-0-cte",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-contains-True-0-carried",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-contains-True-0-filter",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-within-False-0-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-within-False-0-cte",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-within-False-0-carried",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-within-False-0-filter",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-within-True-0-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-within-True-0-cte",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-within-True-0-carried",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-within-True-0-filter",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-intersects-False-0.1-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-intersects-False-0.1-cte",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-intersects-False-0.1-carried",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-intersects-False-0.1-filter",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-intersects-True-0.1-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-intersects-True-0.1-cte",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-intersects-True-0.1-carried",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-intersects-True-0.1-filter",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-contains-False-0.1-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-contains-False-0.1-cte",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-contains-False-0.1-carried",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-contains-False-0.1-filter",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-contains-True-0.1-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-contains-True-0.1-cte",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-contains-True-0.1-carried",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-contains-True-0.1-filter",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-within-False-0.1-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-within-False-0.1-cte",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-within-False-0.1-carried",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-within-False-0.1-filter",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-within-True-0.1-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-within-True-0.1-cte",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-within-True-0.1-carried",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "self-within-True-0.1-filter",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "near-intersects-False-0-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "near-intersects-False-0-cte",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "near-intersects-False-0-carried",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "empty": true,
+   "kinds": "iiiib",
+   "name": "near-intersects-False-0-filter",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "near-intersects-True-0-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "near-intersects-True-0-cte",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "near-intersects-True-0-carried",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "empty": true,
+   "kinds": "iiiib",
+   "name": "near-intersects-True-0-filter",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "near-contains-False-0-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "near-contains-False-0-cte",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "near-contains-False-0-carried",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "empty": true,
+   "kinds": "iiiib",
+   "name": "near-contains-False-0-filter",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "near-contains-True-0-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "near-contains-True-0-cte",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "near-contains-True-0-carried",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "empty": true,
+   "kinds": "iiiib",
+   "name": "near-contains-True-0-filter",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "near-within-False-0-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "near-within-False-0-cte",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "near-within-False-0-carried",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "empty": true,
+   "kinds": "iiiib",
+   "name": "near-within-False-0-filter",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "near-within-True-0-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "near-within-True-0-cte",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "near-within-True-0-carried",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "empty": true,
+   "kinds": "iiiib",
+   "name": "near-within-True-0-filter",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "near-intersects-False-0.1-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "near-intersects-False-0.1-cte",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "near-intersects-False-0.1-carried",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "near-intersects-False-0.1-filter",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "near-intersects-True-0.1-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "near-intersects-True-0.1-cte",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "near-intersects-True-0.1-carried",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "near-intersects-True-0.1-filter",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "near-contains-False-0.1-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "near-contains-False-0.1-cte",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "near-contains-False-0.1-carried",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "empty": true,
+   "kinds": "iiiib",
+   "name": "near-contains-False-0.1-filter",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "near-contains-True-0.1-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "near-contains-True-0.1-cte",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "near-contains-True-0.1-carried",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "empty": true,
+   "kinds": "iiiib",
+   "name": "near-contains-True-0.1-filter",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "near-within-False-0.1-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "near-within-False-0.1-cte",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "near-within-False-0.1-carried",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "empty": true,
+   "kinds": "iiiib",
+   "name": "near-within-False-0.1-filter",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "near-within-True-0.1-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "near-within-True-0.1-cte",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "near-within-True-0.1-carried",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "empty": true,
+   "kinds": "iiiib",
+   "name": "near-within-True-0.1-filter",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iib",
+   "name": "within-own-buffer-0",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iib",
+   "name": "within-own-region-buffer-0",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "ii",
+   "name": "within-shared-catchments-count-0",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iii",
+   "name": "within-shared-catchments-rows-0",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iib",
+   "name": "within-own-buffer-1",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iib",
+   "name": "within-own-region-buffer-1",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "ii",
+   "name": "within-shared-catchments-count-1",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iii",
+   "name": "within-shared-catchments-rows-1",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iib",
+   "name": "guard-distance-nan-case",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iib",
+   "name": "guard-distance-nan-and",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iib",
+   "name": "guard-distance-nan-or",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iib",
+   "name": "guard-distance-infinity-case",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iib",
+   "name": "guard-distance-infinity-and",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iib",
+   "name": "guard-distance-infinity-or",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iib",
+   "name": "guard-distance-negative-infinity-case",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iib",
+   "name": "guard-distance-negative-infinity-and",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iib",
+   "name": "guard-distance-negative-infinity-or",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iib",
+   "name": "guard-crs-intersects-False-case",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iib",
+   "name": "guard-crs-intersects-False-and",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iib",
+   "name": "guard-crs-intersects-False-or",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iib",
+   "name": "guard-crs-intersects-True-case",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iib",
+   "name": "guard-crs-intersects-True-and",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iib",
+   "name": "guard-crs-intersects-True-or",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iib",
+   "name": "guard-crs-contains-False-case",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iib",
+   "name": "guard-crs-contains-False-and",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iib",
+   "name": "guard-crs-contains-False-or",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iib",
+   "name": "guard-crs-contains-True-case",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iib",
+   "name": "guard-crs-contains-True-and",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iib",
+   "name": "guard-crs-contains-True-or",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iib",
+   "name": "guard-numeric-overflow-case",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iib",
+   "name": "guard-numeric-overflow-and",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iib",
+   "name": "guard-numeric-overflow-or",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iib",
+   "name": "guard-numeric-envelope-case",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iib",
+   "name": "guard-numeric-envelope-and",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iib",
+   "name": "guard-numeric-envelope-or",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iib",
+   "name": "numeric-envelope",
+   "ordered": false,
+   "refusal": {
+    "message": "exact region numeric envelope",
+    "native_status": "CUGEO_GEOMETRY_CUDF_BACKEND_MISMATCH",
+    "refusal_class": "missing_capability"
+   }
+  },
+  {
+   "empty": true,
+   "kinds": "ib",
+   "name": "empty-domain",
+   "ordered": false,
+   "refusal": null
+  }
+ ],
+ "generator": "not in the repository: tools/region_overlay_file_fixture.py; removed with the live PostGIS reference",
+ "input_sha256": {
+  "crates/execution/tests/fixtures/region-overlay/bad.parquet": "c25df36e03696d65d001c96d4d4a5956c7314b6c51fafae2277eaec5809abbc6",
+  "crates/execution/tests/fixtures/region-overlay/centers.parquet": "038a01daf6dd0651e90870fb0cd0a0a8fa8036e4211935a55dba0aaef3b401ef",
+  "crates/execution/tests/fixtures/region-overlay/join_points.parquet": "bc472c648b496410b7cd38c42e7393cfa0e4e47138dd5748fc5a9d58d5f01b9c",
+  "crates/execution/tests/fixtures/region-overlay/lns.parquet": "2cedd0d6dffcaa715025220c00f74a8c98f08e302aafcb4c9258cf6ab621b326",
+  "crates/execution/tests/fixtures/region-overlay/lns_unbounded.parquet": "aed4d72e8233476929d598290119ceb0530fc33a84f952e5ca6d8c77fb5d6585",
+  "crates/execution/tests/fixtures/region-overlay/lots.parquet": "c193075bc50fd07f794ba660c5b63a6ae24c2eaa74c842f123114de87fceccc7",
+  "crates/execution/tests/fixtures/region-overlay/masks.parquet": "239d6f492b19a966946050c684e3bfaee8fa2e74124498c0cacbfa1de3612924",
+  "crates/execution/tests/fixtures/region-overlay/parcels.parquet": "4097f3526227b9b31a604a2dee3d7adac0d6475e502078da3862c2f7b754dd47",
+  "crates/execution/tests/fixtures/region-overlay/parcels_unbounded.parquet": "ac8d11c632c506fae3d937e287e9a57f294cce9eb19224fb346cf8706c1c298d",
+  "crates/execution/tests/fixtures/region-overlay/pts.parquet": "cb61576834c2260f1dc6b1a97050ea2efa93efadc6825d9b3a138522800b5789",
+  "crates/execution/tests/fixtures/region-overlay/ra.parquet": "feb77e82a68421ab660b66d19b91d5b0ace0475df70c27111ffee873ddb6011b",
+  "crates/execution/tests/fixtures/region-overlay/rb.parquet": "bda8ab2fba627dfe489bd606c9891551becde2f3dd88ac64e707e73ac4ee4dc2",
+  "crates/execution/tests/fixtures/region-overlay/unary_collections.parquet": "25905efaa0f26633bab80d5e481be4b899048bddf1dda9345e4c9f77340c66b9",
+  "crates/execution/tests/fixtures/region-overlay/unary_points.parquet": "a0e21583fd33c57b1313661be0a2464278a972e5d9e1e3082d825a9fe840cec6",
+  "crates/execution/tests/fixtures/region-overlay/unary_xyz.parquet": "b986185306334959d3afdd34f5f9c619c364c97b2b7e25bb13fa514e11fec4d9",
+  "crates/execution/tests/fixtures/region-overlay/voids.parquet": "6c80867d7b876ba1479e35412df68abc485489dc7be4db420f34c8c9e041d1cc",
+  "crates/execution/tests/fixtures/region-overlay/zs.parquet": "d4908caf7c97ab21d46cd2397b2808a1d418c2fc2c7e855d8da93f174e7ebe53"
+ },
+ "invalid": [
+  {
+   "name": "demand-distance-nan",
+   "sqlstate": "XX000"
+  },
+  {
+   "name": "demand-distance-infinity",
+   "sqlstate": "XX000"
+  },
+  {
+   "name": "demand-distance-negative-infinity",
+   "sqlstate": "XX000"
+  },
+  {
+   "name": "demand-crs-intersects-False",
+   "refusal": null,
+   "sqlstate": "XX000"
+  },
+  {
+   "name": "demand-crs-intersects-True",
+   "refusal": null,
+   "sqlstate": "XX000"
+  },
+  {
+   "name": "demand-crs-contains-False",
+   "refusal": null,
+   "sqlstate": "XX000"
+  },
+  {
+   "name": "demand-crs-contains-True",
+   "refusal": null,
+   "sqlstate": "XX000"
+  },
+  {
+   "name": "demand-numeric-overflow",
+   "sqlstate": "22003"
+  }
+ ],
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\"",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "computed-families-False-False-join.sql": "a25c1f034a2ab6b93b6fb8a1fe40a5a7d727c2dd6334559ddd261029af0a3632",
+  "computed-families-False-False-join.tsv": "00ba7f9440cda4160bb9a3c598ced90ef458dc2de863a7b75bbf51affa6f6a01",
+  "computed-families-False-False-scalar.sql": "6e7c7834c2abef71cbd82905de0d90cb98768b3ebe8b118304c69cbf20678194",
+  "computed-families-False-False-scalar.tsv": "bbe96e307db797aa745f0f9ed216c0bcc50c0e29e20fa3f618707ac4afe447c4",
+  "computed-families-False-True-join.sql": "1ecd584bef54643de9c7b00297ae54a2fb09bedd7581401c4c29b68665a849bd",
+  "computed-families-False-True-join.tsv": "25981bd56b29667d3031bce594343bd136ddb3da3da91c8aadf9859da018ca30",
+  "computed-families-False-True-scalar.sql": "53f47cbbd1c4a3a36cb2106adfdcc189d0838a69576b21a482e937b9bb9c900d",
+  "computed-families-False-True-scalar.tsv": "384920de4735f8549874d44d29e20d3afbb4e6b142481eb49453b21e03d80c2e",
+  "computed-families-True-False-join.sql": "5ab1db3346df3abcc012a0219c02c7e62f2a2c0f26558b1dae48da4e49d3ff80",
+  "computed-families-True-False-join.tsv": "00ba7f9440cda4160bb9a3c598ced90ef458dc2de863a7b75bbf51affa6f6a01",
+  "computed-families-True-False-scalar.sql": "a5f37cd2cbd66e85c767deaea86a10b1ce593ddd911c5136446968ba222bbb90",
+  "computed-families-True-False-scalar.tsv": "bbe96e307db797aa745f0f9ed216c0bcc50c0e29e20fa3f618707ac4afe447c4",
+  "computed-families-True-True-join.sql": "710c25f28e462074813464c0348ec3357aba7c59ad20dad7aa7a9407fca01149",
+  "computed-families-True-True-join.tsv": "25981bd56b29667d3031bce594343bd136ddb3da3da91c8aadf9859da018ca30",
+  "computed-families-True-True-scalar.sql": "d914901f4aa8f93b5bcfe0749bb88db00f7e946b9bf4a53246a430f00b141dda",
+  "computed-families-True-True-scalar.tsv": "384920de4735f8549874d44d29e20d3afbb4e6b142481eb49453b21e03d80c2e",
+  "computed-families-carried-self.sql": "77e9973775002853d5398cfbf140dbd587847fb38427b8a125a71d2739aa2228",
+  "computed-families-carried-self.tsv": "a4f3f925784f7635a0ea29c3d43210acc88ba08089eb0cf1c521ea0f3555f64b",
+  "computed-families-constant.sql": "aa5b6c8182c0b6ee98496c4fdd80bbb84cadd82385f40c04cc6ddbcdc662b945",
+  "computed-families-constant.tsv": "1e336123b68fd50210a1e785935ab3d602bad9dc8a8340ebfc3e8c929cd06473",
+  "computed-families-guarded.sql": "cbe51080dabc23ca0306849be49ca17377281e631961c6ab5722f0815d999d05",
+  "computed-families-guarded.tsv": "fbfca8cfb688f4f7acbbc70a305902175820a9d843fad477a00c7950daeff9c6",
+  "computed-families-point-overlay.sql": "1a57586406b4a874e0ca6cdbfafaed083b01226cd9b18f69cbf6e73ea43de07d",
+  "computed-families-point-overlay.tsv": "dd96d6f050b81dcf9cf760ebe9065ee9e6532c0ff1184e8176b80931f9f16803",
+  "computed-families-point-pairs.sql": "13a2b647a352a51dc908c429a8c7a015e5cd765d0308ecd2bc9bb652040b5912",
+  "computed-families-point-pairs.tsv": "6240780838b41c9289317b30a3d328451ade80fafe556915a722e4cb859132ec",
+  "computed-families-polygon-overlay.sql": "17292fd8bba7b6f465c992d19d25f653acdc7786c914e8fb3f03c0ca63ca367c",
+  "computed-families-polygon-overlay.tsv": "61ea537d56b4f463aca1e2de5f2665ae5064ed0e6e5feb6bd6baffa7337b3da5",
+  "computed-families-spatial-clip-exists.sql": "fffcc9d0dc468f313e34ef1279e096d2bc102b3a5c76d80344138e176bb7cfee",
+  "computed-families-spatial-clip-exists.tsv": "18a5ad94b4f06b62fa30d141aa1978582fcf01bcb6dccd8bb98989567b821ae0",
+  "computed-families-spatial-clip-join.sql": "c8dde568d168a0760a4ba0daaf7ebd4fbbb280c2930f1899a0314d13eaf8b140",
+  "computed-families-spatial-clip-join.tsv": "25fb93b458f625a54a8bee8665ff6ba7036ccdbc598fe8aaea55f76097b1269e",
+  "contains-False-0-carried.sql": "e9202680b9a3409708985fa3ce3ba4e8d77f0c2297a74f4e6b31cb0263fc1dc6",
+  "contains-False-0-carried.tsv": "fd161154c4f7e3240b86f29e63055f68f0751bbb18265708607169576993a008",
+  "contains-False-0-cte.sql": "cf9e6ac8dbded82d6f947a0c165a756283754025f1a3f9cddff3f9678aa1a4f1",
+  "contains-False-0-cte.tsv": "184b15a0450ea706ad48e90789c6c57de0989a34c6be3083b6aca7a35923c521",
+  "contains-False-0-filter.sql": "fe4fcff83ac5106230b3d7cbd580255cd4fc42e0d0562c4fe5a2795f7f6d0520",
+  "contains-False-0-filter.tsv": "ef3dee862c1a34ebfa0802c2bbbb02a28443422acfa1dd1daa9c1cf86ea048c5",
+  "contains-False-0-projected.sql": "e9e2ce17bd0e8e775ece94c456b88661827ad068f9189768e62c6888e81ff297",
+  "contains-False-0-projected.tsv": "184b15a0450ea706ad48e90789c6c57de0989a34c6be3083b6aca7a35923c521",
+  "contains-False-0.1-carried.sql": "3441b1ebf0426adf84dbe67629239d01594270c87a0ac22a58e00a8afe391ddd",
+  "contains-False-0.1-carried.tsv": "6e29ff749d487b6d1176ad6b40191f812b269bf119239b992658dcf5c369bd8d",
+  "contains-False-0.1-cte.sql": "6163302f4aeda4ba190c195ec11fb22b02324fad14053be9056d9038f127654b",
+  "contains-False-0.1-cte.tsv": "ac523fe63085f59e7caa2e2be593a1c4660430798c9bb2343f4b4880521b4def",
+  "contains-False-0.1-filter.sql": "4469f00df221cb8467b11c5d28593f3ae2f3594f2366585ec7207cee9de337e3",
+  "contains-False-0.1-filter.tsv": "b43a9d2b851585902c8967d8cfd89af6524d44b27729e0df9d85beb30e579821",
+  "contains-False-0.1-projected.sql": "1a7bb8ea69ffe483eb5a800e8f98bd5daa28439be601f99e679fa34270c5975c",
+  "contains-False-0.1-projected.tsv": "ac523fe63085f59e7caa2e2be593a1c4660430798c9bb2343f4b4880521b4def",
+  "contains-True-0-carried.sql": "d39798d75a33e2e058c0eda75734d41b79abc4013e959ae55fd49fa1af509156",
+  "contains-True-0-carried.tsv": "7e1cc72d440badc7a48db5c3020c17e341f3b2a50adc0b289d075952cd41f64a",
+  "contains-True-0-cte.sql": "3d8c6c81e1cf75592e441d2307bc131ffc1ef941d18929d316eab11a7eb6a96c",
+  "contains-True-0-cte.tsv": "33e15e9da5d4c32185b2d1280a415797fbbecfc3c76bcaaf508f2ffef4a6a32f",
+  "contains-True-0-filter.sql": "5fd58553d6658998d0eb416bda376342190d2e92174b5233b7819e19f8cb6615",
+  "contains-True-0-filter.tsv": "d733c89ebdc607518289e51ede92da3395b2e20ef29f194a1e9d078ca2624834",
+  "contains-True-0-projected.sql": "8a412b68d4aa70d30c25b4460f1736f6e176a7f8aaa7a9aa549ffd9abe1a9991",
+  "contains-True-0-projected.tsv": "33e15e9da5d4c32185b2d1280a415797fbbecfc3c76bcaaf508f2ffef4a6a32f",
+  "contains-True-0.1-carried.sql": "94985d8fcc3ec4cbf4887c9d1b6bb11455c70b0053b37383587d5efb954f2015",
+  "contains-True-0.1-carried.tsv": "d683d5303750f45d7f287c6bc7d71aaeeb78ef456375b29ad6adc760f4f5f589",
+  "contains-True-0.1-cte.sql": "a591a4b4d68ab7f3e63c8468f3e36834a1ef4097644a50485346ccf96d746e2b",
+  "contains-True-0.1-cte.tsv": "1224ee00e227ce6259c29d22fd6f96ede10379d7a1e794ea503015cc0dbf95e1",
+  "contains-True-0.1-filter.sql": "acab29004b3304e972555f4675ef84018b1d69564350d3d2c8780532e4cbeeb5",
+  "contains-True-0.1-filter.tsv": "6d93068f6569b090269ddc8f29b0aa8b6a825996d41588d3a7321739dd243d4a",
+  "contains-True-0.1-projected.sql": "63982edb98337b693fa325792df3a9051e7d9caff918ac96e4159c559cc08d46",
+  "contains-True-0.1-projected.tsv": "1224ee00e227ce6259c29d22fd6f96ede10379d7a1e794ea503015cc0dbf95e1",
+  "crs.parquet": "f05b04e9fe92b045ee7a686578cfa2214bf71f35ca82dc451bde85ca641b1237",
+  "demand-crs-contains-False.sql": "117e9362940dfa4655b30a62a778f04475c579d6dd750d04876f67e67dbfee12",
+  "demand-crs-contains-True.sql": "a216549729d61e051e805c3c2fa7c7985481509b4e2c51f3544bdadc84e0a100",
+  "demand-crs-intersects-False.sql": "5ab4fc1ff93cacae22ef12199d4996ea8640542a6360dfd3e972ce6be38773bc",
+  "demand-crs-intersects-True.sql": "5b0e23598d60067ec16e93991ae3f8e6d1be6e8d768d4bcb7f599b497ee369df",
+  "demand-distance-infinity.sql": "389209adc3ca583f1a19841021458629fe9d33bbe9305a18073883f345bda216",
+  "demand-distance-nan.sql": "1568e4abd4bab3763eebb98f653b39b956bd32876dcf4046ae637377fd8a02bd",
+  "demand-distance-negative-infinity.sql": "19e3272e8d32351d15b3c708a7eeb64856517b5f5f8aede1616e8d43373c2d8e",
+  "demand-numeric-overflow.sql": "0294a8d9b3a4ff49491f37cef1488d150ecaa2a9149cff8f36c65e62286baeb4",
+  "empty-domain.sql": "1e7c48ea41d6b3491992941c8c53b37f4a8c300662cc668c14735fbc05f27abc",
+  "empty-domain.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "guard-crs-contains-False-and.sql": "3f145843205b3147ba5aa8a6c71ec30c29215d5b950aeef456d9a07a1bcd033b",
+  "guard-crs-contains-False-and.tsv": "cec2f16069c87806bc378012543f189e1ac8253b4dbe5a99aaf966aae581a1c9",
+  "guard-crs-contains-False-case.sql": "94b0c24f7ecf1cc4879cbd686bd896ce1aa7e88593dea85a9f53bd1abf2c4ce2",
+  "guard-crs-contains-False-case.tsv": "7f0076c457b94c37ff928e2604fd848a0bbed51cc4173c9f7b15e045cdeb9ca3",
+  "guard-crs-contains-False-or.sql": "74226d2aeaca5e604b6ada3f20010c150e1cb8c6c7979441d28f59c31ace03db",
+  "guard-crs-contains-False-or.tsv": "7f0076c457b94c37ff928e2604fd848a0bbed51cc4173c9f7b15e045cdeb9ca3",
+  "guard-crs-contains-True-and.sql": "a22447be3fdc729c3993f432e2482404aa1484963fed7dbef699e4146f7cf1f3",
+  "guard-crs-contains-True-and.tsv": "cec2f16069c87806bc378012543f189e1ac8253b4dbe5a99aaf966aae581a1c9",
+  "guard-crs-contains-True-case.sql": "fd8595259887244bc944452e44d21fff4dec404bf5e90649955fb416e05d4b32",
+  "guard-crs-contains-True-case.tsv": "7f0076c457b94c37ff928e2604fd848a0bbed51cc4173c9f7b15e045cdeb9ca3",
+  "guard-crs-contains-True-or.sql": "20776567b2e6b1c0a62cbd45569ffd418bff1ad1427efcfc186eeb41dd277285",
+  "guard-crs-contains-True-or.tsv": "7f0076c457b94c37ff928e2604fd848a0bbed51cc4173c9f7b15e045cdeb9ca3",
+  "guard-crs-intersects-False-and.sql": "18df390140a4cec3ab2d5704b505db61358069db1509eef9c7c3f041f13789a7",
+  "guard-crs-intersects-False-and.tsv": "cec2f16069c87806bc378012543f189e1ac8253b4dbe5a99aaf966aae581a1c9",
+  "guard-crs-intersects-False-case.sql": "455adeae56afef2a4a2c6f99f6822d4b499e120cc6f6ef561ec53960948a7dd2",
+  "guard-crs-intersects-False-case.tsv": "7f0076c457b94c37ff928e2604fd848a0bbed51cc4173c9f7b15e045cdeb9ca3",
+  "guard-crs-intersects-False-or.sql": "3c37616000aa3dc41b7c7e6b385002a30467a739848de0397988b5e98667a064",
+  "guard-crs-intersects-False-or.tsv": "7f0076c457b94c37ff928e2604fd848a0bbed51cc4173c9f7b15e045cdeb9ca3",
+  "guard-crs-intersects-True-and.sql": "1c38775e33f321417fe28038d2499236167c2a506fac6548a2dfe0dfde3fafac",
+  "guard-crs-intersects-True-and.tsv": "cec2f16069c87806bc378012543f189e1ac8253b4dbe5a99aaf966aae581a1c9",
+  "guard-crs-intersects-True-case.sql": "81c5e53afd65767ec0b2f24e552b4d8585cb3b94413a93d02d17bb9e1624e6c7",
+  "guard-crs-intersects-True-case.tsv": "7f0076c457b94c37ff928e2604fd848a0bbed51cc4173c9f7b15e045cdeb9ca3",
+  "guard-crs-intersects-True-or.sql": "2be2a797a6b9989240d258a62bd3488d109d8efdb7940bd1e4d67be1e61ebf7c",
+  "guard-crs-intersects-True-or.tsv": "7f0076c457b94c37ff928e2604fd848a0bbed51cc4173c9f7b15e045cdeb9ca3",
+  "guard-distance-infinity-and.sql": "a081006d7884160534cc39f4f84f10b2d1d5211a2c60de11207059a7ce2fe2f0",
+  "guard-distance-infinity-and.tsv": "b04cba681d79b220d2fc86e9f1538854b1604d42660ea8b2f958ec1743271e49",
+  "guard-distance-infinity-case.sql": "9afad78365192b29e23fe259f286aa18fa13aecf25dcd43fb843846d8f16e747",
+  "guard-distance-infinity-case.tsv": "6b589054ae459e61e88fba9ded5f499d8691dc21df5c09ed2a960e4c8d1a6cca",
+  "guard-distance-infinity-or.sql": "a4f3ba86bb6b26e46f31cdb984624f414c6b4cd6ac19e31a2c7c562b1a9d090f",
+  "guard-distance-infinity-or.tsv": "7a786cc1d049c62d1a220e2bc43f203ceb44475c51fbad22e578edde9aec9402",
+  "guard-distance-nan-and.sql": "ce2bd29afe25eb8e6e66360ed9d2fc22674109de7b3346ffc5aa94ddb7617fff",
+  "guard-distance-nan-and.tsv": "b04cba681d79b220d2fc86e9f1538854b1604d42660ea8b2f958ec1743271e49",
+  "guard-distance-nan-case.sql": "2f18bc9e691c91330a34c487ca4e9eb39f38f60a6bad34a1644d58e20f2bad9d",
+  "guard-distance-nan-case.tsv": "6b589054ae459e61e88fba9ded5f499d8691dc21df5c09ed2a960e4c8d1a6cca",
+  "guard-distance-nan-or.sql": "4711356b20c6ab0d4634913ca343caef72331767686a96e889e6e93f5092745c",
+  "guard-distance-nan-or.tsv": "7a786cc1d049c62d1a220e2bc43f203ceb44475c51fbad22e578edde9aec9402",
+  "guard-distance-negative-infinity-and.sql": "2f8b1d8f857e4255e9149a0e4490f2e62a66c1b2ef6269d349d7592532f92df5",
+  "guard-distance-negative-infinity-and.tsv": "b04cba681d79b220d2fc86e9f1538854b1604d42660ea8b2f958ec1743271e49",
+  "guard-distance-negative-infinity-case.sql": "9874fbf7b720510d9397d269ed1d6d86e00b00c30cc562fcc29e6d9b89c923fe",
+  "guard-distance-negative-infinity-case.tsv": "6b589054ae459e61e88fba9ded5f499d8691dc21df5c09ed2a960e4c8d1a6cca",
+  "guard-distance-negative-infinity-or.sql": "282fe18defaf1b940fe4c441c7725662bd1523bc45ff48a80b2dea9562cbea0a",
+  "guard-distance-negative-infinity-or.tsv": "7a786cc1d049c62d1a220e2bc43f203ceb44475c51fbad22e578edde9aec9402",
+  "guard-numeric-envelope-and.sql": "c7c398938e2c42fb30bbc084fa7b2399f59c834baf3a0bbcc4d59671921d9858",
+  "guard-numeric-envelope-and.tsv": "b04cba681d79b220d2fc86e9f1538854b1604d42660ea8b2f958ec1743271e49",
+  "guard-numeric-envelope-case.sql": "a11222bd2b5e79303d2e2a117d5197eb0aca6075bdef87cb6b4d3de43c39b525",
+  "guard-numeric-envelope-case.tsv": "6b589054ae459e61e88fba9ded5f499d8691dc21df5c09ed2a960e4c8d1a6cca",
+  "guard-numeric-envelope-or.sql": "3db5dbeb831aa20e3d070456200a927b2ce9368d3fc6fe44bdca1fe7e324bc9f",
+  "guard-numeric-envelope-or.tsv": "7a786cc1d049c62d1a220e2bc43f203ceb44475c51fbad22e578edde9aec9402",
+  "guard-numeric-overflow-and.sql": "153d05031cf54b8adadbc202c07876ab3841f290a032fdaf6a574bceb5f44b19",
+  "guard-numeric-overflow-and.tsv": "b04cba681d79b220d2fc86e9f1538854b1604d42660ea8b2f958ec1743271e49",
+  "guard-numeric-overflow-case.sql": "61cf292e29821b4d468aa34a8d217795ab6d8bb744fd8c2e423784f3d45986fe",
+  "guard-numeric-overflow-case.tsv": "6b589054ae459e61e88fba9ded5f499d8691dc21df5c09ed2a960e4c8d1a6cca",
+  "guard-numeric-overflow-or.sql": "a1693dc845b218547c2fd40ac39066870efd2bc6205e7d50085531b282fc4d67",
+  "guard-numeric-overflow-or.tsv": "7a786cc1d049c62d1a220e2bc43f203ceb44475c51fbad22e578edde9aec9402",
+  "intersects-False-0-carried.sql": "bcf047cbf7e9258378498539400409a5b23bb5e80817f601a937e95a6078415f",
+  "intersects-False-0-carried.tsv": "2d1b3b7ba04366b09997dd021e13784e751024b62bbd39297997fa33a76d7714",
+  "intersects-False-0-cte.sql": "202c851f24cb8748c0287920e3868bd04959a669f66fb9f0692e636462899de5",
+  "intersects-False-0-cte.tsv": "4cb764958b7ac9b5a17ccafe61ab60340754d0192959c469f9d0ce427db7fe07",
+  "intersects-False-0-filter.sql": "9bfdfb165b5084ed97c16b564766ef8ea325daa244f95c37ebbfa5993e3d7f46",
+  "intersects-False-0-filter.tsv": "306983bb42c73ec61b351da0fe372c236a228136385cf51278fbc8827e8b4819",
+  "intersects-False-0-projected.sql": "343211e18dd32f1ad4034fc769a53a8f818684746e887f4cf6270c921160029d",
+  "intersects-False-0-projected.tsv": "4cb764958b7ac9b5a17ccafe61ab60340754d0192959c469f9d0ce427db7fe07",
+  "intersects-False-0.1-carried.sql": "d424291c7728e45a7526bd29e6a707393ce02c5c31ee004aeb61d65da737c778",
+  "intersects-False-0.1-carried.tsv": "2d1b3b7ba04366b09997dd021e13784e751024b62bbd39297997fa33a76d7714",
+  "intersects-False-0.1-cte.sql": "639a80a9d73d460fbe31d909165ea317fc116321f36a88f9b3c44a2c8ae4628d",
+  "intersects-False-0.1-cte.tsv": "4cb764958b7ac9b5a17ccafe61ab60340754d0192959c469f9d0ce427db7fe07",
+  "intersects-False-0.1-filter.sql": "e0b4f24dc0973c96a43a9e568a267c31626a19eaa9bcbbf0adee4c709a174877",
+  "intersects-False-0.1-filter.tsv": "306983bb42c73ec61b351da0fe372c236a228136385cf51278fbc8827e8b4819",
+  "intersects-False-0.1-projected.sql": "dae97ba67c52a50505889385a3977c346ca0b506edf6db2095a2aa4e4b5f48a3",
+  "intersects-False-0.1-projected.tsv": "4cb764958b7ac9b5a17ccafe61ab60340754d0192959c469f9d0ce427db7fe07",
+  "intersects-True-0-carried.sql": "b51645b60c8ce697c243fa66a175d1b43c496b7fb3199f4e6843ed789a45a2b0",
+  "intersects-True-0-carried.tsv": "2d1b3b7ba04366b09997dd021e13784e751024b62bbd39297997fa33a76d7714",
+  "intersects-True-0-cte.sql": "01dad9643d303cd18627c8f5303295ac72039889876fdfaabdeed2af83691c0b",
+  "intersects-True-0-cte.tsv": "4cb764958b7ac9b5a17ccafe61ab60340754d0192959c469f9d0ce427db7fe07",
+  "intersects-True-0-filter.sql": "dc1859e05cc03c3d31652df08ef8df12c5d54486db9ae7f5283600de441387e1",
+  "intersects-True-0-filter.tsv": "306983bb42c73ec61b351da0fe372c236a228136385cf51278fbc8827e8b4819",
+  "intersects-True-0-projected.sql": "f688d31c32a25da57b3f8d456997a46d1a9cb58500b14bd3e27e5cdc4a4901e2",
+  "intersects-True-0-projected.tsv": "4cb764958b7ac9b5a17ccafe61ab60340754d0192959c469f9d0ce427db7fe07",
+  "intersects-True-0.1-carried.sql": "bc3009df0dd3e4fa0f93e65fe87cdf0de06c860b0bf3c18904322fee965a8fab",
+  "intersects-True-0.1-carried.tsv": "2d1b3b7ba04366b09997dd021e13784e751024b62bbd39297997fa33a76d7714",
+  "intersects-True-0.1-cte.sql": "2ea708c5341e440bad90a7373fd26274fb2acc5effaa7db5c4e920d9c2fb309a",
+  "intersects-True-0.1-cte.tsv": "4cb764958b7ac9b5a17ccafe61ab60340754d0192959c469f9d0ce427db7fe07",
+  "intersects-True-0.1-filter.sql": "7226503ee6bdc6f693d29b17ff884d99a83b0ddb196c99b6c4facc5c023661b2",
+  "intersects-True-0.1-filter.tsv": "306983bb42c73ec61b351da0fe372c236a228136385cf51278fbc8827e8b4819",
+  "intersects-True-0.1-projected.sql": "6a3d86d133555dc4320896a70935f96000d5923bd7a25ba24f8f6781b803dbd2",
+  "intersects-True-0.1-projected.tsv": "4cb764958b7ac9b5a17ccafe61ab60340754d0192959c469f9d0ce427db7fe07",
+  "near-contains-False-0-carried.sql": "67875abb2b200702430c60ca3fdf2878682fc732f05e218f2c507ccda9935f1f",
+  "near-contains-False-0-carried.tsv": "d916cc0e55efdef479f47946f0f6e2562417cd58fb913443f26155b0b3bcfe97",
+  "near-contains-False-0-cte.sql": "739d6430b74b304677d056f8aea6d73343a12e4f3a5300401067185f84e5f63c",
+  "near-contains-False-0-cte.tsv": "5799f1f322f948f405229ded07c8b9546e83e45057e5e0c9f8d5fbd62f8ef6b9",
+  "near-contains-False-0-filter.sql": "2279e09bb43487abc097f473f041c5454c30d306115e454d7cd94cb19199f6fc",
+  "near-contains-False-0-filter.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "near-contains-False-0-projected.sql": "d7a73b9626f5eb770a0608aeb2edadf59e5d918d8f97ca02df5ddeb64c26a69d",
+  "near-contains-False-0-projected.tsv": "5799f1f322f948f405229ded07c8b9546e83e45057e5e0c9f8d5fbd62f8ef6b9",
+  "near-contains-False-0.1-carried.sql": "8a5e10aaf074bd572d9ce185fee3e44d8b43f3f6cf193bcb2e8d8b0b52406d8b",
+  "near-contains-False-0.1-carried.tsv": "d916cc0e55efdef479f47946f0f6e2562417cd58fb913443f26155b0b3bcfe97",
+  "near-contains-False-0.1-cte.sql": "9691ac8a6e435c1a656750d8c0c17831dd22a46bd09673526e35a9a564b7a9f5",
+  "near-contains-False-0.1-cte.tsv": "5799f1f322f948f405229ded07c8b9546e83e45057e5e0c9f8d5fbd62f8ef6b9",
+  "near-contains-False-0.1-filter.sql": "8efad2688c7402891237aac38b7d284d5701598d448effe63fb80f95815ef3a4",
+  "near-contains-False-0.1-filter.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "near-contains-False-0.1-projected.sql": "b9d4601b5a9626f2ae123b36056f784131b82f7da9ad30bb3ff41ebd639a1538",
+  "near-contains-False-0.1-projected.tsv": "5799f1f322f948f405229ded07c8b9546e83e45057e5e0c9f8d5fbd62f8ef6b9",
+  "near-contains-True-0-carried.sql": "5a8556afe88c3585509340e2a9c755e52db3f6057cc5fbb58437080a3101ff3d",
+  "near-contains-True-0-carried.tsv": "d916cc0e55efdef479f47946f0f6e2562417cd58fb913443f26155b0b3bcfe97",
+  "near-contains-True-0-cte.sql": "10c9d42166e32db7f935e87dcbad8d34fa2d28af662612e618946abd78f025cc",
+  "near-contains-True-0-cte.tsv": "5799f1f322f948f405229ded07c8b9546e83e45057e5e0c9f8d5fbd62f8ef6b9",
+  "near-contains-True-0-filter.sql": "203a2aa9046c0388c45b6f3b0b2a4feb5d88eff8223c2e11d4ae0463700f8a24",
+  "near-contains-True-0-filter.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "near-contains-True-0-projected.sql": "fde799b912fb2dd8bc99a4d4215bae2f3118a5bb84874861c3a3ea254f86f27b",
+  "near-contains-True-0-projected.tsv": "5799f1f322f948f405229ded07c8b9546e83e45057e5e0c9f8d5fbd62f8ef6b9",
+  "near-contains-True-0.1-carried.sql": "f72e7721b8c33fc66e8b66783979bcce55c63eb6ef107bd90aa7b5b2c484e366",
+  "near-contains-True-0.1-carried.tsv": "d916cc0e55efdef479f47946f0f6e2562417cd58fb913443f26155b0b3bcfe97",
+  "near-contains-True-0.1-cte.sql": "27ed35ade1ec6b6fc8b97fb5a4f170a618b32a24caea65d2066f15f9e1c84174",
+  "near-contains-True-0.1-cte.tsv": "5799f1f322f948f405229ded07c8b9546e83e45057e5e0c9f8d5fbd62f8ef6b9",
+  "near-contains-True-0.1-filter.sql": "5bdd5259477159e502001a48e7838ad072d78281f9750a45f3e8fa4f30a51afe",
+  "near-contains-True-0.1-filter.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "near-contains-True-0.1-projected.sql": "4c1349dc2beaed4f1e5b07a64003c3c05ced4f516573d9b33c7257761c74717d",
+  "near-contains-True-0.1-projected.tsv": "5799f1f322f948f405229ded07c8b9546e83e45057e5e0c9f8d5fbd62f8ef6b9",
+  "near-intersects-False-0-carried.sql": "7add7c7416126d8ef6f18d712563d85d12715c505698dfafb11477eef3196e78",
+  "near-intersects-False-0-carried.tsv": "d916cc0e55efdef479f47946f0f6e2562417cd58fb913443f26155b0b3bcfe97",
+  "near-intersects-False-0-cte.sql": "e54ecb65df930681770b7dc5e9ba549263ca9d6fb31672e1f3253194698d9e8d",
+  "near-intersects-False-0-cte.tsv": "5799f1f322f948f405229ded07c8b9546e83e45057e5e0c9f8d5fbd62f8ef6b9",
+  "near-intersects-False-0-filter.sql": "ebee0b94a7cbdef1f0583e8c176fa6fea0f976f517f6bb5d9060d7e28adce5f0",
+  "near-intersects-False-0-filter.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "near-intersects-False-0-projected.sql": "4119f8038707b2974a46f1023f8b025f6dfbdecb15a0d4582a32c7516e20efcb",
+  "near-intersects-False-0-projected.tsv": "5799f1f322f948f405229ded07c8b9546e83e45057e5e0c9f8d5fbd62f8ef6b9",
+  "near-intersects-False-0.1-carried.sql": "6bb87e6e87778c3f820b20c96e89b4bc2fb3ed1f9033b829cf3753572fbfe783",
+  "near-intersects-False-0.1-carried.tsv": "78d5f9b00af84b17594cb43a082c7d8ed0abf25b688784935fc8664e886e3e33",
+  "near-intersects-False-0.1-cte.sql": "3061eddf661c8d3127e22b52951d69651e2246ac15fcfe42dce94ece2bfd8bd7",
+  "near-intersects-False-0.1-cte.tsv": "30c88555e2dd94a8b0a7071487487304a4bf840b47a1f6aed16ba2ab809373fb",
+  "near-intersects-False-0.1-filter.sql": "03168edaece43912ed4710e29c993de43cd2fa165a317b7331e4bcfeb9e40477",
+  "near-intersects-False-0.1-filter.tsv": "78d5f9b00af84b17594cb43a082c7d8ed0abf25b688784935fc8664e886e3e33",
+  "near-intersects-False-0.1-projected.sql": "66a796c96cbacdfc056f93d9fbbee218eee121b56a00987f24aa840275d07218",
+  "near-intersects-False-0.1-projected.tsv": "30c88555e2dd94a8b0a7071487487304a4bf840b47a1f6aed16ba2ab809373fb",
+  "near-intersects-True-0-carried.sql": "625f2ae48fd1a267623d3dae8016361e2ed0746631c96aba5a910fc53213bcca",
+  "near-intersects-True-0-carried.tsv": "d916cc0e55efdef479f47946f0f6e2562417cd58fb913443f26155b0b3bcfe97",
+  "near-intersects-True-0-cte.sql": "101ef9557b0b71851e0eb34853481db3d41771760277e95985473869448250c3",
+  "near-intersects-True-0-cte.tsv": "5799f1f322f948f405229ded07c8b9546e83e45057e5e0c9f8d5fbd62f8ef6b9",
+  "near-intersects-True-0-filter.sql": "3f555d4ecd6e69391a3b57007f167090a2ac554c25e901390491354a93f48a39",
+  "near-intersects-True-0-filter.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "near-intersects-True-0-projected.sql": "2cf29411539913d983f26c5efa37fa533ca901cfdff2334991ab6ced1e19b807",
+  "near-intersects-True-0-projected.tsv": "5799f1f322f948f405229ded07c8b9546e83e45057e5e0c9f8d5fbd62f8ef6b9",
+  "near-intersects-True-0.1-carried.sql": "0a7d772a6ecd15c0f755a2d513b61af1bdea65574e6ff5704133fa3e06416ae3",
+  "near-intersects-True-0.1-carried.tsv": "78d5f9b00af84b17594cb43a082c7d8ed0abf25b688784935fc8664e886e3e33",
+  "near-intersects-True-0.1-cte.sql": "094685a0e5cc2393dc6cea6bf99d10ac04cd885b9d861403952ce41ccb3d9113",
+  "near-intersects-True-0.1-cte.tsv": "30c88555e2dd94a8b0a7071487487304a4bf840b47a1f6aed16ba2ab809373fb",
+  "near-intersects-True-0.1-filter.sql": "cc3d61b572d510cbdbf96b5fd80556a0e5dd0c1b1f30413c1bfbb7b0345bf108",
+  "near-intersects-True-0.1-filter.tsv": "78d5f9b00af84b17594cb43a082c7d8ed0abf25b688784935fc8664e886e3e33",
+  "near-intersects-True-0.1-projected.sql": "11b95796d2caf5e267a8953a20eaa5f8049b01ae943a4c482d5578ed15bd2edc",
+  "near-intersects-True-0.1-projected.tsv": "30c88555e2dd94a8b0a7071487487304a4bf840b47a1f6aed16ba2ab809373fb",
+  "near-within-False-0-carried.sql": "a8aa34099503dc1ea15084f2c543c33d80de2a62cf055d5785434360b976100c",
+  "near-within-False-0-carried.tsv": "d916cc0e55efdef479f47946f0f6e2562417cd58fb913443f26155b0b3bcfe97",
+  "near-within-False-0-cte.sql": "dc47cc03ac5d310a41116d314f936e77a74a9aaeb907df842e5f794bb62c211a",
+  "near-within-False-0-cte.tsv": "5799f1f322f948f405229ded07c8b9546e83e45057e5e0c9f8d5fbd62f8ef6b9",
+  "near-within-False-0-filter.sql": "3806df34a751eceae7ba1b3f3e27dc6356e6f7639d72e002493532f0329fa072",
+  "near-within-False-0-filter.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "near-within-False-0-projected.sql": "ff62f54e9bab632449e044ee7e16c24b540d9eea368ddf3c7382a0e5d32fecda",
+  "near-within-False-0-projected.tsv": "5799f1f322f948f405229ded07c8b9546e83e45057e5e0c9f8d5fbd62f8ef6b9",
+  "near-within-False-0.1-carried.sql": "650c9fc9ea51ab3d93df379068c74689b95367c3b690eb3ce18b7436a97b9d7e",
+  "near-within-False-0.1-carried.tsv": "d916cc0e55efdef479f47946f0f6e2562417cd58fb913443f26155b0b3bcfe97",
+  "near-within-False-0.1-cte.sql": "4ada36b857435b29b3cc475a3fc9e0c2b94d033208aa574cbc226ea45b85520f",
+  "near-within-False-0.1-cte.tsv": "5799f1f322f948f405229ded07c8b9546e83e45057e5e0c9f8d5fbd62f8ef6b9",
+  "near-within-False-0.1-filter.sql": "a35f9795e938a60b1b7ce4c2d2ef994d48942beeffad0b9cd18daacc5688735a",
+  "near-within-False-0.1-filter.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "near-within-False-0.1-projected.sql": "31e74b5363aa94f98baa8555e0e8c3ce33f4266b6d494ee60357123e402dd3cf",
+  "near-within-False-0.1-projected.tsv": "5799f1f322f948f405229ded07c8b9546e83e45057e5e0c9f8d5fbd62f8ef6b9",
+  "near-within-True-0-carried.sql": "d884153c6423bb63b0a5ccc69f7f76fb2197f9cbcfa7f7f659bb9771a182e3de",
+  "near-within-True-0-carried.tsv": "d916cc0e55efdef479f47946f0f6e2562417cd58fb913443f26155b0b3bcfe97",
+  "near-within-True-0-cte.sql": "9323442fd3eab60448ef0978ad1b6f3c533cc297f22631ae9918dd89203c19d0",
+  "near-within-True-0-cte.tsv": "5799f1f322f948f405229ded07c8b9546e83e45057e5e0c9f8d5fbd62f8ef6b9",
+  "near-within-True-0-filter.sql": "3b053d198d3a3d311019f7dc51b1544bcf11220bb9d5f4675513984fc7bc975c",
+  "near-within-True-0-filter.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "near-within-True-0-projected.sql": "b19d92097b9f0ad3183ce4f05f8771d89c66556822cb637917a2443c7bba5991",
+  "near-within-True-0-projected.tsv": "5799f1f322f948f405229ded07c8b9546e83e45057e5e0c9f8d5fbd62f8ef6b9",
+  "near-within-True-0.1-carried.sql": "8cfd6fac39aea395e9f9ce046ba07bf83d529d96dc5be3885f96bfaa75da94ab",
+  "near-within-True-0.1-carried.tsv": "d916cc0e55efdef479f47946f0f6e2562417cd58fb913443f26155b0b3bcfe97",
+  "near-within-True-0.1-cte.sql": "11639dd71f66f3f25c1745e6ea8dd75df527ef2afc8533244a6e69c3bc935222",
+  "near-within-True-0.1-cte.tsv": "5799f1f322f948f405229ded07c8b9546e83e45057e5e0c9f8d5fbd62f8ef6b9",
+  "near-within-True-0.1-filter.sql": "912aba2f42a6532cabce6cb99562b41ac9bc358e041fdb574b053565209779e5",
+  "near-within-True-0.1-filter.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "near-within-True-0.1-projected.sql": "2da0206fcaf0922238e9904cbdedd2d4d858d4848dd97f596f7b79835ea5ae09",
+  "near-within-True-0.1-projected.tsv": "5799f1f322f948f405229ded07c8b9546e83e45057e5e0c9f8d5fbd62f8ef6b9",
+  "near.parquet": "f9e9495943a97cbf799c61a7a2e3b5142a04703e23af8e55cb97efaff4e3792e",
+  "numeric-envelope.sql": "78d126a614ea1a5e070e04579e5f0fe0efdf6b26be31ae596e480f5030080755",
+  "numeric-envelope.tsv": "7f0076c457b94c37ff928e2604fd848a0bbed51cc4173c9f7b15e045cdeb9ca3",
+  "original-tenth.sql": "8f9d6a46ef35d146c2e18eefe4e68ff3b7da9c8bc8d2bcbbcc97ea29aaf58f2e",
+  "original-tenth.tsv": "28622911b052717991e4ec4f2ccf0e5932ea747572dc21f691ec17250c7b16b2",
+  "self-contains-False-0-carried.sql": "9f8da5bb651461673089fa783da94e67f78cea315f6fad016c1dd01a16008cfa",
+  "self-contains-False-0-carried.tsv": "93285f80f31dfc9ff72062422867ba54f8122ef67739be503076c672ab160b61",
+  "self-contains-False-0-cte.sql": "96cce894da90d159f02fee34378756bfedf7222f9b693145d1e447afeda18e6c",
+  "self-contains-False-0-cte.tsv": "39bed41e9e7f1d74d239c07a8f6389f140d3c884bfb78926f497b43a915b544e",
+  "self-contains-False-0-filter.sql": "fefb9ed3d8603ad4645ca88855ff538a2de4bcbfdfc72170cc041d6750b2928f",
+  "self-contains-False-0-filter.tsv": "316e0356500b249ecee01f7ffd0da45897af6f15bd5e52a5a5ae33080126face",
+  "self-contains-False-0-projected.sql": "75f53554c1f9c3bad39de5a78be39e402738d6b1f3702b4e39f4290ff5c43746",
+  "self-contains-False-0-projected.tsv": "39bed41e9e7f1d74d239c07a8f6389f140d3c884bfb78926f497b43a915b544e",
+  "self-contains-False-0.1-carried.sql": "1f6ce5b19a90c5352de06914cbef6adc9a0d77b4da0883ebb906375b8564c286",
+  "self-contains-False-0.1-carried.tsv": "620f836d600255f78e34b3bdca9ccbd7bc3899a2b18e1513e6c2df2f7de160bd",
+  "self-contains-False-0.1-cte.sql": "41dd41ec899293df1056ae82bab6b9f0a8c9196ae3e9ff2709b7af24f33e1a8e",
+  "self-contains-False-0.1-cte.tsv": "6bbcf1cfd434a8ef1419ddfcc78e031f43e514450eb58c20f5a69b3e525e8415",
+  "self-contains-False-0.1-filter.sql": "5c137420b57d36a99e37a4ea184bbf0442fa2bf54f2f5859e2559d6a2006adce",
+  "self-contains-False-0.1-filter.tsv": "fa91d6b6a59ee3ce61bcc8e1d1e91f47d270a55d265ae2b1372ecaafc00523b9",
+  "self-contains-False-0.1-projected.sql": "83212b54b074eeb931253a23ada54a8a1b14d903d9023db5b52fc8063d2befb7",
+  "self-contains-False-0.1-projected.tsv": "6bbcf1cfd434a8ef1419ddfcc78e031f43e514450eb58c20f5a69b3e525e8415",
+  "self-contains-True-0-carried.sql": "bc92c1b06189c8b293b14f8f22da384456fc123193834b3b97f5dc8db20dc9df",
+  "self-contains-True-0-carried.tsv": "8dcae783de6fecebebc70115f72c9f06fc7050751e447c20331dd0886bed1fff",
+  "self-contains-True-0-cte.sql": "be926a135559b2b1222e1a64e2a918a270614d15cd706a1ab37fa36304962c63",
+  "self-contains-True-0-cte.tsv": "3f7180cb59d3cbe1131c2ed3424f4a6713063fb75f5648423fffd82c3d835620",
+  "self-contains-True-0-filter.sql": "d99544b7fa37fe4323093127c426bba0d552145d2d7912b462fd16689a9f50c3",
+  "self-contains-True-0-filter.tsv": "dd8fb2966190776df22e30fa92d0cfbc20ff5c98add7a2b7fc6301dcfdd5f782",
+  "self-contains-True-0-projected.sql": "a72bdba3ddeb725d9e4971267e8e0c9bafe1a1ece8c3841368501ec83fbbbc41",
+  "self-contains-True-0-projected.tsv": "3f7180cb59d3cbe1131c2ed3424f4a6713063fb75f5648423fffd82c3d835620",
+  "self-contains-True-0.1-carried.sql": "048066de91cc78c06ec15d81c9dafa03e33427f137d0fccfbeb6109c71552e86",
+  "self-contains-True-0.1-carried.tsv": "8dcae783de6fecebebc70115f72c9f06fc7050751e447c20331dd0886bed1fff",
+  "self-contains-True-0.1-cte.sql": "e7e2effecb9fc1d93e73ca643ae848d895aad77916cd6bcfd817f4dcbeac9682",
+  "self-contains-True-0.1-cte.tsv": "3f7180cb59d3cbe1131c2ed3424f4a6713063fb75f5648423fffd82c3d835620",
+  "self-contains-True-0.1-filter.sql": "e1ae6059e9453fc3b6d7c5d1e4413f347ef225eb76a7a13f38f4da0566c299cd",
+  "self-contains-True-0.1-filter.tsv": "dd8fb2966190776df22e30fa92d0cfbc20ff5c98add7a2b7fc6301dcfdd5f782",
+  "self-contains-True-0.1-projected.sql": "ff0344aae20f6405e093da958782363738f127a8056bd80188ea4e4dbcf6bd7a",
+  "self-contains-True-0.1-projected.tsv": "3f7180cb59d3cbe1131c2ed3424f4a6713063fb75f5648423fffd82c3d835620",
+  "self-intersects-False-0-carried.sql": "a6efe8255ed47126d96c63932257f4550a5ba921c3cfba6210c90b369199680a",
+  "self-intersects-False-0-carried.tsv": "91cd1367f7ceffdba5f7175516bc8b80a053a6c4b4802c12f82ac7f1615bab16",
+  "self-intersects-False-0-cte.sql": "6cec2441d60aa80cfa0eb2a1e3c417e513c166bcf75b674c6e6bfa4462078e53",
+  "self-intersects-False-0-cte.tsv": "231721b4f4987a77f5aeff38ddc812255c8d2c200d8fd55c0c81f42adf863e64",
+  "self-intersects-False-0-filter.sql": "81f3569ef54df39ad9dfa4afc2908240bdc1152eda95e8a8df67a7b3eb25df95",
+  "self-intersects-False-0-filter.tsv": "545b45ecbff960d598a37aa338104e46ce314d80fc90740cbc753b4b11cd05c3",
+  "self-intersects-False-0-projected.sql": "1a4f572bfedd3f08aef445059646cc6ef88156601b461542f8518a00daa14b32",
+  "self-intersects-False-0-projected.tsv": "231721b4f4987a77f5aeff38ddc812255c8d2c200d8fd55c0c81f42adf863e64",
+  "self-intersects-False-0.1-carried.sql": "e90d958a6d539dea2e9f33dcb3cf98f8e64752d6a36f34eceff8e9dcacae86ff",
+  "self-intersects-False-0.1-carried.tsv": "91cd1367f7ceffdba5f7175516bc8b80a053a6c4b4802c12f82ac7f1615bab16",
+  "self-intersects-False-0.1-cte.sql": "b163b035c91234570c86afce44c52a827f8d185a7023119c947d29c0389dbe9a",
+  "self-intersects-False-0.1-cte.tsv": "231721b4f4987a77f5aeff38ddc812255c8d2c200d8fd55c0c81f42adf863e64",
+  "self-intersects-False-0.1-filter.sql": "b354369287c6e8455a10065d8efa8bf646c54fad7b97b4a6d26707373117d0d8",
+  "self-intersects-False-0.1-filter.tsv": "545b45ecbff960d598a37aa338104e46ce314d80fc90740cbc753b4b11cd05c3",
+  "self-intersects-False-0.1-projected.sql": "bb8ce77f9b9425c7c14beaa5450f592d895f4716afefbfd20ac68dc9c4dfebaa",
+  "self-intersects-False-0.1-projected.tsv": "231721b4f4987a77f5aeff38ddc812255c8d2c200d8fd55c0c81f42adf863e64",
+  "self-intersects-True-0-carried.sql": "fd07b0cc00b85e277bfb4f43b31ea3edf380fd06994df95241396ef1ad22418a",
+  "self-intersects-True-0-carried.tsv": "91cd1367f7ceffdba5f7175516bc8b80a053a6c4b4802c12f82ac7f1615bab16",
+  "self-intersects-True-0-cte.sql": "5b8265a6213cc28d0d3820b8d02d2b9b06779da0906bb64c998adb8e01896ca2",
+  "self-intersects-True-0-cte.tsv": "231721b4f4987a77f5aeff38ddc812255c8d2c200d8fd55c0c81f42adf863e64",
+  "self-intersects-True-0-filter.sql": "755a81c39821404047951eaa10271a55816d9e3dc1a2c7e9c0e07df8ec6fdc7c",
+  "self-intersects-True-0-filter.tsv": "545b45ecbff960d598a37aa338104e46ce314d80fc90740cbc753b4b11cd05c3",
+  "self-intersects-True-0-projected.sql": "df242bc9849c4bcb01f5bcb839c4a86ecdda1a6aa340be47c317a4373f44b4a5",
+  "self-intersects-True-0-projected.tsv": "231721b4f4987a77f5aeff38ddc812255c8d2c200d8fd55c0c81f42adf863e64",
+  "self-intersects-True-0.1-carried.sql": "818d896a51b49c4116c23fcaf9e6a61ede3f8b20784b5bf669e0f3273622c9a0",
+  "self-intersects-True-0.1-carried.tsv": "91cd1367f7ceffdba5f7175516bc8b80a053a6c4b4802c12f82ac7f1615bab16",
+  "self-intersects-True-0.1-cte.sql": "42ae651f45e1ca07eac428571d0a7c0bbc5b01955f1a7bab903b75b9f9701fb2",
+  "self-intersects-True-0.1-cte.tsv": "231721b4f4987a77f5aeff38ddc812255c8d2c200d8fd55c0c81f42adf863e64",
+  "self-intersects-True-0.1-filter.sql": "6ce1e535c3a1ebe6329fdef5fd4faf14de85cd0919729be70e3aa4cbb0c396d6",
+  "self-intersects-True-0.1-filter.tsv": "545b45ecbff960d598a37aa338104e46ce314d80fc90740cbc753b4b11cd05c3",
+  "self-intersects-True-0.1-projected.sql": "ba6a63fdd897b55e189ca36f3cb717cf28b3e3a145f44f530cd38878a1f9d65d",
+  "self-intersects-True-0.1-projected.tsv": "231721b4f4987a77f5aeff38ddc812255c8d2c200d8fd55c0c81f42adf863e64",
+  "self-within-False-0-carried.sql": "192fb2183780e9e42c691b9d872274de0d5d90c7d0749031bc04201d1ef54d16",
+  "self-within-False-0-carried.tsv": "8dcae783de6fecebebc70115f72c9f06fc7050751e447c20331dd0886bed1fff",
+  "self-within-False-0-cte.sql": "07227019e582627a37ff72ff33e2ff8730bf8e429cde0076e8d3bc790de2741b",
+  "self-within-False-0-cte.tsv": "3f7180cb59d3cbe1131c2ed3424f4a6713063fb75f5648423fffd82c3d835620",
+  "self-within-False-0-filter.sql": "af1521e9715c4ee7e4f44296ceb728b478bef7f16d4c9886e191384b28191d09",
+  "self-within-False-0-filter.tsv": "dd8fb2966190776df22e30fa92d0cfbc20ff5c98add7a2b7fc6301dcfdd5f782",
+  "self-within-False-0-projected.sql": "5428790f62ad5016820e4a64cc68e5674c669228703602d2c77cff4a86788db9",
+  "self-within-False-0-projected.tsv": "3f7180cb59d3cbe1131c2ed3424f4a6713063fb75f5648423fffd82c3d835620",
+  "self-within-False-0.1-carried.sql": "c49693275b7d8b80ef97f234a58059f9669bc5e785e85f4749fe3b0b7221a5c0",
+  "self-within-False-0.1-carried.tsv": "8dcae783de6fecebebc70115f72c9f06fc7050751e447c20331dd0886bed1fff",
+  "self-within-False-0.1-cte.sql": "eebc5222e703e8073bb42d26f1dc580a16269d77f90a4dd615a1d2a060d41d57",
+  "self-within-False-0.1-cte.tsv": "3f7180cb59d3cbe1131c2ed3424f4a6713063fb75f5648423fffd82c3d835620",
+  "self-within-False-0.1-filter.sql": "151976667a2115377a942ebbd7ff44e7a379e1f8759bd2656b7587101371422f",
+  "self-within-False-0.1-filter.tsv": "dd8fb2966190776df22e30fa92d0cfbc20ff5c98add7a2b7fc6301dcfdd5f782",
+  "self-within-False-0.1-projected.sql": "9fcbcd1f199e8e47339ca4092b8c7b862fbc495c0f02c7d3a46df398a6f2803c",
+  "self-within-False-0.1-projected.tsv": "3f7180cb59d3cbe1131c2ed3424f4a6713063fb75f5648423fffd82c3d835620",
+  "self-within-True-0-carried.sql": "965868141efa94490abb3f411d843b53ad26fada3d8aa28581c7324be4666ef0",
+  "self-within-True-0-carried.tsv": "93285f80f31dfc9ff72062422867ba54f8122ef67739be503076c672ab160b61",
+  "self-within-True-0-cte.sql": "6918c213e6a0537e47c4259353e45abc37fdbf51221f3ac56b8d07833005858b",
+  "self-within-True-0-cte.tsv": "39bed41e9e7f1d74d239c07a8f6389f140d3c884bfb78926f497b43a915b544e",
+  "self-within-True-0-filter.sql": "036812f53fadbd7481c027fbfaccc13e744f619121942581a0169b034f82c567",
+  "self-within-True-0-filter.tsv": "316e0356500b249ecee01f7ffd0da45897af6f15bd5e52a5a5ae33080126face",
+  "self-within-True-0-projected.sql": "1c1f5c5a08c5a20b83b33821937754500b4c17417bc98e58c53221abd2164068",
+  "self-within-True-0-projected.tsv": "39bed41e9e7f1d74d239c07a8f6389f140d3c884bfb78926f497b43a915b544e",
+  "self-within-True-0.1-carried.sql": "bc9074a5ca8475b951780b846352de8347cf9faa34a08bc60e33b993bbcd4fed",
+  "self-within-True-0.1-carried.tsv": "620f836d600255f78e34b3bdca9ccbd7bc3899a2b18e1513e6c2df2f7de160bd",
+  "self-within-True-0.1-cte.sql": "16889d34570f89e5c69cfa01d49401700b9e8fc48b6a1c83f220fc6869c378c6",
+  "self-within-True-0.1-cte.tsv": "6bbcf1cfd434a8ef1419ddfcc78e031f43e514450eb58c20f5a69b3e525e8415",
+  "self-within-True-0.1-filter.sql": "d4ab7ad1e069e63c995cb7ede2d24055efe21f0340cc8dc4b00f4b45cdf5b500",
+  "self-within-True-0.1-filter.tsv": "fa91d6b6a59ee3ce61bcc8e1d1e91f47d270a55d265ae2b1372ecaafc00523b9",
+  "self-within-True-0.1-projected.sql": "b35b5f24e0602109171489259a88bdc5c2afbf1c0c3423cdb6c3a4dc157a9ef6",
+  "self-within-True-0.1-projected.tsv": "6bbcf1cfd434a8ef1419ddfcc78e031f43e514450eb58c20f5a69b3e525e8415",
+  "within-False-0-carried.sql": "55d56b5138e98b82085e3f79ff3261cb1b65f18042494d715c6141ac754bbab5",
+  "within-False-0-carried.tsv": "7e1cc72d440badc7a48db5c3020c17e341f3b2a50adc0b289d075952cd41f64a",
+  "within-False-0-cte.sql": "e2808d04c40409457e6b08f796889806499ff98cd926d7d3190a0d0ce7a29714",
+  "within-False-0-cte.tsv": "33e15e9da5d4c32185b2d1280a415797fbbecfc3c76bcaaf508f2ffef4a6a32f",
+  "within-False-0-filter.sql": "eee87987387f50c9588b087152a3827e06ba79db7a6ef2d1a29e31857c49775d",
+  "within-False-0-filter.tsv": "d733c89ebdc607518289e51ede92da3395b2e20ef29f194a1e9d078ca2624834",
+  "within-False-0-projected.sql": "058aba7a020147b8ce916ae472de17812e7d8cf8c77d5ff43db930d26f858772",
+  "within-False-0-projected.tsv": "33e15e9da5d4c32185b2d1280a415797fbbecfc3c76bcaaf508f2ffef4a6a32f",
+  "within-False-0.1-carried.sql": "a2f286c2c9f79f8b347eaaf94187c40e955f6a1c35889213dd8ff9cf3781f693",
+  "within-False-0.1-carried.tsv": "d683d5303750f45d7f287c6bc7d71aaeeb78ef456375b29ad6adc760f4f5f589",
+  "within-False-0.1-cte.sql": "476d85dc0b0d2e1b73fc5b6d80aae6787b64454c63ac4fcf4b676ab6340d8280",
+  "within-False-0.1-cte.tsv": "1224ee00e227ce6259c29d22fd6f96ede10379d7a1e794ea503015cc0dbf95e1",
+  "within-False-0.1-filter.sql": "7760a3393697d39b7ce902c4620495ab14e2394855b7153071f53d8d8258d140",
+  "within-False-0.1-filter.tsv": "6d93068f6569b090269ddc8f29b0aa8b6a825996d41588d3a7321739dd243d4a",
+  "within-False-0.1-projected.sql": "88365aac157b6b4834990262f1e4950aa3d2fa094b0d074c71d3a9878d131d14",
+  "within-False-0.1-projected.tsv": "1224ee00e227ce6259c29d22fd6f96ede10379d7a1e794ea503015cc0dbf95e1",
+  "within-True-0-carried.sql": "7bddefb5bb06d09190600956cdd4150f71ce7a6fd43f1f7fc342639245db0639",
+  "within-True-0-carried.tsv": "fd161154c4f7e3240b86f29e63055f68f0751bbb18265708607169576993a008",
+  "within-True-0-cte.sql": "6879da236b0631a0eb0e52465e6ea62ff790f3bddea50336ab53e49cb0758c45",
+  "within-True-0-cte.tsv": "184b15a0450ea706ad48e90789c6c57de0989a34c6be3083b6aca7a35923c521",
+  "within-True-0-filter.sql": "ece9e39cd3fc9bd43f56f244a78405749fffc607834fedbf7c4b353295e149aa",
+  "within-True-0-filter.tsv": "ef3dee862c1a34ebfa0802c2bbbb02a28443422acfa1dd1daa9c1cf86ea048c5",
+  "within-True-0-projected.sql": "8ca1a060ce49baa2693d40d83b9431a041b57f8630c82037d568081ea412ad41",
+  "within-True-0-projected.tsv": "184b15a0450ea706ad48e90789c6c57de0989a34c6be3083b6aca7a35923c521",
+  "within-True-0.1-carried.sql": "d859646ff2a7b4431067e408b64c9d267a5bab324cdd43dbbae6dba56bd75757",
+  "within-True-0.1-carried.tsv": "6e29ff749d487b6d1176ad6b40191f812b269bf119239b992658dcf5c369bd8d",
+  "within-True-0.1-cte.sql": "8d46a3deaeb5e64df8eabb31db19aa82cc44b68d933fc32df347f2dd709ed75b",
+  "within-True-0.1-cte.tsv": "ac523fe63085f59e7caa2e2be593a1c4660430798c9bb2343f4b4880521b4def",
+  "within-True-0.1-filter.sql": "ee7ec6956b718ac3d09d85be6702192db66e89ce1b7e0261820fa2d275f01666",
+  "within-True-0.1-filter.tsv": "b43a9d2b851585902c8967d8cfd89af6524d44b27729e0df9d85beb30e579821",
+  "within-True-0.1-projected.sql": "93e1a504a1b6f7b4f6c0086b973169093bd52ea55d95b3ec340d898a2db890ab",
+  "within-True-0.1-projected.tsv": "ac523fe63085f59e7caa2e2be593a1c4660430798c9bb2343f4b4880521b4def",
+  "within-own-buffer-0.sql": "b148903cf90925d59f4f64dece074ea590675b225b653b7563de2a0ea3872894",
+  "within-own-buffer-0.tsv": "c8b376663b641c2be152cb924036728411754c90b0e38427f95faf29a373b104",
+  "within-own-buffer-1.sql": "23a97928561b391b2bd5ef9077bb26afd49604bdd5ea495240b42e86fde98e2b",
+  "within-own-buffer-1.tsv": "d18ce778b0b69cb7df2f2375ceb2042d342ac6ee8391619f72dc6aea81c8f964",
+  "within-own-region-buffer-0.sql": "3aff51c74382d4634e851c17076e8da15f3922945340793693433db81bbb07d7",
+  "within-own-region-buffer-0.tsv": "6b589054ae459e61e88fba9ded5f499d8691dc21df5c09ed2a960e4c8d1a6cca",
+  "within-own-region-buffer-1.sql": "80845c95d8bd22de545a0f2eb7047c3d305fda9de7bcc1b51442d369f0e37fe2",
+  "within-own-region-buffer-1.tsv": "6b589054ae459e61e88fba9ded5f499d8691dc21df5c09ed2a960e4c8d1a6cca",
+  "within-shared-catchments-count-0.sql": "6d3f97ad1425cc95bff6918e589313776fc7f0a0a6604b7a1a63300ea84a45cb",
+  "within-shared-catchments-count-0.tsv": "7d2720be8117bfcd07be023df219e3936746cd31295576b4077351d98c6fe3a5",
+  "within-shared-catchments-count-1.sql": "00f1eda5f939a744fc73d2ed0663953bcd44968848157deb128d29e543293d32",
+  "within-shared-catchments-count-1.tsv": "7d2720be8117bfcd07be023df219e3936746cd31295576b4077351d98c6fe3a5",
+  "within-shared-catchments-rows-0.sql": "d779417134c0220fc7312621a614c2f9e95f69975abfdceea6a4ca6fbc23ecd6",
+  "within-shared-catchments-rows-0.tsv": "b8db86acc41372a712db825da2448f2a2564ee41142194b22057a7fcf85f22a4",
+  "within-shared-catchments-rows-1.sql": "a56fe76a9344ed30caa81256a09d7cbc41e5cf42965877faf0b22e957ddd11f0",
+  "within-shared-catchments-rows-1.tsv": "b8db86acc41372a712db825da2448f2a2564ee41142194b22057a7fcf85f22a4"
+ }
+}

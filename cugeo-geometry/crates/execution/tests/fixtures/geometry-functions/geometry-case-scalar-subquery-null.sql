@@ -1,0 +1,1 @@
+SELECT id, (SELECT CASE WHEN id > 0 THEN ST_GeomFromWKB(geom) ELSE NULL END FROM flat WHERE id = 15) AS g FROM flat ORDER BY id

@@ -1,0 +1,73 @@
+{
+ "capture_sha256": "dced17044bdf157fd3c6564f132a7e5d8f864507cf647722133be311caa74a66",
+ "cases": [
+  "project",
+  "filter-past-int64",
+  "filter-negative",
+  "filter-scales",
+  "filter-null"
+ ],
+ "errors": [
+  {
+   "name": "N18",
+   "row": 1,
+   "sqlstate": "22003",
+   "text": "1e16"
+  },
+  {
+   "name": "W19",
+   "row": 1,
+   "sqlstate": "22003",
+   "text": "1e19"
+  },
+  {
+   "name": "W19S",
+   "row": 1,
+   "sqlstate": "22003",
+   "text": "1e15"
+  },
+  {
+   "name": "W38",
+   "row": 1,
+   "sqlstate": "22003",
+   "text": "1e38"
+  },
+  {
+   "name": "W38S",
+   "row": 1,
+   "sqlstate": "22003",
+   "text": "-1e28"
+  }
+ ],
+ "generator": "not in the repository: tools/shapefile_wide_decimal_file_fixture.py; removed with the live PostGIS reference",
+ "input_sha256": {
+  "crates/execution/tests/fixtures/shapefile/bad_wide_decimals.dbf": "bd1b2840d2c0f2777ac39ac88f56f4f09ff166d4fc8e53531bba14e5ff90a5d8",
+  "crates/execution/tests/fixtures/shapefile/wide_decimals.dbf": "f0148cc4bd21852876a934ad31a9695eb550273f3547255398e184a904e2957e"
+ },
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\"",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "filter-negative.sql": "fc1e3fa307d85144d492ec406425a07ee57af11caf0d08d25ff64fc41fdaaad7",
+  "filter-negative.tsv": "102bc8bedccf42a970fb224ddaf87eb2e36b810e4ba7ae8daa32d513463d8ae0",
+  "filter-null.sql": "c9a732111dfd9b8bb9223d72e6e4b95da162b6aa53fb9a58ca812edcde986515",
+  "filter-null.tsv": "56c47cb32092661c2f3438298862e0759fa78694dbe78060f6369502f4386a09",
+  "filter-past-int64.sql": "fd06bb0f5177f820ad2064c4c20e0026673fa78ec1c42327318d6ebfdf0a5bbf",
+  "filter-past-int64.tsv": "b5905076bb6448c0a2f599a014c31f110082945d5210b04dd0e9c5225963ee74",
+  "filter-scales.sql": "84d1f287288b82c85a313f573c87b1f9d37154074b6834d860addd09f76a7cef",
+  "filter-scales.tsv": "1d5690ba665d45766de4828e608f18b0cb3ac483f1cc1676dd3dba38b358725d",
+  "project.sql": "5a1cc6a525d9d41f189859dad20e5a621a2ae56af636a1cdce86377d9208ad65",
+  "project.tsv": "21a5e9541e05bd9d2ec6ad63410b1a1c6e92c8572f677b7f1aebd86ed0323204"
+ },
+ "tables": {
+  "ws": "wide_decimals"
+ }
+}

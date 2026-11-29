@@ -1,0 +1,980 @@
+{
+ "capture_sha256": "560b2576c68d2252d8b69ae285c4cc739a5003b2fe433e0e8d1017edfcd33bea",
+ "cases": [
+  {
+   "answer": {
+    "ewkb": "0101000000000000000000f03f0000000000000040",
+    "ewkt": "POINT(1 2)",
+    "srid": 0
+   },
+   "name": "set_point_zero",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT(1 2)'), 0)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000020e6100000000000000000f03f0000000000000040",
+    "ewkt": "SRID=4326;POINT(1 2)",
+    "srid": 4326
+   },
+   "name": "set_point_epsg_4326",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT(1 2)'), 4326)"
+  },
+  {
+   "answer": {
+    "ewkb": "010100002040e20100000000000000f03f0000000000000040",
+    "ewkt": "SRID=123456;POINT(1 2)",
+    "srid": 123456
+   },
+   "name": "set_point_missing_positive",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT(1 2)'), 123456)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000020583e0f00000000000000f03f0000000000000040",
+    "ewkt": "SRID=999000;POINT(1 2)",
+    "srid": 999000
+   },
+   "name": "set_point_reserved_start",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT(1 2)'), 999000)"
+  },
+  {
+   "answer": {
+    "ewkb": "01010000203f420f00000000000000f03f0000000000000040",
+    "ewkt": "SRID=999999;POINT(1 2)",
+    "srid": 999999
+   },
+   "name": "set_point_reserved_end",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT(1 2)'), 999999)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000000000000000000f03f0000000000000040",
+    "ewkt": "POINT(1 2)",
+    "srid": 0
+   },
+   "name": "set_point_negative",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT(1 2)'), -1)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000000000000000000f03f0000000000000040",
+    "ewkt": "POINT(1 2)",
+    "srid": 0
+   },
+   "name": "set_point_minimum_int4",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT(1 2)'), -2147483648)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000020703f0f00000000000000f03f0000000000000040",
+    "ewkt": "SRID=999280;POINT(1 2)",
+    "srid": 999280
+   },
+   "name": "set_point_maximum_int4",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT(1 2)'), 2147483647)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000000000000000000f03f0000000000000040",
+    "ewkt": "POINT(1 2)",
+    "srid": 0
+   },
+   "name": "set_point_boundary_-2147483647",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT(1 2)'), -2147483647)"
+  },
+  {
+   "answer": {
+    "ewkb": "010100002001000000000000000000f03f0000000000000040",
+    "ewkt": "SRID=1;POINT(1 2)",
+    "srid": 1
+   },
+   "name": "set_point_boundary_1",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT(1 2)'), 1)"
+  },
+  {
+   "answer": {
+    "ewkb": "01010000203e420f00000000000000f03f0000000000000040",
+    "ewkt": "SRID=999998;POINT(1 2)",
+    "srid": 999998
+   },
+   "name": "set_point_boundary_999998",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT(1 2)'), 999998)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000020593e0f00000000000000f03f0000000000000040",
+    "ewkt": "SRID=999001;POINT(1 2)",
+    "srid": 999001
+   },
+   "name": "set_point_boundary_1000000",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT(1 2)'), 1000000)"
+  },
+  {
+   "answer": {
+    "ewkb": "01010000205a3e0f00000000000000f03f0000000000000040",
+    "ewkt": "SRID=999002;POINT(1 2)",
+    "srid": 999002
+   },
+   "name": "set_point_boundary_1000001",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT(1 2)'), 1000001)"
+  },
+  {
+   "answer": {
+    "ewkb": "01010000203e420f00000000000000f03f0000000000000040",
+    "ewkt": "SRID=999998;POINT(1 2)",
+    "srid": 999998
+   },
+   "name": "set_point_boundary_1000997",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT(1 2)'), 1000997)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000020583e0f00000000000000f03f0000000000000040",
+    "ewkt": "SRID=999000;POINT(1 2)",
+    "srid": 999000
+   },
+   "name": "set_point_boundary_1000998",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT(1 2)'), 1000998)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000020593e0f00000000000000f03f0000000000000040",
+    "ewkt": "SRID=999001;POINT(1 2)",
+    "srid": 999001
+   },
+   "name": "set_point_boundary_1000999",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT(1 2)'), 1000999)"
+  },
+  {
+   "answer": {
+    "ewkb": "01010000203e420f00000000000000f03f0000000000000040",
+    "ewkt": "SRID=999998;POINT(1 2)",
+    "srid": 999998
+   },
+   "name": "set_point_boundary_1001996",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT(1 2)'), 1001996)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000020583e0f00000000000000f03f0000000000000040",
+    "ewkt": "SRID=999000;POINT(1 2)",
+    "srid": 999000
+   },
+   "name": "set_point_boundary_1001997",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT(1 2)'), 1001997)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000020593e0f00000000000000f03f0000000000000040",
+    "ewkt": "SRID=999001;POINT(1 2)",
+    "srid": 999001
+   },
+   "name": "set_point_boundary_1001998",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT(1 2)'), 1001998)"
+  },
+  {
+   "answer": {
+    "ewkb": "01010000206f3f0f00000000000000f03f0000000000000040",
+    "ewkt": "SRID=999279;POINT(1 2)",
+    "srid": 999279
+   },
+   "name": "set_point_boundary_2147483646",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT(1 2)'), 2147483646)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000000000000000000f87f000000000000f87f",
+    "ewkt": "POINT EMPTY",
+    "srid": 0
+   },
+   "name": "set_empty_zero",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT EMPTY'), 0)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000020e6100000000000000000f87f000000000000f87f",
+    "ewkt": "SRID=4326;POINT EMPTY",
+    "srid": 4326
+   },
+   "name": "set_empty_epsg_4326",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT EMPTY'), 4326)"
+  },
+  {
+   "answer": {
+    "ewkb": "010100002040e20100000000000000f87f000000000000f87f",
+    "ewkt": "SRID=123456;POINT EMPTY",
+    "srid": 123456
+   },
+   "name": "set_empty_missing_positive",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT EMPTY'), 123456)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000020583e0f00000000000000f87f000000000000f87f",
+    "ewkt": "SRID=999000;POINT EMPTY",
+    "srid": 999000
+   },
+   "name": "set_empty_reserved_start",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT EMPTY'), 999000)"
+  },
+  {
+   "answer": {
+    "ewkb": "01010000203f420f00000000000000f87f000000000000f87f",
+    "ewkt": "SRID=999999;POINT EMPTY",
+    "srid": 999999
+   },
+   "name": "set_empty_reserved_end",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT EMPTY'), 999999)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000000000000000000f87f000000000000f87f",
+    "ewkt": "POINT EMPTY",
+    "srid": 0
+   },
+   "name": "set_empty_negative",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT EMPTY'), -1)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000000000000000000f87f000000000000f87f",
+    "ewkt": "POINT EMPTY",
+    "srid": 0
+   },
+   "name": "set_empty_minimum_int4",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT EMPTY'), -2147483648)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000020703f0f00000000000000f87f000000000000f87f",
+    "ewkt": "SRID=999280;POINT EMPTY",
+    "srid": 999280
+   },
+   "name": "set_empty_maximum_int4",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT EMPTY'), 2147483647)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000000000000000000f87f000000000000f87f",
+    "ewkt": "POINT EMPTY",
+    "srid": 0
+   },
+   "name": "set_empty_boundary_-2147483647",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT EMPTY'), -2147483647)"
+  },
+  {
+   "answer": {
+    "ewkb": "010100002001000000000000000000f87f000000000000f87f",
+    "ewkt": "SRID=1;POINT EMPTY",
+    "srid": 1
+   },
+   "name": "set_empty_boundary_1",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT EMPTY'), 1)"
+  },
+  {
+   "answer": {
+    "ewkb": "01010000203e420f00000000000000f87f000000000000f87f",
+    "ewkt": "SRID=999998;POINT EMPTY",
+    "srid": 999998
+   },
+   "name": "set_empty_boundary_999998",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT EMPTY'), 999998)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000020593e0f00000000000000f87f000000000000f87f",
+    "ewkt": "SRID=999001;POINT EMPTY",
+    "srid": 999001
+   },
+   "name": "set_empty_boundary_1000000",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT EMPTY'), 1000000)"
+  },
+  {
+   "answer": {
+    "ewkb": "01010000205a3e0f00000000000000f87f000000000000f87f",
+    "ewkt": "SRID=999002;POINT EMPTY",
+    "srid": 999002
+   },
+   "name": "set_empty_boundary_1000001",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT EMPTY'), 1000001)"
+  },
+  {
+   "answer": {
+    "ewkb": "01010000203e420f00000000000000f87f000000000000f87f",
+    "ewkt": "SRID=999998;POINT EMPTY",
+    "srid": 999998
+   },
+   "name": "set_empty_boundary_1000997",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT EMPTY'), 1000997)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000020583e0f00000000000000f87f000000000000f87f",
+    "ewkt": "SRID=999000;POINT EMPTY",
+    "srid": 999000
+   },
+   "name": "set_empty_boundary_1000998",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT EMPTY'), 1000998)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000020593e0f00000000000000f87f000000000000f87f",
+    "ewkt": "SRID=999001;POINT EMPTY",
+    "srid": 999001
+   },
+   "name": "set_empty_boundary_1000999",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT EMPTY'), 1000999)"
+  },
+  {
+   "answer": {
+    "ewkb": "01010000203e420f00000000000000f87f000000000000f87f",
+    "ewkt": "SRID=999998;POINT EMPTY",
+    "srid": 999998
+   },
+   "name": "set_empty_boundary_1001996",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT EMPTY'), 1001996)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000020583e0f00000000000000f87f000000000000f87f",
+    "ewkt": "SRID=999000;POINT EMPTY",
+    "srid": 999000
+   },
+   "name": "set_empty_boundary_1001997",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT EMPTY'), 1001997)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000020593e0f00000000000000f87f000000000000f87f",
+    "ewkt": "SRID=999001;POINT EMPTY",
+    "srid": 999001
+   },
+   "name": "set_empty_boundary_1001998",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT EMPTY'), 1001998)"
+  },
+  {
+   "answer": {
+    "ewkb": "01010000206f3f0f00000000000000f87f000000000000f87f",
+    "ewkt": "SRID=999279;POINT EMPTY",
+    "srid": 999279
+   },
+   "name": "set_empty_boundary_2147483646",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT EMPTY'), 2147483646)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000080000000000000f03f00000000000000400000000000000840",
+    "ewkt": "POINT(1 2 3)",
+    "srid": 0
+   },
+   "name": "set_z_zero",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT Z (1 2 3)'), 0)"
+  },
+  {
+   "answer": {
+    "ewkb": "01010000a0e6100000000000000000f03f00000000000000400000000000000840",
+    "ewkt": "SRID=4326;POINT(1 2 3)",
+    "srid": 4326
+   },
+   "name": "set_z_epsg_4326",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT Z (1 2 3)'), 4326)"
+  },
+  {
+   "answer": {
+    "ewkb": "01010000a040e20100000000000000f03f00000000000000400000000000000840",
+    "ewkt": "SRID=123456;POINT(1 2 3)",
+    "srid": 123456
+   },
+   "name": "set_z_missing_positive",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT Z (1 2 3)'), 123456)"
+  },
+  {
+   "answer": {
+    "ewkb": "01010000a0583e0f00000000000000f03f00000000000000400000000000000840",
+    "ewkt": "SRID=999000;POINT(1 2 3)",
+    "srid": 999000
+   },
+   "name": "set_z_reserved_start",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT Z (1 2 3)'), 999000)"
+  },
+  {
+   "answer": {
+    "ewkb": "01010000a03f420f00000000000000f03f00000000000000400000000000000840",
+    "ewkt": "SRID=999999;POINT(1 2 3)",
+    "srid": 999999
+   },
+   "name": "set_z_reserved_end",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT Z (1 2 3)'), 999999)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000080000000000000f03f00000000000000400000000000000840",
+    "ewkt": "POINT(1 2 3)",
+    "srid": 0
+   },
+   "name": "set_z_negative",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT Z (1 2 3)'), -1)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000080000000000000f03f00000000000000400000000000000840",
+    "ewkt": "POINT(1 2 3)",
+    "srid": 0
+   },
+   "name": "set_z_minimum_int4",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT Z (1 2 3)'), -2147483648)"
+  },
+  {
+   "answer": {
+    "ewkb": "01010000a0703f0f00000000000000f03f00000000000000400000000000000840",
+    "ewkt": "SRID=999280;POINT(1 2 3)",
+    "srid": 999280
+   },
+   "name": "set_z_maximum_int4",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT Z (1 2 3)'), 2147483647)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000080000000000000f03f00000000000000400000000000000840",
+    "ewkt": "POINT(1 2 3)",
+    "srid": 0
+   },
+   "name": "set_z_boundary_-2147483647",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT Z (1 2 3)'), -2147483647)"
+  },
+  {
+   "answer": {
+    "ewkb": "01010000a001000000000000000000f03f00000000000000400000000000000840",
+    "ewkt": "SRID=1;POINT(1 2 3)",
+    "srid": 1
+   },
+   "name": "set_z_boundary_1",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT Z (1 2 3)'), 1)"
+  },
+  {
+   "answer": {
+    "ewkb": "01010000a03e420f00000000000000f03f00000000000000400000000000000840",
+    "ewkt": "SRID=999998;POINT(1 2 3)",
+    "srid": 999998
+   },
+   "name": "set_z_boundary_999998",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT Z (1 2 3)'), 999998)"
+  },
+  {
+   "answer": {
+    "ewkb": "01010000a0593e0f00000000000000f03f00000000000000400000000000000840",
+    "ewkt": "SRID=999001;POINT(1 2 3)",
+    "srid": 999001
+   },
+   "name": "set_z_boundary_1000000",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT Z (1 2 3)'), 1000000)"
+  },
+  {
+   "answer": {
+    "ewkb": "01010000a05a3e0f00000000000000f03f00000000000000400000000000000840",
+    "ewkt": "SRID=999002;POINT(1 2 3)",
+    "srid": 999002
+   },
+   "name": "set_z_boundary_1000001",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT Z (1 2 3)'), 1000001)"
+  },
+  {
+   "answer": {
+    "ewkb": "01010000a03e420f00000000000000f03f00000000000000400000000000000840",
+    "ewkt": "SRID=999998;POINT(1 2 3)",
+    "srid": 999998
+   },
+   "name": "set_z_boundary_1000997",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT Z (1 2 3)'), 1000997)"
+  },
+  {
+   "answer": {
+    "ewkb": "01010000a0583e0f00000000000000f03f00000000000000400000000000000840",
+    "ewkt": "SRID=999000;POINT(1 2 3)",
+    "srid": 999000
+   },
+   "name": "set_z_boundary_1000998",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT Z (1 2 3)'), 1000998)"
+  },
+  {
+   "answer": {
+    "ewkb": "01010000a0593e0f00000000000000f03f00000000000000400000000000000840",
+    "ewkt": "SRID=999001;POINT(1 2 3)",
+    "srid": 999001
+   },
+   "name": "set_z_boundary_1000999",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT Z (1 2 3)'), 1000999)"
+  },
+  {
+   "answer": {
+    "ewkb": "01010000a03e420f00000000000000f03f00000000000000400000000000000840",
+    "ewkt": "SRID=999998;POINT(1 2 3)",
+    "srid": 999998
+   },
+   "name": "set_z_boundary_1001996",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT Z (1 2 3)'), 1001996)"
+  },
+  {
+   "answer": {
+    "ewkb": "01010000a0583e0f00000000000000f03f00000000000000400000000000000840",
+    "ewkt": "SRID=999000;POINT(1 2 3)",
+    "srid": 999000
+   },
+   "name": "set_z_boundary_1001997",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT Z (1 2 3)'), 1001997)"
+  },
+  {
+   "answer": {
+    "ewkb": "01010000a0593e0f00000000000000f03f00000000000000400000000000000840",
+    "ewkt": "SRID=999001;POINT(1 2 3)",
+    "srid": 999001
+   },
+   "name": "set_z_boundary_1001998",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT Z (1 2 3)'), 1001998)"
+  },
+  {
+   "answer": {
+    "ewkb": "01010000a06f3f0f00000000000000f03f00000000000000400000000000000840",
+    "ewkt": "SRID=999279;POINT(1 2 3)",
+    "srid": 999279
+   },
+   "name": "set_z_boundary_2147483646",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT Z (1 2 3)'), 2147483646)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000040000000000000f03f00000000000000400000000000001040",
+    "ewkt": "POINTM(1 2 4)",
+    "srid": 0
+   },
+   "name": "set_m_zero",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT M (1 2 4)'), 0)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000060e6100000000000000000f03f00000000000000400000000000001040",
+    "ewkt": "SRID=4326;POINTM(1 2 4)",
+    "srid": 4326
+   },
+   "name": "set_m_epsg_4326",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT M (1 2 4)'), 4326)"
+  },
+  {
+   "answer": {
+    "ewkb": "010100006040e20100000000000000f03f00000000000000400000000000001040",
+    "ewkt": "SRID=123456;POINTM(1 2 4)",
+    "srid": 123456
+   },
+   "name": "set_m_missing_positive",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT M (1 2 4)'), 123456)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000060583e0f00000000000000f03f00000000000000400000000000001040",
+    "ewkt": "SRID=999000;POINTM(1 2 4)",
+    "srid": 999000
+   },
+   "name": "set_m_reserved_start",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT M (1 2 4)'), 999000)"
+  },
+  {
+   "answer": {
+    "ewkb": "01010000603f420f00000000000000f03f00000000000000400000000000001040",
+    "ewkt": "SRID=999999;POINTM(1 2 4)",
+    "srid": 999999
+   },
+   "name": "set_m_reserved_end",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT M (1 2 4)'), 999999)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000040000000000000f03f00000000000000400000000000001040",
+    "ewkt": "POINTM(1 2 4)",
+    "srid": 0
+   },
+   "name": "set_m_negative",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT M (1 2 4)'), -1)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000040000000000000f03f00000000000000400000000000001040",
+    "ewkt": "POINTM(1 2 4)",
+    "srid": 0
+   },
+   "name": "set_m_minimum_int4",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT M (1 2 4)'), -2147483648)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000060703f0f00000000000000f03f00000000000000400000000000001040",
+    "ewkt": "SRID=999280;POINTM(1 2 4)",
+    "srid": 999280
+   },
+   "name": "set_m_maximum_int4",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT M (1 2 4)'), 2147483647)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000040000000000000f03f00000000000000400000000000001040",
+    "ewkt": "POINTM(1 2 4)",
+    "srid": 0
+   },
+   "name": "set_m_boundary_-2147483647",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT M (1 2 4)'), -2147483647)"
+  },
+  {
+   "answer": {
+    "ewkb": "010100006001000000000000000000f03f00000000000000400000000000001040",
+    "ewkt": "SRID=1;POINTM(1 2 4)",
+    "srid": 1
+   },
+   "name": "set_m_boundary_1",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT M (1 2 4)'), 1)"
+  },
+  {
+   "answer": {
+    "ewkb": "01010000603e420f00000000000000f03f00000000000000400000000000001040",
+    "ewkt": "SRID=999998;POINTM(1 2 4)",
+    "srid": 999998
+   },
+   "name": "set_m_boundary_999998",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT M (1 2 4)'), 999998)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000060593e0f00000000000000f03f00000000000000400000000000001040",
+    "ewkt": "SRID=999001;POINTM(1 2 4)",
+    "srid": 999001
+   },
+   "name": "set_m_boundary_1000000",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT M (1 2 4)'), 1000000)"
+  },
+  {
+   "answer": {
+    "ewkb": "01010000605a3e0f00000000000000f03f00000000000000400000000000001040",
+    "ewkt": "SRID=999002;POINTM(1 2 4)",
+    "srid": 999002
+   },
+   "name": "set_m_boundary_1000001",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT M (1 2 4)'), 1000001)"
+  },
+  {
+   "answer": {
+    "ewkb": "01010000603e420f00000000000000f03f00000000000000400000000000001040",
+    "ewkt": "SRID=999998;POINTM(1 2 4)",
+    "srid": 999998
+   },
+   "name": "set_m_boundary_1000997",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT M (1 2 4)'), 1000997)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000060583e0f00000000000000f03f00000000000000400000000000001040",
+    "ewkt": "SRID=999000;POINTM(1 2 4)",
+    "srid": 999000
+   },
+   "name": "set_m_boundary_1000998",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT M (1 2 4)'), 1000998)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000060593e0f00000000000000f03f00000000000000400000000000001040",
+    "ewkt": "SRID=999001;POINTM(1 2 4)",
+    "srid": 999001
+   },
+   "name": "set_m_boundary_1000999",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT M (1 2 4)'), 1000999)"
+  },
+  {
+   "answer": {
+    "ewkb": "01010000603e420f00000000000000f03f00000000000000400000000000001040",
+    "ewkt": "SRID=999998;POINTM(1 2 4)",
+    "srid": 999998
+   },
+   "name": "set_m_boundary_1001996",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT M (1 2 4)'), 1001996)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000060583e0f00000000000000f03f00000000000000400000000000001040",
+    "ewkt": "SRID=999000;POINTM(1 2 4)",
+    "srid": 999000
+   },
+   "name": "set_m_boundary_1001997",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT M (1 2 4)'), 1001997)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000060593e0f00000000000000f03f00000000000000400000000000001040",
+    "ewkt": "SRID=999001;POINTM(1 2 4)",
+    "srid": 999001
+   },
+   "name": "set_m_boundary_1001998",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT M (1 2 4)'), 1001998)"
+  },
+  {
+   "answer": {
+    "ewkb": "01010000606f3f0f00000000000000f03f00000000000000400000000000001040",
+    "ewkt": "SRID=999279;POINTM(1 2 4)",
+    "srid": 999279
+   },
+   "name": "set_m_boundary_2147483646",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT M (1 2 4)'), 2147483646)"
+  },
+  {
+   "answer": {
+    "ewkb": null,
+    "ewkt": null,
+    "srid": null
+   },
+   "name": "set_null_geometry",
+   "sql": "ST_SetSRID(NULL::geometry, 4326)"
+  },
+  {
+   "answer": {
+    "ewkb": null,
+    "ewkt": null,
+    "srid": null
+   },
+   "name": "set_null_srid",
+   "sql": "ST_SetSRID(ST_GeomFromText('POINT(1 2)'), NULL::int4)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000000000000000000f03f0000000000000040",
+    "ewkt": "POINT(1 2)",
+    "srid": 0
+   },
+   "name": "encoded_override_zero",
+   "sql": "ST_GeomFromWKB(decode('0101000020e6100000000000000000f03f0000000000000040', 'hex'), 0)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000020110f0000000000000000f03f0000000000000040",
+    "ewkt": "SRID=3857;POINT(1 2)",
+    "srid": 3857
+   },
+   "name": "encoded_override_3857",
+   "sql": "ST_GeomFromWKB(decode('0101000020e6100000000000000000f03f0000000000000040', 'hex'), 3857)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000020e6100000000000000000f03f0000000000000040",
+    "ewkt": "SRID=4326;POINT(1 2)",
+    "srid": 4326
+   },
+   "name": "encoded_one_argument",
+   "sql": "ST_GeomFromWKB(decode('0101000020e6100000000000000000f03f0000000000000040', 'hex'))"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000000000000000000f03f0000000000000040",
+    "ewkt": "POINT(1 2)",
+    "srid": 0
+   },
+   "name": "plain_one_argument",
+   "sql": "ST_GeomFromWKB(decode('0101000000000000000000f03f0000000000000040', 'hex'))"
+  },
+  {
+   "answer": {
+    "ewkb": null,
+    "ewkt": null,
+    "srid": null
+   },
+   "name": "null_wkb",
+   "sql": "ST_GeomFromWKB(NULL::bytea, 4326)"
+  },
+  {
+   "answer": {
+    "ewkb": null,
+    "ewkt": null,
+    "srid": null
+   },
+   "name": "null_srid",
+   "sql": "ST_GeomFromWKB(decode('0101000020e6100000000000000000f03f0000000000000040', 'hex'), NULL::int4)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000000000000000000f03f0000000000000040",
+    "ewkt": "POINT(1 2)",
+    "srid": 0
+   },
+   "name": "geometry_relabel_point_zero",
+   "sql": "ST_GeomFromWKB(ST_SetSRID(ST_GeomFromText('POINT(1 2)'), 3857), 0)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000020110f0000000000000000f03f0000000000000040",
+    "ewkt": "SRID=3857;POINT(1 2)",
+    "srid": 3857
+   },
+   "name": "geometry_relabel_point_3857",
+   "sql": "ST_GeomFromWKB(ST_SetSRID(ST_GeomFromText('POINT(1 2)'), 3857), 3857)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000020e6100000000000000000f03f0000000000000040",
+    "ewkt": "SRID=4326;POINT(1 2)",
+    "srid": 4326
+   },
+   "name": "geometry_relabel_point_epsg_4326",
+   "sql": "ST_GeomFromWKB(ST_SetSRID(ST_GeomFromText('POINT(1 2)'), 3857), 4326)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000000000000000000f03f0000000000000040",
+    "ewkt": "POINT(1 2)",
+    "srid": 0
+   },
+   "name": "geometry_relabel_point_negative",
+   "sql": "ST_GeomFromWKB(ST_SetSRID(ST_GeomFromText('POINT(1 2)'), 3857), -1)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000000000000000000f87f000000000000f87f",
+    "ewkt": "POINT EMPTY",
+    "srid": 0
+   },
+   "name": "geometry_relabel_empty_zero",
+   "sql": "ST_GeomFromWKB(ST_SetSRID(ST_GeomFromText('POINT EMPTY'), 3857), 0)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000020110f0000000000000000f87f000000000000f87f",
+    "ewkt": "SRID=3857;POINT EMPTY",
+    "srid": 3857
+   },
+   "name": "geometry_relabel_empty_3857",
+   "sql": "ST_GeomFromWKB(ST_SetSRID(ST_GeomFromText('POINT EMPTY'), 3857), 3857)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000020e6100000000000000000f87f000000000000f87f",
+    "ewkt": "SRID=4326;POINT EMPTY",
+    "srid": 4326
+   },
+   "name": "geometry_relabel_empty_epsg_4326",
+   "sql": "ST_GeomFromWKB(ST_SetSRID(ST_GeomFromText('POINT EMPTY'), 3857), 4326)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000000000000000000f87f000000000000f87f",
+    "ewkt": "POINT EMPTY",
+    "srid": 0
+   },
+   "name": "geometry_relabel_empty_negative",
+   "sql": "ST_GeomFromWKB(ST_SetSRID(ST_GeomFromText('POINT EMPTY'), 3857), -1)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000080000000000000f03f00000000000000400000000000000840",
+    "ewkt": "POINT(1 2 3)",
+    "srid": 0
+   },
+   "name": "geometry_relabel_z_zero",
+   "sql": "ST_GeomFromWKB(ST_SetSRID(ST_GeomFromText('POINT Z (1 2 3)'), 3857), 0)"
+  },
+  {
+   "answer": {
+    "ewkb": "01010000a0110f0000000000000000f03f00000000000000400000000000000840",
+    "ewkt": "SRID=3857;POINT(1 2 3)",
+    "srid": 3857
+   },
+   "name": "geometry_relabel_z_3857",
+   "sql": "ST_GeomFromWKB(ST_SetSRID(ST_GeomFromText('POINT Z (1 2 3)'), 3857), 3857)"
+  },
+  {
+   "answer": {
+    "ewkb": "01010000a0e6100000000000000000f03f00000000000000400000000000000840",
+    "ewkt": "SRID=4326;POINT(1 2 3)",
+    "srid": 4326
+   },
+   "name": "geometry_relabel_z_epsg_4326",
+   "sql": "ST_GeomFromWKB(ST_SetSRID(ST_GeomFromText('POINT Z (1 2 3)'), 3857), 4326)"
+  },
+  {
+   "answer": {
+    "ewkb": "0101000080000000000000f03f00000000000000400000000000000840",
+    "ewkt": "POINT(1 2 3)",
+    "srid": 0
+   },
+   "name": "geometry_relabel_z_negative",
+   "sql": "ST_GeomFromWKB(ST_SetSRID(ST_GeomFromText('POINT Z (1 2 3)'), 3857), -1)"
+  },
+  {
+   "answer": {
+    "ewkb": null,
+    "ewkt": null,
+    "srid": null
+   },
+   "name": "geometry_relabel_null_geometry",
+   "sql": "ST_GeomFromWKB(NULL::geometry, 4326)"
+  },
+  {
+   "answer": {
+    "ewkb": null,
+    "ewkt": null,
+    "srid": null
+   },
+   "name": "geometry_relabel_null_srid",
+   "sql": "ST_GeomFromWKB(ST_SetSRID(ST_GeomFromText('POINT(1 2)'), 3857), NULL::int4)"
+  }
+ ],
+ "generator": "tools/srid_label_fixture.py",
+ "inputs_sha256": "ae7f6df55d4cc6e49bffdd2bd12f6daa544078887471a29eb3892b0153134adb",
+ "invalid": [
+  {
+   "answer": {
+    "sqlstate": "XX000"
+   },
+   "name": "invalid_wkb_bytes",
+   "sql": "ST_GeomFromWKB(decode('01', 'hex'), 4326)"
+  },
+  {
+   "answer": {
+    "sqlstate": "42883"
+   },
+   "name": "invalid_wkb_signature",
+   "sql": "ST_GeomFromWKB(42::int4, 4326)"
+  },
+  {
+   "answer": {
+    "sqlstate": "42883"
+   },
+   "name": "invalid_set_srid_signature",
+   "sql": "ST_SetSRID(42::int4, 4326)"
+  },
+  {
+   "answer": {
+    "sqlstate": "42725"
+   },
+   "name": "ambiguous_set_srid_null_4326",
+   "sql": "ST_SetSRID(NULL, 4326)"
+  },
+  {
+   "answer": {
+    "sqlstate": "42725"
+   },
+   "name": "ambiguous_set_srid_null_0",
+   "sql": "ST_SetSRID(NULL, 0)"
+  },
+  {
+   "answer": {
+    "sqlstate": "42725"
+   },
+   "name": "ambiguous_set_srid_null_null",
+   "sql": "ST_SetSRID(NULL, NULL)"
+  }
+ ],
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\" TOPOLOGY",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ }
+}

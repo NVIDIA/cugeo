@@ -1,0 +1,1 @@
+SELECT id, COALESCE(i8, 0) AS a, COALESCE(b, c, false) AS bb, COALESCE(t, 'none') AS s, COALESCE(i4, i8) AS w, COALESCE(f, i4) AS ff, COALESCE(d, 0.00) AS dd, COALESCE(b, c) AS bc, COALESCE(ts, '2021-06-01') AS tt FROM vals

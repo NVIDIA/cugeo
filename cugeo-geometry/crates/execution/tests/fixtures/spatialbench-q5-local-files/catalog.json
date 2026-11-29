@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "kind": "spatialbench-q5-local-files",
+  "sql": "-- Q5: Monthly travel patterns for repeat customers (convex hull of dropoff locations)\nSELECT\n   c.c_custkey, c.c_name AS customer_name,\n   DATE_TRUNC('month', t.t_pickuptime) AS pickup_month,\n   ST_Area(ST_ConvexHull(ST_Collect(ARRAY_AGG(ST_GeomFromWKB(t.t_dropoffloc))))) AS monthly_travel_hull_area,\n   COUNT(*) as dropoff_count\nFROM trip t JOIN customer c ON t.t_custkey = c.c_custkey\nGROUP BY c.c_custkey, c.c_name, pickup_month\nHAVING dropoff_count > 5 -- Only include repeat customers for meaningful hulls\nORDER BY monthly_travel_hull_area DESC, c.c_custkey ASC, pickup_month ASC\nLIMIT 100 -- Return only the top 100 repeat customer-months by travel-hull area (bounded result set)\n",
+  "tables": {
+    "trip": {
+      "path": "trip.parquet",
+      "format": "parquet",
+      "geometry_encoding": {
+        "t_dropoffloc": "WKB"
+      },
+      "projected_columns": [
+        "t_custkey",
+        "t_pickuptime",
+        "t_dropoffloc"
+      ],
+      "source_field_ids": {
+        "t_custkey": 1,
+        "t_pickuptime": 2,
+        "t_dropoffloc": 3
+      }
+    },
+    "customer": {
+      "path": "customer.parquet",
+      "format": "parquet",
+      "projected_columns": [
+        "c_custkey",
+        "c_name"
+      ],
+      "source_field_ids": {
+        "c_custkey": 0,
+        "c_name": 2
+      }
+    },
+    "journey": {
+      "path": "journey-renamed.parquet",
+      "format": "parquet",
+      "geometry_encoding": {
+        "destination_blob": "WKB"
+      },
+      "projected_columns": [
+        "destination_blob",
+        "started_at",
+        "account_ref"
+      ],
+      "source_field_ids": {
+        "destination_blob": 0,
+        "started_at": 2,
+        "account_ref": 3
+      }
+    },
+    "rider_dim": {
+      "path": "rider-renamed.parquet",
+      "format": "parquet",
+      "projected_columns": [
+        "label_text",
+        "account_id"
+      ],
+      "source_field_ids": {
+        "label_text": 0,
+        "account_id": 2
+      }
+    }
+  },
+  "inputs": {
+    "trip": {
+      "row_count": 661,
+      "parquet_row_group_count": 4,
+      "sha256": "84a8441e0cc33c982cd51b61aae27252e2ecd36a59e7b8f26bb1865c523bf1ea"
+    },
+    "customer": {
+      "row_count": 113,
+      "parquet_row_group_count": 1,
+      "sha256": "de3d4c963dccd9ef0b13b01cbf1691a4e11cb56675822cee5476a33636b8da8f"
+    },
+    "journey": {
+      "row_count": 661,
+      "parquet_row_group_count": 4,
+      "sha256": "9bbc41c3601c78ee6c2e8e90c03ba2d23df59af8c32192a48178a133d1e934fa"
+    },
+    "rider_dim": {
+      "row_count": 113,
+      "parquet_row_group_count": 1,
+      "sha256": "d583dcebff3ae3f67ccfe398595d6b3f11fca355b671cc6359a08bdfb2ddae17"
+    }
+  },
+  "expected": {
+    "path": "q5-expected.json",
+    "row_count": 100,
+    "sha256": "763ac4204274a2d5f403ac1231777e4c797776cc9b8918455b737d9630b96c46"
+  }
+}

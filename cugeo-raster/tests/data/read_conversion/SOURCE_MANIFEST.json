@@ -1,0 +1,2655 @@
+{
+  "schema_version": 1,
+  "manifest_type": "curaster-fixture-oracle-manifest",
+  "$schema": "https://curaster.local/schemas/fixture-oracle-manifest-v1.json",
+  "fixtures": [
+    {
+      "id": "read-conversion.uint8",
+      "artifact": {
+        "path": "uint8.tif",
+        "sha256": "a9d9016e8b13d88f812ee393417092a7f42e458c04b8cae0cf01151a1692f337"
+      },
+      "source": {
+        "id": "synthetic-storage-boundaries",
+        "file": {
+          "path": "../../../scripts/generate_read_conversion.py",
+          "sha256": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_conversion.py",
+          "revision": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d",
+          "retrieved_on": "2026-11-17",
+          "description": "Represented numeric boundaries and exact rational conversion model."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-conversion",
+        "version": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/NumPy",
+          "version": "1.4.4/3.8.4/2.2.6"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "-m",
+          "scripts.generate_read_conversion",
+          "--reference-evidence",
+          "$REFERENCE_EVIDENCE"
+        ],
+        "options": {
+          "source_dtype": "uint8"
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_conversion.py",
+            "sha256": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d"
+          },
+          {
+            "path": "../../../scripts/dtype_model.py",
+            "sha256": "6c90fe359373044457c62625ceb285d8a448fedf4b18deff51a4f63076593d6d"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 6,
+        "height": 2,
+        "components": 3,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          6,
+          2
+        ],
+        "metadata": {
+          "scales": [
+            2,
+            3,
+            4
+          ],
+          "offsets": [
+            10,
+            20,
+            30
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL and exact rational IEEE model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "destination_dtypes": [
+            "uint8",
+            "uint16",
+            "int16",
+            "int32",
+            "float32",
+            "float64"
+          ],
+          "reference_environment": {
+            "path": "environment.json",
+            "sha256": "811ef973ea9c5b9a51ac1d1d31b981f229e705be4df21998e1f3386813ed07d8"
+          },
+          "permitted_defects": [
+            "missing_nan_guard",
+            "vectorized_nan_clamp",
+            "inexact_half_addition"
+          ]
+        },
+        "pixels": {
+          "path": "uint8.npz",
+          "sha256": "7a5697fbf9fb7e081949f5156cb9f73a1c4e7654258d9ab2334fc1de871c6445"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-conversion.uint16",
+      "artifact": {
+        "path": "uint16.tif",
+        "sha256": "dbfa28c0e2af787194ba9d80bfceec643a6fb53e851544a260a409082c618f75"
+      },
+      "source": {
+        "id": "synthetic-storage-boundaries",
+        "file": {
+          "path": "../../../scripts/generate_read_conversion.py",
+          "sha256": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_conversion.py",
+          "revision": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d",
+          "retrieved_on": "2026-11-17",
+          "description": "Represented numeric boundaries and exact rational conversion model."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-conversion",
+        "version": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/NumPy",
+          "version": "1.4.4/3.8.4/2.2.6"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "-m",
+          "scripts.generate_read_conversion",
+          "--reference-evidence",
+          "$REFERENCE_EVIDENCE"
+        ],
+        "options": {
+          "source_dtype": "uint16"
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_conversion.py",
+            "sha256": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d"
+          },
+          {
+            "path": "../../../scripts/dtype_model.py",
+            "sha256": "6c90fe359373044457c62625ceb285d8a448fedf4b18deff51a4f63076593d6d"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 10,
+        "height": 2,
+        "components": 3,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          10,
+          2
+        ],
+        "metadata": {
+          "scales": [
+            2,
+            3,
+            4
+          ],
+          "offsets": [
+            10,
+            20,
+            30
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL and exact rational IEEE model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "destination_dtypes": [
+            "uint8",
+            "uint16",
+            "int16",
+            "int32",
+            "float32",
+            "float64"
+          ],
+          "reference_environment": {
+            "path": "environment.json",
+            "sha256": "811ef973ea9c5b9a51ac1d1d31b981f229e705be4df21998e1f3386813ed07d8"
+          },
+          "permitted_defects": [
+            "missing_nan_guard",
+            "vectorized_nan_clamp",
+            "inexact_half_addition"
+          ]
+        },
+        "pixels": {
+          "path": "uint16.npz",
+          "sha256": "630955d0287069530d6c275840b82fbe982cf582038649f9c62723c21ee07687"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-conversion.int16",
+      "artifact": {
+        "path": "int16.tif",
+        "sha256": "b3533e92761f6726414b57a0f0c2ddf1dc844c2a511734335e7622bdae69de40"
+      },
+      "source": {
+        "id": "synthetic-storage-boundaries",
+        "file": {
+          "path": "../../../scripts/generate_read_conversion.py",
+          "sha256": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_conversion.py",
+          "revision": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d",
+          "retrieved_on": "2026-11-17",
+          "description": "Represented numeric boundaries and exact rational conversion model."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-conversion",
+        "version": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/NumPy",
+          "version": "1.4.4/3.8.4/2.2.6"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "-m",
+          "scripts.generate_read_conversion",
+          "--reference-evidence",
+          "$REFERENCE_EVIDENCE"
+        ],
+        "options": {
+          "source_dtype": "int16"
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_conversion.py",
+            "sha256": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d"
+          },
+          {
+            "path": "../../../scripts/dtype_model.py",
+            "sha256": "6c90fe359373044457c62625ceb285d8a448fedf4b18deff51a4f63076593d6d"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 10,
+        "height": 2,
+        "components": 3,
+        "dtype": "int16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          10,
+          2
+        ],
+        "metadata": {
+          "scales": [
+            2,
+            3,
+            4
+          ],
+          "offsets": [
+            10,
+            20,
+            30
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL and exact rational IEEE model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "destination_dtypes": [
+            "uint8",
+            "uint16",
+            "int16",
+            "int32",
+            "float32",
+            "float64"
+          ],
+          "reference_environment": {
+            "path": "environment.json",
+            "sha256": "811ef973ea9c5b9a51ac1d1d31b981f229e705be4df21998e1f3386813ed07d8"
+          },
+          "permitted_defects": [
+            "missing_nan_guard",
+            "vectorized_nan_clamp",
+            "inexact_half_addition"
+          ]
+        },
+        "pixels": {
+          "path": "int16.npz",
+          "sha256": "c1bf139226f0027ceb82d1ca020a10a306546253d16177c94459ab3847a90715"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-conversion.int32",
+      "artifact": {
+        "path": "int32.tif",
+        "sha256": "71a6db49808d8c26883810bfd58c830e14bae43bc30369838842757cf7a6b5b5"
+      },
+      "source": {
+        "id": "synthetic-storage-boundaries",
+        "file": {
+          "path": "../../../scripts/generate_read_conversion.py",
+          "sha256": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_conversion.py",
+          "revision": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d",
+          "retrieved_on": "2026-11-17",
+          "description": "Represented numeric boundaries and exact rational conversion model."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-conversion",
+        "version": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/NumPy",
+          "version": "1.4.4/3.8.4/2.2.6"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "-m",
+          "scripts.generate_read_conversion",
+          "--reference-evidence",
+          "$REFERENCE_EVIDENCE"
+        ],
+        "options": {
+          "source_dtype": "int32"
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_conversion.py",
+            "sha256": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d"
+          },
+          {
+            "path": "../../../scripts/dtype_model.py",
+            "sha256": "6c90fe359373044457c62625ceb285d8a448fedf4b18deff51a4f63076593d6d"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 18,
+        "height": 2,
+        "components": 3,
+        "dtype": "int32",
+        "sample_bits": 32,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          18,
+          2
+        ],
+        "metadata": {
+          "scales": [
+            2,
+            3,
+            4
+          ],
+          "offsets": [
+            10,
+            20,
+            30
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL and exact rational IEEE model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "destination_dtypes": [
+            "uint8",
+            "uint16",
+            "int16",
+            "int32",
+            "float32",
+            "float64"
+          ],
+          "reference_environment": {
+            "path": "environment.json",
+            "sha256": "811ef973ea9c5b9a51ac1d1d31b981f229e705be4df21998e1f3386813ed07d8"
+          },
+          "permitted_defects": [
+            "missing_nan_guard",
+            "vectorized_nan_clamp",
+            "inexact_half_addition"
+          ]
+        },
+        "pixels": {
+          "path": "int32.npz",
+          "sha256": "5ecfcd9ea56c227ad1d89b4741520d926b8ae06931efef2b87093c19eca91f46"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-conversion.float32",
+      "artifact": {
+        "path": "float32.tif",
+        "sha256": "59b51007c8df0bf72dfe96310c8986aec7c44e5855f521c1de416ccf64c63ddd"
+      },
+      "source": {
+        "id": "synthetic-storage-boundaries",
+        "file": {
+          "path": "../../../scripts/generate_read_conversion.py",
+          "sha256": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_conversion.py",
+          "revision": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d",
+          "retrieved_on": "2026-11-17",
+          "description": "Represented numeric boundaries and exact rational conversion model."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-conversion",
+        "version": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/NumPy",
+          "version": "1.4.4/3.8.4/2.2.6"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "-m",
+          "scripts.generate_read_conversion",
+          "--reference-evidence",
+          "$REFERENCE_EVIDENCE"
+        ],
+        "options": {
+          "source_dtype": "float32"
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_conversion.py",
+            "sha256": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d"
+          },
+          {
+            "path": "../../../scripts/dtype_model.py",
+            "sha256": "6c90fe359373044457c62625ceb285d8a448fedf4b18deff51a4f63076593d6d"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 64,
+        "height": 2,
+        "components": 3,
+        "dtype": "float32",
+        "sample_bits": 32,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          64,
+          2
+        ],
+        "metadata": {
+          "scales": [
+            2,
+            3,
+            4
+          ],
+          "offsets": [
+            10,
+            20,
+            30
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL and exact rational IEEE model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "destination_dtypes": [
+            "uint8",
+            "uint16",
+            "int16",
+            "int32",
+            "float32",
+            "float64"
+          ],
+          "reference_environment": {
+            "path": "environment.json",
+            "sha256": "811ef973ea9c5b9a51ac1d1d31b981f229e705be4df21998e1f3386813ed07d8"
+          },
+          "permitted_defects": [
+            "missing_nan_guard",
+            "vectorized_nan_clamp",
+            "inexact_half_addition"
+          ]
+        },
+        "pixels": {
+          "path": "float32.npz",
+          "sha256": "365527e96561ad4745f5fcce43fabd355fb034ff76b796524d17f1f607fd4767"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-conversion.float64",
+      "artifact": {
+        "path": "float64.tif",
+        "sha256": "0e68066ed23ab9e21eb51c641ad89dfa9ba4ab6f1d6b10b320c8e8b5495424ed"
+      },
+      "source": {
+        "id": "synthetic-storage-boundaries",
+        "file": {
+          "path": "../../../scripts/generate_read_conversion.py",
+          "sha256": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_conversion.py",
+          "revision": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d",
+          "retrieved_on": "2026-11-17",
+          "description": "Represented numeric boundaries and exact rational conversion model."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-conversion",
+        "version": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/NumPy",
+          "version": "1.4.4/3.8.4/2.2.6"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "-m",
+          "scripts.generate_read_conversion",
+          "--reference-evidence",
+          "$REFERENCE_EVIDENCE"
+        ],
+        "options": {
+          "source_dtype": "float64"
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_conversion.py",
+            "sha256": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d"
+          },
+          {
+            "path": "../../../scripts/dtype_model.py",
+            "sha256": "6c90fe359373044457c62625ceb285d8a448fedf4b18deff51a4f63076593d6d"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 70,
+        "height": 2,
+        "components": 3,
+        "dtype": "float64",
+        "sample_bits": 64,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          70,
+          2
+        ],
+        "metadata": {
+          "scales": [
+            2,
+            3,
+            4
+          ],
+          "offsets": [
+            10,
+            20,
+            30
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL and exact rational IEEE model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "destination_dtypes": [
+            "uint8",
+            "uint16",
+            "int16",
+            "int32",
+            "float32",
+            "float64"
+          ],
+          "reference_environment": {
+            "path": "environment.json",
+            "sha256": "811ef973ea9c5b9a51ac1d1d31b981f229e705be4df21998e1f3386813ed07d8"
+          },
+          "permitted_defects": [
+            "missing_nan_guard",
+            "vectorized_nan_clamp",
+            "inexact_half_addition"
+          ]
+        },
+        "pixels": {
+          "path": "float64.npz",
+          "sha256": "1a331d2e9308206717531570f70ea550d10abd6b55293365632844a847372677"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-conversion.ramp_uint8",
+      "artifact": {
+        "path": "ramp_uint8.tif",
+        "sha256": "0bde2fbb9ccac248a65e11a93b81121854f316bc780c4fcf8c725124904fa059"
+      },
+      "source": {
+        "id": "synthetic-storage-boundaries",
+        "file": {
+          "path": "../../../scripts/generate_read_conversion.py",
+          "sha256": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_conversion.py",
+          "revision": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d",
+          "retrieved_on": "2026-11-17",
+          "description": "Represented numeric boundaries and exact rational conversion model."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-conversion",
+        "version": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/NumPy",
+          "version": "1.4.4/3.8.4/2.2.6"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "-m",
+          "scripts.generate_read_conversion",
+          "--reference-evidence",
+          "$REFERENCE_EVIDENCE"
+        ],
+        "options": {
+          "workflow": "ramp",
+          "source_dtype": "uint8"
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_conversion.py",
+            "sha256": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d"
+          },
+          {
+            "path": "../../../scripts/dtype_model.py",
+            "sha256": "6c90fe359373044457c62625ceb285d8a448fedf4b18deff51a4f63076593d6d"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 2,
+        "height": 2,
+        "components": 1,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          2,
+          2
+        ],
+        "metadata": {
+          "nodata": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL and exact rational IEEE model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "destination_dtypes": [
+            "uint8",
+            "uint16",
+            "int16",
+            "int32",
+            "float32",
+            "float64"
+          ],
+          "reference_environment": {
+            "path": "environment.json",
+            "sha256": "811ef973ea9c5b9a51ac1d1d31b981f229e705be4df21998e1f3386813ed07d8"
+          },
+          "permitted_defects": [
+            "missing_nan_guard",
+            "vectorized_nan_clamp",
+            "inexact_half_addition"
+          ]
+        },
+        "pixels": {
+          "path": "ramp_uint8.npz",
+          "sha256": "f2fe1e9493099ee13255a06e5d9d77d2f4783b52f243feac3ceac17d41de2f5c"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-conversion.ramp_uint16",
+      "artifact": {
+        "path": "ramp_uint16.tif",
+        "sha256": "515a0baa599c8e327c02056073b77de6488ba8f1fb37e69c5e014e02cef2ab7e"
+      },
+      "source": {
+        "id": "synthetic-storage-boundaries",
+        "file": {
+          "path": "../../../scripts/generate_read_conversion.py",
+          "sha256": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_conversion.py",
+          "revision": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d",
+          "retrieved_on": "2026-11-17",
+          "description": "Represented numeric boundaries and exact rational conversion model."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-conversion",
+        "version": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/NumPy",
+          "version": "1.4.4/3.8.4/2.2.6"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "-m",
+          "scripts.generate_read_conversion",
+          "--reference-evidence",
+          "$REFERENCE_EVIDENCE"
+        ],
+        "options": {
+          "workflow": "ramp",
+          "source_dtype": "uint16"
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_conversion.py",
+            "sha256": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d"
+          },
+          {
+            "path": "../../../scripts/dtype_model.py",
+            "sha256": "6c90fe359373044457c62625ceb285d8a448fedf4b18deff51a4f63076593d6d"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 2,
+        "height": 2,
+        "components": 1,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          2,
+          2
+        ],
+        "metadata": {
+          "nodata": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL and exact rational IEEE model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "destination_dtypes": [
+            "uint8",
+            "uint16",
+            "int16",
+            "int32",
+            "float32",
+            "float64"
+          ],
+          "reference_environment": {
+            "path": "environment.json",
+            "sha256": "811ef973ea9c5b9a51ac1d1d31b981f229e705be4df21998e1f3386813ed07d8"
+          },
+          "permitted_defects": [
+            "missing_nan_guard",
+            "vectorized_nan_clamp",
+            "inexact_half_addition"
+          ]
+        },
+        "pixels": {
+          "path": "ramp_uint16.npz",
+          "sha256": "1eac81bd3b16facf9d4e4cf7a3b512eb76c896996ac044b8545d89d5a5f6f5b9"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-conversion.ramp_int16",
+      "artifact": {
+        "path": "ramp_int16.tif",
+        "sha256": "ccf3d9c290d74c5132d5f8df0375aa890f998084b5fdec26a4be3f899907ffc9"
+      },
+      "source": {
+        "id": "synthetic-storage-boundaries",
+        "file": {
+          "path": "../../../scripts/generate_read_conversion.py",
+          "sha256": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_conversion.py",
+          "revision": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d",
+          "retrieved_on": "2026-11-17",
+          "description": "Represented numeric boundaries and exact rational conversion model."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-conversion",
+        "version": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/NumPy",
+          "version": "1.4.4/3.8.4/2.2.6"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "-m",
+          "scripts.generate_read_conversion",
+          "--reference-evidence",
+          "$REFERENCE_EVIDENCE"
+        ],
+        "options": {
+          "workflow": "ramp",
+          "source_dtype": "int16"
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_conversion.py",
+            "sha256": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d"
+          },
+          {
+            "path": "../../../scripts/dtype_model.py",
+            "sha256": "6c90fe359373044457c62625ceb285d8a448fedf4b18deff51a4f63076593d6d"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 2,
+        "height": 2,
+        "components": 1,
+        "dtype": "int16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          2,
+          2
+        ],
+        "metadata": {
+          "nodata": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL and exact rational IEEE model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "destination_dtypes": [
+            "uint8",
+            "uint16",
+            "int16",
+            "int32",
+            "float32",
+            "float64"
+          ],
+          "reference_environment": {
+            "path": "environment.json",
+            "sha256": "811ef973ea9c5b9a51ac1d1d31b981f229e705be4df21998e1f3386813ed07d8"
+          },
+          "permitted_defects": [
+            "missing_nan_guard",
+            "vectorized_nan_clamp",
+            "inexact_half_addition"
+          ]
+        },
+        "pixels": {
+          "path": "ramp_int16.npz",
+          "sha256": "48b4537f01401c358089118112940156dbafca0d0c3d493972213d65efce92fc"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-conversion.ramp_int32",
+      "artifact": {
+        "path": "ramp_int32.tif",
+        "sha256": "d371752143651f469ed1bd3a64f1d5f1a5e93a379a7e22d3943bf3d08d664899"
+      },
+      "source": {
+        "id": "synthetic-storage-boundaries",
+        "file": {
+          "path": "../../../scripts/generate_read_conversion.py",
+          "sha256": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_conversion.py",
+          "revision": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d",
+          "retrieved_on": "2026-11-17",
+          "description": "Represented numeric boundaries and exact rational conversion model."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-conversion",
+        "version": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/NumPy",
+          "version": "1.4.4/3.8.4/2.2.6"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "-m",
+          "scripts.generate_read_conversion",
+          "--reference-evidence",
+          "$REFERENCE_EVIDENCE"
+        ],
+        "options": {
+          "workflow": "ramp",
+          "source_dtype": "int32"
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_conversion.py",
+            "sha256": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d"
+          },
+          {
+            "path": "../../../scripts/dtype_model.py",
+            "sha256": "6c90fe359373044457c62625ceb285d8a448fedf4b18deff51a4f63076593d6d"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 2,
+        "height": 2,
+        "components": 1,
+        "dtype": "int32",
+        "sample_bits": 32,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          2,
+          2
+        ],
+        "metadata": {
+          "nodata": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL and exact rational IEEE model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "destination_dtypes": [
+            "uint8",
+            "uint16",
+            "int16",
+            "int32",
+            "float32",
+            "float64"
+          ],
+          "reference_environment": {
+            "path": "environment.json",
+            "sha256": "811ef973ea9c5b9a51ac1d1d31b981f229e705be4df21998e1f3386813ed07d8"
+          },
+          "permitted_defects": [
+            "missing_nan_guard",
+            "vectorized_nan_clamp",
+            "inexact_half_addition"
+          ]
+        },
+        "pixels": {
+          "path": "ramp_int32.npz",
+          "sha256": "bbe88b7939ffd149433f67e51da2dfbb26176dc561c7362a40e7564f33666bdc"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-conversion.ramp_float32",
+      "artifact": {
+        "path": "ramp_float32.tif",
+        "sha256": "8bf9d2142399be5320f17cb8b90b8b10362b72ac18fcb45d605dbc242cad6b5a"
+      },
+      "source": {
+        "id": "synthetic-storage-boundaries",
+        "file": {
+          "path": "../../../scripts/generate_read_conversion.py",
+          "sha256": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_conversion.py",
+          "revision": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d",
+          "retrieved_on": "2026-11-17",
+          "description": "Represented numeric boundaries and exact rational conversion model."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-conversion",
+        "version": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/NumPy",
+          "version": "1.4.4/3.8.4/2.2.6"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "-m",
+          "scripts.generate_read_conversion",
+          "--reference-evidence",
+          "$REFERENCE_EVIDENCE"
+        ],
+        "options": {
+          "workflow": "ramp",
+          "source_dtype": "float32"
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_conversion.py",
+            "sha256": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d"
+          },
+          {
+            "path": "../../../scripts/dtype_model.py",
+            "sha256": "6c90fe359373044457c62625ceb285d8a448fedf4b18deff51a4f63076593d6d"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 2,
+        "height": 2,
+        "components": 1,
+        "dtype": "float32",
+        "sample_bits": 32,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          2,
+          2
+        ],
+        "metadata": {
+          "nodata": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL and exact rational IEEE model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "destination_dtypes": [
+            "uint8",
+            "uint16",
+            "int16",
+            "int32",
+            "float32",
+            "float64"
+          ],
+          "reference_environment": {
+            "path": "environment.json",
+            "sha256": "811ef973ea9c5b9a51ac1d1d31b981f229e705be4df21998e1f3386813ed07d8"
+          },
+          "permitted_defects": [
+            "missing_nan_guard",
+            "vectorized_nan_clamp",
+            "inexact_half_addition"
+          ]
+        },
+        "pixels": {
+          "path": "ramp_float32.npz",
+          "sha256": "cef15e81f049a7ee552d15ada6cb4884c0661d8582b5e4c651c071a2f8443770"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-conversion.ramp_float64",
+      "artifact": {
+        "path": "ramp_float64.tif",
+        "sha256": "0b11dd2f76e122ec83071ec22048dea1ab2f72a731c678d39742ea486ae1b5c8"
+      },
+      "source": {
+        "id": "synthetic-storage-boundaries",
+        "file": {
+          "path": "../../../scripts/generate_read_conversion.py",
+          "sha256": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_conversion.py",
+          "revision": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d",
+          "retrieved_on": "2026-11-17",
+          "description": "Represented numeric boundaries and exact rational conversion model."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-conversion",
+        "version": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/NumPy",
+          "version": "1.4.4/3.8.4/2.2.6"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "-m",
+          "scripts.generate_read_conversion",
+          "--reference-evidence",
+          "$REFERENCE_EVIDENCE"
+        ],
+        "options": {
+          "workflow": "ramp",
+          "source_dtype": "float64"
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_conversion.py",
+            "sha256": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d"
+          },
+          {
+            "path": "../../../scripts/dtype_model.py",
+            "sha256": "6c90fe359373044457c62625ceb285d8a448fedf4b18deff51a4f63076593d6d"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 2,
+        "height": 2,
+        "components": 1,
+        "dtype": "float64",
+        "sample_bits": 64,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          2,
+          2
+        ],
+        "metadata": {
+          "nodata": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL and exact rational IEEE model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "destination_dtypes": [
+            "uint8",
+            "uint16",
+            "int16",
+            "int32",
+            "float32",
+            "float64"
+          ],
+          "reference_environment": {
+            "path": "environment.json",
+            "sha256": "811ef973ea9c5b9a51ac1d1d31b981f229e705be4df21998e1f3386813ed07d8"
+          },
+          "permitted_defects": [
+            "missing_nan_guard",
+            "vectorized_nan_clamp",
+            "inexact_half_addition"
+          ]
+        },
+        "pixels": {
+          "path": "ramp_float64.npz",
+          "sha256": "a468480d640c2aebc5cb08b2ad7c72fbce4bb8911a55ccba0a3f4b0e8e950c3f"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-conversion.fill_uint8",
+      "artifact": {
+        "path": "fill_uint8.tif",
+        "sha256": "8f337629e77f34abd12843455da36c019bef1537e9437d8c7ccc69d77d51ad77"
+      },
+      "source": {
+        "id": "synthetic-storage-boundaries",
+        "file": {
+          "path": "../../../scripts/generate_read_conversion.py",
+          "sha256": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_conversion.py",
+          "revision": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d",
+          "retrieved_on": "2026-11-17",
+          "description": "Represented numeric boundaries and exact rational conversion model."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-conversion",
+        "version": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/NumPy",
+          "version": "1.4.4/3.8.4/2.2.6"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "-m",
+          "scripts.generate_read_conversion",
+          "--reference-evidence",
+          "$REFERENCE_EVIDENCE"
+        ],
+        "options": {
+          "workflow": "fill",
+          "source_dtype": "uint8"
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_conversion.py",
+            "sha256": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d"
+          },
+          {
+            "path": "../../../scripts/dtype_model.py",
+            "sha256": "6c90fe359373044457c62625ceb285d8a448fedf4b18deff51a4f63076593d6d"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 4,
+        "height": 2,
+        "components": 2,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          4,
+          2
+        ],
+        "metadata": {
+          "nodata": 0
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL and exact rational IEEE model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "destination_dtypes": [
+            "uint8",
+            "uint16",
+            "int16",
+            "int32",
+            "float32",
+            "float64"
+          ],
+          "reference_environment": {
+            "path": "environment.json",
+            "sha256": "811ef973ea9c5b9a51ac1d1d31b981f229e705be4df21998e1f3386813ed07d8"
+          },
+          "permitted_defects": [
+            "missing_nan_guard",
+            "vectorized_nan_clamp",
+            "inexact_half_addition"
+          ]
+        },
+        "pixels": {
+          "path": "fill_uint8.npz",
+          "sha256": "34ff9bbb77b56c838d1933b0a8cb52d7ca1f19875b14c3b52df12aaee3b13612"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-conversion.fill_uint16",
+      "artifact": {
+        "path": "fill_uint16.tif",
+        "sha256": "85724db858bf22fa01387aef75231c858aea741927fcd17d5bfd432b42104e56"
+      },
+      "source": {
+        "id": "synthetic-storage-boundaries",
+        "file": {
+          "path": "../../../scripts/generate_read_conversion.py",
+          "sha256": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_conversion.py",
+          "revision": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d",
+          "retrieved_on": "2026-11-17",
+          "description": "Represented numeric boundaries and exact rational conversion model."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-conversion",
+        "version": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/NumPy",
+          "version": "1.4.4/3.8.4/2.2.6"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "-m",
+          "scripts.generate_read_conversion",
+          "--reference-evidence",
+          "$REFERENCE_EVIDENCE"
+        ],
+        "options": {
+          "workflow": "fill",
+          "source_dtype": "uint16"
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_conversion.py",
+            "sha256": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d"
+          },
+          {
+            "path": "../../../scripts/dtype_model.py",
+            "sha256": "6c90fe359373044457c62625ceb285d8a448fedf4b18deff51a4f63076593d6d"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 4,
+        "height": 2,
+        "components": 2,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          4,
+          2
+        ],
+        "metadata": {
+          "nodata": 0
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL and exact rational IEEE model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "destination_dtypes": [
+            "uint8",
+            "uint16",
+            "int16",
+            "int32",
+            "float32",
+            "float64"
+          ],
+          "reference_environment": {
+            "path": "environment.json",
+            "sha256": "811ef973ea9c5b9a51ac1d1d31b981f229e705be4df21998e1f3386813ed07d8"
+          },
+          "permitted_defects": [
+            "missing_nan_guard",
+            "vectorized_nan_clamp",
+            "inexact_half_addition"
+          ]
+        },
+        "pixels": {
+          "path": "fill_uint16.npz",
+          "sha256": "655693e306e0efaad1fbe3c4b1dd44d906200ac67c7716b2ea5551d1a048c5a5"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-conversion.fill_int16",
+      "artifact": {
+        "path": "fill_int16.tif",
+        "sha256": "d30ef0cbf5015a0fafb50952e6606b3409f4c6e23f29d6f663f6568953e328c6"
+      },
+      "source": {
+        "id": "synthetic-storage-boundaries",
+        "file": {
+          "path": "../../../scripts/generate_read_conversion.py",
+          "sha256": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_conversion.py",
+          "revision": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d",
+          "retrieved_on": "2026-11-17",
+          "description": "Represented numeric boundaries and exact rational conversion model."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-conversion",
+        "version": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/NumPy",
+          "version": "1.4.4/3.8.4/2.2.6"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "-m",
+          "scripts.generate_read_conversion",
+          "--reference-evidence",
+          "$REFERENCE_EVIDENCE"
+        ],
+        "options": {
+          "workflow": "fill",
+          "source_dtype": "int16"
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_conversion.py",
+            "sha256": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d"
+          },
+          {
+            "path": "../../../scripts/dtype_model.py",
+            "sha256": "6c90fe359373044457c62625ceb285d8a448fedf4b18deff51a4f63076593d6d"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 4,
+        "height": 2,
+        "components": 2,
+        "dtype": "int16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          4,
+          2
+        ],
+        "metadata": {
+          "nodata": 0
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL and exact rational IEEE model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "destination_dtypes": [
+            "uint8",
+            "uint16",
+            "int16",
+            "int32",
+            "float32",
+            "float64"
+          ],
+          "reference_environment": {
+            "path": "environment.json",
+            "sha256": "811ef973ea9c5b9a51ac1d1d31b981f229e705be4df21998e1f3386813ed07d8"
+          },
+          "permitted_defects": [
+            "missing_nan_guard",
+            "vectorized_nan_clamp",
+            "inexact_half_addition"
+          ]
+        },
+        "pixels": {
+          "path": "fill_int16.npz",
+          "sha256": "8af69edea594fbc143e72b95b32439f572d0a3c77cf5d86c82caa07940673f8d"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-conversion.fill_int32",
+      "artifact": {
+        "path": "fill_int32.tif",
+        "sha256": "8119466d6bc16f88a05ae1e08928f4337d3fb31b41c4144c9fcb38c4cb7f1588"
+      },
+      "source": {
+        "id": "synthetic-storage-boundaries",
+        "file": {
+          "path": "../../../scripts/generate_read_conversion.py",
+          "sha256": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_conversion.py",
+          "revision": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d",
+          "retrieved_on": "2026-11-17",
+          "description": "Represented numeric boundaries and exact rational conversion model."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-conversion",
+        "version": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/NumPy",
+          "version": "1.4.4/3.8.4/2.2.6"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "-m",
+          "scripts.generate_read_conversion",
+          "--reference-evidence",
+          "$REFERENCE_EVIDENCE"
+        ],
+        "options": {
+          "workflow": "fill",
+          "source_dtype": "int32"
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_conversion.py",
+            "sha256": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d"
+          },
+          {
+            "path": "../../../scripts/dtype_model.py",
+            "sha256": "6c90fe359373044457c62625ceb285d8a448fedf4b18deff51a4f63076593d6d"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 4,
+        "height": 2,
+        "components": 2,
+        "dtype": "int32",
+        "sample_bits": 32,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          4,
+          2
+        ],
+        "metadata": {
+          "nodata": 0
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL and exact rational IEEE model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "destination_dtypes": [
+            "uint8",
+            "uint16",
+            "int16",
+            "int32",
+            "float32",
+            "float64"
+          ],
+          "reference_environment": {
+            "path": "environment.json",
+            "sha256": "811ef973ea9c5b9a51ac1d1d31b981f229e705be4df21998e1f3386813ed07d8"
+          },
+          "permitted_defects": [
+            "missing_nan_guard",
+            "vectorized_nan_clamp",
+            "inexact_half_addition"
+          ]
+        },
+        "pixels": {
+          "path": "fill_int32.npz",
+          "sha256": "860a59a2a360df8f4c05f7d5a6f11f3c95c03d5ac66da14b067f6550b4fcf72f"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-conversion.fill_float32",
+      "artifact": {
+        "path": "fill_float32.tif",
+        "sha256": "480172a17840399369c4de78fb5d2cb06587a629cb78c64d55c73fcf4ed97992"
+      },
+      "source": {
+        "id": "synthetic-storage-boundaries",
+        "file": {
+          "path": "../../../scripts/generate_read_conversion.py",
+          "sha256": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_conversion.py",
+          "revision": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d",
+          "retrieved_on": "2026-11-17",
+          "description": "Represented numeric boundaries and exact rational conversion model."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-conversion",
+        "version": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/NumPy",
+          "version": "1.4.4/3.8.4/2.2.6"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "-m",
+          "scripts.generate_read_conversion",
+          "--reference-evidence",
+          "$REFERENCE_EVIDENCE"
+        ],
+        "options": {
+          "workflow": "fill",
+          "source_dtype": "float32"
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_conversion.py",
+            "sha256": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d"
+          },
+          {
+            "path": "../../../scripts/dtype_model.py",
+            "sha256": "6c90fe359373044457c62625ceb285d8a448fedf4b18deff51a4f63076593d6d"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 4,
+        "height": 2,
+        "components": 2,
+        "dtype": "float32",
+        "sample_bits": 32,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          4,
+          2
+        ],
+        "metadata": {
+          "nodata": 0
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL and exact rational IEEE model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "destination_dtypes": [
+            "uint8",
+            "uint16",
+            "int16",
+            "int32",
+            "float32",
+            "float64"
+          ],
+          "reference_environment": {
+            "path": "environment.json",
+            "sha256": "811ef973ea9c5b9a51ac1d1d31b981f229e705be4df21998e1f3386813ed07d8"
+          },
+          "permitted_defects": [
+            "missing_nan_guard",
+            "vectorized_nan_clamp",
+            "inexact_half_addition"
+          ]
+        },
+        "pixels": {
+          "path": "fill_float32.npz",
+          "sha256": "2d5c5f05c029d01d5d1c9cca6654e42b32283cc0e9a1968fd90bff37298340bc"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-conversion.fill_float64",
+      "artifact": {
+        "path": "fill_float64.tif",
+        "sha256": "2c980a265494399ef359aef4b2ef2401dfec6218f24bfd45a01a76c7051aae5f"
+      },
+      "source": {
+        "id": "synthetic-storage-boundaries",
+        "file": {
+          "path": "../../../scripts/generate_read_conversion.py",
+          "sha256": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_conversion.py",
+          "revision": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d",
+          "retrieved_on": "2026-11-17",
+          "description": "Represented numeric boundaries and exact rational conversion model."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-conversion",
+        "version": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/NumPy",
+          "version": "1.4.4/3.8.4/2.2.6"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "-m",
+          "scripts.generate_read_conversion",
+          "--reference-evidence",
+          "$REFERENCE_EVIDENCE"
+        ],
+        "options": {
+          "workflow": "fill",
+          "source_dtype": "float64"
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_conversion.py",
+            "sha256": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d"
+          },
+          {
+            "path": "../../../scripts/dtype_model.py",
+            "sha256": "6c90fe359373044457c62625ceb285d8a448fedf4b18deff51a4f63076593d6d"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 4,
+        "height": 2,
+        "components": 2,
+        "dtype": "float64",
+        "sample_bits": 64,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          4,
+          2
+        ],
+        "metadata": {
+          "nodata": 0
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL and exact rational IEEE model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "destination_dtypes": [
+            "uint8",
+            "uint16",
+            "int16",
+            "int32",
+            "float32",
+            "float64"
+          ],
+          "reference_environment": {
+            "path": "environment.json",
+            "sha256": "811ef973ea9c5b9a51ac1d1d31b981f229e705be4df21998e1f3386813ed07d8"
+          },
+          "permitted_defects": [
+            "missing_nan_guard",
+            "vectorized_nan_clamp",
+            "inexact_half_addition"
+          ]
+        },
+        "pixels": {
+          "path": "fill_float64.npz",
+          "sha256": "ba8b80ffa4ebe72490b92349fc2173c1c2965ac19ff8f33f22744bda96eda4f4"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-conversion.overview",
+      "artifact": {
+        "path": "overview.tif",
+        "sha256": "dcac65220e8fb583f165e051753aabd0097ae8867edc3cd1fcac7f92d8b6ef4d"
+      },
+      "source": {
+        "id": "synthetic-storage-boundaries",
+        "file": {
+          "path": "../../../scripts/generate_read_conversion.py",
+          "sha256": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_conversion.py",
+          "revision": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d",
+          "retrieved_on": "2026-11-17",
+          "description": "Represented numeric boundaries and exact rational conversion model."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-conversion",
+        "version": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/NumPy",
+          "version": "1.4.4/3.8.4/2.2.6"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "-m",
+          "scripts.generate_read_conversion",
+          "--reference-evidence",
+          "$REFERENCE_EVIDENCE"
+        ],
+        "options": {
+          "workflow": "overview",
+          "source_dtype": "uint16"
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_conversion.py",
+            "sha256": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d"
+          },
+          {
+            "path": "../../../scripts/dtype_model.py",
+            "sha256": "6c90fe359373044457c62625ceb285d8a448fedf4b18deff51a4f63076593d6d"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 4,
+        "height": 4,
+        "components": 1,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 2,
+        "source_window": [
+          0,
+          0,
+          4,
+          4
+        ],
+        "metadata": {
+          "nodata": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL and exact rational IEEE model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "destination_dtypes": [
+            "uint8",
+            "uint16",
+            "int16",
+            "int32",
+            "float32",
+            "float64"
+          ],
+          "reference_environment": {
+            "path": "environment.json",
+            "sha256": "811ef973ea9c5b9a51ac1d1d31b981f229e705be4df21998e1f3386813ed07d8"
+          },
+          "permitted_defects": [
+            "missing_nan_guard",
+            "vectorized_nan_clamp",
+            "inexact_half_addition"
+          ]
+        },
+        "pixels": {
+          "path": "overview.npz",
+          "sha256": "b29f452597929637c058d98a453a406e02037d9c590809b4dedca16cb8f8576e"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "read-conversion.precision_float32",
+      "artifact": {
+        "path": "precision_float32.tif",
+        "sha256": "8817ca3cd6d0c212eb934a615092caf4773f506daac12b59f6bc1a1bf148bf1f"
+      },
+      "source": {
+        "id": "synthetic-storage-boundaries",
+        "file": {
+          "path": "../../../scripts/generate_read_conversion.py",
+          "sha256": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_read_conversion.py",
+          "revision": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d",
+          "retrieved_on": "2026-11-17",
+          "description": "Represented numeric boundaries and exact rational conversion model."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "read-conversion",
+        "version": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL/NumPy",
+          "version": "1.4.4/3.8.4/2.2.6"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "-m",
+          "scripts.generate_read_conversion",
+          "--reference-evidence",
+          "$REFERENCE_EVIDENCE"
+        ],
+        "options": {
+          "workflow": "precision",
+          "source_dtype": "float32"
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_read_conversion.py",
+            "sha256": "d7169cca986f3156f07e2a4d9a7e11629f055559dfc8a5bde58d047effe0aa2d"
+          },
+          {
+            "path": "../../../scripts/dtype_model.py",
+            "sha256": "6c90fe359373044457c62625ceb285d8a448fedf4b18deff51a4f63076593d6d"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "tiff",
+        "width": 2,
+        "height": 2,
+        "components": 1,
+        "dtype": "float32",
+        "sample_bits": 32,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strips",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "1",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          2,
+          2
+        ],
+        "metadata": {
+          "nodata": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL and exact rational IEEE model",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "destination_dtypes": [
+            "uint8",
+            "uint16",
+            "int16",
+            "int32",
+            "float32",
+            "float64"
+          ],
+          "reference_environment": {
+            "path": "environment.json",
+            "sha256": "811ef973ea9c5b9a51ac1d1d31b981f229e705be4df21998e1f3386813ed07d8"
+          },
+          "permitted_defects": [
+            "missing_nan_guard",
+            "vectorized_nan_clamp",
+            "inexact_half_addition"
+          ]
+        },
+        "pixels": {
+          "path": "precision_float32.npz",
+          "sha256": "eca0086e64e79796015f2482bb8a2cf25c3aec13a9012157ca2dffb55f4f18fd"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    }
+  ]
+}

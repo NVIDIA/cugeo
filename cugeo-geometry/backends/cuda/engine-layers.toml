@@ -1,0 +1,293 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+# Layer table of the cugeo-geometry-cuda geometry engine: the one place that
+# assigns each engine file its layer. The layers, their contracts and the
+# rules below are described in
+# architecture.md; tools/engine_layers.py
+# checks the tree against this table (run: uv run python tools/engine_layers.py).
+#
+# Paths are relative to backends/cuda. A listed file that does not
+# exist is reported, not failed, so the table can name files that a pending
+# change adds or renames.
+
+[budget]
+warn_lines = 800
+fail_lines = 1500
+
+# Layers from lowest to highest. A file may include files of its own layer
+# or of a lower one, never of a higher one. A "strict" layer may include
+# only table files and the headers in [includes].allowed (plus angle-bracket
+# system, CUDA and CCCL headers), so every engine dependency is visible here.
+# Operation files ("O:<operation>") may not include another operation's files.
+[[layer]]
+id = "L0"
+name = "numerics and column views"
+strict = true
+
+[[layer]]
+id = "L1"
+name = "segment-parallel primitives"
+strict = true
+
+[[layer]]
+id = "C"
+name = "engine contracts"
+strict = true
+
+[[layer]]
+id = "L2"
+name = "candidates"
+strict = true
+
+[[layer]]
+id = "L3"
+name = "noding"
+strict = true
+
+[[layer]]
+id = "L4"
+name = "topology"
+strict = true
+
+[[layer]]
+id = "L5"
+name = "assembly"
+strict = true
+
+[[layer]]
+id = "D"
+name = "engine driver"
+strict = true
+
+[[layer]]
+id = "O"
+name = "operations"
+strict = false
+
+[[layer]]
+id = "P"
+name = "providers"
+strict = false
+
+[includes]
+# Public ABI vocabulary (state, family and dimension codes) any layer may use.
+allowed = ["cugeo/geometry/cuda/api.h"]
+# Private runtime declarations must not reach the engine or the operations.
+forbidden_prefixes = ["cugeo/geometry/cuda/device_arena.hpp", "src/runtime/"]
+forbidden_exempt_layers = ["P"]
+
+# Every file matching one of these patterns, and every source file under
+# src/ that includes a file of one of importers_of_layers, must be in [files],
+# so a new engine file or a new operation on the engine cannot escape the
+# check whatever its name. (L0 and L1 are shared with the predicate code, so
+# their includers are not covered.)
+[coverage]
+importers_of_layers = ["C", "L2", "L3", "L4", "L5", "D", "O"]
+patterns = [
+    "src/device/segments/*",
+    "src/device/region_union*",
+    "src/device/region_overlay*",
+    "src/device/geometry_buffer*",
+    "src/device/buffer_*",
+    "src/device/workspace_scope*",
+    "src/device/region_pair_area*",
+    "src/device/make_valid*",
+    "src/geometry/geometry_column*",
+    "src/geometry/buffer_curve*",
+    "src/providers/geometry_overlay*",
+    "src/providers/geometry_union_groups*",
+    "src/providers/geometry_buffer*",
+    "src/providers/geometry_gather*",
+    "src/providers/geometry_unary_union*",
+    "src/device/unary_union*",
+    "src/providers/region_union*",
+    "src/providers/region_pair_area*",
+    "src/providers/geometry_make_valid*",
+]
+
+[files]
+"src/device/geometry_make_line.h" = "O:make-line"
+"src/device/geometry_make_line.cu" = "O:make-line"
+"src/providers/geometry_make_line.cpp" = "P"
+"src/device/geometry_collect_groups.h" = "O:collect"
+"src/device/geometry_collect_groups.cu" = "O:collect"
+"src/providers/geometry_collect_groups.cpp" = "P"
+"src/geometry/geography_normalize.cuh" = "L0"
+"src/api/geometry_geography.cpp" = "P"
+"src/providers/geometry_relabel.cpp" = "P"
+"src/device/geography_cast.h" = "O:geography-cast"
+"src/device/geography_cast.cu" = "O:geography-cast"
+"src/geometry/point_geography.cuh" = "L0"
+"src/geometry/point_within.cuh" = "L0"
+"src/geometry/point_axis_threshold.cuh" = "L0"
+"src/geometry/point_threshold_numeric.cuh" = "L0"
+"src/geometry/point_threshold_ellipsoid.cuh" = "L0"
+"src/io/wkb_geography.h" = "O:geography-cast"
+"src/io/wkb_geography.cu" = "O:geography-cast"
+"src/device/geometry_boundary.h" = "O:boundary"
+"src/device/geometry_boundary.cu" = "O:boundary"
+"src/providers/geometry_boundary.cpp" = "P"
+"src/device/geometry_constructors.h" = "O:constructors"
+"src/device/geometry_constructors.cu" = "O:constructors"
+"src/providers/geometry_constructors.cpp" = "P"
+# L0: numerics and column views.
+"include/cugeo/geometry/cuda/device/ring_classification.cuh" = "L0"
+"src/geometry/double_double.cuh" = "L0"
+"src/geometry/planar_numerics.cuh" = "L0"
+"src/geometry/midpoint_predicates.cuh" = "L0"
+"src/geometry/region_region.cuh" = "L0"
+"src/geometry/region_region_ordered.cuh" = "L0"
+"src/geometry/region_region_warp.cuh" = "L0"
+"src/geometry/edge_block_size.h" = "L0"
+"src/geometry/profile_bounds.cuh" = "L0"
+"src/geometry/serialized_box.cuh" = "L0"
+"src/geometry/unbounded_orientation.cuh" = "L0"
+"src/geometry/region_view.cuh" = "L0"
+"src/geometry/rounded_trig.cuh" = "L0"
+"src/geometry/spherical_arc.cuh" = "L0"
+"src/geometry/spherical_ring.cuh" = "L0"
+"src/geometry/spherical_arc_threshold.cuh" = "L0"
+"src/geometry/spheroid_arc.cuh" = "L0"
+"src/geometry/spheroid_arc_precision.cuh" = "L0"
+"src/geometry/spheroid_axis_threshold.cuh" = "L0"
+"src/geometry/geometry_column.h" = "L0"
+"src/geometry/ring_area.cuh" = "L0"
+"src/geometry/monotone_hull.cuh" = "L0"
+"src/geometry/segment_length.cuh" = "L0"
+"src/geometry/sphere.cuh" = "L0"
+"src/geometry/region_row_measure.cuh" = "L0"
+"src/geometry/grid_predicates.cuh" = "L0"
+
+# L1: segment-parallel primitives.
+"src/device/segments/primitives.cuh" = "L1"
+"src/device/segments/primitives.cu" = "L1"
+"src/device/segments/workspace.h" = "L1"
+"src/device/segments/ring_facts.cuh" = "L1"
+"src/device/segments/ring_facts.cu" = "L1"
+"src/device/segments/chunk_list.cuh" = "L1"
+"src/device/segments/chunk_list.cu" = "L1"
+"src/device/segments/ring_clip.cuh" = "L1"
+"src/device/segments/ring_clip.cu" = "L1"
+"src/device/segments/readback.h" = "L1"
+"src/device/segments/str_order.cuh" = "L1"
+"src/device/segments/str_order.cu" = "L1"
+"src/device/segments/convex_hulls.h" = "L1"
+"src/device/segments/convex_hulls.cu" = "L1"
+
+# C: the engine interface and the records shared by its passes.
+"src/device/region_union.h" = "C"
+"src/device/region_union_internal.cuh" = "C"
+"src/device/workspace_scope.h" = "C"
+
+# L2: per-row segment index and candidate pairs.
+"src/device/region_union_index.cuh" = "L2"
+"src/device/region_union_index.cu" = "L2"
+"src/device/region_union_pairs.cu" = "L2"
+
+# L3: noding and its certification.
+"src/device/region_union_noder.cuh" = "L3"
+"src/device/region_union_tolerance.cuh" = "L3"
+"src/device/region_union_noder.cu" = "L3"
+"src/device/region_union_noding.cu" = "L3"
+"src/device/region_union_certify.cu" = "L3"
+"src/device/region_union_snap.cuh" = "L3"
+"src/device/region_union_snap.cu" = "L3"
+"src/device/region_union_pixels.cu" = "L3"
+
+# L4: depths.
+"src/device/region_union_depth.cu" = "L4"
+"src/device/region_union_ray_bounds.cuh" = "L4"
+"src/device/region_union_propagate.cu" = "L4"
+"src/device/region_union_stars.cuh" = "L4"
+"src/device/region_union_stars.cu" = "L4"
+"src/device/region_union_operand_sides.cuh" = "L4"
+"src/device/region_union_operand_sides.cu" = "L4"
+
+# L5: edge rings and polygons, and the ordering policies.
+"src/device/region_union_rings.cu" = "L5"
+"src/device/region_union_polygons.cu" = "L5"
+"src/device/region_union_holes.cu" = "L5"
+"src/device/region_union_areas.cu" = "L5"
+"src/device/region_union_order.cu" = "L5"
+
+# D: the engine's stage sequencing and row ranges.
+"src/device/region_union.cu" = "D"
+"src/device/region_union_ranges.cu" = "D"
+"src/device/region_union_renode.cu" = "D"
+"src/device/region_union_paired.cuh" = "D"
+"src/device/region_union_paired.cu" = "D"
+"src/device/region_union_rows.cuh" = "D"
+"src/device/region_union_rows.cu" = "D"
+
+# O: operations.
+"src/device/selected_relate.h" = "O:relate"
+"src/device/selected_relate.cu" = "O:relate"
+"src/io/filegdb_bridge.h" = "O:filegdb"
+"src/io/filegdb_bridge.cu" = "O:filegdb"
+"src/io/filegdb_decode.h" = "O:filegdb"
+"src/io/filegdb_cursor.cuh" = "O:filegdb"
+"src/io/filegdb_decode.cu" = "O:filegdb"
+"src/device/filegdb_polygons.h" = "O:filegdb"
+"src/device/filegdb_polygons.cu" = "O:filegdb"
+"src/device/grouped_region_union.h" = "O:union"
+"src/device/grouped_region_union.cu" = "O:union"
+"src/device/grouped_region_union_cascade.cu" = "O:union"
+"src/device/unary_union_routes.h" = "O:unary-union"
+"src/device/unary_union_routes.cu" = "O:unary-union"
+"src/device/region_overlay.h" = "O:overlay"
+"src/device/region_overlay_rows.cu" = "O:overlay"
+"src/device/region_overlay_curves.cu" = "O:overlay"
+"src/device/region_overlay_clip.cuh" = "O:overlay"
+"src/device/region_overlay_lower.cu" = "O:overlay"
+"src/device/region_overlay_wkb.cu" = "O:overlay"
+"src/device/region_overlay_assemble.cu" = "O:overlay"
+"src/device/region_overlay_areas.cu" = "O:overlay"
+"src/geometry/buffer_curve.cuh" = "O:buffer"
+"src/device/geometry_buffer.h" = "O:buffer"
+"src/device/geometry_buffer.cu" = "O:buffer"
+"src/device/buffer_internal.cuh" = "O:buffer"
+"src/device/buffer_points.cu" = "O:buffer"
+"src/device/buffer_rings.cu" = "O:buffer"
+"src/device/buffer_rows.cu" = "O:buffer"
+"src/device/buffer_simplify.cu" = "O:buffer"
+"src/device/region_pair_area.h" = "O:pair-area"
+"src/device/region_pair_area.cu" = "O:pair-area"
+"src/device/make_valid.h" = "O:makevalid"
+"src/device/make_valid_internal.cuh" = "O:makevalid"
+"src/device/make_valid.cu" = "O:makevalid"
+"src/device/make_valid_subjects.cu" = "O:makevalid"
+"src/device/make_valid_edges.cu" = "O:makevalid"
+"src/device/make_valid_validity.cu" = "O:makevalid"
+"src/device/make_valid_rounds.cu" = "O:makevalid"
+"src/device/make_valid_results.cu" = "O:makevalid"
+"src/device/make_valid_wkb.cu" = "O:makevalid"
+
+# P: providers (ABI glue).
+"src/providers/selected_relate.cpp" = "P"
+"src/providers/filegdb_decode.cpp" = "P"
+"src/runtime/runtime.h" = "P"
+"src/runtime/query.cu" = "P"
+"src/runtime/query_internal.h" = "P"
+"src/runtime/query_kernels.cuh" = "P"
+"src/providers/geometry_overlay.cpp" = "P"
+"src/providers/geometry_union_groups.cpp" = "P"
+"src/api/wkb_private.hpp" = "P"
+"src/providers/geometry_gather.cpp" = "P"
+"src/providers/geometry_gather.hpp" = "P"
+"src/providers/geometry_buffer.cpp" = "P"
+"src/providers/geometry_buffer.hpp" = "P"
+"src/providers/geometry_unary_union.cpp" = "P"
+"src/providers/geometry_unary_union.hpp" = "P"
+"src/providers/buffer_operand.hpp" = "P"
+"src/providers/region_union_workspace.hpp" = "P"
+"src/providers/region_pair_area.cpp" = "P"
+"src/providers/region_pair_topology.hpp" = "P"
+"src/providers/geometry_make_valid.cpp" = "P"
+"src/providers/selected_region_pairs.cpp" = "P"
+"src/device/selected_region_pairs.h" = "P"
+"src/device/selected_region_pairs.cu" = "P"
+
+# Reviewed exceptions. This list may only shrink: an exception that no
+# longer applies fails the check until it is removed, and a size exception
+# fails if its file grows past max_lines.

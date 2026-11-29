@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "provenance": "A triangle near the float32 limit whose rounded winding reaches a point outside its exact bounds.",
+  "crs": "Unspecified common planar CRS (SRID 0)",
+  "query": "valid, validity_reason: ST_IsValidDetail(zone, 0); postgis_intersects: ST_Intersects(point, zone); zone and points as NDR WKB, SRID 0",
+  "cases": [
+    {
+      "name": "postgis-match-outside-exact-bounds",
+      "ring": [
+        [
+          "-0x1.0000000000000p+600",
+          "-0x1.0000000000000p+600"
+        ],
+        [
+          "0x1.0000000000000p+600",
+          "-0x1.0000000000000p+600"
+        ],
+        [
+          "0x1.0000000000000p+600",
+          "0x1.0000000000000p+600"
+        ],
+        [
+          "-0x1.0000000000000p+600",
+          "-0x1.0000000000000p+600"
+        ]
+      ],
+      "points": [
+        [
+          "-0x1.0000000000000p+601",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p+601",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "valid": true,
+      "validity_reason": null,
+      "postgis_intersects": [
+        true,
+        false,
+        true
+      ],
+      "exact_intersects": [
+        false,
+        false,
+        true
+      ],
+      "dataset_sha256": "d4adc95d34245025d8bb65b2b5b3a0d619af3a010d7da7fb6ed6a48f8d136a9c",
+      "cause": "PostGIS clamps envelope bounds to finite float32 limits and rounds outward within that range. Extreme point and polygon envelopes collapse to the same limits; rounded determinant overflow leaves nonzero winding outside exact geometry bounds. GPU indexes must preserve this observable hit."
+    }
+  ]
+}

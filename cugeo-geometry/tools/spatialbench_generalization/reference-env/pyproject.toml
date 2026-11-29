@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+[project]
+name = "spatialbench-local"
+version = "0.1.0"
+description = "Local Python environment for developing and comparing SpatialBench query implementations"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "geopandas==1.1.4",
+    "huggingface-hub>=0.34,<2",
+    "numpy==2.3.3",
+    "pandas>=2.2,<3",
+    "pyarrow>=18",
+    "scipy>=1.15,<2",
+    "shapely==2.1.1",
+]
+
+[dependency-groups]
+all-engines = [
+    "duckdb>=1.4",
+    "pycanopy>=0.3.2",
+    "sedonadb[geopandas]",
+    "spatial-polars[knn]>=0.3.0",
+]
+
+[tool.uv]
+package = false
+
+# The DuckDB spatial extension version (duckdb_extensions().extension_version) the tier-2 reference worker loads;
+# cugeo-geometry/tools/spatialbench_generalization/run.py refuses to compute references under another.
+[tool.cugeo]
+duckdb-spatial = "eb1e57c"

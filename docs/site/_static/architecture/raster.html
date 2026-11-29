@@ -1,0 +1,109 @@
+<!doctype html>
+<!--
+SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+SPDX-License-Identifier: Apache-2.0
+-->
+
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raster: from image pixels to aligned output | cuGeo</title>
+<link rel="stylesheet" href="presentation.css">
+<script src="presentation.js" defer></script>
+</head>
+<body class="visual-deck">
+<a class="skip" href="#main">Skip to presentation</a>
+<header>
+<nav aria-label="Documentation"><a href="../../index.html">cuGeo documentation</a><a href="../../raster/explanation/index.html">Raster explanations</a></nav>
+<h1>Raster images and pixels</h1>
+<details class="contents"><summary>Contents and keys</summary>
+<p>Use Previous/Next, Left/Right or Home/End from section text. Tab visits controls and links. Read all sections, no JavaScript and print show every section.</p>
+<ol><li><a href="#window">A window from an image</a></li><li><a href="#read">From a file to pixel arrays</a></li><li><a href="#sampling">Pixels on a different grid</a></li><li><a href="#combine">Filling a gap with another image</a></li></ol>
+</details>
+<div class="controls" role="group" hidden aria-label="Presentation controls"><button id="previous" type="button">Previous</button><span id="position" aria-live="polite"></span><button id="next" type="button">Next</button><button id="mode" type="button" aria-pressed="false">Read all sections</button></div>
+</header>
+<main id="main">
+<section class="scene" id="window" aria-labelledby="window-title">
+<h2 id="window-title" tabindex="-1">A window from an image</h2>
+<p>cugeo-raster reads and processes geospatial images. A window selects the pixels needed for a task.</p>
+<figure>
+<div class="visual-pair">
+<div><h3>Source image</h3><img class="raster-picture" src="raster-image.svg" width="380" height="280" alt="A six-column, four-row pixel image. The outlined window selects columns 2–4 and rows 1–2."></div>
+<div><h3>Returned window</h3><div class="pixel-grid crop-grid" aria-label="Two rows: 20,20,30 and 20,30,30"><span class="pixel p20">20</span><span class="pixel p20">20</span><span class="pixel p30">30</span><span class="pixel p20">20</span><span class="pixel p30">30</span><span class="pixel p30">30</span></div><p class="image-label">3 columns × 2 rows</p></div>
+</div>
+<figcaption>Illustrative image: each cell covers a ground area and stores one value. The window keeps its source samples.</figcaption>
+</figure>
+<p>The reader finds the strips or tiles that overlap the window. A compressed chunk may extend beyond the requested pixels.</p>
+</section>
+<section class="scene" id="read" aria-labelledby="read-title">
+<h2 id="read-title" tabindex="-1">From a file to pixel arrays</h2>
+<figure>
+<div class="read-source"><svg viewBox="0 0 280 145" role="img" aria-labelledby="chunks-title chunks-desc">
+<title id="chunks-title">A window overlaps two stored chunks</title><desc id="chunks-desc">A schematic file split into six chunks. The requested window crosses the two middle chunks, which extend beyond it.</desc>
+<path d="M20 15H260V135H20Z" fill="rgb(239,241,240)"/>
+<path d="M100 15H180V135H100Z" fill="rgb(213,232,194)"/>
+<path class="grid-line" d="M20 15H260V135H20Z M100 15V135M180 15V135M20 75H260"/>
+<path d="M110 50H170V105H110Z" fill="none" stroke="rgb(141,73,20)" stroke-width="3" stroke-dasharray="5 3"/>
+</svg><div><strong>File + requested window</strong><span>CPU locates overlapping stored chunks.</span><small>Dashed: window · Green: selected chunks</small></div></div>
+<div class="decode-choices" aria-label="Alternative output routes">
+<div><h3>CPU option · NumPy output</h3><div class="transfer-arrow">↓ <span>Read selected chunks</span></div><div class="cpu-plan">Native TIFF decoder</div><div class="transfer-arrow">↓</div><div class="array-band host-band">Pixels in CPU memory</div></div>
+<strong class="or-choice">OR</strong>
+<div><h3>GPU option · CuPy output</h3><div class="transfer-arrow">↓ <span>Read bytes + transfer decoder inputs</span></div><div class="gpu-area">NVIDIA decoder<br><small>Supported TIFF / JPEG 2000 files</small></div><div class="transfer-arrow">↓</div><div class="array-band">Pixels in GPU memory</div></div>
+</div>
+<figcaption>GPU reads need the matching NVIDIA decoder built in and a file it supports. Selected chunks can include pixels outside the window.</figcaption>
+</figure>
+<p>Ordinary reads return completed arrays. Unsupported device reads fail; they do not fall back to CPU decoding.</p>
+<p class="reading"><a href="../../raster/how-to/read-window.html">Read and resize a raster window</a> · <a href="../../raster/how-to/read.html">Read chips and queue band reads</a> · <a href="../../raster/capabilities.html">Decoder profiles and build features</a></p>
+</section>
+<section class="scene" id="sampling" aria-labelledby="sampling-title">
+<h2 id="sampling-title" tabindex="-1">Pixels on a different grid</h2>
+<p>For each output pixel, cugeo-raster maps its centre back to the source grid and samples there.</p>
+<figure>
+<div class="sampling-pair">
+<div><h3>1. Output grid · shifted origin</h3>
+<svg viewBox="0 0 330 275" role="img" aria-labelledby="destination-title destination-desc">
+<title id="destination-title">An output centre at column 0.5, row 0.5</title><desc id="destination-desc">The output grid has the same pixel size and coordinate system, but its origin is shifted by 0.75 source pixels right and 0.25 down. Its first pixel centre maps to source position 1.25, 0.75.</desc>
+<path d="M50 40H290V200H50Z" fill="rgb(239,241,240)"/>
+<path class="grid-line" d="M50 40H290V200H50Z M130 40V200M210 40V200M50 120H290"/>
+<text x="43" y="28">0</text><text x="123" y="28">1</text><text x="203" y="28">2</text><text x="283" y="28">3</text><text x="20" y="125">1</text><text x="20" y="205">2</text>
+<circle cx="90" cy="80" r="7" fill="white" stroke="rgb(141,73,20)" stroke-width="3"/>
+<text x="145" y="85">Centre (0.5, 0.5)</text><text x="58" y="112">20</text>
+<text x="35" y="240">Columns → · Rows ↓</text>
+</svg></div>
+<div class="sample-link"><strong>→</strong><span>Same ground position</span><code>+ (0.75, 0.25)</code></div>
+<div><h3>2. Source grid · take value 20</h3>
+<svg viewBox="0 0 330 275" role="img" aria-labelledby="sample-title sample-desc">
+<title id="sample-title">Source position 1.25, 0.75 selects value 20</title><desc id="sample-desc">Corners have integer column and row coordinates; centres have half-integer coordinates. The mapped output centre lies in source row 0, column 1. Nearest sampling selects that pixel's value 20.</desc>
+<path d="M50 40H210V120H130V200H50Z" fill="rgb(124,167,106)"/><path d="M210 40H290V200H130V120H210Z" fill="rgb(86,138,160)"/>
+<path d="M50 40H290V200H50Z M130 40V200M210 40V200M50 120H290" fill="none" stroke="white" stroke-width="3"/>
+<g class="pixel-text"><text x="75" y="85">20</text><text x="155" y="85">20</text><text x="235" y="85">30</text><text x="75" y="170">20</text><text x="155" y="170">30</text><text x="235" y="170">30</text></g>
+<text x="43" y="28">0</text><text x="123" y="28">1</text><text x="203" y="28">2</text><text x="283" y="28">3</text><text x="20" y="125">1</text><text x="20" y="205">2</text>
+<circle cx="150" cy="100" r="6" fill="white" stroke="rgb(141,73,20)" stroke-width="3"/>
+<text x="32" y="240">Mapped centre (1.25, 0.75)</text>
+</svg></div>
+</div>
+<figcaption>Illustrative shift in the same coordinate system, with equal pixel sizes. Corners start at (0, 0); pixel centres are halfway between the grid lines. Nearest sampling returns 20 to the marked output pixel.</figcaption>
+</figure>
+<p>cugeo-raster owns grid mapping and sampling. When coordinate systems also differ, cugeo-proj converts the ground coordinates between them. CUDA paths run this work on the GPU.</p>
+<p class="reading"><a href="../../raster/pixel-contract.html">Sampling and missing-pixel rules</a> · <a href="../../raster/python-api.html">Reprojection setup and execution</a></p>
+</section>
+<section class="scene" id="combine" aria-labelledby="combine-title">
+<h2 id="combine-title" tabindex="-1">Filling a gap with another image</h2>
+<p>Aligned images put the same ground location at the same pixel index. First-valid composition keeps the first usable sample and fills its gaps from later submissions.</p>
+<figure>
+<div class="image-triplet">
+<div><h3>1. Submit image A</h3><div class="pixel-grid" aria-label="Image A: 20, missing, 30; 20,30,30"><span class="pixel p20">20</span><span class="pixel missing">×</span><span class="pixel p30">30</span><span class="pixel p20">20</span><span class="pixel p30">30</span><span class="pixel p30">30</span></div></div>
+<div><h3>2. Submit image B</h3><div class="pixel-grid" aria-label="Image B: 10,20,40; 20,40,40"><span class="pixel p10">10</span><span class="pixel p20 from-b">20</span><span class="pixel p40">40</span><span class="pixel p20">20</span><span class="pixel p40">40</span><span class="pixel p40">40</span></div></div>
+<div><h3>Combined output</h3><div class="pixel-grid" aria-label="Output: 20,20 from B,30; 20,30,30"><span class="pixel p20">20</span><span class="pixel p20 from-b">20</span><span class="pixel p30">30</span><span class="pixel p20">20</span><span class="pixel p30">30</span><span class="pixel p30">30</span></div></div>
+</div>
+<div class="image-label">× Missing sample &nbsp; · &nbsp; Outlined pixel: filled from B</div>
+<figcaption>These are already-aligned array tiles, submitted A then B. First-valid follows submission order. Host and CUDA reducers support this operation.</figcaption>
+</figure>
+<p>Reproject images to a shared grid before submitting them. Composition selects pixel values; it does not align the images.</p>
+<nav class="further-reading" aria-label="Further reading"><a href="../../raster/tutorials/first-read.html">Read a file</a><a href="../../raster/python-api.html">Composition APIs</a><a href="../../raster/explanation/index.html">Raster explanations</a></nav>
+</section>
+</main>
+<footer><nav aria-label="Related presentations"><a href="geometry.html">Geometry</a><a href="proj.html">Coordinate transformation</a><a href="working-model.html">Agentic working model</a><a href="../../index.html">Back to cuGeo docs</a></nav></footer>
+</body>
+</html>

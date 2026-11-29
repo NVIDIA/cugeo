@@ -1,0 +1,1 @@
+SELECT id, dense_rank() OVER (ORDER BY ST_Centroid(ST_GeomFromWKB(geom))) AS c, rank() OVER (ORDER BY ST_Envelope(ST_GeomFromWKB(geom)) DESC NULLS LAST) AS v, row_number() OVER (ORDER BY ST_GeomFromWKB(geom) NULLS FIRST, id) AS g FROM flat ORDER BY id

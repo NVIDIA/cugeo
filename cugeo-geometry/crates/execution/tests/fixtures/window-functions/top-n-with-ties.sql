@@ -1,0 +1,2 @@
+SELECT g, id, k FROM (SELECT g, id, k, RANK() OVER (PARTITION BY g ORDER BY k DESC NULLS LAST) AS r FROM wt) s
+WHERE r <= 2

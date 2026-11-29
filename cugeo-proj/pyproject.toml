@@ -1,0 +1,60 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cugeo-proj"
+version = "0.1.0"
+description = "Explicit fp64 coordinate transformations with an optional CUDA C backend"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"]
+authors = [{ name = "cugeo-proj contributors" }]
+dependencies = ["numpy>=2"]
+
+[project.optional-dependencies]
+cu12 = ["cupy-cuda12x>=14.0.1,<15"]
+cu13 = ["cupy-cuda13x>=14.0.1,<15"]
+arrow = ["pyarrow>=22"]
+test = ["pytest>=8", "jsonschema>=4.10", "pyproj>=3.6", "setuptools>=77"]
+
+[tool.uv]
+cache-keys = [
+    { file = "pyproject.toml" }, { file = "setup.py" }, { file = "MANIFEST.in" },
+    { file = "Cargo.toml" }, { file = "Cargo.lock" }, { file = "build.rs" },
+    { file = "rust-toolchain.toml" }, { file = "README.md" },
+    { file = "LICENSE" }, { file = "NOTICE" }, { file = "THIRD_PARTY_NOTICES.md" },
+    { file = "cugeo/proj/**/*.py" }, { file = "src/**/*.rs" },
+    { file = "include/**/*" }, { file = "kernels/**/*" },
+    { file = "registry/**/*" }, { file = "config/**/*" },
+    { file = "tools/cugeo_proj_dev/**/*.py" },
+    { env = "CUGEO_PROJ_BUILD_CUDA" }, { env = "CUGEO_PROJ_CUDA_MAJOR" },
+    { env = "CUGEO_PROJ_CUDA_ARCHS" }, { env = "CUDACXX" },
+    { env = "CUDA_HOME" }, { env = "CUDA_PATH" },
+    { env = "CUGEO_PROJ_PREBUILT_LIBRARY" },
+    { env = "CUGEO_PROJ_PREBUILT_CUDA12_LIBRARY" },
+    { env = "CUGEO_PROJ_PREBUILT_CUDA13_LIBRARY" },
+    { env = "CARGO" }, { env = "RUSTC" }, { env = "RUSTFLAGS" },
+    { env = "CC" }, { env = "PROJ_LIB_DIR" }, { env = "PROJ_LIB_NAME" },
+    { env = "TIFF_LIB_DIR" },
+]
+conflicts = [
+    [
+        { extra = "cu12" },
+        { extra = "cu13" },
+    ],
+]
+
+[tool.setuptools]
+packages = ["cugeo.proj", "cugeo.proj._ffi"]
+
+[tool.setuptools.package-data]
+"cugeo.proj" = [
+    "libcugeo_proj.so",
+    "libcugeo_proj_cuda12.so",
+    "libcugeo_proj_cuda13.so",
+]

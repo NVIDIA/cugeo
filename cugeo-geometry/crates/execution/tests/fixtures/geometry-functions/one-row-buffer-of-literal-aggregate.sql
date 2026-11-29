@@ -1,0 +1,1 @@
+SELECT ST_Distance(ST_Buffer(ST_GeomFromText('POINT (0 0)'), w), ST_GeomFromText('POINT (0 0)')) AS i, ST_Distance(ST_Buffer(ST_GeomFromText('POINT (0 0)'), w), ST_GeomFromText('POINT (3 4)')) AS o FROM (SELECT AVG(w) AS w FROM legs) s

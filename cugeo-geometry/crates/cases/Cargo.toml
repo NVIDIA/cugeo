@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+[package]
+name = "cugeo-geometry-cases"
+description = "Test-only SpatialBench case-table checks (tier-0 CPU admission)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+# Test-only member. It exists so the workspace `cargo test` compiles
+# cugeo-geometry-execution with its CPU-only cugeo-geometry-cudf request planning path (and
+# runs that feature's host tests; its live tests report as ignored and run
+# through tools/live_tests.py), while `cargo test -p cugeo-geometry-execution --no-default-features`
+# remains the planning-only configuration.
+#
+# Its build script compiles cugeo-geometry-cudf's CPU-only program admission
+# (build.rs) so the tests can check that native admission accepts the stage
+# plans Rust selects (tests/cases/stage_admission_oracle.rs); the library exposes it.
+[dependencies]
+cugeo-geometry-execution = { path = "../execution", default-features = false, features = ["cudf-request"] }
+cugeo-geometry-plan = { path = "../plan" }
+
+[build-dependencies]
+serde_json.workspace = true
+cugeo-geometry-plan = { path = "../plan" }
+cc = "1.4.5"
+tempfile = "3"
+
+[dev-dependencies]
+cugeo-geometry-sql = { path = "../sql" }
+serde.workspace = true
+serde_json.workspace = true
+sha2 = "0.10"
+toml = { version = "1", default-features = false, features = ["parse", "serde"] }

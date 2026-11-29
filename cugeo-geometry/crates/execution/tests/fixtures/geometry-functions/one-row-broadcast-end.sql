@@ -1,0 +1,1 @@
+SELECT l.id, ST_Length(ST_MakeLine(ST_GeomFromWKB(l.a), s.b)) AS l, ST_Distance(ST_GeomFromWKB(l.a), s.b) AS d FROM legs l, (SELECT ST_GeomFromWKB(b) AS b FROM legs ORDER BY id LIMIT 1) s ORDER BY l.id

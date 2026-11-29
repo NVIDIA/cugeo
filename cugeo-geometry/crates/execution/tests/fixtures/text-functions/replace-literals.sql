@@ -1,0 +1,1 @@
+SELECT id, replace(a, 'a', 'b') AS r1, replace(a, '  ', ' ') AS r2, replace(a, '', 'x') AS r3, replace(a, 'aa', 'b') AS r4, replace(a, 'a', NULL) AS r5, replace(a, NULL, 'x') AS r6, replace('aaaa', 'aa', 'b') AS r7, replace(NULL, 'a', 'b') AS r8, replace(a, 'é', 'e') AS r9, replace(a, 'an', '') AS r10, replace(a, '日本', 'に') AS r11 FROM texts

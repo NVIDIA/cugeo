@@ -1,0 +1,48 @@
+{
+  "protocol_version": 1,
+  "id": "broadcast",
+  "points": [
+    "0101000000000000000000f03f000000000000f03f"
+  ],
+  "regions": [
+    "010300000001000000050000000000000000000000000000000000000000000000000000400000000000000000000000000000004000000000000000400000000000000000000000000000004000000000000000000000000000000000",
+    "010300000001000000050000000000000000000000000000000000000000000000000000400000000000000000000000000000004000000000000000400000000000000000000000000000004000000000000000000000000000000000"
+  ],
+  "point_srid": 4326,
+  "region_srid": 4326,
+  "provenance": "independently verified WKB paired fixture",
+  "validity": true,
+  "typed": {
+    "predicate": {
+      "operation": "Intersects",
+      "operand_order": "PointRegion"
+    },
+    "domain_left": "Point",
+    "point_domain": "point-rows",
+    "region_domain": "region-rows",
+    "policy": {
+      "kind": "SingletonBroadcast",
+      "singleton": "Left"
+    },
+    "nulls": "Preserve",
+    "pairing": null
+  },
+  "acquired": {
+    "point_domain": "point-rows",
+    "region_domain": "region-rows",
+    "rows": {
+      "kind": "BroadcastPoint"
+    }
+  },
+  "direct": {
+    "predicate": {
+      "operation": "Intersects",
+      "operand_order": "PointRegion"
+    },
+    "nulls": "Preserve",
+    "pairing": {
+      "kind": "BroadcastPoint"
+    }
+  },
+  "max_output_bytes": 1048576
+}

@@ -1,0 +1,1 @@
+SELECT ST_Length(ST_MakeLine(x.a, y.b)) AS l, ST_Distance(x.a, y.b) AS d, ST_Intersects(x.a, y.b) AS i FROM (SELECT ST_GeomFromWKB(a) AS a FROM legs ORDER BY id LIMIT 1) x, (SELECT ST_GeomFromWKB(b) AS b FROM legs WHERE id >= 5 ORDER BY id LIMIT 1) y

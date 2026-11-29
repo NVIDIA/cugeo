@@ -1,0 +1,1 @@
+WITH x AS (SELECT p.id, r.id AS rid, ST_Buffer(ST_GeomFromWKB(r.g), 0.25) AS shape FROM join_points p JOIN ra r ON ST_Intersects(ST_GeomFromWKB(p.g), ST_GeomFromWKB(r.g))) SELECT x.id, b.id, x.rid, b.k, x.shape, ST_Buffer(ST_GeomFromWKB(b.g), 0.5) FROM x JOIN rb b ON ST_Intersects(x.shape, ST_Buffer(ST_GeomFromWKB(b.g), 0.5))

@@ -1,0 +1,1064 @@
+{
+  "cases": [
+    {
+      "message": "LWGEOM_dwithin: Operation on mixed SRID geometries (Point, 0) != (Point, 4326)",
+      "name": "error_filter_mixed_evaluated",
+      "ordered": false,
+      "rows": null,
+      "sql": "SELECT id FROM pp_trip_srid WHERE ST_DWithin(pickup, dropoff, 1::float8)",
+      "sqlstate": "XX000",
+      "status": "SCUDF_MIXED_SRID",
+      "types": "i"
+    },
+    {
+      "message": "LWGEOM_dwithin: Operation on mixed SRID geometries (Point, 4326) != (Point, 0)",
+      "name": "error_filter_mixed_empty",
+      "ordered": false,
+      "rows": null,
+      "sql": "SELECT id FROM pp_trip_srid_empty WHERE ST_DWithin(pickup, dropoff, 1::float8)",
+      "sqlstate": "XX000",
+      "status": "SCUDF_MIXED_SRID",
+      "types": "i"
+    },
+    {
+      "message": null,
+      "name": "error_filter_mixed_nullonly",
+      "ordered": false,
+      "rows": [],
+      "sql": "SELECT id FROM pp_trip_srid WHERE id = 2 AND ST_DWithin(pickup, dropoff, 1::float8)",
+      "sqlstate": null,
+      "status": "SCUDF_SUCCESS",
+      "types": "i"
+    },
+    {
+      "message": "Tolerance cannot be less than zero\n",
+      "name": "error_filter_mixed_negative_precedence",
+      "ordered": false,
+      "rows": null,
+      "sql": "SELECT id FROM pp_trip_srid WHERE id = 4 AND ST_DWithin(pickup, dropoff, (-1)::float8)",
+      "sqlstate": "XX000",
+      "status": "SCUDF_NEGATIVE_RADIUS",
+      "types": "i"
+    },
+    {
+      "message": null,
+      "name": "error_filter_mixed_null_radius",
+      "ordered": false,
+      "rows": [],
+      "sql": "SELECT id FROM pp_trip_srid WHERE id = 4 AND ST_DWithin(pickup, dropoff, NULL::float8)",
+      "sqlstate": null,
+      "status": "SCUDF_SUCCESS",
+      "types": "i"
+    },
+    {
+      "message": null,
+      "name": "error_filter_mixed_guarded",
+      "ordered": false,
+      "rows": [],
+      "sql": "SELECT id FROM pp_trip_srid WHERE CASE WHEN id <> 4 THEN ST_DWithin(pickup, dropoff, 1::float8) ELSE false END",
+      "sqlstate": null,
+      "status": "SCUDF_SUCCESS",
+      "types": "i"
+    },
+    {
+      "message": "Tolerance cannot be less than zero\n",
+      "name": "error_filter_negative_evaluated",
+      "ordered": false,
+      "rows": null,
+      "sql": "SELECT id FROM pp_trip WHERE ST_DWithin(pickup, dropoff, (-1)::float8)",
+      "sqlstate": "XX000",
+      "status": "SCUDF_NEGATIVE_RADIUS",
+      "types": "i"
+    },
+    {
+      "message": null,
+      "name": "error_filter_negative_nullonly",
+      "ordered": false,
+      "rows": [],
+      "sql": "SELECT id FROM pp_trip WHERE id IN (31, 3) AND ST_DWithin(pickup, dropoff, (-1)::float8)",
+      "sqlstate": null,
+      "status": "SCUDF_SUCCESS",
+      "types": "i"
+    },
+    {
+      "message": "Tolerance cannot be less than zero\n",
+      "name": "error_filter_negative_emptyonly",
+      "ordered": false,
+      "rows": null,
+      "sql": "SELECT id FROM pp_trip WHERE id IN (27, 1) AND ST_DWithin(pickup, dropoff, (-1)::float8)",
+      "sqlstate": "XX000",
+      "status": "SCUDF_NEGATIVE_RADIUS",
+      "types": "i"
+    },
+    {
+      "message": null,
+      "name": "error_filter_negative_guarded",
+      "ordered": false,
+      "rows": [],
+      "sql": "SELECT id FROM pp_trip WHERE CASE WHEN id < 0 THEN ST_DWithin(pickup, dropoff, (-1)::float8) ELSE false END",
+      "sqlstate": null,
+      "status": "SCUDF_SUCCESS",
+      "types": "i"
+    },
+    {
+      "message": "Tolerance cannot be less than zero\n",
+      "name": "error_join_mixed_negative_precedence",
+      "ordered": false,
+      "rows": null,
+      "sql": "SELECT b.id, t.id FROM pp_bldg_srid b JOIN pp_trip_srid t ON ST_DWithin(t.pickup, b.geom, (-1)::float8)",
+      "sqlstate": "XX000",
+      "status": "SCUDF_NEGATIVE_RADIUS",
+      "types": "ii"
+    },
+    {
+      "message": null,
+      "name": "error_join_mixed_nullonly",
+      "ordered": false,
+      "rows": [],
+      "sql": "SELECT b.id, t.id FROM pp_bldg_srid b JOIN pp_trip_srid t ON ST_DWithin(t.pickup, b.geom, 1::float8) WHERE t.id = 2",
+      "sqlstate": null,
+      "status": "SCUDF_SUCCESS",
+      "types": "ii"
+    },
+    {
+      "message": null,
+      "name": "error_join_mixed_guarded",
+      "ordered": false,
+      "rows": [
+        [
+          "1",
+          "1"
+        ]
+      ],
+      "sql": "SELECT b.id, t.id FROM pp_bldg_srid b JOIN pp_trip_srid t ON ST_DWithin(t.pickup, b.geom, 1::float8) WHERE b.id = 1 AND t.id = 1",
+      "sqlstate": null,
+      "status": "SCUDF_SUCCESS",
+      "types": "ii"
+    },
+    {
+      "message": null,
+      "name": "error_join_mixed_null_radius",
+      "ordered": false,
+      "rows": [],
+      "sql": "SELECT b.id, t.id FROM pp_bldg_srid b JOIN pp_trip_srid t ON ST_DWithin(t.pickup, b.geom, NULL::float8)",
+      "sqlstate": null,
+      "status": "SCUDF_SUCCESS",
+      "types": "ii"
+    },
+    {
+      "message": "LWGEOM_dwithin: Operation on mixed SRID geometries (Point, 4326) != (Polygon, 0)",
+      "name": "error_pr_filter_mixed_evaluated",
+      "ordered": false,
+      "rows": null,
+      "sql": "SELECT t.id FROM pp_trip_srid t WHERE ST_DWithin(t.pickup, (SELECT geom FROM pp_bldg_srid WHERE id = 1), 1::float8)",
+      "sqlstate": "XX000",
+      "status": "SCUDF_MIXED_SRID",
+      "types": "i"
+    },
+    {
+      "message": "LWGEOM_dwithin: Operation on mixed SRID geometries (Point, 4326) != (Polygon, 0)",
+      "name": "error_pr_filter_mixed_empty",
+      "ordered": false,
+      "rows": null,
+      "sql": "SELECT t.id FROM pp_trip_srid_empty t WHERE t.id = 2 AND ST_DWithin(t.pickup, (SELECT geom FROM pp_bldg_srid WHERE id = 1), 1::float8)",
+      "sqlstate": "XX000",
+      "status": "SCUDF_MIXED_SRID",
+      "types": "i"
+    },
+    {
+      "message": null,
+      "name": "error_pr_filter_mixed_nullonly",
+      "ordered": false,
+      "rows": [],
+      "sql": "SELECT t.id FROM pp_trip_srid t WHERE t.id = 2 AND ST_DWithin(t.pickup, (SELECT geom FROM pp_bldg_srid WHERE id = 1), 1::float8)",
+      "sqlstate": null,
+      "status": "SCUDF_SUCCESS",
+      "types": "i"
+    },
+    {
+      "message": "Tolerance cannot be less than zero\n",
+      "name": "error_pr_filter_mixed_negative_precedence",
+      "ordered": false,
+      "rows": null,
+      "sql": "SELECT t.id FROM pp_trip_srid t WHERE t.id = 3 AND ST_DWithin(t.pickup, (SELECT geom FROM pp_bldg_srid WHERE id = 1), (-1)::float8)",
+      "sqlstate": "XX000",
+      "status": "SCUDF_NEGATIVE_RADIUS",
+      "types": "i"
+    },
+    {
+      "message": null,
+      "name": "error_pr_filter_mixed_null_radius",
+      "ordered": false,
+      "rows": [],
+      "sql": "SELECT t.id FROM pp_trip_srid t WHERE t.id = 3 AND ST_DWithin(t.pickup, (SELECT geom FROM pp_bldg_srid WHERE id = 1), NULL::float8)",
+      "sqlstate": null,
+      "status": "SCUDF_SUCCESS",
+      "types": "i"
+    },
+    {
+      "message": null,
+      "name": "error_pr_filter_mixed_guarded",
+      "ordered": false,
+      "rows": [
+        [
+          "1"
+        ]
+      ],
+      "sql": "SELECT t.id FROM pp_trip_srid t WHERE CASE WHEN t.id = 1 THEN ST_DWithin(t.pickup, (SELECT geom FROM pp_bldg_srid WHERE id = 1), 1::float8) ELSE false END",
+      "sqlstate": null,
+      "status": "SCUDF_SUCCESS",
+      "types": "i"
+    },
+    {
+      "message": "Tolerance cannot be less than zero\n",
+      "name": "error_pr_filter_negative_empty",
+      "ordered": false,
+      "rows": null,
+      "sql": "SELECT t.id FROM pp_trip_srid_empty t WHERE t.id = 2 AND ST_DWithin(t.pickup, (SELECT geom FROM pp_bldg_srid WHERE id = 1), (-1)::float8)",
+      "sqlstate": "XX000",
+      "status": "SCUDF_NEGATIVE_RADIUS",
+      "types": "i"
+    },
+    {
+      "message": null,
+      "name": "error_pr_filter_negative_guarded",
+      "ordered": false,
+      "rows": [],
+      "sql": "SELECT t.id FROM pp_trip_srid_empty t WHERE CASE WHEN t.id < 0 THEN ST_DWithin(t.pickup, (SELECT geom FROM pp_bldg_srid WHERE id = 1), (-1)::float8) ELSE false END",
+      "sqlstate": null,
+      "status": "SCUDF_SUCCESS",
+      "types": "i"
+    },
+    {
+      "message": null,
+      "name": "pp_dwithin_fraction",
+      "ordered": false,
+      "rows": [
+        [
+          "-5",
+          "2"
+        ],
+        [
+          "3",
+          "3"
+        ],
+        [
+          "5",
+          "3"
+        ],
+        [
+          "7",
+          "17"
+        ],
+        [
+          "10",
+          "17"
+        ]
+      ],
+      "sql": "SELECT b.id, count(*) FROM pp_bldg b JOIN pp_trip t ON ST_DWithin(t.pickup, b.geom, 0.75) GROUP BY b.id",
+      "sqlstate": null,
+      "status": "SCUDF_SUCCESS",
+      "types": "ii"
+    },
+    {
+      "message": "Tolerance cannot be less than zero\n",
+      "name": "pp_dwithin_negative",
+      "ordered": false,
+      "rows": null,
+      "sql": "SELECT b.id, count(*) FROM pp_bldg b JOIN pp_trip t ON ST_DWithin(t.pickup, b.geom, (-1)::float8) GROUP BY b.id",
+      "sqlstate": "XX000",
+      "status": "SCUDF_NEGATIVE_RADIUS",
+      "types": "ii"
+    },
+    {
+      "message": null,
+      "name": "pp_dwithin_negative_empty",
+      "ordered": false,
+      "rows": [],
+      "sql": "SELECT b.id, count(*) FROM pp_bldg b JOIN pp_trip t ON ST_DWithin(t.pickup, b.geom, (-1)::float8) WHERE t.id IN (-1) GROUP BY b.id",
+      "sqlstate": null,
+      "status": "SCUDF_SUCCESS",
+      "types": "ii"
+    },
+    {
+      "message": null,
+      "name": "pp_dwithin_negative_nullonly",
+      "ordered": false,
+      "rows": [],
+      "sql": "SELECT b.id, count(*) FROM pp_bldg b JOIN pp_trip t ON ST_DWithin(t.pickup, b.geom, (-1)::float8) WHERE t.id IN (31, 3) GROUP BY b.id",
+      "sqlstate": null,
+      "status": "SCUDF_SUCCESS",
+      "types": "ii"
+    },
+    {
+      "message": "Tolerance cannot be less than zero\n",
+      "name": "pp_dwithin_negative_emptyonly",
+      "ordered": false,
+      "rows": null,
+      "sql": "SELECT b.id, count(*) FROM pp_bldg b JOIN pp_trip t ON ST_DWithin(t.pickup, b.geom, (-1)::float8) WHERE t.id IN (27, 1) GROUP BY b.id",
+      "sqlstate": "XX000",
+      "status": "SCUDF_NEGATIVE_RADIUS",
+      "types": "ii"
+    },
+    {
+      "message": "LWGEOM_dwithin: Operation on mixed SRID geometries (Point, 0) != (Polygon, 4326)",
+      "name": "pp_dwithin_srid",
+      "ordered": false,
+      "rows": null,
+      "sql": "SELECT b.id, count(*) FROM pp_bldg_srid b JOIN pp_trip t ON ST_DWithin(t.pickup, b.geom, 1::float8) GROUP BY b.id",
+      "sqlstate": "XX000",
+      "status": "SCUDF_MIXED_SRID",
+      "types": "ii"
+    },
+    {
+      "message": "LWGEOM_dwithin: Operation on mixed SRID geometries (Point, 0) != (Polygon, 4326)",
+      "name": "pp_dwithin_srid_empty",
+      "ordered": false,
+      "rows": null,
+      "sql": "SELECT b.id, count(*) FROM pp_bldg_srid_empty b JOIN pp_trip t ON ST_DWithin(t.pickup, b.geom, 1::float8) GROUP BY b.id",
+      "sqlstate": "XX000",
+      "status": "SCUDF_MIXED_SRID",
+      "types": "ii"
+    },
+    {
+      "message": null,
+      "name": "pp_dwithin_srid_same",
+      "ordered": false,
+      "rows": [
+        [
+          "2",
+          "1"
+        ]
+      ],
+      "sql": "SELECT b.id, count(*) FROM pp_bldg_srid b JOIN pp_trip_srid t ON ST_DWithin(t.pickup, b.geom, 2::float8) WHERE b.id > 1 AND t.id = 3 GROUP BY b.id",
+      "sqlstate": null,
+      "status": "SCUDF_SUCCESS",
+      "types": "ii"
+    },
+    {
+      "message": null,
+      "name": "pp_dwithin_null",
+      "ordered": false,
+      "rows": [],
+      "sql": "SELECT b.id, count(*) FROM pp_bldg b JOIN pp_trip t ON ST_DWithin(t.pickup, b.geom, NULL::float8) GROUP BY b.id",
+      "sqlstate": null,
+      "status": "SCUDF_SUCCESS",
+      "types": "ii"
+    },
+    {
+      "message": "Tolerance cannot be less than zero\n",
+      "name": "pp_pj_negative",
+      "ordered": false,
+      "rows": null,
+      "sql": "SELECT a.id, b.id FROM pp_trip a JOIN pp_trip b ON ST_DWithin(a.pickup, b.dropoff, (-1)::float8)",
+      "sqlstate": "XX000",
+      "status": "SCUDF_NEGATIVE_RADIUS",
+      "types": "ii"
+    },
+    {
+      "message": null,
+      "name": "pp_pj_negative_nullonly",
+      "ordered": false,
+      "rows": [],
+      "sql": "SELECT a.id, b.id FROM pp_trip a JOIN pp_trip b ON ST_DWithin(a.pickup, b.dropoff, (-1)::float8) WHERE a.id IN (31, 3)",
+      "sqlstate": null,
+      "status": "SCUDF_SUCCESS",
+      "types": "ii"
+    },
+    {
+      "message": "Tolerance cannot be less than zero\n",
+      "name": "pp_pj_negative_emptyonly",
+      "ordered": false,
+      "rows": null,
+      "sql": "SELECT a.id, b.id FROM pp_trip a JOIN pp_trip b ON ST_DWithin(a.pickup, b.dropoff, (-1)::float8) WHERE a.id IN (27, 1, 31)",
+      "sqlstate": "XX000",
+      "status": "SCUDF_NEGATIVE_RADIUS",
+      "types": "ii"
+    },
+    {
+      "message": "LWGEOM_dwithin: Operation on mixed SRID geometries (Point, 0) != (Point, 4326)",
+      "name": "pp_pj_srid",
+      "ordered": false,
+      "rows": null,
+      "sql": "SELECT a.id, b.id FROM pp_trip_srid a JOIN pp_trip_srid b ON ST_DWithin(a.pickup, b.dropoff, 1::float8)",
+      "sqlstate": "XX000",
+      "status": "SCUDF_MIXED_SRID",
+      "types": "ii"
+    },
+    {
+      "message": null,
+      "name": "pp_pj_srid_same",
+      "ordered": false,
+      "rows": [
+        [
+          "3",
+          "3"
+        ]
+      ],
+      "sql": "SELECT a.id, b.id FROM pp_trip_srid a JOIN pp_trip_srid b ON ST_DWithin(a.pickup, b.dropoff, 5::float8) WHERE a.id = 3 AND b.id = 3",
+      "sqlstate": null,
+      "status": "SCUDF_SUCCESS",
+      "types": "ii"
+    },
+    {
+      "message": "LWGEOM_dwithin: Operation on mixed SRID geometries (Point, 4326) != (Point, 0)",
+      "name": "pp_pj_empty_labels_mixed",
+      "ordered": false,
+      "rows": null,
+      "sql": "SELECT a.id, b.id FROM pp_trip_srid_empty a JOIN pp_trip_srid b ON ST_DWithin(a.pickup, b.dropoff, 1::float8) WHERE a.id = 2",
+      "sqlstate": "XX000",
+      "status": "SCUDF_MIXED_SRID",
+      "types": "ii"
+    },
+    {
+      "message": null,
+      "name": "pp_pj_empty_labels_same",
+      "ordered": false,
+      "rows": [],
+      "sql": "SELECT a.id, b.id FROM pp_trip_srid_empty a JOIN pp_trip_srid b ON ST_DWithin(a.pickup, b.dropoff, 1::float8) WHERE a.id = 2 AND b.id = 3",
+      "sqlstate": null,
+      "status": "SCUDF_SUCCESS",
+      "types": "ii"
+    },
+    {
+      "message": null,
+      "name": "pp_pj_empty_labels_null",
+      "ordered": false,
+      "rows": [],
+      "sql": "SELECT a.id, b.id FROM pp_trip_srid_empty a JOIN pp_trip_srid b ON ST_DWithin(a.pickup, b.pickup, (-1)::float8) WHERE a.id = 2 AND b.id = 2",
+      "sqlstate": null,
+      "status": "SCUDF_SUCCESS",
+      "types": "ii"
+    },
+    {
+      "message": "Tolerance cannot be less than zero\n",
+      "name": "pp_pj_empty_labels_negative",
+      "ordered": false,
+      "rows": null,
+      "sql": "SELECT a.id, b.id FROM pp_trip_srid_empty a JOIN pp_trip_srid b ON ST_DWithin(a.pickup, b.dropoff, (-1)::float8) WHERE a.id = 2",
+      "sqlstate": "XX000",
+      "status": "SCUDF_NEGATIVE_RADIUS",
+      "types": "ii"
+    },
+    {
+      "message": null,
+      "name": "pp_pj_empty_labels_null_radius",
+      "ordered": false,
+      "rows": [],
+      "sql": "SELECT a.id, b.id FROM pp_trip_srid_empty a JOIN pp_trip_srid b ON ST_DWithin(a.pickup, b.dropoff, NULL::float8) WHERE a.id = 2",
+      "sqlstate": null,
+      "status": "SCUDF_SUCCESS",
+      "types": "ii"
+    },
+    {
+      "message": null,
+      "name": "pp_pj_empty_labels_guarded",
+      "ordered": false,
+      "rows": [
+        [
+          "1",
+          "1"
+        ]
+      ],
+      "sql": "SELECT a.id, b.id FROM pp_trip_srid_empty a JOIN pp_trip_srid b ON ST_DWithin(a.pickup, b.dropoff, 5::float8) WHERE a.id = 1 AND b.id = 1",
+      "sqlstate": null,
+      "status": "SCUDF_SUCCESS",
+      "types": "ii"
+    },
+    {
+      "message": "LWGEOM_dwithin: Operation on mixed SRID geometries (Point, 0) != (Point, 4326)",
+      "name": "pp_pj_empty_labels_swapped",
+      "ordered": false,
+      "rows": null,
+      "sql": "SELECT a.id, b.id FROM pp_trip_srid_empty a JOIN pp_trip_srid b ON ST_DWithin(b.dropoff, a.pickup, 1::float8) WHERE a.id = 2",
+      "sqlstate": "XX000",
+      "status": "SCUDF_MIXED_SRID",
+      "types": "ii"
+    },
+    {
+      "message": "LWGEOM_dwithin: Operation on mixed SRID geometries (Point, 4326) != (Point, 0)",
+      "name": "pp_pj_empty_labels_zero",
+      "ordered": false,
+      "rows": null,
+      "sql": "SELECT a.id, b.id FROM pp_trip_srid_empty a JOIN pp_trip_srid b ON ST_DWithin(a.pickup, b.dropoff, 0::float8) WHERE a.id = 2",
+      "sqlstate": "XX000",
+      "status": "SCUDF_MIXED_SRID",
+      "types": "ii"
+    }
+  ],
+  "declared_column": {
+    "declared_srid": 4326,
+    "ewkb": "0101000020110f0000000000000000f03f0000000000000040",
+    "postgresql": {
+      "message": "Geometry SRID (3857) does not match column SRID (4326)",
+      "sqlstate": "22023"
+    },
+    "sql": "SELECT ('0101000020110f0000000000000000f03f0000000000000040'::geometry)::geometry(Geometry, 4326)"
+  },
+  "inputs": {
+    "generate.py": "1ed5245c95b936d7f721e023fc0efdd54af885018149a0fff4981308de22d388",
+    "oracle_cases.py": "718b6c5a040da971883517f4ee641bf72ab61ab304fa336df84c1a241fef350a",
+    "oracle_classify_cases.py": "605a9dcddecdda82397d79b1801ce72b19bcaf6791f8fd40623268c0d79992c4",
+    "oracle_data.py": "96d7217da96544adad0f627d18378383f1ce515a8898e92602a4e7f1e60dce0c",
+    "oracle_geoarrow_cases.py": "80facf2f0a0dcfdb26919412131d33c70250ea716615ce2f1e008baf775a0ad4",
+    "oracle_join_cases.py": "64291a4365e02b979c4b2e4faaafddf5d5257f11e025380aff7e99936849df07",
+    "oracle_pair_cases.py": "bf94fec0d53b092a91cbac45b486c6a4984c3d7467a3ab23f4ac057685bfd835",
+    "oracle_point_join_cases.py": "6178f19c59c395f2aaca299a9725806754336c23192efa8ebe546b88aff14fb5",
+    "oracle_semi_cases.py": "619a5ecd192a008eb24e2127c7e6f7fd534733c815f1de71dc41cf2e90521bbf",
+    "oracle_window_cases.py": "aa434d04dd7f59d52938adf049835ba60de5dcc92151dd7b514a1e93fee3abc5"
+  },
+  "reference": "18.6 (Debian 18.6-1.pgdg13+2) 3.6.4",
+  "tables": [
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": false,
+          "tag": "i"
+        },
+        {
+          "name": "dist",
+          "nullable": true,
+          "tag": "d"
+        },
+        {
+          "name": "pickup",
+          "nullable": true,
+          "tag": "g"
+        },
+        {
+          "name": "dropoff",
+          "nullable": true,
+          "tag": "g"
+        }
+      ],
+      "labels": {
+        "dropoff": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          null,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          null,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pickup": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          null,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          null,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "name": "pp_trip",
+      "rows": [
+        [
+          "17",
+          "1000000",
+          "010100000000000000000000000000000000000000",
+          "010100000000000000000008400000000000001040"
+        ],
+        [
+          "4",
+          "2000000",
+          "0101000000000000000000f03f000000000000f03f",
+          "01010000000000000000001c400000000000002240"
+        ],
+        [
+          "9",
+          "1000000",
+          "010100000000000000000024400000000000002440",
+          "01010000000000000000002a400000000000001840"
+        ],
+        [
+          "23",
+          "1000000",
+          "010100000000000000000000000000000000000000",
+          "010100000000000000000008c000000000000010c0"
+        ],
+        [
+          "2",
+          "500000",
+          "010100000000000000000000400000000000000040",
+          "010100000000000000000000400000000000000040"
+        ],
+        [
+          "31",
+          "750000",
+          null,
+          "0101000000000000000000f03f000000000000f03f"
+        ],
+        [
+          "12",
+          "300000",
+          "0101000000000000000000f03f000000000000f03f",
+          null
+        ],
+        [
+          "5",
+          null,
+          "010100000000000000000000000000000000000000",
+          "010100000000000000000018400000000000002040"
+        ],
+        [
+          "40",
+          "-1234567",
+          "01010000009a9999999999b93f9a9999999999c93f",
+          "0101000000666666666666e63f9a9999999999f13f"
+        ],
+        [
+          "8",
+          "0",
+          "010100000000000000000000000000000000000000",
+          "0101000000000000000000f03f0000000000000000"
+        ],
+        [
+          "15",
+          "9999999999",
+          "010100000000000000000000800000000000000000",
+          "01010000000000000000000000acf74e15927e6816"
+        ],
+        [
+          "27",
+          "150000",
+          "0101000000000000000000f87f000000000000f87f",
+          "010100000000000000000008400000000000000840"
+        ],
+        [
+          "33",
+          "250000",
+          "010100000000000000000008400000000000000840",
+          "0101000000000000000000f87f000000000000f87f"
+        ],
+        [
+          "1",
+          "400000",
+          "0101000000000000000000f87f000000000000f87f",
+          "0101000000000000000000f87f000000000000f87f"
+        ],
+        [
+          "50",
+          "800000",
+          "010100000000000000000000000000000000000000",
+          "01010000005a62d7d718e774695a62d7d718e77469"
+        ],
+        [
+          "52",
+          "-300000",
+          "010100000000000000000000000000000000000000",
+          "01010000005a62d7d718e774695a62d7d718e774e9"
+        ],
+        [
+          "51",
+          "100000",
+          "010100000000000000000000000000000000000000",
+          "01010000001d4a9cf4878207480000000000000000"
+        ],
+        [
+          "60",
+          "-1",
+          "010100000000000000000014400000000000001440",
+          "010100000000000000000014400000000000001840"
+        ],
+        [
+          "61",
+          "1234567890",
+          "0101000000000000000000f83f00000000000002c0",
+          "01010000000000000000000ec00000000000801040"
+        ],
+        [
+          "70",
+          "999999999999999",
+          "010100000000000000000000000000000000000000",
+          "01010000000000000000000000fca9f1d24d62503f"
+        ],
+        [
+          "3",
+          "50000",
+          null,
+          null
+        ],
+        [
+          "71",
+          "330000",
+          "01010000006666666666661c403333333333330740",
+          "01010000006666666666661c403333333333330740"
+        ],
+        [
+          "80",
+          "1000000",
+          "010100000000000000000000000000000000000000",
+          "010100000000000000000010400000000000000840"
+        ],
+        [
+          "90",
+          "100000",
+          "0101000000000000000000f03f0000000000000000",
+          "010100000000000000000000000000000000000000"
+        ],
+        [
+          "95",
+          "-700000",
+          "010100000000000000000000000000000000000000",
+          "010100000000000000000000000000000000000040"
+        ],
+        [
+          "53",
+          "200000",
+          "010100000000000000000000000000000000006940",
+          "0101000000000000e0ffffef470000000000006940"
+        ],
+        [
+          "54",
+          "200000",
+          "010100000000000000000000000000000000c07240",
+          "0101000000ffffffdfffffef470000000000c07240"
+        ]
+      ]
+    },
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": false,
+          "tag": "i"
+        },
+        {
+          "name": "dist",
+          "nullable": true,
+          "tag": "d"
+        },
+        {
+          "name": "pickup",
+          "nullable": true,
+          "tag": "g"
+        },
+        {
+          "name": "dropoff",
+          "nullable": true,
+          "tag": "g"
+        }
+      ],
+      "labels": {
+        "dropoff": [
+          0,
+          4326,
+          4326,
+          4326
+        ],
+        "pickup": [
+          0,
+          null,
+          4326,
+          0
+        ]
+      },
+      "name": "pp_trip_srid",
+      "rows": [
+        [
+          "1",
+          "100000",
+          "010100000000000000000000000000000000000000",
+          "010100000000000000000008400000000000001040"
+        ],
+        [
+          "2",
+          "200000",
+          null,
+          "0101000020e6100000000000000000f03f000000000000f03f"
+        ],
+        [
+          "3",
+          "300000",
+          "0101000020e6100000000000000000f03f000000000000f03f",
+          "0101000020e610000000000000000010400000000000001440"
+        ],
+        [
+          "4",
+          "400000",
+          "010100000000000000000000000000000000000000",
+          "0101000020e6100000000000000000f03f000000000000f03f"
+        ]
+      ]
+    },
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": false,
+          "tag": "i"
+        },
+        {
+          "name": "dist",
+          "nullable": true,
+          "tag": "d"
+        },
+        {
+          "name": "pickup",
+          "nullable": true,
+          "tag": "g"
+        },
+        {
+          "name": "dropoff",
+          "nullable": true,
+          "tag": "g"
+        }
+      ],
+      "labels": {
+        "dropoff": [
+          0,
+          0
+        ],
+        "pickup": [
+          0,
+          4326
+        ]
+      },
+      "name": "pp_trip_srid_empty",
+      "rows": [
+        [
+          "1",
+          "100000",
+          "010100000000000000000000000000000000000000",
+          "010100000000000000000008400000000000001040"
+        ],
+        [
+          "2",
+          "200000",
+          "0101000020e6100000000000000000f87f000000000000f87f",
+          "0101000000000000000000f03f000000000000f03f"
+        ]
+      ]
+    },
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": true,
+          "tag": "i"
+        },
+        {
+          "name": "geom",
+          "nullable": true,
+          "tag": "g"
+        }
+      ],
+      "labels": {
+        "geom": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          null,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "name": "pp_bldg",
+      "rows": [
+        [
+          "10",
+          "010300000001000000050000000000000000000000000000000000000000000000000010400000000000000000000000000000104000000000000010400000000000000000000000000000104000000000000000000000000000000000"
+        ],
+        [
+          "3",
+          "010300000001000000050000000000000000000040000000000000004000000000000018400000000000000040000000000000184000000000000018400000000000000040000000000000184000000000000000400000000000000040"
+        ],
+        [
+          "7",
+          "010300000001000000050000000000000000000000000000000000000000000000000010400000000000000000000000000000104000000000000010400000000000000000000000000000104000000000000000000000000000000000"
+        ],
+        [
+          "5",
+          "01030000000100000005000000000000000000f03f000000000000f03f0000000000000040000000000000f03f00000000000000400000000000000040000000000000f03f0000000000000040000000000000f03f000000000000f03f"
+        ],
+        [
+          "-5",
+          "010300000001000000050000000000000000000840000000000000084000000000000014400000000000000840000000000000144000000000000014400000000000000840000000000000144000000000000008400000000000000840"
+        ],
+        [
+          "1",
+          "010300000001000000050000000000000000003440000000000000000000000000000036400000000000000000000000000000364000000000000000400000000000003440000000000000004000000000000034400000000000000000"
+        ],
+        [
+          "2",
+          "010300000001000000050000000000000000003640000000000000000000000000000038400000000000000000000000000000384000000000000000400000000000003640000000000000004000000000000036400000000000000000"
+        ],
+        [
+          "4",
+          "01030000000100000004000000000000000000344000000000000000000000000000003540000000000000f03f0000000000003640000000000000004000000000000034400000000000000000"
+        ],
+        [
+          "8",
+          "010600000002000000010300000001000000050000000000000000003e40000000000000000000000000000040400000000000000000000000000000404000000000000000400000000000003e4000000000000000400000000000003e400000000000000000010300000001000000050000000000000000004140000000000000000000000000000042400000000000000000000000000000424000000000000000400000000000004140000000000000004000000000000041400000000000000000"
+        ],
+        [
+          "9",
+          "010300000001000000050000000000000000003f40000000000000f03f0000000000804140000000000000f03f000000000080414000000000000008400000000000003f4000000000000008400000000000003f40000000000000f03f"
+        ],
+        [
+          "6",
+          "010300000001000000050000000000000000004440000000000000000000000000000045400000000000000000000000000000454000000000000000400000000000004440000000000000004000000000000044400000000000000000"
+        ],
+        [
+          "6",
+          "010300000001000000050000000000000000804440000000000000000000000000008045400000000000000000000000000080454000000000000000400000000000804440000000000000004000000000008044400000000000000000"
+        ],
+        [
+          "13",
+          "010300000001000000050000000000000000c04440000000000000000000000000000046400000000000000000000000000000464000000000000000400000000000c0444000000000000000400000000000c044400000000000000000"
+        ],
+        [
+          null,
+          "010300000001000000050000000000000000004440000000000000000000000000000046400000000000000000000000000000464000000000000000400000000000004440000000000000004000000000000044400000000000000000"
+        ],
+        [
+          "11",
+          null
+        ],
+        [
+          "12",
+          "010300000000000000"
+        ],
+        [
+          "16",
+          "010300000002000000050000000000000000004e40000000000000000000000000008051400000000000000000000000000080514000000000000024400000000000004e4000000000000024400000000000004e400000000000000000050000000000000000004f40000000000000004000000000000051400000000000000040000000000000514000000000000020400000000000004f4000000000000020400000000000004f400000000000000040"
+        ],
+        [
+          "17",
+          "010300000001000000050000000000000000804f4000000000000008400000000000c0504000000000000008400000000000c050400000000000001c400000000000804f400000000000001c400000000000804f400000000000000840"
+        ],
+        [
+          "18",
+          "010300000001000000050000000000000000804e40000000000000f03f0000000000005040000000000000f03f000000000000504000000000000010400000000000804e4000000000000010400000000000804e40000000000000f03f"
+        ],
+        [
+          "19",
+          "010300000001000000050000000000000000004f4000000000000000400000000000804f4000000000000000400000000000804f4000000000000008400000000000004f4000000000000008400000000000004f400000000000000040"
+        ]
+      ]
+    },
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": true,
+          "tag": "i"
+        },
+        {
+          "name": "geom",
+          "nullable": true,
+          "tag": "g"
+        }
+      ],
+      "labels": {
+        "geom": [
+          0,
+          4326,
+          4326
+        ]
+      },
+      "name": "pp_bldg_srid",
+      "rows": [
+        [
+          "1",
+          "010300000001000000050000000000000000000000000000000000000000000000000010400000000000000000000000000000104000000000000010400000000000000000000000000000104000000000000000000000000000000000"
+        ],
+        [
+          "2",
+          "0103000020e610000001000000050000000000000000000040000000000000004000000000000018400000000000000040000000000000184000000000000018400000000000000040000000000000184000000000000000400000000000000040"
+        ],
+        [
+          "3",
+          "0103000020e610000001000000050000000000000000000840000000000000084000000000000014400000000000000840000000000000144000000000000014400000000000000840000000000000144000000000000008400000000000000840"
+        ]
+      ]
+    },
+    {
+      "columns": [
+        {
+          "name": "id",
+          "nullable": true,
+          "tag": "i"
+        },
+        {
+          "name": "geom",
+          "nullable": true,
+          "tag": "g"
+        }
+      ],
+      "labels": {
+        "geom": [
+          0,
+          4326
+        ]
+      },
+      "name": "pp_bldg_srid_empty",
+      "rows": [
+        [
+          "1",
+          "010300000001000000050000000000000000000000000000000000000000000000000010400000000000000000000000000000104000000000000010400000000000000000000000000000104000000000000000000000000000000000"
+        ],
+        [
+          "2",
+          "0103000020e610000000000000"
+        ]
+      ]
+    }
+  ]
+}

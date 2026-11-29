@@ -1,0 +1,1 @@
+SELECT ST_Envelope(ST_Collect(p)) AS g FROM (SELECT CASE WHEN payload = 'b' THEN ST_MakePoint(0::float8, y) ELSE ST_MakePoint(x, y) END AS p FROM ordinates WHERE payload IN ('a', 'b', 'e') ORDER BY payload DESC) q

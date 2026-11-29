@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "fixture": "tests/data/sentinel2_bgr_10m_1001x1001.tif",
+  "fixture_sha256": "90e611b06752b44ddafd0259d12becd685ce10d0676bd533e4ede93bb7b655ce",
+  "producer": "GDAL 3.8.4 GTiff ReadRaster",
+  "layout": "little-endian uint16 tight BIP",
+  "windows": [
+    {"name": "full", "window": [0, 0, 1001, 1001], "sha256": "c329692061185243bba1bffd868c0bb0c21360b335517575f955310f53905e25"},
+    {"name": "odd_roi", "window": [17, 23, 513, 769], "sha256": "0c6b02e087941299590ad4654925816e7c8f79382291b76d00f42635ad3c37fe"},
+    {"name": "edge_roi", "window": [745, 745, 256, 256], "sha256": "76b8196c2cb31a599424e771e8f9251bdc078db80c8482e6337a847e28d134c2"}
+  ]
+}

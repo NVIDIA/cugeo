@@ -1,0 +1,1 @@
+SELECT t.id AS t, ST_Distance(ST_GeomFromWKB(t.geometry), n.g) AS d FROM targets t CROSS JOIN LATERAL (SELECT ST_GeomFromWKB(a.geometry) AS g FROM mpoly a ORDER BY ST_GeomFromWKB(t.geometry) <-> ST_GeomFromWKB(a.geometry) LIMIT 2) n

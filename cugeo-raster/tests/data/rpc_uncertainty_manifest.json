@@ -1,0 +1,117 @@
+{
+  "$schema": "https://curaster.local/schemas/fixture-oracle-manifest-v1.json",
+  "manifest_type": "curaster-fixture-oracle-manifest",
+  "schema_version": 1,
+  "fixtures": [
+    {
+      "id": "rpc.uncertainty",
+      "artifact": {
+        "path": "rpc_uncertainty.json",
+        "sha256": "e0665c658bcb5961939799d18d167cbce88e2c0494a5d98de8e73c70cce8b0f7"
+      },
+      "source": {
+        "id": "independent-rpc-uncertainty-equations",
+        "file": {
+          "path": "../../scripts/generate_rpc_uncertainty.py",
+          "sha256": "3aaaf9bd1443e5e993c04df017e6ae54d435cdc3eb9f5fc3a25cb521916f11cb"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_rpc_uncertainty.py",
+          "revision": "3aaaf9bd1443e5e993c04df017e6ae54d435cdc3eb9f5fc3a25cb521916f11cb",
+          "retrieved_on": "2026-11-20",
+          "description": "Rational RPC derivatives/covariance, independent geocentric stencils and conditional Gaussian circular probability with reference RPC model observations."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "rpc-uncertainty",
+        "version": "1.0.0",
+        "seed": 20261121,
+        "tool": {
+          "name": "Python Fraction and SciPy conditional Gaussian integration",
+          "version": "3.11+"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_rpc_uncertainty.py",
+          "--reference-root",
+          "<reference-checkout>",
+          "--reference-revision",
+          "<reference-revision>"
+        ],
+        "options": {
+          "generator_sha256": "3aaaf9bd1443e5e993c04df017e6ae54d435cdc3eb9f5fc3a25cb521916f11cb"
+        },
+        "inputs": [
+          {
+            "path": "../../scripts/generate_rpc_uncertainty.py",
+            "sha256": "3aaaf9bd1443e5e993c04df017e6ae54d435cdc3eb9f5fc3a25cb521916f11cb"
+          },
+          {
+            "path": "../../scripts/rpc_uncertainty_equations.py",
+            "sha256": "0b0d8c9119ab6fa29fa3a2a9fc93a8dd914f090602a07015f00c7e6a097291b2"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "rpc-geometry",
+        "container": "json",
+        "width": 200,
+        "height": 1,
+        "components": 37,
+        "dtype": "float64",
+        "sample_bits": 64,
+        "byte_order": "json-numbers",
+        "interleave": "case-vectors",
+        "organization": "analytic-oracle",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "scope": "derivatives-covariance-confidence-status"
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "Independent rational and conditional probability models",
+          "version": "1"
+        },
+        "driver": {
+          "required": "independent-equations",
+          "observed": "independent-equations"
+        },
+        "options": {},
+        "pixels": {
+          "path": "rpc_uncertainty.json",
+          "sha256": "e0665c658bcb5961939799d18d167cbce88e2c0494a5d98de8e73c70cce8b0f7"
+        },
+        "status": {
+          "path": "rpc_uncertainty.json",
+          "sha256": "e0665c658bcb5961939799d18d167cbce88e2c0494a5d98de8e73c70cce8b0f7"
+        },
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "qualified-candidate",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    }
+  ]
+}

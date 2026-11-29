@@ -1,0 +1,111 @@
+{
+ "capture_sha256": "07ba86fd3ccbebed339c2941047600c3d75098ed1b6499446536859cdfdbafa4",
+ "cases": [
+  {
+   "declared_empty": false,
+   "name": "CA",
+   "rows": {
+    "final": 6,
+    "grouped": 3,
+    "memberships": 6,
+    "selected": 6
+   }
+  },
+  {
+   "declared_empty": false,
+   "name": "NV",
+   "rows": {
+    "final": 1,
+    "grouped": 1,
+    "memberships": 1,
+    "selected": 1
+   }
+  },
+  {
+   "declared_empty": true,
+   "name": "ZZ",
+   "rows": {
+    "final": 0,
+    "grouped": 0,
+    "memberships": 0,
+    "selected": 0
+   }
+  }
+ ],
+ "documentation": [
+  "README.md"
+ ],
+ "environment": {
+  "pyarrow": "25.0.1",
+  "python": "3.12.3"
+ },
+ "generator": "tools/zip_stop_counts_file_fixture.py",
+ "parameter_sha256": "c65c1f1a2fd4a1b1c1c87ab61dfc3970e4d9cb2dcafc397da7c7c5f152f892fd",
+ "parameters": {
+  "default_state": "CA",
+  "states": [
+   "CA",
+   "NV",
+   "ZZ"
+  ]
+ },
+ "reference": {
+  "build": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\" TOPOLOGY",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "CA-final.json": "8f1835da1c17f02001c517b68e404cc4e0be1093805af876ea4efebd5db82db5",
+  "CA-grouped.json": "0194ae6ad9ba62b2f0fb2c0571e32cdea062d322c872026113e997aca1fb5e51",
+  "CA-memberships.json": "d70fedc9250b6f7dd38f96db64b9420fcd8fc49f0a49dd350c47f2f003dbcda7",
+  "CA-selected.json": "75463252bc936e3638000fe31ff49b61c4f0c0676bc363928ceb7ab4ea942cd2",
+  "NV-final.json": "c52c68b104552f36fd77344311d2005ac4143e351ab89b3177958216b63d9d47",
+  "NV-grouped.json": "7da96b7236ad9f1db830b0f3abb37f58516993b4d95afe106c8c3075a9adc4be",
+  "NV-memberships.json": "ad6efc67d8ca6cb964159765e452ebb6dbd187998ad73b299ebbc3c2b0b1f2c9",
+  "NV-selected.json": "42fdc8cc2dbee80153475506130152e562a040d9b76005506e09ad1ce8db33d3",
+  "ZZ-final.json": "0989b46c3e25dc6109fae68dee15dc380120988dde6fc63030f9d3bbb3cab88a",
+  "ZZ-grouped.json": "d65ac0a90c3f28d9cbbb2c08d41d274ac51c0e3b690fc77d2aa121ffab270de5",
+  "ZZ-memberships.json": "7147741ec8c5775e300512a4bbd46852cf124116746263934207363656399193",
+  "ZZ-selected.json": "fc7965b6f2593d704940fb1490313236cc845bff723e85bbc0409000d61af243",
+  "complete.sql": "62c5feed42f9bcc2bbdca6f459bded61a2e4f3840a09d9d206739372431ba8e9",
+  "staged.sql": "22ded03563a51e72e188fdc8352396d4b6ad5e6869a4700b016258b12e7e1994",
+  "states.parquet": "cbde6153cba587689dc57ae6ac6d56c79aeab073b60db543fac76ac5775e2036",
+  "stops.parquet": "47f008989d57fefb2b460ce9b102d3e66bff9ab55136241ed656385d4ca96d1a",
+  "zips.parquet": "2efa12d4ff11f8252cd792a893fcece0db3d21917fef2fc4812f918814f456f3"
+ },
+ "source": {
+  "cells": {
+   "final": [
+    24
+   ],
+   "grouped": [
+    23
+   ],
+   "inputs": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "memberships": [
+    20
+   ],
+   "selected": [
+    15,
+    16
+   ]
+  },
+  "sha256": "6638376220665abd54a61171f4b9a64c0308ea534a4ea1f41865e829e64e339a",
+  "url": "https://github.com/rapidsai/cuspatial/blob/126ef134df17350dd7ac9d700dd35555f575b039/notebooks/ZipCodes_Stops_PiP_cuSpatial.ipynb"
+ }
+}

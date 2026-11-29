@@ -1,0 +1,4 @@
+SELECT COUNT(*) AS n
+FROM (
+  SELECT 1 FROM (SELECT 1 FROM points p LIMIT 2) a LIMIT 5
+) s

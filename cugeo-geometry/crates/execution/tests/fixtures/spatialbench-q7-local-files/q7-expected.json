@@ -1,0 +1,2766 @@
+{
+  "schema": 1,
+  "oracle": "independent WKB decode plus PostGIS planar length, SQL NULLIF/division, and PostgreSQL ordering semantics",
+  "result_schema": [
+    {
+      "name": "t_tripkey",
+      "type": "int64",
+      "nullable": false
+    },
+    {
+      "name": "reported_distance_m",
+      "type": "numeric(15,5)",
+      "nullable": false
+    },
+    {
+      "name": "line_distance_m",
+      "type": "float64",
+      "nullable": false
+    },
+    {
+      "name": "detour_ratio",
+      "type": "float64",
+      "nullable": true
+    }
+  ],
+  "input_row_count": 128,
+  "row_count": 100,
+  "limit": 100,
+  "limit_truncated": true,
+  "order_by": [
+    "detour_ratio DESC NULLS LAST",
+    "reported_distance_m DESC NULLS FIRST (PostgreSQL default)",
+    "t_tripkey ASC NULLS LAST (PostgreSQL default)"
+  ],
+  "selected_rows_per_source_row_group": [
+    13,
+    13,
+    13,
+    14,
+    12,
+    13,
+    14,
+    8
+  ],
+  "cutoff_tie": {
+    "detour_ratio": {
+      "decimal": "300.0",
+      "ieee754_bits": "4072c00000000000"
+    },
+    "reported_distance_m": {
+      "text": "3600.00000",
+      "precision": 15,
+      "scale": 5
+    },
+    "member_tripkeys": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600
+    ],
+    "included_tripkeys": [
+      100,
+      200
+    ],
+    "excluded_tripkeys": [
+      300,
+      400,
+      500,
+      600
+    ]
+  },
+  "rows": [
+    {
+      "source_row": 0,
+      "source_row_group": 0,
+      "case": "logical-rank-000",
+      "t_tripkey": 10000,
+      "reported_distance_m": {
+        "text": "4000.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "10.0",
+        "ieee754_bits": "4024000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "400.0",
+        "ieee754_bits": "4079000000000000",
+        "absolute_error": 4.4444700244767636e-08
+      }
+    },
+    {
+      "source_row": 29,
+      "source_row_group": 1,
+      "case": "logical-rank-001",
+      "t_tripkey": 10037,
+      "reported_distance_m": {
+        "text": "4389.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "11.0",
+        "ieee754_bits": "4026000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "399.0",
+        "ieee754_bits": "4078f00000000000",
+        "absolute_error": 4.030327286055343e-08
+      }
+    },
+    {
+      "source_row": 58,
+      "source_row_group": 3,
+      "case": "logical-rank-002",
+      "t_tripkey": 10074,
+      "reported_distance_m": {
+        "text": "4776.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "12.0",
+        "ieee754_bits": "4028000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "398.0",
+        "ieee754_bits": "4078e00000000000",
+        "absolute_error": 3.685208337377216e-08
+      }
+    },
+    {
+      "source_row": 87,
+      "source_row_group": 5,
+      "case": "logical-rank-003",
+      "t_tripkey": 10111,
+      "reported_distance_m": {
+        "text": "5161.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "13.0",
+        "ieee754_bits": "402a000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "397.0",
+        "ieee754_bits": "4078d00000000000",
+        "absolute_error": 3.3931846115771854e-08
+      }
+    },
+    {
+      "source_row": 116,
+      "source_row_group": 6,
+      "case": "logical-rank-004",
+      "t_tripkey": 10148,
+      "reported_distance_m": {
+        "text": "5544.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "14.0",
+        "ieee754_bits": "402c000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "396.0",
+        "ieee754_bits": "4078c00000000000",
+        "absolute_error": 3.142878560894757e-08
+      }
+    },
+    {
+      "source_row": 17,
+      "source_row_group": 1,
+      "case": "logical-rank-005",
+      "t_tripkey": 10185,
+      "reported_distance_m": {
+        "text": "5925.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "15.0",
+        "ieee754_bits": "402e000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "395.0",
+        "ieee754_bits": "4078b00000000000",
+        "absolute_error": 2.9259466503057897e-08
+      }
+    },
+    {
+      "source_row": 46,
+      "source_row_group": 2,
+      "case": "logical-rank-006",
+      "t_tripkey": 10222,
+      "reported_distance_m": {
+        "text": "6304.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "16.0",
+        "ieee754_bits": "4030000000000000",
+        "absolute_error": 1.1111182165384689e-09
+      },
+      "detour_ratio": {
+        "decimal": "394.0",
+        "ieee754_bits": "4078a00000000000",
+        "absolute_error": 2.7361399770997623e-08
+      }
+    },
+    {
+      "source_row": 75,
+      "source_row_group": 4,
+      "case": "logical-rank-007",
+      "t_tripkey": 10259,
+      "reported_distance_m": {
+        "text": "3930.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "10.0",
+        "ieee754_bits": "4024000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "393.0",
+        "ieee754_bits": "4078900000000000",
+        "absolute_error": 4.366691998000386e-08
+      }
+    },
+    {
+      "source_row": 104,
+      "source_row_group": 6,
+      "case": "logical-rank-008",
+      "t_tripkey": 10296,
+      "reported_distance_m": {
+        "text": "4312.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "11.0",
+        "ieee754_bits": "4026000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "392.0",
+        "ieee754_bits": "4078800000000000",
+        "absolute_error": 3.9596199892593506e-08
+      }
+    },
+    {
+      "source_row": 5,
+      "source_row_group": 0,
+      "case": "logical-rank-009",
+      "t_tripkey": 10333,
+      "reported_distance_m": {
+        "text": "4692.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "12.0",
+        "ieee754_bits": "4028000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "391.0",
+        "ieee754_bits": "4078700000000000",
+        "absolute_error": 3.620393315314769e-08
+      }
+    },
+    {
+      "source_row": 34,
+      "source_row_group": 2,
+      "case": "logical-rank-010",
+      "t_tripkey": 10370,
+      "reported_distance_m": {
+        "text": "5070.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "13.0",
+        "ieee754_bits": "402a000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "390.0",
+        "ieee754_bits": "4078600000000000",
+        "absolute_error": 3.333355360443045e-08
+      }
+    },
+    {
+      "source_row": 63,
+      "source_row_group": 3,
+      "case": "logical-rank-011",
+      "t_tripkey": 10407,
+      "reported_distance_m": {
+        "text": "5446.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "14.0",
+        "ieee754_bits": "402c000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "389.0",
+        "ieee754_bits": "4078500000000000",
+        "absolute_error": 3.087322827699108e-08
+      }
+    },
+    {
+      "source_row": 92,
+      "source_row_group": 5,
+      "case": "logical-rank-012",
+      "t_tripkey": 10444,
+      "reported_distance_m": {
+        "text": "5820.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "15.0",
+        "ieee754_bits": "402e000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "388.0",
+        "ieee754_bits": "4078400000000000",
+        "absolute_error": 2.874094632656792e-08
+      }
+    },
+    {
+      "source_row": 121,
+      "source_row_group": 7,
+      "case": "logical-rank-013",
+      "t_tripkey": 10481,
+      "reported_distance_m": {
+        "text": "6192.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "16.0",
+        "ieee754_bits": "4030000000000000",
+        "absolute_error": 1.1111182165384689e-09
+      },
+      "detour_ratio": {
+        "decimal": "387.0",
+        "ieee754_bits": "4078300000000000",
+        "absolute_error": 2.6875285551228285e-08
+      }
+    },
+    {
+      "source_row": 22,
+      "source_row_group": 1,
+      "case": "logical-rank-014",
+      "t_tripkey": 10518,
+      "reported_distance_m": {
+        "text": "3860.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "10.0",
+        "ieee754_bits": "4024000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "386.0",
+        "ieee754_bits": "4078200000000000",
+        "absolute_error": 4.288913971524009e-08
+      }
+    },
+    {
+      "source_row": 51,
+      "source_row_group": 3,
+      "case": "logical-rank-015",
+      "t_tripkey": 10555,
+      "reported_distance_m": {
+        "text": "4235.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "11.0",
+        "ieee754_bits": "4026000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "385.0",
+        "ieee754_bits": "4078100000000000",
+        "absolute_error": 3.888912692463358e-08
+      }
+    },
+    {
+      "source_row": 80,
+      "source_row_group": 4,
+      "case": "logical-rank-016",
+      "t_tripkey": 10592,
+      "reported_distance_m": {
+        "text": "4608.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "12.0",
+        "ieee754_bits": "4028000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "384.0",
+        "ieee754_bits": "4078000000000000",
+        "absolute_error": 3.5555782932523216e-08
+      }
+    },
+    {
+      "source_row": 109,
+      "source_row_group": 6,
+      "case": "logical-rank-017",
+      "t_tripkey": 10629,
+      "reported_distance_m": {
+        "text": "4979.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "13.0",
+        "ieee754_bits": "402a000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "383.0",
+        "ieee754_bits": "4077f00000000000",
+        "absolute_error": 3.273526109308904e-08
+      }
+    },
+    {
+      "source_row": 10,
+      "source_row_group": 0,
+      "case": "logical-rank-018",
+      "t_tripkey": 10666,
+      "reported_distance_m": {
+        "text": "5348.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "14.0",
+        "ieee754_bits": "402c000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "382.0",
+        "ieee754_bits": "4077e00000000000",
+        "absolute_error": 3.0317670945034594e-08
+      }
+    },
+    {
+      "source_row": 39,
+      "source_row_group": 2,
+      "case": "logical-rank-019",
+      "t_tripkey": 10703,
+      "reported_distance_m": {
+        "text": "5715.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "15.0",
+        "ieee754_bits": "402e000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "381.0",
+        "ieee754_bits": "4077d00000000000",
+        "absolute_error": 2.8222426150077942e-08
+      }
+    },
+    {
+      "source_row": 68,
+      "source_row_group": 4,
+      "case": "logical-rank-020",
+      "t_tripkey": 10740,
+      "reported_distance_m": {
+        "text": "6080.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "16.0",
+        "ieee754_bits": "4030000000000000",
+        "absolute_error": 1.1111182165384689e-09
+      },
+      "detour_ratio": {
+        "decimal": "380.0",
+        "ieee754_bits": "4077c00000000000",
+        "absolute_error": 2.6389171331458945e-08
+      }
+    },
+    {
+      "source_row": 97,
+      "source_row_group": 5,
+      "case": "logical-rank-021",
+      "t_tripkey": 10777,
+      "reported_distance_m": {
+        "text": "3790.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "10.0",
+        "ieee754_bits": "4024000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "379.0",
+        "ieee754_bits": "4077b00000000000",
+        "absolute_error": 4.211135945047631e-08
+      }
+    },
+    {
+      "source_row": 126,
+      "source_row_group": 7,
+      "case": "logical-rank-022",
+      "t_tripkey": 10814,
+      "reported_distance_m": {
+        "text": "4158.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "11.0",
+        "ieee754_bits": "4026000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "378.0",
+        "ieee754_bits": "4077a00000000000",
+        "absolute_error": 3.818205395667365e-08
+      }
+    },
+    {
+      "source_row": 27,
+      "source_row_group": 1,
+      "case": "logical-rank-023",
+      "t_tripkey": 10851,
+      "reported_distance_m": {
+        "text": "4524.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "12.0",
+        "ieee754_bits": "4028000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "377.0",
+        "ieee754_bits": "4077900000000000",
+        "absolute_error": 3.490763271189874e-08
+      }
+    },
+    {
+      "source_row": 56,
+      "source_row_group": 3,
+      "case": "logical-rank-024",
+      "t_tripkey": 10888,
+      "reported_distance_m": {
+        "text": "4888.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "13.0",
+        "ieee754_bits": "402a000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "376.0",
+        "ieee754_bits": "4077800000000000",
+        "absolute_error": 3.2136968581747636e-08
+      }
+    },
+    {
+      "source_row": 85,
+      "source_row_group": 5,
+      "case": "logical-rank-025",
+      "t_tripkey": 10925,
+      "reported_distance_m": {
+        "text": "5250.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "14.0",
+        "ieee754_bits": "402c000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "375.0",
+        "ieee754_bits": "4077700000000000",
+        "absolute_error": 2.97621136130781e-08
+      }
+    },
+    {
+      "source_row": 114,
+      "source_row_group": 6,
+      "case": "logical-rank-026",
+      "t_tripkey": 10962,
+      "reported_distance_m": {
+        "text": "5610.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "15.0",
+        "ieee754_bits": "402e000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "374.0",
+        "ieee754_bits": "4077600000000000",
+        "absolute_error": 2.7703905973587965e-08
+      }
+    },
+    {
+      "source_row": 15,
+      "source_row_group": 0,
+      "case": "logical-rank-027",
+      "t_tripkey": 10999,
+      "reported_distance_m": {
+        "text": "5968.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "16.0",
+        "ieee754_bits": "4030000000000000",
+        "absolute_error": 1.1111182165384689e-09
+      },
+      "detour_ratio": {
+        "decimal": "373.0",
+        "ieee754_bits": "4077500000000000",
+        "absolute_error": 2.5903057111689608e-08
+      }
+    },
+    {
+      "source_row": 44,
+      "source_row_group": 2,
+      "case": "logical-rank-028",
+      "t_tripkey": 11036,
+      "reported_distance_m": {
+        "text": "3720.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "10.0",
+        "ieee754_bits": "4024000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "372.0",
+        "ieee754_bits": "4077400000000000",
+        "absolute_error": 4.133357918571254e-08
+      }
+    },
+    {
+      "source_row": 73,
+      "source_row_group": 4,
+      "case": "logical-rank-029",
+      "t_tripkey": 11073,
+      "reported_distance_m": {
+        "text": "4081.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "11.0",
+        "ieee754_bits": "4026000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "371.0",
+        "ieee754_bits": "4077300000000000",
+        "absolute_error": 3.747498098871373e-08
+      }
+    },
+    {
+      "source_row": 102,
+      "source_row_group": 6,
+      "case": "logical-rank-030",
+      "t_tripkey": 11110,
+      "reported_distance_m": {
+        "text": "4440.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "12.0",
+        "ieee754_bits": "4028000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "370.0",
+        "ieee754_bits": "4077200000000000",
+        "absolute_error": 3.425948249127426e-08
+      }
+    },
+    {
+      "source_row": 3,
+      "source_row_group": 0,
+      "case": "logical-rank-031",
+      "t_tripkey": 11147,
+      "reported_distance_m": {
+        "text": "4797.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "13.0",
+        "ieee754_bits": "402a000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "369.0",
+        "ieee754_bits": "4077100000000000",
+        "absolute_error": 3.1538676070406224e-08
+      }
+    },
+    {
+      "source_row": 32,
+      "source_row_group": 1,
+      "case": "logical-rank-032",
+      "t_tripkey": 11184,
+      "reported_distance_m": {
+        "text": "5152.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "14.0",
+        "ieee754_bits": "402c000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "368.0",
+        "ieee754_bits": "4077000000000000",
+        "absolute_error": 2.9206556281121615e-08
+      }
+    },
+    {
+      "source_row": 61,
+      "source_row_group": 3,
+      "case": "logical-rank-033",
+      "t_tripkey": 11221,
+      "reported_distance_m": {
+        "text": "5505.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "15.0",
+        "ieee754_bits": "402e000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "367.0",
+        "ieee754_bits": "4076f00000000000",
+        "absolute_error": 2.7185385797097988e-08
+      }
+    },
+    {
+      "source_row": 90,
+      "source_row_group": 5,
+      "case": "logical-rank-034",
+      "t_tripkey": 11258,
+      "reported_distance_m": {
+        "text": "5856.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "16.0",
+        "ieee754_bits": "4030000000000000",
+        "absolute_error": 1.1111182165384689e-09
+      },
+      "detour_ratio": {
+        "decimal": "366.0",
+        "ieee754_bits": "4076e00000000000",
+        "absolute_error": 2.541694289192027e-08
+      }
+    },
+    {
+      "source_row": 119,
+      "source_row_group": 7,
+      "case": "logical-rank-035",
+      "t_tripkey": 11295,
+      "reported_distance_m": {
+        "text": "3650.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "10.0",
+        "ieee754_bits": "4024000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "365.0",
+        "ieee754_bits": "4076d00000000000",
+        "absolute_error": 4.0555798920948766e-08
+      }
+    },
+    {
+      "source_row": 20,
+      "source_row_group": 1,
+      "case": "logical-rank-036",
+      "t_tripkey": 11332,
+      "reported_distance_m": {
+        "text": "4004.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "11.0",
+        "ieee754_bits": "4026000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "364.0",
+        "ieee754_bits": "4076c00000000000",
+        "absolute_error": 3.67679080207538e-08
+      }
+    },
+    {
+      "source_row": 49,
+      "source_row_group": 2,
+      "case": "logical-rank-037",
+      "t_tripkey": 11369,
+      "reported_distance_m": {
+        "text": "4356.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "12.0",
+        "ieee754_bits": "4028000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "363.0",
+        "ieee754_bits": "4076b00000000000",
+        "absolute_error": 3.3611332270649786e-08
+      }
+    },
+    {
+      "source_row": 78,
+      "source_row_group": 4,
+      "case": "logical-rank-038",
+      "t_tripkey": 11406,
+      "reported_distance_m": {
+        "text": "4706.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "13.0",
+        "ieee754_bits": "402a000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "362.0",
+        "ieee754_bits": "4076a00000000000",
+        "absolute_error": 3.094038355906482e-08
+      }
+    },
+    {
+      "source_row": 107,
+      "source_row_group": 6,
+      "case": "logical-rank-039",
+      "t_tripkey": 11443,
+      "reported_distance_m": {
+        "text": "5054.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "14.0",
+        "ieee754_bits": "402c000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "361.0",
+        "ieee754_bits": "4076900000000000",
+        "absolute_error": 2.865099894916513e-08
+      }
+    },
+    {
+      "source_row": 8,
+      "source_row_group": 0,
+      "case": "logical-rank-040",
+      "t_tripkey": 11480,
+      "reported_distance_m": {
+        "text": "5400.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "15.0",
+        "ieee754_bits": "402e000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "360.0",
+        "ieee754_bits": "4076800000000000",
+        "absolute_error": 2.666686562060801e-08
+      }
+    },
+    {
+      "source_row": 37,
+      "source_row_group": 2,
+      "case": "logical-rank-041",
+      "t_tripkey": 11517,
+      "reported_distance_m": {
+        "text": "5744.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "16.0",
+        "ieee754_bits": "4030000000000000",
+        "absolute_error": 1.1111182165384689e-09
+      },
+      "detour_ratio": {
+        "decimal": "359.0",
+        "ieee754_bits": "4076700000000000",
+        "absolute_error": 2.493082867215093e-08
+      }
+    },
+    {
+      "source_row": 66,
+      "source_row_group": 3,
+      "case": "logical-rank-042",
+      "t_tripkey": 11554,
+      "reported_distance_m": {
+        "text": "3580.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "10.0",
+        "ieee754_bits": "4024000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "358.0",
+        "ieee754_bits": "4076600000000000",
+        "absolute_error": 3.9778018656184996e-08
+      }
+    },
+    {
+      "source_row": 95,
+      "source_row_group": 5,
+      "case": "logical-rank-043",
+      "t_tripkey": 11591,
+      "reported_distance_m": {
+        "text": "3927.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "11.0",
+        "ieee754_bits": "4026000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "357.0",
+        "ieee754_bits": "4076500000000000",
+        "absolute_error": 3.606083505279388e-08
+      }
+    },
+    {
+      "source_row": 124,
+      "source_row_group": 7,
+      "case": "logical-rank-044",
+      "t_tripkey": 11628,
+      "reported_distance_m": {
+        "text": "4272.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "12.0",
+        "ieee754_bits": "4028000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "356.0",
+        "ieee754_bits": "4076400000000000",
+        "absolute_error": 3.2963182050025316e-08
+      }
+    },
+    {
+      "source_row": 25,
+      "source_row_group": 1,
+      "case": "logical-rank-045",
+      "t_tripkey": 11665,
+      "reported_distance_m": {
+        "text": "4615.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "13.0",
+        "ieee754_bits": "402a000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "355.0",
+        "ieee754_bits": "4076300000000000",
+        "absolute_error": 3.034209104772341e-08
+      }
+    },
+    {
+      "source_row": 54,
+      "source_row_group": 3,
+      "case": "logical-rank-046",
+      "t_tripkey": 11702,
+      "reported_distance_m": {
+        "text": "4956.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "14.0",
+        "ieee754_bits": "402c000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "354.0",
+        "ieee754_bits": "4076200000000000",
+        "absolute_error": 2.809544161720864e-08
+      }
+    },
+    {
+      "source_row": 83,
+      "source_row_group": 4,
+      "case": "logical-rank-047",
+      "t_tripkey": 11739,
+      "reported_distance_m": {
+        "text": "5295.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "15.0",
+        "ieee754_bits": "402e000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "353.0",
+        "ieee754_bits": "4076100000000000",
+        "absolute_error": 2.6148345444118033e-08
+      }
+    },
+    {
+      "source_row": 112,
+      "source_row_group": 6,
+      "case": "logical-rank-048",
+      "t_tripkey": 11776,
+      "reported_distance_m": {
+        "text": "5632.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "16.0",
+        "ieee754_bits": "4030000000000000",
+        "absolute_error": 1.1111182165384689e-09
+      },
+      "detour_ratio": {
+        "decimal": "352.0",
+        "ieee754_bits": "4076000000000000",
+        "absolute_error": 2.4444714452381593e-08
+      }
+    },
+    {
+      "source_row": 13,
+      "source_row_group": 0,
+      "case": "logical-rank-049",
+      "t_tripkey": 11813,
+      "reported_distance_m": {
+        "text": "3510.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "10.0",
+        "ieee754_bits": "4024000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "351.0",
+        "ieee754_bits": "4075f00000000000",
+        "absolute_error": 3.900023839142122e-08
+      }
+    },
+    {
+      "source_row": 42,
+      "source_row_group": 2,
+      "case": "logical-rank-050",
+      "t_tripkey": 11850,
+      "reported_distance_m": {
+        "text": "3850.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "11.0",
+        "ieee754_bits": "4026000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "350.0",
+        "ieee754_bits": "4075e00000000000",
+        "absolute_error": 3.535376208483395e-08
+      }
+    },
+    {
+      "source_row": 71,
+      "source_row_group": 4,
+      "case": "logical-rank-051",
+      "t_tripkey": 11887,
+      "reported_distance_m": {
+        "text": "4188.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "12.0",
+        "ieee754_bits": "4028000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "349.0",
+        "ieee754_bits": "4075d00000000000",
+        "absolute_error": 3.231503182940084e-08
+      }
+    },
+    {
+      "source_row": 100,
+      "source_row_group": 5,
+      "case": "logical-rank-052",
+      "t_tripkey": 11924,
+      "reported_distance_m": {
+        "text": "4524.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "13.0",
+        "ieee754_bits": "402a000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "348.0",
+        "ieee754_bits": "4075c00000000000",
+        "absolute_error": 2.9743798536382e-08
+      }
+    },
+    {
+      "source_row": 1,
+      "source_row_group": 0,
+      "case": "logical-rank-053",
+      "t_tripkey": 11961,
+      "reported_distance_m": {
+        "text": "4858.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "14.0",
+        "ieee754_bits": "402c000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "347.0",
+        "ieee754_bits": "4075b00000000000",
+        "absolute_error": 2.7539884285252152e-08
+      }
+    },
+    {
+      "source_row": 30,
+      "source_row_group": 1,
+      "case": "logical-rank-054",
+      "t_tripkey": 11998,
+      "reported_distance_m": {
+        "text": "5190.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "15.0",
+        "ieee754_bits": "402e000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "346.0",
+        "ieee754_bits": "4075a00000000000",
+        "absolute_error": 2.5629825267628053e-08
+      }
+    },
+    {
+      "source_row": 59,
+      "source_row_group": 3,
+      "case": "logical-rank-055",
+      "t_tripkey": 12035,
+      "reported_distance_m": {
+        "text": "5520.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "16.0",
+        "ieee754_bits": "4030000000000000",
+        "absolute_error": 1.1111182165384689e-09
+      },
+      "detour_ratio": {
+        "decimal": "345.0",
+        "ieee754_bits": "4075900000000000",
+        "absolute_error": 2.3958600232612255e-08
+      }
+    },
+    {
+      "source_row": 88,
+      "source_row_group": 5,
+      "case": "logical-rank-056",
+      "t_tripkey": 12072,
+      "reported_distance_m": {
+        "text": "3440.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "10.0",
+        "ieee754_bits": "4024000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "344.0",
+        "ieee754_bits": "4075800000000000",
+        "absolute_error": 3.822245812665745e-08
+      }
+    },
+    {
+      "source_row": 117,
+      "source_row_group": 6,
+      "case": "logical-rank-057",
+      "t_tripkey": 12109,
+      "reported_distance_m": {
+        "text": "3773.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "11.0",
+        "ieee754_bits": "4026000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "343.0",
+        "ieee754_bits": "4075700000000000",
+        "absolute_error": 3.464668911687403e-08
+      }
+    },
+    {
+      "source_row": 18,
+      "source_row_group": 1,
+      "case": "logical-rank-058",
+      "t_tripkey": 12146,
+      "reported_distance_m": {
+        "text": "4104.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "12.0",
+        "ieee754_bits": "4028000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "342.0",
+        "ieee754_bits": "4075600000000000",
+        "absolute_error": 3.1666881608776363e-08
+      }
+    },
+    {
+      "source_row": 47,
+      "source_row_group": 2,
+      "case": "logical-rank-059",
+      "t_tripkey": 12183,
+      "reported_distance_m": {
+        "text": "4433.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "13.0",
+        "ieee754_bits": "402a000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "341.0",
+        "ieee754_bits": "4075500000000000",
+        "absolute_error": 2.914550602504059e-08
+      }
+    },
+    {
+      "source_row": 76,
+      "source_row_group": 4,
+      "case": "logical-rank-060",
+      "t_tripkey": 12220,
+      "reported_distance_m": {
+        "text": "4760.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "14.0",
+        "ieee754_bits": "402c000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "340.0",
+        "ieee754_bits": "4075400000000000",
+        "absolute_error": 2.6984326953295666e-08
+      }
+    },
+    {
+      "source_row": 105,
+      "source_row_group": 6,
+      "case": "logical-rank-061",
+      "t_tripkey": 12257,
+      "reported_distance_m": {
+        "text": "5085.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "15.0",
+        "ieee754_bits": "402e000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "339.0",
+        "ieee754_bits": "4075300000000000",
+        "absolute_error": 2.5111305091138075e-08
+      }
+    },
+    {
+      "source_row": 6,
+      "source_row_group": 0,
+      "case": "logical-rank-062",
+      "t_tripkey": 12294,
+      "reported_distance_m": {
+        "text": "5408.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "16.0",
+        "ieee754_bits": "4030000000000000",
+        "absolute_error": 1.1111182165384689e-09
+      },
+      "detour_ratio": {
+        "decimal": "338.0",
+        "ieee754_bits": "4075200000000000",
+        "absolute_error": 2.3472486012842915e-08
+      }
+    },
+    {
+      "source_row": 35,
+      "source_row_group": 2,
+      "case": "logical-rank-063",
+      "t_tripkey": 12331,
+      "reported_distance_m": {
+        "text": "3370.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "10.0",
+        "ieee754_bits": "4024000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "337.0",
+        "ieee754_bits": "4075100000000000",
+        "absolute_error": 3.744467786189367e-08
+      }
+    },
+    {
+      "source_row": 64,
+      "source_row_group": 3,
+      "case": "logical-rank-064",
+      "t_tripkey": 12368,
+      "reported_distance_m": {
+        "text": "3696.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "11.0",
+        "ieee754_bits": "4026000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "336.0",
+        "ieee754_bits": "4075000000000000",
+        "absolute_error": 3.3939616148914104e-08
+      }
+    },
+    {
+      "source_row": 93,
+      "source_row_group": 5,
+      "case": "logical-rank-065",
+      "t_tripkey": 12405,
+      "reported_distance_m": {
+        "text": "4020.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "12.0",
+        "ieee754_bits": "4028000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "335.0",
+        "ieee754_bits": "4074f00000000000",
+        "absolute_error": 3.101873138815189e-08
+      }
+    },
+    {
+      "source_row": 122,
+      "source_row_group": 7,
+      "case": "logical-rank-066",
+      "t_tripkey": 12442,
+      "reported_distance_m": {
+        "text": "4342.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "13.0",
+        "ieee754_bits": "402a000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "334.0",
+        "ieee754_bits": "4074e00000000000",
+        "absolute_error": 2.8547213513699184e-08
+      }
+    },
+    {
+      "source_row": 23,
+      "source_row_group": 1,
+      "case": "logical-rank-067",
+      "t_tripkey": 12479,
+      "reported_distance_m": {
+        "text": "4662.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "14.0",
+        "ieee754_bits": "402c000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "333.0",
+        "ieee754_bits": "4074d00000000000",
+        "absolute_error": 2.642876962133918e-08
+      }
+    },
+    {
+      "source_row": 52,
+      "source_row_group": 3,
+      "case": "logical-rank-068",
+      "t_tripkey": 12516,
+      "reported_distance_m": {
+        "text": "4980.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "15.0",
+        "ieee754_bits": "402e000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "332.0",
+        "ieee754_bits": "4074c00000000000",
+        "absolute_error": 2.4592784914648098e-08
+      }
+    },
+    {
+      "source_row": 81,
+      "source_row_group": 4,
+      "case": "logical-rank-069",
+      "t_tripkey": 12553,
+      "reported_distance_m": {
+        "text": "5296.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "16.0",
+        "ieee754_bits": "4030000000000000",
+        "absolute_error": 1.1111182165384689e-09
+      },
+      "detour_ratio": {
+        "decimal": "331.0",
+        "ieee754_bits": "4074b00000000000",
+        "absolute_error": 2.2986371793073578e-08
+      }
+    },
+    {
+      "source_row": 110,
+      "source_row_group": 6,
+      "case": "logical-rank-070",
+      "t_tripkey": 12590,
+      "reported_distance_m": {
+        "text": "3300.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "10.0",
+        "ieee754_bits": "4024000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "330.0",
+        "ieee754_bits": "4074a00000000000",
+        "absolute_error": 3.66668975971299e-08
+      }
+    },
+    {
+      "source_row": 11,
+      "source_row_group": 0,
+      "case": "logical-rank-071",
+      "t_tripkey": 12627,
+      "reported_distance_m": {
+        "text": "3619.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "11.0",
+        "ieee754_bits": "4026000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "329.0",
+        "ieee754_bits": "4074900000000000",
+        "absolute_error": 3.3232543180954183e-08
+      }
+    },
+    {
+      "source_row": 40,
+      "source_row_group": 2,
+      "case": "logical-rank-072",
+      "t_tripkey": 12664,
+      "reported_distance_m": {
+        "text": "3936.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "12.0",
+        "ieee754_bits": "4028000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "328.0",
+        "ieee754_bits": "4074800000000000",
+        "absolute_error": 3.037058116752742e-08
+      }
+    },
+    {
+      "source_row": 69,
+      "source_row_group": 4,
+      "case": "logical-rank-073",
+      "t_tripkey": 12701,
+      "reported_distance_m": {
+        "text": "4251.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "13.0",
+        "ieee754_bits": "402a000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "327.0",
+        "ieee754_bits": "4074700000000000",
+        "absolute_error": 2.7948921002357775e-08
+      }
+    },
+    {
+      "source_row": 98,
+      "source_row_group": 5,
+      "case": "logical-rank-074",
+      "t_tripkey": 12738,
+      "reported_distance_m": {
+        "text": "4564.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "14.0",
+        "ieee754_bits": "402c000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "326.0",
+        "ieee754_bits": "4074600000000000",
+        "absolute_error": 2.5873212289382693e-08
+      }
+    },
+    {
+      "source_row": 127,
+      "source_row_group": 7,
+      "case": "logical-rank-075",
+      "t_tripkey": 12775,
+      "reported_distance_m": {
+        "text": "4875.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "15.0",
+        "ieee754_bits": "402e000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "325.0",
+        "ieee754_bits": "4074500000000000",
+        "absolute_error": 2.407426473815812e-08
+      }
+    },
+    {
+      "source_row": 28,
+      "source_row_group": 1,
+      "case": "logical-rank-076",
+      "t_tripkey": 12812,
+      "reported_distance_m": {
+        "text": "5184.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "16.0",
+        "ieee754_bits": "4030000000000000",
+        "absolute_error": 1.1111182165384689e-09
+      },
+      "detour_ratio": {
+        "decimal": "324.0",
+        "ieee754_bits": "4074400000000000",
+        "absolute_error": 2.250025757330424e-08
+      }
+    },
+    {
+      "source_row": 57,
+      "source_row_group": 3,
+      "case": "logical-rank-077",
+      "t_tripkey": 12849,
+      "reported_distance_m": {
+        "text": "3230.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "10.0",
+        "ieee754_bits": "4024000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "323.0",
+        "ieee754_bits": "4074300000000000",
+        "absolute_error": 3.5889117332366125e-08
+      }
+    },
+    {
+      "source_row": 86,
+      "source_row_group": 5,
+      "case": "logical-rank-078",
+      "t_tripkey": 12886,
+      "reported_distance_m": {
+        "text": "3542.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "11.0",
+        "ieee754_bits": "4026000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "322.0",
+        "ieee754_bits": "4074200000000000",
+        "absolute_error": 3.2525470212994256e-08
+      }
+    },
+    {
+      "source_row": 115,
+      "source_row_group": 6,
+      "case": "logical-rank-079",
+      "t_tripkey": 12923,
+      "reported_distance_m": {
+        "text": "3852.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "12.0",
+        "ieee754_bits": "4028000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "321.0",
+        "ieee754_bits": "4074100000000000",
+        "absolute_error": 2.9722430946902937e-08
+      }
+    },
+    {
+      "source_row": 16,
+      "source_row_group": 0,
+      "case": "logical-rank-080",
+      "t_tripkey": 12960,
+      "reported_distance_m": {
+        "text": "4160.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "13.0",
+        "ieee754_bits": "402a000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "320.0",
+        "ieee754_bits": "4074000000000000",
+        "absolute_error": 2.735062849101637e-08
+      }
+    },
+    {
+      "source_row": 45,
+      "source_row_group": 2,
+      "case": "logical-rank-081",
+      "t_tripkey": 12997,
+      "reported_distance_m": {
+        "text": "4466.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "14.0",
+        "ieee754_bits": "402c000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "319.0",
+        "ieee754_bits": "4073f00000000000",
+        "absolute_error": 2.5317654957426206e-08
+      }
+    },
+    {
+      "source_row": 74,
+      "source_row_group": 4,
+      "case": "logical-rank-082",
+      "t_tripkey": 13034,
+      "reported_distance_m": {
+        "text": "4770.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "15.0",
+        "ieee754_bits": "402e000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "318.0",
+        "ieee754_bits": "4073e00000000000",
+        "absolute_error": 2.3555744561668143e-08
+      }
+    },
+    {
+      "source_row": 103,
+      "source_row_group": 6,
+      "case": "logical-rank-083",
+      "t_tripkey": 13071,
+      "reported_distance_m": {
+        "text": "5072.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "16.0",
+        "ieee754_bits": "4030000000000000",
+        "absolute_error": 1.1111182165384689e-09
+      },
+      "detour_ratio": {
+        "decimal": "317.0",
+        "ieee754_bits": "4073d00000000000",
+        "absolute_error": 2.20141433535349e-08
+      }
+    },
+    {
+      "source_row": 4,
+      "source_row_group": 0,
+      "case": "logical-rank-084",
+      "t_tripkey": 13108,
+      "reported_distance_m": {
+        "text": "3160.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "10.0",
+        "ieee754_bits": "4024000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "316.0",
+        "ieee754_bits": "4073c00000000000",
+        "absolute_error": 3.5111337067602355e-08
+      }
+    },
+    {
+      "source_row": 33,
+      "source_row_group": 1,
+      "case": "logical-rank-085",
+      "t_tripkey": 13145,
+      "reported_distance_m": {
+        "text": "3465.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "11.0",
+        "ieee754_bits": "4026000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "315.0",
+        "ieee754_bits": "4073b00000000000",
+        "absolute_error": 3.1818397245034335e-08
+      }
+    },
+    {
+      "source_row": 62,
+      "source_row_group": 3,
+      "case": "logical-rank-086",
+      "t_tripkey": 13182,
+      "reported_distance_m": {
+        "text": "3768.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "12.0",
+        "ieee754_bits": "4028000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "314.0",
+        "ieee754_bits": "4073a00000000000",
+        "absolute_error": 2.907428072627846e-08
+      }
+    },
+    {
+      "source_row": 91,
+      "source_row_group": 5,
+      "case": "logical-rank-087",
+      "t_tripkey": 13219,
+      "reported_distance_m": {
+        "text": "4069.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "13.0",
+        "ieee754_bits": "402a000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "313.0",
+        "ieee754_bits": "4073900000000000",
+        "absolute_error": 2.675233597967496e-08
+      }
+    },
+    {
+      "source_row": 120,
+      "source_row_group": 7,
+      "case": "logical-rank-088",
+      "t_tripkey": 13256,
+      "reported_distance_m": {
+        "text": "4368.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "14.0",
+        "ieee754_bits": "402c000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "312.0",
+        "ieee754_bits": "4073800000000000",
+        "absolute_error": 2.4762097625469717e-08
+      }
+    },
+    {
+      "source_row": 21,
+      "source_row_group": 1,
+      "case": "logical-rank-089",
+      "t_tripkey": 13293,
+      "reported_distance_m": {
+        "text": "4665.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "15.0",
+        "ieee754_bits": "402e000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "311.0",
+        "ieee754_bits": "4073700000000000",
+        "absolute_error": 2.3037224385178166e-08
+      }
+    },
+    {
+      "source_row": 50,
+      "source_row_group": 2,
+      "case": "logical-rank-090",
+      "t_tripkey": 13330,
+      "reported_distance_m": {
+        "text": "4960.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "16.0",
+        "ieee754_bits": "4030000000000000",
+        "absolute_error": 1.1111182165384689e-09
+      },
+      "detour_ratio": {
+        "decimal": "310.0",
+        "ieee754_bits": "4073600000000000",
+        "absolute_error": 2.1528029133765563e-08
+      }
+    },
+    {
+      "source_row": 79,
+      "source_row_group": 4,
+      "case": "logical-rank-091",
+      "t_tripkey": 13367,
+      "reported_distance_m": {
+        "text": "3090.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "10.0",
+        "ieee754_bits": "4024000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "309.0",
+        "ieee754_bits": "4073500000000000",
+        "absolute_error": 3.433355680283858e-08
+      }
+    },
+    {
+      "source_row": 108,
+      "source_row_group": 6,
+      "case": "logical-rank-092",
+      "t_tripkey": 13404,
+      "reported_distance_m": {
+        "text": "3388.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "11.0",
+        "ieee754_bits": "4026000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "308.0",
+        "ieee754_bits": "4073400000000000",
+        "absolute_error": 3.111132427707441e-08
+      }
+    },
+    {
+      "source_row": 9,
+      "source_row_group": 0,
+      "case": "logical-rank-093",
+      "t_tripkey": 13441,
+      "reported_distance_m": {
+        "text": "3684.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "12.0",
+        "ieee754_bits": "4028000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "307.0",
+        "ieee754_bits": "4073300000000000",
+        "absolute_error": 2.8426130505653987e-08
+      }
+    },
+    {
+      "source_row": 38,
+      "source_row_group": 2,
+      "case": "logical-rank-094",
+      "t_tripkey": 13478,
+      "reported_distance_m": {
+        "text": "3978.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "13.0",
+        "ieee754_bits": "402a000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "306.0",
+        "ieee754_bits": "4073200000000000",
+        "absolute_error": 2.6154043468333554e-08
+      }
+    },
+    {
+      "source_row": 67,
+      "source_row_group": 3,
+      "case": "logical-rank-095",
+      "t_tripkey": 13515,
+      "reported_distance_m": {
+        "text": "4270.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "14.0",
+        "ieee754_bits": "402c000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "305.0",
+        "ieee754_bits": "4073100000000000",
+        "absolute_error": 2.420654029351323e-08
+      }
+    },
+    {
+      "source_row": 96,
+      "source_row_group": 5,
+      "case": "logical-rank-096",
+      "t_tripkey": 900,
+      "reported_distance_m": {
+        "text": "6080.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "20.0",
+        "ieee754_bits": "4034000000000000",
+        "absolute_error": 1.1111182165384689e-09
+      },
+      "detour_ratio": {
+        "decimal": "304.0",
+        "ieee754_bits": "4073000000000000",
+        "absolute_error": 1.6889110579160735e-08
+      }
+    },
+    {
+      "source_row": 125,
+      "source_row_group": 7,
+      "case": "logical-rank-097",
+      "t_tripkey": 100,
+      "reported_distance_m": {
+        "text": "3040.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "10.0",
+        "ieee754_bits": "4024000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "304.0",
+        "ieee754_bits": "4073000000000000",
+        "absolute_error": 3.377799947086446e-08
+      }
+    },
+    {
+      "source_row": 55,
+      "source_row_group": 3,
+      "case": "logical-rank-099",
+      "t_tripkey": 100,
+      "reported_distance_m": {
+        "text": "3600.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "12.0",
+        "ieee754_bits": "4028000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "300.0",
+        "ieee754_bits": "4072c00000000000",
+        "absolute_error": 2.777798028502951e-08
+      }
+    },
+    {
+      "source_row": 113,
+      "source_row_group": 6,
+      "case": "logical-rank-101",
+      "t_tripkey": 200,
+      "reported_distance_m": {
+        "text": "3600.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "12.0",
+        "ieee754_bits": "4028000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "300.0",
+        "ieee754_bits": "4072c00000000000",
+        "absolute_error": 2.777798028502951e-08
+      }
+    }
+  ],
+  "omitted_rows": [
+    {
+      "source_row": 43,
+      "source_row_group": 2,
+      "case": "logical-rank-103",
+      "t_tripkey": 300,
+      "reported_distance_m": {
+        "text": "3600.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "12.0",
+        "ieee754_bits": "4028000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "300.0",
+        "ieee754_bits": "4072c00000000000",
+        "absolute_error": 2.777798028502951e-08
+      }
+    },
+    {
+      "source_row": 14,
+      "source_row_group": 0,
+      "case": "logical-rank-102",
+      "t_tripkey": 400,
+      "reported_distance_m": {
+        "text": "3600.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "12.0",
+        "ieee754_bits": "4028000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "300.0",
+        "ieee754_bits": "4072c00000000000",
+        "absolute_error": 2.777798028502951e-08
+      }
+    },
+    {
+      "source_row": 84,
+      "source_row_group": 4,
+      "case": "logical-rank-100",
+      "t_tripkey": 500,
+      "reported_distance_m": {
+        "text": "3600.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "12.0",
+        "ieee754_bits": "4028000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "300.0",
+        "ieee754_bits": "4072c00000000000",
+        "absolute_error": 2.777798028502951e-08
+      }
+    },
+    {
+      "source_row": 26,
+      "source_row_group": 1,
+      "case": "logical-rank-098",
+      "t_tripkey": 600,
+      "reported_distance_m": {
+        "text": "3600.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "12.0",
+        "ieee754_bits": "4028000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "300.0",
+        "ieee754_bits": "4072c00000000000",
+        "absolute_error": 2.777798028502951e-08
+      }
+    },
+    {
+      "source_row": 72,
+      "source_row_group": 4,
+      "case": "logical-rank-104",
+      "t_tripkey": 20000,
+      "reported_distance_m": {
+        "text": "2392.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "8.0",
+        "ieee754_bits": "4020000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "299.0",
+        "ieee754_bits": "4072b00000000000",
+        "absolute_error": 4.1528024253057036e-08
+      }
+    },
+    {
+      "source_row": 101,
+      "source_row_group": 5,
+      "case": "logical-rank-105",
+      "t_tripkey": 20041,
+      "reported_distance_m": {
+        "text": "2682.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "9.0",
+        "ieee754_bits": "4022000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "298.0",
+        "ieee754_bits": "4072a00000000000",
+        "absolute_error": 3.679035478246724e-08
+      }
+    },
+    {
+      "source_row": 2,
+      "source_row_group": 0,
+      "case": "logical-rank-106",
+      "t_tripkey": 20082,
+      "reported_distance_m": {
+        "text": "2970.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "10.0",
+        "ieee754_bits": "4024000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "297.0",
+        "ieee754_bits": "4072900000000000",
+        "absolute_error": 3.3000219206100683e-08
+      }
+    },
+    {
+      "source_row": 31,
+      "source_row_group": 1,
+      "case": "logical-rank-107",
+      "t_tripkey": 20123,
+      "reported_distance_m": {
+        "text": "3256.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "11.0",
+        "ieee754_bits": "4026000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "296.0",
+        "ieee754_bits": "4072800000000000",
+        "absolute_error": 2.989919918914311e-08
+      }
+    },
+    {
+      "source_row": 60,
+      "source_row_group": 3,
+      "case": "logical-rank-108",
+      "t_tripkey": 20164,
+      "reported_distance_m": {
+        "text": "3540.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "12.0",
+        "ieee754_bits": "4028000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "295.0",
+        "ieee754_bits": "4072700000000000",
+        "absolute_error": 2.7315015841726314e-08
+      }
+    },
+    {
+      "source_row": 89,
+      "source_row_group": 5,
+      "case": "logical-rank-109",
+      "t_tripkey": 20205,
+      "reported_distance_m": {
+        "text": "2352.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "8.0",
+        "ieee754_bits": "4020000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "294.0",
+        "ieee754_bits": "4072600000000000",
+        "absolute_error": 4.0833577588070095e-08
+      }
+    },
+    {
+      "source_row": 118,
+      "source_row_group": 6,
+      "case": "logical-rank-110",
+      "t_tripkey": 20246,
+      "reported_distance_m": {
+        "text": "2637.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "9.0",
+        "ieee754_bits": "4022000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "293.0",
+        "ieee754_bits": "4072500000000000",
+        "absolute_error": 3.617306885804393e-08
+      }
+    },
+    {
+      "source_row": 19,
+      "source_row_group": 1,
+      "case": "logical-rank-111",
+      "t_tripkey": 20287,
+      "reported_distance_m": {
+        "text": "2920.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "10.0",
+        "ieee754_bits": "4024000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "292.0",
+        "ieee754_bits": "4072400000000000",
+        "absolute_error": 3.244466187412656e-08
+      }
+    },
+    {
+      "source_row": 48,
+      "source_row_group": 2,
+      "case": "logical-rank-112",
+      "t_tripkey": 20328,
+      "reported_distance_m": {
+        "text": "3201.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "11.0",
+        "ieee754_bits": "4026000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "291.0",
+        "ieee754_bits": "4072300000000000",
+        "absolute_error": 2.939414706917173e-08
+      }
+    },
+    {
+      "source_row": 77,
+      "source_row_group": 4,
+      "case": "logical-rank-113",
+      "t_tripkey": 20369,
+      "reported_distance_m": {
+        "text": "3480.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "12.0",
+        "ieee754_bits": "4028000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "290.0",
+        "ieee754_bits": "4072200000000000",
+        "absolute_error": 2.6852051398423117e-08
+      }
+    },
+    {
+      "source_row": 106,
+      "source_row_group": 6,
+      "case": "logical-rank-114",
+      "t_tripkey": 20410,
+      "reported_distance_m": {
+        "text": "2312.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "8.0",
+        "ieee754_bits": "4020000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "289.0",
+        "ieee754_bits": "4072100000000000",
+        "absolute_error": 4.0139130923083147e-08
+      }
+    },
+    {
+      "source_row": 7,
+      "source_row_group": 0,
+      "case": "logical-rank-115",
+      "t_tripkey": 20451,
+      "reported_distance_m": {
+        "text": "2592.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "9.0",
+        "ieee754_bits": "4022000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "288.0",
+        "ieee754_bits": "4072000000000000",
+        "absolute_error": 3.555578293362061e-08
+      }
+    },
+    {
+      "source_row": 36,
+      "source_row_group": 2,
+      "case": "logical-rank-116",
+      "t_tripkey": 20492,
+      "reported_distance_m": {
+        "text": "2870.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "10.0",
+        "ieee754_bits": "4024000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "287.0",
+        "ieee754_bits": "4071f00000000000",
+        "absolute_error": 3.188910454215244e-08
+      }
+    },
+    {
+      "source_row": 65,
+      "source_row_group": 3,
+      "case": "logical-rank-117",
+      "t_tripkey": 20533,
+      "reported_distance_m": {
+        "text": "3146.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "11.0",
+        "ieee754_bits": "4026000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "286.0",
+        "ieee754_bits": "4071e00000000000",
+        "absolute_error": 2.8889094949200356e-08
+      }
+    },
+    {
+      "source_row": 94,
+      "source_row_group": 5,
+      "case": "logical-rank-118",
+      "t_tripkey": 20574,
+      "reported_distance_m": {
+        "text": "3420.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "12.0",
+        "ieee754_bits": "4028000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "285.0",
+        "ieee754_bits": "4071d00000000000",
+        "absolute_error": 2.6389086955119923e-08
+      }
+    },
+    {
+      "source_row": 123,
+      "source_row_group": 7,
+      "case": "logical-rank-119",
+      "t_tripkey": 20615,
+      "reported_distance_m": {
+        "text": "2272.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "8.0",
+        "ieee754_bits": "4020000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "284.0",
+        "ieee754_bits": "4071c00000000000",
+        "absolute_error": 3.9444684258096205e-08
+      }
+    },
+    {
+      "source_row": 24,
+      "source_row_group": 1,
+      "case": "logical-rank-120",
+      "t_tripkey": 20656,
+      "reported_distance_m": {
+        "text": "2547.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "9.0",
+        "ieee754_bits": "4022000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "283.0",
+        "ieee754_bits": "4071b00000000000",
+        "absolute_error": 3.49384970091973e-08
+      }
+    },
+    {
+      "source_row": 53,
+      "source_row_group": 3,
+      "case": "logical-rank-121",
+      "t_tripkey": 20697,
+      "reported_distance_m": {
+        "text": "2820.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "10.0",
+        "ieee754_bits": "4024000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "282.0",
+        "ieee754_bits": "4071a00000000000",
+        "absolute_error": 3.1333547210178314e-08
+      }
+    },
+    {
+      "source_row": 82,
+      "source_row_group": 4,
+      "case": "logical-rank-122",
+      "t_tripkey": 20738,
+      "reported_distance_m": {
+        "text": "3091.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "11.0",
+        "ieee754_bits": "4026000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "281.0",
+        "ieee754_bits": "4071900000000000",
+        "absolute_error": 2.838404282922898e-08
+      }
+    },
+    {
+      "source_row": 111,
+      "source_row_group": 6,
+      "case": "logical-rank-123",
+      "t_tripkey": 20779,
+      "reported_distance_m": {
+        "text": "3360.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "12.0",
+        "ieee754_bits": "4028000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "280.0",
+        "ieee754_bits": "4071800000000000",
+        "absolute_error": 2.5926122511816726e-08
+      }
+    },
+    {
+      "source_row": 12,
+      "source_row_group": 0,
+      "case": "logical-rank-124",
+      "t_tripkey": 20820,
+      "reported_distance_m": {
+        "text": "2232.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "8.0",
+        "ieee754_bits": "4020000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "279.0",
+        "ieee754_bits": "4071700000000000",
+        "absolute_error": 3.875023759310926e-08
+      }
+    },
+    {
+      "source_row": 41,
+      "source_row_group": 2,
+      "case": "logical-rank-125",
+      "t_tripkey": 20861,
+      "reported_distance_m": {
+        "text": "2502.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "9.0",
+        "ieee754_bits": "4022000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "278.0",
+        "ieee754_bits": "4071600000000000",
+        "absolute_error": 3.432121108477399e-08
+      }
+    },
+    {
+      "source_row": 70,
+      "source_row_group": 4,
+      "case": "logical-rank-126",
+      "t_tripkey": 20902,
+      "reported_distance_m": {
+        "text": "2770.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "10.0",
+        "ieee754_bits": "4024000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "277.0",
+        "ieee754_bits": "4071500000000000",
+        "absolute_error": 3.077798987820419e-08
+      }
+    },
+    {
+      "source_row": 99,
+      "source_row_group": 5,
+      "case": "logical-rank-127",
+      "t_tripkey": 20943,
+      "reported_distance_m": {
+        "text": "3036.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "line_distance_m": {
+        "decimal": "11.0",
+        "ieee754_bits": "4026000000000000",
+        "absolute_error": 1.11111466382479e-09
+      },
+      "detour_ratio": {
+        "decimal": "276.0",
+        "ieee754_bits": "4071400000000000",
+        "absolute_error": 2.7878990709257607e-08
+      }
+    }
+  ]
+}

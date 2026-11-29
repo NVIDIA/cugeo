@@ -1,0 +1,654 @@
+{
+  "validator": "xmlschema 3.4.3",
+  "allow": "local",
+  "archives": [
+    {
+      "psd": "14.9",
+      "archive_sha256": "d02c32d70fd3fc7688962b465ff335e858c7de554a35116c780d5bed67ed3c2e",
+      "checks": [
+        {
+          "level": "1C",
+          "kind": "product",
+          "primary": "S2_User_Product_Level-1C_Metadata.xsd",
+          "locations": {},
+          "schemas": {
+            "DICO/EUP-V14/DataAccess/item/item.xsd": "e7e094ad0a0ce8926a4be4c16dfab7fd4df7ed6d7610f41aeb7b04c2d3103644",
+            "DICO/EUP-V14/PDGS/base/base.xsd": "78d63f04cf3736ab200a04a3ee87e62ad5f8e31b8b07db2c2b537644043d37b4",
+            "DICO/EUP-V14/PDGS/center/center.xsd": "00cd198215822f4fdc0936aeaceaa942ee414d8a2933074103c1784a9602d042",
+            "DICO/EUP-V14/PDGS/dimap/dimap.xsd": "be700d9d0d9faeab59487c4388d9d871eeeba4a8df5384912bca999764afbb92",
+            "DICO/EUP-V14/SY/date_time/date_time.xsd": "a255a1afadaff4275459a44ae15d23ab493dba86fb7855a20ae20dd3791fb15e",
+            "DICO/EUP-V14/SY/geographical/geographical.xsd": "6710564afcb99395f502fdcceeaca79fa550ca3dcd1d8980e971659289a1da96",
+            "DICO/EUP-V14/SY/image/image.xsd": "f86520746c51da7fd4e7084f39a7e39320d50e5221384aa1c06c3dc142779087",
+            "DICO/EUP-V14/SY/misc/misc.xsd": "fd091db2f007cd809726f152d0302a1e6bdea9266c2964e3c07819ea547b3791",
+            "DICO/EUP-V14/SY/orbital/orbital.xsd": "ac2989ee7ed362ae551410b78e59b7cd4506c358e61e38a6070aab397bd56275",
+            "DICO/EUP-V14/SY/platform/platform.xsd": "e7b09904afcc1577d3bacf9fb0033979ff510ec4b5034560810e7a38ada209fe",
+            "DICO/EUP-V14/SY/representation/representation.xsd": "00af29022f98e1f4b31c120ddf458be0ee5e6e9715e5aa3ac81c03689e4baeae",
+            "DICO/EUP-V14/SY/spatio/spatio.xsd": "456ea8d9a30420f8ea45f3f8fb3d11d3dfe88c05a4cc6beca5d6e9f843c4a39e",
+            "DICO/EUP-V14/SY/tile/tile.xsd": "7d5636cf8abd2fb8f23bdabfdedfbf829ae5623200aecda3f318606c9e552888",
+            "S2_User_Product_Level-1C_Metadata.xsd": "cd4e9af58f1c942622cfd189f94bbd5f0816830c57b6e765999dd54ef06781e0"
+          },
+          "documents": [
+            {
+              "path": "SCHEMA_VALID/14.9/L1C-full.SAFE/MTD_MSIL1C.xml",
+              "sha256": "d62d13c6e2a4d304bb3738f4a7869a172fd9b53a574b859d56bbed44b8f96076"
+            },
+            {
+              "path": "SCHEMA_VALID/14.9/L1C-subset.SAFE/MTD_MSIL1C.xml",
+              "sha256": "9a633de5078131581b2a9fa26d1bf3fef50e5b8d9790e91422a60dd08bba70d1"
+            },
+            {
+              "path": "SCHEMA_VALID/14.9/L1C-omitted.SAFE/MTD_MSIL1C.xml",
+              "sha256": "d4fd4b671db44d707e6f4e999cb6748cbb9e852c697be0c7399e18652d57e816"
+            }
+          ]
+        },
+        {
+          "level": "1C",
+          "kind": "tile",
+          "primary": "S2_PDI_Level-1C_Tile_Metadata.xsd",
+          "locations": {},
+          "schemas": {
+            "DICO/PDI-V14/DataAccess/item/item.xsd": "a1db8bb6c13aef1fd65f443ad80205c836f3e753ba28689faa221cc90875c6ef",
+            "DICO/PDI-V14/PDGS/base/base.xsd": "0349fb07792500df2d22d55602afb9922aa1d0c92201e202c07c4e1edd32bade",
+            "DICO/PDI-V14/PDGS/center/center.xsd": "b063aaadfdb8a8d6cf64dc040af2526898d2ffb42e864832b87b5026ba7f4bfe",
+            "DICO/PDI-V14/PDGS/dimap/dimap.xsd": "fdc4cb286b4359e97bdbc8a44683bb0e8c362855e33e4b531a2fbbb8bb66e8fc",
+            "DICO/PDI-V14/SY/date_time/date_time.xsd": "ae425545966d5ee61997d4d398b1faa8066cdbb86b5720d8c7683e3d1d377e23",
+            "DICO/PDI-V14/SY/geographical/geographical.xsd": "454e5f2e7253e521f6eeb1bfd3bdb0014f389171c4e0cbf0a0edd456c70666ef",
+            "DICO/PDI-V14/SY/image/image.xsd": "e7b6d4f25eeebcc7e4650d7a71908336e9ab061fd57fce95ead383bed3f6e168",
+            "DICO/PDI-V14/SY/misc/misc.xsd": "289efc015eceab90aeaec30047781ba395ea770c2d08432b66a9c835ba04b2eb",
+            "DICO/PDI-V14/SY/orbital/orbital.xsd": "9ef7b5c5e7b7cc3ed633f73726594b6279f396482a6e9a583dc8f88298c4be13",
+            "DICO/PDI-V14/SY/platform/platform.xsd": "15bc4ada1b05e7ebde55e2b985a3381b9389083d1d04a07b6b924b51b802f088",
+            "DICO/PDI-V14/SY/representation/representation.xsd": "0aa24721fd541de5286854c80704caac26cb0223893267f2381ebaf1802cd426",
+            "DICO/PDI-V14/SY/spatio/spatio.xsd": "30d01e8d0ecbd4afd78e1b44d4068dece8adfaf7f7674db821989d0e20f9855f",
+            "DICO/PDI-V14/SY/tile/tile.xsd": "fff242155c1199290366631ecfcb5b5202bfaa157579dde83ecb1bb117ac0053",
+            "S2_PDI_Level-1C_Tile_Metadata.xsd": "9100fb950d2bd50c70c1bec0de27c09da89c5b524ee1cb97e3aeca0da78a80ec"
+          },
+          "documents": [
+            {
+              "path": "SCHEMA_VALID/14.9/L1C-full.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+              "sha256": "5bc72ca439202180be7dc2f1f609160da86a955693a8e99752d137bd8080af40"
+            },
+            {
+              "path": "SCHEMA_VALID/14.9/L1C-subset.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+              "sha256": "5bc72ca439202180be7dc2f1f609160da86a955693a8e99752d137bd8080af40"
+            },
+            {
+              "path": "SCHEMA_VALID/14.9/L1C-omitted.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+              "sha256": "5bc72ca439202180be7dc2f1f609160da86a955693a8e99752d137bd8080af40"
+            }
+          ]
+        },
+        {
+          "level": "2A",
+          "kind": "product",
+          "primary": "S2_User_Product_Level-2A_Metadata.xsd",
+          "locations": {
+            "https://psd-14.sentinel2.eo.esa.int/DICO/EUP-V14/DataAccess/item/": "DICO/EUP-V14/DataAccess/item/item2A.xsd"
+          },
+          "schemas": {
+            "DICO/EUP-V14/DataAccess/item/item.xsd": "e7e094ad0a0ce8926a4be4c16dfab7fd4df7ed6d7610f41aeb7b04c2d3103644",
+            "DICO/EUP-V14/DataAccess/item/item2A.xsd": "830dc6d9672febcf750af570fd2bf58ab9b3dedac9a30f5ca64e95283c997b99",
+            "DICO/EUP-V14/PDGS/base/base.xsd": "78d63f04cf3736ab200a04a3ee87e62ad5f8e31b8b07db2c2b537644043d37b4",
+            "DICO/EUP-V14/PDGS/center/center.xsd": "00cd198215822f4fdc0936aeaceaa942ee414d8a2933074103c1784a9602d042",
+            "DICO/EUP-V14/PDGS/dimap/dimap.xsd": "be700d9d0d9faeab59487c4388d9d871eeeba4a8df5384912bca999764afbb92",
+            "DICO/EUP-V14/PDGS/dimap/dimap2A.xsd": "c5047e547b018012d22bcd14e51820c3718a62208fad8478325d498888e33a8a",
+            "DICO/EUP-V14/SY/date_time/date_time.xsd": "a255a1afadaff4275459a44ae15d23ab493dba86fb7855a20ae20dd3791fb15e",
+            "DICO/EUP-V14/SY/geographical/geographical.xsd": "6710564afcb99395f502fdcceeaca79fa550ca3dcd1d8980e971659289a1da96",
+            "DICO/EUP-V14/SY/image/image.xsd": "f86520746c51da7fd4e7084f39a7e39320d50e5221384aa1c06c3dc142779087",
+            "DICO/EUP-V14/SY/misc/misc.xsd": "fd091db2f007cd809726f152d0302a1e6bdea9266c2964e3c07819ea547b3791",
+            "DICO/EUP-V14/SY/orbital/orbital.xsd": "ac2989ee7ed362ae551410b78e59b7cd4506c358e61e38a6070aab397bd56275",
+            "DICO/EUP-V14/SY/platform/platform.xsd": "e7b09904afcc1577d3bacf9fb0033979ff510ec4b5034560810e7a38ada209fe",
+            "DICO/EUP-V14/SY/representation/representation.xsd": "00af29022f98e1f4b31c120ddf458be0ee5e6e9715e5aa3ac81c03689e4baeae",
+            "DICO/EUP-V14/SY/spatio/spatio.xsd": "456ea8d9a30420f8ea45f3f8fb3d11d3dfe88c05a4cc6beca5d6e9f843c4a39e",
+            "DICO/EUP-V14/SY/tile/tile.xsd": "7d5636cf8abd2fb8f23bdabfdedfbf829ae5623200aecda3f318606c9e552888",
+            "S2_User_Product_Level-2A_Metadata.xsd": "3238f1ba3668618bc8a6c33a784c876c050ad5091f8e727545d423d83b50c5e2"
+          },
+          "documents": [
+            {
+              "path": "SCHEMA_VALID/14.9/L2A-full.SAFE/MTD_MSIL2A.xml",
+              "sha256": "5985090dab067bd025240c18e543546b72c232729b070fa33718b728635a10ab"
+            },
+            {
+              "path": "SCHEMA_VALID/14.9/L2A-subset.SAFE/MTD_MSIL2A.xml",
+              "sha256": "3119fb83073840d111a08b71fe814f5267d5d74eac890affd636acf5830306e5"
+            },
+            {
+              "path": "SCHEMA_VALID/14.9/L2A-omitted.SAFE/MTD_MSIL2A.xml",
+              "sha256": "132826273b96105074c2e652fc64d9892183f855baa1a07f7a02659faf04dae3"
+            }
+          ]
+        },
+        {
+          "level": "2A",
+          "kind": "tile",
+          "primary": "S2_PDI_Level-2A_Tile_Metadata.xsd",
+          "locations": {
+            "https://psd-14.sentinel2.eo.esa.int/DICO/PDI-V14/DataAccess/item/": "DICO/PDI-V14/DataAccess/item/item2A.xsd"
+          },
+          "schemas": {
+            "DICO/PDI-V14/DataAccess/item/item.xsd": "a1db8bb6c13aef1fd65f443ad80205c836f3e753ba28689faa221cc90875c6ef",
+            "DICO/PDI-V14/DataAccess/item/item2A.xsd": "9976bc51545702eab398a70e0a8d7b7c2eb178bdf9e8c397b4892f6d0e84cf97",
+            "DICO/PDI-V14/PDGS/base/base.xsd": "0349fb07792500df2d22d55602afb9922aa1d0c92201e202c07c4e1edd32bade",
+            "DICO/PDI-V14/PDGS/center/center.xsd": "b063aaadfdb8a8d6cf64dc040af2526898d2ffb42e864832b87b5026ba7f4bfe",
+            "DICO/PDI-V14/PDGS/dimap/dimap.xsd": "fdc4cb286b4359e97bdbc8a44683bb0e8c362855e33e4b531a2fbbb8bb66e8fc",
+            "DICO/PDI-V14/PDGS/dimap/dimap2A.xsd": "c570f47cd4abb1b9b39edd8706ef3456170c38e56bdd254ce79e63f534c759bc",
+            "DICO/PDI-V14/SY/date_time/date_time.xsd": "ae425545966d5ee61997d4d398b1faa8066cdbb86b5720d8c7683e3d1d377e23",
+            "DICO/PDI-V14/SY/geographical/geographical.xsd": "454e5f2e7253e521f6eeb1bfd3bdb0014f389171c4e0cbf0a0edd456c70666ef",
+            "DICO/PDI-V14/SY/image/image.xsd": "e7b6d4f25eeebcc7e4650d7a71908336e9ab061fd57fce95ead383bed3f6e168",
+            "DICO/PDI-V14/SY/misc/misc.xsd": "289efc015eceab90aeaec30047781ba395ea770c2d08432b66a9c835ba04b2eb",
+            "DICO/PDI-V14/SY/orbital/orbital.xsd": "9ef7b5c5e7b7cc3ed633f73726594b6279f396482a6e9a583dc8f88298c4be13",
+            "DICO/PDI-V14/SY/platform/platform.xsd": "15bc4ada1b05e7ebde55e2b985a3381b9389083d1d04a07b6b924b51b802f088",
+            "DICO/PDI-V14/SY/representation/representation.xsd": "0aa24721fd541de5286854c80704caac26cb0223893267f2381ebaf1802cd426",
+            "DICO/PDI-V14/SY/spatio/spatio.xsd": "30d01e8d0ecbd4afd78e1b44d4068dece8adfaf7f7674db821989d0e20f9855f",
+            "DICO/PDI-V14/SY/tile/tile.xsd": "fff242155c1199290366631ecfcb5b5202bfaa157579dde83ecb1bb117ac0053",
+            "S2_PDI_Level-2A_Tile_Metadata.xsd": "3c5610be03c7c552481fd4c9634d4f4f47207d7880cda9b4ab2c1466d2250021"
+          },
+          "documents": [
+            {
+              "path": "SCHEMA_VALID/14.9/L2A-full.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+              "sha256": "5a2b0338b8bba5488c486ab9a4594d68cd59f635e04fe0b45e35281b7b5a358c"
+            },
+            {
+              "path": "SCHEMA_VALID/14.9/L2A-subset.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+              "sha256": "5a2b0338b8bba5488c486ab9a4594d68cd59f635e04fe0b45e35281b7b5a358c"
+            },
+            {
+              "path": "SCHEMA_VALID/14.9/L2A-omitted.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+              "sha256": "5a2b0338b8bba5488c486ab9a4594d68cd59f635e04fe0b45e35281b7b5a358c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "psd": "15.0",
+      "archive_sha256": "e18d1f56d4eb336ad47cd35610c65684f605c142b7359d9ac4655d20f659cd35",
+      "checks": [
+        {
+          "level": "1C",
+          "kind": "product",
+          "primary": "S2_User_Product_Level-1C_Metadata.xsd",
+          "locations": {},
+          "schemas": {
+            "DICO/EUP-V15/DataAccess/item/item.xsd": "b985872777f389b6dc5b2f8379f8a45545a97ac91fb781cbf1f79569c360dcdc",
+            "DICO/EUP-V15/PDGS/base/base.xsd": "f2a05b5b60c32c7db3e87e9d22eb7937a1fba1c42e4d6d981d789b16c77dcc5e",
+            "DICO/EUP-V15/PDGS/center/center.xsd": "5a3309c6e9af699a8dda09fe97a5181d0ccfcaa44217444253be99280434d36f",
+            "DICO/EUP-V15/PDGS/dimap/dimap.xsd": "dea5067afcbfbead233c4981f152d460b0173463e3b1af678561e5a1efc81537",
+            "DICO/EUP-V15/SY/date_time/date_time.xsd": "731450aa620ff45cc2234f445dcdf9a6bac5fb9bde24e6a7e0290b0656423912",
+            "DICO/EUP-V15/SY/geographical/geographical.xsd": "fa37a581b85e2079abd7dd8b3aa59e6641e5e78446b3e961119cbb281515f269",
+            "DICO/EUP-V15/SY/image/image.xsd": "dab49fac14cd5516c9cd1f6d03ed3095c1028aea6475f466f14b242187eeba2a",
+            "DICO/EUP-V15/SY/misc/misc.xsd": "98647b24126eccd4b4fa94b4acc524d47de08b690edcb4cf579a1de84a9219bd",
+            "DICO/EUP-V15/SY/orbital/orbital.xsd": "3c199f60e1dcbc20c75ddd8b0a23c38f1bef44745cf0d221dfd577a6a4fec23c",
+            "DICO/EUP-V15/SY/platform/platform.xsd": "531f0b6bcc71dcc30fada72511558a8082722307e97131d1aa775253a175c03f",
+            "DICO/EUP-V15/SY/representation/representation.xsd": "6853731ceabc3739cf50a37bdfde3519db06734201b40b4fa2a70113c884cdc4",
+            "DICO/EUP-V15/SY/spatio/spatio.xsd": "5283ef147e404a53c3166d64c830fcaeca63ba6396f4715055a806e3c73b6cd1",
+            "DICO/EUP-V15/SY/tile/tile.xsd": "7bd5707b8e2be0fde8d8863335bbf28c61637238f135e3a4b1bb5693a9db867a",
+            "S2_User_Product_Level-1C_Metadata.xsd": "b08843af47f723d6c8bdbad4359d3b46dd1b707fbdbf2686de8181d44611ce55"
+          },
+          "documents": [
+            {
+              "path": "SCHEMA_VALID/15.0/L1C-full.SAFE/MTD_MSIL1C.xml",
+              "sha256": "da4f16e1d3e42a6473aeeb1782a8359a0297a2f53e1198d6bde2c6f2a52e8a57"
+            },
+            {
+              "path": "SCHEMA_VALID/15.0/L1C-subset.SAFE/MTD_MSIL1C.xml",
+              "sha256": "9e1a08c9c54e31d2fa106c27953fad06df6acaf4522f18b87152f464c5b10027"
+            },
+            {
+              "path": "SCHEMA_VALID/15.0/L1C-omitted.SAFE/MTD_MSIL1C.xml",
+              "sha256": "a37b1a70024bd6f423a130a07c806bbe03f0467b5f341cd55bc70b64e152e1e9"
+            }
+          ]
+        },
+        {
+          "level": "1C",
+          "kind": "tile",
+          "primary": "S2_PDI_Level-1C_Tile_Metadata.xsd",
+          "locations": {},
+          "schemas": {
+            "DICO/PDI-V15/DataAccess/item/item.xsd": "26243f0ebd58d3f53b6e6f01cb16ec79b06cb51bdf161c09f4bfd9c4bc494298",
+            "DICO/PDI-V15/PDGS/base/base.xsd": "56912c65751bb2eae5fb17ffaec80e4bfeaad299e3ee2081f07e4d5b5659dae6",
+            "DICO/PDI-V15/PDGS/center/center.xsd": "351e423dafbd0ad7d3ac94316c86ca2551fb2c6be130cac1ef7a0a97ff157b43",
+            "DICO/PDI-V15/PDGS/dimap/dimap.xsd": "7f7b1b9e637f83519e943ee71d375387a710334a6cf59f1e0253cd4380c1b4f4",
+            "DICO/PDI-V15/SY/date_time/date_time.xsd": "a09d9d495bd6f81143c7c57e48ffdc1fe3321acfe6cb99a1c9d27447017a8df1",
+            "DICO/PDI-V15/SY/geographical/geographical.xsd": "902868563606f840e59745499ed5254d264880a6dac9b152af764e337956f940",
+            "DICO/PDI-V15/SY/image/image.xsd": "eaf6390989fcf55ce51d1e256f2310b112be6e5c933fa14fc738346dcf30d0c6",
+            "DICO/PDI-V15/SY/misc/misc.xsd": "35d98aa18e2480c90740aad37b3893bfd15536a1383f2b6999e34ccccb71b77e",
+            "DICO/PDI-V15/SY/orbital/orbital.xsd": "e11861b386a259635896d200372341c3af6f6d704d8300a4887566632cc6b1ef",
+            "DICO/PDI-V15/SY/platform/platform.xsd": "4fd02ab25530f3e9f8085410d7b8a40a8d1d84b925d581967f79e31dd14c1ecb",
+            "DICO/PDI-V15/SY/representation/representation.xsd": "574e8570d04229f597cface45590c2a10d707e22f0c4edb73044413edabf7d88",
+            "DICO/PDI-V15/SY/spatio/spatio.xsd": "64251361d9afba43e7a34680809984862d43d22caa3a43ab158eb49d45b0f578",
+            "DICO/PDI-V15/SY/tile/tile.xsd": "083e3f1d72a59d4ad9ad6ac86d9a4e691a27e7c92f1dd02ba5aeb6244131fc9f",
+            "S2_PDI_Level-1C_Tile_Metadata.xsd": "09a91f69d908b6007a09cdfe3baae2069bcb529b4d209bfac95acb4a5110432d"
+          },
+          "documents": [
+            {
+              "path": "SCHEMA_VALID/15.0/L1C-full.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+              "sha256": "1cbc397773d882c20c54dcda62c21d2c522aa315d26e274ecf2581239cff5e0c"
+            },
+            {
+              "path": "SCHEMA_VALID/15.0/L1C-subset.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+              "sha256": "1cbc397773d882c20c54dcda62c21d2c522aa315d26e274ecf2581239cff5e0c"
+            },
+            {
+              "path": "SCHEMA_VALID/15.0/L1C-omitted.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+              "sha256": "1cbc397773d882c20c54dcda62c21d2c522aa315d26e274ecf2581239cff5e0c"
+            }
+          ]
+        },
+        {
+          "level": "2A",
+          "kind": "product",
+          "primary": "S2_User_Product_Level-2A_Metadata.xsd",
+          "locations": {
+            "https://psd-15.sentinel2.eo.esa.int/DICO/EUP-V15/DataAccess/item/": "DICO/EUP-V15/DataAccess/item/item2A.xsd"
+          },
+          "schemas": {
+            "DICO/EUP-V15/DataAccess/item/item.xsd": "b985872777f389b6dc5b2f8379f8a45545a97ac91fb781cbf1f79569c360dcdc",
+            "DICO/EUP-V15/DataAccess/item/item2A.xsd": "8daf1c1c4195b5a31a09438984e02763e9c32be00f7bef4864b2280abf01ce0c",
+            "DICO/EUP-V15/PDGS/base/base.xsd": "f2a05b5b60c32c7db3e87e9d22eb7937a1fba1c42e4d6d981d789b16c77dcc5e",
+            "DICO/EUP-V15/PDGS/center/center.xsd": "5a3309c6e9af699a8dda09fe97a5181d0ccfcaa44217444253be99280434d36f",
+            "DICO/EUP-V15/PDGS/dimap/dimap.xsd": "dea5067afcbfbead233c4981f152d460b0173463e3b1af678561e5a1efc81537",
+            "DICO/EUP-V15/PDGS/dimap/dimap2A.xsd": "d5a23081050c7fa615436cbe8c916edf5e8b995829e4a7ed76c492b9fcb52053",
+            "DICO/EUP-V15/SY/date_time/date_time.xsd": "731450aa620ff45cc2234f445dcdf9a6bac5fb9bde24e6a7e0290b0656423912",
+            "DICO/EUP-V15/SY/geographical/geographical.xsd": "fa37a581b85e2079abd7dd8b3aa59e6641e5e78446b3e961119cbb281515f269",
+            "DICO/EUP-V15/SY/image/image.xsd": "dab49fac14cd5516c9cd1f6d03ed3095c1028aea6475f466f14b242187eeba2a",
+            "DICO/EUP-V15/SY/misc/misc.xsd": "98647b24126eccd4b4fa94b4acc524d47de08b690edcb4cf579a1de84a9219bd",
+            "DICO/EUP-V15/SY/orbital/orbital.xsd": "3c199f60e1dcbc20c75ddd8b0a23c38f1bef44745cf0d221dfd577a6a4fec23c",
+            "DICO/EUP-V15/SY/platform/platform.xsd": "531f0b6bcc71dcc30fada72511558a8082722307e97131d1aa775253a175c03f",
+            "DICO/EUP-V15/SY/representation/representation.xsd": "6853731ceabc3739cf50a37bdfde3519db06734201b40b4fa2a70113c884cdc4",
+            "DICO/EUP-V15/SY/spatio/spatio.xsd": "5283ef147e404a53c3166d64c830fcaeca63ba6396f4715055a806e3c73b6cd1",
+            "DICO/EUP-V15/SY/tile/tile.xsd": "7bd5707b8e2be0fde8d8863335bbf28c61637238f135e3a4b1bb5693a9db867a",
+            "S2_User_Product_Level-2A_Metadata.xsd": "01ea577b0058cdc82af933bb4b01f53210597ee8e67cacbf0e58c408b047f548"
+          },
+          "documents": [
+            {
+              "path": "SCHEMA_VALID/15.0/L2A-full.SAFE/MTD_MSIL2A.xml",
+              "sha256": "e7b1671e0e4384c2eb813c32d11c8de89acea7a75bbda57508c5d59b0c3d3f85"
+            },
+            {
+              "path": "SCHEMA_VALID/15.0/L2A-subset.SAFE/MTD_MSIL2A.xml",
+              "sha256": "e09549ecb337bb9620cbe4d72f9bcdf9489ef159a270c41a97462242c3a53548"
+            },
+            {
+              "path": "SCHEMA_VALID/15.0/L2A-omitted.SAFE/MTD_MSIL2A.xml",
+              "sha256": "cae228017e123000e9008a9c72541d7411b5466a441e1c7105a66df36998bc89"
+            }
+          ]
+        },
+        {
+          "level": "2A",
+          "kind": "tile",
+          "primary": "S2_PDI_Level-2A_Tile_Metadata.xsd",
+          "locations": {
+            "https://psd-15.sentinel2.eo.esa.int/DICO/PDI-V15/DataAccess/item/": "DICO/PDI-V15/DataAccess/item/item2A.xsd"
+          },
+          "schemas": {
+            "DICO/PDI-V15/DataAccess/item/item.xsd": "26243f0ebd58d3f53b6e6f01cb16ec79b06cb51bdf161c09f4bfd9c4bc494298",
+            "DICO/PDI-V15/DataAccess/item/item2A.xsd": "0e0eb47d9779cd48aab6b14d11313c5d09b949a8d83b0e704da711f1dfaab50d",
+            "DICO/PDI-V15/PDGS/base/base.xsd": "56912c65751bb2eae5fb17ffaec80e4bfeaad299e3ee2081f07e4d5b5659dae6",
+            "DICO/PDI-V15/PDGS/center/center.xsd": "351e423dafbd0ad7d3ac94316c86ca2551fb2c6be130cac1ef7a0a97ff157b43",
+            "DICO/PDI-V15/PDGS/dimap/dimap.xsd": "7f7b1b9e637f83519e943ee71d375387a710334a6cf59f1e0253cd4380c1b4f4",
+            "DICO/PDI-V15/PDGS/dimap/dimap2A.xsd": "736b9c61bcaff521d72c5f2b368f7f6454d184cbfe2aca0ee9103b41029b346e",
+            "DICO/PDI-V15/SY/date_time/date_time.xsd": "a09d9d495bd6f81143c7c57e48ffdc1fe3321acfe6cb99a1c9d27447017a8df1",
+            "DICO/PDI-V15/SY/geographical/geographical.xsd": "902868563606f840e59745499ed5254d264880a6dac9b152af764e337956f940",
+            "DICO/PDI-V15/SY/image/image.xsd": "eaf6390989fcf55ce51d1e256f2310b112be6e5c933fa14fc738346dcf30d0c6",
+            "DICO/PDI-V15/SY/misc/misc.xsd": "35d98aa18e2480c90740aad37b3893bfd15536a1383f2b6999e34ccccb71b77e",
+            "DICO/PDI-V15/SY/orbital/orbital.xsd": "e11861b386a259635896d200372341c3af6f6d704d8300a4887566632cc6b1ef",
+            "DICO/PDI-V15/SY/platform/platform.xsd": "4fd02ab25530f3e9f8085410d7b8a40a8d1d84b925d581967f79e31dd14c1ecb",
+            "DICO/PDI-V15/SY/representation/representation.xsd": "574e8570d04229f597cface45590c2a10d707e22f0c4edb73044413edabf7d88",
+            "DICO/PDI-V15/SY/spatio/spatio.xsd": "64251361d9afba43e7a34680809984862d43d22caa3a43ab158eb49d45b0f578",
+            "DICO/PDI-V15/SY/tile/tile.xsd": "083e3f1d72a59d4ad9ad6ac86d9a4e691a27e7c92f1dd02ba5aeb6244131fc9f",
+            "S2_PDI_Level-2A_Tile_Metadata.xsd": "1dc1f4b95ed0355765ee4593417976b46db6ea169f81ccc39dd5b254a2a0d678"
+          },
+          "documents": [
+            {
+              "path": "SCHEMA_VALID/15.0/L2A-full.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+              "sha256": "802c7f4f4c25848d4d8f52dba0ff4a8da7c923022efc85e12b77bd0b43714bcb"
+            },
+            {
+              "path": "SCHEMA_VALID/15.0/L2A-subset.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+              "sha256": "802c7f4f4c25848d4d8f52dba0ff4a8da7c923022efc85e12b77bd0b43714bcb"
+            },
+            {
+              "path": "SCHEMA_VALID/15.0/L2A-omitted.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+              "sha256": "802c7f4f4c25848d4d8f52dba0ff4a8da7c923022efc85e12b77bd0b43714bcb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "psd": "15.1",
+      "archive_sha256": "384fa660fa5a35bfab3fb94b9c121fd64833b30d73cf32e3d03e6bc6a750e105",
+      "checks": [
+        {
+          "level": "1C",
+          "kind": "product",
+          "primary": "S2_User_Product_Level-1C_Metadata.xsd",
+          "locations": {},
+          "schemas": {
+            "DICO/EUP-V15/DataAccess/item/item.xsd": "b985872777f389b6dc5b2f8379f8a45545a97ac91fb781cbf1f79569c360dcdc",
+            "DICO/EUP-V15/PDGS/base/base.xsd": "f2a05b5b60c32c7db3e87e9d22eb7937a1fba1c42e4d6d981d789b16c77dcc5e",
+            "DICO/EUP-V15/PDGS/center/center.xsd": "5a3309c6e9af699a8dda09fe97a5181d0ccfcaa44217444253be99280434d36f",
+            "DICO/EUP-V15/PDGS/dimap/dimap.xsd": "dea5067afcbfbead233c4981f152d460b0173463e3b1af678561e5a1efc81537",
+            "DICO/EUP-V15/SY/date_time/date_time.xsd": "731450aa620ff45cc2234f445dcdf9a6bac5fb9bde24e6a7e0290b0656423912",
+            "DICO/EUP-V15/SY/geographical/geographical.xsd": "fa37a581b85e2079abd7dd8b3aa59e6641e5e78446b3e961119cbb281515f269",
+            "DICO/EUP-V15/SY/image/image.xsd": "dab49fac14cd5516c9cd1f6d03ed3095c1028aea6475f466f14b242187eeba2a",
+            "DICO/EUP-V15/SY/misc/misc.xsd": "98647b24126eccd4b4fa94b4acc524d47de08b690edcb4cf579a1de84a9219bd",
+            "DICO/EUP-V15/SY/orbital/orbital.xsd": "3c199f60e1dcbc20c75ddd8b0a23c38f1bef44745cf0d221dfd577a6a4fec23c",
+            "DICO/EUP-V15/SY/platform/platform.xsd": "531f0b6bcc71dcc30fada72511558a8082722307e97131d1aa775253a175c03f",
+            "DICO/EUP-V15/SY/representation/representation.xsd": "6853731ceabc3739cf50a37bdfde3519db06734201b40b4fa2a70113c884cdc4",
+            "DICO/EUP-V15/SY/spatio/spatio.xsd": "5283ef147e404a53c3166d64c830fcaeca63ba6396f4715055a806e3c73b6cd1",
+            "DICO/EUP-V15/SY/tile/tile.xsd": "7bd5707b8e2be0fde8d8863335bbf28c61637238f135e3a4b1bb5693a9db867a",
+            "S2_User_Product_Level-1C_Metadata.xsd": "b08843af47f723d6c8bdbad4359d3b46dd1b707fbdbf2686de8181d44611ce55"
+          },
+          "documents": [
+            {
+              "path": "SCHEMA_VALID/15.1/L1C-full.SAFE/MTD_MSIL1C.xml",
+              "sha256": "fda9e08febf94bee4a4726b16b1b5b47bc8e76890c54eee3d7575beb77bf3e14"
+            },
+            {
+              "path": "SCHEMA_VALID/15.1/L1C-subset.SAFE/MTD_MSIL1C.xml",
+              "sha256": "ebca7192880e41bdd25b65af0043430200740cd22700ddccb7c363c6cfff2b25"
+            },
+            {
+              "path": "SCHEMA_VALID/15.1/L1C-omitted.SAFE/MTD_MSIL1C.xml",
+              "sha256": "d17c404e590cd1ac53d64c08ac8dee30c2328410abd3ff6b526741973634a092"
+            }
+          ]
+        },
+        {
+          "level": "1C",
+          "kind": "tile",
+          "primary": "S2_PDI_Level-1C_Tile_Metadata.xsd",
+          "locations": {},
+          "schemas": {
+            "DICO/PDI-V15/DataAccess/item/item.xsd": "26243f0ebd58d3f53b6e6f01cb16ec79b06cb51bdf161c09f4bfd9c4bc494298",
+            "DICO/PDI-V15/PDGS/base/base.xsd": "56912c65751bb2eae5fb17ffaec80e4bfeaad299e3ee2081f07e4d5b5659dae6",
+            "DICO/PDI-V15/PDGS/center/center.xsd": "351e423dafbd0ad7d3ac94316c86ca2551fb2c6be130cac1ef7a0a97ff157b43",
+            "DICO/PDI-V15/PDGS/dimap/dimap.xsd": "7f7b1b9e637f83519e943ee71d375387a710334a6cf59f1e0253cd4380c1b4f4",
+            "DICO/PDI-V15/SY/date_time/date_time.xsd": "a09d9d495bd6f81143c7c57e48ffdc1fe3321acfe6cb99a1c9d27447017a8df1",
+            "DICO/PDI-V15/SY/geographical/geographical.xsd": "902868563606f840e59745499ed5254d264880a6dac9b152af764e337956f940",
+            "DICO/PDI-V15/SY/image/image.xsd": "eaf6390989fcf55ce51d1e256f2310b112be6e5c933fa14fc738346dcf30d0c6",
+            "DICO/PDI-V15/SY/misc/misc.xsd": "35d98aa18e2480c90740aad37b3893bfd15536a1383f2b6999e34ccccb71b77e",
+            "DICO/PDI-V15/SY/orbital/orbital.xsd": "e11861b386a259635896d200372341c3af6f6d704d8300a4887566632cc6b1ef",
+            "DICO/PDI-V15/SY/platform/platform.xsd": "4fd02ab25530f3e9f8085410d7b8a40a8d1d84b925d581967f79e31dd14c1ecb",
+            "DICO/PDI-V15/SY/representation/representation.xsd": "574e8570d04229f597cface45590c2a10d707e22f0c4edb73044413edabf7d88",
+            "DICO/PDI-V15/SY/spatio/spatio.xsd": "64251361d9afba43e7a34680809984862d43d22caa3a43ab158eb49d45b0f578",
+            "DICO/PDI-V15/SY/tile/tile.xsd": "083e3f1d72a59d4ad9ad6ac86d9a4e691a27e7c92f1dd02ba5aeb6244131fc9f",
+            "S2_PDI_Level-1C_Tile_Metadata.xsd": "09a91f69d908b6007a09cdfe3baae2069bcb529b4d209bfac95acb4a5110432d"
+          },
+          "documents": [
+            {
+              "path": "SCHEMA_VALID/15.1/L1C-full.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+              "sha256": "1b325c1f359fedb099bb9dae3568f65acba70138793ed89d24d199ace5c77aba"
+            },
+            {
+              "path": "SCHEMA_VALID/15.1/L1C-subset.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+              "sha256": "1b325c1f359fedb099bb9dae3568f65acba70138793ed89d24d199ace5c77aba"
+            },
+            {
+              "path": "SCHEMA_VALID/15.1/L1C-omitted.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+              "sha256": "1b325c1f359fedb099bb9dae3568f65acba70138793ed89d24d199ace5c77aba"
+            }
+          ]
+        },
+        {
+          "level": "2A",
+          "kind": "product",
+          "primary": "S2_User_Product_Level-2A_Metadata.xsd",
+          "locations": {
+            "https://psd-15.sentinel2.eo.esa.int/DICO/EUP-V15/DataAccess/item/": "DICO/EUP-V15/DataAccess/item/item2A.xsd"
+          },
+          "schemas": {
+            "DICO/EUP-V15/DataAccess/item/item.xsd": "b985872777f389b6dc5b2f8379f8a45545a97ac91fb781cbf1f79569c360dcdc",
+            "DICO/EUP-V15/DataAccess/item/item2A.xsd": "8daf1c1c4195b5a31a09438984e02763e9c32be00f7bef4864b2280abf01ce0c",
+            "DICO/EUP-V15/PDGS/base/base.xsd": "f2a05b5b60c32c7db3e87e9d22eb7937a1fba1c42e4d6d981d789b16c77dcc5e",
+            "DICO/EUP-V15/PDGS/center/center.xsd": "5a3309c6e9af699a8dda09fe97a5181d0ccfcaa44217444253be99280434d36f",
+            "DICO/EUP-V15/PDGS/dimap/dimap.xsd": "dea5067afcbfbead233c4981f152d460b0173463e3b1af678561e5a1efc81537",
+            "DICO/EUP-V15/PDGS/dimap/dimap2A.xsd": "d5a23081050c7fa615436cbe8c916edf5e8b995829e4a7ed76c492b9fcb52053",
+            "DICO/EUP-V15/SY/date_time/date_time.xsd": "731450aa620ff45cc2234f445dcdf9a6bac5fb9bde24e6a7e0290b0656423912",
+            "DICO/EUP-V15/SY/geographical/geographical.xsd": "fa37a581b85e2079abd7dd8b3aa59e6641e5e78446b3e961119cbb281515f269",
+            "DICO/EUP-V15/SY/image/image.xsd": "dab49fac14cd5516c9cd1f6d03ed3095c1028aea6475f466f14b242187eeba2a",
+            "DICO/EUP-V15/SY/misc/misc.xsd": "98647b24126eccd4b4fa94b4acc524d47de08b690edcb4cf579a1de84a9219bd",
+            "DICO/EUP-V15/SY/orbital/orbital.xsd": "3c199f60e1dcbc20c75ddd8b0a23c38f1bef44745cf0d221dfd577a6a4fec23c",
+            "DICO/EUP-V15/SY/platform/platform.xsd": "531f0b6bcc71dcc30fada72511558a8082722307e97131d1aa775253a175c03f",
+            "DICO/EUP-V15/SY/representation/representation.xsd": "6853731ceabc3739cf50a37bdfde3519db06734201b40b4fa2a70113c884cdc4",
+            "DICO/EUP-V15/SY/spatio/spatio.xsd": "5283ef147e404a53c3166d64c830fcaeca63ba6396f4715055a806e3c73b6cd1",
+            "DICO/EUP-V15/SY/tile/tile.xsd": "7bd5707b8e2be0fde8d8863335bbf28c61637238f135e3a4b1bb5693a9db867a",
+            "S2_User_Product_Level-2A_Metadata.xsd": "01ea577b0058cdc82af933bb4b01f53210597ee8e67cacbf0e58c408b047f548"
+          },
+          "documents": [
+            {
+              "path": "SCHEMA_VALID/15.1/L2A-full.SAFE/MTD_MSIL2A.xml",
+              "sha256": "c97d33880f13e8c6e0447fcd829cb5c142dbc848e94c7a63b780c92121938ede"
+            },
+            {
+              "path": "SCHEMA_VALID/15.1/L2A-subset.SAFE/MTD_MSIL2A.xml",
+              "sha256": "390e4aca879894d856684c22d0a36638db4d3bb619efe01f277120ad35f156f4"
+            },
+            {
+              "path": "SCHEMA_VALID/15.1/L2A-omitted.SAFE/MTD_MSIL2A.xml",
+              "sha256": "b54695971661336ac92f96348895d29bf31d363ee086dcc589c51c40a14b0ae1"
+            }
+          ]
+        },
+        {
+          "level": "2A",
+          "kind": "tile",
+          "primary": "S2_PDI_Level-2A_Tile_Metadata.xsd",
+          "locations": {
+            "https://psd-15.sentinel2.eo.esa.int/DICO/PDI-V15/DataAccess/item/": "DICO/PDI-V15/DataAccess/item/item2A.xsd"
+          },
+          "schemas": {
+            "DICO/PDI-V15/DataAccess/item/item.xsd": "26243f0ebd58d3f53b6e6f01cb16ec79b06cb51bdf161c09f4bfd9c4bc494298",
+            "DICO/PDI-V15/DataAccess/item/item2A.xsd": "0e0eb47d9779cd48aab6b14d11313c5d09b949a8d83b0e704da711f1dfaab50d",
+            "DICO/PDI-V15/PDGS/base/base.xsd": "56912c65751bb2eae5fb17ffaec80e4bfeaad299e3ee2081f07e4d5b5659dae6",
+            "DICO/PDI-V15/PDGS/center/center.xsd": "351e423dafbd0ad7d3ac94316c86ca2551fb2c6be130cac1ef7a0a97ff157b43",
+            "DICO/PDI-V15/PDGS/dimap/dimap.xsd": "7f7b1b9e637f83519e943ee71d375387a710334a6cf59f1e0253cd4380c1b4f4",
+            "DICO/PDI-V15/PDGS/dimap/dimap2A.xsd": "736b9c61bcaff521d72c5f2b368f7f6454d184cbfe2aca0ee9103b41029b346e",
+            "DICO/PDI-V15/SY/date_time/date_time.xsd": "a09d9d495bd6f81143c7c57e48ffdc1fe3321acfe6cb99a1c9d27447017a8df1",
+            "DICO/PDI-V15/SY/geographical/geographical.xsd": "902868563606f840e59745499ed5254d264880a6dac9b152af764e337956f940",
+            "DICO/PDI-V15/SY/image/image.xsd": "eaf6390989fcf55ce51d1e256f2310b112be6e5c933fa14fc738346dcf30d0c6",
+            "DICO/PDI-V15/SY/misc/misc.xsd": "35d98aa18e2480c90740aad37b3893bfd15536a1383f2b6999e34ccccb71b77e",
+            "DICO/PDI-V15/SY/orbital/orbital.xsd": "e11861b386a259635896d200372341c3af6f6d704d8300a4887566632cc6b1ef",
+            "DICO/PDI-V15/SY/platform/platform.xsd": "4fd02ab25530f3e9f8085410d7b8a40a8d1d84b925d581967f79e31dd14c1ecb",
+            "DICO/PDI-V15/SY/representation/representation.xsd": "574e8570d04229f597cface45590c2a10d707e22f0c4edb73044413edabf7d88",
+            "DICO/PDI-V15/SY/spatio/spatio.xsd": "64251361d9afba43e7a34680809984862d43d22caa3a43ab158eb49d45b0f578",
+            "DICO/PDI-V15/SY/tile/tile.xsd": "083e3f1d72a59d4ad9ad6ac86d9a4e691a27e7c92f1dd02ba5aeb6244131fc9f",
+            "S2_PDI_Level-2A_Tile_Metadata.xsd": "1dc1f4b95ed0355765ee4593417976b46db6ea169f81ccc39dd5b254a2a0d678"
+          },
+          "documents": [
+            {
+              "path": "SCHEMA_VALID/15.1/L2A-full.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+              "sha256": "7f7354f24f34c3841b2a978437051e38fec8e88aa50c448d803093b3e579b126"
+            },
+            {
+              "path": "SCHEMA_VALID/15.1/L2A-subset.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+              "sha256": "7f7354f24f34c3841b2a978437051e38fec8e88aa50c448d803093b3e579b126"
+            },
+            {
+              "path": "SCHEMA_VALID/15.1/L2A-omitted.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+              "sha256": "7f7354f24f34c3841b2a978437051e38fec8e88aa50c448d803093b3e579b126"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "psd": "15.2",
+      "archive_sha256": "9b52406418a716be141d9db34d1b70c091889dbab44eeaf70ae66d185db91360",
+      "checks": [
+        {
+          "level": "1C",
+          "kind": "product",
+          "primary": "S2_User_Product_Level-1C_Metadata.xsd",
+          "locations": {},
+          "schemas": {
+            "DICO/EUP-V15/DataAccess/item/item.xsd": "b985872777f389b6dc5b2f8379f8a45545a97ac91fb781cbf1f79569c360dcdc",
+            "DICO/EUP-V15/PDGS/base/base.xsd": "f2a05b5b60c32c7db3e87e9d22eb7937a1fba1c42e4d6d981d789b16c77dcc5e",
+            "DICO/EUP-V15/PDGS/center/center.xsd": "5a3309c6e9af699a8dda09fe97a5181d0ccfcaa44217444253be99280434d36f",
+            "DICO/EUP-V15/PDGS/dimap/dimap.xsd": "84ee9fb62cb9134d37df9f7c5a5e6de218d14e6c4d19a594fe7b5dc4bb88a048",
+            "DICO/EUP-V15/SY/date_time/date_time.xsd": "731450aa620ff45cc2234f445dcdf9a6bac5fb9bde24e6a7e0290b0656423912",
+            "DICO/EUP-V15/SY/geographical/geographical.xsd": "fa37a581b85e2079abd7dd8b3aa59e6641e5e78446b3e961119cbb281515f269",
+            "DICO/EUP-V15/SY/image/image.xsd": "dab49fac14cd5516c9cd1f6d03ed3095c1028aea6475f466f14b242187eeba2a",
+            "DICO/EUP-V15/SY/misc/misc.xsd": "98647b24126eccd4b4fa94b4acc524d47de08b690edcb4cf579a1de84a9219bd",
+            "DICO/EUP-V15/SY/orbital/orbital.xsd": "3c199f60e1dcbc20c75ddd8b0a23c38f1bef44745cf0d221dfd577a6a4fec23c",
+            "DICO/EUP-V15/SY/platform/platform.xsd": "531f0b6bcc71dcc30fada72511558a8082722307e97131d1aa775253a175c03f",
+            "DICO/EUP-V15/SY/representation/representation.xsd": "6853731ceabc3739cf50a37bdfde3519db06734201b40b4fa2a70113c884cdc4",
+            "DICO/EUP-V15/SY/spatio/spatio.xsd": "5283ef147e404a53c3166d64c830fcaeca63ba6396f4715055a806e3c73b6cd1",
+            "DICO/EUP-V15/SY/tile/tile.xsd": "7bd5707b8e2be0fde8d8863335bbf28c61637238f135e3a4b1bb5693a9db867a",
+            "S2_User_Product_Level-1C_Metadata.xsd": "b08843af47f723d6c8bdbad4359d3b46dd1b707fbdbf2686de8181d44611ce55"
+          },
+          "documents": [
+            {
+              "path": "SCHEMA_VALID/15.2/L1C-full.SAFE/MTD_MSIL1C.xml",
+              "sha256": "1f51e41fc9a082eb51835d10a298ec4f47935858c8c4ee3cba17e2eabce4fde0"
+            },
+            {
+              "path": "SCHEMA_VALID/15.2/L1C-subset.SAFE/MTD_MSIL1C.xml",
+              "sha256": "fe78be58854775fcb7ca7499170a1544e4831de37b54858234a08eb7da058d1e"
+            },
+            {
+              "path": "SCHEMA_VALID/15.2/L1C-omitted.SAFE/MTD_MSIL1C.xml",
+              "sha256": "34e3b633534afbfc4a87526aa45f31017c6da57d8e52f34851a4c3ec117a6e44"
+            },
+            {
+              "path": "SUBDATASETS/L1C.SAFE/MTD_MSIL1C.xml",
+              "sha256": "8195c80b06089b57c11ea37f38069e523745681dcb09a6a12eb8facb31067273"
+            }
+          ]
+        },
+        {
+          "level": "1C",
+          "kind": "tile",
+          "primary": "S2_PDI_Level-1C_Tile_Metadata.xsd",
+          "locations": {},
+          "schemas": {
+            "DICO/PDI-V15/DataAccess/item/item.xsd": "26243f0ebd58d3f53b6e6f01cb16ec79b06cb51bdf161c09f4bfd9c4bc494298",
+            "DICO/PDI-V15/PDGS/base/base.xsd": "56912c65751bb2eae5fb17ffaec80e4bfeaad299e3ee2081f07e4d5b5659dae6",
+            "DICO/PDI-V15/PDGS/center/center.xsd": "351e423dafbd0ad7d3ac94316c86ca2551fb2c6be130cac1ef7a0a97ff157b43",
+            "DICO/PDI-V15/PDGS/dimap/dimap.xsd": "ddb748078e79dd83df04bb8cabe442abc7a94d333894b8216c580f717489cef2",
+            "DICO/PDI-V15/SY/date_time/date_time.xsd": "a09d9d495bd6f81143c7c57e48ffdc1fe3321acfe6cb99a1c9d27447017a8df1",
+            "DICO/PDI-V15/SY/geographical/geographical.xsd": "902868563606f840e59745499ed5254d264880a6dac9b152af764e337956f940",
+            "DICO/PDI-V15/SY/image/image.xsd": "eaf6390989fcf55ce51d1e256f2310b112be6e5c933fa14fc738346dcf30d0c6",
+            "DICO/PDI-V15/SY/misc/misc.xsd": "35d98aa18e2480c90740aad37b3893bfd15536a1383f2b6999e34ccccb71b77e",
+            "DICO/PDI-V15/SY/orbital/orbital.xsd": "e11861b386a259635896d200372341c3af6f6d704d8300a4887566632cc6b1ef",
+            "DICO/PDI-V15/SY/platform/platform.xsd": "4fd02ab25530f3e9f8085410d7b8a40a8d1d84b925d581967f79e31dd14c1ecb",
+            "DICO/PDI-V15/SY/representation/representation.xsd": "574e8570d04229f597cface45590c2a10d707e22f0c4edb73044413edabf7d88",
+            "DICO/PDI-V15/SY/spatio/spatio.xsd": "64251361d9afba43e7a34680809984862d43d22caa3a43ab158eb49d45b0f578",
+            "DICO/PDI-V15/SY/tile/tile.xsd": "083e3f1d72a59d4ad9ad6ac86d9a4e691a27e7c92f1dd02ba5aeb6244131fc9f",
+            "S2_PDI_Level-1C_Tile_Metadata.xsd": "09a91f69d908b6007a09cdfe3baae2069bcb529b4d209bfac95acb4a5110432d"
+          },
+          "documents": [
+            {
+              "path": "SCHEMA_VALID/15.2/L1C-full.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+              "sha256": "03595b1d41d72254ffdaa5bae7e583f237c34427c40e41f4b86b5525ef1dfa65"
+            },
+            {
+              "path": "SCHEMA_VALID/15.2/L1C-subset.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+              "sha256": "03595b1d41d72254ffdaa5bae7e583f237c34427c40e41f4b86b5525ef1dfa65"
+            },
+            {
+              "path": "SCHEMA_VALID/15.2/L1C-omitted.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+              "sha256": "03595b1d41d72254ffdaa5bae7e583f237c34427c40e41f4b86b5525ef1dfa65"
+            },
+            {
+              "path": "SUBDATASETS/L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+              "sha256": "77e6fe7d0a5c06cf18e30a902e2b64632d588b8a71008a12291f9544e51290cd"
+            }
+          ]
+        },
+        {
+          "level": "2A",
+          "kind": "product",
+          "primary": "S2_User_Product_Level-2A_Metadata.xsd",
+          "locations": {
+            "https://psd-15.sentinel2.eo.esa.int/DICO/EUP-V15/DataAccess/item/": "DICO/EUP-V15/DataAccess/item/item2A.xsd"
+          },
+          "schemas": {
+            "DICO/EUP-V15/DataAccess/item/item.xsd": "b985872777f389b6dc5b2f8379f8a45545a97ac91fb781cbf1f79569c360dcdc",
+            "DICO/EUP-V15/DataAccess/item/item2A.xsd": "8daf1c1c4195b5a31a09438984e02763e9c32be00f7bef4864b2280abf01ce0c",
+            "DICO/EUP-V15/PDGS/base/base.xsd": "f2a05b5b60c32c7db3e87e9d22eb7937a1fba1c42e4d6d981d789b16c77dcc5e",
+            "DICO/EUP-V15/PDGS/center/center.xsd": "5a3309c6e9af699a8dda09fe97a5181d0ccfcaa44217444253be99280434d36f",
+            "DICO/EUP-V15/PDGS/dimap/dimap.xsd": "84ee9fb62cb9134d37df9f7c5a5e6de218d14e6c4d19a594fe7b5dc4bb88a048",
+            "DICO/EUP-V15/PDGS/dimap/dimap2A.xsd": "d5a23081050c7fa615436cbe8c916edf5e8b995829e4a7ed76c492b9fcb52053",
+            "DICO/EUP-V15/SY/date_time/date_time.xsd": "731450aa620ff45cc2234f445dcdf9a6bac5fb9bde24e6a7e0290b0656423912",
+            "DICO/EUP-V15/SY/geographical/geographical.xsd": "fa37a581b85e2079abd7dd8b3aa59e6641e5e78446b3e961119cbb281515f269",
+            "DICO/EUP-V15/SY/image/image.xsd": "dab49fac14cd5516c9cd1f6d03ed3095c1028aea6475f466f14b242187eeba2a",
+            "DICO/EUP-V15/SY/misc/misc.xsd": "98647b24126eccd4b4fa94b4acc524d47de08b690edcb4cf579a1de84a9219bd",
+            "DICO/EUP-V15/SY/orbital/orbital.xsd": "3c199f60e1dcbc20c75ddd8b0a23c38f1bef44745cf0d221dfd577a6a4fec23c",
+            "DICO/EUP-V15/SY/platform/platform.xsd": "531f0b6bcc71dcc30fada72511558a8082722307e97131d1aa775253a175c03f",
+            "DICO/EUP-V15/SY/representation/representation.xsd": "6853731ceabc3739cf50a37bdfde3519db06734201b40b4fa2a70113c884cdc4",
+            "DICO/EUP-V15/SY/spatio/spatio.xsd": "5283ef147e404a53c3166d64c830fcaeca63ba6396f4715055a806e3c73b6cd1",
+            "DICO/EUP-V15/SY/tile/tile.xsd": "7bd5707b8e2be0fde8d8863335bbf28c61637238f135e3a4b1bb5693a9db867a",
+            "S2_User_Product_Level-2A_Metadata.xsd": "01ea577b0058cdc82af933bb4b01f53210597ee8e67cacbf0e58c408b047f548"
+          },
+          "documents": [
+            {
+              "path": "SCHEMA_VALID/15.2/L2A-full.SAFE/MTD_MSIL2A.xml",
+              "sha256": "b46f2997b0d4d9901cb140416c46b62b63936f7406cb2d9e1a7ffebe31720373"
+            },
+            {
+              "path": "SCHEMA_VALID/15.2/L2A-subset.SAFE/MTD_MSIL2A.xml",
+              "sha256": "ced4d1e539110e96401dad9d6529668e6b603547393a0ebd3fa49eeeff0bae34"
+            },
+            {
+              "path": "SCHEMA_VALID/15.2/L2A-omitted.SAFE/MTD_MSIL2A.xml",
+              "sha256": "835108a9ba01b714f7cf8ecb053c86fabdc9ce7c4e15ef245a62a4ae8331adc2"
+            },
+            {
+              "path": "SUBDATASETS/L2A.SAFE/MTD_MSIL2A.xml",
+              "sha256": "37982c48c56cd5eee17f3afc593377c8c88d613c9728d1ebd56f8df06b96681b"
+            }
+          ]
+        },
+        {
+          "level": "2A",
+          "kind": "tile",
+          "primary": "S2_PDI_Level-2A_Tile_Metadata.xsd",
+          "locations": {
+            "https://psd-15.sentinel2.eo.esa.int/DICO/PDI-V15/DataAccess/item/": "DICO/PDI-V15/DataAccess/item/item2A.xsd"
+          },
+          "schemas": {
+            "DICO/PDI-V15/DataAccess/item/item.xsd": "26243f0ebd58d3f53b6e6f01cb16ec79b06cb51bdf161c09f4bfd9c4bc494298",
+            "DICO/PDI-V15/DataAccess/item/item2A.xsd": "0e0eb47d9779cd48aab6b14d11313c5d09b949a8d83b0e704da711f1dfaab50d",
+            "DICO/PDI-V15/PDGS/base/base.xsd": "56912c65751bb2eae5fb17ffaec80e4bfeaad299e3ee2081f07e4d5b5659dae6",
+            "DICO/PDI-V15/PDGS/center/center.xsd": "351e423dafbd0ad7d3ac94316c86ca2551fb2c6be130cac1ef7a0a97ff157b43",
+            "DICO/PDI-V15/PDGS/dimap/dimap.xsd": "ddb748078e79dd83df04bb8cabe442abc7a94d333894b8216c580f717489cef2",
+            "DICO/PDI-V15/PDGS/dimap/dimap2A.xsd": "736b9c61bcaff521d72c5f2b368f7f6454d184cbfe2aca0ee9103b41029b346e",
+            "DICO/PDI-V15/SY/date_time/date_time.xsd": "a09d9d495bd6f81143c7c57e48ffdc1fe3321acfe6cb99a1c9d27447017a8df1",
+            "DICO/PDI-V15/SY/geographical/geographical.xsd": "902868563606f840e59745499ed5254d264880a6dac9b152af764e337956f940",
+            "DICO/PDI-V15/SY/image/image.xsd": "eaf6390989fcf55ce51d1e256f2310b112be6e5c933fa14fc738346dcf30d0c6",
+            "DICO/PDI-V15/SY/misc/misc.xsd": "35d98aa18e2480c90740aad37b3893bfd15536a1383f2b6999e34ccccb71b77e",
+            "DICO/PDI-V15/SY/orbital/orbital.xsd": "e11861b386a259635896d200372341c3af6f6d704d8300a4887566632cc6b1ef",
+            "DICO/PDI-V15/SY/platform/platform.xsd": "4fd02ab25530f3e9f8085410d7b8a40a8d1d84b925d581967f79e31dd14c1ecb",
+            "DICO/PDI-V15/SY/representation/representation.xsd": "574e8570d04229f597cface45590c2a10d707e22f0c4edb73044413edabf7d88",
+            "DICO/PDI-V15/SY/spatio/spatio.xsd": "64251361d9afba43e7a34680809984862d43d22caa3a43ab158eb49d45b0f578",
+            "DICO/PDI-V15/SY/tile/tile.xsd": "083e3f1d72a59d4ad9ad6ac86d9a4e691a27e7c92f1dd02ba5aeb6244131fc9f",
+            "S2_PDI_Level-2A_Tile_Metadata.xsd": "1dc1f4b95ed0355765ee4593417976b46db6ea169f81ccc39dd5b254a2a0d678"
+          },
+          "documents": [
+            {
+              "path": "SCHEMA_VALID/15.2/L2A-full.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+              "sha256": "2b9b0cd5b4a9e4487d588d556d270face662455578eee48b60a1bd19518b1073"
+            },
+            {
+              "path": "SCHEMA_VALID/15.2/L2A-subset.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+              "sha256": "2b9b0cd5b4a9e4487d588d556d270face662455578eee48b60a1bd19518b1073"
+            },
+            {
+              "path": "SCHEMA_VALID/15.2/L2A-omitted.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+              "sha256": "2b9b0cd5b4a9e4487d588d556d270face662455578eee48b60a1bd19518b1073"
+            },
+            {
+              "path": "SUBDATASETS/L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+              "sha256": "42a4cfa8be12aa05c991cc58cf96d13c07dc60f825a4d632696f164e8a64f5d2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

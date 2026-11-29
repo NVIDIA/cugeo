@@ -1,0 +1,1 @@
+SELECT d.o_id, CASE WHEN d.o_id <> 2 THEN d.v ELSE NULL::double precision END AS v FROM (SELECT o.o_id, 1.0::double precision / (o.o_id::double precision - 2.0::double precision) AS v FROM outer_rows o) d ORDER BY d.o_id

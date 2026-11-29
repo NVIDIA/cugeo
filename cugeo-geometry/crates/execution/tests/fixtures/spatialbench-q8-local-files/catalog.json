@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "kind": "spatialbench-q8-local-files",
+  "sql": "-- Q8: Count nearby pickups for each building within 500m radius\nSELECT b.b_buildingkey, b.b_name, COUNT(*) AS nearby_pickup_count\nFROM trip t JOIN building b ON ST_DWithin(ST_GeomFromWKB(t.t_pickuploc), ST_GeomFromWKB(b.b_boundary), 0.0045) -- ~500m\nGROUP BY b.b_buildingkey, b.b_name\nORDER BY nearby_pickup_count DESC, b.b_buildingkey ASC\nLIMIT 100 -- Return only the top 100 busiest buildings (bounded result set)",
+  "tables": {
+    "trip": {
+      "path": "trip.parquet",
+      "format": "geoparquet",
+      "projected_columns": [
+        "t_pickuploc"
+      ]
+    },
+    "building": {
+      "path": "building.parquet",
+      "format": "geoparquet",
+      "projected_columns": [
+        "b_buildingkey",
+        "b_name",
+        "b_boundary"
+      ]
+    }
+  },
+  "expected": {
+    "path": "q8-expected.json",
+    "row_count": 100,
+    "order_by": [
+      "nearby_pickup_count DESC",
+      "b_buildingkey ASC"
+    ],
+    "peer_order": "unspecified"
+  }
+}

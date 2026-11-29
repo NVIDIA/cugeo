@@ -1,0 +1,1319 @@
+{
+  "$schema": "https://curaster.local/schemas/fixture-oracle-manifest-v1.json",
+  "manifest_type": "curaster-fixture-oracle-manifest",
+  "schema_version": 1,
+  "fixtures": [
+    {
+      "id": "tiff.gt1-lzw-strip-little-p1",
+      "artifact": {
+        "path": "lzw_strip_little_p1.tif",
+        "sha256": "a81db967a771f520cad83fe2f0158e3281856a137b9632484d9dab9e89ef72d4",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "gt1-deterministic-u16-c3",
+        "file": {
+          "path": "oracle_u16_c3.bip",
+          "sha256": "45c43ad45ebe5f60f9e9fcdac28e32d1162e68b719ae95721a3a99125f8aef69",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_portable_tiff_fixtures.py",
+          "revision": "82c16ba1df510b74643bf02629c13ea0c3fc0f2b",
+          "retrieved_on": "2026-09-16",
+          "description": "Deterministic 19x17 UInt16 C3 ramp generated without random input."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Licensed under the Apache License, Version 2.0."
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "gt1-gdal-tiff-matrix-v1",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "command": [
+          "python3",
+          "scripts/generate_portable_tiff_fixtures.py",
+          "--output",
+          "tests/data/portable_tiff"
+        ],
+        "options": {
+          "compression": "LZW",
+          "organization": "strip",
+          "byte_order": "little",
+          "predictor": 1,
+          "dimensions": [
+            19,
+            17,
+            3
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_portable_tiff_fixtures.py",
+            "sha256": "28325caaaa7565e088f2c91eb8f18d470c6274300a6ea909ec4a18d9b501bba5",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracle_u16_c3.bip",
+            "sha256": "45c43ad45ebe5f60f9e9fcdac28e32d1162e68b719ae95721a3a99125f8aef69",
+            "media_type": "application/octet-stream"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 19,
+        "height": 17,
+        "components": 3,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 19,
+          "height": 6
+        },
+        "compression": "lzw",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          19,
+          17
+        ],
+        "metadata": {
+          "authority": "native-tiff-parser",
+          "edge_block": true
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "layout": "BIP",
+          "sample_byte_order": "little-endian",
+          "linked_libtiff": "LIBTIFF, Version 4.5.1"
+        },
+        "pixels": {
+          "path": "oracle_u16_c3.bip",
+          "sha256": "45c43ad45ebe5f60f9e9fcdac28e32d1162e68b719ae95721a3a99125f8aef69",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff.gt1-lzw-strip-big-p2",
+      "artifact": {
+        "path": "lzw_strip_big_p2.tif",
+        "sha256": "89fbc0305f91fafc0f48ff2fdd0bbd3dfabefafec6490e2b9a8559be63f6d4d5",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "gt1-deterministic-u16-c3",
+        "file": {
+          "path": "oracle_u16_c3.bip",
+          "sha256": "45c43ad45ebe5f60f9e9fcdac28e32d1162e68b719ae95721a3a99125f8aef69",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_portable_tiff_fixtures.py",
+          "revision": "82c16ba1df510b74643bf02629c13ea0c3fc0f2b",
+          "retrieved_on": "2026-09-16",
+          "description": "Deterministic 19x17 UInt16 C3 ramp generated without random input."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Licensed under the Apache License, Version 2.0."
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "gt1-gdal-tiff-matrix-v1",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "command": [
+          "python3",
+          "scripts/generate_portable_tiff_fixtures.py",
+          "--output",
+          "tests/data/portable_tiff"
+        ],
+        "options": {
+          "compression": "LZW",
+          "organization": "strip",
+          "byte_order": "big",
+          "predictor": 2,
+          "dimensions": [
+            19,
+            17,
+            3
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_portable_tiff_fixtures.py",
+            "sha256": "28325caaaa7565e088f2c91eb8f18d470c6274300a6ea909ec4a18d9b501bba5",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracle_u16_c3.bip",
+            "sha256": "45c43ad45ebe5f60f9e9fcdac28e32d1162e68b719ae95721a3a99125f8aef69",
+            "media_type": "application/octet-stream"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 19,
+        "height": 17,
+        "components": 3,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "big",
+        "interleave": "pixel",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 19,
+          "height": 6
+        },
+        "compression": "lzw",
+        "predictor": "horizontal",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          19,
+          17
+        ],
+        "metadata": {
+          "authority": "native-tiff-parser",
+          "edge_block": true
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "layout": "BIP",
+          "sample_byte_order": "little-endian",
+          "linked_libtiff": "LIBTIFF, Version 4.5.1"
+        },
+        "pixels": {
+          "path": "oracle_u16_c3.bip",
+          "sha256": "45c43ad45ebe5f60f9e9fcdac28e32d1162e68b719ae95721a3a99125f8aef69",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff.gt1-lzw-tile-little-p2",
+      "artifact": {
+        "path": "lzw_tile_little_p2.tif",
+        "sha256": "24b2718472f029a0d10afde955f84f20b00619a07a22bc611f419339cfdcb4fb",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "gt1-deterministic-u16-c3",
+        "file": {
+          "path": "oracle_u16_c3.bip",
+          "sha256": "45c43ad45ebe5f60f9e9fcdac28e32d1162e68b719ae95721a3a99125f8aef69",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_portable_tiff_fixtures.py",
+          "revision": "82c16ba1df510b74643bf02629c13ea0c3fc0f2b",
+          "retrieved_on": "2026-09-16",
+          "description": "Deterministic 19x17 UInt16 C3 ramp generated without random input."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Licensed under the Apache License, Version 2.0."
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "gt1-gdal-tiff-matrix-v1",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "command": [
+          "python3",
+          "scripts/generate_portable_tiff_fixtures.py",
+          "--output",
+          "tests/data/portable_tiff"
+        ],
+        "options": {
+          "compression": "LZW",
+          "organization": "tile",
+          "byte_order": "little",
+          "predictor": 2,
+          "dimensions": [
+            19,
+            17,
+            3
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_portable_tiff_fixtures.py",
+            "sha256": "28325caaaa7565e088f2c91eb8f18d470c6274300a6ea909ec4a18d9b501bba5",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracle_u16_c3.bip",
+            "sha256": "45c43ad45ebe5f60f9e9fcdac28e32d1162e68b719ae95721a3a99125f8aef69",
+            "media_type": "application/octet-stream"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 19,
+        "height": 17,
+        "components": 3,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "tile",
+        "block": {
+          "kind": "tile",
+          "width": 16,
+          "height": 16
+        },
+        "compression": "lzw",
+        "predictor": "horizontal",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          19,
+          17
+        ],
+        "metadata": {
+          "authority": "native-tiff-parser",
+          "edge_block": true
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "layout": "BIP",
+          "sample_byte_order": "little-endian",
+          "linked_libtiff": "LIBTIFF, Version 4.5.1"
+        },
+        "pixels": {
+          "path": "oracle_u16_c3.bip",
+          "sha256": "45c43ad45ebe5f60f9e9fcdac28e32d1162e68b719ae95721a3a99125f8aef69",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff.gt1-lzw-tile-big-p1",
+      "artifact": {
+        "path": "lzw_tile_big_p1.tif",
+        "sha256": "6e00c16f970733f7748715c9dd651e53d0a293a9168ba921ced02c2121cb58b7",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "gt1-deterministic-u16-c3",
+        "file": {
+          "path": "oracle_u16_c3.bip",
+          "sha256": "45c43ad45ebe5f60f9e9fcdac28e32d1162e68b719ae95721a3a99125f8aef69",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_portable_tiff_fixtures.py",
+          "revision": "82c16ba1df510b74643bf02629c13ea0c3fc0f2b",
+          "retrieved_on": "2026-09-16",
+          "description": "Deterministic 19x17 UInt16 C3 ramp generated without random input."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Licensed under the Apache License, Version 2.0."
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "gt1-gdal-tiff-matrix-v1",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "command": [
+          "python3",
+          "scripts/generate_portable_tiff_fixtures.py",
+          "--output",
+          "tests/data/portable_tiff"
+        ],
+        "options": {
+          "compression": "LZW",
+          "organization": "tile",
+          "byte_order": "big",
+          "predictor": 1,
+          "dimensions": [
+            19,
+            17,
+            3
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_portable_tiff_fixtures.py",
+            "sha256": "28325caaaa7565e088f2c91eb8f18d470c6274300a6ea909ec4a18d9b501bba5",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracle_u16_c3.bip",
+            "sha256": "45c43ad45ebe5f60f9e9fcdac28e32d1162e68b719ae95721a3a99125f8aef69",
+            "media_type": "application/octet-stream"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 19,
+        "height": 17,
+        "components": 3,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "big",
+        "interleave": "pixel",
+        "organization": "tile",
+        "block": {
+          "kind": "tile",
+          "width": 16,
+          "height": 16
+        },
+        "compression": "lzw",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          19,
+          17
+        ],
+        "metadata": {
+          "authority": "native-tiff-parser",
+          "edge_block": true
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "layout": "BIP",
+          "sample_byte_order": "little-endian",
+          "linked_libtiff": "LIBTIFF, Version 4.5.1"
+        },
+        "pixels": {
+          "path": "oracle_u16_c3.bip",
+          "sha256": "45c43ad45ebe5f60f9e9fcdac28e32d1162e68b719ae95721a3a99125f8aef69",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff.gt1-deflate-strip-little-p1",
+      "artifact": {
+        "path": "deflate_strip_little_p1.tif",
+        "sha256": "82e78f35588c7d72a42515ffec4f3826c7670755363e6bd8236fdd0191f53410",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "gt1-deterministic-u16-c3",
+        "file": {
+          "path": "oracle_u16_c3.bip",
+          "sha256": "45c43ad45ebe5f60f9e9fcdac28e32d1162e68b719ae95721a3a99125f8aef69",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_portable_tiff_fixtures.py",
+          "revision": "82c16ba1df510b74643bf02629c13ea0c3fc0f2b",
+          "retrieved_on": "2026-09-16",
+          "description": "Deterministic 19x17 UInt16 C3 ramp generated without random input."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Licensed under the Apache License, Version 2.0."
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "gt1-gdal-tiff-matrix-v1",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "command": [
+          "python3",
+          "scripts/generate_portable_tiff_fixtures.py",
+          "--output",
+          "tests/data/portable_tiff"
+        ],
+        "options": {
+          "compression": "DEFLATE",
+          "organization": "strip",
+          "byte_order": "little",
+          "predictor": 1,
+          "dimensions": [
+            19,
+            17,
+            3
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_portable_tiff_fixtures.py",
+            "sha256": "28325caaaa7565e088f2c91eb8f18d470c6274300a6ea909ec4a18d9b501bba5",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracle_u16_c3.bip",
+            "sha256": "45c43ad45ebe5f60f9e9fcdac28e32d1162e68b719ae95721a3a99125f8aef69",
+            "media_type": "application/octet-stream"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 19,
+        "height": 17,
+        "components": 3,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 19,
+          "height": 6
+        },
+        "compression": "deflate",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          19,
+          17
+        ],
+        "metadata": {
+          "authority": "native-tiff-parser",
+          "edge_block": true
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "layout": "BIP",
+          "sample_byte_order": "little-endian",
+          "linked_libtiff": "LIBTIFF, Version 4.5.1"
+        },
+        "pixels": {
+          "path": "oracle_u16_c3.bip",
+          "sha256": "45c43ad45ebe5f60f9e9fcdac28e32d1162e68b719ae95721a3a99125f8aef69",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff.gt1-deflate-strip-big-p2",
+      "artifact": {
+        "path": "deflate_strip_big_p2.tif",
+        "sha256": "8c5636d8238b45d0197ddffc2595f8461a11c5064a0a9ffe4af55c40d8ea92ad",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "gt1-deterministic-u16-c3",
+        "file": {
+          "path": "oracle_u16_c3.bip",
+          "sha256": "45c43ad45ebe5f60f9e9fcdac28e32d1162e68b719ae95721a3a99125f8aef69",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_portable_tiff_fixtures.py",
+          "revision": "82c16ba1df510b74643bf02629c13ea0c3fc0f2b",
+          "retrieved_on": "2026-09-16",
+          "description": "Deterministic 19x17 UInt16 C3 ramp generated without random input."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Licensed under the Apache License, Version 2.0."
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "gt1-gdal-tiff-matrix-v1",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "command": [
+          "python3",
+          "scripts/generate_portable_tiff_fixtures.py",
+          "--output",
+          "tests/data/portable_tiff"
+        ],
+        "options": {
+          "compression": "DEFLATE",
+          "organization": "strip",
+          "byte_order": "big",
+          "predictor": 2,
+          "dimensions": [
+            19,
+            17,
+            3
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_portable_tiff_fixtures.py",
+            "sha256": "28325caaaa7565e088f2c91eb8f18d470c6274300a6ea909ec4a18d9b501bba5",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracle_u16_c3.bip",
+            "sha256": "45c43ad45ebe5f60f9e9fcdac28e32d1162e68b719ae95721a3a99125f8aef69",
+            "media_type": "application/octet-stream"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 19,
+        "height": 17,
+        "components": 3,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "big",
+        "interleave": "pixel",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 19,
+          "height": 6
+        },
+        "compression": "deflate",
+        "predictor": "horizontal",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          19,
+          17
+        ],
+        "metadata": {
+          "authority": "native-tiff-parser",
+          "edge_block": true
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "layout": "BIP",
+          "sample_byte_order": "little-endian",
+          "linked_libtiff": "LIBTIFF, Version 4.5.1"
+        },
+        "pixels": {
+          "path": "oracle_u16_c3.bip",
+          "sha256": "45c43ad45ebe5f60f9e9fcdac28e32d1162e68b719ae95721a3a99125f8aef69",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff.gt1-deflate-tile-little-p2",
+      "artifact": {
+        "path": "deflate_tile_little_p2.tif",
+        "sha256": "62af4bfe50ff0208b42bd9f37b2c3d9f6794193e106360aa802d0aca42025043",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "gt1-deterministic-u16-c3",
+        "file": {
+          "path": "oracle_u16_c3.bip",
+          "sha256": "45c43ad45ebe5f60f9e9fcdac28e32d1162e68b719ae95721a3a99125f8aef69",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_portable_tiff_fixtures.py",
+          "revision": "82c16ba1df510b74643bf02629c13ea0c3fc0f2b",
+          "retrieved_on": "2026-09-16",
+          "description": "Deterministic 19x17 UInt16 C3 ramp generated without random input."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Licensed under the Apache License, Version 2.0."
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "gt1-gdal-tiff-matrix-v1",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "command": [
+          "python3",
+          "scripts/generate_portable_tiff_fixtures.py",
+          "--output",
+          "tests/data/portable_tiff"
+        ],
+        "options": {
+          "compression": "DEFLATE",
+          "organization": "tile",
+          "byte_order": "little",
+          "predictor": 2,
+          "dimensions": [
+            19,
+            17,
+            3
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_portable_tiff_fixtures.py",
+            "sha256": "28325caaaa7565e088f2c91eb8f18d470c6274300a6ea909ec4a18d9b501bba5",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracle_u16_c3.bip",
+            "sha256": "45c43ad45ebe5f60f9e9fcdac28e32d1162e68b719ae95721a3a99125f8aef69",
+            "media_type": "application/octet-stream"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 19,
+        "height": 17,
+        "components": 3,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "tile",
+        "block": {
+          "kind": "tile",
+          "width": 16,
+          "height": 16
+        },
+        "compression": "deflate",
+        "predictor": "horizontal",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          19,
+          17
+        ],
+        "metadata": {
+          "authority": "native-tiff-parser",
+          "edge_block": true
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "layout": "BIP",
+          "sample_byte_order": "little-endian",
+          "linked_libtiff": "LIBTIFF, Version 4.5.1"
+        },
+        "pixels": {
+          "path": "oracle_u16_c3.bip",
+          "sha256": "45c43ad45ebe5f60f9e9fcdac28e32d1162e68b719ae95721a3a99125f8aef69",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff.gt1-deflate-tile-big-p1",
+      "artifact": {
+        "path": "deflate_tile_big_p1.tif",
+        "sha256": "75e77ab1257a2503e0a3e1e97e7eb6cb0452d6408ede25547878baf8cd5db42f",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "gt1-deterministic-u16-c3",
+        "file": {
+          "path": "oracle_u16_c3.bip",
+          "sha256": "45c43ad45ebe5f60f9e9fcdac28e32d1162e68b719ae95721a3a99125f8aef69",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_portable_tiff_fixtures.py",
+          "revision": "82c16ba1df510b74643bf02629c13ea0c3fc0f2b",
+          "retrieved_on": "2026-09-16",
+          "description": "Deterministic 19x17 UInt16 C3 ramp generated without random input."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Licensed under the Apache License, Version 2.0."
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "gt1-gdal-tiff-matrix-v1",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "command": [
+          "python3",
+          "scripts/generate_portable_tiff_fixtures.py",
+          "--output",
+          "tests/data/portable_tiff"
+        ],
+        "options": {
+          "compression": "DEFLATE",
+          "organization": "tile",
+          "byte_order": "big",
+          "predictor": 1,
+          "dimensions": [
+            19,
+            17,
+            3
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_portable_tiff_fixtures.py",
+            "sha256": "28325caaaa7565e088f2c91eb8f18d470c6274300a6ea909ec4a18d9b501bba5",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracle_u16_c3.bip",
+            "sha256": "45c43ad45ebe5f60f9e9fcdac28e32d1162e68b719ae95721a3a99125f8aef69",
+            "media_type": "application/octet-stream"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 19,
+        "height": 17,
+        "components": 3,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "big",
+        "interleave": "pixel",
+        "organization": "tile",
+        "block": {
+          "kind": "tile",
+          "width": 16,
+          "height": 16
+        },
+        "compression": "deflate",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          19,
+          17
+        ],
+        "metadata": {
+          "authority": "native-tiff-parser",
+          "edge_block": true
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "layout": "BIP",
+          "sample_byte_order": "little-endian",
+          "linked_libtiff": "LIBTIFF, Version 4.5.1"
+        },
+        "pixels": {
+          "path": "oracle_u16_c3.bip",
+          "sha256": "45c43ad45ebe5f60f9e9fcdac28e32d1162e68b719ae95721a3a99125f8aef69",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff.gt1-lzw-tile-little-p2-corrupt",
+      "artifact": {
+        "path": "lzw_tile_little_p2_corrupt.tif",
+        "sha256": "57602b99023522bed1d535493639d3cbd3277891366e61a2d743324aadceacce",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "gt1-deterministic-u16-c3",
+        "file": {
+          "path": "lzw_tile_little_p2.tif",
+          "sha256": "24b2718472f029a0d10afde955f84f20b00619a07a22bc611f419339cfdcb4fb",
+          "media_type": "image/tiff"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_portable_tiff_fixtures.py",
+          "revision": "82c16ba1df510b74643bf02629c13ea0c3fc0f2b",
+          "retrieved_on": "2026-09-16",
+          "description": "Deterministic 19x17 UInt16 C3 ramp generated without random input."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Licensed under the Apache License, Version 2.0."
+        }
+      },
+      "recipe": {
+        "kind": "mutation",
+        "id": "gt1-zero-second-compressed-chunk-v1",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "command": [
+          "python3",
+          "scripts/generate_portable_tiff_fixtures.py",
+          "--output",
+          "tests/data/portable_tiff"
+        ],
+        "options": {
+          "compression": "LZW",
+          "organization": "tile",
+          "byte_order": "little",
+          "predictor": 2,
+          "dimensions": [
+            19,
+            17,
+            3
+          ],
+          "mutation": "zero-second-compressed-chunk"
+        },
+        "inputs": [
+          {
+            "path": "lzw_tile_little_p2.tif",
+            "sha256": "24b2718472f029a0d10afde955f84f20b00619a07a22bc611f419339cfdcb4fb",
+            "media_type": "image/tiff"
+          },
+          {
+            "path": "../../../scripts/generate_portable_tiff_fixtures.py",
+            "sha256": "28325caaaa7565e088f2c91eb8f18d470c6274300a6ea909ec4a18d9b501bba5",
+            "media_type": "text/x-python"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 19,
+        "height": 17,
+        "components": 3,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "tile",
+        "block": {
+          "kind": "tile",
+          "width": 16,
+          "height": 16
+        },
+        "compression": "lzw",
+        "predictor": "horizontal",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          19,
+          17
+        ],
+        "metadata": {
+          "authority": "native-tiff-parser",
+          "edge_block": true
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "layout": "BIP",
+          "sample_byte_order": "little-endian",
+          "linked_libtiff": "LIBTIFF, Version 4.5.1"
+        },
+        "pixels": null,
+        "status": null,
+        "expected_error": {
+          "category": "CE_Failure",
+          "code": "1",
+          "message_contains": "TIFFReadEncodedTile() failed"
+        }
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "failure",
+        "failure_phase": "execute",
+        "destination_mutation": "permitted-after-enqueue"
+      }
+    },
+    {
+      "id": "tiff.gt1-deflate-tile-little-p2-corrupt",
+      "artifact": {
+        "path": "deflate_tile_little_p2_corrupt.tif",
+        "sha256": "f4d55cd0e737c34c8cdefb64eaf568571f41c69a69915927fa85ed18d5ce00f3",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "gt1-deterministic-u16-c3",
+        "file": {
+          "path": "deflate_tile_little_p2.tif",
+          "sha256": "62af4bfe50ff0208b42bd9f37b2c3d9f6794193e106360aa802d0aca42025043",
+          "media_type": "image/tiff"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_portable_tiff_fixtures.py",
+          "revision": "82c16ba1df510b74643bf02629c13ea0c3fc0f2b",
+          "retrieved_on": "2026-09-16",
+          "description": "Deterministic 19x17 UInt16 C3 ramp generated without random input."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Licensed under the Apache License, Version 2.0."
+        }
+      },
+      "recipe": {
+        "kind": "mutation",
+        "id": "gt1-zero-second-compressed-chunk-v1",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "command": [
+          "python3",
+          "scripts/generate_portable_tiff_fixtures.py",
+          "--output",
+          "tests/data/portable_tiff"
+        ],
+        "options": {
+          "compression": "DEFLATE",
+          "organization": "tile",
+          "byte_order": "little",
+          "predictor": 2,
+          "dimensions": [
+            19,
+            17,
+            3
+          ],
+          "mutation": "zero-second-compressed-chunk"
+        },
+        "inputs": [
+          {
+            "path": "deflate_tile_little_p2.tif",
+            "sha256": "62af4bfe50ff0208b42bd9f37b2c3d9f6794193e106360aa802d0aca42025043",
+            "media_type": "image/tiff"
+          },
+          {
+            "path": "../../../scripts/generate_portable_tiff_fixtures.py",
+            "sha256": "28325caaaa7565e088f2c91eb8f18d470c6274300a6ea909ec4a18d9b501bba5",
+            "media_type": "text/x-python"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 19,
+        "height": 17,
+        "components": 3,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "tile",
+        "block": {
+          "kind": "tile",
+          "width": 16,
+          "height": 16
+        },
+        "compression": "deflate",
+        "predictor": "horizontal",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          19,
+          17
+        ],
+        "metadata": {
+          "authority": "native-tiff-parser",
+          "edge_block": true
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "layout": "BIP",
+          "sample_byte_order": "little-endian",
+          "linked_libtiff": "LIBTIFF, Version 4.5.1"
+        },
+        "pixels": null,
+        "status": null,
+        "expected_error": {
+          "category": "CE_Failure",
+          "code": "1",
+          "message_contains": "TIFFReadEncodedTile() failed"
+        }
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "failure",
+        "failure_phase": "execute",
+        "destination_mutation": "permitted-after-enqueue"
+      }
+    }
+  ]
+}

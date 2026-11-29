@@ -1,0 +1,72 @@
+{
+ "cases": [
+  {
+   "answer": "buffer-union.parquet",
+   "input": "network.parquet",
+   "keys": [],
+   "name": "buffer-union",
+   "sql": "SELECT ST_Union(ST_Buffer(ST_GeomFromWKB(geometry, 0), 25.0, 'quad_segs=8')) AS geom FROM network"
+  },
+  {
+   "answer": "fragment-union.parquet",
+   "input": "fragments.parquet",
+   "keys": [
+    "zone_type"
+   ],
+   "name": "fragment-union",
+   "sql": "SELECT zone_type, ST_Union(ST_GeomFromWKB(geometry, 0)) AS geom FROM fragments WHERE NOT ST_IsEmpty(ST_GeomFromWKB(geometry, 0)) GROUP BY zone_type"
+  },
+  {
+   "answer": "shared-edge-union.parquet",
+   "input": "shared_edge_fragments.parquet",
+   "keys": [],
+   "name": "shared-edge-union",
+   "sql": "SELECT ST_Union(ST_GeomFromWKB(geometry, 0)) AS geom FROM shared_edge_fragments"
+  },
+  {
+   "answer": "shared-edge-union.parquet",
+   "input": "shared_edge_fragments.parquet",
+   "keys": [],
+   "name": "shared-edge-union-control",
+   "sql": "SELECT ST_Union(ST_GeomFromWKB(geometry, 0)) AS geom FROM shared_edge_fragments WHERE NOT ST_IsEmpty(ST_GeomFromWKB(geometry, 0))"
+  },
+  {
+   "answer": "near-parallel-rectangles-union.parquet",
+   "close": true,
+   "input": "near_parallel_rectangles.parquet",
+   "keys": [
+    "g"
+   ],
+   "name": "near-parallel-rectangles",
+   "sql": "SELECT g, ST_Union(ST_GeomFromWKB(geometry, 0)) AS geom FROM near_parallel_rectangles GROUP BY g"
+  }
+ ],
+ "generator": "not in the repository: psql in the pinned reference, running each case's sql over its input loaded as a table of its file's columns; a one-off capture for this fixture, never a repository tool",
+ "inputs": {
+  "fragments.parquet": "the reference's redevelopment fragments stage over the pilot workflow inputs at 10,000 rows: zone_type and WKB geometry",
+  "near_parallel_rectangles.parquet": "group 0: seven rectangles centred at (0.5, 0.5), 0.8 by 0.01, at angles 0.3 + k * 1e-10 (k = 0..6), which the floating noder and the first two tolerance attempts refuse; group 1: the same with two squares 1e-11 apart; group 2: the same with a square holding a hole 5e-11 high; group 3: group 1 with a dumbbell whose neck is 3e-11 wide; group 4: group 2 with a square whose inner square opens through a slit 3e-11 wide",
+  "network.parquet": "the 1,000 seeded network lines of the pilot workflow inputs at 10,000 rows (tools/pilot_workflow_input_scale.py)",
+  "shared_edge_fragments.parquet": "14 POLYGON EMPTY rows, then three of the reference's redevelopment fragments at 100,000 rows: a parcel clipped by two zones of one zone type, whose rings the floating noder cannot node together, and the fragment of the parcel above it, which shares its edge"
+ },
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\"",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "buffer-union.parquet": "38280478125f4a4ae612b8aa1a9b8ff9b63348e97067f10877186d11f124af79",
+  "fragment-union.parquet": "9d1bbf66616c7384e45156a9345db6315051233b311082eb5ea2b2cf0a4e333d",
+  "fragments.parquet": "91478bbb80788e458aa0c22129c4a6dfedaf4f033747f6817980206eed4a1d88",
+  "near-parallel-rectangles-union.parquet": "2069074250d9bf8b308c64845b791853a62e59664f1a5f33b0150d20f7d2d8e9",
+  "near_parallel_rectangles.parquet": "035704d5e51e36723d806ec4fe2d4be60064a66cd44080aaaabb76ec1777a52e",
+  "network.parquet": "dfe0ee6e2c1cebaa85f1743068b0a645767e8eb5996bb46b4be148fb2b8ccdae",
+  "shared-edge-union.parquet": "5245d7c63419e95a06a50096eff5f14fd1f9381d748e0f7d71ae55079e0708ea",
+  "shared_edge_fragments.parquet": "42e891354811ad03673fd2839a8dc79d3eb5d0f3c11c7b5f54b0841f20c96c54"
+ }
+}

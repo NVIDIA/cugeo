@@ -1,0 +1,1 @@
+WITH a AS (SELECT id, k, ST_Buffer(ST_GeomFromWKB(a.g), 0.25) AS shape FROM ra a WHERE id > 0), b AS (SELECT id, k, ST_Buffer(ST_Envelope(ST_GeomFromWKB(b.g)), 0.0) AS shape FROM rb b WHERE id > 0) SELECT a.id, b.id, a.k, b.k, a.shape, b.shape FROM a JOIN b ON ST_Within(a.shape, b.shape)

@@ -1,0 +1,408 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+# The cugeo_geometry_cudf_status cugeo-geometry-cudf reports for each SDK status, and what each
+# cugeo_geometry_cudf_status of cugeo/geometry/cudf/api.h means to its callers: the authority every
+# mapper is generated from. Callers decide on the status, never on message
+# text.
+#
+# The builds render this table, with the parse of both api.h headers, into
+# cugeo-geometry-cudf's mappers (status_classes.hpp) and the Rust SQLSTATE,
+# exhaustion and refusal functions
+# (crates/execution/src/data/c_abi/status_classes.rs and
+# crates/execution/src/file_query/refusal_classes.rs) with
+# tools/abi_mirrors.py; the rendering fails the build when an enumerator of
+# either status enum has no row or a row names no enumerator. It also fails when a mapping changes a status's refusal
+# class: an SDK status of a refusal class in
+# backends/cuda/contracts/status-classes.toml maps, in every context,
+# to a cugeo_geometry_cudf_status of the same refusal class, and every other SDK status to a
+# cugeo_geometry_cudf_status of none, except a declared contextual refusal_overrides entry.
+# The tests compare the renderings with expectations
+# written by hand (backends/cudf/tests/sdk_status_expectations.hpp for
+# [sdk], crates/execution/tests/support/native_status_expectations.rs
+# for [status]): a changed row, an added status or an added context changes
+# them too.
+#
+# [contexts.<name>]: a kind of SDK call, with the mapper `map_<name>_status`
+#   that classifies its failures. refusal_overrides declares SDK non-refusal
+#   statuses whose typed context establishes a refusal class.
+# [sdk.<CUGEO_GEOMETRY_CUDA_*>]: one row per SDK enumerator: the cugeo_geometry_cudf_status a failure with
+#   it reports in each context. A success raised as a failure (a call that
+#   returned success without its output, or a cursor's terminal status) is
+#   the provider's broken contract.
+# [sdk_unknown]: the same for a value the SDK enum does not define.
+# [status.<CUGEO_GEOMETRY_CUDF_*>]: one row per cugeo_geometry_cudf_status. `refusal` is its refusal class
+#   (crates/execution/contracts/refusal-classes.toml), absent when a
+#   failure with it is no refusal. `sqlstate` is the SQLSTATE, in PostgreSQL's
+#   code space, cuGeo raises for it, absent when the status determines none
+#   (the refusal class's then applies). It equals PostgreSQL's only where
+#   PostgreSQL raises an error for the same query and data; for a refusal
+#   PostgreSQL would answer the query. `exhausts` names the memory that ran
+#   out, "device" (device memory or an extent limit) or "host" (host
+#   memory), when a smaller unit of work (an input in more, smaller
+#   partitions) may fit, so Rust retries smaller. `row_error = true` marks
+#   an error PostgreSQL raises on the one row it evaluates, so a LIMIT that
+#   keeps its count from other rows decides whether it raises
+#   (contracts/limit.md); it is never a refusal.
+
+[contexts.spatial]
+doc = """\
+An SDK call on geometry, indexes, results, cursors, leases, contexts or \
+capabilities cugeo-geometry-cudf holds, evaluations included (measure, derive, \
+overlay, region-pair areas, predicates and joins). cugeo-geometry-cudf built every \
+descriptor, so a rejected one is its own defect. An operation the SDK does \
+not execute on these inputs is a backend mismatch, a missing capability. \
+Rust Select refuses some such inputs at planning (an overlay, spatial-join \
+or region self-join operand declared, or bound by Parquet statistics, to \
+hold no family it executes, where the plan provably evaluates every row of \
+its Read); others reach the SDK: the rows (an invalid or unnodable polygon, \
+Z or M rows), a column declared with Z or M, an operand in a plan shape that \
+proof does not recognize, or a program submitted without Rust planning."""
+
+[contexts.decode]
+doc = """\
+A decode or import of input bytes into SDK geometry or values (WKB, WKT, \
+GeoArrow, FlatGeobuf, GeoJSON, Shapefile, decimal text, geometry occurrence maps). A rejected row is the \
+input's, an input SRID (an EWKT or EWKB row's own, a FlatGeobuf header's, a \
+GeoJSON CRS) that contradicts the declared SRID is the input's SRID mismatch, \
+and a family or encoding the requested layout does not execute is a \
+capability gap Rust may route around by widening the observation."""
+
+[contexts.undeclared_decode]
+doc = """\
+A geometry decode or import declared with SRID 0. Neither PostgreSQL's \
+SRID-0 typmod nor a one-argument constructor checks an input's own SRID, so \
+a contradictory normalized import is a contract violation with no \
+SQLSTATE of PostgreSQL's. Encoded row SRIDs use encoded_srid_decode when \
+a final typed row report establishes that capability gap. Otherwise as decode."""
+
+[contexts.encoded_srid_decode]
+doc = """\
+A final typed decoder report identifies an encoded SRID the undeclared \
+SRID-0 uniform decode cannot retain, or a per-value decode a label outside \
+0..999999, without an explicit label override. \
+PostgreSQL accepts that label; the decoder lacks the capability to retain it. \
+Descriptor validation and normalized import failures do not use this context. \
+Otherwise as undeclared_decode."""
+refusal_overrides = { CUGEO_GEOMETRY_CUDA_BAD_DESCRIPTOR = "missing_capability", CUGEO_GEOMETRY_CUDA_CRS_MISMATCH = "missing_capability" }
+
+[contexts.geometry_export]
+doc = """\
+An export of SDK geometry to WKB or GeoArrow buffers. A family the export \
+does not write is not executable here; otherwise as spatial."""
+
+[contexts.geojson_frame]
+doc = """\
+The framing of a GeoJSON document. The frame report names every defect of \
+the document, so a rejected descriptor or a CRS status the report does not \
+explain is cugeo-geometry-cudf's defect. Otherwise as decode."""
+
+[sdk.CUGEO_GEOMETRY_CUDA_SUCCESS]
+spatial = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+decode = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+undeclared_decode = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+encoded_srid_decode = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+geometry_export = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+geojson_frame = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+
+[sdk.CUGEO_GEOMETRY_CUDA_BAD_DESCRIPTOR]
+spatial = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+decode = "CUGEO_GEOMETRY_CUDF_TYPE_MISMATCH"
+undeclared_decode = "CUGEO_GEOMETRY_CUDF_TYPE_MISMATCH"
+encoded_srid_decode = "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE"
+geometry_export = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+geojson_frame = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+
+# Also device memory the CUDA runtime or driver cannot supply.
+[sdk.CUGEO_GEOMETRY_CUDA_CAPACITY]
+spatial = "CUGEO_GEOMETRY_CUDF_LIMIT_EXCEEDED"
+decode = "CUGEO_GEOMETRY_CUDF_LIMIT_EXCEEDED"
+undeclared_decode = "CUGEO_GEOMETRY_CUDF_LIMIT_EXCEEDED"
+encoded_srid_decode = "CUGEO_GEOMETRY_CUDF_LIMIT_EXCEEDED"
+geometry_export = "CUGEO_GEOMETRY_CUDF_LIMIT_EXCEEDED"
+geojson_frame = "CUGEO_GEOMETRY_CUDF_LIMIT_EXCEEDED"
+
+[sdk.CUGEO_GEOMETRY_CUDA_DEVICE_ERROR]
+spatial = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+decode = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+undeclared_decode = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+encoded_srid_decode = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+geometry_export = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+geojson_frame = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+
+[sdk.CUGEO_GEOMETRY_CUDA_UNSUPPORTED]
+spatial = "CUGEO_GEOMETRY_CUDF_BACKEND_MISMATCH"
+decode = "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE"
+undeclared_decode = "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE"
+encoded_srid_decode = "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE"
+geometry_export = "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE"
+geojson_frame = "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE"
+
+[sdk.CUGEO_GEOMETRY_CUDA_STALE_RESOURCE]
+spatial = "CUGEO_GEOMETRY_CUDF_CONTEXT_MISMATCH"
+decode = "CUGEO_GEOMETRY_CUDF_CONTEXT_MISMATCH"
+undeclared_decode = "CUGEO_GEOMETRY_CUDF_CONTEXT_MISMATCH"
+encoded_srid_decode = "CUGEO_GEOMETRY_CUDF_CONTEXT_MISMATCH"
+geometry_export = "CUGEO_GEOMETRY_CUDF_CONTEXT_MISMATCH"
+geojson_frame = "CUGEO_GEOMETRY_CUDF_CONTEXT_MISMATCH"
+
+# No cugeo-geometry-cudf call takes a cancel token, so a cancellation is a broken
+# invariant.
+[sdk.CUGEO_GEOMETRY_CUDA_CANCELLED]
+spatial = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+decode = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+undeclared_decode = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+encoded_srid_decode = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+geometry_export = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+geojson_frame = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+
+[sdk.CUGEO_GEOMETRY_CUDA_UNSUPPORTED_IMPLEMENTATION]
+spatial = "CUGEO_GEOMETRY_CUDF_BACKEND_MISMATCH"
+decode = "CUGEO_GEOMETRY_CUDF_BACKEND_MISMATCH"
+undeclared_decode = "CUGEO_GEOMETRY_CUDF_BACKEND_MISMATCH"
+encoded_srid_decode = "CUGEO_GEOMETRY_CUDF_BACKEND_MISMATCH"
+geometry_export = "CUGEO_GEOMETRY_CUDF_BACKEND_MISMATCH"
+geojson_frame = "CUGEO_GEOMETRY_CUDF_BACKEND_MISMATCH"
+
+[sdk.CUGEO_GEOMETRY_CUDA_WRONG_OWNER]
+spatial = "CUGEO_GEOMETRY_CUDF_CONTEXT_MISMATCH"
+decode = "CUGEO_GEOMETRY_CUDF_CONTEXT_MISMATCH"
+undeclared_decode = "CUGEO_GEOMETRY_CUDF_CONTEXT_MISMATCH"
+encoded_srid_decode = "CUGEO_GEOMETRY_CUDF_CONTEXT_MISMATCH"
+geometry_export = "CUGEO_GEOMETRY_CUDF_CONTEXT_MISMATCH"
+geojson_frame = "CUGEO_GEOMETRY_CUDF_CONTEXT_MISMATCH"
+
+[sdk.CUGEO_GEOMETRY_CUDA_HOST_ALLOCATION_FAILED]
+spatial = "CUGEO_GEOMETRY_CUDF_HOST_ALLOCATION_FAILED"
+decode = "CUGEO_GEOMETRY_CUDF_HOST_ALLOCATION_FAILED"
+undeclared_decode = "CUGEO_GEOMETRY_CUDF_HOST_ALLOCATION_FAILED"
+encoded_srid_decode = "CUGEO_GEOMETRY_CUDF_HOST_ALLOCATION_FAILED"
+geometry_export = "CUGEO_GEOMETRY_CUDF_HOST_ALLOCATION_FAILED"
+geojson_frame = "CUGEO_GEOMETRY_CUDF_HOST_ALLOCATION_FAILED"
+
+[sdk.CUGEO_GEOMETRY_CUDA_NOT_READY]
+spatial = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+decode = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+undeclared_decode = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+encoded_srid_decode = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+geometry_export = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+geojson_frame = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+
+# The SQL oracle raises XX000 for operands of different SRIDs, and 22023 for a
+# geometry whose SRID contradicts its column's nonzero declared SRID, which is
+# what a decode checks; it checks nothing against a declared SRID of 0. The
+# GeoJSON frame report names a document CRS itself.
+[sdk.CUGEO_GEOMETRY_CUDA_CRS_MISMATCH]
+spatial = "CUGEO_GEOMETRY_CUDF_MIXED_SRID"
+decode = "CUGEO_GEOMETRY_CUDF_SRID_MISMATCH"
+undeclared_decode = "CUGEO_GEOMETRY_CUDF_DATA_CONTRACT"
+encoded_srid_decode = "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE"
+geometry_export = "CUGEO_GEOMETRY_CUDF_MIXED_SRID"
+geojson_frame = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+
+# The SQL oracle raises XX000 for a negative ST_DWithin radius. No decode takes a
+# radius.
+[sdk.CUGEO_GEOMETRY_CUDA_NEGATIVE_RADIUS]
+spatial = "CUGEO_GEOMETRY_CUDF_NEGATIVE_RADIUS"
+decode = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+undeclared_decode = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+encoded_srid_decode = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+geometry_export = "CUGEO_GEOMETRY_CUDF_NEGATIVE_RADIUS"
+geojson_frame = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+
+# The SQL oracle raises XX000 for a non-finite ST_Buffer distance on a row that is
+# neither NULL nor EMPTY. No decode takes a distance.
+[sdk.CUGEO_GEOMETRY_CUDA_NON_FINITE_DISTANCE]
+spatial = "CUGEO_GEOMETRY_CUDF_NON_FINITE_DISTANCE"
+decode = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+undeclared_decode = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+encoded_srid_decode = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+geometry_export = "CUGEO_GEOMETRY_CUDF_NON_FINITE_DISTANCE"
+geojson_frame = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+
+[sdk.CUGEO_GEOMETRY_CUDA_DISTANCE_EVALUATION_FAILED]
+spatial = "CUGEO_GEOMETRY_CUDF_DISTANCE_EVALUATION_FAILED"
+decode = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+undeclared_decode = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+encoded_srid_decode = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+geometry_export = "CUGEO_GEOMETRY_CUDF_DISTANCE_EVALUATION_FAILED"
+geojson_frame = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+
+# A geometry engine's failure on a demanded row, where the SQL oracle raises XX000.
+# No decode runs a geometry engine.
+[sdk.CUGEO_GEOMETRY_CUDA_GEOMETRY_EVALUATION_FAILED]
+spatial = "CUGEO_GEOMETRY_CUDF_GEOMETRY_EVALUATION_FAILED"
+decode = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+undeclared_decode = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+encoded_srid_decode = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+geometry_export = "CUGEO_GEOMETRY_CUDF_GEOMETRY_EVALUATION_FAILED"
+geojson_frame = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+
+[sdk_unknown]
+spatial = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+decode = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+undeclared_decode = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+encoded_srid_decode = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+geometry_export = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+geojson_frame = "CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE"
+
+[status.CUGEO_GEOMETRY_CUDF_SUCCESS]
+
+# ABI misuse by the caller.
+[status.CUGEO_GEOMETRY_CUDF_INVALID_ARGUMENT]
+[status.CUGEO_GEOMETRY_CUDF_RESERVED_NONZERO]
+
+# A configured extent or capacity refusal.
+[status.CUGEO_GEOMETRY_CUDF_LIMIT_EXCEEDED]
+refusal = "resource_limit"
+sqlstate = "53000"
+exhausts = "device"
+
+[status.CUGEO_GEOMETRY_CUDF_INVALID_IDENTITY]
+[status.CUGEO_GEOMETRY_CUDF_DUPLICATE_FIELD]
+[status.CUGEO_GEOMETRY_CUDF_TYPE_MISMATCH]
+[status.CUGEO_GEOMETRY_CUDF_NULLABILITY_MISMATCH]
+[status.CUGEO_GEOMETRY_CUDF_LENGTH_MISMATCH]
+[status.CUGEO_GEOMETRY_CUDF_INVALID_VALIDITY]
+[status.CUGEO_GEOMETRY_CUDF_RESIDENCY_MISMATCH]
+[status.CUGEO_GEOMETRY_CUDF_CONTEXT_MISMATCH]
+[status.CUGEO_GEOMETRY_CUDF_DEVICE_MISMATCH]
+[status.CUGEO_GEOMETRY_CUDF_PRODUCER_MISMATCH]
+[status.CUGEO_GEOMETRY_CUDF_STALE_DATA]
+[status.CUGEO_GEOMETRY_CUDF_CONTRACT_MISMATCH]
+
+# Device memory, or host memory outside host staging (the backend's own
+# containers).
+[status.CUGEO_GEOMETRY_CUDF_ALLOCATION_FAILED]
+refusal = "resource_limit"
+sqlstate = "53200"
+exhausts = "device"
+
+[status.CUGEO_GEOMETRY_CUDF_INTERNAL_FAILURE]
+sqlstate = "XX000"
+
+# The image cannot execute the program or the operation: another backend's
+# digest, an SDK implementation this build lacks, or an SDK operation on
+# inputs it does not execute. The SDK reports CUGEO_GEOMETRY_CUDA_UNSUPPORTED alike when a
+# value bound decided it (CUGEO_GEOMETRY_CUDF_VALUE_LIMIT_EXCEEDED's meaning) and when a
+# missing implementation did, so its status cannot say which; both statuses
+# are missing_capability with SQLSTATE 0A000.
+[status.CUGEO_GEOMETRY_CUDF_BACKEND_MISMATCH]
+refusal = "missing_capability"
+sqlstate = "0A000"
+
+[status.CUGEO_GEOMETRY_CUDF_PROGRAM_MISMATCH]
+[status.CUGEO_GEOMETRY_CUDF_QUALIFICATION_MISMATCH]
+[status.CUGEO_GEOMETRY_CUDF_NOT_OPERATIONAL]
+
+[status.CUGEO_GEOMETRY_CUDF_IO_ERROR]
+sqlstate = "58030"
+
+[status.CUGEO_GEOMETRY_CUDF_CARDINALITY_VIOLATION]
+sqlstate = "21000"
+
+# Refused by admission or by the data's layout; another route may answer.
+[status.CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE]
+refusal = "missing_capability"
+sqlstate = "0A000"
+
+# Observed data contradicts a declaration PostgreSQL never checks.
+[status.CUGEO_GEOMETRY_CUDF_DATA_CONTRACT]
+
+[status.CUGEO_GEOMETRY_CUDF_NUMERIC_VALUE_OUT_OF_RANGE]
+sqlstate = "22003"
+row_error = true
+
+# PostgreSQL answers, but the values pass an implementation bound.
+[status.CUGEO_GEOMETRY_CUDF_VALUE_LIMIT_EXCEEDED]
+refusal = "missing_capability"
+sqlstate = "0A000"
+
+# The SQL oracle's "Geometry SRID (x) does not match column SRID (y)".
+[status.CUGEO_GEOMETRY_CUDF_SRID_MISMATCH]
+sqlstate = "22023"
+row_error = true
+
+# The SQL oracle's "Operation on mixed SRID geometries".
+[status.CUGEO_GEOMETRY_CUDF_MIXED_SRID]
+sqlstate = "XX000"
+row_error = true
+
+# Host memory: no pinned or pageable host memory served a host allocation
+# (libcudf's pinned staging after its pageable fallback, a context's host
+# allocator, the cugeo-geometry-cuda child's CUGEO_GEOMETRY_CUDA_HOST_ALLOCATION_FAILED).
+[status.CUGEO_GEOMETRY_CUDF_HOST_ALLOCATION_FAILED]
+refusal = "resource_limit"
+sqlstate = "53200"
+exhausts = "host"
+
+# The SQL oracle's "Tolerance cannot be less than zero".
+[status.CUGEO_GEOMETRY_CUDF_NEGATIVE_RADIUS]
+sqlstate = "XX000"
+row_error = true
+
+# The SQL oracle's "GEOSBuffer: IllegalArgumentException:
+# BufferOp::getResultGeometry distance must be a finite value".
+[status.CUGEO_GEOMETRY_CUDF_NON_FINITE_DISTANCE]
+sqlstate = "XX000"
+row_error = true
+
+[status.CUGEO_GEOMETRY_CUDF_INVALID_NTILE_ARGUMENT]
+sqlstate = "22014"
+
+[status.CUGEO_GEOMETRY_CUDF_INVALID_PRECEDING_OR_FOLLOWING_SIZE]
+sqlstate = "22013"
+
+# An invalid ST_Buffer style option, raised on each evaluated row as the SQL oracle
+# does.
+[status.CUGEO_GEOMETRY_CUDF_INVALID_BUFFER_STYLE]
+sqlstate = "XX000"
+row_error = true
+
+[status.CUGEO_GEOMETRY_CUDF_DISTANCE_EVALUATION_FAILED]
+sqlstate = "XX000"
+row_error = true
+
+[status.CUGEO_GEOMETRY_CUDF_GEOMETRY_EVALUATION_FAILED]
+sqlstate = "XX000"
+row_error = true
+
+# An ST_MakeValid option string the SQL oracle rejects, raised on each evaluated
+# non-NULL row as the SQL oracle does.
+[status.CUGEO_GEOMETRY_CUDF_INVALID_MAKEVALID_PARAMETERS]
+sqlstate = "XX000"
+row_error = true
+
+# The SQL oracle's WKB parser errors ("WKB structure does not match expected
+# size!", "Invalid endian flag value encountered.", "Polygon must have
+# closed rings" and kin), raised on each evaluated row as the SQL oracle does.
+[status.CUGEO_GEOMETRY_CUDF_INVALID_WKB]
+sqlstate = "XX000"
+row_error = true
+
+[status.CUGEO_GEOMETRY_CUDF_DIVISION_BY_ZERO]
+sqlstate = "22012"
+row_error = true
+
+[status.CUGEO_GEOMETRY_CUDF_DATETIME_VALUE_OUT_OF_RANGE]
+sqlstate = "22008"
+row_error = true
+
+# PostGIS's ST_Transform SRID errors: "ST_Transform: 0 is an invalid target
+# SRID", "ST_Transform: Input geometry has unknown (0) SRID", "Cannot find
+# SRID (n) in spatial_ref_sys", "Invalid reserved SRID (n)" and "Unknown yzone
+# encountered!", raised on each evaluated non-NULL row, EMPTY included, as
+# PostGIS does.
+[status.CUGEO_GEOMETRY_CUDF_TRANSFORM_SRID]
+sqlstate = "XX000"
+row_error = true
+
+# PostGIS's "transform: Invalid coordinate (n)" and the other PROJ point
+# errors of ST_Transform, raised on each evaluated row as PostGIS does.
+[status.CUGEO_GEOMETRY_CUDF_TRANSFORM_COORDINATE]
+sqlstate = "XX000"
+row_error = true
+
+[status.CUGEO_GEOMETRY_CUDF_INVALID_GEOGRAPHY_CRS]
+sqlstate = "22023"
+row_error = true

@@ -1,0 +1,1 @@
+WITH c AS (SELECT a.id AS aid, b.id AS bid, a.k, ST_Intersection(ST_GeomFromWKB(a.g), ST_GeomFromWKB(b.g)) AS g FROM ra a JOIN rb b ON a.k = b.k) SELECT c.aid, c.bid, m.id, ST_Intersects(c.g, ST_GeomFromWKB(m.g)) AS hit FROM c JOIN masks m ON m.id = c.k % 5 + 1 WHERE ST_GeometryType(c.g) IN ('ST_Polygon', 'ST_MultiPolygon')

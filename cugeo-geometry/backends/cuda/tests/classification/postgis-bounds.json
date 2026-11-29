@@ -1,0 +1,27 @@
+{
+ "accepted_count": 1332,
+ "conversion": "lossless EWKB binary64 decode; expected values copied without geometry evaluation",
+ "corpus_sha256": "ff76627885abbe11962fba691df9156742eebcebebd9c8224dc7655d7f9b2379",
+ "fixture_sha256": "37f25346d282a3a05d27a67416f5fc6b9e3deeb336f542064d5b66adacc0a42f",
+ "generator": "not in the repository: tools/spatial_cuda_frozen_fixtures.py; removed with the live PostGIS reference",
+ "guard_count": 0,
+ "native_qualification": false,
+ "origin": "spatial-cuda-point-region-bounds.json",
+ "profile": "postgis:3.6.4:geometry:xy",
+ "reference": {
+  "build": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\" TOPOLOGY",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "schema_version": 1,
+ "sha256": {
+  "postgis-bounds.bin": "37f25346d282a3a05d27a67416f5fc6b9e3deeb336f542064d5b66adacc0a42f"
+ },
+ "source_sha256": "5145b5d73ea7aee722c936a02f78bf7f253376e85404585d5f660911920cf93a"
+}

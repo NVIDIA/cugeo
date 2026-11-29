@@ -1,0 +1,1 @@
+SELECT date '0001-01-01 BC' AS a, date '0001-12-31 BC' AS b, date '0001-01-01' - 1 AS c FROM v ORDER BY x LIMIT 1

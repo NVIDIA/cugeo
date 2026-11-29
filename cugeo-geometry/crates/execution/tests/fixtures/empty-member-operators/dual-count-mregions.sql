@@ -1,0 +1,1 @@
+SELECT COUNT(*) AS c FROM targets t JOIN mregions a ON ST_Within(ST_GeomFromWKB(t.geometry), ST_GeomFromWKB(a.geometry)) JOIN mregions b ON ST_Within(ST_GeomFromWKB(t.geometry), ST_GeomFromWKB(b.geometry)) WHERE a.id <> b.id

@@ -1,0 +1,1 @@
+SELECT a, (SELECT * FROM v WHERE x = 1) FROM t ORDER BY a

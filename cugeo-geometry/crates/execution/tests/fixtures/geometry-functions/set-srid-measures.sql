@@ -1,0 +1,1 @@
+SELECT id, ST_X(ST_SetSRID(ST_Centroid(ST_GeomFromWKB(geom)), 4326)) AS x, ST_Area(ST_SetSRID(ST_GeomFromWKB(geom), 4326)) AS a, ST_NPoints(ST_SetSRID(ST_GeomFromWKB(geom), 4326)) AS n, ST_IsEmpty(ST_SetSRID(ST_GeomFromWKB(geom), 3857)) AS e, GeometryType(ST_SetSRID(ST_GeomFromWKB(geom), 4326)) AS t FROM flat ORDER BY id

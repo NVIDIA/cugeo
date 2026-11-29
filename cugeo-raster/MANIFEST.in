@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+include Cargo.toml
+include Cargo.lock
+include VERSION
+include NOTICE
+include THIRD_PARTY_NOTICES.md
+include build.rs
+include CMakeLists.txt
+recursive-include cmake *.cmake.in
+include config/production-build.txt
+recursive-include build_support *.rs *.py
+include benchmarks/benchmark_layout_cuda.rs
+recursive-include src *.rs
+recursive-include extensions *.rs *.cu *.cuh *.py Cargo.toml.in LICENSE NOTICE ERFA-LICENSE README.md
+include src/tiff/writer_session/file_faults.c
+recursive-include kernels *.c *.h *.cu *.cuh *.cpp *.hpp
+recursive-include include *.h *.hpp *.cuh
+include examples/jpeg2000_chip_batches.py
+include examples/geotiff_chip_batches.py
+include examples/geolocation_array.py
+recursive-include examples/product *.py *.json
+include docs/product-demos.md
+include docs/tiff-gds.md
+include tools/qualify-tiff-gds.py
+include tools/build-sentinel2-physical.py
+recursive-include examples/extension *.rs *.c *.cpp *.h *.hpp *.py Cargo.toml.in Cargo.lock README.md

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "profile_id": 1,
+  "profile": "postgis:3.6.4:geometry:xy",
+  "profile_version": 1,
+  "status": "implemented-unqualified",
+  "oracle_pins": {
+    "PostgreSQL": "18.6",
+    "PostGIS": "3.6.4",
+    "GEOS": "3.14.1"
+  },
+  "coordinate_storage": "four binary64 slots per vertex; XY used by predicate; unused Z/M slots preserved",
+  "crs": "strict NULL/missing operand before CRS; Covers typed-empty before CRS; other operations CRS before typed-empty; nonempty mismatch errors even for impossible direction; no transformation; complete declared prepared domain preflight before pruning",
+  "validity": "caller-provided assurance tag MISSING, VALID or INVALID; VALID is version-bound; no operation requires VALID and invalid polygons answer by validity.md; finite/layout validation is separately performed",
+  "nulls": "paired Boolean validity independent of value; UINT64_MAX missing sentinel on either indexed input; grouped keys preserve validity; NOT EXISTS includes left rows without TRUE partners including NULL",
+  "empties": "matching-CRS typed empties false for all five predicates; Covers returns false for typed empty before mixed-CRS error, CoveredBy does not",
+  "paired_order": "explicit target-per-point, equal-length aligned, dual indexed maps, point singleton broadcast or region singleton broadcast; output pair-domain order and duplicate occurrences preserved",
+  "grouped_order": "unspecified; omit zero-count groups; checked Int64 counts",
+  "floating_point_source_overrides": {"src/device/point_pair_metric.cu": "--fmad=true"},
+  "floating_point_flags": [
+    "--fmad=false",
+    "--ftz=false",
+    "--prec-div=true",
+    "--prec-sqrt=true"
+  ],
+  "arithmetic": "shared original-order resumable Outside/Boundary/Interior; exact sign of the directed orientation determinant for every finite input; first terminal multipart result preserved; operation-specific rounded envelope overlap/contains guards",
+  "operations": [
+    "Intersects",
+    "Contains",
+    "Within",
+    "Covers",
+    "CoveredBy",
+    "DWithin"
+  ],
+  "operand_orders": [
+    "PointRegion",
+    "RegionPoint",
+    "PointPoint (DWithin only)"
+  ],
+  "selection_order": "sorted unique original SQL-left row IDs; explicit left-domain offset/count; EXISTS or NOT_EXISTS complement over that domain",
+  "pair_cursor_order": "unspecified pair order, original left/right row-ID bag preserving duplicate input occurrences; complete result only after explicit DONE",
+  "semantic_contracts": [
+    "point-region-semantics.md",
+    "query-fragments.md",
+    "proximity-semantics.md",
+    "validity.md"
+  ],
+  "dwithin": "strict NULL geometry/radius before negative radius before CRS before typed-empty false; distance-specific directed binary64 membership/metric with FLT_MAX accumulator sentinel; scalar or host per-occurrence radii; prepared scalar counts only; no mathematical norm replacement or geometric pruning"
+}

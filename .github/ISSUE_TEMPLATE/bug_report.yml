@@ -1,0 +1,74 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+name: Bug report
+description: Something in cuGeo is broken or gives the wrong result.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a problem. Only the library and what happened are required; anything else you can
+        add helps us reproduce it sooner. Please report security vulnerabilities privately, as described in
+        [SECURITY.md](../blob/main/SECURITY.md), not in a public issue.
+  - type: dropdown
+    id: library
+    attributes:
+      label: Library
+      options:
+        - cugeo-geometry
+        - cugeo-proj
+        - cugeo-raster
+        - Not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: interface
+    attributes:
+      label: Interface
+      options:
+        - Python
+        - SQL or command line
+        - C or C++
+        - Rust
+        - Other
+    validations:
+      required: false
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what you got instead. Include any error output.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: >-
+        The smallest code, query or command that shows the problem. If it depends on data, describe the data or
+        attach a small sample; please don't attach anything confidential.
+    validations:
+      required: false
+  - type: input
+    id: commit
+    attributes:
+      label: Commit
+      description: The cuGeo commit you built from, from `git rev-parse HEAD` in your checkout.
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: Hardware and environment
+      description: GPU, driver and CUDA versions, operating system and architecture. The output of `nvidia-smi` helps.
+      placeholder: "RTX A4000, driver 580.xx, CUDA 13.0, Ubuntu 24.04 x86_64"
+    validations:
+      required: false
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else
+      description: Logs, screenshots, or how the result compares with PostGIS, GDAL, PROJ or another tool.
+    validations:
+      required: false

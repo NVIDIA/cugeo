@@ -1,0 +1,482 @@
+[
+  {
+    "name": "polygon_inside_singleton",
+    "sql": "SELECT ST_Contains(p,g) AS contains, ST_Within(g,p) AS within, ST_Covers(p,g) AS covers, ST_CoveredBy(g,p) AS covered_by, ST_Touches(p,g) AS touches, ST_Intersects(p,g) AS intersects FROM (SELECT ST_GeomFromText('POLYGON((0 0,10 0,10 10,0 10,0 0))') AS p, ST_MakeLine(ST_GeomFromWKB(a),ST_GeomFromText('POINT(3 4)')) AS g FROM pairs WHERE id=7) q",
+    "columns": [
+      "contains",
+      "within",
+      "covers",
+      "covered_by",
+      "touches",
+      "intersects"
+    ],
+    "rows": [
+      [
+        "t",
+        "t",
+        "t",
+        "t",
+        "f",
+        "t"
+      ]
+    ],
+    "sqlstate": "00000",
+    "message": null
+  },
+  {
+    "name": "polygon_inside_singleton_split_edge",
+    "sql": "SELECT ST_Contains(p,g) AS contains, ST_Within(g,p) AS within, ST_Covers(p,g) AS covers, ST_CoveredBy(g,p) AS covered_by, ST_Touches(p,g) AS touches, ST_Intersects(p,g) AS intersects FROM (SELECT ST_GeomFromText('POLYGON((0 0,10 0,10 5,10 10,0 10,0 0))') AS p, ST_MakeLine(ST_GeomFromWKB(a),ST_GeomFromText('POINT(3 4)')) AS g FROM pairs WHERE id=7) q",
+    "columns": [
+      "contains",
+      "within",
+      "covers",
+      "covered_by",
+      "touches",
+      "intersects"
+    ],
+    "rows": [
+      [
+        "t",
+        "t",
+        "t",
+        "t",
+        "f",
+        "t"
+      ]
+    ],
+    "sqlstate": "00000",
+    "message": null
+  },
+  {
+    "name": "polygon_inside_repeated",
+    "sql": "SELECT ST_Contains(p,g) AS contains, ST_Within(g,p) AS within, ST_Covers(p,g) AS covers, ST_CoveredBy(g,p) AS covered_by, ST_Touches(p,g) AS touches, ST_Intersects(p,g) AS intersects FROM (SELECT ST_GeomFromText('POLYGON((0 0,10 0,10 10,0 10,0 0))') AS p, ST_MakeLine((CASE WHEN id=7 THEN ST_GeomFromText('POINT(3 4)') ELSE ST_GeomFromWKB(a) END),ST_GeomFromText('POINT(3 4)')) AS g FROM pairs WHERE id=7) q",
+    "columns": [
+      "contains",
+      "within",
+      "covers",
+      "covered_by",
+      "touches",
+      "intersects"
+    ],
+    "rows": [
+      [
+        "t",
+        "t",
+        "t",
+        "t",
+        "f",
+        "t"
+      ]
+    ],
+    "sqlstate": "00000",
+    "message": null
+  },
+  {
+    "name": "polygon_inside_repeated_split_edge",
+    "sql": "SELECT ST_Contains(p,g) AS contains, ST_Within(g,p) AS within, ST_Covers(p,g) AS covers, ST_CoveredBy(g,p) AS covered_by, ST_Touches(p,g) AS touches, ST_Intersects(p,g) AS intersects FROM (SELECT ST_GeomFromText('POLYGON((0 0,10 0,10 5,10 10,0 10,0 0))') AS p, ST_MakeLine((CASE WHEN id=7 THEN ST_GeomFromText('POINT(3 4)') ELSE ST_GeomFromWKB(a) END),ST_GeomFromText('POINT(3 4)')) AS g FROM pairs WHERE id=7) q",
+    "columns": [
+      "contains",
+      "within",
+      "covers",
+      "covered_by",
+      "touches",
+      "intersects"
+    ],
+    "rows": [
+      [
+        "t",
+        "t",
+        "t",
+        "t",
+        "f",
+        "t"
+      ]
+    ],
+    "sqlstate": "00000",
+    "message": null
+  },
+  {
+    "name": "polygon_edge_singleton",
+    "sql": "SELECT ST_Contains(p,g) AS contains, ST_Within(g,p) AS within, ST_Covers(p,g) AS covers, ST_CoveredBy(g,p) AS covered_by, ST_Touches(p,g) AS touches, ST_Intersects(p,g) AS intersects FROM (SELECT ST_GeomFromText('POLYGON((0 0,10 0,10 10,0 10,0 0))') AS p, ST_MakeLine(ST_GeomFromWKB(a),ST_GeomFromText('POINT(0 4)')) AS g FROM pairs WHERE id=7) q",
+    "columns": [
+      "contains",
+      "within",
+      "covers",
+      "covered_by",
+      "touches",
+      "intersects"
+    ],
+    "rows": [
+      [
+        "f",
+        "f",
+        "t",
+        "t",
+        "t",
+        "t"
+      ]
+    ],
+    "sqlstate": "00000",
+    "message": null
+  },
+  {
+    "name": "polygon_edge_singleton_split_edge",
+    "sql": "SELECT ST_Contains(p,g) AS contains, ST_Within(g,p) AS within, ST_Covers(p,g) AS covers, ST_CoveredBy(g,p) AS covered_by, ST_Touches(p,g) AS touches, ST_Intersects(p,g) AS intersects FROM (SELECT ST_GeomFromText('POLYGON((0 0,10 0,10 5,10 10,0 10,0 0))') AS p, ST_MakeLine(ST_GeomFromWKB(a),ST_GeomFromText('POINT(0 4)')) AS g FROM pairs WHERE id=7) q",
+    "columns": [
+      "contains",
+      "within",
+      "covers",
+      "covered_by",
+      "touches",
+      "intersects"
+    ],
+    "rows": [
+      [
+        "f",
+        "f",
+        "t",
+        "t",
+        "t",
+        "t"
+      ]
+    ],
+    "sqlstate": "00000",
+    "message": null
+  },
+  {
+    "name": "polygon_edge_repeated",
+    "sql": "SELECT ST_Contains(p,g) AS contains, ST_Within(g,p) AS within, ST_Covers(p,g) AS covers, ST_CoveredBy(g,p) AS covered_by, ST_Touches(p,g) AS touches, ST_Intersects(p,g) AS intersects FROM (SELECT ST_GeomFromText('POLYGON((0 0,10 0,10 10,0 10,0 0))') AS p, ST_MakeLine((CASE WHEN id=7 THEN ST_GeomFromText('POINT(0 4)') ELSE ST_GeomFromWKB(a) END),ST_GeomFromText('POINT(0 4)')) AS g FROM pairs WHERE id=7) q",
+    "columns": [
+      "contains",
+      "within",
+      "covers",
+      "covered_by",
+      "touches",
+      "intersects"
+    ],
+    "rows": [
+      [
+        "f",
+        "f",
+        "t",
+        "t",
+        "t",
+        "t"
+      ]
+    ],
+    "sqlstate": "00000",
+    "message": null
+  },
+  {
+    "name": "polygon_edge_repeated_split_edge",
+    "sql": "SELECT ST_Contains(p,g) AS contains, ST_Within(g,p) AS within, ST_Covers(p,g) AS covers, ST_CoveredBy(g,p) AS covered_by, ST_Touches(p,g) AS touches, ST_Intersects(p,g) AS intersects FROM (SELECT ST_GeomFromText('POLYGON((0 0,10 0,10 5,10 10,0 10,0 0))') AS p, ST_MakeLine((CASE WHEN id=7 THEN ST_GeomFromText('POINT(0 4)') ELSE ST_GeomFromWKB(a) END),ST_GeomFromText('POINT(0 4)')) AS g FROM pairs WHERE id=7) q",
+    "columns": [
+      "contains",
+      "within",
+      "covers",
+      "covered_by",
+      "touches",
+      "intersects"
+    ],
+    "rows": [
+      [
+        "f",
+        "f",
+        "t",
+        "t",
+        "t",
+        "t"
+      ]
+    ],
+    "sqlstate": "00000",
+    "message": null
+  },
+  {
+    "name": "polygon_outside_singleton",
+    "sql": "SELECT ST_Contains(p,g) AS contains, ST_Within(g,p) AS within, ST_Covers(p,g) AS covers, ST_CoveredBy(g,p) AS covered_by, ST_Touches(p,g) AS touches, ST_Intersects(p,g) AS intersects FROM (SELECT ST_GeomFromText('POLYGON((0 0,10 0,10 10,0 10,0 0))') AS p, ST_MakeLine(ST_GeomFromWKB(a),ST_GeomFromText('POINT(11 4)')) AS g FROM pairs WHERE id=7) q",
+    "columns": [
+      "contains",
+      "within",
+      "covers",
+      "covered_by",
+      "touches",
+      "intersects"
+    ],
+    "rows": [
+      [
+        "f",
+        "f",
+        "f",
+        "f",
+        "f",
+        "f"
+      ]
+    ],
+    "sqlstate": "00000",
+    "message": null
+  },
+  {
+    "name": "polygon_outside_singleton_split_edge",
+    "sql": "SELECT ST_Contains(p,g) AS contains, ST_Within(g,p) AS within, ST_Covers(p,g) AS covers, ST_CoveredBy(g,p) AS covered_by, ST_Touches(p,g) AS touches, ST_Intersects(p,g) AS intersects FROM (SELECT ST_GeomFromText('POLYGON((0 0,10 0,10 5,10 10,0 10,0 0))') AS p, ST_MakeLine(ST_GeomFromWKB(a),ST_GeomFromText('POINT(11 4)')) AS g FROM pairs WHERE id=7) q",
+    "columns": [
+      "contains",
+      "within",
+      "covers",
+      "covered_by",
+      "touches",
+      "intersects"
+    ],
+    "rows": [
+      [
+        "f",
+        "f",
+        "f",
+        "f",
+        "f",
+        "f"
+      ]
+    ],
+    "sqlstate": "00000",
+    "message": null
+  },
+  {
+    "name": "polygon_outside_repeated",
+    "sql": "SELECT ST_Contains(p,g) AS contains, ST_Within(g,p) AS within, ST_Covers(p,g) AS covers, ST_CoveredBy(g,p) AS covered_by, ST_Touches(p,g) AS touches, ST_Intersects(p,g) AS intersects FROM (SELECT ST_GeomFromText('POLYGON((0 0,10 0,10 10,0 10,0 0))') AS p, ST_MakeLine((CASE WHEN id=7 THEN ST_GeomFromText('POINT(11 4)') ELSE ST_GeomFromWKB(a) END),ST_GeomFromText('POINT(11 4)')) AS g FROM pairs WHERE id=7) q",
+    "columns": [
+      "contains",
+      "within",
+      "covers",
+      "covered_by",
+      "touches",
+      "intersects"
+    ],
+    "rows": [
+      [
+        "f",
+        "f",
+        "f",
+        "f",
+        "f",
+        "f"
+      ]
+    ],
+    "sqlstate": "00000",
+    "message": null
+  },
+  {
+    "name": "polygon_outside_repeated_split_edge",
+    "sql": "SELECT ST_Contains(p,g) AS contains, ST_Within(g,p) AS within, ST_Covers(p,g) AS covers, ST_CoveredBy(g,p) AS covered_by, ST_Touches(p,g) AS touches, ST_Intersects(p,g) AS intersects FROM (SELECT ST_GeomFromText('POLYGON((0 0,10 0,10 5,10 10,0 10,0 0))') AS p, ST_MakeLine((CASE WHEN id=7 THEN ST_GeomFromText('POINT(11 4)') ELSE ST_GeomFromWKB(a) END),ST_GeomFromText('POINT(11 4)')) AS g FROM pairs WHERE id=7) q",
+    "columns": [
+      "contains",
+      "within",
+      "covers",
+      "covered_by",
+      "touches",
+      "intersects"
+    ],
+    "rows": [
+      [
+        "f",
+        "f",
+        "f",
+        "f",
+        "f",
+        "f"
+      ]
+    ],
+    "sqlstate": "00000",
+    "message": null
+  },
+  {
+    "name": "polygon_hole_singleton",
+    "sql": "SELECT ST_Contains(p,g) AS contains, ST_Within(g,p) AS within, ST_Covers(p,g) AS covers, ST_CoveredBy(g,p) AS covered_by, ST_Touches(p,g) AS touches, ST_Intersects(p,g) AS intersects FROM (SELECT ST_GeomFromText('POLYGON((0 0,10 0,10 10,0 10,0 0),(2 2,2 6,6 6,6 2,2 2))') AS p, ST_MakeLine(ST_GeomFromWKB(a),ST_GeomFromText('POINT(3 4)')) AS g FROM pairs WHERE id=7) q",
+    "columns": [
+      "contains",
+      "within",
+      "covers",
+      "covered_by",
+      "touches",
+      "intersects"
+    ],
+    "rows": [
+      [
+        "f",
+        "f",
+        "f",
+        "f",
+        "f",
+        "f"
+      ]
+    ],
+    "sqlstate": "00000",
+    "message": null
+  },
+  {
+    "name": "polygon_hole_singleton_split_edge",
+    "sql": "SELECT ST_Contains(p,g) AS contains, ST_Within(g,p) AS within, ST_Covers(p,g) AS covers, ST_CoveredBy(g,p) AS covered_by, ST_Touches(p,g) AS touches, ST_Intersects(p,g) AS intersects FROM (SELECT ST_GeomFromText('POLYGON((0 0,10 0,10 5,10 10,0 10,0 0),(2 2,2 6,6 6,6 2,2 2))') AS p, ST_MakeLine(ST_GeomFromWKB(a),ST_GeomFromText('POINT(3 4)')) AS g FROM pairs WHERE id=7) q",
+    "columns": [
+      "contains",
+      "within",
+      "covers",
+      "covered_by",
+      "touches",
+      "intersects"
+    ],
+    "rows": [
+      [
+        "f",
+        "f",
+        "f",
+        "f",
+        "f",
+        "f"
+      ]
+    ],
+    "sqlstate": "00000",
+    "message": null
+  },
+  {
+    "name": "polygon_hole_repeated",
+    "sql": "SELECT ST_Contains(p,g) AS contains, ST_Within(g,p) AS within, ST_Covers(p,g) AS covers, ST_CoveredBy(g,p) AS covered_by, ST_Touches(p,g) AS touches, ST_Intersects(p,g) AS intersects FROM (SELECT ST_GeomFromText('POLYGON((0 0,10 0,10 10,0 10,0 0),(2 2,2 6,6 6,6 2,2 2))') AS p, ST_MakeLine((CASE WHEN id=7 THEN ST_GeomFromText('POINT(3 4)') ELSE ST_GeomFromWKB(a) END),ST_GeomFromText('POINT(3 4)')) AS g FROM pairs WHERE id=7) q",
+    "columns": [
+      "contains",
+      "within",
+      "covers",
+      "covered_by",
+      "touches",
+      "intersects"
+    ],
+    "rows": [
+      [
+        "f",
+        "f",
+        "f",
+        "f",
+        "f",
+        "f"
+      ]
+    ],
+    "sqlstate": "00000",
+    "message": null
+  },
+  {
+    "name": "polygon_hole_repeated_split_edge",
+    "sql": "SELECT ST_Contains(p,g) AS contains, ST_Within(g,p) AS within, ST_Covers(p,g) AS covers, ST_CoveredBy(g,p) AS covered_by, ST_Touches(p,g) AS touches, ST_Intersects(p,g) AS intersects FROM (SELECT ST_GeomFromText('POLYGON((0 0,10 0,10 5,10 10,0 10,0 0),(2 2,2 6,6 6,6 2,2 2))') AS p, ST_MakeLine((CASE WHEN id=7 THEN ST_GeomFromText('POINT(3 4)') ELSE ST_GeomFromWKB(a) END),ST_GeomFromText('POINT(3 4)')) AS g FROM pairs WHERE id=7) q",
+    "columns": [
+      "contains",
+      "within",
+      "covers",
+      "covered_by",
+      "touches",
+      "intersects"
+    ],
+    "rows": [
+      [
+        "f",
+        "f",
+        "f",
+        "f",
+        "f",
+        "f"
+      ]
+    ],
+    "sqlstate": "00000",
+    "message": null
+  },
+  {
+    "name": "polygon_hole_edge_singleton",
+    "sql": "SELECT ST_Contains(p,g) AS contains, ST_Within(g,p) AS within, ST_Covers(p,g) AS covers, ST_CoveredBy(g,p) AS covered_by, ST_Touches(p,g) AS touches, ST_Intersects(p,g) AS intersects FROM (SELECT ST_GeomFromText('POLYGON((0 0,10 0,10 10,0 10,0 0),(2 2,2 6,6 6,6 2,2 2))') AS p, ST_MakeLine(ST_GeomFromWKB(a),ST_GeomFromText('POINT(2 4)')) AS g FROM pairs WHERE id=7) q",
+    "columns": [
+      "contains",
+      "within",
+      "covers",
+      "covered_by",
+      "touches",
+      "intersects"
+    ],
+    "rows": [
+      [
+        "f",
+        "f",
+        "t",
+        "t",
+        "t",
+        "t"
+      ]
+    ],
+    "sqlstate": "00000",
+    "message": null
+  },
+  {
+    "name": "polygon_hole_edge_singleton_split_edge",
+    "sql": "SELECT ST_Contains(p,g) AS contains, ST_Within(g,p) AS within, ST_Covers(p,g) AS covers, ST_CoveredBy(g,p) AS covered_by, ST_Touches(p,g) AS touches, ST_Intersects(p,g) AS intersects FROM (SELECT ST_GeomFromText('POLYGON((0 0,10 0,10 5,10 10,0 10,0 0),(2 2,2 6,6 6,6 2,2 2))') AS p, ST_MakeLine(ST_GeomFromWKB(a),ST_GeomFromText('POINT(2 4)')) AS g FROM pairs WHERE id=7) q",
+    "columns": [
+      "contains",
+      "within",
+      "covers",
+      "covered_by",
+      "touches",
+      "intersects"
+    ],
+    "rows": [
+      [
+        "f",
+        "f",
+        "t",
+        "t",
+        "t",
+        "t"
+      ]
+    ],
+    "sqlstate": "00000",
+    "message": null
+  },
+  {
+    "name": "polygon_hole_edge_repeated",
+    "sql": "SELECT ST_Contains(p,g) AS contains, ST_Within(g,p) AS within, ST_Covers(p,g) AS covers, ST_CoveredBy(g,p) AS covered_by, ST_Touches(p,g) AS touches, ST_Intersects(p,g) AS intersects FROM (SELECT ST_GeomFromText('POLYGON((0 0,10 0,10 10,0 10,0 0),(2 2,2 6,6 6,6 2,2 2))') AS p, ST_MakeLine((CASE WHEN id=7 THEN ST_GeomFromText('POINT(2 4)') ELSE ST_GeomFromWKB(a) END),ST_GeomFromText('POINT(2 4)')) AS g FROM pairs WHERE id=7) q",
+    "columns": [
+      "contains",
+      "within",
+      "covers",
+      "covered_by",
+      "touches",
+      "intersects"
+    ],
+    "rows": [
+      [
+        "f",
+        "f",
+        "t",
+        "t",
+        "t",
+        "t"
+      ]
+    ],
+    "sqlstate": "00000",
+    "message": null
+  },
+  {
+    "name": "polygon_hole_edge_repeated_split_edge",
+    "sql": "SELECT ST_Contains(p,g) AS contains, ST_Within(g,p) AS within, ST_Covers(p,g) AS covers, ST_CoveredBy(g,p) AS covered_by, ST_Touches(p,g) AS touches, ST_Intersects(p,g) AS intersects FROM (SELECT ST_GeomFromText('POLYGON((0 0,10 0,10 5,10 10,0 10,0 0),(2 2,2 6,6 6,6 2,2 2))') AS p, ST_MakeLine((CASE WHEN id=7 THEN ST_GeomFromText('POINT(2 4)') ELSE ST_GeomFromWKB(a) END),ST_GeomFromText('POINT(2 4)')) AS g FROM pairs WHERE id=7) q",
+    "columns": [
+      "contains",
+      "within",
+      "covers",
+      "covered_by",
+      "touches",
+      "intersects"
+    ],
+    "rows": [
+      [
+        "f",
+        "f",
+        "t",
+        "t",
+        "t",
+        "t"
+      ]
+    ],
+    "sqlstate": "00000",
+    "message": null
+  }
+]

@@ -1,0 +1,1 @@
+SELECT a.k % 3 AS m, count(*) AS c, sum(ST_Area(ST_GeomFromWKB(a.g))) AS s, max(ST_NPoints(ST_Difference(ST_GeomFromWKB(a.g), ST_GeomFromText('POLYGON((1 1, 9 1, 9 2.5, 1 2.5, 1 1))')))) AS n FROM ra a GROUP BY 1

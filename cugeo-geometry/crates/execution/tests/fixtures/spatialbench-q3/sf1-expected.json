@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "query_source": "sedona-spatialbench/spatialbench-queries/print_queries.py",
+  "query_source_revision": "68fbe5d648f58b7f1ef3895cbb7a15e87d3097e4",
+  "query_source_sha256": "2017ca7e9ca6ad234cfe393782495a015ade8f1ccb5ad34c493bfefb1b9bfc63",
+  "sql_sha256": "e80b59fdfa2612c4e1e50f3bc9de54a53270a6a029f0e17611ba25e9906da2ee",
+  "source": "sedona-spatialbench/benchmark/answers/sf1/q3.csv",
+  "source_parquet": "sedona-spatialbench/benchmark/answers/sf1/q3.parquet",
+  "source_revision": "02572d236839e91a02625ea7c0b0e607452c3556",
+  "source_csv_sha256": "6f467fb5ba555cd08c615a472cd02d3afe5e93a1db6c94c99ef64544fb42be45",
+  "source_parquet_sha256": "ce13448de504b6a6c4787c3fc4e0ece7edcb8d9f28f65eff8f9732b2ae74ac01",
+  "rows_artifact": "sf1-expected.tsv",
+  "canonical_tsv_sha256": "0ae91783123c33bddd05c160d9aa96de346fb1570c773bac4ce270d077e88b7f",
+  "canonical_tsv_format": "UTF-8, LF, header included; decoded CSV fields joined by tabs in source order",
+  "normalization": {
+    "timestamps": "timestamp[us] in Parquet; midnight values rendered as YYYY-MM-DD in CSV",
+    "durations": "SQL avg_duration intervals converted to float64 total seconds and renamed avg_duration_seconds",
+    "decimals": "SQL avg_distance and avg_fare decimals converted to float64"
+  },
+  "row_count": 22,
+  "columns": [
+    { "name": "pickup_month", "type": "timestamp[us]", "nullable": true, "null_count": 0 },
+    { "name": "total_trips", "type": "int64", "nullable": true, "null_count": 0 },
+    { "name": "avg_distance", "type": "float64", "nullable": true, "null_count": 0 },
+    { "name": "avg_duration_seconds", "type": "float64", "nullable": true, "null_count": 0 },
+    { "name": "avg_fare", "type": "float64", "nullable": true, "null_count": 0 }
+  ],
+  "first_row": ["1992-04-01T00:00:00.000000", 2, 0.00002, 5027.0, 0.000075],
+  "last_row": ["1998-11-01T00:00:00.000000", 1, 0.00002, 4959.0, 0.00006]
+}

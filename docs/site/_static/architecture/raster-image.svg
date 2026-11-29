@@ -1,0 +1,22 @@
+<!--
+SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+SPDX-License-Identifier: Apache-2.0
+-->
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 280">
+<title>Six by four raster with a selected three by two window</title>
+<desc>Rows zero and one contain 10,10,20,20,30,30. Row two contains 10,20,20,30,30,40. Row three contains 20,20,30,30,40,40. The selection is columns two through four, rows one and two.</desc>
+<g stroke="white" stroke-width="2">
+<path d="M40 35H140V135H90V185H40Z" fill="rgb(206,220,181)"/>
+<path d="M140 35H240V135H190V185H140V235H40V185H90V135H140Z" fill="rgb(124,167,106)"/>
+<path d="M240 35H340V135H290V185H240V235H140V185H190V135H240Z" fill="rgb(86,138,160)"/>
+<path d="M290 135H340V235H240V185H290Z" fill="rgb(33,76,99)"/>
+<path d="M40 85H340M40 135H340M40 185H340M90 35V235M140 35V235M190 35V235M240 35V235M290 35V235" fill="none"/>
+</g>
+<rect x="140" y="85" width="150" height="100" fill="none" stroke="rgb(141,73,20)" stroke-width="5" stroke-dasharray="9 5"/>
+<g font-family="system-ui, sans-serif" font-size="20" fill="rgb(22,42,52)" text-anchor="middle">
+<text x="65" y="25">0</text><text x="115" y="25">1</text><text x="165" y="25">2</text><text x="215" y="25">3</text><text x="265" y="25">4</text><text x="315" y="25">5</text>
+<text x="20" y="67">0</text><text x="20" y="117">1</text><text x="20" y="167">2</text><text x="20" y="217">3</text>
+<text x="190" y="266">Selected window: 3 × 2 pixels</text>
+</g>
+</svg>

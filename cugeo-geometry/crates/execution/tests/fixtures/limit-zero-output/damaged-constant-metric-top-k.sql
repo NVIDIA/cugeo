@@ -1,0 +1,1 @@
+SELECT p.p_id, ST_X(ST_GeomFromWKB(d.d_geom)) AS x FROM points p CROSS JOIN (SELECT m.d_geom FROM damaged m WHERE m.d_id = 2 LIMIT 1) d WHERE ST_DWithin(ST_GeomFromWKB(p.p_geom), ST_MakePoint(0, 0), 10.0) ORDER BY ST_Distance(ST_GeomFromWKB(p.p_geom), ST_MakePoint(0, 0)) LIMIT 1

@@ -1,0 +1,1 @@
+SELECT p.p_id, COALESCE(CASE WHEN p.p_id > 3 THEN ST_X(ST_GeomFromWKB(d.geometry)) END, -1) AS x FROM points p CROSS JOIN (SELECT m.geometry FROM damaged_shp m WHERE m.d_id = 2 LIMIT 1) d ORDER BY p.p_id LIMIT 3

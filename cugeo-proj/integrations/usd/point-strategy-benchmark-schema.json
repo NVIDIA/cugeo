@@ -1,0 +1,272 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cugeo-proj.invalid/schemas/usd/point-strategy-benchmark-v1.json",
+  "title": "cugeo-proj OpenUSD point export strategy benchmark JSONL record",
+  "oneOf": [
+    { "$ref": "#/$defs/identity" },
+    { "$ref": "#/$defs/sample" },
+    { "$ref": "#/$defs/summary" },
+    { "$ref": "#/$defs/unavailable" }
+  ],
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "fnv1a64": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{16}$"
+    },
+    "recordSchema": { "const": "cugeo.proj.usd.point-strategy-benchmark.v1" },
+    "modes": {
+      "const": [
+        "ordinary-preprojected",
+        "foreign-preprojected",
+        "pageable-end-to-end",
+        "pinned-end-to-end"
+      ]
+    },
+    "identityCore": {
+      "type": "object",
+      "required": [
+        "schema",
+        "kind",
+        "cugeo_proj_version",
+        "usd_exchange_version",
+        "openusd_pxr_version",
+        "benchmark_source_sha256",
+        "benchmark_schema_sha256",
+        "adapter_cuda_manifest_sha256",
+        "adapter_cuda_source_sha256",
+        "adapter_cuda_header_sha256",
+        "adapter_cuda_architectures",
+        "adapter_manifest_matches_architectures",
+        "plan_explain",
+        "prepared_explain",
+        "gpu",
+        "compute_capability",
+        "driver_version",
+        "runtime_version",
+        "cuda_toolkit_macro",
+        "host_compiler",
+        "host",
+        "power_clock_controls",
+        "rows",
+        "warmups",
+        "samples_per_mode",
+        "release_sampling_floor_met",
+        "source_crs",
+        "target_crs",
+        "dtype",
+        "validity",
+        "rotation",
+        "corpus",
+        "corpus_digest_algorithm",
+        "corpus_fnv1a64",
+        "preparation_included",
+        "timed_boundary",
+        "stream_count",
+        "output_materialization_included",
+        "output_encoding",
+        "modes"
+      ],
+      "properties": {
+        "schema": { "$ref": "#/$defs/recordSchema" },
+        "kind": { "const": "identity" },
+        "cugeo_proj_version": { "type": "string", "minLength": 1 },
+        "usd_exchange_version": { "type": "string", "minLength": 1 },
+        "openusd_pxr_version": { "type": "integer", "minimum": 1 },
+        "benchmark_source_sha256": { "$ref": "#/$defs/sha256" },
+        "benchmark_schema_sha256": { "$ref": "#/$defs/sha256" },
+        "adapter_cuda_manifest_sha256": { "$ref": "#/$defs/sha256" },
+        "adapter_cuda_source_sha256": { "$ref": "#/$defs/sha256" },
+        "adapter_cuda_header_sha256": { "$ref": "#/$defs/sha256" },
+        "adapter_cuda_architectures": { "type": "string", "minLength": 1 },
+        "adapter_manifest_matches_architectures": { "type": "boolean" },
+        "plan_explain": { "type": "string", "minLength": 2 },
+        "prepared_explain": { "type": "string", "minLength": 2 },
+        "gpu": { "type": "string", "minLength": 1 },
+        "compute_capability": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+$" },
+        "driver_version": { "type": "integer", "minimum": 1 },
+        "runtime_version": { "type": "integer", "minimum": 1 },
+        "cuda_toolkit_macro": { "type": "integer", "minimum": 1 },
+        "host_compiler": { "type": "string", "minLength": 1 },
+        "host": { "type": "string", "minLength": 1 },
+        "power_clock_controls": { "type": "string", "minLength": 1 },
+        "rows": { "type": "integer", "minimum": 1 },
+        "warmups": { "type": "integer", "minimum": 1 },
+        "samples_per_mode": { "type": "integer", "minimum": 1 },
+        "release_sampling_floor_met": { "type": "boolean" },
+        "source_crs": { "const": "EPSG:4326" },
+        "target_crs": { "const": "EPSG:32631" },
+        "dtype": { "const": "float64-soa-input/float32-aos-usd" },
+        "validity": { "const": "all-valid" },
+        "rotation": { "const": "four-mode-cyclic-v1" },
+        "corpus": { "const": "deterministic-zone31-grid-v1" },
+        "corpus_digest_algorithm": { "const": "xor-fnv1a64-double-soa" },
+        "corpus_fnv1a64": { "$ref": "#/$defs/fnv1a64" },
+        "preparation_included": { "const": false },
+        "timed_boundary": {
+          "const": "device-resident-or-preprojected-through-reopen"
+        },
+        "stream_count": { "const": 1 },
+        "output_materialization_included": { "const": true },
+        "output_encoding": { "const": "usdc" },
+        "modes": { "$ref": "#/$defs/modes" }
+      }
+    },
+    "identity": {
+      "allOf": [
+        { "$ref": "#/$defs/identityCore" }
+      ],
+      "unevaluatedProperties": false
+    },
+    "measurement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "wall_ms",
+        "projection_ms",
+        "transfer_ms",
+        "representation_ms",
+        "vt_array_construction_ms",
+        "usd_authoring_ms",
+        "usdc_save_ms",
+        "reopen_ms",
+        "output_bytes",
+        "output_fnv1a64"
+      ],
+      "properties": {
+        "wall_ms": { "type": "number", "exclusiveMinimum": 0 },
+        "projection_ms": { "type": "number", "minimum": 0 },
+        "transfer_ms": { "type": "number", "minimum": 0 },
+        "representation_ms": { "type": "number", "minimum": 0 },
+        "vt_array_construction_ms": { "type": "number", "minimum": 0 },
+        "usd_authoring_ms": { "type": "number", "minimum": 0 },
+        "usdc_save_ms": { "type": "number", "minimum": 0 },
+        "reopen_ms": { "type": "number", "minimum": 0 },
+        "output_bytes": { "type": "integer", "minimum": 1 },
+        "output_fnv1a64": { "$ref": "#/$defs/fnv1a64" }
+      }
+    },
+    "sample": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "kind",
+        "index",
+        "order",
+        "measurements",
+        "outputs_byte_identical"
+      ],
+      "properties": {
+        "schema": { "$ref": "#/$defs/recordSchema" },
+        "kind": { "const": "sample" },
+        "index": { "type": "integer", "minimum": 0 },
+        "order": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": { "enum": [
+            "ordinary-preprojected",
+            "foreign-preprojected",
+            "pageable-end-to-end",
+            "pinned-end-to-end"
+          ] }
+        },
+        "measurements": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ordinary-preprojected",
+            "foreign-preprojected",
+            "pageable-end-to-end",
+            "pinned-end-to-end"
+          ],
+          "properties": {
+            "ordinary-preprojected": { "$ref": "#/$defs/measurement" },
+            "foreign-preprojected": { "$ref": "#/$defs/measurement" },
+            "pageable-end-to-end": { "$ref": "#/$defs/measurement" },
+            "pinned-end-to-end": { "$ref": "#/$defs/measurement" }
+          }
+        },
+        "outputs_byte_identical": { "const": true }
+      }
+    },
+    "modeSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["median_ms", "p97_5_ms", "median_points_per_second"],
+      "properties": {
+        "median_ms": { "type": "number", "exclusiveMinimum": 0 },
+        "p97_5_ms": { "type": "number", "exclusiveMinimum": 0 },
+        "median_points_per_second": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "kind",
+        "modes",
+        "median_ratio_foreign_over_ordinary",
+        "p97_5_ratio_foreign_over_ordinary",
+        "median_ratio_pinned_over_pageable",
+        "p97_5_ratio_pinned_over_pageable",
+        "output_bytes",
+        "output_fnv1a64"
+      ],
+      "properties": {
+        "schema": { "$ref": "#/$defs/recordSchema" },
+        "kind": { "const": "summary" },
+        "modes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ordinary-preprojected",
+            "foreign-preprojected",
+            "pageable-end-to-end",
+            "pinned-end-to-end"
+          ],
+          "properties": {
+            "ordinary-preprojected": { "$ref": "#/$defs/modeSummary" },
+            "foreign-preprojected": { "$ref": "#/$defs/modeSummary" },
+            "pageable-end-to-end": { "$ref": "#/$defs/modeSummary" },
+            "pinned-end-to-end": { "$ref": "#/$defs/modeSummary" }
+          }
+        },
+        "median_ratio_foreign_over_ordinary": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "p97_5_ratio_foreign_over_ordinary": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "median_ratio_pinned_over_pageable": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "p97_5_ratio_pinned_over_pageable": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "output_bytes": { "type": "integer", "minimum": 1 },
+        "output_fnv1a64": { "$ref": "#/$defs/fnv1a64" }
+      }
+    },
+    "unavailable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "kind", "reason"],
+      "properties": {
+        "schema": { "$ref": "#/$defs/recordSchema" },
+        "kind": { "const": "unavailable" },
+        "reason": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

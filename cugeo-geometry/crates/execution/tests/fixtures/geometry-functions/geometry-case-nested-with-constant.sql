@@ -1,0 +1,1 @@
+SELECT id, CASE WHEN w > 1 THEN CASE WHEN id > 10 THEN ST_Centroid(ST_GeomFromWKB(geom)) ELSE ST_GeomFromText('POINT (1 2)') END WHEN w IS NULL THEN NULL ELSE ST_Envelope(ST_GeomFromWKB(geom)) END AS g FROM flat ORDER BY id

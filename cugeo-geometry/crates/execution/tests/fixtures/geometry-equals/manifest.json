@@ -1,0 +1,185 @@
+{
+ "capture_sha256": "b2767e7f86455b6adb9fb6c20ae098661b6c8a269ce04419da96bbf694411310",
+ "cases": [
+  {
+   "error": null,
+   "name": "pairs",
+   "refusal": null
+  },
+  {
+   "error": null,
+   "name": "pairs-swapped",
+   "refusal": null
+  },
+  {
+   "error": null,
+   "name": "pairs-filter",
+   "refusal": null
+  },
+  {
+   "error": null,
+   "name": "pairs-not",
+   "refusal": null
+  },
+  {
+   "error": null,
+   "name": "pairs-grouped",
+   "refusal": null
+  },
+  {
+   "error": null,
+   "name": "pairs-case",
+   "refusal": null
+  },
+  {
+   "error": null,
+   "name": "pairs-constant-polygon",
+   "refusal": null
+  },
+  {
+   "error": null,
+   "name": "pairs-constant-point-first",
+   "refusal": null
+  },
+  {
+   "error": null,
+   "name": "points",
+   "refusal": null
+  },
+  {
+   "error": null,
+   "name": "points-constant",
+   "refusal": null
+  },
+  {
+   "error": null,
+   "name": "clips",
+   "refusal": null
+  },
+  {
+   "error": null,
+   "name": "join",
+   "refusal": null
+  },
+  {
+   "error": {
+    "code": "CUGEO_GEOMETRY_CUDF_MIXED_SRID",
+    "divergence": null,
+    "postgresql": {
+     "message": "ST_Equals: Operation on mixed SRID geometries (Polygon, 4326) != (Polygon, 0)",
+     "sqlstate": "XX000"
+    },
+    "sqlstate": "XX000"
+   },
+   "name": "mixed-srid",
+   "refusal": null
+  },
+  {
+   "error": {
+    "code": "CUGEO_GEOMETRY_CUDF_MIXED_SRID",
+    "divergence": null,
+    "postgresql": {
+     "message": "ST_Equals: Operation on mixed SRID geometries (Point, 4326) != (Polygon, 0)",
+     "sqlstate": "XX000"
+    },
+    "sqlstate": "XX000"
+   },
+   "name": "mixed-srid-empty",
+   "refusal": null
+  },
+  {
+   "error": null,
+   "name": "mixed-srid-null",
+   "refusal": null
+  },
+  {
+   "error": null,
+   "name": "multipoint",
+   "refusal": {
+    "code": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+    "reason": "unsupported geometry family MultiPoint"
+   }
+  },
+  {
+   "differences": [
+    {
+     "cugeo": "5\tfalse",
+     "postgis": "5\ttrue",
+     "reason": "ST_Covers of MultiPolygon parts that share an edge (docs/site/guide/explanation/why-a-geometry-can-have-bounds-and-still-fail-a-predicate.md, Coincident edges)"
+    }
+   ],
+   "error": null,
+   "name": "invalid",
+   "refusal": null
+  },
+  {
+   "error": null,
+   "name": "invalid-self",
+   "refusal": null
+  },
+  {
+   "error": null,
+   "name": "nonfinite",
+   "refusal": {
+    "code": "CUGEO_GEOMETRY_CUDF_BACKEND_MISMATCH",
+    "reason": "has NaN or infinite X or Y"
+   }
+  }
+ ],
+ "generator": "tools/geometry_equals_file_fixture.py",
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\" TOPOLOGY",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "clips.parquet": "57c6e1fdbe9ae87da4ba0f5525ee959651da01cac7f23cc7887a3242dd859355",
+  "clips.sql": "472d9fcd6a0bdae6cab1fc190136aef617d27be1310f0489fcb82071f535762b",
+  "clips.tsv": "40dae33b582c6b8b40358f58bc036e5f60405ad94e2e0ad531dc052929fb387b",
+  "invalid-self.sql": "b4db0c72690f9c6c68e3446e44bd89768ea47c9f2184742d14743818061e217d",
+  "invalid-self.tsv": "e1dfc45c26960b28ebe6571f559e41ac51462565140b17550bdb514d78e2e702",
+  "invalid.parquet": "1d9ed0959f858133b06ad422180c5659f72a5ed7b119db3877003cf7dc6cd712",
+  "invalid.sql": "32b7cafbea42d9152050a8cbe1bf3eca635678ed9603a1f02ac4f9d6f531f70e",
+  "invalid.tsv": "f82af04f51f696ad4a0e19504fafaa91354acde2b179763d993bcea6fd987328",
+  "join.sql": "f78e99ea0d3fc56935cad633e93e7e959b0f0204fac68f46fbb974b9f120d963",
+  "join.tsv": "ffa1a019ac1bda84e87734014e2fec640443377d7fda234d8be95d5edb896644",
+  "mixed-srid-empty.sql": "b8889047c9205bbf7979e4ee8092af80344ffe2eca022169fcba6d9f1aab3577",
+  "mixed-srid-null.sql": "561678181e8b35e9de82fb6fc3a7f968d3457551d789c87f3a1d4d195d8839e6",
+  "mixed-srid-null.tsv": "db2092763b427075e606dc54d29de92a6cc64d168cac6755bee61b1a41e54379",
+  "mixed-srid.sql": "c4cfce0ec43e5fbcb0d32784fbf3d787a5141cd61a5b625e1165bfc08152aab1",
+  "multipoint.sql": "ce8d8a98a39606d3bf9004a4d0690cee237546dc62628ef9deba72bde1755c3f",
+  "multipoint.tsv": "e326e77e215d9c2ced8950bb9fd08244f958d741aa83a032b5090e31cc7cd190",
+  "multis.parquet": "d909042c4ecb15e3a9ab7e15647ecf3e24bd036082e4e8e69757b42ac9f66ecb",
+  "nonfinite.parquet": "8d1cc9011054453ed7f2e7e6b99ac0f5ee165d2f35f86a699b6e511cfc217061",
+  "nonfinite.sql": "aa7cbf69eceaeb05b3e82647f88b167c818345f16f9eb3c10e36fd8cc7f8d731",
+  "nonfinite.tsv": "3c195ae947637c135c9b5d370088101d25cd3b60ce6bddbb49ef252de55ceddf",
+  "pairs-case.sql": "e836ab757f2c2b7ffddd3435c6be3b927cb3b8573dbfdd1712f31bb2b2a85de6",
+  "pairs-case.tsv": "750ae4672cacdb5f6c43c574b59e33a942a80a8bca3dce91911d580ef804294c",
+  "pairs-constant-point-first.sql": "ec33a69e3660b93ae28f8c8647bb52dec858be942d97a0254c888b8d77868ceb",
+  "pairs-constant-point-first.tsv": "105afbec3c1b27b8f2b4ed617674d4f2befe22205b0cac118ebfc65c096c9c0b",
+  "pairs-constant-polygon.sql": "83178d591b41e0ea1732bf913df11312f2e639f3e4f560f8860c33662c3fda1d",
+  "pairs-constant-polygon.tsv": "fed16b5129df2b5697d2afe12cbaef16b5c39b7a2e8b74d06b848db281e3bf3c",
+  "pairs-filter.sql": "b66ab86505209da84d108440ab66901678258173ce6f915441a9ef3589973e03",
+  "pairs-filter.tsv": "27c8e1cc460a04bf82af9e6dd50cf7acedce49c154fe91c4f088be89a1ecc907",
+  "pairs-grouped.sql": "73671344e84154d4d79d12eb3b2760f389c097f4b3b39806127fd72d0b3c1cc2",
+  "pairs-grouped.tsv": "408bff94a71d5a44afd37f0b9b83bb222949e36878e454ee94f57e238cd5b216",
+  "pairs-not.sql": "ccbb8e4aab9e959261a08ddfbd29cdb644fac9fe8b84afc287b193be3b045bd9",
+  "pairs-not.tsv": "ec1e26cc1b9bb92eb9f6ebdd36adca6f6e471a2842edcb32904e4976531bd7f1",
+  "pairs-swapped.sql": "f255ccaf46e30c122c372949912bb93ebd54b72966cd69652163657e85325922",
+  "pairs-swapped.tsv": "4d4bc6d0f544bd60dd6e734e5123160ccf40179c0c5028617bb631d6a9530623",
+  "pairs.parquet": "cccc373019a1ef68e6481c5e16b75bc96fa5f89bc7d9bc8443415fa73572bd39",
+  "pairs.sql": "b99ccb3b541d847622e333dac75a582a02215dc6c5f784bf7cd7126c58d4ab4f",
+  "pairs.tsv": "4d4bc6d0f544bd60dd6e734e5123160ccf40179c0c5028617bb631d6a9530623",
+  "points-constant.sql": "f48624bf0dc142f5d5cf2f41fca760cc756121888323c037e791ace03a5052e8",
+  "points-constant.tsv": "c6e45cec3b2148d969c7896034976bc728bd7f91b1c878707e267884c3775cf8",
+  "points.parquet": "f830f8753cc07a6fd767bae4cbd4ec7dbee28c945f6ca1822df81d13cadf568a",
+  "points.sql": "81370655778c49539280605bfcae0f2e90eb226e1de1218c34b73e4241be9e12",
+  "points.tsv": "dbacb5c51f33aa1710435a6c3b7a252198d77e57fd281ac81a793fbe02eb99a9"
+ }
+}

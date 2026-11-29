@@ -1,0 +1,844 @@
+[
+  {
+    "name": "Points",
+    "oracle": {
+      "kind": "gdal",
+      "status": "passed"
+    },
+    "rows": [
+      {
+        "attributes": {
+          "label": "quantized",
+          "value": 11
+        },
+        "coordinates": [
+          [
+            1.2340000000000373,
+            -2.3460000000000036,
+            null,
+            null
+          ]
+        ],
+        "dimensions": [
+          false,
+          false
+        ],
+        "fid": 1,
+        "wkb": "0101000000003ab4c876bef33f0054e3a59bc402c0",
+        "wkt": "POINT (1.2340000000000373 -2.3460000000000036)"
+      },
+      {
+        "attributes": {
+          "label": "typed empty",
+          "value": null
+        },
+        "coordinates": [],
+        "dimensions": [
+          false,
+          false
+        ],
+        "fid": 2,
+        "wkb": "0101000000000000000000f87f000000000000f87f",
+        "wkt": "POINT EMPTY"
+      },
+      {
+        "attributes": {
+          "label": "NULL",
+          "value": -7
+        },
+        "coordinates": [],
+        "dimensions": null,
+        "fid": 1024,
+        "wkb": null,
+        "wkt": null
+      },
+      {
+        "attributes": {
+          "label": "é 水 🛰",
+          "value": 11
+        },
+        "coordinates": [
+          [
+            -3.0,
+            4.0,
+            null,
+            null
+          ]
+        ],
+        "dimensions": [
+          false,
+          false
+        ],
+        "fid": 2049,
+        "wkb": "010100000000000000000008c00000000000001040",
+        "wkt": "POINT (-3 4)"
+      }
+    ],
+    "schema": {
+      "arrow": "OBJECTID: int64 not null\nlabel: string\nvalue: int32\nSHAPE: binary\n  -- field metadata --\n  ARROW:extension:name: 'geoarrow.wkb'\n  ARROW:extension:metadata: '{\"crs\":{\n  \"$schema\": \"https://proj.org/sche' + 2211",
+      "arrow_metadata": {
+        "OBJECTID": {},
+        "SHAPE": {
+          "ARROW:extension:metadata": "{\"crs\":{\n  \"$schema\": \"https://proj.org/schemas/v0.7/projjson.schema.json\",\n  \"type\": \"GeographicCRS\",\n  \"name\": \"WGS 84\",\n  \"datum_ensemble\": {\n    \"name\": \"World Geodetic System 1984 ensemble\",\n    \"members\": [\n      {\n        \"name\": \"World Geodetic System 1984 (Transit)\",\n        \"id\": {\n          \"authority\": \"EPSG\",\n          \"code\": 1166\n        }\n      },\n      {\n        \"name\": \"World Geodetic System 1984 (G730)\",\n        \"id\": {\n          \"authority\": \"EPSG\",\n          \"code\": 1152\n        }\n      },\n      {\n        \"name\": \"World Geodetic System 1984 (G873)\",\n        \"id\": {\n          \"authority\": \"EPSG\",\n          \"code\": 1153\n        }\n      },\n      {\n        \"name\": \"World Geodetic System 1984 (G1150)\",\n        \"id\": {\n          \"authority\": \"EPSG\",\n          \"code\": 1154\n        }\n      },\n      {\n        \"name\": \"World Geodetic System 1984 (G1674)\",\n        \"id\": {\n          \"authority\": \"EPSG\",\n          \"code\": 1155\n        }\n      },\n      {\n        \"name\": \"World Geodetic System 1984 (G1762)\",\n        \"id\": {\n          \"authority\": \"EPSG\",\n          \"code\": 1156\n        }\n      },\n      {\n        \"name\": \"World Geodetic System 1984 (G2139)\",\n        \"id\": {\n          \"authority\": \"EPSG\",\n          \"code\": 1309\n        }\n      },\n      {\n        \"name\": \"World Geodetic System 1984 (G2296)\",\n        \"id\": {\n          \"authority\": \"EPSG\",\n          \"code\": 1383\n        }\n      }\n    ],\n    \"ellipsoid\": {\n      \"name\": \"WGS 84\",\n      \"semi_major_axis\": 6378137,\n      \"inverse_flattening\": 298.257223563\n    },\n    \"accuracy\": \"2.0\",\n    \"id\": {\n      \"authority\": \"EPSG\",\n      \"code\": 6326\n    }\n  },\n  \"coordinate_system\": {\n    \"subtype\": \"ellipsoidal\",\n    \"axis\": [\n      {\n        \"name\": \"Geodetic latitude\",\n        \"abbreviation\": \"Lat\",\n        \"direction\": \"north\",\n        \"unit\": \"degree\"\n      },\n      {\n        \"name\": \"Geodetic longitude\",\n        \"abbreviation\": \"Lon\",\n        \"direction\": \"east\",\n        \"unit\": \"degree\"\n      }\n    ]\n  },\n  \"scope\": \"Horizontal component of 3D system.\",\n  \"area\": \"World.\",\n  \"bbox\": {\n    \"south_latitude\": -90,\n    \"west_longitude\": -180,\n    \"north_latitude\": 90,\n    \"east_longitude\": 180\n  },\n  \"id\": {\n    \"authority\": \"EPSG\",\n    \"code\": 4326\n  }\n}}",
+          "ARROW:extension:name": "geoarrow.wkb"
+        },
+        "label": {},
+        "value": {}
+      },
+      "crs": "EPSG:4326",
+      "encoding": "UTF-8",
+      "fid_column": "OBJECTID",
+      "fields": [
+        "label",
+        "value"
+      ],
+      "geometry_type": "Point",
+      "layer_metadata": {
+        "ALIAS_NAME": "display alias"
+      },
+      "ogr_subtypes": [
+        "OFSTNone",
+        "OFSTNone"
+      ],
+      "ogr_types": [
+        "OFTString",
+        "OFTInteger"
+      ]
+    }
+  },
+  {
+    "name": "Multipoints",
+    "oracle": {
+      "kind": "gdal",
+      "status": "passed"
+    },
+    "rows": [
+      {
+        "attributes": {
+          "label": "duplicates"
+        },
+        "coordinates": [
+          [
+            1.0,
+            2.0,
+            null,
+            null
+          ],
+          [
+            1.0,
+            2.0,
+            null,
+            null
+          ],
+          [
+            -7.0,
+            8.0,
+            null,
+            null
+          ]
+        ],
+        "dimensions": [
+          false,
+          false
+        ],
+        "fid": 1,
+        "wkb": "0104000000030000000101000000000000000000f03f00000000000000400101000000000000000000f03f000000000000004001010000000000000000001cc00000000000002040",
+        "wkt": "MULTIPOINT ((1 2), (1 2), (-7 8))"
+      },
+      {
+        "attributes": {
+          "label": "empty"
+        },
+        "coordinates": [],
+        "dimensions": [
+          false,
+          false
+        ],
+        "fid": 2,
+        "wkb": "010400000000000000",
+        "wkt": "MULTIPOINT EMPTY"
+      },
+      {
+        "attributes": {
+          "label": "null"
+        },
+        "coordinates": [],
+        "dimensions": null,
+        "fid": 3,
+        "wkb": null,
+        "wkt": null
+      }
+    ],
+    "schema": {
+      "arrow": "OBJECTID: int64 not null\nlabel: string\nSHAPE: binary\n  -- field metadata --\n  ARROW:extension:name: 'geoarrow.wkb'",
+      "arrow_metadata": {
+        "OBJECTID": {},
+        "SHAPE": {
+          "ARROW:extension:name": "geoarrow.wkb"
+        },
+        "label": {}
+      },
+      "crs": null,
+      "encoding": "UTF-8",
+      "fid_column": "OBJECTID",
+      "fields": [
+        "label"
+      ],
+      "geometry_type": "MultiPoint",
+      "layer_metadata": {
+        "ALIAS_NAME": "display alias"
+      },
+      "ogr_subtypes": [
+        "OFSTNone"
+      ],
+      "ogr_types": [
+        "OFTString"
+      ]
+    }
+  },
+  {
+    "name": "Lines",
+    "oracle": {
+      "kind": "gdal",
+      "status": "passed"
+    },
+    "rows": [
+      {
+        "attributes": {
+          "label": "carry"
+        },
+        "coordinates": [
+          [
+            1.0,
+            2.0,
+            null,
+            null
+          ],
+          [
+            4.0,
+            6.0,
+            null,
+            null
+          ],
+          [
+            20.0,
+            -8.0,
+            null,
+            null
+          ],
+          [
+            21.0,
+            -9.0,
+            null,
+            null
+          ],
+          [
+            0.0,
+            0.0,
+            null,
+            null
+          ],
+          [
+            -2.0,
+            -3.0,
+            null,
+            null
+          ]
+        ],
+        "dimensions": [
+          false,
+          false
+        ],
+        "fid": 1,
+        "wkb": "010500000003000000010200000002000000000000000000f03f000000000000004000000000000010400000000000001840010200000002000000000000000000344000000000000020c0000000000000354000000000000022c00102000000020000000000000000000000000000000000000000000000000000c000000000000008c0",
+        "wkt": "MULTILINESTRING ((1 2, 4 6), (20 -8, 21 -9), (0 0, -2 -3))"
+      },
+      {
+        "attributes": {
+          "label": "empty"
+        },
+        "coordinates": [],
+        "dimensions": [
+          false,
+          false
+        ],
+        "fid": 2,
+        "gdal_geometry": {
+          "coordinates": [],
+          "dimensions": [
+            false,
+            false
+          ],
+          "wkb": "010500000001000000010200000000000000",
+          "wkt": "MULTILINESTRING (EMPTY)"
+        },
+        "geometry_oracle": "zero-part-format-model",
+        "wkb": "010500000000000000",
+        "wkt": "MULTILINESTRING EMPTY"
+      },
+      {
+        "attributes": {
+          "label": "null"
+        },
+        "coordinates": [],
+        "dimensions": null,
+        "fid": 3,
+        "wkb": null,
+        "wkt": null
+      },
+      {
+        "attributes": {
+          "label": "empty members"
+        },
+        "coordinates": [
+          [
+            1.0,
+            2.0,
+            null,
+            null
+          ],
+          [
+            3.0,
+            4.0,
+            null,
+            null
+          ]
+        ],
+        "dimensions": [
+          false,
+          false
+        ],
+        "fid": 4,
+        "wkb": "010500000003000000010200000000000000010200000002000000000000000000f03f000000000000004000000000000008400000000000001040010200000000000000",
+        "wkt": "MULTILINESTRING (EMPTY, (1 2, 3 4), EMPTY)"
+      }
+    ],
+    "schema": {
+      "arrow": "OBJECTID: int64 not null\nlabel: string\nSHAPE: binary\n  -- field metadata --\n  ARROW:extension:name: 'geoarrow.wkb'\n  ARROW:extension:metadata: '{\"crs\":{\n  \"$schema\": \"https://proj.org/sche' + 3884",
+      "arrow_metadata": {
+        "OBJECTID": {},
+        "SHAPE": {
+          "ARROW:extension:metadata": "{\"crs\":{\n  \"$schema\": \"https://proj.org/schemas/v0.7/projjson.schema.json\",\n  \"type\": \"ProjectedCRS\",\n  \"name\": \"WGS 84 / Pseudo-Mercator\",\n  \"base_crs\": {\n    \"type\": \"GeographicCRS\",\n    \"name\": \"WGS 84\",\n    \"datum_ensemble\": {\n      \"name\": \"World Geodetic System 1984 ensemble\",\n      \"members\": [\n        {\n          \"name\": \"World Geodetic System 1984 (Transit)\",\n          \"id\": {\n            \"authority\": \"EPSG\",\n            \"code\": 1166\n          }\n        },\n        {\n          \"name\": \"World Geodetic System 1984 (G730)\",\n          \"id\": {\n            \"authority\": \"EPSG\",\n            \"code\": 1152\n          }\n        },\n        {\n          \"name\": \"World Geodetic System 1984 (G873)\",\n          \"id\": {\n            \"authority\": \"EPSG\",\n            \"code\": 1153\n          }\n        },\n        {\n          \"name\": \"World Geodetic System 1984 (G1150)\",\n          \"id\": {\n            \"authority\": \"EPSG\",\n            \"code\": 1154\n          }\n        },\n        {\n          \"name\": \"World Geodetic System 1984 (G1674)\",\n          \"id\": {\n            \"authority\": \"EPSG\",\n            \"code\": 1155\n          }\n        },\n        {\n          \"name\": \"World Geodetic System 1984 (G1762)\",\n          \"id\": {\n            \"authority\": \"EPSG\",\n            \"code\": 1156\n          }\n        },\n        {\n          \"name\": \"World Geodetic System 1984 (G2139)\",\n          \"id\": {\n            \"authority\": \"EPSG\",\n            \"code\": 1309\n          }\n        },\n        {\n          \"name\": \"World Geodetic System 1984 (G2296)\",\n          \"id\": {\n            \"authority\": \"EPSG\",\n            \"code\": 1383\n          }\n        }\n      ],\n      \"ellipsoid\": {\n        \"name\": \"WGS 84\",\n        \"semi_major_axis\": 6378137,\n        \"inverse_flattening\": 298.257223563\n      },\n      \"accuracy\": \"2.0\",\n      \"id\": {\n        \"authority\": \"EPSG\",\n        \"code\": 6326\n      }\n    },\n    \"coordinate_system\": {\n      \"subtype\": \"ellipsoidal\",\n      \"axis\": [\n        {\n          \"name\": \"Geodetic latitude\",\n          \"abbreviation\": \"Lat\",\n          \"direction\": \"north\",\n          \"unit\": \"degree\"\n        },\n        {\n          \"name\": \"Geodetic longitude\",\n          \"abbreviation\": \"Lon\",\n          \"direction\": \"east\",\n          \"unit\": \"degree\"\n        }\n      ]\n    },\n    \"id\": {\n      \"authority\": \"EPSG\",\n      \"code\": 4326\n    }\n  },\n  \"conversion\": {\n    \"name\": \"Popular Visualisation Pseudo-Mercator\",\n    \"method\": {\n      \"name\": \"Popular Visualisation Pseudo Mercator\",\n      \"id\": {\n        \"authority\": \"EPSG\",\n        \"code\": 1024\n      }\n    },\n    \"parameters\": [\n      {\n        \"name\": \"Latitude of natural origin\",\n        \"value\": 0,\n        \"unit\": \"degree\",\n        \"id\": {\n          \"authority\": \"EPSG\",\n          \"code\": 8801\n        }\n      },\n      {\n        \"name\": \"Longitude of natural origin\",\n        \"value\": 0,\n        \"unit\": \"degree\",\n        \"id\": {\n          \"authority\": \"EPSG\",\n          \"code\": 8802\n        }\n      },\n      {\n        \"name\": \"False easting\",\n        \"value\": 0,\n        \"unit\": \"metre\",\n        \"id\": {\n          \"authority\": \"EPSG\",\n          \"code\": 8806\n        }\n      },\n      {\n        \"name\": \"False northing\",\n        \"value\": 0,\n        \"unit\": \"metre\",\n        \"id\": {\n          \"authority\": \"EPSG\",\n          \"code\": 8807\n        }\n      }\n    ]\n  },\n  \"coordinate_system\": {\n    \"subtype\": \"Cartesian\",\n    \"axis\": [\n      {\n        \"name\": \"Easting\",\n        \"abbreviation\": \"X\",\n        \"direction\": \"east\",\n        \"unit\": \"metre\"\n      },\n      {\n        \"name\": \"Northing\",\n        \"abbreviation\": \"Y\",\n        \"direction\": \"north\",\n        \"unit\": \"metre\"\n      }\n    ]\n  },\n  \"scope\": \"Web mapping and visualisation.\",\n  \"area\": \"World between 85.06°S and 85.06°N.\",\n  \"bbox\": {\n    \"south_latitude\": -85.06,\n    \"west_longitude\": -180,\n    \"north_latitude\": 85.06,\n    \"east_longitude\": 180\n  },\n  \"id\": {\n    \"authority\": \"EPSG\",\n    \"code\": 3857\n  }\n}}",
+          "ARROW:extension:name": "geoarrow.wkb"
+        },
+        "label": {}
+      },
+      "crs": "EPSG:3857",
+      "encoding": "UTF-8",
+      "fid_column": "OBJECTID",
+      "fields": [
+        "label"
+      ],
+      "geometry_type": "MultiLineString",
+      "layer_metadata": {
+        "ALIAS_NAME": "display alias"
+      },
+      "ogr_subtypes": [
+        "OFSTNone"
+      ],
+      "ogr_types": [
+        "OFTString"
+      ]
+    }
+  },
+  {
+    "name": "Polygons",
+    "oracle": {
+      "kind": "gdal",
+      "status": "passed"
+    },
+    "rows": [
+      {
+        "attributes": {
+          "label": "hole and separate shell"
+        },
+        "coordinates": [
+          [
+            0.0,
+            0.0,
+            null,
+            null
+          ],
+          [
+            0.0,
+            12.0,
+            null,
+            null
+          ],
+          [
+            12.0,
+            12.0,
+            null,
+            null
+          ],
+          [
+            12.0,
+            0.0,
+            null,
+            null
+          ],
+          [
+            0.0,
+            0.0,
+            null,
+            null
+          ],
+          [
+            2.0,
+            2.0,
+            null,
+            null
+          ],
+          [
+            4.0,
+            2.0,
+            null,
+            null
+          ],
+          [
+            4.0,
+            4.0,
+            null,
+            null
+          ],
+          [
+            2.0,
+            4.0,
+            null,
+            null
+          ],
+          [
+            2.0,
+            2.0,
+            null,
+            null
+          ],
+          [
+            30.0,
+            0.0,
+            null,
+            null
+          ],
+          [
+            30.0,
+            5.0,
+            null,
+            null
+          ],
+          [
+            35.0,
+            5.0,
+            null,
+            null
+          ],
+          [
+            35.0,
+            0.0,
+            null,
+            null
+          ],
+          [
+            30.0,
+            0.0,
+            null,
+            null
+          ]
+        ],
+        "dimensions": [
+          false,
+          false
+        ],
+        "fid": 1,
+        "wkb": "010600000002000000010300000002000000050000000000000000000000000000000000000000000000000000000000000000002840000000000000284000000000000028400000000000002840000000000000000000000000000000000000000000000000050000000000000000000040000000000000004000000000000010400000000000000040000000000000104000000000000010400000000000000040000000000000104000000000000000400000000000000040010300000001000000050000000000000000003e4000000000000000000000000000003e40000000000000144000000000008041400000000000001440000000000080414000000000000000000000000000003e400000000000000000",
+        "wkt": "MULTIPOLYGON (((0 0, 0 12, 12 12, 12 0, 0 0), (2 2, 4 2, 4 4, 2 4, 2 2)), ((30 0, 30 5, 35 5, 35 0, 30 0)))"
+      },
+      {
+        "attributes": {
+          "label": "empty"
+        },
+        "coordinates": [],
+        "dimensions": [
+          false,
+          false
+        ],
+        "fid": 2,
+        "gdal_geometry": {
+          "coordinates": [],
+          "dimensions": [
+            false,
+            false
+          ],
+          "wkb": "010600000001000000010300000000000000",
+          "wkt": "MULTIPOLYGON (EMPTY)"
+        },
+        "geometry_oracle": "zero-part-format-model",
+        "wkb": "010600000000000000",
+        "wkt": "MULTIPOLYGON EMPTY"
+      },
+      {
+        "attributes": {
+          "label": "null"
+        },
+        "coordinates": [],
+        "dimensions": null,
+        "fid": 3,
+        "wkb": null,
+        "wkt": null
+      }
+    ],
+    "schema": {
+      "arrow": "OBJECTID: int64 not null\nlabel: string\nSHAPE: binary\n  -- field metadata --\n  ARROW:extension:name: 'geoarrow.wkb'\n  ARROW:extension:metadata: '{\"crs\":{\n  \"$schema\": \"https://proj.org/sche' + 3884",
+      "arrow_metadata": {
+        "OBJECTID": {},
+        "SHAPE": {
+          "ARROW:extension:metadata": "{\"crs\":{\n  \"$schema\": \"https://proj.org/schemas/v0.7/projjson.schema.json\",\n  \"type\": \"ProjectedCRS\",\n  \"name\": \"WGS 84 / Pseudo-Mercator\",\n  \"base_crs\": {\n    \"type\": \"GeographicCRS\",\n    \"name\": \"WGS 84\",\n    \"datum_ensemble\": {\n      \"name\": \"World Geodetic System 1984 ensemble\",\n      \"members\": [\n        {\n          \"name\": \"World Geodetic System 1984 (Transit)\",\n          \"id\": {\n            \"authority\": \"EPSG\",\n            \"code\": 1166\n          }\n        },\n        {\n          \"name\": \"World Geodetic System 1984 (G730)\",\n          \"id\": {\n            \"authority\": \"EPSG\",\n            \"code\": 1152\n          }\n        },\n        {\n          \"name\": \"World Geodetic System 1984 (G873)\",\n          \"id\": {\n            \"authority\": \"EPSG\",\n            \"code\": 1153\n          }\n        },\n        {\n          \"name\": \"World Geodetic System 1984 (G1150)\",\n          \"id\": {\n            \"authority\": \"EPSG\",\n            \"code\": 1154\n          }\n        },\n        {\n          \"name\": \"World Geodetic System 1984 (G1674)\",\n          \"id\": {\n            \"authority\": \"EPSG\",\n            \"code\": 1155\n          }\n        },\n        {\n          \"name\": \"World Geodetic System 1984 (G1762)\",\n          \"id\": {\n            \"authority\": \"EPSG\",\n            \"code\": 1156\n          }\n        },\n        {\n          \"name\": \"World Geodetic System 1984 (G2139)\",\n          \"id\": {\n            \"authority\": \"EPSG\",\n            \"code\": 1309\n          }\n        },\n        {\n          \"name\": \"World Geodetic System 1984 (G2296)\",\n          \"id\": {\n            \"authority\": \"EPSG\",\n            \"code\": 1383\n          }\n        }\n      ],\n      \"ellipsoid\": {\n        \"name\": \"WGS 84\",\n        \"semi_major_axis\": 6378137,\n        \"inverse_flattening\": 298.257223563\n      },\n      \"accuracy\": \"2.0\",\n      \"id\": {\n        \"authority\": \"EPSG\",\n        \"code\": 6326\n      }\n    },\n    \"coordinate_system\": {\n      \"subtype\": \"ellipsoidal\",\n      \"axis\": [\n        {\n          \"name\": \"Geodetic latitude\",\n          \"abbreviation\": \"Lat\",\n          \"direction\": \"north\",\n          \"unit\": \"degree\"\n        },\n        {\n          \"name\": \"Geodetic longitude\",\n          \"abbreviation\": \"Lon\",\n          \"direction\": \"east\",\n          \"unit\": \"degree\"\n        }\n      ]\n    },\n    \"id\": {\n      \"authority\": \"EPSG\",\n      \"code\": 4326\n    }\n  },\n  \"conversion\": {\n    \"name\": \"Popular Visualisation Pseudo-Mercator\",\n    \"method\": {\n      \"name\": \"Popular Visualisation Pseudo Mercator\",\n      \"id\": {\n        \"authority\": \"EPSG\",\n        \"code\": 1024\n      }\n    },\n    \"parameters\": [\n      {\n        \"name\": \"Latitude of natural origin\",\n        \"value\": 0,\n        \"unit\": \"degree\",\n        \"id\": {\n          \"authority\": \"EPSG\",\n          \"code\": 8801\n        }\n      },\n      {\n        \"name\": \"Longitude of natural origin\",\n        \"value\": 0,\n        \"unit\": \"degree\",\n        \"id\": {\n          \"authority\": \"EPSG\",\n          \"code\": 8802\n        }\n      },\n      {\n        \"name\": \"False easting\",\n        \"value\": 0,\n        \"unit\": \"metre\",\n        \"id\": {\n          \"authority\": \"EPSG\",\n          \"code\": 8806\n        }\n      },\n      {\n        \"name\": \"False northing\",\n        \"value\": 0,\n        \"unit\": \"metre\",\n        \"id\": {\n          \"authority\": \"EPSG\",\n          \"code\": 8807\n        }\n      }\n    ]\n  },\n  \"coordinate_system\": {\n    \"subtype\": \"Cartesian\",\n    \"axis\": [\n      {\n        \"name\": \"Easting\",\n        \"abbreviation\": \"X\",\n        \"direction\": \"east\",\n        \"unit\": \"metre\"\n      },\n      {\n        \"name\": \"Northing\",\n        \"abbreviation\": \"Y\",\n        \"direction\": \"north\",\n        \"unit\": \"metre\"\n      }\n    ]\n  },\n  \"scope\": \"Web mapping and visualisation.\",\n  \"area\": \"World between 85.06°S and 85.06°N.\",\n  \"bbox\": {\n    \"south_latitude\": -85.06,\n    \"west_longitude\": -180,\n    \"north_latitude\": 85.06,\n    \"east_longitude\": 180\n  },\n  \"id\": {\n    \"authority\": \"EPSG\",\n    \"code\": 3857\n  }\n}}",
+          "ARROW:extension:name": "geoarrow.wkb"
+        },
+        "label": {}
+      },
+      "crs": "EPSG:3857",
+      "encoding": "UTF-8",
+      "fid_column": "OBJECTID",
+      "fields": [
+        "label"
+      ],
+      "geometry_type": "MultiPolygon",
+      "layer_metadata": {
+        "ALIAS_NAME": "display alias"
+      },
+      "ogr_subtypes": [
+        "OFSTNone"
+      ],
+      "ogr_types": [
+        "OFTString"
+      ]
+    }
+  },
+  {
+    "name": "Elevation",
+    "oracle": {
+      "kind": "gdal",
+      "status": "passed"
+    },
+    "rows": [
+      {
+        "attributes": {
+          "label": "xyz"
+        },
+        "coordinates": [
+          [
+            1.0,
+            2.0,
+            -3.0,
+            null
+          ]
+        ],
+        "dimensions": [
+          true,
+          false
+        ],
+        "fid": 1,
+        "wkb": "01e9030000000000000000f03f000000000000004000000000000008c0",
+        "wkt": "POINT Z (1 2 -3)"
+      },
+      {
+        "attributes": {
+          "label": "empty"
+        },
+        "coordinates": [],
+        "dimensions": [
+          true,
+          false
+        ],
+        "fid": 2,
+        "wkb": "01e9030000000000000000f87f000000000000f87f000000000000f87f",
+        "wkt": "POINT Z EMPTY"
+      },
+      {
+        "attributes": {
+          "label": "null"
+        },
+        "coordinates": [],
+        "dimensions": null,
+        "fid": 3,
+        "wkb": null,
+        "wkt": null
+      }
+    ],
+    "schema": {
+      "arrow": "OBJECTID: int64 not null\nlabel: string\nSHAPE: binary\n  -- field metadata --\n  ARROW:extension:name: 'geoarrow.wkb'\n  ARROW:extension:metadata: '{\"crs\":{\n  \"$schema\": \"https://proj.org/sche' + 2375",
+      "arrow_metadata": {
+        "OBJECTID": {},
+        "SHAPE": {
+          "ARROW:extension:metadata": "{\"crs\":{\n  \"$schema\": \"https://proj.org/schemas/v0.7/projjson.schema.json\",\n  \"type\": \"GeographicCRS\",\n  \"name\": \"WGS 84\",\n  \"datum_ensemble\": {\n    \"name\": \"World Geodetic System 1984 ensemble\",\n    \"members\": [\n      {\n        \"name\": \"World Geodetic System 1984 (Transit)\",\n        \"id\": {\n          \"authority\": \"EPSG\",\n          \"code\": 1166\n        }\n      },\n      {\n        \"name\": \"World Geodetic System 1984 (G730)\",\n        \"id\": {\n          \"authority\": \"EPSG\",\n          \"code\": 1152\n        }\n      },\n      {\n        \"name\": \"World Geodetic System 1984 (G873)\",\n        \"id\": {\n          \"authority\": \"EPSG\",\n          \"code\": 1153\n        }\n      },\n      {\n        \"name\": \"World Geodetic System 1984 (G1150)\",\n        \"id\": {\n          \"authority\": \"EPSG\",\n          \"code\": 1154\n        }\n      },\n      {\n        \"name\": \"World Geodetic System 1984 (G1674)\",\n        \"id\": {\n          \"authority\": \"EPSG\",\n          \"code\": 1155\n        }\n      },\n      {\n        \"name\": \"World Geodetic System 1984 (G1762)\",\n        \"id\": {\n          \"authority\": \"EPSG\",\n          \"code\": 1156\n        }\n      },\n      {\n        \"name\": \"World Geodetic System 1984 (G2139)\",\n        \"id\": {\n          \"authority\": \"EPSG\",\n          \"code\": 1309\n        }\n      },\n      {\n        \"name\": \"World Geodetic System 1984 (G2296)\",\n        \"id\": {\n          \"authority\": \"EPSG\",\n          \"code\": 1383\n        }\n      }\n    ],\n    \"ellipsoid\": {\n      \"name\": \"WGS 84\",\n      \"semi_major_axis\": 6378137,\n      \"inverse_flattening\": 298.257223563\n    },\n    \"accuracy\": \"2.0\",\n    \"id\": {\n      \"authority\": \"EPSG\",\n      \"code\": 6326\n    }\n  },\n  \"coordinate_system\": {\n    \"subtype\": \"ellipsoidal\",\n    \"axis\": [\n      {\n        \"name\": \"Geodetic latitude\",\n        \"abbreviation\": \"Lat\",\n        \"direction\": \"north\",\n        \"unit\": \"degree\"\n      },\n      {\n        \"name\": \"Geodetic longitude\",\n        \"abbreviation\": \"Lon\",\n        \"direction\": \"east\",\n        \"unit\": \"degree\"\n      },\n      {\n        \"name\": \"Ellipsoidal height\",\n        \"abbreviation\": \"h\",\n        \"direction\": \"up\",\n        \"unit\": \"metre\"\n      }\n    ]\n  },\n  \"scope\": \"Geodesy. Navigation and positioning using GPS satellite system.\",\n  \"area\": \"World.\",\n  \"bbox\": {\n    \"south_latitude\": -90,\n    \"west_longitude\": -180,\n    \"north_latitude\": 90,\n    \"east_longitude\": 180\n  },\n  \"id\": {\n    \"authority\": \"EPSG\",\n    \"code\": 4979\n  }\n}}",
+          "ARROW:extension:name": "geoarrow.wkb"
+        },
+        "label": {}
+      },
+      "crs": "EPSG:4979",
+      "encoding": "UTF-8",
+      "fid_column": "OBJECTID",
+      "fields": [
+        "label"
+      ],
+      "geometry_type": "Point Z",
+      "layer_metadata": {
+        "ALIAS_NAME": "display alias"
+      },
+      "ogr_subtypes": [
+        "OFSTNone"
+      ],
+      "ogr_types": [
+        "OFTString"
+      ]
+    }
+  },
+  {
+    "name": "Measures",
+    "oracle": {
+      "kind": "gdal",
+      "status": "passed"
+    },
+    "rows": [
+      {
+        "attributes": {
+          "label": "xym"
+        },
+        "coordinates": [
+          [
+            5.0,
+            6.0,
+            null,
+            7.0
+          ]
+        ],
+        "dimensions": [
+          false,
+          true
+        ],
+        "fid": 1,
+        "wkb": "01d1070000000000000000144000000000000018400000000000001c40",
+        "wkt": "POINT M (5 6 7)"
+      },
+      {
+        "attributes": {
+          "label": "xyzm"
+        },
+        "coordinates": [
+          [
+            -1.0,
+            2.0,
+            3.0,
+            4.0
+          ]
+        ],
+        "dimensions": [
+          true,
+          true
+        ],
+        "fid": 2,
+        "wkb": "01b90b0000000000000000f0bf000000000000004000000000000008400000000000001040",
+        "wkt": "POINT ZM (-1 2 3 4)"
+      },
+      {
+        "attributes": {
+          "label": "empty xym"
+        },
+        "coordinates": [],
+        "dimensions": [
+          false,
+          true
+        ],
+        "fid": 3,
+        "wkb": "01d1070000000000000000f87f000000000000f87f000000000000f87f",
+        "wkt": "POINT M EMPTY"
+      },
+      {
+        "attributes": {
+          "label": "empty xyzm"
+        },
+        "coordinates": [],
+        "dimensions": [
+          true,
+          true
+        ],
+        "fid": 4,
+        "wkb": "01b90b0000000000000000f87f000000000000f87f000000000000f87f000000000000f87f",
+        "wkt": "POINT ZM EMPTY"
+      },
+      {
+        "attributes": {
+          "label": "null"
+        },
+        "coordinates": [],
+        "dimensions": null,
+        "fid": 5,
+        "wkb": null,
+        "wkt": null
+      }
+    ],
+    "schema": {
+      "arrow": "OBJECTID: int64 not null\nlabel: string\nSHAPE: binary\n  -- field metadata --\n  ARROW:extension:name: 'geoarrow.wkb'\n  ARROW:extension:metadata: '{\"crs\":{\n  \"$schema\": \"https://proj.org/sche' + 3884",
+      "arrow_metadata": {
+        "OBJECTID": {},
+        "SHAPE": {
+          "ARROW:extension:metadata": "{\"crs\":{\n  \"$schema\": \"https://proj.org/schemas/v0.7/projjson.schema.json\",\n  \"type\": \"ProjectedCRS\",\n  \"name\": \"WGS 84 / Pseudo-Mercator\",\n  \"base_crs\": {\n    \"type\": \"GeographicCRS\",\n    \"name\": \"WGS 84\",\n    \"datum_ensemble\": {\n      \"name\": \"World Geodetic System 1984 ensemble\",\n      \"members\": [\n        {\n          \"name\": \"World Geodetic System 1984 (Transit)\",\n          \"id\": {\n            \"authority\": \"EPSG\",\n            \"code\": 1166\n          }\n        },\n        {\n          \"name\": \"World Geodetic System 1984 (G730)\",\n          \"id\": {\n            \"authority\": \"EPSG\",\n            \"code\": 1152\n          }\n        },\n        {\n          \"name\": \"World Geodetic System 1984 (G873)\",\n          \"id\": {\n            \"authority\": \"EPSG\",\n            \"code\": 1153\n          }\n        },\n        {\n          \"name\": \"World Geodetic System 1984 (G1150)\",\n          \"id\": {\n            \"authority\": \"EPSG\",\n            \"code\": 1154\n          }\n        },\n        {\n          \"name\": \"World Geodetic System 1984 (G1674)\",\n          \"id\": {\n            \"authority\": \"EPSG\",\n            \"code\": 1155\n          }\n        },\n        {\n          \"name\": \"World Geodetic System 1984 (G1762)\",\n          \"id\": {\n            \"authority\": \"EPSG\",\n            \"code\": 1156\n          }\n        },\n        {\n          \"name\": \"World Geodetic System 1984 (G2139)\",\n          \"id\": {\n            \"authority\": \"EPSG\",\n            \"code\": 1309\n          }\n        },\n        {\n          \"name\": \"World Geodetic System 1984 (G2296)\",\n          \"id\": {\n            \"authority\": \"EPSG\",\n            \"code\": 1383\n          }\n        }\n      ],\n      \"ellipsoid\": {\n        \"name\": \"WGS 84\",\n        \"semi_major_axis\": 6378137,\n        \"inverse_flattening\": 298.257223563\n      },\n      \"accuracy\": \"2.0\",\n      \"id\": {\n        \"authority\": \"EPSG\",\n        \"code\": 6326\n      }\n    },\n    \"coordinate_system\": {\n      \"subtype\": \"ellipsoidal\",\n      \"axis\": [\n        {\n          \"name\": \"Geodetic latitude\",\n          \"abbreviation\": \"Lat\",\n          \"direction\": \"north\",\n          \"unit\": \"degree\"\n        },\n        {\n          \"name\": \"Geodetic longitude\",\n          \"abbreviation\": \"Lon\",\n          \"direction\": \"east\",\n          \"unit\": \"degree\"\n        }\n      ]\n    },\n    \"id\": {\n      \"authority\": \"EPSG\",\n      \"code\": 4326\n    }\n  },\n  \"conversion\": {\n    \"name\": \"Popular Visualisation Pseudo-Mercator\",\n    \"method\": {\n      \"name\": \"Popular Visualisation Pseudo Mercator\",\n      \"id\": {\n        \"authority\": \"EPSG\",\n        \"code\": 1024\n      }\n    },\n    \"parameters\": [\n      {\n        \"name\": \"Latitude of natural origin\",\n        \"value\": 0,\n        \"unit\": \"degree\",\n        \"id\": {\n          \"authority\": \"EPSG\",\n          \"code\": 8801\n        }\n      },\n      {\n        \"name\": \"Longitude of natural origin\",\n        \"value\": 0,\n        \"unit\": \"degree\",\n        \"id\": {\n          \"authority\": \"EPSG\",\n          \"code\": 8802\n        }\n      },\n      {\n        \"name\": \"False easting\",\n        \"value\": 0,\n        \"unit\": \"metre\",\n        \"id\": {\n          \"authority\": \"EPSG\",\n          \"code\": 8806\n        }\n      },\n      {\n        \"name\": \"False northing\",\n        \"value\": 0,\n        \"unit\": \"metre\",\n        \"id\": {\n          \"authority\": \"EPSG\",\n          \"code\": 8807\n        }\n      }\n    ]\n  },\n  \"coordinate_system\": {\n    \"subtype\": \"Cartesian\",\n    \"axis\": [\n      {\n        \"name\": \"Easting\",\n        \"abbreviation\": \"X\",\n        \"direction\": \"east\",\n        \"unit\": \"metre\"\n      },\n      {\n        \"name\": \"Northing\",\n        \"abbreviation\": \"Y\",\n        \"direction\": \"north\",\n        \"unit\": \"metre\"\n      }\n    ]\n  },\n  \"scope\": \"Web mapping and visualisation.\",\n  \"area\": \"World between 85.06°S and 85.06°N.\",\n  \"bbox\": {\n    \"south_latitude\": -85.06,\n    \"west_longitude\": -180,\n    \"north_latitude\": 85.06,\n    \"east_longitude\": 180\n  },\n  \"id\": {\n    \"authority\": \"EPSG\",\n    \"code\": 3857\n  }\n}}",
+          "ARROW:extension:name": "geoarrow.wkb"
+        },
+        "label": {}
+      },
+      "crs": "EPSG:3857",
+      "encoding": "UTF-8",
+      "fid_column": "OBJECTID",
+      "fields": [
+        "label"
+      ],
+      "geometry_type": "Point",
+      "layer_metadata": {
+        "ALIAS_NAME": "display alias"
+      },
+      "ogr_subtypes": [
+        "OFSTNone"
+      ],
+      "ogr_types": [
+        "OFTString"
+      ]
+    }
+  },
+  {
+    "name": "Attributes",
+    "oracle": {
+      "kind": "gdal",
+      "status": "passed"
+    },
+    "rows": [
+      {
+        "attributes": {
+          "double": -1.125,
+          "guid": "{12345678-1234-5678-9ABC-DEF012345678}",
+          "integer": -2147483648,
+          "observed": "1969-12-31T23:59:59.000",
+          "payload": {
+            "hex": "00ff0080"
+          },
+          "single": 1.25,
+          "small": -32768,
+          "text": "é 水 🛰"
+        },
+        "coordinates": [],
+        "dimensions": null,
+        "fid": 1,
+        "wkb": null,
+        "wkt": null
+      },
+      {
+        "attributes": {
+          "double": null,
+          "guid": null,
+          "integer": null,
+          "observed": null,
+          "payload": null,
+          "single": null,
+          "small": null,
+          "text": null
+        },
+        "coordinates": [],
+        "dimensions": null,
+        "fid": 2,
+        "wkb": null,
+        "wkt": null
+      },
+      {
+        "attributes": {
+          "double": 1099511627776.5,
+          "guid": "{FFFFFFFF-FFFF-FFFF-FFFF-FFFFFFFFFFFF}",
+          "integer": 2147483647,
+          "observed": "2000-02-29T12:34:56.000",
+          "payload": {
+            "hex": ""
+          },
+          "single": -2.5,
+          "small": 32767,
+          "text": ""
+        },
+        "coordinates": [],
+        "dimensions": null,
+        "fid": 3,
+        "wkb": null,
+        "wkt": null
+      },
+      {
+        "attributes": {
+          "double": -0.0,
+          "guid": "{00000000-0000-0000-0000-000000000000}",
+          "integer": 0,
+          "observed": null,
+          "payload": {
+            "hex": "00"
+          },
+          "single": -0.0,
+          "small": 0,
+          "text": "signed zero"
+        },
+        "coordinates": [],
+        "dimensions": null,
+        "fid": 4,
+        "wkb": null,
+        "wkt": null
+      }
+    ],
+    "schema": {
+      "arrow": "OBJECTID: int64 not null\ntext: string\nsmall: int16\n  -- field metadata --\n  GDAL:OGR:subtype: 'Int16'\ninteger: int32\nsingle: float\ndouble: double\npayload: binary\nobserved: timestamp[ms]\nguid: string",
+      "arrow_metadata": {
+        "OBJECTID": {},
+        "double": {},
+        "guid": {},
+        "integer": {},
+        "observed": {},
+        "payload": {},
+        "single": {},
+        "small": {
+          "GDAL:OGR:subtype": "Int16"
+        },
+        "text": {}
+      },
+      "crs": null,
+      "encoding": "UTF-8",
+      "fid_column": "OBJECTID",
+      "fields": [
+        "text",
+        "small",
+        "integer",
+        "single",
+        "double",
+        "payload",
+        "observed",
+        "guid"
+      ],
+      "geometry_type": null,
+      "layer_metadata": {
+        "ALIAS_NAME": "display alias"
+      },
+      "ogr_subtypes": [
+        "OFSTNone",
+        "OFSTInt16",
+        "OFSTNone",
+        "OFSTFloat32",
+        "OFSTNone",
+        "OFSTNone",
+        "OFSTNone",
+        "OFSTNone"
+      ],
+      "ogr_types": [
+        "OFTString",
+        "OFTInteger",
+        "OFTInteger",
+        "OFTReal",
+        "OFTReal",
+        "OFTBinary",
+        "OFTDateTime",
+        "OFTString"
+      ]
+    }
+  }
+]

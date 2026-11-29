@@ -1,0 +1,1 @@
+SELECT id, CASE WHEN id > 0 THEN k ELSE 2147483647 + 1 END AS v, ST_X(ST_GeomFromWKB(qa.geom)) FROM qa ORDER BY id

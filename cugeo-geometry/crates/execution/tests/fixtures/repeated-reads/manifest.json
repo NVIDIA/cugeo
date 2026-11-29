@@ -1,0 +1,106 @@
+{
+ "capture_sha256": "4e09fcbc9b5977367ee9511c61f4e7ffe60c0c467f56ed54177a1f42ea914d6c",
+ "cases": [
+  {
+   "name": "point-within-area"
+  },
+  {
+   "name": "point-within-area-wkb"
+  },
+  {
+   "name": "point-within-area-region-wkb"
+  },
+  {
+   "name": "point-within-area-min-wkb"
+  },
+  {
+   "name": "area-contains-point-count"
+  },
+  {
+   "name": "exists-same-key"
+  },
+  {
+   "name": "point-near-third",
+   "narrowed_rows": 1
+  },
+  {
+   "name": "point-near-absent",
+   "narrowed_rows": 0
+  },
+  {
+   "name": "same-key-pairs"
+  },
+  {
+   "name": "near-pairs-pruned"
+  },
+  {
+   "name": "near-pairs-labelled",
+   "narrowed_rows": 4
+  },
+  {
+   "name": "near-pairs-keyed",
+   "narrowed_rows": 6
+  },
+  {
+   "name": "near-both-labelled",
+   "shared_narrowed_rows": 4
+  },
+  {
+   "name": "near-both-keyed",
+   "shared_narrowed_rows": 6
+  },
+  {
+   "name": "near-labels-differ"
+  },
+  {
+   "name": "near-pairs-cte"
+  }
+ ],
+ "generator": "not in the repository: tools/repeated_reads_file_fixture.py; removed with the live PostGIS reference",
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\"",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "area-contains-point-count.sql": "4150b504c564372e0e55f4e4eb0ae5e56cf609c52fe4c50ffb4976d0d73b99ee",
+  "area-contains-point-count.tsv": "97b5475cecbd8b9619ab4577eee6f0f0120cd9980e21a513739dacfebca02bc5",
+  "exists-same-key.sql": "3060f7b579068a3bdb5f19a5bae6d69e1fa11f20662266f67056b07d0bcfa56e",
+  "exists-same-key.tsv": "0a48519a3fa52362fad59284015817f6679699526acdb01ff16acf575fa945a3",
+  "near-both-keyed.sql": "35cded27ec50ea40d6fc457240bcde128a59ef6e300d5e5b91551742d39d0eb1",
+  "near-both-keyed.tsv": "5455051f2fe831bb40890754ac09d7249cd200942b3ceddf4cafdf34b21d5c33",
+  "near-both-labelled.sql": "2798c2c6eaa243883713512f44cf6bffe711f2bdc0841ae36cdb4f70d1bcdbc4",
+  "near-both-labelled.tsv": "f148cfd95197c228ad28ac0221b2fc51305fd7a3af1e82249735462f37b11f96",
+  "near-labels-differ.sql": "58ddc540fbabcb5d905531cdfc4688ac716818af26968ff408effaad2ee1851c",
+  "near-labels-differ.tsv": "279368951a99e355f4bec8755624d8a3a5a213af889b45f6fc81f7e183fe5eb8",
+  "near-pairs-cte.sql": "fcc333945712b36e1c8a1e65f96b6a7a51fcd0d5a40ca3236c05ced69496275e",
+  "near-pairs-cte.tsv": "2f0b95eca1a80ad8e795cce3d69f5394454ecbcbcc9e47ec50d91d15f6254980",
+  "near-pairs-keyed.sql": "ca92b8aa6979fe7c3219e4badeb5c364aa95e14d183177f4540eb07747b381e8",
+  "near-pairs-keyed.tsv": "48b471c108d30c20f23598c0a9315545d33f5567eed497ee56a4cd4b2f83018b",
+  "near-pairs-labelled.sql": "07faa264a7561c79ce35cafc15d4ad3065e63c8b56c569a523848521ccf82bae",
+  "near-pairs-labelled.tsv": "3cc3e024f93aebc448b140462fcdfaf18aa5d8a85b239b80f11182a13a2adc3a",
+  "near-pairs-pruned.sql": "6bb4774de541b3c1814c8955b833af2c7ec0af3e03b18ae2f61856b32800d7d2",
+  "near-pairs-pruned.tsv": "9826cf25d43afcb3e4c55959db9a533dc2c1f9845eff6d5640bbd4cb52d8c0bf",
+  "point-near-absent.sql": "f2fb85dcaabd3f643475d10bee5cc4071ce27df6292a339b18c4c919f37b560e",
+  "point-near-absent.tsv": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "point-near-third.sql": "3c43667a5e0058f289997d2d7e5f29ff8658f9033b732e753a892db96c38b5dd",
+  "point-near-third.tsv": "9d12bc6c7eea84d753a26ceb07f1e0011afef3f3c357c29f0636550adbba2350",
+  "point-within-area-min-wkb.sql": "c25bc64327e9b906a96347b04a55246f294513f912f8f3285bc066eaa92a22f2",
+  "point-within-area-min-wkb.tsv": "04163479f3d84ff49147d9a4469bcd479c8f1c38732fe04eddca94644ee899a9",
+  "point-within-area-region-wkb.sql": "9a517da3e8315c92a2f8f317b153fa723c80290414109398df7e838871e768e9",
+  "point-within-area-region-wkb.tsv": "0635ded93b0aeca630924b4135854c5f4f1d9839e5ad9b5c6d827096609ee972",
+  "point-within-area-wkb.sql": "99a5f232cbef6936c25d3b4a71cae19cf3ccc7343aadb371f884b20997ef3032",
+  "point-within-area-wkb.tsv": "74ab007264df0e0d20e4661ed302bf34c9c995757194e73d313746fe193d09b9",
+  "point-within-area.sql": "ee1ed9feab96bd3c93b37b121f1e670c052dac0a7e61ce80b092ea8489713140",
+  "point-within-area.tsv": "ca0228344a6655d546c3d044d6073752502176bf19d364088c0e5cf03590740b",
+  "rr.parquet": "9e73f89b5f392dc3c93f039c866185efdebc06b73d9169794124a44fe06815ea",
+  "same-key-pairs.sql": "106a81eb5a481fa07f7dfc3e179551d817ecf0a00f90d8669b36696b7fdb4fdc",
+  "same-key-pairs.tsv": "629a45d88d6f9ee0aca1a1c2e904404bd8bb34a8f6cf59f63d50f87a6f7b0220"
+ }
+}

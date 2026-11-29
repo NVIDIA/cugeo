@@ -1,0 +1,3 @@
+SELECT g, MIN(f) FILTER (WHERE f > 0), SUM(f) FILTER (WHERE f < 2), AVG(f) FILTER (WHERE f >= 0),
+       COUNT(*) FILTER (WHERE x > 0)
+FROM wt GROUP BY g

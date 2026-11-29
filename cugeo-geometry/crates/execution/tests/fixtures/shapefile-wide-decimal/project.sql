@@ -1,0 +1,1 @@
+SELECT "ID", "W19", "W19S", "W38", "W38S" FROM ws

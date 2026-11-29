@@ -1,0 +1,1 @@
+SELECT l.id AS id, l.payload AS payload_left, l.bin AS bin_left, ST_GeomFromWKB(l.geom) AS geom, r.zone_id AS zone_id, r.payload AS payload_right, r.bin AS bin_right FROM points l left JOIN regions r ON ST_Intersects(ST_GeomFromWKB(l.geom),ST_GeomFromWKB(r.geom))

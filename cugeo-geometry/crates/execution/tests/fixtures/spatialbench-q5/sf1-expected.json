@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "source_repository": "https://github.com/apache/sedona-spatialbench",
+  "source_revision": "02572d236839e91a02625ea7c0b0e607452c3556",
+  "query_source": "spatialbench-queries/print_queries.py:SpatialBenchBenchmark.q5",
+  "query_source_sha256": "cef659dd50fef5bab479fe27e6e5af757fc991df6067727cd51b298a73d5e7ab",
+  "query_sql_sha256": "8b032e2ac8e615a313567ea0ec1889a411415148ca25e400c1b6fe14aad202c6",
+  "source_csv": "benchmark/answers/sf1/q5.csv",
+  "source_csv_sha256": "0140c1fa3f520f0f89b72d70845c8b91799cb404472e3cc6648b7553c42e8db4",
+  "source_parquet": "benchmark/answers/sf1/q5.parquet",
+  "source_parquet_sha256": "62c949f968c84d5617cc12acc053d0d37b591bc4a8920cd5b68d525eb9ea38c0",
+  "rows_derivation": "Rows, keys and order are the source answer's; monthly_travel_hull_area is PostGIS 3.6.4 ST_Area(ST_ConvexHull(ST_Collect(...))) bit for bit, which the source answer matched on 63 of 100 rows.",
+  "canonical_tsv_sha256": "8272aa4c42a16481dda1452fb6703f3604869e1dda4b674f7e67527fa58981cd",
+  "canonical_tsv_format": {
+    "encoding": "UTF-8",
+    "line_ending": "LF",
+    "terminal_line_ending": true,
+    "header": true,
+    "column_separator": "TAB",
+    "column_order": "Parquet schema order",
+    "string_normalization": "UTF-8 bytes unchanged",
+    "integer_normalization": "base-10 without leading zeroes",
+    "timestamp_normalization": "timezone-naive ISO-8601 YYYY-MM-DDTHH:MM:SS.ffffff",
+    "float64_normalization": "shortest round-trip decimal (Python repr)",
+    "null_normalization": "\\N"
+  },
+  "row_count": 100,
+  "columns": [
+    { "name": "c_custkey", "type": "int64", "nullable": true, "null_count": 0 },
+    { "name": "customer_name", "type": "large_string", "nullable": true, "null_count": 0 },
+    { "name": "pickup_month", "type": "timestamp[us]", "nullable": true, "null_count": 0 },
+    { "name": "monthly_travel_hull_area", "type": "float64", "nullable": true, "null_count": 0 },
+    { "name": "dropoff_count", "type": "int64", "nullable": true, "null_count": 0 }
+  ],
+  "first_row": [10609, "Customer#000010609", "1998-05-01T00:00:00.000000", 36943.5600373373, 11],
+  "last_row": [5842, "Customer#000005842", "1993-09-01T00:00:00.000000", 30614.710538168853, 8],
+  "first_canonical_tsv_row": "10609\tCustomer#000010609\t1998-05-01T00:00:00.000000\t36943.5600373373\t11",
+  "last_canonical_tsv_row": "5842\tCustomer#000005842\t1993-09-01T00:00:00.000000\t30614.710538168853\t8"
+}

@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+parent = "none"
+class = "novel"
+expect = "reference"
+family = "input"
+nearest = "Q1"
+why = "whole-input COUNT(*) projects no column (row count from the Parquet footers)"
+
+[admission]
+outcome = "admit"
+tier0 = true
+
+[compare]
+oracle = "duckdb,sedonadb"
+order = "bag"
+ties = "none"
+values = "exact"

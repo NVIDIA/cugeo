@@ -1,0 +1,1 @@
+SELECT id, ST_NPoints(ST_Buffer(ST_GeomFromWKB(geom), 0.5, 'quad_segs=4294967304')) AS n8, ST_Area(ST_Buffer(ST_GeomFromWKB(geom), 0.5, 'quad_segs=4294967304')) AS a8, ST_NPoints(ST_Buffer(ST_GeomFromWKB(geom), 0.5, E'quad_segs=\0134')) AS n4, ST_Area(ST_Buffer(ST_GeomFromWKB(geom), 0.5, E'quad_segs=\0134')) AS a4 FROM shapes ORDER BY id

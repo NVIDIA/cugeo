@@ -1,0 +1,1 @@
+SELECT b19_2,id,b19_2 FROM we

@@ -1,0 +1,93 @@
+{
+ "capture_sha256": "ca8feeb379818be3bf46cab562191972a1eb08c473fb7af7391f05d8d656de6c",
+ "cases": [
+  {
+   "declared_empty": false,
+   "name": "default",
+   "rows": {
+    "candidates": 8,
+    "clipped": 9,
+    "exposure": 14,
+    "hits": 19,
+    "qualifying": 11,
+    "ratios": 14,
+    "risk": 6
+   },
+   "threshold": 0.15
+  },
+  {
+   "declared_empty": false,
+   "name": "threshold20",
+   "rows": {
+    "candidates": 8,
+    "clipped": 9,
+    "exposure": 14,
+    "hits": 19,
+    "qualifying": 7,
+    "ratios": 14,
+    "risk": 6
+   },
+   "threshold": 0.2
+  },
+  {
+   "declared_empty": true,
+   "name": "declared_empty",
+   "rows": {
+    "candidates": 8,
+    "clipped": 9,
+    "exposure": 14,
+    "hits": 19,
+    "qualifying": 0,
+    "ratios": 14,
+    "risk": 0
+   },
+   "threshold": 0.6
+  }
+ ],
+ "documentation": [
+  "README.md"
+ ],
+ "donor": {
+  "_data.py": "e97e459dbd26fd7b2194629712ea17eaa84413cf9fb1f5875e106e7e48546897",
+  "insurance_flood_screening.py": "d1dcc467d151d1e4f02cfebfa4b6c15d370aba166dc014d032014479b290c213",
+  "revision": "df04ce715479c9480714db70a4c06245020653f2"
+ },
+ "environment": {
+  "pyarrow": "25.0.1",
+  "python": "3.13.18"
+ },
+ "generator": "tools/insurance_flood_file_fixture.py",
+ "input_sha256": {
+  "tests/fixtures/pilot-workflow-inputs/inputs.json": "2c060ab168c981bd4fd525032d93ad885ee34904246dcc986a8aaa5f48c58313"
+ },
+ "parameters": {
+  "srid": 0,
+  "thresholds": [
+   0.15,
+   0.2,
+   0.6
+  ],
+  "units": "coordinate units"
+ },
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\" TOPOLOGY",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "admin_boundary.parquet": "1b0417a6c6de6164e81a748d1acd5a8197be5d3984beacbda4f4e721b1c912c0",
+  "complete.sql": "f7b79e43ec40a944dd7394e309002f29846cf91497e658ecd4f1d697ee252035",
+  "declared_empty-answers.json": "cd9db1475dcaed008f98b088434fd9f8c553faeb27d9fe99098ad900bc4a6652",
+  "default-answers.json": "3fd56b6e71b43ad009b9042d72c11504d2acb858c054480ed310e70f5224729d",
+  "flood_zones.parquet": "35e7f8bb4eaf9fbb66ec0ec04084079354e7c2f263882f7baf2e12be263927c9",
+  "parcels.parquet": "9eccdadfbd69fc0cbfdc1471e97bfe0c67bd4ce33554e5d6b97281cc9aa9ddbd",
+  "staged.sql": "6a5ddbb450231517b2f09099b7b95463495a0de1919165a3acd29243f1776f44",
+  "threshold20-answers.json": "4f758e1bb1565c8948de510b37cb8f5b32988953a46612b9d547503bef008dff"
+ }
+}

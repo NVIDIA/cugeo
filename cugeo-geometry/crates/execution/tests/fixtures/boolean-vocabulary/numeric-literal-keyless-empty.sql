@@ -1,0 +1,1 @@
+SELECT COALESCE(sum(i8), 0) AS s8, COALESCE(sum(i4), 0) AS s4, COALESCE(avg(i4), 0) AS a4, CASE WHEN sum(i8) IS NULL THEN 0 ELSE sum(i8) END AS c8, COALESCE(sum(i8), 0) + 1 AS p8 FROM vals WHERE id < 0

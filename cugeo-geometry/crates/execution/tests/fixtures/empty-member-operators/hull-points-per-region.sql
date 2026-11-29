@@ -1,0 +1,1 @@
+SELECT a.id AS a, ST_Area(ST_ConvexHull(ST_Collect(ST_GeomFromWKB(t.geometry)))) AS area FROM mpoly a JOIN targets t ON ST_DWithin(ST_GeomFromWKB(a.geometry), ST_GeomFromWKB(t.geometry), 12) GROUP BY a.id

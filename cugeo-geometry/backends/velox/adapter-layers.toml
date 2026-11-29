@@ -1,0 +1,106 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+# All handwritten C/C++ production and example sources are covered.
+# Ordering is a dependency direction, not a license to add unrelated imports.
+[budget]
+warn_lines = 800
+fail_lines = 1500
+driver_target_lines = 400
+
+[[layer]]
+id = "C"
+name = "contracts"
+[[layer]]
+id = "E"
+name = "errors"
+[[layer]]
+id = "I"
+name = "interop"
+[[layer]]
+id = "R"
+name = "runtime"
+[[layer]]
+id = "O"
+name = "operation drivers"
+[[layer]]
+id = "B"
+name = "registration"
+[[layer]]
+id = "T"
+name = "examples and tests"
+
+[includes]
+public_prefixes = ["cugeo/geometry/velox/"]
+forbidden_prefixes = ["cugeo/geometry/cudf/", "backends/cudf/", "cugeo/geometry/cuda/src/", "geos/", "geos_c.h"]
+
+[rules]
+engine_free_layers = ["C"]
+engine_free_prefixes = ["velox/", "cudf/", "rmm/", "cuda/"]
+process_resource_layers = ["T"]
+shared_roots = ["../../common/metadata"]
+
+[coverage]
+patterns = ["include/**/*.h", "include/**/*.hpp", "src/**/*.cpp", "src/**/*.h",
+            "src/**/*.hpp", "src/**/*.cu", "src/**/*.cuh", "src/**/*.inl",
+            "examples/**/*.cpp", "tests/**/*.cpp"]
+importers_of_layers = ["C", "E", "I", "R", "O", "B"]
+
+[dependencies]
+C = ["C"]
+E = ["C", "E"]
+I = ["C", "E", "I"]
+R = ["C", "E", "R"]
+O = ["C", "E", "I", "R", "O"]
+B = ["C", "E", "R", "O", "B"]
+T = ["C", "E", "I", "R", "O", "B", "T"]
+
+[files]
+"examples/embedding.h" = "T"
+"examples/embedding_contract.cpp" = "T"
+"include/cugeo/geometry/velox/runtime/resource.h" = "R"
+"src/runtime/resource.cpp" = "R"
+"include/cugeo/geometry/velox/registration/rewrite.h" = "B"
+"src/registration/rewrite.cpp" = "B"
+"include/cugeo/geometry/velox/registration/source.h" = "B"
+"src/registration/source.cpp" = "B"
+"include/cugeo/geometry/velox/contracts/passthrough.h" = "C"
+"include/cugeo/geometry/velox/errors/errors.h" = "E"
+"src/errors/errors.cpp" = "E"
+"include/cugeo/geometry/velox/contracts/function_config.h" = "C"
+"include/cugeo/geometry/velox/registration/schema.h" = "B"
+"include/cugeo/geometry/velox/registration/function.h" = "B"
+"src/registration/function.cpp" = "B"
+"include/cugeo/geometry/velox/interop/columns.h" = "I"
+"src/interop/columns.cpp" = "I"
+"include/cugeo/geometry/velox/interop/function_values.h" = "I"
+"src/interop/function_values.cpp" = "I"
+"src/interop/null_payloads.cu" = "I"
+"include/cugeo/geometry/velox/exec/function.h" = "O:function"
+"src/exec/function.cpp" = "O:function"
+"include/cugeo/geometry/velox/contracts/join.h" = "C"
+"include/cugeo/geometry/velox/registration/join.h" = "B"
+"src/registration/join.cpp" = "B"
+"include/cugeo/geometry/velox/exec/passthrough.h" = "O:passthrough"
+"src/exec/passthrough.cpp" = "O:passthrough"
+"include/cugeo/geometry/velox/exec/join.h" = "O:join"
+"include/cugeo/geometry/velox/exec/join_state.h" = "O:join"
+"src/exec/join_state.cpp" = "O:join"
+"src/exec/join_build.cpp" = "O:join"
+"src/exec/join_probe.cpp" = "O:join"
+"include/cugeo/geometry/velox/registration/registration.h" = "B"
+"include/cugeo/geometry/velox/registration/passthrough.h" = "B"
+"src/registration/registration.cpp" = "B"
+"examples/cudf_smoke.cpp" = "T"
+"examples/engine_resource_contract.cpp" = "T"
+"examples/refusal_contract.cpp" = "T"
+"examples/session_contract.cpp" = "T"
+"examples/cudf_join.cpp" = "T"
+"examples/cudf_join_contract.cpp" = "T"
+"examples/cudf_functions.cpp" = "T"
+"examples/cudf_validity.cpp" = "T"
+"examples/cudf_file.cpp" = "T"
+"examples/arrow_bitmap_contract.cpp" = "T"
+
+"examples/benchmark_fixture.h" = "T"
+"examples/cudf_benchmark.cpp" = "T"

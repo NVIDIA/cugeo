@@ -1,0 +1,1029 @@
+{
+  "$schema": "https://curaster.local/schemas/fixture-oracle-manifest-v1.json",
+  "manifest_type": "curaster-fixture-oracle-manifest",
+  "schema_version": 1,
+  "fixtures": [
+    {
+      "id": "tiff.nvtiff-c1-deflate-tile16-p2",
+      "artifact": {
+        "path": "deflate_tile16_p2.tif",
+        "sha256": "3770d842fa330c84ba923eba83d358bc58e2e429fdd9c7fc43ab2dd5faeec057",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "nvtiff-c1-deterministic-u16",
+        "file": {
+          "path": "deflate_tile16_p2.u16",
+          "sha256": "280d8075f30839d648730503808d36279411ce4e38a9ecddc17995433858c7e4",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_nvtiff_c1_fixtures.py",
+          "revision": "working-tree-2026-09-28",
+          "retrieved_on": "2026-09-28",
+          "description": "Deterministic UInt16 C1 ramp with arithmetic ripple; no random input."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Licensed under the Apache License, Version 2.0."
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "nvtiff-c1-gdal-tiff-v1",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "command": [
+          "python3",
+          "scripts/generate_nvtiff_c1_fixtures.py"
+        ],
+        "options": {
+          "compression": "DEFLATE",
+          "compression_code": 8,
+          "organization": "tile",
+          "byte_order": "little",
+          "predictor": 2,
+          "photometric": "minisblack",
+          "dimensions": [
+            83,
+            71,
+            1
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_nvtiff_c1_fixtures.py",
+            "sha256": "8560574d490dd76f92d9ebc265646ab992f1e5d8605ac99a3f7f7c6d8f6a407c",
+            "media_type": "text/x-python"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 83,
+        "height": 71,
+        "components": 1,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "tile",
+        "block": {
+          "kind": "tile",
+          "width": 16,
+          "height": 16
+        },
+        "compression": "deflate",
+        "predictor": "horizontal",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          83,
+          71
+        ],
+        "metadata": {
+          "authority": "native-tiff-parser",
+          "edge_block": true
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "layout": "row-major",
+          "sample_byte_order": "little-endian",
+          "linked_libtiff": "LIBTIFF, Version 4.5.1"
+        },
+        "pixels": {
+          "path": "deflate_tile16_p2.u16",
+          "sha256": "280d8075f30839d648730503808d36279411ce4e38a9ecddc17995433858c7e4",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff.nvtiff-c1-deflate-tile256-p2",
+      "artifact": {
+        "path": "deflate_tile256_p2.tif",
+        "sha256": "60b5328152ab40a930bb586e9246cd5426e9f5ffab564cf86a915e7caca5aef8",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "nvtiff-c1-deterministic-u16",
+        "file": {
+          "path": "deflate_tile256_p2.u16",
+          "sha256": "551d82be191cce4a0733fd402aa22857a013dc957fa05d3dcc897489a819a9d3",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_nvtiff_c1_fixtures.py",
+          "revision": "working-tree-2026-09-28",
+          "retrieved_on": "2026-09-28",
+          "description": "Deterministic UInt16 C1 ramp with arithmetic ripple; no random input."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Licensed under the Apache License, Version 2.0."
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "nvtiff-c1-gdal-tiff-v1",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "command": [
+          "python3",
+          "scripts/generate_nvtiff_c1_fixtures.py"
+        ],
+        "options": {
+          "compression": "DEFLATE",
+          "compression_code": 8,
+          "organization": "tile",
+          "byte_order": "little",
+          "predictor": 2,
+          "photometric": "minisblack",
+          "dimensions": [
+            300,
+            280,
+            1
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_nvtiff_c1_fixtures.py",
+            "sha256": "8560574d490dd76f92d9ebc265646ab992f1e5d8605ac99a3f7f7c6d8f6a407c",
+            "media_type": "text/x-python"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 300,
+        "height": 280,
+        "components": 1,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "tile",
+        "block": {
+          "kind": "tile",
+          "width": 256,
+          "height": 256
+        },
+        "compression": "deflate",
+        "predictor": "horizontal",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          300,
+          280
+        ],
+        "metadata": {
+          "authority": "native-tiff-parser",
+          "edge_block": true
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "layout": "row-major",
+          "sample_byte_order": "little-endian",
+          "linked_libtiff": "LIBTIFF, Version 4.5.1"
+        },
+        "pixels": {
+          "path": "deflate_tile256_p2.u16",
+          "sha256": "551d82be191cce4a0733fd402aa22857a013dc957fa05d3dcc897489a819a9d3",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff.nvtiff-c1-deflate-tile16-p1",
+      "artifact": {
+        "path": "deflate_tile16_p1.tif",
+        "sha256": "0ab02fbc5dcbd264adf5d88aee554824b2de2cf028a7ef685e76256fe77edf25",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "nvtiff-c1-deterministic-u16",
+        "file": {
+          "path": "deflate_tile16_p1.u16",
+          "sha256": "280d8075f30839d648730503808d36279411ce4e38a9ecddc17995433858c7e4",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_nvtiff_c1_fixtures.py",
+          "revision": "working-tree-2026-09-28",
+          "retrieved_on": "2026-09-28",
+          "description": "Deterministic UInt16 C1 ramp with arithmetic ripple; no random input."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Licensed under the Apache License, Version 2.0."
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "nvtiff-c1-gdal-tiff-v1",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "command": [
+          "python3",
+          "scripts/generate_nvtiff_c1_fixtures.py"
+        ],
+        "options": {
+          "compression": "DEFLATE",
+          "compression_code": 8,
+          "organization": "tile",
+          "byte_order": "little",
+          "predictor": 1,
+          "photometric": "minisblack",
+          "dimensions": [
+            83,
+            71,
+            1
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_nvtiff_c1_fixtures.py",
+            "sha256": "8560574d490dd76f92d9ebc265646ab992f1e5d8605ac99a3f7f7c6d8f6a407c",
+            "media_type": "text/x-python"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 83,
+        "height": 71,
+        "components": 1,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "tile",
+        "block": {
+          "kind": "tile",
+          "width": 16,
+          "height": 16
+        },
+        "compression": "deflate",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          83,
+          71
+        ],
+        "metadata": {
+          "authority": "native-tiff-parser",
+          "edge_block": true
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "layout": "row-major",
+          "sample_byte_order": "little-endian",
+          "linked_libtiff": "LIBTIFF, Version 4.5.1",
+          "nvtiff_direct": "explicit-rejection"
+        },
+        "pixels": {
+          "path": "deflate_tile16_p1.u16",
+          "sha256": "280d8075f30839d648730503808d36279411ce4e38a9ecddc17995433858c7e4",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff.nvtiff-c1-lzw-tile16-p2",
+      "artifact": {
+        "path": "lzw_tile16_p2.tif",
+        "sha256": "9fda155872e87a0f889804fb20bc8dac2157611f918214d44577629b3c44e312",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "nvtiff-c1-deterministic-u16",
+        "file": {
+          "path": "lzw_tile16_p2.u16",
+          "sha256": "280d8075f30839d648730503808d36279411ce4e38a9ecddc17995433858c7e4",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_nvtiff_c1_fixtures.py",
+          "revision": "working-tree-2026-09-28",
+          "retrieved_on": "2026-09-28",
+          "description": "Deterministic UInt16 C1 ramp with arithmetic ripple; no random input."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Licensed under the Apache License, Version 2.0."
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "nvtiff-c1-gdal-tiff-v1",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "command": [
+          "python3",
+          "scripts/generate_nvtiff_c1_fixtures.py"
+        ],
+        "options": {
+          "compression": "LZW",
+          "compression_code": 8,
+          "organization": "tile",
+          "byte_order": "little",
+          "predictor": 2,
+          "photometric": "minisblack",
+          "dimensions": [
+            83,
+            71,
+            1
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_nvtiff_c1_fixtures.py",
+            "sha256": "8560574d490dd76f92d9ebc265646ab992f1e5d8605ac99a3f7f7c6d8f6a407c",
+            "media_type": "text/x-python"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 83,
+        "height": 71,
+        "components": 1,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "tile",
+        "block": {
+          "kind": "tile",
+          "width": 16,
+          "height": 16
+        },
+        "compression": "lzw",
+        "predictor": "horizontal",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          83,
+          71
+        ],
+        "metadata": {
+          "authority": "native-tiff-parser",
+          "edge_block": true
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "layout": "row-major",
+          "sample_byte_order": "little-endian",
+          "linked_libtiff": "LIBTIFF, Version 4.5.1",
+          "nvtiff_direct": "explicit-rejection"
+        },
+        "pixels": {
+          "path": "lzw_tile16_p2.u16",
+          "sha256": "280d8075f30839d648730503808d36279411ce4e38a9ecddc17995433858c7e4",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff.nvtiff-c1-deflate-tile16-p2-miniswhite",
+      "artifact": {
+        "path": "deflate_tile16_p2_miniswhite.tif",
+        "sha256": "f370ca6f2fd5a92bbb978b99f21c6affa60736bf487ba969b2a43eda8a4fc352",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "nvtiff-c1-deterministic-u16",
+        "file": {
+          "path": "deflate_tile16_p2_miniswhite.u16",
+          "sha256": "280d8075f30839d648730503808d36279411ce4e38a9ecddc17995433858c7e4",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_nvtiff_c1_fixtures.py",
+          "revision": "working-tree-2026-09-28",
+          "retrieved_on": "2026-09-28",
+          "description": "Deterministic UInt16 C1 ramp with arithmetic ripple; no random input."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Licensed under the Apache License, Version 2.0."
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "nvtiff-c1-gdal-tiff-v1",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "command": [
+          "python3",
+          "scripts/generate_nvtiff_c1_fixtures.py"
+        ],
+        "options": {
+          "compression": "DEFLATE",
+          "compression_code": 8,
+          "organization": "tile",
+          "byte_order": "little",
+          "predictor": 2,
+          "photometric": "miniswhite",
+          "dimensions": [
+            83,
+            71,
+            1
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_nvtiff_c1_fixtures.py",
+            "sha256": "8560574d490dd76f92d9ebc265646ab992f1e5d8605ac99a3f7f7c6d8f6a407c",
+            "media_type": "text/x-python"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 83,
+        "height": 71,
+        "components": 1,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "tile",
+        "block": {
+          "kind": "tile",
+          "width": 16,
+          "height": 16
+        },
+        "compression": "deflate",
+        "predictor": "horizontal",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          83,
+          71
+        ],
+        "metadata": {
+          "authority": "native-tiff-parser",
+          "edge_block": true
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "layout": "row-major",
+          "sample_byte_order": "little-endian",
+          "linked_libtiff": "LIBTIFF, Version 4.5.1",
+          "nvtiff_direct": "explicit-rejection"
+        },
+        "pixels": {
+          "path": "deflate_tile16_p2_miniswhite.u16",
+          "sha256": "280d8075f30839d648730503808d36279411ce4e38a9ecddc17995433858c7e4",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff.nvtiff-c1-deflate-bigtiff-tile64x32-p2",
+      "artifact": {
+        "path": "deflate_bigtiff_tile64x32_p2.tif",
+        "sha256": "8a90f24caa49ef19fb562ef583603e4b815d1fc82ce2c4125f4c0e03f47eda10",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "nvtiff-c1-deterministic-u16",
+        "file": {
+          "path": "deflate_bigtiff_tile64x32_p2.u16",
+          "sha256": "551d82be191cce4a0733fd402aa22857a013dc957fa05d3dcc897489a819a9d3",
+          "media_type": "application/octet-stream"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_nvtiff_c1_fixtures.py",
+          "revision": "working-tree-2026-09-28",
+          "retrieved_on": "2026-09-28",
+          "description": "Deterministic UInt16 C1 ramp with arithmetic ripple; no random input."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Licensed under the Apache License, Version 2.0."
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "nvtiff-c1-gdal-tiff-v1",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "command": [
+          "python3",
+          "scripts/generate_nvtiff_c1_fixtures.py"
+        ],
+        "options": {
+          "compression": "DEFLATE",
+          "compression_code": 8,
+          "organization": "tile",
+          "byte_order": "little",
+          "predictor": 2,
+          "photometric": "minisblack",
+          "dimensions": [
+            300,
+            280,
+            1
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_nvtiff_c1_fixtures.py",
+            "sha256": "8560574d490dd76f92d9ebc265646ab992f1e5d8605ac99a3f7f7c6d8f6a407c",
+            "media_type": "text/x-python"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "bigtiff",
+        "width": 300,
+        "height": 280,
+        "components": 1,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "tile",
+        "block": {
+          "kind": "tile",
+          "width": 64,
+          "height": 32
+        },
+        "compression": "deflate",
+        "predictor": "horizontal",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          300,
+          280
+        ],
+        "metadata": {
+          "authority": "native-tiff-parser",
+          "edge_block": true
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "layout": "row-major",
+          "sample_byte_order": "little-endian",
+          "linked_libtiff": "LIBTIFF, Version 4.5.1",
+          "nvtiff_direct": "explicit-rejection"
+        },
+        "pixels": {
+          "path": "deflate_bigtiff_tile64x32_p2.u16",
+          "sha256": "551d82be191cce4a0733fd402aa22857a013dc957fa05d3dcc897489a819a9d3",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff.nvtiff-c1-deflate32946-tile16-p2",
+      "artifact": {
+        "path": "deflate32946_tile16_p2.tif",
+        "sha256": "54aa07e83c4968f7eda4d95806969e0e1a05ac2978bc7bc242271b7493d91639",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "nvtiff-c1-deterministic-u16",
+        "file": {
+          "path": "deflate_tile16_p2.tif",
+          "sha256": "3770d842fa330c84ba923eba83d358bc58e2e429fdd9c7fc43ab2dd5faeec057",
+          "media_type": "image/tiff"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_nvtiff_c1_fixtures.py",
+          "revision": "working-tree-2026-09-28",
+          "retrieved_on": "2026-09-28",
+          "description": "Deterministic UInt16 C1 ramp with arithmetic ripple; no random input."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Licensed under the Apache License, Version 2.0."
+        }
+      },
+      "recipe": {
+        "kind": "mutation",
+        "id": "nvtiff-c1-tag-mutation-v1",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "command": [
+          "python3",
+          "scripts/generate_nvtiff_c1_fixtures.py"
+        ],
+        "options": {
+          "compression": "DEFLATE",
+          "compression_code": 32946,
+          "organization": "tile",
+          "byte_order": "little",
+          "predictor": 2,
+          "photometric": "minisblack",
+          "dimensions": [
+            83,
+            71,
+            1
+          ]
+        },
+        "inputs": [
+          {
+            "path": "deflate_tile16_p2.tif",
+            "sha256": "3770d842fa330c84ba923eba83d358bc58e2e429fdd9c7fc43ab2dd5faeec057",
+            "media_type": "image/tiff"
+          },
+          {
+            "path": "../../../scripts/generate_nvtiff_c1_fixtures.py",
+            "sha256": "8560574d490dd76f92d9ebc265646ab992f1e5d8605ac99a3f7f7c6d8f6a407c",
+            "media_type": "text/x-python"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 83,
+        "height": 71,
+        "components": 1,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "tile",
+        "block": {
+          "kind": "tile",
+          "width": 16,
+          "height": 16
+        },
+        "compression": "deflate",
+        "predictor": "horizontal",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          83,
+          71
+        ],
+        "metadata": {
+          "authority": "native-tiff-parser",
+          "edge_block": true
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "layout": "row-major",
+          "sample_byte_order": "little-endian",
+          "linked_libtiff": "LIBTIFF, Version 4.5.1"
+        },
+        "pixels": {
+          "path": "deflate_tile16_p2.u16",
+          "sha256": "280d8075f30839d648730503808d36279411ce4e38a9ecddc17995433858c7e4",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff.nvtiff-c1-deflate-tile16-p2-corrupt",
+      "artifact": {
+        "path": "deflate_tile16_p2_corrupt.tif",
+        "sha256": "bad93214d88474e4953a4a35a5e64841dee955299fe3e306b508bbb197463d13",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "nvtiff-c1-deterministic-u16",
+        "file": {
+          "path": "deflate_tile16_p2.tif",
+          "sha256": "3770d842fa330c84ba923eba83d358bc58e2e429fdd9c7fc43ab2dd5faeec057",
+          "media_type": "image/tiff"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_nvtiff_c1_fixtures.py",
+          "revision": "working-tree-2026-09-28",
+          "retrieved_on": "2026-09-28",
+          "description": "Deterministic UInt16 C1 ramp with arithmetic ripple; no random input."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Licensed under the Apache License, Version 2.0."
+        }
+      },
+      "recipe": {
+        "kind": "mutation",
+        "id": "nvtiff-c1-tag-mutation-v1",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "command": [
+          "python3",
+          "scripts/generate_nvtiff_c1_fixtures.py"
+        ],
+        "options": {
+          "compression": "DEFLATE",
+          "compression_code": 8,
+          "organization": "tile",
+          "byte_order": "little",
+          "predictor": 2,
+          "photometric": "minisblack",
+          "dimensions": [
+            83,
+            71,
+            1
+          ]
+        },
+        "inputs": [
+          {
+            "path": "deflate_tile16_p2.tif",
+            "sha256": "3770d842fa330c84ba923eba83d358bc58e2e429fdd9c7fc43ab2dd5faeec057",
+            "media_type": "image/tiff"
+          },
+          {
+            "path": "../../../scripts/generate_nvtiff_c1_fixtures.py",
+            "sha256": "8560574d490dd76f92d9ebc265646ab992f1e5d8605ac99a3f7f7c6d8f6a407c",
+            "media_type": "text/x-python"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 83,
+        "height": 71,
+        "components": 1,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "tile",
+        "block": {
+          "kind": "tile",
+          "width": 16,
+          "height": 16
+        },
+        "compression": "deflate",
+        "predictor": "horizontal",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          83,
+          71
+        ],
+        "metadata": {
+          "authority": "native-tiff-parser",
+          "edge_block": true
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "GDAL 3.8.4, released 2024/02/08"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "layout": "row-major",
+          "sample_byte_order": "little-endian",
+          "linked_libtiff": "LIBTIFF, Version 4.5.1"
+        },
+        "pixels": null,
+        "status": null,
+        "expected_error": {
+          "category": "CE_Failure",
+          "code": "1",
+          "message_contains": "TIFFReadEncodedTile() failed"
+        }
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "failure",
+        "failure_phase": "execute",
+        "destination_mutation": "permitted-after-enqueue"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+WITH catchments AS (SELECT a.id, ST_Buffer(ST_GeomFromWKB(a.g), 0.0) AS geom FROM ra a), served AS (SELECT p.id, p.k FROM join_points p WHERE EXISTS (SELECT 1 FROM catchments c WHERE ST_Within(ST_GeomFromWKB(p.g), c.geom))) SELECT s.id, s.k, (SELECT count(*) FROM catchments) AS catchments FROM served s

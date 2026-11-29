@@ -1,0 +1,1 @@
+SELECT * FROM (SELECT * FROM t JOIN u ON t.a = u.a) q ORDER BY 1

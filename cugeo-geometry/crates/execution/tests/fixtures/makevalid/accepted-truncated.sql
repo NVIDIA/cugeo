@@ -1,0 +1,1 @@
+SELECT s.id, ST_MakeValid(ST_GeomFromWKB(s.g), 'x=yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy method=bogus') FROM shapes s

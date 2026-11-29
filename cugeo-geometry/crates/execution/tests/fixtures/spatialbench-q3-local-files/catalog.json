@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "spatialbench-q3-local-files",
+  "sql": "-- Q3: Monthly trip statistics for a buffered box around Sedona city center\nSELECT\n   DATE_TRUNC('month', t.t_pickuptime) AS pickup_month, COUNT(t.t_tripkey) AS total_trips,\n   AVG(t.t_distance) AS avg_distance, AVG(t.t_dropofftime - t.t_pickuptime) AS avg_duration,\n   AVG(t.t_fare) AS avg_fare\nFROM trip t\nWHERE ST_DWithin(\n             ST_GeomFromWKB(t.t_pickuploc),\n             ST_GeomFromText('POLYGON((-111.9060 34.7347, -111.6160 34.7347, -111.6160 35.0047, -111.9060 35.0047, -111.9060 34.7347))'), -- ~26.5 km E-W by ~30 km N-S box around Sedona; corners ~20 km out\n             0.045 -- Additional 5km buffer\n     )\nGROUP BY pickup_month\nORDER BY pickup_month\n",
+  "tables": {
+    "trip": {
+      "path": "trip.parquet",
+      "format": "parquet",
+      "geometry_encoding": {
+        "t_pickuploc": "WKB"
+      },
+      "projected_columns": [
+        "t_tripkey",
+        "t_pickuploc",
+        "t_pickuptime",
+        "t_dropofftime",
+        "t_distance",
+        "t_fare"
+      ]
+    },
+    "journey": {
+      "path": "journey-renamed.parquet",
+      "format": "parquet",
+      "geometry_encoding": {
+        "origin_blob": "WKB"
+      },
+      "projected_columns": [
+        "journey_id",
+        "origin_blob",
+        "started_at",
+        "finished_at",
+        "length_exact",
+        "cost_exact"
+      ]
+    }
+  },
+  "expected": {
+    "path": "q3-expected.json",
+    "row_count": 5,
+    "order_by": [
+      "pickup_month ASC NULLS LAST"
+    ],
+    "comparison": "exact PostgreSQL result plus rational normalization"
+  }
+}

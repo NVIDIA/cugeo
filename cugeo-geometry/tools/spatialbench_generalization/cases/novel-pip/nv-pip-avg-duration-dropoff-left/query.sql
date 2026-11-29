@@ -1,0 +1,12 @@
+-- SPDX-FileCopyrightText: Copyright 2025-2026 The Apache Software Foundation
+-- SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+-- SPDX-License-Identifier: Apache-2.0
+-- Modified from Apache Sedona SpatialBench Q10; see cugeo-geometry/tools/spatialbench_generalization/NOTICE.
+
+-- Average duration of trips ending in each Arizona zone
+SELECT z.z_zonekey, z.z_name, AVG(t.t_dropofftime - t.t_pickuptime) AS avg_duration, COUNT(t.t_tripkey) AS trips
+FROM zone z LEFT JOIN trip t ON ST_Within(ST_GeomFromWKB(t.t_dropoffloc), ST_GeomFromWKB(z.z_boundary))
+WHERE z.z_region = 'US-AZ'
+GROUP BY z.z_zonekey, z.z_name
+ORDER BY avg_duration DESC NULLS LAST, z.z_zonekey ASC
+LIMIT 20

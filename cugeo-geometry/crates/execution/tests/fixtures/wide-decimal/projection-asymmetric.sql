@@ -1,0 +1,1 @@
+SELECT d12_2,id,d12_2,d19_4 FROM wd

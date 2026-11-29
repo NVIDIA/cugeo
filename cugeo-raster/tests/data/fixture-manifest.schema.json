@@ -1,0 +1,375 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://curaster.local/schemas/fixture-oracle-manifest-v1.json",
+  "title": "cugeo-raster fixture and oracle manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "manifest_type", "schema_version", "fixtures"],
+  "properties": {
+    "$schema": {"const": "https://curaster.local/schemas/fixture-oracle-manifest-v1.json"},
+    "manifest_type": {"const": "curaster-fixture-oracle-manifest"},
+    "schema_version": {"const": 1},
+    "fixtures": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/fixture"}
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "relative_path": {
+      "type": "string",
+      "minLength": 1,
+      "not": {"pattern": "^(?:/|[A-Za-z]:[\\\\/])"}
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "not": {
+        "pattern": "^\\s*(?:[Uu][Nn][Kk][Nn][Oo][Ww][Nn]|[Uu][Nn][Ss][Pp][Ee][Cc][Ii][Ff][Ii][Ee][Dd]|[Ll][Aa][Tt][Ee][Ss][Tt]|[Nn][Oo][Nn][Ee]|[Tt][Bb][Dd]|[Nn]/[Aa])\\s*$"
+      }
+    },
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"$ref": "#/$defs/relative_path"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "media_type": {"type": "string", "minLength": 1}
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "file", "provenance", "license"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "file": {"$ref": "#/$defs/file"},
+        "provenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "origin", "revision", "retrieved_on", "description"],
+          "properties": {
+            "kind": {
+              "enum": ["first-party", "third-party", "derived-third-party"]
+            },
+            "origin": {"type": "string", "minLength": 1},
+            "revision": {"type": "string", "minLength": 1},
+            "retrieved_on": {"type": "string", "minLength": 1},
+            "description": {"type": "string", "minLength": 1}
+          }
+        },
+        "license": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "url", "record", "redistribution", "required_notice"],
+          "properties": {
+            "name": {"type": "string", "minLength": 1},
+            "url": {"type": "string", "minLength": 1},
+            "record": {"$ref": "#/$defs/file"},
+            "redistribution": {
+              "enum": ["allowed", "allowed-with-notice", "restricted", "unknown"]
+            },
+            "required_notice": {
+              "oneOf": [
+                {"type": "null"},
+                {"type": "string", "pattern": "\\S"}
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "redistribution": {"const": "allowed-with-notice"}
+                }
+              },
+              "then": {
+                "properties": {
+                  "required_notice": {"type": "string", "pattern": "\\S"}
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "recipe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id", "version", "seed", "tool", "command", "options", "inputs"],
+      "properties": {
+        "kind": {"enum": ["generation", "mutation", "download", "identity"]},
+        "id": {"type": "string", "minLength": 1},
+        "version": {"$ref": "#/$defs/version"},
+        "seed": {"type": "integer", "minimum": 0},
+        "tool": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "version"],
+          "properties": {
+            "name": {"type": "string", "minLength": 1},
+            "version": {"$ref": "#/$defs/version"}
+          }
+        },
+        "command": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "options": {"type": "object"},
+        "inputs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/file"}
+        }
+      }
+    },
+    "structure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "format_family",
+        "container",
+        "width",
+        "height",
+        "components",
+        "dtype",
+        "sample_bits",
+        "byte_order",
+        "interleave",
+        "organization",
+        "block",
+        "compression",
+        "predictor",
+        "levels",
+        "source_window",
+        "metadata"
+      ],
+      "properties": {
+        "format_family": {"type": "string", "minLength": 1},
+        "container": {"type": "string", "minLength": 1},
+        "width": {"type": "integer", "minimum": 1},
+        "height": {"type": "integer", "minimum": 1},
+        "components": {"type": "integer", "minimum": 1},
+        "dtype": {"type": "string", "minLength": 1},
+        "sample_bits": {"type": "integer", "minimum": 1},
+        "byte_order": {"type": "string", "minLength": 1},
+        "interleave": {"type": "string", "minLength": 1},
+        "organization": {"type": "string", "minLength": 1},
+        "block": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["kind", "width", "height"],
+              "properties": {
+                "kind": {"type": "string", "minLength": 1},
+                "width": {"type": "integer", "minimum": 1},
+                "height": {"type": "integer", "minimum": 1}
+              }
+            }
+          ]
+        },
+        "compression": {"type": "string", "minLength": 1},
+        "predictor": {"type": "string", "minLength": 1},
+        "levels": {"type": "integer", "minimum": 1},
+        "source_window": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "prefixItems": [
+                {"type": "integer", "minimum": 0},
+                {"type": "integer", "minimum": 0},
+                {"type": "integer", "minimum": 1},
+                {"type": "integer", "minimum": 1}
+              ],
+              "items": false
+            }
+          ]
+        },
+        "metadata": {"type": "object"}
+      }
+    },
+    "oracle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["producer", "driver", "options", "pixels", "status", "expected_error"],
+      "properties": {
+        "producer": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "version"],
+          "properties": {
+            "name": {"type": "string", "minLength": 1},
+            "version": {"$ref": "#/$defs/version"}
+          }
+        },
+        "driver": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["required", "observed"],
+          "properties": {
+            "required": {"type": "string", "minLength": 1},
+            "observed": {"type": "string", "minLength": 1}
+          },
+          "$comment": "The offline loader additionally requires observed to equal required."
+        },
+        "options": {"type": "object"},
+        "pixels": {
+          "oneOf": [
+            {"type": "null"},
+            {"$ref": "#/$defs/file"}
+          ]
+        },
+        "status": {
+          "oneOf": [
+            {"type": "null"},
+            {"$ref": "#/$defs/file"}
+          ]
+        },
+        "expected_error": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["category", "code", "message_contains"],
+              "properties": {
+                "category": {"type": "string", "minLength": 1},
+                "code": {
+                  "oneOf": [
+                    {"type": "null"},
+                    {"type": "string", "minLength": 1}
+                  ]
+                },
+                "message_contains": {"type": "string", "minLength": 1}
+              }
+            }
+          ]
+        }
+      }
+    },
+    "expectation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["support_classification", "outcome", "failure_phase", "destination_mutation"],
+      "properties": {
+        "support_classification": {
+          "enum": ["required", "qualified-candidate", "explicit-rejection"]
+        },
+        "outcome": {"enum": ["success", "failure"]},
+        "failure_phase": {
+          "enum": [null, "open", "parse", "plan", "enqueue", "execute", "finalize"]
+        },
+        "destination_mutation": {
+          "enum": ["expected-output", "must-remain-unchanged", "permitted-after-enqueue"]
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"outcome": {"const": "success"}}},
+          "then": {
+            "properties": {
+              "failure_phase": {"type": "null"},
+              "destination_mutation": {"const": "expected-output"}
+            }
+          },
+          "else": {
+            "properties": {
+              "failure_phase": {"not": {"type": "null"}},
+              "destination_mutation": {"not": {"const": "expected-output"}}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "support_classification": {"const": "explicit-rejection"}
+            }
+          },
+          "then": {"properties": {"outcome": {"const": "failure"}}}
+        },
+        {
+          "if": {
+            "properties": {
+              "failure_phase": {"enum": ["open", "parse", "plan"]}
+            }
+          },
+          "then": {
+            "properties": {
+              "destination_mutation": {"const": "must-remain-unchanged"}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "destination_mutation": {"const": "permitted-after-enqueue"}
+            }
+          },
+          "then": {
+            "properties": {
+              "failure_phase": {"enum": ["enqueue", "execute", "finalize"]}
+            }
+          }
+        }
+      ]
+    },
+    "fixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "artifact", "source", "recipe", "structure", "oracle", "expectation"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "artifact": {"$ref": "#/$defs/file"},
+        "source": {"$ref": "#/$defs/source"},
+        "recipe": {"$ref": "#/$defs/recipe"},
+        "structure": {"$ref": "#/$defs/structure"},
+        "oracle": {"$ref": "#/$defs/oracle"},
+        "expectation": {"$ref": "#/$defs/expectation"}
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "expectation": {
+                "properties": {"outcome": {"const": "success"}}
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "oracle": {
+                "properties": {
+                  "pixels": {"$ref": "#/$defs/file"},
+                  "expected_error": {"type": "null"}
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "oracle": {
+                "anyOf": [
+                  {"properties": {"pixels": {"$ref": "#/$defs/file"}}},
+                  {"properties": {"status": {"$ref": "#/$defs/file"}}},
+                  {"properties": {"expected_error": {"type": "object"}}}
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

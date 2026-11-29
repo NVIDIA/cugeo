@@ -1,0 +1,19 @@
+diff --git a/velox/experimental/cudf/exec/GpuResources.cpp b/velox/experimental/cudf/exec/GpuResources.cpp
+index a629942..2bb837d 100644
+--- a/velox/experimental/cudf/exec/GpuResources.cpp
++++ b/velox/experimental/cudf/exec/GpuResources.cpp
+@@ -119,10 +119,13 @@ void ensureCudaContextForThread() {
+       static_cast<int>(cudaSuccess),
+       static_cast<int>(cudaFree(nullptr)),
+       "Failed to initialize CUDA context on cuDF worker thread");
++  int currentDevice = -1;
+   VELOX_CHECK_EQ(
+       static_cast<int>(cudaSuccess),
+-      static_cast<int>(cudaGetDevice(&cudfContextDevice)),
++      static_cast<int>(cudaGetDevice(&currentDevice)),
+       "Failed to get current CUDA device ordinal");
++  VELOX_CHECK_EQ(currentDevice, cudfContextDevice,
++                 "cuDF worker initialized a different CUDA device");
+ 
+   initialized = true;
+ }

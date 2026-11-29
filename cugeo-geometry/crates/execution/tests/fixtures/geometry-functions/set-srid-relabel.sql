@@ -1,0 +1,1 @@
+SELECT id, ST_SetSRID(ST_SetSRID(ST_GeomFromWKB(geom), 4326), 0) AS z, ST_SetSRID(ST_SetSRID(ST_GeomFromWKB(geom), 4326), 3857) AS t, ST_SetSRID(ST_SetSRID(ST_GeomFromWKB(geom), 4326), 4326) AS s FROM flat ORDER BY id

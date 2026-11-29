@@ -1,0 +1,59 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+[package]
+name = "cugeo-geometry-execution"
+description = "Spatial execution planning, cugeo-geometry-cudf request adapters"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[features]
+default = []
+arrow-c-data = []
+cudf-request = [
+    "arrow-c-data",
+    "dep:libloading",
+    "dep:object",
+    "dep:cugeo-geometry-cuda",
+    "dep:cugeo-geometry-sql",
+]
+# Test support: cugeo-geometry-query's --device-allocator-library, which loads a test
+# device allocator library and runs every context in host-allocator mode.
+test-device-allocator = ["cudf-request"]
+postgis = ["dep:tokio-postgres", "dep:tokio", "dep:futures-util", "dep:cugeo-geometry-cuda"]
+
+[dependencies]
+cugeo-geometry-plan = { path = "../plan" }
+libloading = { version = "0.8.9", optional = true }
+object = { version = "0.40.0", optional = true, default-features = false, features = ["read_core", "elf", "std"] }
+cugeo-geometry-cuda = { path = "../../backends/cuda/bindings/rust", optional = true }
+cugeo-geometry-sql = { path = "../sql", optional = true }
+serde.workspace = true
+serde_json.workspace = true
+sha2 = "0.10"
+tokio-postgres = { version = "0.7.18", optional = true }
+tokio = { version = "1.47", optional = true, default-features = false, features = ["rt", "net", "time"] }
+futures-util = { version = "0.3", optional = true, default-features = false }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2"
+
+[target.'cfg(all(target_arch = "aarch64", target_os = "linux"))'.dependencies]
+sha2 = { version = "0.10", features = ["asm"] }
+
+[dev-dependencies]
+libloading = "0.8.9"
+cugeo-geometry-cuda = { path = "../../backends/cuda/bindings/rust" }
+tokio = { version = "1.47", default-features = false, features = ["rt", "process", "io-util"] }
+cugeo-geometry-sql = { path = "../sql", features = ["reference"] }
+
+[[bin]]
+name = "cugeo-geometry-query"
+path = "src/bin/query.rs"
+required-features = ["cudf-request"]
+
+[[example]]
+name = "discover_sql_schema"
+required-features = ["cudf-request"]

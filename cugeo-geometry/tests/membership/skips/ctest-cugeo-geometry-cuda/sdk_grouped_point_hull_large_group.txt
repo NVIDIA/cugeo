@@ -1,0 +1,1 @@
+exits 77 when the GPU has less free device memory than one group of 2^31 + 1 members needs (about 89 GB: member rows, sort workspace and tile flags); the grouped Point hull over a group past INT32_MAX members is then unchecked

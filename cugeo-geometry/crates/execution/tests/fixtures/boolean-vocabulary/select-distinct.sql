@@ -1,0 +1,1 @@
+SELECT DISTINCT b FROM vals

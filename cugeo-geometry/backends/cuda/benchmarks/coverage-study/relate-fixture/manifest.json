@@ -1,0 +1,41 @@
+{
+ "capture_sha256": "c45c83f4e2c3070ec944f775d102770c74b208dcfb1bd2020ff683a6d0651fe0",
+ "generator": "not in the repository: backends/spatial-cuda/benchmarks/coverage-study/run.py; removed with the live PostGIS reference",
+ "kind": "areal-relation-replay",
+ "reference": {
+  "build": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\" TOPOLOGY",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "capture.sql": "c45c83f4e2c3070ec944f775d102770c74b208dcfb1bd2020ff683a6d0651fe0",
+  "contains.tsv": "a8ad07b78966e2ad16bff53cb051dfdf89e495e11f6c08feb58611dbbee28758",
+  "coveredby.tsv": "3f45b34f73b85427c7a32b335f76db2e9b03051f7528bef3cc470449e9f1f1a3",
+  "covers.tsv": "a8ad07b78966e2ad16bff53cb051dfdf89e495e11f6c08feb58611dbbee28758",
+  "intersects.tsv": "21310a37b53a3e1275f3d9d3aa273f09e92a0e2c34d65cf0e6f2ea03fe7fc7e5",
+  "null-contains.tsv": "48c8e1e75bee40cdb39fbe029b99bf47485b5dcce13ddf9e769b915363c25e9e",
+  "null-coveredby.tsv": "48c8e1e75bee40cdb39fbe029b99bf47485b5dcce13ddf9e769b915363c25e9e",
+  "null-covers.tsv": "48c8e1e75bee40cdb39fbe029b99bf47485b5dcce13ddf9e769b915363c25e9e",
+  "null-intersects.tsv": "48c8e1e75bee40cdb39fbe029b99bf47485b5dcce13ddf9e769b915363c25e9e",
+  "null-pairs.tsv": "afd470ff2fd27138069370f913827fe1d85b054bad43b150f53487f39f5db60d",
+  "null-touches.tsv": "48c8e1e75bee40cdb39fbe029b99bf47485b5dcce13ddf9e769b915363c25e9e",
+  "null-within.tsv": "48c8e1e75bee40cdb39fbe029b99bf47485b5dcce13ddf9e769b915363c25e9e",
+  "numeric-contains.tsv": "abb5be94089e9e1283581e7289000787a8a8d21c87c19b366ada2fad5ec9503b",
+  "numeric-coveredby.tsv": "abb5be94089e9e1283581e7289000787a8a8d21c87c19b366ada2fad5ec9503b",
+  "numeric-covers.tsv": "abb5be94089e9e1283581e7289000787a8a8d21c87c19b366ada2fad5ec9503b",
+  "numeric-intersects.tsv": "abb5be94089e9e1283581e7289000787a8a8d21c87c19b366ada2fad5ec9503b",
+  "numeric-pairs.tsv": "31f05c61045f789fd4fedd230d2728897bcd4cef356a1aa031f7b9d857e92aba",
+  "numeric-touches.tsv": "a03b7efd7513d6979731a2e29ce877eebed02dd369589797aafaa6adeea5e4ce",
+  "numeric-within.tsv": "abb5be94089e9e1283581e7289000787a8a8d21c87c19b366ada2fad5ec9503b",
+  "pairs.tsv": "0f1c3e82c84579e3e4c900f4032379abd323be97532359b507bc6fbb06ea1f0f",
+  "rows.tsv": "7d60c6deef81ff35511a630b5cddf79d3a6e9d1975bac1bb4d5d71b6b6d320fe",
+  "touches.tsv": "eb4bbc59ab2c84f8ed717ca0c4271498cd773b8d543b9423852e9eae865b6a92",
+  "within.tsv": "3f45b34f73b85427c7a32b335f76db2e9b03051f7528bef3cc470449e9f1f1a3"
+ }
+}

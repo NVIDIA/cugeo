@@ -1,0 +1,24 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+// SPDX-License-Identifier: Apache-2.0
+
+#ifndef CUGEO_GEOMETRY_CUDF_GENERATED_BUILD_IDENTITY_DATA_HPP
+#define CUGEO_GEOMETRY_CUDF_GENERATED_BUILD_IDENTITY_DATA_HPP
+
+#include <array>
+
+#include "identity.hpp"
+
+namespace cugeo::geometry::cudf::detail::generated {
+
+// CMake generates constexpr IdentityProperty arrays and exactly ten ordered
+// IdentityComponentMaterial initializers here. Property values are lowercase
+// hexadecimal encodings of their exact UTF-8 configure-time values, which keeps
+// arbitrary flags and paths out of C++ string-literal escaping.
+@CUGEO_GEOMETRY_CUDF_GENERATED_BUILD_IDENTITY_DEFINITIONS@
+
+inline constexpr ConfiguredBuildIdentityMaterial kBuildIdentity{
+    kBuildIdentityComponents, "@CUGEO_GEOMETRY_CUDF_BUILD_IDENTITY_SHA256@"};
+
+}
+
+#endif

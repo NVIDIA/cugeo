@@ -1,0 +1,49 @@
+{
+ "capture_sha256": "4de9c0281ee00db033cf2d5737d0824ced97713490fe85edc8e2ab809e65fd4f",
+ "cases": [
+  {
+   "name": "rows",
+   "streams": false
+  },
+  {
+   "name": "intersecting",
+   "streams": false
+  },
+  {
+   "name": "counts",
+   "streams": true
+  },
+  {
+   "name": "per-name",
+   "streams": true
+  }
+ ],
+ "generator": "not in the repository: tools/geoparquet_bbox_dataset_file_fixture.py; removed with the live PostGIS reference",
+ "input_sha256": {
+  "backends/cudf/tests/fixtures/geoparquet_bbox_dataset/bbox_differs/part-0.parquet": "314222a45bbd622d18db22df18391bac00e843950a8d73c70e81932c867debe3",
+  "backends/cudf/tests/fixtures/geoparquet_bbox_dataset/bbox_differs/part-1.parquet": "0bd294e0f990d79a4c4e7764b456899b79183da0c9b962ee457198585ea609e2",
+  "backends/cudf/tests/fixtures/geoparquet_bbox_dataset/bbox_differs/part-2.parquet": "a935712c540409c71dae10cc05ce1c3e1a75dff34a016af8cd499b6eb7ea7162",
+  "backends/cudf/tests/fixtures/geoparquet_bbox_dataset/bbox_differs/part-3.parquet": "94ad597f728c6c9cb3f674ab686f4abc1ca153e1502e46635f01c0a0b72634e8"
+ },
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\"",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "counts.sql": "64233386c865d0cb9bc67a5ecfe11c01127b26705309991a544a64e39fa8d22a",
+  "counts.tsv": "ce4c18b98e5a06f13fac40f922b14b4aee877005611d058db8063429ff47efc0",
+  "intersecting.sql": "1bb4bf4c4bf702429b22101f3a511b3bfe2f5b83c4e287056bef5c8dbf1f1c58",
+  "intersecting.tsv": "9b82c12cab0dbdd2118eda1f083cf1b66c130e08167d239da59162cbdeec7b62",
+  "per-name.sql": "b9ad9da27f6e29311b80c9939891c04b69644261fbf84bbeef086a13f1e41bd8",
+  "per-name.tsv": "92698f959b0dd28675a182dae240b7a2bd6482de68c0201828f0c516f70724c0",
+  "rows.sql": "876e06bdfa95302d97f8ec523ff9b8a7b834eaece17e5b71fe938a5925a5760a",
+  "rows.tsv": "cd853c9371d4590931cdb9310939e2aa7026a0a9bcd8f562eb563b7fb9840591"
+ }
+}

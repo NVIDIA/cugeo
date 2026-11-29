@@ -1,0 +1,1 @@
+SELECT id, ST_NPoints(CASE WHEN w > 1 THEN ST_GeomFromWKB(geom) ELSE ST_Centroid(ST_GeomFromWKB(geom)) END) AS n, ST_DWithin(CASE WHEN w > 1 THEN ST_GeomFromWKB(geom) ELSE ST_Centroid(ST_GeomFromWKB(geom)) END, ST_GeomFromText('POINT (0 0)'), 3) AS d FROM flat WHERE ST_IsEmpty(CASE WHEN w > 1 THEN ST_GeomFromWKB(geom) ELSE ST_Centroid(ST_GeomFromWKB(geom)) END) IS NOT TRUE

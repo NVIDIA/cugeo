@@ -1,0 +1,1 @@
+SELECT id, ST_GeometryType(CASE WHEN w > 0 THEN ST_Centroid(ST_GeomFromWKB(geom)) ELSE ST_Envelope(ST_GeomFromWKB(geom)) END) AS t, ST_NPoints(COALESCE(ST_Centroid(ST_GeomFromWKB(geom)), ST_Envelope(ST_GeomFromWKB(geom)))) AS n FROM shapes ORDER BY id

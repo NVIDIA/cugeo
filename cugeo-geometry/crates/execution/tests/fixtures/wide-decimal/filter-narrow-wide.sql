@@ -1,0 +1,1 @@
+SELECT id, d12_2 FROM wd WHERE d12_2 = d19_4

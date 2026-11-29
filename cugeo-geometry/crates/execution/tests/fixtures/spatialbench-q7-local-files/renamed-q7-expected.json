@@ -1,0 +1,360 @@
+{
+  "schema": 1,
+  "oracle": "independent WKB decode plus PostGIS planar length, SQL NULLIF/division, and PostgreSQL ordering semantics",
+  "result_schema": [
+    {
+      "name": "direct_m",
+      "type": "float64",
+      "nullable": true
+    },
+    {
+      "name": "journey_id",
+      "type": "int64",
+      "nullable": true
+    },
+    {
+      "name": "meter_reading",
+      "type": "numeric(15,5)",
+      "nullable": true
+    },
+    {
+      "name": "stretch",
+      "type": "float64",
+      "nullable": true
+    }
+  ],
+  "input_row_count": 17,
+  "row_count": 17,
+  "limit": 100,
+  "limit_truncated": false,
+  "order_by": [
+    "stretch DESC NULLS LAST",
+    "meter_reading DESC NULLS FIRST (PostgreSQL default)",
+    "journey_id ASC NULLS LAST (PostgreSQL default)"
+  ],
+  "selected_rows_per_source_row_group": [
+    5,
+    5,
+    5,
+    2
+  ],
+  "observable_cases": [
+    "diagonal",
+    "z-ignored",
+    "reversed-endpoints",
+    "reversed-endpoints-duplicate",
+    "ratio-four-key",
+    "ratio-four-null-key",
+    "zero-reported",
+    "null-reported",
+    "null-dropoff",
+    "null-pickup",
+    "zero-line-positive",
+    "empty-plus-point",
+    "both-empty",
+    "signed-zero-endpoints",
+    "null-line-key",
+    "null-line-null-key",
+    "zero-line-zero-reported"
+  ],
+  "rows": [
+    {
+      "source_row": 0,
+      "source_row_group": 0,
+      "case": "diagonal",
+      "direct_m": {
+        "decimal": "4.999999999999999",
+        "ieee754_bits": "4013ffffffffffff",
+        "absolute_error": 1.1111128874679507e-09
+      },
+      "journey_id": 50,
+      "meter_reading": {
+        "text": "50.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "stretch": {
+        "decimal": "10.000000000000002",
+        "ieee754_bits": "4024000000000001",
+        "absolute_error": 2.2222293281434103e-09
+      }
+    },
+    {
+      "source_row": 1,
+      "source_row_group": 0,
+      "case": "z-ignored",
+      "direct_m": {
+        "decimal": "4.999999999999999",
+        "ieee754_bits": "4013ffffffffffff",
+        "absolute_error": 1.1111128874679507e-09
+      },
+      "journey_id": 45,
+      "meter_reading": {
+        "text": "45.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "stretch": {
+        "decimal": "9.000000000000002",
+        "ieee754_bits": "4022000000000001",
+        "absolute_error": 2.000006750600437e-09
+      }
+    },
+    {
+      "source_row": 2,
+      "source_row_group": 0,
+      "case": "reversed-endpoints",
+      "direct_m": {
+        "decimal": "6.0",
+        "ieee754_bits": "4018000000000000",
+        "absolute_error": 1.1111128874679507e-09
+      },
+      "journey_id": 40,
+      "meter_reading": {
+        "text": "48.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "stretch": {
+        "decimal": "8.0",
+        "ieee754_bits": "4020000000000000",
+        "absolute_error": 1.481487402945296e-09
+      }
+    },
+    {
+      "source_row": 3,
+      "source_row_group": 0,
+      "case": "reversed-endpoints-duplicate",
+      "direct_m": {
+        "decimal": "6.0",
+        "ieee754_bits": "4018000000000000",
+        "absolute_error": 1.1111128874679507e-09
+      },
+      "journey_id": 40,
+      "meter_reading": {
+        "text": "48.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "stretch": {
+        "decimal": "8.0",
+        "ieee754_bits": "4020000000000000",
+        "absolute_error": 1.481487402945296e-09
+      }
+    },
+    {
+      "source_row": 4,
+      "source_row_group": 0,
+      "case": "ratio-four-key",
+      "direct_m": {
+        "decimal": "5.0",
+        "ieee754_bits": "4014000000000000",
+        "absolute_error": 1.1111128874679507e-09
+      },
+      "journey_id": 12,
+      "meter_reading": {
+        "text": "20.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "stretch": {
+        "decimal": "4.0",
+        "ieee754_bits": "4010000000000000",
+        "absolute_error": 8.888920865287315e-10
+      }
+    },
+    {
+      "source_row": 5,
+      "source_row_group": 1,
+      "case": "ratio-four-null-key",
+      "direct_m": {
+        "decimal": "5.0",
+        "ieee754_bits": "4014000000000000",
+        "absolute_error": 1.1111128874679507e-09
+      },
+      "journey_id": null,
+      "meter_reading": {
+        "text": "20.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "stretch": {
+        "decimal": "4.0",
+        "ieee754_bits": "4010000000000000",
+        "absolute_error": 8.888920865287315e-10
+      }
+    },
+    {
+      "source_row": 6,
+      "source_row_group": 1,
+      "case": "zero-reported",
+      "direct_m": {
+        "decimal": "4.0",
+        "ieee754_bits": "4010000000000000",
+        "absolute_error": 1.1111128874679507e-09
+      },
+      "journey_id": 30,
+      "meter_reading": {
+        "text": "0.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "stretch": {
+        "decimal": "0.0",
+        "ieee754_bits": "0000000000000000",
+        "absolute_error": 0.0
+      }
+    },
+    {
+      "source_row": 7,
+      "source_row_group": 1,
+      "case": "null-reported",
+      "direct_m": {
+        "decimal": "2.0",
+        "ieee754_bits": "4000000000000000",
+        "absolute_error": 1.111111999289531e-09
+      },
+      "journey_id": 4,
+      "meter_reading": null,
+      "stretch": null
+    },
+    {
+      "source_row": 8,
+      "source_row_group": 1,
+      "case": "null-dropoff",
+      "direct_m": null,
+      "journey_id": 5,
+      "meter_reading": {
+        "text": "25.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "stretch": null
+    },
+    {
+      "source_row": 9,
+      "source_row_group": 1,
+      "case": "null-pickup",
+      "direct_m": null,
+      "journey_id": 10,
+      "meter_reading": {
+        "text": "25.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "stretch": null
+    },
+    {
+      "source_row": 10,
+      "source_row_group": 2,
+      "case": "zero-line-positive",
+      "direct_m": {
+        "decimal": "0.0",
+        "ieee754_bits": "0000000000000000",
+        "absolute_error": 0.0
+      },
+      "journey_id": 7,
+      "meter_reading": {
+        "text": "15.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "stretch": null
+    },
+    {
+      "source_row": 11,
+      "source_row_group": 2,
+      "case": "empty-plus-point",
+      "direct_m": {
+        "decimal": "0.0",
+        "ieee754_bits": "0000000000000000",
+        "absolute_error": 0.0
+      },
+      "journey_id": 14,
+      "meter_reading": {
+        "text": "14.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "stretch": null
+    },
+    {
+      "source_row": 12,
+      "source_row_group": 2,
+      "case": "both-empty",
+      "direct_m": {
+        "decimal": "0.0",
+        "ieee754_bits": "0000000000000000",
+        "absolute_error": 0.0
+      },
+      "journey_id": 13,
+      "meter_reading": {
+        "text": "13.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "stretch": null
+    },
+    {
+      "source_row": 13,
+      "source_row_group": 2,
+      "case": "signed-zero-endpoints",
+      "direct_m": {
+        "decimal": "0.0",
+        "ieee754_bits": "0000000000000000",
+        "absolute_error": 0.0
+      },
+      "journey_id": 12,
+      "meter_reading": {
+        "text": "12.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "stretch": null
+    },
+    {
+      "source_row": 14,
+      "source_row_group": 2,
+      "case": "null-line-key",
+      "direct_m": null,
+      "journey_id": 9,
+      "meter_reading": {
+        "text": "10.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "stretch": null
+    },
+    {
+      "source_row": 15,
+      "source_row_group": 3,
+      "case": "null-line-null-key",
+      "direct_m": null,
+      "journey_id": null,
+      "meter_reading": {
+        "text": "10.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "stretch": null
+    },
+    {
+      "source_row": 16,
+      "source_row_group": 3,
+      "case": "zero-line-zero-reported",
+      "direct_m": {
+        "decimal": "0.0",
+        "ieee754_bits": "0000000000000000",
+        "absolute_error": 0.0
+      },
+      "journey_id": 8,
+      "meter_reading": {
+        "text": "0.00000",
+        "precision": 15,
+        "scale": 5
+      },
+      "stretch": null
+    }
+  ],
+  "omitted_rows": []
+}

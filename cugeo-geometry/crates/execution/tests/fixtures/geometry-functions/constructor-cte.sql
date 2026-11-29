@@ -1,0 +1,1 @@
+SELECT id,payload,g,ST_IsEmpty(g) AS e,ST_NPoints(g) AS n FROM (SELECT id,payload,ST_Point(x,y) AS g FROM (WITH c AS (SELECT id,payload,x AS a,y AS b FROM ordinates) SELECT id,payload,a AS x,b AS y FROM c) q) q

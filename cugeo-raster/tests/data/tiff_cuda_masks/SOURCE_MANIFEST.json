@@ -1,0 +1,5092 @@
+{
+  "$schema": "https://curaster.local/schemas/fixture-oracle-manifest-v1.json",
+  "manifest_type": "curaster-fixture-oracle-manifest",
+  "schema_version": 1,
+  "fixtures": [
+    {
+      "id": "tiff-cuda-mask.all_valid",
+      "artifact": {
+        "path": "all_valid.tif",
+        "sha256": "45340073d49f1c3510daf4f57852f678dd7e8782ebe6bac2bb07baacb6855a20",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-all_valid",
+        "file": {
+          "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+          "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_tiff_cuda_mask_fixtures.py",
+          "revision": "tiff-cuda-mask-generator-1.6.0",
+          "retrieved_on": "2026-11-14",
+          "description": "Deterministic original samples, independent byte-mask storage codecs, uncompressed internal bits, intermediate alpha and equal-layout replacement samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "tiff-cuda-mask-gdal",
+        "version": "1.6.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_tiff_cuda_mask_fixtures.py"
+        ],
+        "options": {
+          "case": "all_valid",
+          "mask_codec": "NONE",
+          "mask_tiled": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+            "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+            "media_type": "application/json"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 4,
+        "height": 4,
+        "components": 3,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "bip",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 4,
+          "height": 4
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "source_family": "all_valid",
+          "nodata": null,
+          "color_interpretations": [
+            "Red",
+            "Green",
+            "Blue"
+          ],
+          "sidecar": null,
+          "mask_storage": {
+            "bands": 3,
+            "width": 4,
+            "height": 4,
+            "dtype": "uint16",
+            "block": [
+              4,
+              4
+            ],
+            "sample_bits": 16,
+            "compression": "NONE",
+            "interleave": "PIXEL",
+            "predictor": "1"
+          },
+          "mask_tiled": false
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_band_masks": "GDAL 3.8.4",
+          "dataset_mask": "independent combination model",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff-cuda-mask.replacement_c3",
+      "artifact": {
+        "path": "replacement_c3.tif",
+        "sha256": "a192d42c9d36866e8e99e218e02cc9a3827244e7bd716792398583397cba726f",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-replacement_c3",
+        "file": {
+          "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+          "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_tiff_cuda_mask_fixtures.py",
+          "revision": "tiff-cuda-mask-generator-1.6.0",
+          "retrieved_on": "2026-11-14",
+          "description": "Deterministic original samples, independent byte-mask storage codecs, uncompressed internal bits, intermediate alpha and equal-layout replacement samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "tiff-cuda-mask-gdal",
+        "version": "1.6.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_tiff_cuda_mask_fixtures.py"
+        ],
+        "options": {
+          "case": "replacement_c3",
+          "mask_codec": "NONE",
+          "mask_tiled": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+            "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+            "media_type": "application/json"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 33,
+        "height": 19,
+        "components": 3,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "bip",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 33,
+          "height": 5
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "source_family": "all_valid",
+          "nodata": null,
+          "color_interpretations": [
+            "Red",
+            "Green",
+            "Blue"
+          ],
+          "sidecar": null,
+          "mask_storage": {
+            "bands": 3,
+            "width": 33,
+            "height": 19,
+            "dtype": "uint16",
+            "block": [
+              33,
+              5
+            ],
+            "sample_bits": 16,
+            "compression": "NONE",
+            "interleave": "PIXEL",
+            "predictor": "1"
+          },
+          "mask_tiled": false
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_band_masks": "GDAL 3.8.4",
+          "dataset_mask": "independent combination model",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff-cuda-mask.binding_c1_deflate",
+      "artifact": {
+        "path": "binding_c1_deflate.tif",
+        "sha256": "0aafb745d0282da2787d1a8518ad0f161ff366070fb4e89b6736ba5199667c81",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-binding_c1_deflate",
+        "file": {
+          "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+          "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_tiff_cuda_mask_fixtures.py",
+          "revision": "tiff-cuda-mask-generator-1.6.0",
+          "retrieved_on": "2026-11-14",
+          "description": "Deterministic original samples, independent byte-mask storage codecs, uncompressed internal bits, intermediate alpha and equal-layout replacement samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "tiff-cuda-mask-gdal",
+        "version": "1.6.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_tiff_cuda_mask_fixtures.py"
+        ],
+        "options": {
+          "case": "binding_c1_deflate",
+          "mask_codec": "DEFLATE",
+          "mask_tiled": true
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+            "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+            "media_type": "application/json"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 33,
+        "height": 19,
+        "components": 1,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "bip",
+        "organization": "tile",
+        "block": {
+          "kind": "tile",
+          "width": 16,
+          "height": 16
+        },
+        "compression": "deflate",
+        "predictor": "horizontal",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "source_family": "all_valid",
+          "nodata": null,
+          "color_interpretations": [
+            "Gray"
+          ],
+          "sidecar": null,
+          "mask_storage": {
+            "bands": 1,
+            "width": 33,
+            "height": 19,
+            "dtype": "uint16",
+            "block": [
+              16,
+              16
+            ],
+            "sample_bits": 16,
+            "compression": "DEFLATE",
+            "interleave": "BAND",
+            "predictor": "2"
+          },
+          "mask_tiled": true
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_band_masks": "GDAL 3.8.4",
+          "dataset_mask": "independent combination model",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff-cuda-mask.replacement_c1_deflate",
+      "artifact": {
+        "path": "replacement_c1_deflate.tif",
+        "sha256": "dc1cb7e5bfeaf7ad0c3711742cb8def5bce7e9fb2b8ef4bda53f99f10c171c3a",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-replacement_c1_deflate",
+        "file": {
+          "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+          "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_tiff_cuda_mask_fixtures.py",
+          "revision": "tiff-cuda-mask-generator-1.6.0",
+          "retrieved_on": "2026-11-14",
+          "description": "Deterministic original samples, independent byte-mask storage codecs, uncompressed internal bits, intermediate alpha and equal-layout replacement samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "tiff-cuda-mask-gdal",
+        "version": "1.6.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_tiff_cuda_mask_fixtures.py"
+        ],
+        "options": {
+          "case": "replacement_c1_deflate",
+          "mask_codec": "DEFLATE",
+          "mask_tiled": true
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+            "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+            "media_type": "application/json"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 33,
+        "height": 19,
+        "components": 1,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "bip",
+        "organization": "tile",
+        "block": {
+          "kind": "tile",
+          "width": 16,
+          "height": 16
+        },
+        "compression": "deflate",
+        "predictor": "horizontal",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "source_family": "all_valid",
+          "nodata": null,
+          "color_interpretations": [
+            "Gray"
+          ],
+          "sidecar": null,
+          "mask_storage": {
+            "bands": 1,
+            "width": 33,
+            "height": 19,
+            "dtype": "uint16",
+            "block": [
+              16,
+              16
+            ],
+            "sample_bits": 16,
+            "compression": "DEFLATE",
+            "interleave": "BAND",
+            "predictor": "2"
+          },
+          "mask_tiled": true
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_band_masks": "GDAL 3.8.4",
+          "dataset_mask": "independent combination model",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff-cuda-mask.internal_uncompressed_c3",
+      "artifact": {
+        "path": "internal_uncompressed_c3.tif",
+        "sha256": "3e91fb0e6fe3b3e95f6f6a82a8ce7ba17c1efd560d1034b0e8d5d10858fc9311",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-internal_uncompressed_c3",
+        "file": {
+          "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+          "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_tiff_cuda_mask_fixtures.py",
+          "revision": "tiff-cuda-mask-generator-1.6.0",
+          "retrieved_on": "2026-11-14",
+          "description": "Deterministic original samples, independent byte-mask storage codecs, uncompressed internal bits, intermediate alpha and equal-layout replacement samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "tiff-cuda-mask-gdal",
+        "version": "1.6.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_tiff_cuda_mask_fixtures.py"
+        ],
+        "options": {
+          "case": "internal_uncompressed_c3",
+          "mask_codec": "NONE",
+          "mask_tiled": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+            "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+            "media_type": "application/json"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 33,
+        "height": 19,
+        "components": 3,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "bip",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 33,
+          "height": 5
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "source_family": "internal",
+          "nodata": 0.0,
+          "color_interpretations": [
+            "Red",
+            "Green",
+            "Blue"
+          ],
+          "sidecar": null,
+          "mask_storage": {
+            "bands": 1,
+            "width": 33,
+            "height": 19,
+            "dtype": "uint8",
+            "block": [
+              33,
+              5
+            ],
+            "sample_bits": 1,
+            "compression": "NONE",
+            "interleave": "BAND",
+            "predictor": "1"
+          },
+          "mask_tiled": false
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_band_masks": "GDAL 3.8.4",
+          "dataset_mask": "independent combination model",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff-cuda-mask.internal_uncompressed_lsb_single_strip",
+      "artifact": {
+        "path": "internal_uncompressed_lsb_single_strip.tif",
+        "sha256": "4f1ff88f7b413c362a47fc20448f7543a19ceaa6b5adde0e882d5da20ed63f1a",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-internal_uncompressed_lsb_single_strip",
+        "file": {
+          "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+          "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_tiff_cuda_mask_fixtures.py",
+          "revision": "tiff-cuda-mask-generator-1.6.0",
+          "retrieved_on": "2026-11-14",
+          "description": "Deterministic original samples, independent byte-mask storage codecs, uncompressed internal bits, intermediate alpha and equal-layout replacement samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "tiff-cuda-mask-gdal",
+        "version": "1.6.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_tiff_cuda_mask_fixtures.py"
+        ],
+        "options": {
+          "case": "internal_uncompressed_lsb_single_strip",
+          "mask_codec": "NONE",
+          "mask_tiled": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+            "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+            "media_type": "application/json"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 385,
+        "height": 129,
+        "components": 3,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "bip",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 385,
+          "height": 3
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "source_family": "internal",
+          "nodata": 0.0,
+          "color_interpretations": [
+            "Red",
+            "Green",
+            "Blue"
+          ],
+          "sidecar": null,
+          "mask_storage": {
+            "bands": 1,
+            "width": 385,
+            "height": 129,
+            "dtype": "uint8",
+            "block": [
+              385,
+              129
+            ],
+            "sample_bits": 1,
+            "compression": "NONE",
+            "interleave": "BAND",
+            "predictor": "1"
+          },
+          "mask_tiled": false
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_band_masks": "GDAL 3.8.4",
+          "dataset_mask": "independent combination model",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff-cuda-mask.internal_deflate_c3",
+      "artifact": {
+        "path": "internal_deflate_c3.tif",
+        "sha256": "19503e53ce85ddc6926d275e2ce6ea0a4963ca77b749c59432c5496e5755e2fb",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-internal_deflate_c3",
+        "file": {
+          "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+          "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_tiff_cuda_mask_fixtures.py",
+          "revision": "tiff-cuda-mask-generator-1.6.0",
+          "retrieved_on": "2026-11-14",
+          "description": "Deterministic original samples, independent byte-mask storage codecs, uncompressed internal bits, intermediate alpha and equal-layout replacement samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "tiff-cuda-mask-gdal",
+        "version": "1.6.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_tiff_cuda_mask_fixtures.py"
+        ],
+        "options": {
+          "case": "internal_deflate_c3",
+          "mask_codec": "DEFLATE",
+          "mask_tiled": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+            "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+            "media_type": "application/json"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 33,
+        "height": 19,
+        "components": 3,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "bip",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 33,
+          "height": 5
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "source_family": "internal",
+          "nodata": 0.0,
+          "color_interpretations": [
+            "Gray",
+            "Undefined",
+            "Undefined"
+          ],
+          "sidecar": null,
+          "mask_storage": {
+            "bands": 1,
+            "width": 33,
+            "height": 19,
+            "dtype": "uint8",
+            "block": [
+              33,
+              5
+            ],
+            "sample_bits": 1,
+            "compression": "DEFLATE",
+            "interleave": "BAND",
+            "predictor": "1"
+          },
+          "mask_tiled": false
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_band_masks": "GDAL 3.8.4",
+          "dataset_mask": "independent combination model",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff-cuda-mask.external_per_band_strip_none",
+      "artifact": {
+        "path": "external_per_band_strip_none.tif",
+        "sha256": "c3932cf04eaad17210975d06b0d9624716a4c57a3660d29306313495ad653fa7",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-external_per_band_strip_none",
+        "file": {
+          "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+          "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_tiff_cuda_mask_fixtures.py",
+          "revision": "tiff-cuda-mask-generator-1.6.0",
+          "retrieved_on": "2026-11-14",
+          "description": "Deterministic original samples, independent byte-mask storage codecs, uncompressed internal bits, intermediate alpha and equal-layout replacement samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "tiff-cuda-mask-gdal",
+        "version": "1.6.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_tiff_cuda_mask_fixtures.py"
+        ],
+        "options": {
+          "case": "external_per_band_strip_none",
+          "mask_codec": "NONE",
+          "mask_tiled": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+            "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+            "media_type": "application/json"
+          },
+          {
+            "path": "external_per_band_strip_none.tif.msk",
+            "sha256": "838e2b6b1b86e96c9b423ff87ec11209c2b558d910e6270fcc6c86b75f79da63",
+            "media_type": "image/tiff"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 33,
+        "height": 19,
+        "components": 3,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "bip",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 33,
+          "height": 5
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "source_family": "external",
+          "nodata": 0.0,
+          "color_interpretations": [
+            "Gray",
+            "Undefined",
+            "Undefined"
+          ],
+          "sidecar": "external_per_band_strip_none.tif.msk",
+          "mask_storage": {
+            "bands": 3,
+            "width": 33,
+            "height": 19,
+            "dtype": "uint8",
+            "block": [
+              33,
+              5
+            ],
+            "sample_bits": 8,
+            "compression": "NONE",
+            "interleave": "PIXEL",
+            "predictor": "1"
+          },
+          "mask_tiled": false
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_band_masks": "GDAL 3.8.4",
+          "dataset_mask": "independent combination model",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff-cuda-mask.external_shared_strip_none",
+      "artifact": {
+        "path": "external_shared_strip_none.tif",
+        "sha256": "c3932cf04eaad17210975d06b0d9624716a4c57a3660d29306313495ad653fa7",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-external_shared_strip_none",
+        "file": {
+          "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+          "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_tiff_cuda_mask_fixtures.py",
+          "revision": "tiff-cuda-mask-generator-1.6.0",
+          "retrieved_on": "2026-11-14",
+          "description": "Deterministic original samples, independent byte-mask storage codecs, uncompressed internal bits, intermediate alpha and equal-layout replacement samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "tiff-cuda-mask-gdal",
+        "version": "1.6.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_tiff_cuda_mask_fixtures.py"
+        ],
+        "options": {
+          "case": "external_shared_strip_none",
+          "mask_codec": "NONE",
+          "mask_tiled": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+            "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+            "media_type": "application/json"
+          },
+          {
+            "path": "external_shared_strip_none.tif.msk",
+            "sha256": "fc88d866dadcd19a37d34f6b8a4cabcdca7a2563f7d140d4e72d9513484d2848",
+            "media_type": "image/tiff"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 33,
+        "height": 19,
+        "components": 3,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "bip",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 33,
+          "height": 5
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "source_family": "external",
+          "nodata": 0.0,
+          "color_interpretations": [
+            "Gray",
+            "Undefined",
+            "Undefined"
+          ],
+          "sidecar": "external_shared_strip_none.tif.msk",
+          "mask_storage": {
+            "bands": 1,
+            "width": 33,
+            "height": 19,
+            "dtype": "uint8",
+            "block": [
+              33,
+              5
+            ],
+            "sample_bits": 8,
+            "compression": "NONE",
+            "interleave": "BAND",
+            "predictor": "1"
+          },
+          "mask_tiled": false
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_band_masks": "GDAL 3.8.4",
+          "dataset_mask": "independent combination model",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff-cuda-mask.external_per_band_strip_lzw",
+      "artifact": {
+        "path": "external_per_band_strip_lzw.tif",
+        "sha256": "c3932cf04eaad17210975d06b0d9624716a4c57a3660d29306313495ad653fa7",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-external_per_band_strip_lzw",
+        "file": {
+          "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+          "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_tiff_cuda_mask_fixtures.py",
+          "revision": "tiff-cuda-mask-generator-1.6.0",
+          "retrieved_on": "2026-11-14",
+          "description": "Deterministic original samples, independent byte-mask storage codecs, uncompressed internal bits, intermediate alpha and equal-layout replacement samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "tiff-cuda-mask-gdal",
+        "version": "1.6.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_tiff_cuda_mask_fixtures.py"
+        ],
+        "options": {
+          "case": "external_per_band_strip_lzw",
+          "mask_codec": "LZW",
+          "mask_tiled": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+            "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+            "media_type": "application/json"
+          },
+          {
+            "path": "external_per_band_strip_lzw.tif.msk",
+            "sha256": "dc07ed3c928d870410df06afbb3b813afa41e35cd5b6d6146e8c1a7c4591ea72",
+            "media_type": "image/tiff"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 33,
+        "height": 19,
+        "components": 3,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "bip",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 33,
+          "height": 5
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "source_family": "external",
+          "nodata": 0.0,
+          "color_interpretations": [
+            "Gray",
+            "Undefined",
+            "Undefined"
+          ],
+          "sidecar": "external_per_band_strip_lzw.tif.msk",
+          "mask_storage": {
+            "bands": 3,
+            "width": 33,
+            "height": 19,
+            "dtype": "uint8",
+            "block": [
+              33,
+              5
+            ],
+            "sample_bits": 8,
+            "compression": "LZW",
+            "interleave": "PIXEL",
+            "predictor": "2"
+          },
+          "mask_tiled": false
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_band_masks": "GDAL 3.8.4",
+          "dataset_mask": "independent combination model",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff-cuda-mask.external_shared_strip_lzw",
+      "artifact": {
+        "path": "external_shared_strip_lzw.tif",
+        "sha256": "c3932cf04eaad17210975d06b0d9624716a4c57a3660d29306313495ad653fa7",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-external_shared_strip_lzw",
+        "file": {
+          "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+          "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_tiff_cuda_mask_fixtures.py",
+          "revision": "tiff-cuda-mask-generator-1.6.0",
+          "retrieved_on": "2026-11-14",
+          "description": "Deterministic original samples, independent byte-mask storage codecs, uncompressed internal bits, intermediate alpha and equal-layout replacement samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "tiff-cuda-mask-gdal",
+        "version": "1.6.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_tiff_cuda_mask_fixtures.py"
+        ],
+        "options": {
+          "case": "external_shared_strip_lzw",
+          "mask_codec": "LZW",
+          "mask_tiled": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+            "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+            "media_type": "application/json"
+          },
+          {
+            "path": "external_shared_strip_lzw.tif.msk",
+            "sha256": "33982127ec383b5e6b727ea1d342242ba0972664d568ae9b36cec640c407be43",
+            "media_type": "image/tiff"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 33,
+        "height": 19,
+        "components": 3,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "bip",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 33,
+          "height": 5
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "source_family": "external",
+          "nodata": 0.0,
+          "color_interpretations": [
+            "Gray",
+            "Undefined",
+            "Undefined"
+          ],
+          "sidecar": "external_shared_strip_lzw.tif.msk",
+          "mask_storage": {
+            "bands": 1,
+            "width": 33,
+            "height": 19,
+            "dtype": "uint8",
+            "block": [
+              33,
+              5
+            ],
+            "sample_bits": 8,
+            "compression": "LZW",
+            "interleave": "BAND",
+            "predictor": "2"
+          },
+          "mask_tiled": false
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_band_masks": "GDAL 3.8.4",
+          "dataset_mask": "independent combination model",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff-cuda-mask.external_per_band_strip_deflate",
+      "artifact": {
+        "path": "external_per_band_strip_deflate.tif",
+        "sha256": "c3932cf04eaad17210975d06b0d9624716a4c57a3660d29306313495ad653fa7",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-external_per_band_strip_deflate",
+        "file": {
+          "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+          "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_tiff_cuda_mask_fixtures.py",
+          "revision": "tiff-cuda-mask-generator-1.6.0",
+          "retrieved_on": "2026-11-14",
+          "description": "Deterministic original samples, independent byte-mask storage codecs, uncompressed internal bits, intermediate alpha and equal-layout replacement samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "tiff-cuda-mask-gdal",
+        "version": "1.6.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_tiff_cuda_mask_fixtures.py"
+        ],
+        "options": {
+          "case": "external_per_band_strip_deflate",
+          "mask_codec": "DEFLATE",
+          "mask_tiled": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+            "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+            "media_type": "application/json"
+          },
+          {
+            "path": "external_per_band_strip_deflate.tif.msk",
+            "sha256": "20f36ad737f657a33d13b2ac4b55805411b2a44b6f01f8225679ee5baea1b3bf",
+            "media_type": "image/tiff"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 33,
+        "height": 19,
+        "components": 3,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "bip",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 33,
+          "height": 5
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "source_family": "external",
+          "nodata": 0.0,
+          "color_interpretations": [
+            "Gray",
+            "Undefined",
+            "Undefined"
+          ],
+          "sidecar": "external_per_band_strip_deflate.tif.msk",
+          "mask_storage": {
+            "bands": 3,
+            "width": 33,
+            "height": 19,
+            "dtype": "uint8",
+            "block": [
+              33,
+              5
+            ],
+            "sample_bits": 8,
+            "compression": "DEFLATE",
+            "interleave": "PIXEL",
+            "predictor": "2"
+          },
+          "mask_tiled": false
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_band_masks": "GDAL 3.8.4",
+          "dataset_mask": "independent combination model",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff-cuda-mask.external_shared_strip_deflate",
+      "artifact": {
+        "path": "external_shared_strip_deflate.tif",
+        "sha256": "c3932cf04eaad17210975d06b0d9624716a4c57a3660d29306313495ad653fa7",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-external_shared_strip_deflate",
+        "file": {
+          "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+          "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_tiff_cuda_mask_fixtures.py",
+          "revision": "tiff-cuda-mask-generator-1.6.0",
+          "retrieved_on": "2026-11-14",
+          "description": "Deterministic original samples, independent byte-mask storage codecs, uncompressed internal bits, intermediate alpha and equal-layout replacement samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "tiff-cuda-mask-gdal",
+        "version": "1.6.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_tiff_cuda_mask_fixtures.py"
+        ],
+        "options": {
+          "case": "external_shared_strip_deflate",
+          "mask_codec": "DEFLATE",
+          "mask_tiled": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+            "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+            "media_type": "application/json"
+          },
+          {
+            "path": "external_shared_strip_deflate.tif.msk",
+            "sha256": "8cd3b317d4c6a574e79696b9140be3d4c7d4deeda4c257baaf8f7e74814387cf",
+            "media_type": "image/tiff"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 33,
+        "height": 19,
+        "components": 3,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "bip",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 33,
+          "height": 5
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "source_family": "external",
+          "nodata": 0.0,
+          "color_interpretations": [
+            "Gray",
+            "Undefined",
+            "Undefined"
+          ],
+          "sidecar": "external_shared_strip_deflate.tif.msk",
+          "mask_storage": {
+            "bands": 1,
+            "width": 33,
+            "height": 19,
+            "dtype": "uint8",
+            "block": [
+              33,
+              5
+            ],
+            "sample_bits": 8,
+            "compression": "DEFLATE",
+            "interleave": "BAND",
+            "predictor": "2"
+          },
+          "mask_tiled": false
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_band_masks": "GDAL 3.8.4",
+          "dataset_mask": "independent combination model",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff-cuda-mask.external_per_band_planar_strip_none",
+      "artifact": {
+        "path": "external_per_band_planar_strip_none.tif",
+        "sha256": "c3932cf04eaad17210975d06b0d9624716a4c57a3660d29306313495ad653fa7",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-external_per_band_planar_strip_none",
+        "file": {
+          "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+          "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_tiff_cuda_mask_fixtures.py",
+          "revision": "tiff-cuda-mask-generator-1.6.0",
+          "retrieved_on": "2026-11-14",
+          "description": "Deterministic original samples, independent byte-mask storage codecs, uncompressed internal bits, intermediate alpha and equal-layout replacement samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "tiff-cuda-mask-gdal",
+        "version": "1.6.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_tiff_cuda_mask_fixtures.py"
+        ],
+        "options": {
+          "case": "external_per_band_planar_strip_none",
+          "mask_codec": "NONE",
+          "mask_tiled": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+            "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+            "media_type": "application/json"
+          },
+          {
+            "path": "external_per_band_planar_strip_none.tif.msk",
+            "sha256": "87faedca23bbf79b9f4da0328d50f3df6cba47c5810c64f86f5d5278da219991",
+            "media_type": "image/tiff"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 33,
+        "height": 19,
+        "components": 3,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "bip",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 33,
+          "height": 5
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "source_family": "external",
+          "nodata": 0.0,
+          "color_interpretations": [
+            "Gray",
+            "Undefined",
+            "Undefined"
+          ],
+          "sidecar": "external_per_band_planar_strip_none.tif.msk",
+          "mask_storage": {
+            "bands": 3,
+            "width": 33,
+            "height": 19,
+            "dtype": "uint8",
+            "block": [
+              33,
+              5
+            ],
+            "sample_bits": 8,
+            "compression": "NONE",
+            "interleave": "BAND",
+            "predictor": "1"
+          },
+          "mask_tiled": false
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_band_masks": "GDAL 3.8.4",
+          "dataset_mask": "independent combination model",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff-cuda-mask.external_per_band_tile_none",
+      "artifact": {
+        "path": "external_per_band_tile_none.tif",
+        "sha256": "c3932cf04eaad17210975d06b0d9624716a4c57a3660d29306313495ad653fa7",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-external_per_band_tile_none",
+        "file": {
+          "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+          "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_tiff_cuda_mask_fixtures.py",
+          "revision": "tiff-cuda-mask-generator-1.6.0",
+          "retrieved_on": "2026-11-14",
+          "description": "Deterministic original samples, independent byte-mask storage codecs, uncompressed internal bits, intermediate alpha and equal-layout replacement samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "tiff-cuda-mask-gdal",
+        "version": "1.6.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_tiff_cuda_mask_fixtures.py"
+        ],
+        "options": {
+          "case": "external_per_band_tile_none",
+          "mask_codec": "NONE",
+          "mask_tiled": true
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+            "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+            "media_type": "application/json"
+          },
+          {
+            "path": "external_per_band_tile_none.tif.msk",
+            "sha256": "481d6eca80923ff9ea5c9788c956fef1649b1d4eb4abac90c6dfdb9e8af899f1",
+            "media_type": "image/tiff"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 33,
+        "height": 19,
+        "components": 3,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "bip",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 33,
+          "height": 5
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "source_family": "external",
+          "nodata": 0.0,
+          "color_interpretations": [
+            "Gray",
+            "Undefined",
+            "Undefined"
+          ],
+          "sidecar": "external_per_band_tile_none.tif.msk",
+          "mask_storage": {
+            "bands": 3,
+            "width": 33,
+            "height": 19,
+            "dtype": "uint8",
+            "block": [
+              16,
+              16
+            ],
+            "sample_bits": 8,
+            "compression": "NONE",
+            "interleave": "PIXEL",
+            "predictor": "1"
+          },
+          "mask_tiled": true
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_band_masks": "GDAL 3.8.4",
+          "dataset_mask": "independent combination model",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff-cuda-mask.external_shared_tile_none",
+      "artifact": {
+        "path": "external_shared_tile_none.tif",
+        "sha256": "c3932cf04eaad17210975d06b0d9624716a4c57a3660d29306313495ad653fa7",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-external_shared_tile_none",
+        "file": {
+          "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+          "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_tiff_cuda_mask_fixtures.py",
+          "revision": "tiff-cuda-mask-generator-1.6.0",
+          "retrieved_on": "2026-11-14",
+          "description": "Deterministic original samples, independent byte-mask storage codecs, uncompressed internal bits, intermediate alpha and equal-layout replacement samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "tiff-cuda-mask-gdal",
+        "version": "1.6.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_tiff_cuda_mask_fixtures.py"
+        ],
+        "options": {
+          "case": "external_shared_tile_none",
+          "mask_codec": "NONE",
+          "mask_tiled": true
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+            "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+            "media_type": "application/json"
+          },
+          {
+            "path": "external_shared_tile_none.tif.msk",
+            "sha256": "1d8cb99da0a3571f0c0df561ca1d5303734be5a70ec4b3922687830f6b392706",
+            "media_type": "image/tiff"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 33,
+        "height": 19,
+        "components": 3,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "bip",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 33,
+          "height": 5
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "source_family": "external",
+          "nodata": 0.0,
+          "color_interpretations": [
+            "Gray",
+            "Undefined",
+            "Undefined"
+          ],
+          "sidecar": "external_shared_tile_none.tif.msk",
+          "mask_storage": {
+            "bands": 1,
+            "width": 33,
+            "height": 19,
+            "dtype": "uint8",
+            "block": [
+              16,
+              16
+            ],
+            "sample_bits": 8,
+            "compression": "NONE",
+            "interleave": "BAND",
+            "predictor": "1"
+          },
+          "mask_tiled": true
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_band_masks": "GDAL 3.8.4",
+          "dataset_mask": "independent combination model",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff-cuda-mask.external_per_band_tile_lzw",
+      "artifact": {
+        "path": "external_per_band_tile_lzw.tif",
+        "sha256": "c3932cf04eaad17210975d06b0d9624716a4c57a3660d29306313495ad653fa7",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-external_per_band_tile_lzw",
+        "file": {
+          "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+          "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_tiff_cuda_mask_fixtures.py",
+          "revision": "tiff-cuda-mask-generator-1.6.0",
+          "retrieved_on": "2026-11-14",
+          "description": "Deterministic original samples, independent byte-mask storage codecs, uncompressed internal bits, intermediate alpha and equal-layout replacement samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "tiff-cuda-mask-gdal",
+        "version": "1.6.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_tiff_cuda_mask_fixtures.py"
+        ],
+        "options": {
+          "case": "external_per_band_tile_lzw",
+          "mask_codec": "LZW",
+          "mask_tiled": true
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+            "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+            "media_type": "application/json"
+          },
+          {
+            "path": "external_per_band_tile_lzw.tif.msk",
+            "sha256": "28feef8d216c6f51fcbec0037e8118ff5eb04c27955ae7037536ac9d5fa21d8b",
+            "media_type": "image/tiff"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 33,
+        "height": 19,
+        "components": 3,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "bip",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 33,
+          "height": 5
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "source_family": "external",
+          "nodata": 0.0,
+          "color_interpretations": [
+            "Gray",
+            "Undefined",
+            "Undefined"
+          ],
+          "sidecar": "external_per_band_tile_lzw.tif.msk",
+          "mask_storage": {
+            "bands": 3,
+            "width": 33,
+            "height": 19,
+            "dtype": "uint8",
+            "block": [
+              16,
+              16
+            ],
+            "sample_bits": 8,
+            "compression": "LZW",
+            "interleave": "PIXEL",
+            "predictor": "2"
+          },
+          "mask_tiled": true
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_band_masks": "GDAL 3.8.4",
+          "dataset_mask": "independent combination model",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff-cuda-mask.external_shared_tile_lzw",
+      "artifact": {
+        "path": "external_shared_tile_lzw.tif",
+        "sha256": "c3932cf04eaad17210975d06b0d9624716a4c57a3660d29306313495ad653fa7",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-external_shared_tile_lzw",
+        "file": {
+          "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+          "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_tiff_cuda_mask_fixtures.py",
+          "revision": "tiff-cuda-mask-generator-1.6.0",
+          "retrieved_on": "2026-11-14",
+          "description": "Deterministic original samples, independent byte-mask storage codecs, uncompressed internal bits, intermediate alpha and equal-layout replacement samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "tiff-cuda-mask-gdal",
+        "version": "1.6.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_tiff_cuda_mask_fixtures.py"
+        ],
+        "options": {
+          "case": "external_shared_tile_lzw",
+          "mask_codec": "LZW",
+          "mask_tiled": true
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+            "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+            "media_type": "application/json"
+          },
+          {
+            "path": "external_shared_tile_lzw.tif.msk",
+            "sha256": "3693e8971173057a3082ce66e004373103d2224a9f017dfdfc10b538758e2f8c",
+            "media_type": "image/tiff"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 33,
+        "height": 19,
+        "components": 3,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "bip",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 33,
+          "height": 5
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "source_family": "external",
+          "nodata": 0.0,
+          "color_interpretations": [
+            "Gray",
+            "Undefined",
+            "Undefined"
+          ],
+          "sidecar": "external_shared_tile_lzw.tif.msk",
+          "mask_storage": {
+            "bands": 1,
+            "width": 33,
+            "height": 19,
+            "dtype": "uint8",
+            "block": [
+              16,
+              16
+            ],
+            "sample_bits": 8,
+            "compression": "LZW",
+            "interleave": "BAND",
+            "predictor": "2"
+          },
+          "mask_tiled": true
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_band_masks": "GDAL 3.8.4",
+          "dataset_mask": "independent combination model",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff-cuda-mask.external_per_band_tile_deflate",
+      "artifact": {
+        "path": "external_per_band_tile_deflate.tif",
+        "sha256": "c3932cf04eaad17210975d06b0d9624716a4c57a3660d29306313495ad653fa7",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-external_per_band_tile_deflate",
+        "file": {
+          "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+          "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_tiff_cuda_mask_fixtures.py",
+          "revision": "tiff-cuda-mask-generator-1.6.0",
+          "retrieved_on": "2026-11-14",
+          "description": "Deterministic original samples, independent byte-mask storage codecs, uncompressed internal bits, intermediate alpha and equal-layout replacement samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "tiff-cuda-mask-gdal",
+        "version": "1.6.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_tiff_cuda_mask_fixtures.py"
+        ],
+        "options": {
+          "case": "external_per_band_tile_deflate",
+          "mask_codec": "DEFLATE",
+          "mask_tiled": true
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+            "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+            "media_type": "application/json"
+          },
+          {
+            "path": "external_per_band_tile_deflate.tif.msk",
+            "sha256": "55c8de4ec9e22bbc70411920c70bd7327b5bd7ed4084ec6dd6e604d62a9bd347",
+            "media_type": "image/tiff"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 33,
+        "height": 19,
+        "components": 3,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "bip",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 33,
+          "height": 5
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "source_family": "external",
+          "nodata": 0.0,
+          "color_interpretations": [
+            "Gray",
+            "Undefined",
+            "Undefined"
+          ],
+          "sidecar": "external_per_band_tile_deflate.tif.msk",
+          "mask_storage": {
+            "bands": 3,
+            "width": 33,
+            "height": 19,
+            "dtype": "uint8",
+            "block": [
+              16,
+              16
+            ],
+            "sample_bits": 8,
+            "compression": "DEFLATE",
+            "interleave": "PIXEL",
+            "predictor": "2"
+          },
+          "mask_tiled": true
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_band_masks": "GDAL 3.8.4",
+          "dataset_mask": "independent combination model",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff-cuda-mask.external_shared_tile_deflate",
+      "artifact": {
+        "path": "external_shared_tile_deflate.tif",
+        "sha256": "c3932cf04eaad17210975d06b0d9624716a4c57a3660d29306313495ad653fa7",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-external_shared_tile_deflate",
+        "file": {
+          "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+          "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_tiff_cuda_mask_fixtures.py",
+          "revision": "tiff-cuda-mask-generator-1.6.0",
+          "retrieved_on": "2026-11-14",
+          "description": "Deterministic original samples, independent byte-mask storage codecs, uncompressed internal bits, intermediate alpha and equal-layout replacement samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "tiff-cuda-mask-gdal",
+        "version": "1.6.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_tiff_cuda_mask_fixtures.py"
+        ],
+        "options": {
+          "case": "external_shared_tile_deflate",
+          "mask_codec": "DEFLATE",
+          "mask_tiled": true
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+            "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+            "media_type": "application/json"
+          },
+          {
+            "path": "external_shared_tile_deflate.tif.msk",
+            "sha256": "11d1b5adfa3976b96e1178c3ba0846b892683928e30c6160107c9305ec9ace22",
+            "media_type": "image/tiff"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 33,
+        "height": 19,
+        "components": 3,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "bip",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 33,
+          "height": 5
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "source_family": "external",
+          "nodata": 0.0,
+          "color_interpretations": [
+            "Gray",
+            "Undefined",
+            "Undefined"
+          ],
+          "sidecar": "external_shared_tile_deflate.tif.msk",
+          "mask_storage": {
+            "bands": 1,
+            "width": 33,
+            "height": 19,
+            "dtype": "uint8",
+            "block": [
+              16,
+              16
+            ],
+            "sample_bits": 8,
+            "compression": "DEFLATE",
+            "interleave": "BAND",
+            "predictor": "2"
+          },
+          "mask_tiled": true
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_band_masks": "GDAL 3.8.4",
+          "dataset_mask": "independent combination model",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff-cuda-mask.external_per_band_planar_tile_none",
+      "artifact": {
+        "path": "external_per_band_planar_tile_none.tif",
+        "sha256": "c3932cf04eaad17210975d06b0d9624716a4c57a3660d29306313495ad653fa7",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-external_per_band_planar_tile_none",
+        "file": {
+          "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+          "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_tiff_cuda_mask_fixtures.py",
+          "revision": "tiff-cuda-mask-generator-1.6.0",
+          "retrieved_on": "2026-11-14",
+          "description": "Deterministic original samples, independent byte-mask storage codecs, uncompressed internal bits, intermediate alpha and equal-layout replacement samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "tiff-cuda-mask-gdal",
+        "version": "1.6.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_tiff_cuda_mask_fixtures.py"
+        ],
+        "options": {
+          "case": "external_per_band_planar_tile_none",
+          "mask_codec": "NONE",
+          "mask_tiled": true
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+            "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+            "media_type": "application/json"
+          },
+          {
+            "path": "external_per_band_planar_tile_none.tif.msk",
+            "sha256": "95f6731513504def0c6d205dd9906775565ae875fb7a9d115829cd6da03a345e",
+            "media_type": "image/tiff"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 33,
+        "height": 19,
+        "components": 3,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "bip",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 33,
+          "height": 5
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "source_family": "external",
+          "nodata": 0.0,
+          "color_interpretations": [
+            "Gray",
+            "Undefined",
+            "Undefined"
+          ],
+          "sidecar": "external_per_band_planar_tile_none.tif.msk",
+          "mask_storage": {
+            "bands": 3,
+            "width": 33,
+            "height": 19,
+            "dtype": "uint8",
+            "block": [
+              16,
+              16
+            ],
+            "sample_bits": 8,
+            "compression": "NONE",
+            "interleave": "BAND",
+            "predictor": "1"
+          },
+          "mask_tiled": true
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_band_masks": "GDAL 3.8.4",
+          "dataset_mask": "independent combination model",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff-cuda-mask.external_replacement_shared_strip_none",
+      "artifact": {
+        "path": "external_replacement_shared_strip_none.tif",
+        "sha256": "22ffec1b21b79ae8fcc96275319ebbc7ca9d8044365f08872c8fde2cb252683e",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-external_replacement_shared_strip_none",
+        "file": {
+          "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+          "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_tiff_cuda_mask_fixtures.py",
+          "revision": "tiff-cuda-mask-generator-1.6.0",
+          "retrieved_on": "2026-11-14",
+          "description": "Deterministic original samples, independent byte-mask storage codecs, uncompressed internal bits, intermediate alpha and equal-layout replacement samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "tiff-cuda-mask-gdal",
+        "version": "1.6.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_tiff_cuda_mask_fixtures.py"
+        ],
+        "options": {
+          "case": "external_replacement_shared_strip_none",
+          "mask_codec": "NONE",
+          "mask_tiled": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+            "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+            "media_type": "application/json"
+          },
+          {
+            "path": "external_replacement_shared_strip_none.tif.msk",
+            "sha256": "e4bb7f49c14002294221a512460f590f7f8bcff68a8f568abdab3c3f1c10a8fb",
+            "media_type": "image/tiff"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 33,
+        "height": 19,
+        "components": 3,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "bip",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 33,
+          "height": 5
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "source_family": "external",
+          "nodata": 0.0,
+          "color_interpretations": [
+            "Gray",
+            "Undefined",
+            "Undefined"
+          ],
+          "sidecar": "external_replacement_shared_strip_none.tif.msk",
+          "mask_storage": {
+            "bands": 1,
+            "width": 33,
+            "height": 19,
+            "dtype": "uint8",
+            "block": [
+              33,
+              5
+            ],
+            "sample_bits": 8,
+            "compression": "NONE",
+            "interleave": "BAND",
+            "predictor": "1"
+          },
+          "mask_tiled": false
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_band_masks": "GDAL 3.8.4",
+          "dataset_mask": "independent combination model",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff-cuda-mask.external_overview_base_fallback_none",
+      "artifact": {
+        "path": "external_overview_base_fallback_none.tif",
+        "sha256": "e4c159785bb8b9cb1e7042a6e4391575c54c4b50bf7475261ac0a1b4fb1fd70d",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-external_overview_base_fallback_none",
+        "file": {
+          "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+          "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_tiff_cuda_mask_fixtures.py",
+          "revision": "tiff-cuda-mask-generator-1.6.0",
+          "retrieved_on": "2026-11-14",
+          "description": "Deterministic original samples, independent byte-mask storage codecs, uncompressed internal bits, intermediate alpha and equal-layout replacement samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "tiff-cuda-mask-gdal",
+        "version": "1.6.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_tiff_cuda_mask_fixtures.py"
+        ],
+        "options": {
+          "case": "external_overview_base_fallback_none",
+          "mask_codec": "NONE",
+          "mask_tiled": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+            "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+            "media_type": "application/json"
+          },
+          {
+            "path": "external_overview_base_fallback_none.tif.msk",
+            "sha256": "fc88d866dadcd19a37d34f6b8a4cabcdca7a2563f7d140d4e72d9513484d2848",
+            "media_type": "image/tiff"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 33,
+        "height": 19,
+        "components": 3,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "bip",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 33,
+          "height": 5
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 2,
+        "source_window": null,
+        "metadata": {
+          "source_family": "external",
+          "nodata": 0.0,
+          "color_interpretations": [
+            "Gray",
+            "Undefined",
+            "Undefined"
+          ],
+          "sidecar": "external_overview_base_fallback_none.tif.msk",
+          "mask_storage": {
+            "bands": 1,
+            "width": 33,
+            "height": 19,
+            "dtype": "uint8",
+            "block": [
+              33,
+              5
+            ],
+            "sample_bits": 8,
+            "compression": "NONE",
+            "interleave": "BAND",
+            "predictor": "1"
+          },
+          "mask_tiled": false
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_band_masks": "GDAL 3.8.4",
+          "dataset_mask": "independent combination model",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff-cuda-mask.external_overview_associated_none",
+      "artifact": {
+        "path": "external_overview_associated_none.tif",
+        "sha256": "e4c159785bb8b9cb1e7042a6e4391575c54c4b50bf7475261ac0a1b4fb1fd70d",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-external_overview_associated_none",
+        "file": {
+          "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+          "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_tiff_cuda_mask_fixtures.py",
+          "revision": "tiff-cuda-mask-generator-1.6.0",
+          "retrieved_on": "2026-11-14",
+          "description": "Deterministic original samples, independent byte-mask storage codecs, uncompressed internal bits, intermediate alpha and equal-layout replacement samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "tiff-cuda-mask-gdal",
+        "version": "1.6.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_tiff_cuda_mask_fixtures.py"
+        ],
+        "options": {
+          "case": "external_overview_associated_none",
+          "mask_codec": "NONE",
+          "mask_tiled": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+            "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+            "media_type": "application/json"
+          },
+          {
+            "path": "external_overview_associated_none.tif.msk",
+            "sha256": "719859e450b9aa911a0cff6a256295a0bf56d373d50b4222e7c309c25c7bcc67",
+            "media_type": "image/tiff"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 33,
+        "height": 19,
+        "components": 3,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "bip",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 33,
+          "height": 5
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 2,
+        "source_window": null,
+        "metadata": {
+          "source_family": "external",
+          "nodata": 0.0,
+          "color_interpretations": [
+            "Gray",
+            "Undefined",
+            "Undefined"
+          ],
+          "sidecar": "external_overview_associated_none.tif.msk",
+          "mask_storage": {
+            "bands": 1,
+            "width": 33,
+            "height": 19,
+            "dtype": "uint8",
+            "block": [
+              33,
+              5
+            ],
+            "sample_bits": 8,
+            "compression": "NONE",
+            "interleave": "BAND",
+            "predictor": "1"
+          },
+          "mask_tiled": false
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_band_masks": "GDAL 3.8.4",
+          "dataset_mask": "independent combination model",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff-cuda-mask.grayalpha_uint8_none",
+      "artifact": {
+        "path": "grayalpha_uint8_none.tif",
+        "sha256": "c132f9b15851821d7215f2f20bdace0646c1ea517bcf65654bb559cb41128df9",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-grayalpha_uint8_none",
+        "file": {
+          "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+          "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_tiff_cuda_mask_fixtures.py",
+          "revision": "tiff-cuda-mask-generator-1.6.0",
+          "retrieved_on": "2026-11-14",
+          "description": "Deterministic original samples, independent byte-mask storage codecs, uncompressed internal bits, intermediate alpha and equal-layout replacement samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "tiff-cuda-mask-gdal",
+        "version": "1.6.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_tiff_cuda_mask_fixtures.py"
+        ],
+        "options": {
+          "case": "grayalpha_uint8_none",
+          "mask_codec": "NONE",
+          "mask_tiled": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+            "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+            "media_type": "application/json"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 33,
+        "height": 19,
+        "components": 2,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "little",
+        "interleave": "bip",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 33,
+          "height": 5
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "source_family": "alpha",
+          "nodata": null,
+          "color_interpretations": [
+            "Gray",
+            "Alpha"
+          ],
+          "sidecar": null,
+          "mask_storage": {
+            "bands": 2,
+            "width": 33,
+            "height": 19,
+            "dtype": "uint8",
+            "block": [
+              33,
+              5
+            ],
+            "sample_bits": 8,
+            "compression": "NONE",
+            "interleave": "PIXEL",
+            "predictor": "1"
+          },
+          "mask_tiled": false
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_band_masks": "GDAL 3.8.4",
+          "dataset_mask": "independent combination model",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff-cuda-mask.grayalpha_uint8_lzw",
+      "artifact": {
+        "path": "grayalpha_uint8_lzw.tif",
+        "sha256": "8e2e10b0d7438d9e225d0b9616ec205176bac4c8707ec2baef531c9b6a38b6cc",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-grayalpha_uint8_lzw",
+        "file": {
+          "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+          "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_tiff_cuda_mask_fixtures.py",
+          "revision": "tiff-cuda-mask-generator-1.6.0",
+          "retrieved_on": "2026-11-14",
+          "description": "Deterministic original samples, independent byte-mask storage codecs, uncompressed internal bits, intermediate alpha and equal-layout replacement samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "tiff-cuda-mask-gdal",
+        "version": "1.6.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_tiff_cuda_mask_fixtures.py"
+        ],
+        "options": {
+          "case": "grayalpha_uint8_lzw",
+          "mask_codec": "LZW",
+          "mask_tiled": true
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+            "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+            "media_type": "application/json"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 33,
+        "height": 19,
+        "components": 2,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "little",
+        "interleave": "bip",
+        "organization": "tile",
+        "block": {
+          "kind": "tile",
+          "width": 16,
+          "height": 16
+        },
+        "compression": "lzw",
+        "predictor": "horizontal",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "source_family": "alpha",
+          "nodata": null,
+          "color_interpretations": [
+            "Gray",
+            "Alpha"
+          ],
+          "sidecar": null,
+          "mask_storage": {
+            "bands": 2,
+            "width": 33,
+            "height": 19,
+            "dtype": "uint8",
+            "block": [
+              16,
+              16
+            ],
+            "sample_bits": 8,
+            "compression": "LZW",
+            "interleave": "PIXEL",
+            "predictor": "2"
+          },
+          "mask_tiled": true
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_band_masks": "GDAL 3.8.4",
+          "dataset_mask": "independent combination model",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff-cuda-mask.grayalpha_uint8_deflate",
+      "artifact": {
+        "path": "grayalpha_uint8_deflate.tif",
+        "sha256": "f0b84535aafcfbe1446ce6f66c18ca4509285bae83e22f1f6e060c26425aba8f",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-grayalpha_uint8_deflate",
+        "file": {
+          "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+          "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_tiff_cuda_mask_fixtures.py",
+          "revision": "tiff-cuda-mask-generator-1.6.0",
+          "retrieved_on": "2026-11-14",
+          "description": "Deterministic original samples, independent byte-mask storage codecs, uncompressed internal bits, intermediate alpha and equal-layout replacement samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "tiff-cuda-mask-gdal",
+        "version": "1.6.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_tiff_cuda_mask_fixtures.py"
+        ],
+        "options": {
+          "case": "grayalpha_uint8_deflate",
+          "mask_codec": "DEFLATE",
+          "mask_tiled": true
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+            "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+            "media_type": "application/json"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 33,
+        "height": 19,
+        "components": 2,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "little",
+        "interleave": "bip",
+        "organization": "tile",
+        "block": {
+          "kind": "tile",
+          "width": 16,
+          "height": 16
+        },
+        "compression": "deflate",
+        "predictor": "horizontal",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "source_family": "alpha",
+          "nodata": null,
+          "color_interpretations": [
+            "Gray",
+            "Alpha"
+          ],
+          "sidecar": null,
+          "mask_storage": {
+            "bands": 2,
+            "width": 33,
+            "height": 19,
+            "dtype": "uint8",
+            "block": [
+              16,
+              16
+            ],
+            "sample_bits": 8,
+            "compression": "DEFLATE",
+            "interleave": "PIXEL",
+            "predictor": "2"
+          },
+          "mask_tiled": true
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_band_masks": "GDAL 3.8.4",
+          "dataset_mask": "independent combination model",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff-cuda-mask.rgba_uint8_none",
+      "artifact": {
+        "path": "rgba_uint8_none.tif",
+        "sha256": "71ec08a062ada732c3338506557d29ece64494fdf9938662ffa66269b0311a2d",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-rgba_uint8_none",
+        "file": {
+          "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+          "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_tiff_cuda_mask_fixtures.py",
+          "revision": "tiff-cuda-mask-generator-1.6.0",
+          "retrieved_on": "2026-11-14",
+          "description": "Deterministic original samples, independent byte-mask storage codecs, uncompressed internal bits, intermediate alpha and equal-layout replacement samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "tiff-cuda-mask-gdal",
+        "version": "1.6.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_tiff_cuda_mask_fixtures.py"
+        ],
+        "options": {
+          "case": "rgba_uint8_none",
+          "mask_codec": "NONE",
+          "mask_tiled": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+            "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+            "media_type": "application/json"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 33,
+        "height": 19,
+        "components": 4,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "little",
+        "interleave": "bip",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 33,
+          "height": 5
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "source_family": "alpha",
+          "nodata": null,
+          "color_interpretations": [
+            "Red",
+            "Green",
+            "Blue",
+            "Alpha"
+          ],
+          "sidecar": null,
+          "mask_storage": {
+            "bands": 4,
+            "width": 33,
+            "height": 19,
+            "dtype": "uint8",
+            "block": [
+              33,
+              5
+            ],
+            "sample_bits": 8,
+            "compression": "NONE",
+            "interleave": "PIXEL",
+            "predictor": "1"
+          },
+          "mask_tiled": false
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_band_masks": "GDAL 3.8.4",
+          "dataset_mask": "independent combination model",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff-cuda-mask.rgba_uint8_lzw",
+      "artifact": {
+        "path": "rgba_uint8_lzw.tif",
+        "sha256": "2d86ac3a09628f89852fb74afc09089c73ad9d5ddd94318cb92b59321ffd4d37",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-rgba_uint8_lzw",
+        "file": {
+          "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+          "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_tiff_cuda_mask_fixtures.py",
+          "revision": "tiff-cuda-mask-generator-1.6.0",
+          "retrieved_on": "2026-11-14",
+          "description": "Deterministic original samples, independent byte-mask storage codecs, uncompressed internal bits, intermediate alpha and equal-layout replacement samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "tiff-cuda-mask-gdal",
+        "version": "1.6.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_tiff_cuda_mask_fixtures.py"
+        ],
+        "options": {
+          "case": "rgba_uint8_lzw",
+          "mask_codec": "LZW",
+          "mask_tiled": true
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+            "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+            "media_type": "application/json"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 33,
+        "height": 19,
+        "components": 4,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "little",
+        "interleave": "bip",
+        "organization": "tile",
+        "block": {
+          "kind": "tile",
+          "width": 16,
+          "height": 16
+        },
+        "compression": "lzw",
+        "predictor": "horizontal",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "source_family": "alpha",
+          "nodata": null,
+          "color_interpretations": [
+            "Red",
+            "Green",
+            "Blue",
+            "Alpha"
+          ],
+          "sidecar": null,
+          "mask_storage": {
+            "bands": 4,
+            "width": 33,
+            "height": 19,
+            "dtype": "uint8",
+            "block": [
+              16,
+              16
+            ],
+            "sample_bits": 8,
+            "compression": "LZW",
+            "interleave": "PIXEL",
+            "predictor": "2"
+          },
+          "mask_tiled": true
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_band_masks": "GDAL 3.8.4",
+          "dataset_mask": "independent combination model",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff-cuda-mask.rgba_uint8_deflate",
+      "artifact": {
+        "path": "rgba_uint8_deflate.tif",
+        "sha256": "44f64f09d1bf4ff859764d6ddecc8d9c8ebd2d85b79821be001a91e612000576",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-rgba_uint8_deflate",
+        "file": {
+          "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+          "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_tiff_cuda_mask_fixtures.py",
+          "revision": "tiff-cuda-mask-generator-1.6.0",
+          "retrieved_on": "2026-11-14",
+          "description": "Deterministic original samples, independent byte-mask storage codecs, uncompressed internal bits, intermediate alpha and equal-layout replacement samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "tiff-cuda-mask-gdal",
+        "version": "1.6.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_tiff_cuda_mask_fixtures.py"
+        ],
+        "options": {
+          "case": "rgba_uint8_deflate",
+          "mask_codec": "DEFLATE",
+          "mask_tiled": true
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+            "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+            "media_type": "application/json"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 33,
+        "height": 19,
+        "components": 4,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "little",
+        "interleave": "bip",
+        "organization": "tile",
+        "block": {
+          "kind": "tile",
+          "width": 16,
+          "height": 16
+        },
+        "compression": "deflate",
+        "predictor": "horizontal",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "source_family": "alpha",
+          "nodata": null,
+          "color_interpretations": [
+            "Red",
+            "Green",
+            "Blue",
+            "Alpha"
+          ],
+          "sidecar": null,
+          "mask_storage": {
+            "bands": 4,
+            "width": 33,
+            "height": 19,
+            "dtype": "uint8",
+            "block": [
+              16,
+              16
+            ],
+            "sample_bits": 8,
+            "compression": "DEFLATE",
+            "interleave": "PIXEL",
+            "predictor": "2"
+          },
+          "mask_tiled": true
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_band_masks": "GDAL 3.8.4",
+          "dataset_mask": "independent combination model",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff-cuda-mask.grayalpha_uint16_none",
+      "artifact": {
+        "path": "grayalpha_uint16_none.tif",
+        "sha256": "4d8becf8b65724e5fcaebc30b1676bd898d042d81578174753a3cde2ea58f21d",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-grayalpha_uint16_none",
+        "file": {
+          "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+          "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_tiff_cuda_mask_fixtures.py",
+          "revision": "tiff-cuda-mask-generator-1.6.0",
+          "retrieved_on": "2026-11-14",
+          "description": "Deterministic original samples, independent byte-mask storage codecs, uncompressed internal bits, intermediate alpha and equal-layout replacement samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "tiff-cuda-mask-gdal",
+        "version": "1.6.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_tiff_cuda_mask_fixtures.py"
+        ],
+        "options": {
+          "case": "grayalpha_uint16_none",
+          "mask_codec": "NONE",
+          "mask_tiled": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+            "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+            "media_type": "application/json"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 33,
+        "height": 19,
+        "components": 2,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "bip",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 33,
+          "height": 5
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "source_family": "alpha",
+          "nodata": null,
+          "color_interpretations": [
+            "Gray",
+            "Alpha"
+          ],
+          "sidecar": null,
+          "mask_storage": {
+            "bands": 2,
+            "width": 33,
+            "height": 19,
+            "dtype": "uint16",
+            "block": [
+              33,
+              5
+            ],
+            "sample_bits": 16,
+            "compression": "NONE",
+            "interleave": "PIXEL",
+            "predictor": "1"
+          },
+          "mask_tiled": false
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_band_masks": "GDAL 3.8.4",
+          "dataset_mask": "independent combination model",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff-cuda-mask.grayalpha_uint16_lzw",
+      "artifact": {
+        "path": "grayalpha_uint16_lzw.tif",
+        "sha256": "8ffb3c979279e1c6f5712a11feaa2a23a9701db5e4ce941c3e8c8d2fbcc0b58c",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-grayalpha_uint16_lzw",
+        "file": {
+          "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+          "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_tiff_cuda_mask_fixtures.py",
+          "revision": "tiff-cuda-mask-generator-1.6.0",
+          "retrieved_on": "2026-11-14",
+          "description": "Deterministic original samples, independent byte-mask storage codecs, uncompressed internal bits, intermediate alpha and equal-layout replacement samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "tiff-cuda-mask-gdal",
+        "version": "1.6.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_tiff_cuda_mask_fixtures.py"
+        ],
+        "options": {
+          "case": "grayalpha_uint16_lzw",
+          "mask_codec": "LZW",
+          "mask_tiled": true
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+            "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+            "media_type": "application/json"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 33,
+        "height": 19,
+        "components": 2,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "bip",
+        "organization": "tile",
+        "block": {
+          "kind": "tile",
+          "width": 16,
+          "height": 16
+        },
+        "compression": "lzw",
+        "predictor": "horizontal",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "source_family": "alpha",
+          "nodata": null,
+          "color_interpretations": [
+            "Gray",
+            "Alpha"
+          ],
+          "sidecar": null,
+          "mask_storage": {
+            "bands": 2,
+            "width": 33,
+            "height": 19,
+            "dtype": "uint16",
+            "block": [
+              16,
+              16
+            ],
+            "sample_bits": 16,
+            "compression": "LZW",
+            "interleave": "PIXEL",
+            "predictor": "2"
+          },
+          "mask_tiled": true
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_band_masks": "GDAL 3.8.4",
+          "dataset_mask": "independent combination model",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff-cuda-mask.grayalpha_uint16_deflate",
+      "artifact": {
+        "path": "grayalpha_uint16_deflate.tif",
+        "sha256": "d8cfbc6fe33111ce968bf7fb39ebec240de0b052a09250332d4d57c919201e3b",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-grayalpha_uint16_deflate",
+        "file": {
+          "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+          "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_tiff_cuda_mask_fixtures.py",
+          "revision": "tiff-cuda-mask-generator-1.6.0",
+          "retrieved_on": "2026-11-14",
+          "description": "Deterministic original samples, independent byte-mask storage codecs, uncompressed internal bits, intermediate alpha and equal-layout replacement samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "tiff-cuda-mask-gdal",
+        "version": "1.6.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_tiff_cuda_mask_fixtures.py"
+        ],
+        "options": {
+          "case": "grayalpha_uint16_deflate",
+          "mask_codec": "DEFLATE",
+          "mask_tiled": true
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+            "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+            "media_type": "application/json"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 33,
+        "height": 19,
+        "components": 2,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "bip",
+        "organization": "tile",
+        "block": {
+          "kind": "tile",
+          "width": 16,
+          "height": 16
+        },
+        "compression": "deflate",
+        "predictor": "horizontal",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "source_family": "alpha",
+          "nodata": null,
+          "color_interpretations": [
+            "Gray",
+            "Alpha"
+          ],
+          "sidecar": null,
+          "mask_storage": {
+            "bands": 2,
+            "width": 33,
+            "height": 19,
+            "dtype": "uint16",
+            "block": [
+              16,
+              16
+            ],
+            "sample_bits": 16,
+            "compression": "DEFLATE",
+            "interleave": "PIXEL",
+            "predictor": "2"
+          },
+          "mask_tiled": true
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_band_masks": "GDAL 3.8.4",
+          "dataset_mask": "independent combination model",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff-cuda-mask.rgba_uint16_none",
+      "artifact": {
+        "path": "rgba_uint16_none.tif",
+        "sha256": "a7eddfca11131f0af8df46c449e034e20cb0b7f1b81e437ae047d93eec07594a",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-rgba_uint16_none",
+        "file": {
+          "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+          "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_tiff_cuda_mask_fixtures.py",
+          "revision": "tiff-cuda-mask-generator-1.6.0",
+          "retrieved_on": "2026-11-14",
+          "description": "Deterministic original samples, independent byte-mask storage codecs, uncompressed internal bits, intermediate alpha and equal-layout replacement samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "tiff-cuda-mask-gdal",
+        "version": "1.6.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_tiff_cuda_mask_fixtures.py"
+        ],
+        "options": {
+          "case": "rgba_uint16_none",
+          "mask_codec": "NONE",
+          "mask_tiled": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+            "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+            "media_type": "application/json"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 33,
+        "height": 19,
+        "components": 4,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "bip",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 33,
+          "height": 5
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "source_family": "alpha",
+          "nodata": null,
+          "color_interpretations": [
+            "Red",
+            "Green",
+            "Blue",
+            "Alpha"
+          ],
+          "sidecar": null,
+          "mask_storage": {
+            "bands": 4,
+            "width": 33,
+            "height": 19,
+            "dtype": "uint16",
+            "block": [
+              33,
+              5
+            ],
+            "sample_bits": 16,
+            "compression": "NONE",
+            "interleave": "PIXEL",
+            "predictor": "1"
+          },
+          "mask_tiled": false
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_band_masks": "GDAL 3.8.4",
+          "dataset_mask": "independent combination model",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff-cuda-mask.rgba_uint16_lzw",
+      "artifact": {
+        "path": "rgba_uint16_lzw.tif",
+        "sha256": "ce60bac2154e1700b4aad4afe4b43395ad288809bf2bf274c0668492b814a1c8",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-rgba_uint16_lzw",
+        "file": {
+          "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+          "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_tiff_cuda_mask_fixtures.py",
+          "revision": "tiff-cuda-mask-generator-1.6.0",
+          "retrieved_on": "2026-11-14",
+          "description": "Deterministic original samples, independent byte-mask storage codecs, uncompressed internal bits, intermediate alpha and equal-layout replacement samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "tiff-cuda-mask-gdal",
+        "version": "1.6.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_tiff_cuda_mask_fixtures.py"
+        ],
+        "options": {
+          "case": "rgba_uint16_lzw",
+          "mask_codec": "LZW",
+          "mask_tiled": true
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+            "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+            "media_type": "application/json"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 33,
+        "height": 19,
+        "components": 4,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "bip",
+        "organization": "tile",
+        "block": {
+          "kind": "tile",
+          "width": 16,
+          "height": 16
+        },
+        "compression": "lzw",
+        "predictor": "horizontal",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "source_family": "alpha",
+          "nodata": null,
+          "color_interpretations": [
+            "Red",
+            "Green",
+            "Blue",
+            "Alpha"
+          ],
+          "sidecar": null,
+          "mask_storage": {
+            "bands": 4,
+            "width": 33,
+            "height": 19,
+            "dtype": "uint16",
+            "block": [
+              16,
+              16
+            ],
+            "sample_bits": 16,
+            "compression": "LZW",
+            "interleave": "PIXEL",
+            "predictor": "2"
+          },
+          "mask_tiled": true
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_band_masks": "GDAL 3.8.4",
+          "dataset_mask": "independent combination model",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "tiff-cuda-mask.rgba_uint16_deflate",
+      "artifact": {
+        "path": "rgba_uint16_deflate.tif",
+        "sha256": "56384f3c14f63745ef240e0b4394677e8cee965924e3f0738c8299233824460a",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-rgba_uint16_deflate",
+        "file": {
+          "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+          "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_tiff_cuda_mask_fixtures.py",
+          "revision": "tiff-cuda-mask-generator-1.6.0",
+          "retrieved_on": "2026-11-14",
+          "description": "Deterministic original samples, independent byte-mask storage codecs, uncompressed internal bits, intermediate alpha and equal-layout replacement samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "tiff-cuda-mask-gdal",
+        "version": "1.6.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_tiff_cuda_mask_fixtures.py"
+        ],
+        "options": {
+          "case": "rgba_uint16_deflate",
+          "mask_codec": "DEFLATE",
+          "mask_tiled": true
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_tiff_cuda_mask_fixtures.py",
+            "sha256": "7b81b554e45958f3fe25088a13ee3d2b7e2eb1e5d3b101eb7c4977e5c5658d2c",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+            "media_type": "application/json"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 33,
+        "height": 19,
+        "components": 4,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "bip",
+        "organization": "tile",
+        "block": {
+          "kind": "tile",
+          "width": 16,
+          "height": 16
+        },
+        "compression": "deflate",
+        "predictor": "horizontal",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "source_family": "alpha",
+          "nodata": null,
+          "color_interpretations": [
+            "Red",
+            "Green",
+            "Blue",
+            "Alpha"
+          ],
+          "sidecar": null,
+          "mask_storage": {
+            "bands": 4,
+            "width": 33,
+            "height": 19,
+            "dtype": "uint16",
+            "block": [
+              16,
+              16
+            ],
+            "sample_bits": 16,
+            "compression": "DEFLATE",
+            "interleave": "PIXEL",
+            "predictor": "2"
+          },
+          "mask_tiled": true
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_band_masks": "GDAL 3.8.4",
+          "dataset_mask": "independent combination model",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "ad3ffd3f5d59084a5dc3ab666dddc8e269dd14dc538288601383d91c3f6c82d8",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    }
+  ]
+}

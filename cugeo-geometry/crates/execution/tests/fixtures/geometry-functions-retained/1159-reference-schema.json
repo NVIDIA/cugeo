@@ -1,0 +1,108 @@
+{
+  "results": [
+    {
+      "name": "schema_overloads",
+      "sql": "SELECT oid::regprocedure::text AS signature, pg_get_function_result(oid) AS result, proisstrict AS strict, provolatile AS volatility FROM pg_proc WHERE proname='st_buffer' AND pg_function_is_visible(oid) ORDER BY 1;",
+      "exit_code": 0,
+      "sqlstate": null,
+      "stdout": "signature|result|strict|volatility\nst_buffer(geography,double precision)|geography|t|i\nst_buffer(geography,double precision,integer)|geography|t|i\nst_buffer(geography,double precision,text)|geography|t|i\nst_buffer(geometry,double precision,integer)|geometry|t|i\nst_buffer(geometry,double precision,text)|geometry|t|i\nst_buffer(text,double precision)|geometry|t|i\nst_buffer(text,double precision,integer)|geometry|t|i\nst_buffer(text,double precision,text)|geometry|t|i\n(8 rows)\n",
+      "stderr": ""
+    },
+    {
+      "name": "retained_schema",
+      "sql": "WITH input(id,g,r) AS (VALUES (1,ST_GeomFromText('POINT(0 0)',4326),1.0::float8),(2,ST_GeomFromText('POINT EMPTY',4326),1.0::float8),(3,NULL::geometry,1.0::float8)) SELECT id, pg_typeof(g)::text AS input_type, pg_typeof(r)::text AS radius_type, pg_typeof(ST_Buffer(g,r,'quad_segs=8'))::text AS result_type, ST_SRID(ST_Buffer(g,r,'quad_segs=8')) AS srid, encode(ST_AsEWKB(ST_Buffer(g,r,'quad_segs=8')),'hex') AS ewkb FROM input ORDER BY id;",
+      "exit_code": 0,
+      "sqlstate": null,
+      "stdout": "id|input_type|radius_type|result_type|srid|ewkb\n1|geometry|double precision|geometry|4326|0103000020e61000000100000021000000000000000000f03f0000000000000000b05cf7cf9762ef3f0aa6693cb8f8c8bf468d32cf6b90ed3f63a9aea6e27dd8bfa3a10e29669bea3fc868ae393bc7e1bfcd3b7f669ea0e63fcc3b7f669ea0e6bfc968ae393bc7e13fa3a10e29669beabf64a9aea6e27dd83f468d32cf6b90edbf0da6693cb8f8c83fb05cf7cf9762efbf0000000000000000000000000000f0bf08a6693cb8f8c8bfb05cf7cf9762efbf62a9aea6e27dd8bf468d32cf6b90edbfc668ae393bc7e1bfa5a10e29669beabfcc3b7f669ea0e6bfcd3b7f669ea0e6bfa4a10e29669beabfc868ae393bc7e1bf468d32cf6b90edbf65a9aea6e27dd8bfb05cf7cf9762efbf17a6693cb8f8c8bf000000000000f0bf0000000000000000b05cf7cf9762efbf0ea6693cb8f8c83f478d32cf6b90edbf61a9aea6e27dd83fa5a10e29669beabfc668ae393bc7e13fce3b7f669ea0e6bfcc3b7f669ea0e63fc868ae393bc7e1bfa3a10e29669bea3f6da9aea6e27dd8bf448d32cf6b90ed3f19a6693cb8f8c8bfaf5cf7cf9762ef3f0000000000000000000000000000f03f0ca6693cb8f8c83fb05cf7cf9762ef3f67a9aea6e27dd83f458d32cf6b90ed3fc568ae393bc7e13fa5a10e29669bea3fcb3b7f669ea0e63fce3b7f669ea0e63fa3a10e29669bea3fc868ae393bc7e13f448d32cf6b90ed3f6ea9aea6e27dd83faf5cf7cf9762ef3f1ba6693cb8f8c83f000000000000f03f0000000000000000\n2|geometry|double precision|geometry|4326|0103000020e610000000000000\n3|geometry|double precision|geometry||\n(3 rows)\n",
+      "stderr": ""
+    },
+    {
+      "name": "quad_suffix",
+      "sql": "SELECT encode(ST_AsEWKB(ST_Buffer(ST_GeomFromText('POINT(0 0)',4326),1,'quad_segs=8junk')),'hex') AS ewkb;",
+      "exit_code": 0,
+      "sqlstate": null,
+      "stdout": "ewkb\n0103000020e61000000100000021000000000000000000f03f0000000000000000b05cf7cf9762ef3f0aa6693cb8f8c8bf468d32cf6b90ed3f63a9aea6e27dd8bfa3a10e29669bea3fc868ae393bc7e1bfcd3b7f669ea0e63fcc3b7f669ea0e6bfc968ae393bc7e13fa3a10e29669beabf64a9aea6e27dd83f468d32cf6b90edbf0da6693cb8f8c83fb05cf7cf9762efbf0000000000000000000000000000f0bf08a6693cb8f8c8bfb05cf7cf9762efbf62a9aea6e27dd8bf468d32cf6b90edbfc668ae393bc7e1bfa5a10e29669beabfcc3b7f669ea0e6bfcd3b7f669ea0e6bfa4a10e29669beabfc868ae393bc7e1bf468d32cf6b90edbf65a9aea6e27dd8bfb05cf7cf9762efbf17a6693cb8f8c8bf000000000000f0bf0000000000000000b05cf7cf9762efbf0ea6693cb8f8c83f478d32cf6b90edbf61a9aea6e27dd83fa5a10e29669beabfc668ae393bc7e13fce3b7f669ea0e6bfcc3b7f669ea0e63fc868ae393bc7e1bfa3a10e29669bea3f6da9aea6e27dd8bf448d32cf6b90ed3f19a6693cb8f8c8bfaf5cf7cf9762ef3f0000000000000000000000000000f03f0ca6693cb8f8c83fb05cf7cf9762ef3f67a9aea6e27dd83f458d32cf6b90ed3fc568ae393bc7e13fa5a10e29669bea3fcb3b7f669ea0e63fce3b7f669ea0e63fa3a10e29669bea3fc868ae393bc7e13f448d32cf6b90ed3f6ea9aea6e27dd83faf5cf7cf9762ef3f1ba6693cb8f8c83f000000000000f03f0000000000000000\n(1 row)\n",
+      "stderr": ""
+    },
+    {
+      "name": "quad_recover",
+      "sql": "SELECT encode(ST_AsEWKB(ST_Buffer(ST_GeomFromText('POINT(0 0)',4326),1,'quad_segs=bad quad_segs=8')),'hex') AS ewkb;",
+      "exit_code": 0,
+      "sqlstate": null,
+      "stdout": "ewkb\n0103000020e61000000100000021000000000000000000f03f0000000000000000b05cf7cf9762ef3f0aa6693cb8f8c8bf468d32cf6b90ed3f63a9aea6e27dd8bfa3a10e29669bea3fc868ae393bc7e1bfcd3b7f669ea0e63fcc3b7f669ea0e6bfc968ae393bc7e13fa3a10e29669beabf64a9aea6e27dd83f468d32cf6b90edbf0da6693cb8f8c83fb05cf7cf9762efbf0000000000000000000000000000f0bf08a6693cb8f8c8bfb05cf7cf9762efbf62a9aea6e27dd8bf468d32cf6b90edbfc668ae393bc7e1bfa5a10e29669beabfcc3b7f669ea0e6bfcd3b7f669ea0e6bfa4a10e29669beabfc868ae393bc7e1bf468d32cf6b90edbf65a9aea6e27dd8bfb05cf7cf9762efbf17a6693cb8f8c8bf000000000000f0bf0000000000000000b05cf7cf9762efbf0ea6693cb8f8c83f478d32cf6b90edbf61a9aea6e27dd83fa5a10e29669beabfc668ae393bc7e13fce3b7f669ea0e6bfcc3b7f669ea0e63fc868ae393bc7e1bfa3a10e29669bea3f6da9aea6e27dd8bf448d32cf6b90ed3f19a6693cb8f8c8bfaf5cf7cf9762ef3f0000000000000000000000000000f03f0ca6693cb8f8c83fb05cf7cf9762ef3f67a9aea6e27dd83f458d32cf6b90ed3fc568ae393bc7e13fa5a10e29669bea3fcb3b7f669ea0e63fce3b7f669ea0e63fa3a10e29669bea3fc868ae393bc7e13f448d32cf6b90ed3f6ea9aea6e27dd83faf5cf7cf9762ef3f1ba6693cb8f8c83f000000000000f03f0000000000000000\n(1 row)\n",
+      "stderr": ""
+    },
+    {
+      "name": "mitre_bad",
+      "sql": "SELECT encode(ST_AsEWKB(ST_Buffer(ST_GeomFromText('POINT(0 0)',4326),1,'mitre_limit=garbage')),'hex') AS ewkb;",
+      "exit_code": 0,
+      "sqlstate": null,
+      "stdout": "ewkb\n0103000020e61000000100000021000000000000000000f03f0000000000000000b05cf7cf9762ef3f0aa6693cb8f8c8bf468d32cf6b90ed3f63a9aea6e27dd8bfa3a10e29669bea3fc868ae393bc7e1bfcd3b7f669ea0e63fcc3b7f669ea0e6bfc968ae393bc7e13fa3a10e29669beabf64a9aea6e27dd83f468d32cf6b90edbf0da6693cb8f8c83fb05cf7cf9762efbf0000000000000000000000000000f0bf08a6693cb8f8c8bfb05cf7cf9762efbf62a9aea6e27dd8bf468d32cf6b90edbfc668ae393bc7e1bfa5a10e29669beabfcc3b7f669ea0e6bfcd3b7f669ea0e6bfa4a10e29669beabfc868ae393bc7e1bf468d32cf6b90edbf65a9aea6e27dd8bfb05cf7cf9762efbf17a6693cb8f8c8bf000000000000f0bf0000000000000000b05cf7cf9762efbf0ea6693cb8f8c83f478d32cf6b90edbf61a9aea6e27dd83fa5a10e29669beabfc668ae393bc7e13fce3b7f669ea0e6bfcc3b7f669ea0e63fc868ae393bc7e1bfa3a10e29669bea3f6da9aea6e27dd8bf448d32cf6b90ed3f19a6693cb8f8c8bfaf5cf7cf9762ef3f0000000000000000000000000000f03f0ca6693cb8f8c83fb05cf7cf9762ef3f67a9aea6e27dd83f458d32cf6b90ed3fc568ae393bc7e13fa5a10e29669bea3fcb3b7f669ea0e63fce3b7f669ea0e63fa3a10e29669bea3fc868ae393bc7e13f448d32cf6b90ed3f6ea9aea6e27dd83faf5cf7cf9762ef3f1ba6693cb8f8c83f000000000000f03f0000000000000000\n(1 row)\n",
+      "stderr": ""
+    },
+    {
+      "name": "miter_bad",
+      "sql": "SELECT encode(ST_AsEWKB(ST_Buffer(ST_GeomFromText('POINT(0 0)',4326),1,'miter_limit=garbage')),'hex') AS ewkb;",
+      "exit_code": 0,
+      "sqlstate": null,
+      "stdout": "ewkb\n0103000020e61000000100000021000000000000000000f03f0000000000000000b05cf7cf9762ef3f0aa6693cb8f8c8bf468d32cf6b90ed3f63a9aea6e27dd8bfa3a10e29669bea3fc868ae393bc7e1bfcd3b7f669ea0e63fcc3b7f669ea0e6bfc968ae393bc7e13fa3a10e29669beabf64a9aea6e27dd83f468d32cf6b90edbf0da6693cb8f8c83fb05cf7cf9762efbf0000000000000000000000000000f0bf08a6693cb8f8c8bfb05cf7cf9762efbf62a9aea6e27dd8bf468d32cf6b90edbfc668ae393bc7e1bfa5a10e29669beabfcc3b7f669ea0e6bfcd3b7f669ea0e6bfa4a10e29669beabfc868ae393bc7e1bf468d32cf6b90edbf65a9aea6e27dd8bfb05cf7cf9762efbf17a6693cb8f8c8bf000000000000f0bf0000000000000000b05cf7cf9762efbf0ea6693cb8f8c83f478d32cf6b90edbf61a9aea6e27dd83fa5a10e29669beabfc668ae393bc7e13fce3b7f669ea0e6bfcc3b7f669ea0e63fc868ae393bc7e1bfa3a10e29669bea3f6da9aea6e27dd8bf448d32cf6b90ed3f19a6693cb8f8c8bfaf5cf7cf9762ef3f0000000000000000000000000000f03f0ca6693cb8f8c83fb05cf7cf9762ef3f67a9aea6e27dd83f458d32cf6b90ed3fc568ae393bc7e13fa5a10e29669bea3fcb3b7f669ea0e63fce3b7f669ea0e63fa3a10e29669bea3fc868ae393bc7e13f448d32cf6b90ed3f6ea9aea6e27dd83faf5cf7cf9762ef3f1ba6693cb8f8c83f000000000000f03f0000000000000000\n(1 row)\n",
+      "stderr": ""
+    },
+    {
+      "name": "unknown_then_valid",
+      "sql": "SELECT ST_AsEWKT(ST_Buffer(ST_GeomFromText('POINT(0 0)',4326),1,'unknown=8 quad_segs=8')) AS ewkt;",
+      "exit_code": 1,
+      "sqlstate": "XX000",
+      "stdout": "",
+      "stderr": "ERROR:  XX000: Invalid buffer parameter: unknown (accept: 'endcap', 'join', 'mitre_limit', 'miter_limit', 'quad_segs' and 'side')\nLOCATION:  pg_error, lwgeom_pg.c:363\n"
+    },
+    {
+      "name": "invalid_cap_then_valid",
+      "sql": "SELECT ST_AsEWKT(ST_Buffer(ST_GeomFromText('POINT(0 0)',4326),1,'endcap=wrong endcap=round')) AS ewkt;",
+      "exit_code": 1,
+      "sqlstate": "XX000",
+      "stdout": "",
+      "stderr": "ERROR:  XX000: Invalid buffer end cap style: wrong (accept: 'round', 'flat', 'butt' or 'square')\nLOCATION:  pg_error, lwgeom_pg.c:363\n"
+    },
+    {
+      "name": "invalid_empty_schema",
+      "sql": "WITH input(id,g) AS (VALUES (1,ST_GeomFromText('POINT EMPTY',4326)),(2,NULL::geometry)) SELECT id,pg_typeof(ST_Buffer(g,1,'unknown=8'))::text AS result_type,ST_AsEWKT(ST_Buffer(g,1,'unknown=8')) AS ewkt FROM input ORDER BY id;",
+      "exit_code": 0,
+      "sqlstate": null,
+      "stdout": "id|result_type|ewkt\n1|geometry|SRID=4326;POLYGON EMPTY\n2|geometry|\n(2 rows)\n",
+      "stderr": ""
+    },
+    {
+      "name": "null_radius_schema",
+      "sql": "WITH input(id,g,r) AS (VALUES (1,ST_GeomFromText('POINT(0 0)',4326),NULL::float8)) SELECT id,pg_typeof(ST_Buffer(g,r,'unknown=8'))::text AS result_type,ST_AsEWKT(ST_Buffer(g,r,'unknown=8')) AS ewkt FROM input;",
+      "exit_code": 0,
+      "sqlstate": null,
+      "stdout": "id|result_type|ewkt\n1|geometry|\n(1 row)\n",
+      "stderr": ""
+    },
+    {
+      "name": "null_style_schema",
+      "sql": "WITH input(id,g,s) AS (VALUES (1,ST_GeomFromText('POINT(0 0)',4326),NULL::text)) SELECT id,pg_typeof(ST_Buffer(g,1,s))::text AS result_type,ST_AsEWKT(ST_Buffer(g,1,s)) AS ewkt FROM input;",
+      "exit_code": 0,
+      "sqlstate": null,
+      "stdout": "id|result_type|ewkt\n1|geometry|\n(1 row)\n",
+      "stderr": ""
+    },
+    {
+      "name": "invalid_where_false_unfolded",
+      "sql": "WITH input(id,g) AS MATERIALIZED (SELECT 1,ST_GeomFromText('POINT(0 0)',4326)) SELECT id, ST_AsEWKT(ST_Buffer(g,1,'unknown=8')) AS ewkt FROM input WHERE id=0;",
+      "exit_code": 0,
+      "sqlstate": null,
+      "stdout": "id|ewkt\n(0 rows)\n",
+      "stderr": ""
+    },
+    {
+      "name": "invalid_zero_rows_unfolded",
+      "sql": "WITH input(id,g) AS MATERIALIZED (SELECT 1,ST_GeomFromText('POINT(0 0)',4326) WHERE false) SELECT id, ST_AsEWKT(ST_Buffer(g,1,'unknown=8')) AS ewkt FROM input;",
+      "exit_code": 0,
+      "sqlstate": null,
+      "stdout": "id|ewkt\n(0 rows)\n",
+      "stderr": ""
+    }
+  ]
+}

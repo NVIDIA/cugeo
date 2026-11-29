@@ -1,0 +1,1 @@
+SELECT z.key, count(p.id) AS n, count(p.geom) AS g, count(ST_GeomFromWKB(p.geom)) AS d, count(p.id) = 0 AS none FROM zns z LEFT JOIN pts p ON ST_Intersects(ST_GeomFromWKB(p.geom), ST_GeomFromWKB(z.geom)) GROUP BY z.key

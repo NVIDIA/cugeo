@@ -1,0 +1,1 @@
+SELECT k, ST_Envelope(ST_Collect(ST_GeomFromWKB(geom))) AS g FROM (SELECT CASE WHEN id IN (1, 4, 15) THEN 1 WHEN id IN (6, 13) THEN 2 ELSE 3 END AS k, geom FROM flat WHERE id IN (1, 4, 6, 13, 15, 19)) q GROUP BY k

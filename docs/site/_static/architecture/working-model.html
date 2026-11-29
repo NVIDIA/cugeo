@@ -1,0 +1,81 @@
+<!doctype html>
+<!--
+SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+SPDX-License-Identifier: Apache-2.0
+-->
+
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent engineering: from a human goal to a merged change | cuGeo</title>
+<link rel="stylesheet" href="presentation.css">
+<script src="presentation.js" defer></script>
+</head>
+<body class="visual-deck">
+<a class="skip" href="#main">Skip to presentation</a>
+<header>
+<nav aria-label="Documentation"><a href="../../index.html">cuGeo documentation</a><a href="../../agent-workflow.html">Contributor workflow</a></nav>
+<h1>Agent engineering</h1>
+<details class="contents"><summary>Contents and keys</summary>
+<p>Use Previous/Next, Left/Right or Home/End from section text. Tab visits controls and links. Read all sections, no JavaScript and print show every section.</p>
+<ol><li><a href="#goal">From a goal to one focused issue</a></li><li><a href="#review">Review and fix loop</a></li><li><a href="#train">Testing the combination before merge</a></li><li><a href="#sweep">Documentation after a merge</a></li></ol>
+</details>
+<div class="controls" role="group" hidden aria-label="Presentation controls"><button id="previous" type="button">Previous</button><span id="position" aria-live="polite"></span><button id="next" type="button">Next</button><button id="mode" type="button" aria-pressed="false">Read all sections</button></div>
+</header>
+<main id="main">
+<section class="scene" id="goal" aria-labelledby="goal-title">
+<h2 id="goal-title" tabindex="-1">From a goal to one focused issue</h2>
+<p>A human sets the outcome and constraints. An AI agent implements one focused issue on its own branch, in a separate working directory called a worktree.</p>
+<figure>
+<div class="goal-to-issue"><div class="human-goal"><strong>Human goal</strong><span>“Explain where coordinate transforms run.”</span></div><span class="big-arrow" aria-hidden="true">→</span><div class="issue-sheet"><strong>One focused documentation issue</strong><ul><li>Show NumPy → CPU and CuPy → GPU.</li><li>Match the current API; change no runtime code.</li><li>Check the source and build the docs.</li></ul></div></div>
+<div class="branch-map" aria-label="Two branches fork from one mainline, with separate files and working directories">
+<div class="main-rail"><strong>main</strong><span>●</span><span>●</span></div>
+<div class="branch-rails"><div><strong>● ━ ● &nbsp; Guide branch</strong><span>AI docs agent · its own worktree</span></div><div><strong>● ━ ● &nbsp; Parser branch</strong><span>Another AI agent · separate files</span></div></div>
+</div>
+<figcaption>Modeled changes. Separate files allow parallel work; overlapping edits need coordination. Each branch proceeds through review and the merge train.</figcaption>
+</figure>
+</section>
+<section class="scene" id="review" aria-labelledby="review-title">
+<h2 id="review-title" tabindex="-1">Review and fix loop</h2>
+<figure>
+<div class="review-loop">
+<div class="author-work"><span class="place-label">1. Author’s proposed wording</span><strong>NumPy → GPU</strong></div>
+<span class="big-arrow" aria-hidden="true">→</span>
+<div class="check-work"><span class="place-label">2. Independent review finds</span><strong>“NumPy runs on the CPU.”</strong><span>The API contradicts the guide.</span></div>
+<span class="big-arrow" aria-hidden="true">→</span>
+<div class="author-work"><span class="place-label">3. Same author corrects</span><strong>NumPy → CPU PROJ</strong></div>
+</div>
+<div class="review-return"><span aria-hidden="true">↑</span><strong>Return the correction to review + checks</strong><span aria-hidden="true">←</span></div>
+<div class="decision-path"><span class="decision-symbol" aria-hidden="true">◇</span><span>Unsettled design or disputed contract? <strong>Lead decides and records it → resume work.</strong> A question on the <a href="../../agent-workflow.html#maintainer-list">maintainer list</a> waits for the maintainer.</span></div>
+<figcaption>The documentation build checks pages and links. Review bots also examine the merge request: the proposed branch change and its review record.</figcaption>
+</figure>
+<p>The agent handles routine choices within the authorized scope. A new design decision or unresolved dispute goes on the issue; the lead decides it and records the decision, and only a question on the <a href="../../agent-workflow.html#maintainer-list">maintainer list</a> goes to the maintainer (<a href="../../agent-workflow.html#decision-boundary">decision boundary</a>).</p>
+</section>
+<section class="scene" id="train" aria-labelledby="train-title">
+<h2 id="train-title" tabindex="-1">Testing the combination before merge</h2>
+<p>The GitLab merge train checks a change together with main and the changes queued ahead of it.</p>
+<figure>
+<div class="train-track"><div><span class="place-label">Current main</span><code>open_image(path)</code></div><span class="big-arrow" aria-hidden="true">+</span><div><span class="place-label">Queued change A</span><strong>Require a new argument</strong><code>open_image(path, mode)</code><span>Updates existing callers.</span></div><span class="big-arrow" aria-hidden="true">+</span><div><span class="place-label">This change B</span><strong>Add an example</strong><code>open_image("map.tif")</code><span>Works with current main.</span></div></div>
+<div class="transfer-arrow">↓ <span>Each passes alone · check their combination</span></div>
+<div class="train-check"><strong>Combined example check: FAIL</strong><code>Missing required argument: mode</code><span>B’s new call does not fit A’s changed interface.</span></div>
+<div class="train-outcomes"><div class="merge-failure"><strong>↳ Failure → author’s branch</strong><code>open_image("map.tif", "read")</code><span>Author fixes B, then review and checks run again.</span></div><div class="merge-success"><strong>✓ Checks pass → GitLab merges</strong><span>After the correction, the train can integrate the reviewed change.</span></div></div>
+<figcaption>Illustrative API, not a cuGeo function. This check catches the pictured interaction. The coordinator submits reviewed changes; queueing is not merging.</figcaption>
+</figure>
+<p>GitLab’s train performs integration. Agents push their assigned branches; they do not push main. Required review and discussion checks apply to the current change.</p>
+</section>
+<section class="scene" id="sweep" aria-labelledby="sweep-title">
+<h2 id="sweep-title" tabindex="-1">Documentation after a merge</h2>
+<p>A periodic documentation sweep checks whether landed interface changes left user guides behind.</p>
+<figure>
+<div class="sweep-loop"><div><span class="place-label">Merged interface from A</span><code>open_image(path, mode)</code><strong>Mode is required.</strong></div><span class="big-arrow" aria-hidden="true">→</span><div><span class="place-label">Another older guide</span><code>Guide: open_image("map.tif")</code><strong>Its example still omits mode.</strong></div><span class="big-arrow" aria-hidden="true">→</span><div><span class="place-label">Docs need an update</span><strong>Ordinary documentation issue</strong><span>Update the guide’s call and explain the mode choice.</span></div></div>
+<div class="return-path"><span aria-hidden="true">↳</span><strong>Assigned author → review / fixes / checks → merge train</strong></div>
+<figcaption>Separate from B’s corrected example. The sweep checks source against guides after merges, outside feature merge requirements. A finding enters the ordinary issue workflow.</figcaption>
+</figure>
+<p>Git and GitLab retain the issues, changes, decisions and results that later sessions need.</p>
+<nav class="further-reading" aria-label="Further reading"><a href="../../agent-workflow.html#authority-and-readiness">Authority and decisions</a><a href="../../agent-workflow.html#reviews-and-merging">Reviews and merging</a><a href="../../agent-workflow.html">Complete contributor workflow</a></nav>
+</section>
+</main>
+<footer><nav aria-label="Related presentations"><a href="geometry.html">Geometry</a><a href="proj.html">Coordinate transformation</a><a href="raster.html">Raster</a><a href="../../index.html">Back to cuGeo docs</a></nav></footer>
+</body>
+</html>

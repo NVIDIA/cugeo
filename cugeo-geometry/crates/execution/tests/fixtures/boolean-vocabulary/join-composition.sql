@@ -1,0 +1,1 @@
+SELECT p.id, z.key, CASE WHEN p.b THEN z.key ELSE p.i8 END AS k, p.i8 IS DISTINCT FROM z.key AS dk, COALESCE(p.c, z.key > 3) AS cc FROM vals p JOIN zns z ON ST_Intersects(ST_GeomFromWKB(p.geom), ST_GeomFromWKB(z.geom))

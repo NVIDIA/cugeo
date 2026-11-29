@@ -1,0 +1,1 @@
+SELECT id, ST_X(CASE WHEN w > 0 THEN ST_Centroid(ST_GeomFromWKB(geom)) ELSE NULL::geometry END) AS x, ST_Y(CASE WHEN w > 0 THEN ST_Centroid(ST_GeomFromWKB(geom)) ELSE NULL::geometry END) AS y, ST_IsEmpty(CASE WHEN w > 0 THEN ST_Centroid(ST_GeomFromWKB(geom)) ELSE NULL::geometry END) AS e FROM shapes ORDER BY id

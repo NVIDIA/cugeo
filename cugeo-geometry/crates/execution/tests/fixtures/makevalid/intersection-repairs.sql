@@ -1,0 +1,1 @@
+WITH r AS (SELECT s.id, ST_MakeValid(ST_GeomFromWKB(s.g)) AS g FROM shapes s), v AS (SELECT v.id, ST_MakeValid(ST_GeomFromWKB(v.g)) AS g FROM invalid v) SELECT r.id, v.id, ST_Intersection(r.g, v.g) FROM r JOIN v ON ST_Intersects(r.g, v.g) WHERE ST_GeometryType(r.g) IN ('ST_Polygon', 'ST_MultiPolygon')

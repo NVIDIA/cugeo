@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+if(TARGET cugeo::raster)
+  return()
+endif()
+
+add_library(cugeo::raster SHARED IMPORTED)
+set_target_properties(cugeo::raster PROPERTIES
+  IMPORTED_LOCATION
+    "${PACKAGE_PREFIX_DIR}/@CMAKE_INSTALL_LIBDIR@/@CUGEO_RASTER_INSTALL_LIBRARY_NAME@"
+  INTERFACE_INCLUDE_DIRECTORIES
+    "${PACKAGE_PREFIX_DIR}/@CMAKE_INSTALL_INCLUDEDIR@"
+  INTERFACE_LINK_LIBRARIES cugeo::proj
+)
+
+add_library(cugeo::raster_cpp INTERFACE IMPORTED)
+set_target_properties(cugeo::raster_cpp PROPERTIES
+  INTERFACE_COMPILE_FEATURES cxx_std_20
+  INTERFACE_INCLUDE_DIRECTORIES
+    "${PACKAGE_PREFIX_DIR}/@CMAKE_INSTALL_INCLUDEDIR@"
+  INTERFACE_LINK_LIBRARIES cugeo::raster
+)

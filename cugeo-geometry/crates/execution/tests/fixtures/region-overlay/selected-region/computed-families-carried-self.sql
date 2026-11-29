@@ -1,0 +1,1 @@
+WITH c AS (SELECT a.id AS aid, b.id AS bid, a.k AS payload, ST_Intersection(ST_GeomFromWKB(a.g), ST_GeomFromWKB(b.g)) AS g FROM ra a JOIN rb b ON a.k = b.k ORDER BY a.id DESC, b.id LIMIT 30) SELECT x.aid, x.bid, y.aid, y.bid, ST_Intersects(x.g, y.g) FROM c x CROSS JOIN c y WHERE x.aid IN (7, 8, 10, 11)

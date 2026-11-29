@@ -1,0 +1,1 @@
+SELECT *, a + 1 AS n FROM t ORDER BY a

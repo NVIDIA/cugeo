@@ -1,0 +1,1730 @@
+{
+  "$schema": "https://curaster.local/schemas/fixture-oracle-manifest-v1.json",
+  "fixtures": [
+    {
+      "artifact": {
+        "path": "cases.json",
+        "sha256": "239502ad14b6b52cb9d4728cf71be6e98e444fd582e9625823d13e2d530635de"
+      },
+      "expectation": {
+        "destination_mutation": "expected-output",
+        "failure_phase": null,
+        "outcome": "success",
+        "support_classification": "required"
+      },
+      "id": "geolocation-encoded-root-sets",
+      "oracle": {
+        "driver": {
+          "observed": "stdlib-exact",
+          "required": "stdlib-exact"
+        },
+        "expected_error": null,
+        "options": {
+          "comparison": "exact unordered finite roots and continua",
+          "nonfinite": "finite subset plus unresolved contract adjunct; no exact nonfinite roots",
+          "sampling": "geometric multiplicity and half-open coverage only; sampling completion untested"
+        },
+        "pixels": {
+          "path": "cases.json",
+          "sha256": "239502ad14b6b52cb9d4728cf71be6e98e444fd582e9625823d13e2d530635de"
+        },
+        "producer": {
+          "name": "independent exact bilinear elimination",
+          "version": "1"
+        },
+        "status": null
+      },
+      "recipe": {
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_geolocation_encoded"
+        ],
+        "id": "geolocation-encoded-root-sets",
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_geolocation_encoded.py",
+            "sha256": "7a4b9172184824f66c9672d55e08f110746734e54862781b4c80e07e14b5d336"
+          },
+          {
+            "path": "../../../scripts/geolocation_recovery.py",
+            "sha256": "5e246096cfdc779ffbf3167d216d1676e3f838334c87e7c882048ce495f3b5f9"
+          },
+          {
+            "path": "../../../scripts/geolocation_search.py",
+            "sha256": "16b8963c16bd5ed584d7bd4452574370aade13ec6f52c07526e0cf1eae4baff6"
+          },
+          {
+            "path": "../../../scripts/geolocation_completion.py",
+            "sha256": "7cfd1c01dcc3b27a7cb526ad958140e4234c54317149824869f14ccd8496ca7f"
+          },
+          {
+            "path": "../../../scripts/geolocation_exact.py",
+            "sha256": "a9750028cf3ac851a6dd7fa53c64704dec4a9ddb3ecafdab43dca6536d4c073d"
+          },
+          {
+            "path": "../../../scripts/generate_geolocation_oracle.py",
+            "sha256": "b72049b438be5922491bfc4573a7f5f302b6a256829606c440f2ffa9dbc5e40c"
+          },
+          {
+            "path": "../geolocation/inputs.json",
+            "sha256": "4eaca6baa2a47fddf4e22ca20819721e5fbf330209c439d347bebe739bd5d05e"
+          },
+          {
+            "path": "../geolocation/roots.json",
+            "sha256": "10f4dfe20f24cb0504d2509aaaa5022b3c02931466f21a4fde14758f695010ae"
+          },
+          {
+            "path": "../geolocation/gdal.json",
+            "sha256": "897cce6bc4c396f830d547420e9119010bbe40a9b5e8cad98a4fd66d34b851eb"
+          },
+          {
+            "path": "../geolocation/SOURCE_MANIFEST.json",
+            "sha256": "8f3424b23adcd9a1a4c1f6e2857ccb5c9aa33c139ac2e932265fee914d04f5a7"
+          }
+        ],
+        "kind": "generation",
+        "options": {
+          "root_brackets": "exact or adjacent binary64",
+          "rounding": "nearest ties to even"
+        },
+        "seed": 0,
+        "tool": {
+          "name": "Python stdlib Fraction/quadratic fields",
+          "version": "1"
+        },
+        "version": "1"
+      },
+      "source": {
+        "file": {
+          "path": "../../../scripts/generate_geolocation_encoded.py",
+          "sha256": "7a4b9172184824f66c9672d55e08f110746734e54862781b4c80e07e14b5d336"
+        },
+        "id": "encoded-synthetic-bilinear-equations",
+        "license": {
+          "name": "Apache License 2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null,
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        },
+        "provenance": {
+          "description": "First-party IEEE encodings of exact synthetic topology; answers recomputed from bits.",
+          "kind": "first-party",
+          "origin": "scripts/generate_geolocation_encoded.py",
+          "retrieved_on": "repository generation",
+          "revision": "7a4b9172184824f66c9672d55e08f110746734e54862781b4c80e07e14b5d336"
+        }
+      },
+      "structure": {
+        "block": null,
+        "byte_order": "UTF-8",
+        "components": 2,
+        "compression": "none",
+        "container": "JSON",
+        "dtype": "IEEE f32/f64 bits and exact rational/quadratic",
+        "format_family": "geometry-test-metadata",
+        "height": 1,
+        "interleave": "JSON records",
+        "levels": 1,
+        "metadata": {
+          "populations": {
+            "cases": 451,
+            "classifications": {
+              "absent": 161,
+              "ambiguous": 75,
+              "unique": 193,
+              "unresolved": 22
+            },
+            "coordinate_dtypes": {
+              "f32": 451,
+              "f64": 451
+            },
+            "finite_subset_kinds": {
+              "absent": 179,
+              "continuum": 36,
+              "finite": 236
+            },
+            "populations": {
+              "absence": 24,
+              "affine": 10,
+              "ambiguity_and_unresolved": 2,
+              "band_limits": 40,
+              "center_lower_band": 8,
+              "center_upper_band": 8,
+              "clipped_domain": 92,
+              "completion": 62,
+              "constant": 4,
+              "continuum_and_unresolved": 2,
+              "corner_lower_band": 8,
+              "corner_upper_band": 8,
+              "dense_curve": 8,
+              "finite_and_unresolved": 2,
+              "flat_axis": 14,
+              "fold": 22,
+              "hole": 4,
+              "hole_and_nonfinite": 2,
+              "interior_lower_band": 4,
+              "interior_upper_band": 4,
+              "irrational": 8,
+              "linear_recovery": 114,
+              "mixed_dtype": 1,
+              "nan_declaration": 4,
+              "non_dyadic": 5,
+              "nonfinite": 14,
+              "nonfinite_degenerate_domain": 4,
+              "nonfinite_empty": 2,
+              "nonfinite_outer_band": 2,
+              "one_node": 4,
+              "one_node_nonfinite": 4,
+              "outer_band": 72,
+              "rank_one": 18,
+              "registration_adjacent": 4,
+              "remote_overlap": 4,
+              "rounded_fold": 2,
+              "search": 30,
+              "shared_edge": 6,
+              "x_nodata": 10,
+              "y_nodata": 2
+            }
+          },
+          "sample_bits_meaning": "UTF-8 code unit"
+        },
+        "organization": "case array",
+        "predictor": "none",
+        "sample_bits": 8,
+        "source_window": null,
+        "width": 451
+      }
+    },
+    {
+      "artifact": {
+        "path": "cells.rs",
+        "sha256": "2e6a97aeddd7e1413d7177cdd34c9392000a9827eacd10ede9d0e6226be01229"
+      },
+      "expectation": {
+        "destination_mutation": "expected-output",
+        "failure_phase": null,
+        "outcome": "success",
+        "support_classification": "required"
+      },
+      "id": "geolocation-native-cells",
+      "oracle": {
+        "driver": {
+          "observed": "stdlib-exact",
+          "required": "stdlib-exact"
+        },
+        "expected_error": null,
+        "options": {
+          "comparison": "decoded nodes, exact domains and directed endpoint brackets"
+        },
+        "pixels": {
+          "path": "cells.rs",
+          "sha256": "2e6a97aeddd7e1413d7177cdd34c9392000a9827eacd10ede9d0e6226be01229"
+        },
+        "producer": {
+          "name": "independent exact bilinear elimination",
+          "version": "1"
+        },
+        "status": null
+      },
+      "recipe": {
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_geolocation_encoded"
+        ],
+        "id": "geolocation-native-cells",
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_geolocation_encoded.py",
+            "sha256": "7a4b9172184824f66c9672d55e08f110746734e54862781b4c80e07e14b5d336"
+          },
+          {
+            "path": "../../../scripts/geolocation_recovery.py",
+            "sha256": "5e246096cfdc779ffbf3167d216d1676e3f838334c87e7c882048ce495f3b5f9"
+          },
+          {
+            "path": "../../../scripts/geolocation_search.py",
+            "sha256": "16b8963c16bd5ed584d7bd4452574370aade13ec6f52c07526e0cf1eae4baff6"
+          },
+          {
+            "path": "../../../scripts/geolocation_completion.py",
+            "sha256": "7cfd1c01dcc3b27a7cb526ad958140e4234c54317149824869f14ccd8496ca7f"
+          },
+          {
+            "path": "../../../scripts/geolocation_exact.py",
+            "sha256": "a9750028cf3ac851a6dd7fa53c64704dec4a9ddb3ecafdab43dca6536d4c073d"
+          },
+          {
+            "path": "../../../scripts/generate_geolocation_oracle.py",
+            "sha256": "b72049b438be5922491bfc4573a7f5f302b6a256829606c440f2ffa9dbc5e40c"
+          },
+          {
+            "path": "../geolocation/inputs.json",
+            "sha256": "4eaca6baa2a47fddf4e22ca20819721e5fbf330209c439d347bebe739bd5d05e"
+          },
+          {
+            "path": "../geolocation/roots.json",
+            "sha256": "10f4dfe20f24cb0504d2509aaaa5022b3c02931466f21a4fde14758f695010ae"
+          },
+          {
+            "path": "../geolocation/gdal.json",
+            "sha256": "897cce6bc4c396f830d547420e9119010bbe40a9b5e8cad98a4fd66d34b851eb"
+          },
+          {
+            "path": "../geolocation/SOURCE_MANIFEST.json",
+            "sha256": "8f3424b23adcd9a1a4c1f6e2857ccb5c9aa33c139ac2e932265fee914d04f5a7"
+          },
+          {
+            "path": "cases.json",
+            "sha256": "239502ad14b6b52cb9d4728cf71be6e98e444fd582e9625823d13e2d530635de"
+          }
+        ],
+        "kind": "generation",
+        "options": {
+          "scope": "all descriptor records; mathematical-only records excluded"
+        },
+        "seed": 0,
+        "tool": {
+          "name": "Python stdlib Fraction/quadratic fields",
+          "version": "1"
+        },
+        "version": "1"
+      },
+      "source": {
+        "file": {
+          "path": "../../../scripts/generate_geolocation_encoded.py",
+          "sha256": "7a4b9172184824f66c9672d55e08f110746734e54862781b4c80e07e14b5d336"
+        },
+        "id": "encoded-synthetic-bilinear-equations",
+        "license": {
+          "name": "Apache License 2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null,
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        },
+        "provenance": {
+          "description": "First-party IEEE encodings of exact synthetic topology; answers recomputed from bits.",
+          "kind": "first-party",
+          "origin": "scripts/generate_geolocation_encoded.py",
+          "retrieved_on": "repository generation",
+          "revision": "7a4b9172184824f66c9672d55e08f110746734e54862781b4c80e07e14b5d336"
+        }
+      },
+      "structure": {
+        "block": null,
+        "byte_order": "UTF-8",
+        "components": 2,
+        "compression": "none",
+        "container": "Rust source",
+        "dtype": "Rust native cell test constants",
+        "format_family": "geometry-test-metadata",
+        "height": 1,
+        "interleave": "Rust records",
+        "levels": 1,
+        "metadata": {
+          "native_population": {
+            "Empty": 8,
+            "Finite": 500,
+            "Hole": 11,
+            "Unresolved(Unresolved::NonFinite)": 32,
+            "axes": 203,
+            "cases": 365,
+            "dense": 162,
+            "f32": 182,
+            "f64": 182,
+            "mixed": 1
+          },
+          "populations": {
+            "cases": 451,
+            "classifications": {
+              "absent": 161,
+              "ambiguous": 75,
+              "unique": 193,
+              "unresolved": 22
+            },
+            "coordinate_dtypes": {
+              "f32": 451,
+              "f64": 451
+            },
+            "finite_subset_kinds": {
+              "absent": 179,
+              "continuum": 36,
+              "finite": 236
+            },
+            "populations": {
+              "absence": 24,
+              "affine": 10,
+              "ambiguity_and_unresolved": 2,
+              "band_limits": 40,
+              "center_lower_band": 8,
+              "center_upper_band": 8,
+              "clipped_domain": 92,
+              "completion": 62,
+              "constant": 4,
+              "continuum_and_unresolved": 2,
+              "corner_lower_band": 8,
+              "corner_upper_band": 8,
+              "dense_curve": 8,
+              "finite_and_unresolved": 2,
+              "flat_axis": 14,
+              "fold": 22,
+              "hole": 4,
+              "hole_and_nonfinite": 2,
+              "interior_lower_band": 4,
+              "interior_upper_band": 4,
+              "irrational": 8,
+              "linear_recovery": 114,
+              "mixed_dtype": 1,
+              "nan_declaration": 4,
+              "non_dyadic": 5,
+              "nonfinite": 14,
+              "nonfinite_degenerate_domain": 4,
+              "nonfinite_empty": 2,
+              "nonfinite_outer_band": 2,
+              "one_node": 4,
+              "one_node_nonfinite": 4,
+              "outer_band": 72,
+              "rank_one": 18,
+              "registration_adjacent": 4,
+              "remote_overlap": 4,
+              "rounded_fold": 2,
+              "search": 30,
+              "shared_edge": 6,
+              "x_nodata": 10,
+              "y_nodata": 2
+            }
+          },
+          "sample_bits_meaning": "UTF-8 code unit"
+        },
+        "organization": "constant slice",
+        "predictor": "none",
+        "sample_bits": 8,
+        "source_window": null,
+        "width": 365
+      }
+    },
+    {
+      "artifact": {
+        "path": "affine.rs",
+        "sha256": "256f1783f5058f534c0f2e08db533149803543b5c8e2e0dd29e3e01570a5d4db"
+      },
+      "expectation": {
+        "destination_mutation": "expected-output",
+        "failure_phase": null,
+        "outcome": "success",
+        "support_classification": "required"
+      },
+      "id": "geolocation-native-affine",
+      "oracle": {
+        "driver": {
+          "observed": "stdlib-exact",
+          "required": "stdlib-exact"
+        },
+        "expected_error": null,
+        "options": {
+          "comparison": "cell-local exact roots, parameter brackets and physical signs"
+        },
+        "pixels": {
+          "path": "affine.rs",
+          "sha256": "256f1783f5058f534c0f2e08db533149803543b5c8e2e0dd29e3e01570a5d4db"
+        },
+        "producer": {
+          "name": "independent exact bilinear elimination",
+          "version": "1"
+        },
+        "status": null
+      },
+      "recipe": {
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_geolocation_encoded"
+        ],
+        "id": "geolocation-native-affine",
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_geolocation_encoded.py",
+            "sha256": "7a4b9172184824f66c9672d55e08f110746734e54862781b4c80e07e14b5d336"
+          },
+          {
+            "path": "../../../scripts/geolocation_recovery.py",
+            "sha256": "5e246096cfdc779ffbf3167d216d1676e3f838334c87e7c882048ce495f3b5f9"
+          },
+          {
+            "path": "../../../scripts/geolocation_search.py",
+            "sha256": "16b8963c16bd5ed584d7bd4452574370aade13ec6f52c07526e0cf1eae4baff6"
+          },
+          {
+            "path": "../../../scripts/geolocation_completion.py",
+            "sha256": "7cfd1c01dcc3b27a7cb526ad958140e4234c54317149824869f14ccd8496ca7f"
+          },
+          {
+            "path": "../../../scripts/geolocation_exact.py",
+            "sha256": "a9750028cf3ac851a6dd7fa53c64704dec4a9ddb3ecafdab43dca6536d4c073d"
+          },
+          {
+            "path": "../../../scripts/generate_geolocation_oracle.py",
+            "sha256": "b72049b438be5922491bfc4573a7f5f302b6a256829606c440f2ffa9dbc5e40c"
+          },
+          {
+            "path": "../geolocation/inputs.json",
+            "sha256": "4eaca6baa2a47fddf4e22ca20819721e5fbf330209c439d347bebe739bd5d05e"
+          },
+          {
+            "path": "../geolocation/roots.json",
+            "sha256": "10f4dfe20f24cb0504d2509aaaa5022b3c02931466f21a4fde14758f695010ae"
+          },
+          {
+            "path": "../geolocation/gdal.json",
+            "sha256": "897cce6bc4c396f830d547420e9119010bbe40a9b5e8cad98a4fd66d34b851eb"
+          },
+          {
+            "path": "../geolocation/SOURCE_MANIFEST.json",
+            "sha256": "8f3424b23adcd9a1a4c1f6e2857ccb5c9aa33c139ac2e932265fee914d04f5a7"
+          },
+          {
+            "path": "cases.json",
+            "sha256": "239502ad14b6b52cb9d4728cf71be6e98e444fd582e9625823d13e2d530635de"
+          }
+        ],
+        "kind": "generation",
+        "options": {
+          "scope": "every finite descriptor cell with exact D=0 and nonzero determinant"
+        },
+        "seed": 0,
+        "tool": {
+          "name": "Python stdlib Fraction/quadratic fields",
+          "version": "1"
+        },
+        "version": "1"
+      },
+      "source": {
+        "file": {
+          "path": "../../../scripts/generate_geolocation_encoded.py",
+          "sha256": "7a4b9172184824f66c9672d55e08f110746734e54862781b4c80e07e14b5d336"
+        },
+        "id": "encoded-synthetic-bilinear-equations",
+        "license": {
+          "name": "Apache License 2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null,
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        },
+        "provenance": {
+          "description": "First-party IEEE encodings of exact synthetic topology; answers recomputed from bits.",
+          "kind": "first-party",
+          "origin": "scripts/generate_geolocation_encoded.py",
+          "retrieved_on": "repository generation",
+          "revision": "7a4b9172184824f66c9672d55e08f110746734e54862781b4c80e07e14b5d336"
+        }
+      },
+      "structure": {
+        "block": null,
+        "byte_order": "UTF-8",
+        "components": 2,
+        "compression": "none",
+        "container": "Rust source",
+        "dtype": "Rust native cell test constants",
+        "format_family": "geometry-test-metadata",
+        "height": 1,
+        "interleave": "Rust records",
+        "levels": 1,
+        "metadata": {
+          "native_population": {
+            "absent": 142,
+            "axes/absent": 136,
+            "axes/finite": 140,
+            "cells": 288,
+            "completed/absent": 138,
+            "completed/finite": 146,
+            "dense/absent": 2,
+            "dense/finite": 6,
+            "f32/absent": 69,
+            "f32/finite": 73,
+            "f64/absent": 69,
+            "f64/finite": 72,
+            "finite": 146,
+            "mixed/finite": 1,
+            "underflow": 4
+          },
+          "populations": {
+            "cases": 451,
+            "classifications": {
+              "absent": 161,
+              "ambiguous": 75,
+              "unique": 193,
+              "unresolved": 22
+            },
+            "coordinate_dtypes": {
+              "f32": 451,
+              "f64": 451
+            },
+            "finite_subset_kinds": {
+              "absent": 179,
+              "continuum": 36,
+              "finite": 236
+            },
+            "populations": {
+              "absence": 24,
+              "affine": 10,
+              "ambiguity_and_unresolved": 2,
+              "band_limits": 40,
+              "center_lower_band": 8,
+              "center_upper_band": 8,
+              "clipped_domain": 92,
+              "completion": 62,
+              "constant": 4,
+              "continuum_and_unresolved": 2,
+              "corner_lower_band": 8,
+              "corner_upper_band": 8,
+              "dense_curve": 8,
+              "finite_and_unresolved": 2,
+              "flat_axis": 14,
+              "fold": 22,
+              "hole": 4,
+              "hole_and_nonfinite": 2,
+              "interior_lower_band": 4,
+              "interior_upper_band": 4,
+              "irrational": 8,
+              "linear_recovery": 114,
+              "mixed_dtype": 1,
+              "nan_declaration": 4,
+              "non_dyadic": 5,
+              "nonfinite": 14,
+              "nonfinite_degenerate_domain": 4,
+              "nonfinite_empty": 2,
+              "nonfinite_outer_band": 2,
+              "one_node": 4,
+              "one_node_nonfinite": 4,
+              "outer_band": 72,
+              "rank_one": 18,
+              "registration_adjacent": 4,
+              "remote_overlap": 4,
+              "rounded_fold": 2,
+              "search": 30,
+              "shared_edge": 6,
+              "x_nodata": 10,
+              "y_nodata": 2
+            }
+          },
+          "sample_bits_meaning": "UTF-8 code unit"
+        },
+        "organization": "constant slice",
+        "predictor": "none",
+        "sample_bits": 8,
+        "source_window": null,
+        "width": 288
+      }
+    },
+    {
+      "artifact": {
+        "path": "affine_witnesses.rs",
+        "sha256": "24fdfa857f360ef8f809e5253da284263844f93f08579910f505e60b1cbdca71"
+      },
+      "expectation": {
+        "destination_mutation": "expected-output",
+        "failure_phase": null,
+        "outcome": "success",
+        "support_classification": "required"
+      },
+      "id": "geolocation-affine-rounding-witnesses",
+      "oracle": {
+        "driver": {
+          "observed": "stdlib-exact",
+          "required": "stdlib-exact"
+        },
+        "expected_error": null,
+        "options": {
+          "comparison": "Fraction roots and directed bounds for inexact certificate sums"
+        },
+        "pixels": {
+          "path": "affine_witnesses.rs",
+          "sha256": "24fdfa857f360ef8f809e5253da284263844f93f08579910f505e60b1cbdca71"
+        },
+        "producer": {
+          "name": "independent exact bilinear elimination",
+          "version": "1"
+        },
+        "status": null
+      },
+      "recipe": {
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_geolocation_encoded"
+        ],
+        "id": "geolocation-affine-rounding-witnesses",
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_geolocation_encoded.py",
+            "sha256": "7a4b9172184824f66c9672d55e08f110746734e54862781b4c80e07e14b5d336"
+          },
+          {
+            "path": "../../../scripts/geolocation_recovery.py",
+            "sha256": "5e246096cfdc779ffbf3167d216d1676e3f838334c87e7c882048ce495f3b5f9"
+          },
+          {
+            "path": "../../../scripts/geolocation_exact.py",
+            "sha256": "a9750028cf3ac851a6dd7fa53c64704dec4a9ddb3ecafdab43dca6536d4c073d"
+          },
+          {
+            "path": "../../../scripts/generate_geolocation_oracle.py",
+            "sha256": "b72049b438be5922491bfc4573a7f5f302b6a256829606c440f2ffa9dbc5e40c"
+          }
+        ],
+        "kind": "generation",
+        "options": {
+          "scope": "analytical inexact-product witnesses"
+        },
+        "seed": 0,
+        "tool": {
+          "name": "Python stdlib Fraction/quadratic fields",
+          "version": "1"
+        },
+        "version": "1"
+      },
+      "source": {
+        "file": {
+          "path": "../../../scripts/generate_geolocation_encoded.py",
+          "sha256": "7a4b9172184824f66c9672d55e08f110746734e54862781b4c80e07e14b5d336"
+        },
+        "id": "analytical-affine-product-equations",
+        "license": {
+          "name": "Apache License 2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null,
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        },
+        "provenance": {
+          "description": "First-party IEEE encodings of exact synthetic topology; answers recomputed from bits.",
+          "kind": "first-party",
+          "origin": "scripts/generate_geolocation_encoded.py",
+          "retrieved_on": "repository generation",
+          "revision": "7a4b9172184824f66c9672d55e08f110746734e54862781b4c80e07e14b5d336"
+        }
+      },
+      "structure": {
+        "block": null,
+        "byte_order": "UTF-8",
+        "components": 2,
+        "compression": "none",
+        "container": "Rust source",
+        "dtype": "Rust native cell test constants",
+        "format_family": "geometry-test-metadata",
+        "height": 1,
+        "interleave": "Rust records",
+        "levels": 1,
+        "metadata": {
+          "native_population": {
+            "cases": 4,
+            "inexact_det": 4,
+            "inexact_nu": 4,
+            "inexact_nv": 4,
+            "lower_miss_0": 2,
+            "lower_miss_1": 2,
+            "negative_det": 2,
+            "positive_det": 2
+          },
+          "populations": {
+            "cases": 451,
+            "classifications": {
+              "absent": 161,
+              "ambiguous": 75,
+              "unique": 193,
+              "unresolved": 22
+            },
+            "coordinate_dtypes": {
+              "f32": 451,
+              "f64": 451
+            },
+            "finite_subset_kinds": {
+              "absent": 179,
+              "continuum": 36,
+              "finite": 236
+            },
+            "populations": {
+              "absence": 24,
+              "affine": 10,
+              "ambiguity_and_unresolved": 2,
+              "band_limits": 40,
+              "center_lower_band": 8,
+              "center_upper_band": 8,
+              "clipped_domain": 92,
+              "completion": 62,
+              "constant": 4,
+              "continuum_and_unresolved": 2,
+              "corner_lower_band": 8,
+              "corner_upper_band": 8,
+              "dense_curve": 8,
+              "finite_and_unresolved": 2,
+              "flat_axis": 14,
+              "fold": 22,
+              "hole": 4,
+              "hole_and_nonfinite": 2,
+              "interior_lower_band": 4,
+              "interior_upper_band": 4,
+              "irrational": 8,
+              "linear_recovery": 114,
+              "mixed_dtype": 1,
+              "nan_declaration": 4,
+              "non_dyadic": 5,
+              "nonfinite": 14,
+              "nonfinite_degenerate_domain": 4,
+              "nonfinite_empty": 2,
+              "nonfinite_outer_band": 2,
+              "one_node": 4,
+              "one_node_nonfinite": 4,
+              "outer_band": 72,
+              "rank_one": 18,
+              "registration_adjacent": 4,
+              "remote_overlap": 4,
+              "rounded_fold": 2,
+              "search": 30,
+              "shared_edge": 6,
+              "x_nodata": 10,
+              "y_nodata": 2
+            }
+          },
+          "sample_bits_meaning": "UTF-8 code unit"
+        },
+        "organization": "constant slice",
+        "predictor": "none",
+        "sample_bits": 8,
+        "source_window": null,
+        "width": 4
+      }
+    },
+    {
+      "artifact": {
+        "path": "quadratic.rs",
+        "sha256": "94380b6303e416de8d82461cc632a4c36215dea13112e1cc40c4db6b965b7365"
+      },
+      "expectation": {
+        "destination_mutation": "expected-output",
+        "failure_phase": null,
+        "outcome": "success",
+        "support_classification": "required"
+      },
+      "id": "geolocation-quadratic-arithmetic",
+      "oracle": {
+        "driver": {
+          "observed": "stdlib-exact",
+          "required": "stdlib-exact"
+        },
+        "expected_error": null,
+        "options": {
+          "comparison": "exact algebraic branches; declared relative parameter bounds"
+        },
+        "pixels": {
+          "path": "quadratic.rs",
+          "sha256": "94380b6303e416de8d82461cc632a4c36215dea13112e1cc40c4db6b965b7365"
+        },
+        "producer": {
+          "name": "independent exact bilinear elimination",
+          "version": "1"
+        },
+        "status": null
+      },
+      "recipe": {
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_geolocation_encoded"
+        ],
+        "id": "geolocation-quadratic-arithmetic",
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_geolocation_encoded.py",
+            "sha256": "7a4b9172184824f66c9672d55e08f110746734e54862781b4c80e07e14b5d336"
+          },
+          {
+            "path": "../../../scripts/geolocation_recovery.py",
+            "sha256": "5e246096cfdc779ffbf3167d216d1676e3f838334c87e7c882048ce495f3b5f9"
+          },
+          {
+            "path": "../../../scripts/geolocation_exact.py",
+            "sha256": "a9750028cf3ac851a6dd7fa53c64704dec4a9ddb3ecafdab43dca6536d4c073d"
+          },
+          {
+            "path": "../../../scripts/generate_geolocation_oracle.py",
+            "sha256": "b72049b438be5922491bfc4573a7f5f302b6a256829606c440f2ffa9dbc5e40c"
+          },
+          {
+            "path": "../../../scripts/generate_geolocation_numeric.py",
+            "sha256": "0fdea1e5526576a25cacca15b2f277a756e278493672aca30342fd2af9580a2f"
+          }
+        ],
+        "kind": "generation",
+        "options": {
+          "scope": "mathematical-only arithmetic; no descriptor qualification"
+        },
+        "seed": 0,
+        "tool": {
+          "name": "Python stdlib Fraction/quadratic fields",
+          "version": "1"
+        },
+        "version": "1"
+      },
+      "source": {
+        "file": {
+          "path": "../../../scripts/generate_geolocation_encoded.py",
+          "sha256": "7a4b9172184824f66c9672d55e08f110746734e54862781b4c80e07e14b5d336"
+        },
+        "id": "mathematical-only-encoded-quadratics",
+        "license": {
+          "name": "Apache License 2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null,
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        },
+        "provenance": {
+          "description": "First-party IEEE encodings of exact synthetic topology; answers recomputed from bits.",
+          "kind": "first-party",
+          "origin": "scripts/generate_geolocation_encoded.py",
+          "retrieved_on": "repository generation",
+          "revision": "7a4b9172184824f66c9672d55e08f110746734e54862781b4c80e07e14b5d336"
+        }
+      },
+      "structure": {
+        "block": null,
+        "byte_order": "UTF-8",
+        "components": 2,
+        "compression": "none",
+        "container": "Rust source",
+        "dtype": "Rust native cell test constants",
+        "format_family": "geometry-test-metadata",
+        "height": 1,
+        "interleave": "Rust records",
+        "levels": 1,
+        "metadata": {
+          "native_population": {
+            "Absent": 5,
+            "Constant": 1,
+            "Distinct": 21,
+            "Linear": 18,
+            "Repeated": 8,
+            "Zero": 21,
+            "degenerate": 40,
+            "distinct_negative_a": 4,
+            "exhausted_work": 1,
+            "irrational": 14,
+            "negative_a": 6,
+            "opposite_sign_roots": 4,
+            "positive_a": 28,
+            "rational": 7,
+            "refinement_failure": 1,
+            "touching_brackets": 1
+          },
+          "sample_bits_meaning": "UTF-8 code unit",
+          "scope": "mathematical-only quadratic arithmetic"
+        },
+        "organization": "constant slice",
+        "predictor": "none",
+        "sample_bits": 8,
+        "source_window": null,
+        "width": 74
+      }
+    },
+    {
+      "artifact": {
+        "path": "linear.rs",
+        "sha256": "bb0192b7ccff7f9f064577104e38893b04efe63907fea654ca771058edfbf50e"
+      },
+      "expectation": {
+        "destination_mutation": "expected-output",
+        "failure_phase": null,
+        "outcome": "success",
+        "support_classification": "required"
+      },
+      "id": "geolocation-quadratic-linear-forms",
+      "oracle": {
+        "driver": {
+          "observed": "stdlib-exact",
+          "required": "stdlib-exact"
+        },
+        "expected_error": null,
+        "options": {
+          "comparison": "exact Fraction/quadratic-field linear signs at identified roots"
+        },
+        "pixels": {
+          "path": "linear.rs",
+          "sha256": "bb0192b7ccff7f9f064577104e38893b04efe63907fea654ca771058edfbf50e"
+        },
+        "producer": {
+          "name": "independent exact quadratic-field linear forms",
+          "version": "1"
+        },
+        "status": null
+      },
+      "recipe": {
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_geolocation_encoded"
+        ],
+        "id": "geolocation-quadratic-linear-forms",
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_geolocation_encoded.py",
+            "sha256": "7a4b9172184824f66c9672d55e08f110746734e54862781b4c80e07e14b5d336"
+          },
+          {
+            "path": "../../../scripts/geolocation_recovery.py",
+            "sha256": "5e246096cfdc779ffbf3167d216d1676e3f838334c87e7c882048ce495f3b5f9"
+          },
+          {
+            "path": "../../../scripts/geolocation_exact.py",
+            "sha256": "a9750028cf3ac851a6dd7fa53c64704dec4a9ddb3ecafdab43dca6536d4c073d"
+          },
+          {
+            "path": "../../../scripts/generate_geolocation_oracle.py",
+            "sha256": "b72049b438be5922491bfc4573a7f5f302b6a256829606c440f2ffa9dbc5e40c"
+          },
+          {
+            "path": "../../../scripts/generate_geolocation_numeric.py",
+            "sha256": "0fdea1e5526576a25cacca15b2f277a756e278493672aca30342fd2af9580a2f"
+          }
+        ],
+        "kind": "generation",
+        "options": {
+          "scope": "mathematical-only coefficient shapes; no recovered point"
+        },
+        "seed": 0,
+        "tool": {
+          "name": "Python stdlib Fraction/quadratic fields",
+          "version": "1"
+        },
+        "version": "1"
+      },
+      "source": {
+        "file": {
+          "path": "../../../scripts/generate_geolocation_encoded.py",
+          "sha256": "7a4b9172184824f66c9672d55e08f110746734e54862781b4c80e07e14b5d336"
+        },
+        "id": "mathematical-only-encoded-linear-forms",
+        "license": {
+          "name": "Apache License 2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null,
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        },
+        "provenance": {
+          "description": "Encoded quadratic branches and linear-form summands; signs recomputed from bits.",
+          "kind": "first-party",
+          "origin": "scripts/generate_geolocation_encoded.py",
+          "retrieved_on": "repository generation",
+          "revision": "7a4b9172184824f66c9672d55e08f110746734e54862781b4c80e07e14b5d336"
+        }
+      },
+      "structure": {
+        "block": null,
+        "byte_order": "UTF-8",
+        "components": 2,
+        "compression": "none",
+        "container": "Rust source",
+        "dtype": "Rust exact linear-form test constants",
+        "format_family": "geometry-test-metadata",
+        "height": 1,
+        "interleave": "Rust records",
+        "levels": 1,
+        "metadata": {
+          "native_population": {
+            "both_zero": 6,
+            "cancellation": 30,
+            "cases": 180,
+            "coefficient_rounding_loss": 14,
+            "denominator": 12,
+            "equal": 25,
+            "greater": 131,
+            "irrational": 93,
+            "less": 115,
+            "negative_beta": 86,
+            "nonbinary_equality": 2,
+            "nonzero_denominator": 11,
+            "parameter": 48,
+            "physical": 28,
+            "positive_beta": 71,
+            "rational": 87,
+            "raw": 66,
+            "signed_step": 27,
+            "source_parameter": 26,
+            "typed_failure_cases": 4,
+            "u64_edge": 54,
+            "wide_geographic_form": 4,
+            "zero_alpha": 29,
+            "zero_beta": 23
+          },
+          "sample_bits_meaning": "UTF-8 code unit",
+          "scope": "mathematical-only quadratic linear forms"
+        },
+        "organization": "constant slice",
+        "predictor": "none",
+        "sample_bits": 8,
+        "source_window": null,
+        "width": 180
+      }
+    },
+    {
+      "artifact": {
+        "path": "recovery.rs",
+        "sha256": "21bbe14a658a2df1adc74ef14513d182d24a8c20bfa135c7423974d7ff0faf19"
+      },
+      "expectation": {
+        "destination_mutation": "expected-output",
+        "failure_phase": null,
+        "outcome": "success",
+        "support_classification": "required"
+      },
+      "id": "geolocation-cell-recovery",
+      "oracle": {
+        "driver": {
+          "observed": "stdlib-exact",
+          "required": "stdlib-exact"
+        },
+        "expected_error": null,
+        "options": {
+          "comparison": "exact original equations, closed membership and separate branches"
+        },
+        "pixels": {
+          "path": "recovery.rs",
+          "sha256": "21bbe14a658a2df1adc74ef14513d182d24a8c20bfa135c7423974d7ff0faf19"
+        },
+        "producer": {
+          "name": "independent exact cell inverse equations",
+          "version": "1"
+        },
+        "status": null
+      },
+      "recipe": {
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_geolocation_encoded"
+        ],
+        "id": "geolocation-cell-recovery",
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_geolocation_encoded.py",
+            "sha256": "7a4b9172184824f66c9672d55e08f110746734e54862781b4c80e07e14b5d336"
+          },
+          {
+            "path": "../../../scripts/geolocation_recovery.py",
+            "sha256": "5e246096cfdc779ffbf3167d216d1676e3f838334c87e7c882048ce495f3b5f9"
+          },
+          {
+            "path": "../../../scripts/geolocation_exact.py",
+            "sha256": "a9750028cf3ac851a6dd7fa53c64704dec4a9ddb3ecafdab43dca6536d4c073d"
+          },
+          {
+            "path": "../../../scripts/generate_geolocation_oracle.py",
+            "sha256": "b72049b438be5922491bfc4573a7f5f302b6a256829606c440f2ffa9dbc5e40c"
+          },
+          {
+            "path": "../../../scripts/generate_geolocation_numeric.py",
+            "sha256": "0fdea1e5526576a25cacca15b2f277a756e278493672aca30342fd2af9580a2f"
+          },
+          {
+            "path": "cases.json",
+            "sha256": "239502ad14b6b52cb9d4728cf71be6e98e444fd582e9625823d13e2d530635de"
+          }
+        ],
+        "kind": "generation",
+        "options": {
+          "scope": "mathematical cells and eligible descriptor cells"
+        },
+        "seed": 0,
+        "tool": {
+          "name": "Python stdlib Fraction/quadratic fields",
+          "version": "1"
+        },
+        "version": "1"
+      },
+      "source": {
+        "file": {
+          "path": "../../../scripts/generate_geolocation_encoded.py",
+          "sha256": "7a4b9172184824f66c9672d55e08f110746734e54862781b4c80e07e14b5d336"
+        },
+        "id": "encoded-cell-recovery-equations",
+        "license": {
+          "name": "Apache License 2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null,
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        },
+        "provenance": {
+          "description": "Encoded cell equations, parameter domains and exact physical registrations.",
+          "kind": "first-party",
+          "origin": "scripts/generate_geolocation_encoded.py",
+          "retrieved_on": "repository generation",
+          "revision": "7a4b9172184824f66c9672d55e08f110746734e54862781b4c80e07e14b5d336"
+        }
+      },
+      "structure": {
+        "block": null,
+        "byte_order": "UTF-8",
+        "components": 2,
+        "compression": "none",
+        "container": "Rust source",
+        "dtype": "Rust exact cell recovery constants",
+        "format_family": "geometry-test-metadata",
+        "height": 1,
+        "interleave": "Rust records",
+        "levels": 1,
+        "metadata": {
+          "native_population": {
+            "Absent": 115,
+            "Constant": 3,
+            "Finite": 127,
+            "Linear": 160,
+            "Quadratic": 86,
+            "Repeated": 3,
+            "Zero": 1,
+            "ZeroRecovery": 4,
+            "asymmetric_descriptor": 66,
+            "boundary_equality": 54,
+            "cases": 250,
+            "close": 1,
+            "descriptor": 210,
+            "descriptor_Constant": 2,
+            "descriptor_Linear": 148,
+            "eligible_fold": 8,
+            "irrational": 8,
+            "line": 6,
+            "linear_fallback": 6,
+            "linear_line": 3,
+            "linear_negative_b": 3,
+            "linear_negative_pivot": 4,
+            "linear_point": 1,
+            "linear_sliver_0": 16,
+            "linear_sliver_1": 16,
+            "linear_u64_extent_0": 1,
+            "linear_u64_extent_1": 1,
+            "linear_u64_index_0": 1,
+            "linear_u64_index_1": 1,
+            "mathematical": 40,
+            "new_descriptor_Constant": 2,
+            "new_descriptor_Linear": 112,
+            "one": 102,
+            "point": 2,
+            "rational": 119,
+            "signed": 54,
+            "sliver": 33,
+            "two": 25,
+            "u64_extent": 8,
+            "u64_extent_v": 3,
+            "u64_index": 6,
+            "u64_index_v": 2
+          },
+          "sample_bits_meaning": "UTF-8 code unit"
+        },
+        "organization": "constant slice",
+        "predictor": "none",
+        "sample_bits": 8,
+        "source_window": null,
+        "width": 250
+      }
+    },
+    {
+      "artifact": {
+        "path": "bounds.rs",
+        "sha256": "678bff1f59e49c1e8bb26f47225b2302e7753bc1d6db515b50d5c05f251b6773"
+      },
+      "expectation": {
+        "destination_mutation": "expected-output",
+        "failure_phase": null,
+        "outcome": "success",
+        "support_classification": "required"
+      },
+      "id": "geolocation-native-bounds",
+      "oracle": {
+        "driver": {
+          "observed": "stdlib-exact",
+          "required": "stdlib-exact"
+        },
+        "expected_error": null,
+        "options": {
+          "comparison": "directed extrema of exact clipped and outward parameter rectangles"
+        },
+        "pixels": {
+          "path": "bounds.rs",
+          "sha256": "678bff1f59e49c1e8bb26f47225b2302e7753bc1d6db515b50d5c05f251b6773"
+        },
+        "producer": {
+          "name": "independent Fraction bilinear rectangle extrema",
+          "version": "1"
+        },
+        "status": null
+      },
+      "recipe": {
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_geolocation_encoded"
+        ],
+        "id": "geolocation-native-bounds",
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_geolocation_encoded.py",
+            "sha256": "7a4b9172184824f66c9672d55e08f110746734e54862781b4c80e07e14b5d336"
+          },
+          {
+            "path": "../../../scripts/geolocation_recovery.py",
+            "sha256": "5e246096cfdc779ffbf3167d216d1676e3f838334c87e7c882048ce495f3b5f9"
+          },
+          {
+            "path": "../../../scripts/geolocation_search.py",
+            "sha256": "16b8963c16bd5ed584d7bd4452574370aade13ec6f52c07526e0cf1eae4baff6"
+          },
+          {
+            "path": "../../../scripts/geolocation_completion.py",
+            "sha256": "7cfd1c01dcc3b27a7cb526ad958140e4234c54317149824869f14ccd8496ca7f"
+          },
+          {
+            "path": "../../../scripts/geolocation_exact.py",
+            "sha256": "a9750028cf3ac851a6dd7fa53c64704dec4a9ddb3ecafdab43dca6536d4c073d"
+          },
+          {
+            "path": "../../../scripts/generate_geolocation_oracle.py",
+            "sha256": "b72049b438be5922491bfc4573a7f5f302b6a256829606c440f2ffa9dbc5e40c"
+          },
+          {
+            "path": "../geolocation/inputs.json",
+            "sha256": "4eaca6baa2a47fddf4e22ca20819721e5fbf330209c439d347bebe739bd5d05e"
+          },
+          {
+            "path": "../geolocation/roots.json",
+            "sha256": "10f4dfe20f24cb0504d2509aaaa5022b3c02931466f21a4fde14758f695010ae"
+          },
+          {
+            "path": "../geolocation/gdal.json",
+            "sha256": "897cce6bc4c396f830d547420e9119010bbe40a9b5e8cad98a4fd66d34b851eb"
+          },
+          {
+            "path": "../geolocation/SOURCE_MANIFEST.json",
+            "sha256": "8f3424b23adcd9a1a4c1f6e2857ccb5c9aa33c139ac2e932265fee914d04f5a7"
+          },
+          {
+            "path": "cases.json",
+            "sha256": "239502ad14b6b52cb9d4728cf71be6e98e444fd582e9625823d13e2d530635de"
+          },
+          {
+            "path": "../../../scripts/geolocation_bounds.py",
+            "sha256": "a120afd23f2878d9447a59423b3c05af44aaa19c1c026c4f450ab55ba7c80345"
+          }
+        ],
+        "kind": "generation",
+        "options": {
+          "scope": "all descriptor cells and private numeric models; mathematical-only records excluded"
+        },
+        "seed": 0,
+        "tool": {
+          "name": "Python stdlib Fraction",
+          "version": "1"
+        },
+        "version": "1"
+      },
+      "source": {
+        "file": {
+          "path": "../../../scripts/geolocation_bounds.py",
+          "sha256": "a120afd23f2878d9447a59423b3c05af44aaa19c1c026c4f450ab55ba7c80345"
+        },
+        "id": "encoded-bilinear-rectangle-extrema",
+        "license": {
+          "name": "Apache License 2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null,
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        },
+        "provenance": {
+          "description": "First-party decoded-bit Fraction rectangle extrema and private numerical models.",
+          "kind": "first-party",
+          "origin": "scripts/geolocation_bounds.py",
+          "retrieved_on": "repository generation",
+          "revision": "a120afd23f2878d9447a59423b3c05af44aaa19c1c026c4f450ab55ba7c80345"
+        }
+      },
+      "structure": {
+        "block": null,
+        "byte_order": "UTF-8",
+        "components": 2,
+        "compression": "none",
+        "container": "Rust source",
+        "dtype": "Rust bounds and private numeric-model test constants",
+        "format_family": "geometry-test-metadata",
+        "height": 1,
+        "interleave": "Rust records",
+        "levels": 1,
+        "metadata": {
+          "bounds_population": {
+            "Empty": 8,
+            "Finite": 500,
+            "Hole": 11,
+            "Unresolved(Unresolved::NonFinite)": 32,
+            "axes": 203,
+            "candidate": 1824,
+            "cases": 365,
+            "dense": 162,
+            "f32": 182,
+            "f64": 182,
+            "miss": 2024,
+            "mixed": 1,
+            "model_Finite": 6,
+            "model_Overflow": 3,
+            "model_Underflow": 3,
+            "outside": 200
+          }
+        },
+        "organization": "constant slice",
+        "predictor": "none",
+        "sample_bits": 8,
+        "source_window": null,
+        "width": 563
+      }
+    },
+    {
+      "artifact": {
+        "path": "search.rs",
+        "sha256": "75e458ca790c5fc9b183830bb19be3a1d2e1c1eb24faa7ea045a9e935d8b94df"
+      },
+      "expectation": {
+        "destination_mutation": "expected-output",
+        "failure_phase": null,
+        "outcome": "success",
+        "support_classification": "required"
+      },
+      "id": "geolocation-complete-search",
+      "oracle": {
+        "driver": {
+          "observed": "stdlib-exact",
+          "required": "stdlib-exact"
+        },
+        "expected_error": null,
+        "options": {
+          "comparison": "exact finite-query root sets, separate continuum capability gaps and nonfinite-query preconditions"
+        },
+        "pixels": {
+          "path": "search.rs",
+          "sha256": "75e458ca790c5fc9b183830bb19be3a1d2e1c1eb24faa7ea045a9e935d8b94df"
+        },
+        "producer": {
+          "name": "independent exact bilinear elimination",
+          "version": "1"
+        },
+        "status": null
+      },
+      "recipe": {
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_geolocation_encoded"
+        ],
+        "id": "geolocation-complete-search",
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_geolocation_encoded.py",
+            "sha256": "7a4b9172184824f66c9672d55e08f110746734e54862781b4c80e07e14b5d336"
+          },
+          {
+            "path": "../../../scripts/geolocation_recovery.py",
+            "sha256": "5e246096cfdc779ffbf3167d216d1676e3f838334c87e7c882048ce495f3b5f9"
+          },
+          {
+            "path": "../../../scripts/geolocation_search.py",
+            "sha256": "16b8963c16bd5ed584d7bd4452574370aade13ec6f52c07526e0cf1eae4baff6"
+          },
+          {
+            "path": "../../../scripts/geolocation_completion.py",
+            "sha256": "7cfd1c01dcc3b27a7cb526ad958140e4234c54317149824869f14ccd8496ca7f"
+          },
+          {
+            "path": "../../../scripts/geolocation_exact.py",
+            "sha256": "a9750028cf3ac851a6dd7fa53c64704dec4a9ddb3ecafdab43dca6536d4c073d"
+          },
+          {
+            "path": "../../../scripts/generate_geolocation_oracle.py",
+            "sha256": "b72049b438be5922491bfc4573a7f5f302b6a256829606c440f2ffa9dbc5e40c"
+          },
+          {
+            "path": "../geolocation/inputs.json",
+            "sha256": "4eaca6baa2a47fddf4e22ca20819721e5fbf330209c439d347bebe739bd5d05e"
+          },
+          {
+            "path": "../geolocation/roots.json",
+            "sha256": "10f4dfe20f24cb0504d2509aaaa5022b3c02931466f21a4fde14758f695010ae"
+          },
+          {
+            "path": "../geolocation/gdal.json",
+            "sha256": "897cce6bc4c396f830d547420e9119010bbe40a9b5e8cad98a4fd66d34b851eb"
+          },
+          {
+            "path": "../geolocation/SOURCE_MANIFEST.json",
+            "sha256": "8f3424b23adcd9a1a4c1f6e2857ccb5c9aa33c139ac2e932265fee914d04f5a7"
+          },
+          {
+            "path": "cases.json",
+            "sha256": "239502ad14b6b52cb9d4728cf71be6e98e444fd582e9625823d13e2d530635de"
+          }
+        ],
+        "kind": "generation",
+        "options": {
+          "scope": "every admitted descriptor; continuum gaps separate; nonfinite query controls use the model domain precondition"
+        },
+        "seed": 0,
+        "tool": {
+          "name": "Python stdlib Fraction/quadratic fields",
+          "version": "1"
+        },
+        "version": "1"
+      },
+      "source": {
+        "file": {
+          "path": "../../../scripts/geolocation_search.py",
+          "sha256": "16b8963c16bd5ed584d7bd4452574370aade13ec6f52c07526e0cf1eae4baff6"
+        },
+        "id": "encoded-complete-search-equations",
+        "license": {
+          "name": "Apache License 2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null,
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        },
+        "provenance": {
+          "description": "First-party lattice inputs with Fraction/quadratic-field root sets from decoded bits.",
+          "kind": "first-party",
+          "origin": "scripts/geolocation_search.py",
+          "retrieved_on": "repository generation",
+          "revision": "16b8963c16bd5ed584d7bd4452574370aade13ec6f52c07526e0cf1eae4baff6"
+        }
+      },
+      "structure": {
+        "block": null,
+        "byte_order": "UTF-8",
+        "components": 2,
+        "compression": "none",
+        "container": "Rust source",
+        "dtype": "Rust complete search constants",
+        "format_family": "geometry-test-metadata",
+        "height": 1,
+        "interleave": "Rust records",
+        "levels": 1,
+        "metadata": {
+          "search_population": {
+            "Absent": 139,
+            "Ambiguous": 26,
+            "Distinct": 32,
+            "Same": 28,
+            "Unique": 176,
+            "Unresolved": 22,
+            "all_empty": 4,
+            "all_hole": 7,
+            "capability_gap": 2,
+            "corner": 2,
+            "descriptors": 365,
+            "extended_edge": 4,
+            "no_cells": 8,
+            "nonlinear": 2,
+            "other": 346,
+            "spent": 4,
+            "uncertain_first": 2,
+            "uncertain_then_pair": 2
+          }
+        },
+        "organization": "constant slice",
+        "predictor": "none",
+        "sample_bits": 8,
+        "source_window": null,
+        "width": 365
+      }
+    },
+    {
+      "artifact": {
+        "path": "completion.rs",
+        "sha256": "02627a18168727ac8bd3aae668351403f76b5bcd0424e296392e50b36f052777"
+      },
+      "expectation": {
+        "destination_mutation": "expected-output",
+        "failure_phase": null,
+        "outcome": "success",
+        "support_classification": "required"
+      },
+      "id": "geolocation-completion",
+      "oracle": {
+        "driver": {
+          "observed": "stdlib-exact",
+          "required": "stdlib-exact"
+        },
+        "expected_error": null,
+        "options": {
+          "comparison": "exact source roots, effective footprints and fixed RN64/RN32 sampler intervals"
+        },
+        "pixels": {
+          "path": "completion.rs",
+          "sha256": "02627a18168727ac8bd3aae668351403f76b5bcd0424e296392e50b36f052777"
+        },
+        "producer": {
+          "name": "independent exact bilinear elimination",
+          "version": "1"
+        },
+        "status": null
+      },
+      "recipe": {
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_geolocation_encoded"
+        ],
+        "id": "geolocation-completion",
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_geolocation_encoded.py",
+            "sha256": "7a4b9172184824f66c9672d55e08f110746734e54862781b4c80e07e14b5d336"
+          },
+          {
+            "path": "../../../scripts/geolocation_recovery.py",
+            "sha256": "5e246096cfdc779ffbf3167d216d1676e3f838334c87e7c882048ce495f3b5f9"
+          },
+          {
+            "path": "../../../scripts/geolocation_search.py",
+            "sha256": "16b8963c16bd5ed584d7bd4452574370aade13ec6f52c07526e0cf1eae4baff6"
+          },
+          {
+            "path": "../../../scripts/geolocation_completion.py",
+            "sha256": "7cfd1c01dcc3b27a7cb526ad958140e4234c54317149824869f14ccd8496ca7f"
+          },
+          {
+            "path": "../../../scripts/geolocation_exact.py",
+            "sha256": "a9750028cf3ac851a6dd7fa53c64704dec4a9ddb3ecafdab43dca6536d4c073d"
+          },
+          {
+            "path": "../../../scripts/generate_geolocation_oracle.py",
+            "sha256": "b72049b438be5922491bfc4573a7f5f302b6a256829606c440f2ffa9dbc5e40c"
+          },
+          {
+            "path": "../geolocation/inputs.json",
+            "sha256": "4eaca6baa2a47fddf4e22ca20819721e5fbf330209c439d347bebe739bd5d05e"
+          },
+          {
+            "path": "../geolocation/roots.json",
+            "sha256": "10f4dfe20f24cb0504d2509aaaa5022b3c02931466f21a4fde14758f695010ae"
+          },
+          {
+            "path": "../geolocation/gdal.json",
+            "sha256": "897cce6bc4c396f830d547420e9119010bbe40a9b5e8cad98a4fd66d34b851eb"
+          },
+          {
+            "path": "../geolocation/SOURCE_MANIFEST.json",
+            "sha256": "8f3424b23adcd9a1a4c1f6e2857ccb5c9aa33c139ac2e932265fee914d04f5a7"
+          },
+          {
+            "path": "cases.json",
+            "sha256": "239502ad14b6b52cb9d4728cf71be6e98e444fd582e9625823d13e2d530635de"
+          }
+        ],
+        "kind": "generation",
+        "options": {
+          "scope": "all descriptors; explicit required completion witnesses; separate full-u64 arithmetic controls"
+        },
+        "seed": 0,
+        "tool": {
+          "name": "Python stdlib Fraction/quadratic fields",
+          "version": "1"
+        },
+        "version": "1"
+      },
+      "source": {
+        "file": {
+          "path": "../../../scripts/geolocation_completion.py",
+          "sha256": "7cfd1c01dcc3b27a7cb526ad958140e4234c54317149824869f14ccd8496ca7f"
+        },
+        "id": "encoded-completion-equations",
+        "license": {
+          "name": "Apache License 2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null,
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        },
+        "provenance": {
+          "description": "Decoded Fraction/quadratic-field roots and IEEE node-by-node sampler intervals.",
+          "kind": "first-party",
+          "origin": "scripts/geolocation_completion.py",
+          "retrieved_on": "repository generation",
+          "revision": "7cfd1c01dcc3b27a7cb526ad958140e4234c54317149824869f14ccd8496ca7f"
+        }
+      },
+      "structure": {
+        "block": null,
+        "byte_order": "UTF-8",
+        "components": 2,
+        "compression": "none",
+        "container": "Rust source",
+        "dtype": "Rust completion constants",
+        "format_family": "geometry-test-metadata",
+        "height": 1,
+        "interleave": "Rust records",
+        "levels": 1,
+        "metadata": {
+          "completion_population": {
+            "Absent": 278,
+            "Ambiguous": 52,
+            "Outside": 60,
+            "Sample": 292,
+            "Unresolved": 48,
+            "descriptors": 730,
+            "effective_bilinear": 100,
+            "effective_nearest": 192,
+            "one_axis": 195,
+            "required": 124
+          }
+        },
+        "organization": "constant slice",
+        "predictor": "none",
+        "sample_bits": 8,
+        "source_window": null,
+        "width": 730
+      }
+    }
+  ],
+  "manifest_type": "curaster-fixture-oracle-manifest",
+  "schema_version": 1
+}

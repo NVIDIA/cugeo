@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "query_source": "sedona-spatialbench/spatialbench-queries/print_queries.py:SpatialBenchBenchmark.q7",
+  "source_revision": "2c88536a24b3c34c13cc93a465e9e7c199128833",
+  "query_source_sha256": "2017ca7e9ca6ad234cfe393782495a015ade8f1ccb5ad34c493bfefb1b9bfc63",
+  "canonical_sql_sha256": "d6017214d434fc98592b16d07ee298a33e6a0c5a77dfcea1ef4a7c2925a8a7da",
+  "source_csv": "sedona-spatialbench/benchmark/answers/sf1/q7.csv",
+  "source_csv_sha256": "d9f813c416ba27c5fa78efb1f17b7bf669b3c80e7ee55fc28f9b020df606a2d1",
+  "source_parquet": "sedona-spatialbench/benchmark/answers/sf1/q7.parquet",
+  "source_parquet_sha256": "fbf17e5bb0332db3c750615e3177567bc364630a05c572f07ad98d12a61c8fa5",
+  "canonical_tsv_sha256": "a61e6ae0db47267b3ae063b0e68fc5699b076ff313cfd6f93dfdd31d2d36c515",
+  "rows_artifact": "sf1-expected.tsv, imported with tools/spatialbench_q7_file_fixture.py import-sf1",
+  "oracle_engine": "SedonaDB 0.4.0 canonical dialect (sedona-spatialbench benchmark/answers/sf1, answers revision 02572d236839e91a02625ea7c0b0e607452c3556, unchanged at source_revision); upstream cross-checked against DuckDB within rtol=1e-6",
+  "canonical_tsv_format": "UTF-8, LF, header included; decoded CSV fields joined by tabs in source order",
+  "float_normalization": "All floating fields are finite IEEE-754 binary64 values. CSV and Parquet values decode to identical binary64 values; canonical TSV uses the CSV's lowercase shortest round-trip decimal spelling.",
+  "historical_artifact_schema_boundary": "The columns array describes the nullable Sedona answer artifact, not product output nullability. Product Q7 over the required SF1 key/distance/WKB inputs returns Int64 nonnull, Decimal(15,5) nonnull, Float64 line nonnull, and nullable Float64 ratio.",
+  "input": {
+    "relation": "trip",
+    "row_count": 6000000,
+    "projected_columns": ["t_tripkey", "t_distance", "t_pickuploc", "t_dropoffloc"],
+    "product_types": ["int64", "decimal(15,5)", "binary WKB", "binary WKB"]
+  },
+  "product_result_comparison": {
+    "reported_distance_m": "Product output preserves exact Decimal(15,5); convert to float64 only at the historical Sedona answer boundary and compare within one final printed decimal unit plus binary64 arithmetic epsilon.",
+    "line_distance_m": "Compare product float64 within one final printed Sedona decimal unit plus binary64 arithmetic epsilon.",
+    "detour_ratio": "Compare product float64 within one final printed Sedona decimal unit plus binary64 arithmetic epsilon."
+  },
+  "row_count": 100,
+  "columns": [
+    { "name": "t_tripkey", "type": "int64", "nullable": true, "null_count": 0 },
+    { "name": "reported_distance_m", "type": "float64", "nullable": true, "null_count": 0 },
+    { "name": "line_distance_m", "type": "float64", "nullable": true, "null_count": 0 },
+    { "name": "detour_ratio", "type": "float64", "nullable": true, "null_count": 0 }
+  ],
+  "first_row": [4688563, 0.0001, 11111.126052681648, 8.99998789734414e-09],
+  "last_row": [1588183, 0.00012, 13333.352692171564, 8.999986932803168e-09]
+}

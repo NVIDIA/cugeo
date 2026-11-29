@@ -1,0 +1,1 @@
+SELECT a.id, ST_Area(ST_Intersection(ST_GeomFromText('POLYGON((1 1, 9 1, 9 2.5, 1 2.5, 1 1))'), ST_GeomFromText('POLYGON((1 2.5, 9 2.5, 9 4, 1 4, 1 2.5))'))) AS ta, ST_Intersection(ST_GeomFromText('POLYGON((1 1, 9 1, 9 2.5, 1 2.5, 1 1))'), ST_GeomFromText('POLYGON((1 2.5, 9 2.5, 9 4, 1 4, 1 2.5))')) AS g FROM ra a ORDER BY a.id

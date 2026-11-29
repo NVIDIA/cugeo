@@ -1,0 +1,78 @@
+{
+ "capture": {
+  "image": "sha256:a7698f8665a6a346eb79b199f08cb10b1e990a203d83cb41caa6f4a3c8ec0f0c arm64",
+  "legacy_message_trailing_newline_cases": [
+   "error_filter_mixed_negative_precedence",
+   "error_filter_negative_evaluated",
+   "error_filter_negative_emptyonly",
+   "error_join_mixed_negative_precedence",
+   "error_pr_filter_mixed_negative_precedence",
+   "error_pr_filter_negative_empty",
+   "pp_dwithin_negative",
+   "pp_dwithin_negative_emptyonly",
+   "pp_pj_negative",
+   "pp_pj_negative_emptyonly",
+   "pp_pj_empty_labels_negative"
+  ],
+  "legacy_sha256": "4b482e9d4daeacf7a20cb93cf73149385ec9c1f211fb6612638a12d3e009acea",
+  "mapped_region_receipt": "mapped/capture-receipt.json",
+  "nonfinite_hull": {
+   "cases": [
+    "hull_srid_nonfinite_null",
+    "hull_srid_nonfinite_zero"
+   ],
+   "data_directory": "/var/lib/postgresql/18/docker",
+   "initdb": "--locale=C --encoding=UTF8",
+   "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/tmp/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\"",
+   "rows": [
+    25,
+    26,
+    27,
+    28,
+    29
+   ],
+   "seal": "nonfinite_hull/SHA256SUMS"
+  },
+  "proj_db_sha256": "f259f05a6b0d770ce84c04650869e9f1cfa590ab22df7b8106191eb71816a524",
+  "proj_ini_sha256": "b95ebf0d007339244483d65d571cd887a51806e2bd2c1ab7f47b897d25320d65",
+  "receipt_sha256": "2423793cdcb8e222aad61cf5ca3b089b9ac5985ce6819c99c1f172e0714f9b8d",
+  "request_sha256": "dd06781ede619c093646a1e8329afa896f40a23dbd245717e7cfa3ad778ce968",
+  "responses_sha256": "d55212cfb2b94c973bdb109fd5cd9f81cc1041745710a8116c5418a71a2ef3e7"
+ },
+ "generator": "not in the repository: psql 18.6 external exact-query replay; render.py renders stored data only",
+ "input_sha256": {
+  "backends/cudf/tests/fixtures/stage_oracle/stage_oracle.inc": "f4c684de8e9e4728e7f3d6017db4d14353da415292246ba2f81ab47d07fe1d22",
+  "tests/fixtures/transform-accuracy/capture-environment.json": "8d80402fe8b7cc139aa72b37f2be7cf73551a18dd9fcf042ad2ec99cdfcfa3b3"
+ },
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/tmp/m13-db",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "initdb -D /tmp/m13-db --no-locale --encoding=UTF8 --auth-local=trust --auth-host=reject",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\"",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "row_semantics": {
+  "decimal": "tag d inputs are exact Decimal(15,5) integer coefficients",
+  "error": "actual SQLSTATE and full message captured from the reference, never derived from cuGeo status",
+  "geometry": "exact supplied WKB bytes; no relabeling or prefiltering; guards run inside SQL over whole tables",
+  "success": "all cells and rows, multiplicity and NULL retained; ordered only when query specifies ordering"
+ },
+ "sha256": {
+  "additional.json": "c16ef818d9d25ba9f4d559fe208841c729b7171b3fd4a76263955d6135f0b8f9",
+  "mapped/capture-receipt.json": "70cb068cd3cc7ddb0c854f826a862374cb0ee3f92a33fa47d38fba08c1ef311a",
+  "mapped/inputs.json": "e774246344c790d2944702044d9bbcb4e96df2b3ba8478f1a7cbaab6b682ca73",
+  "mapped/rows.jsonl": "b344b0262e6c95a68e7ac639c135ef5233182da562309e65ad05b732f19d777f",
+  "nonfinite_hull/SHA256SUMS": "0047316052456264cc469ddc9d78dc91e2a35cb08394fa05e180839bd9034b0c",
+  "nonfinite_hull/raw/container-inspect.json": "b2b77b0cab932d46dfa8cdd59f528f4bb8351e873384957018f8dd473f933da7",
+  "nonfinite_hull/raw/environment.txt": "7c082281c8ab19b6a05292ed870bd2a593941fa3a2a9ed8aa229003d1bd8fcab",
+  "nonfinite_hull/request/table.json": "36fa3727d7f09908ede7761e4b869555cd7f0200424c1874bfb815dea6fa45b3",
+  "nonfinite_hull/responses.json": "841c8c024dc7188f4ab6a62e80b7fb143a299ca32608bcce8cf45acfb5a71c0f",
+  "oracle.inc": "b24816bc56b1dd468bae5da406a03b3b1640ffe02bb562c05f43dd8b503736a0",
+  "render.py": "85bde24dba5636a361da9da6991b13c011dd4e47ec8798dc279d8c4fe1b33d9f",
+  "spatial_error_parity.json": "4b482e9d4daeacf7a20cb93cf73149385ec9c1f211fb6612638a12d3e009acea"
+ }
+}

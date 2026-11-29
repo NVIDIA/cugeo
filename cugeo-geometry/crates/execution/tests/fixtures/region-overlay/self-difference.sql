@@ -1,0 +1,1 @@
+SELECT a.id, ST_Area(ST_Difference(ST_GeomFromWKB(a.g), ST_GeomFromWKB(a.g))) AS a, ST_IsEmpty(ST_Difference(ST_GeomFromWKB(a.g), ST_GeomFromWKB(a.g))) AS e, ST_NPoints(ST_Union(ST_GeomFromWKB(a.g), ST_GeomFromWKB(a.g))) AS n FROM ra a

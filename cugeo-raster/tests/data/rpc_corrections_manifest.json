@@ -1,0 +1,110 @@
+{
+  "$schema": "https://curaster.local/schemas/fixture-oracle-manifest-v1.json",
+  "manifest_type": "curaster-fixture-oracle-manifest",
+  "schema_version": 1,
+  "fixtures": [
+    {
+      "id": "rpc.corrections",
+      "artifact": {
+        "path": "rpc_corrections.json",
+        "sha256": "0fd0ff8e91d44c8b9f4ccc963f7a6760149c970e904e6dc42baed90ac3393f2b"
+      },
+      "source": {
+        "id": "exact-corrected-rpc-inputs",
+        "file": {
+          "path": "../../scripts/generate_rpc_corrections.py",
+          "sha256": "915d21f94e38810638ade205a91d43dc7ee1785b6a6e246d90146efb23960945"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_rpc_corrections.py",
+          "revision": "915d21f94e38810638ade205a91d43dc7ee1785b6a6e246d90146efb23960945",
+          "retrieved_on": "2026-11-20",
+          "description": "Exact rational sensor/correction equations, analytic DEM and nearest pixels."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "rpc-corrections",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "Python Fraction",
+          "version": "3.11+"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_rpc_corrections.py"
+        ],
+        "options": {
+          "arithmetic": "exact rational",
+          "generator_sha256": "915d21f94e38810638ade205a91d43dc7ee1785b6a6e246d90146efb23960945"
+        },
+        "inputs": [
+          {
+            "path": "../../scripts/generate_rpc_corrections.py",
+            "sha256": "915d21f94e38810638ade205a91d43dc7ee1785b6a6e246d90146efb23960945"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "rpc-geometry",
+        "container": "json",
+        "width": 9,
+        "height": 7,
+        "components": 2,
+        "dtype": "float64",
+        "sample_bits": 64,
+        "byte_order": "json-numbers",
+        "interleave": "case-vectors",
+        "organization": "analytic-oracle",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "scope": "corrected-points-and-pixels"
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "Python Fraction",
+          "version": "3.11+"
+        },
+        "driver": {
+          "required": "exact-equations",
+          "observed": "exact-equations"
+        },
+        "options": {},
+        "pixels": {
+          "path": "rpc_corrections.json",
+          "sha256": "0fd0ff8e91d44c8b9f4ccc963f7a6760149c970e904e6dc42baed90ac3393f2b"
+        },
+        "status": {
+          "path": "rpc_corrections.json",
+          "sha256": "0fd0ff8e91d44c8b9f4ccc963f7a6760149c970e904e6dc42baed90ac3393f2b"
+        },
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "qualified-candidate",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+parent = "Q6"
+class = "structural"
+expect = "reference"
+why = "zone prefilter ST_Within(zone, bbox) instead of Intersects"
+
+[admission]
+# The zone prefilter pairs each boundary with the constant box through a region-pair cursor (ST_Within).
+outcome = "admit"
+
+[compare]
+oracle = "sedonadb,duckdb"
+order = "ordered"
+ties = "none"
+values = "float"

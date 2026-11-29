@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+parent = "Q5"
+class = "surface"
+expect = "same-as-parent"
+why = "HAVING COUNT(*) > 5 instead of the output alias"
+
+[admission]
+outcome = "admit"
+tier0 = true
+
+[compare]
+oracle = "duckdb,sedonadb"
+order = "ordered"
+ties = "final-row"
+values = "float"
+equivalence = "universal"

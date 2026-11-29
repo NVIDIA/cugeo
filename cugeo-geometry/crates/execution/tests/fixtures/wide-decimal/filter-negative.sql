@@ -1,0 +1,1 @@
+SELECT id, d19_0, d38_0 FROM wd WHERE d19_0 < 0 OR d38_0 < 0

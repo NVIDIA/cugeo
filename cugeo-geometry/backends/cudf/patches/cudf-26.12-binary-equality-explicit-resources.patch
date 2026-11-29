@@ -1,0 +1,486 @@
+diff --git a/cpp/include/cudf/detail/null_mask.cuh b/cpp/include/cudf/detail/null_mask.cuh
+index 57ed286328..bb15244d17 100644
+--- a/cpp/include/cudf/detail/null_mask.cuh
++++ b/cpp/include/cudf/detail/null_mask.cuh
+@@ -62,7 +62,8 @@ __device__ inline bitmask_type get_mask_offset_word(bitmask_type const* __restri
+  * @param source_begin_bits Array of offsets into corresponding @p source masks.
+  *                          Must be same size as source array
+  * @param source_size_bits Number of bits in each mask in @p source
+- * @param count_ptr Pointer to counter of set bits
++ * @param count_ptr Optional pointer to counter of set bits. When null, the
++ *                  kernel writes the merged mask without counting set bits.
+  */
+ template <int block_size, typename Binop>
+ CUDF_KERNEL void offset_bitmask_binop(Binop op,
+@@ -104,14 +105,16 @@ CUDF_KERNEL void offset_bitmask_binop(Binop op,
+     }
+
+     destination[destination_word_index] = destination_word;
+-    thread_count += __popc(destination_word);
++    if (count_ptr != nullptr) { thread_count += __popc(destination_word); }
+   }
+
+-  using BlockReduce = cub::BlockReduce<size_type, block_size>;
+-  __shared__ typename BlockReduce::TempStorage temp_storage;
+-  size_type block_count = BlockReduce(temp_storage).Sum(thread_count);
++  if (count_ptr != nullptr) {
++    using BlockReduce = cub::BlockReduce<size_type, block_size>;
++    __shared__ typename BlockReduce::TempStorage temp_storage;
++    size_type block_count = BlockReduce(temp_storage).Sum(thread_count);
+
+-  if (threadIdx.x == 0) { atomicAdd(count_ptr, block_count); }
++    if (threadIdx.x == 0) { atomicAdd(count_ptr, block_count); }
++  }
+ }
+
+ /**
+@@ -225,6 +228,24 @@ CUDF_KERNEL void segmented_offset_bitmask_binop(Binop op,
+ }
+
+ // Forward declarations; defined later in this header but called from the templates below.
++template <typename Binop>
++size_type inplace_bitmask_binop(Binop op,
++                                device_span<bitmask_type> dest_mask,
++                                host_span<bitmask_type const* const> masks,
++                                host_span<size_type const> masks_begin_bits,
++                                size_type mask_size_bits,
++                                cuda::stream_ref stream,
++                                rmm::device_async_resource_ref mr);
++
++template <typename Binop>
++void inplace_bitmask_binop_async(Binop op,
++                                 device_span<bitmask_type> dest_mask,
++                                 host_span<bitmask_type const* const> masks,
++                                 host_span<size_type const> masks_begin_bits,
++                                 size_type mask_size_bits,
++                                 cuda::stream_ref stream,
++                                 rmm::device_async_resource_ref mr);
++
+ template <typename Binop>
+ size_type inplace_bitmask_binop(Binop op,
+                                 device_span<bitmask_type> dest_mask,
+@@ -269,11 +290,40 @@ std::pair<rmm::device_buffer, size_type> bitmask_binop(Binop op,
+                           masks,
+                           masks_begin_bits,
+                           mask_size_bits,
+-                          stream);
++                          stream,
++                          mr);
+
+   return std::pair(std::move(dest_mask), null_count);
+ }
+
++/**
++ * @brief Merges bitmasks without computing a host-visible validity count.
++ *
++ * The returned buffer is allocated from @p mr and all work is enqueued on
++ * @p stream. This function does not allocate a device counter or copy a count
++ * to the host.
++ */
++template <typename Binop>
++rmm::device_buffer bitmask_binop_async(Binop op,
++                                       host_span<bitmask_type const* const> masks,
++                                       host_span<size_type const> masks_begin_bits,
++                                       size_type mask_size_bits,
++                                       cuda::stream_ref stream,
++                                       rmm::device_async_resource_ref mr)
++{
++  auto dest_mask = rmm::device_buffer{bitmask_allocation_size_bytes(mask_size_bits), stream, mr};
++  inplace_bitmask_binop_async(
++    op,
++    device_span<bitmask_type>(static_cast<bitmask_type*>(dest_mask.data()),
++                              num_bitmask_words(mask_size_bits)),
++    masks,
++    masks_begin_bits,
++    mask_size_bits,
++    stream,
++    mr);
++  return dest_mask;
++}
++
+ template <typename Binop>
+ std::pair<std::vector<std::unique_ptr<rmm::device_buffer>>, std::vector<size_type>>
+ segmented_bitmask_binop(Binop op,
+@@ -342,7 +392,8 @@ size_type inplace_bitmask_binop(Binop op,
+                                 host_span<bitmask_type const* const> masks,
+                                 host_span<size_type const> masks_begin_bits,
+                                 size_type mask_size_bits,
+-                                cuda::stream_ref stream)
++                                cuda::stream_ref stream,
++                                rmm::device_async_resource_ref mr)
+ {
+   CUDF_EXPECTS(
+     std::all_of(masks_begin_bits.begin(), masks_begin_bits.end(), [](auto b) { return b >= 0; }),
+@@ -351,7 +402,6 @@ size_type inplace_bitmask_binop(Binop op,
+   CUDF_EXPECTS(std::all_of(masks.begin(), masks.end(), [](auto p) { return p != nullptr; }),
+                "Mask pointer cannot be null");
+
+-  rmm::device_async_resource_ref mr = cudf::get_current_device_resource_ref();
+   cudf::detail::device_scalar<size_type> d_counter{0, stream, mr};
+
+   auto d_masks      = cudf::detail::make_device_uvector_async(masks, stream, mr);
+@@ -366,6 +416,50 @@ size_type inplace_bitmask_binop(Binop op,
+   return d_counter.value(stream);
+ }
+
++template <typename Binop>
++void inplace_bitmask_binop_async(Binop op,
++                                 device_span<bitmask_type> dest_mask,
++                                 host_span<bitmask_type const* const> masks,
++                                 host_span<size_type const> masks_begin_bits,
++                                 size_type mask_size_bits,
++                                 cuda::stream_ref stream,
++                                 rmm::device_async_resource_ref mr)
++{
++  CUDF_EXPECTS(
++    std::all_of(masks_begin_bits.begin(), masks_begin_bits.end(), [](auto b) { return b >= 0; }),
++    "Invalid range.");
++  CUDF_EXPECTS(mask_size_bits > 0, "Invalid bit range.");
++  CUDF_EXPECTS(std::all_of(masks.begin(), masks.end(), [](auto p) { return p != nullptr; }),
++               "Mask pointer cannot be null");
++
++  auto d_masks      = cudf::detail::make_device_uvector_async(masks, stream, mr);
++  auto d_begin_bits = cudf::detail::make_device_uvector_async(masks_begin_bits, stream, mr);
++
++  auto constexpr block_size = 256;
++  cudf::detail::grid_1d config(dest_mask.size(), block_size);
++  offset_bitmask_binop<block_size>
++    <<<config.num_blocks, config.num_threads_per_block, 0, stream.get()>>>(
++      op, dest_mask, d_masks, d_begin_bits, mask_size_bits, nullptr);
++  CUDF_CHECK_CUDA(stream.get());
++}
++
++template <typename Binop>
++size_type inplace_bitmask_binop(Binop op,
++                                device_span<bitmask_type> dest_mask,
++                                host_span<bitmask_type const* const> masks,
++                                host_span<size_type const> masks_begin_bits,
++                                size_type mask_size_bits,
++                                cuda::stream_ref stream)
++{
++  return inplace_bitmask_binop(op,
++                               dest_mask,
++                               masks,
++                               masks_begin_bits,
++                               mask_size_bits,
++                               stream,
++                               cudf::get_current_device_resource_ref());
++}
++
+ /**
+  * @brief Performs a segmented bitwise operation `op` across multiple bitmasks and writes the
+  * results in-place to destination masks.
+diff --git a/cpp/include/cudf/detail/null_mask.hpp b/cpp/include/cudf/detail/null_mask.hpp
+index cf4f8130af..cc9cc4ed5e 100644
+--- a/cpp/include/cudf/detail/null_mask.hpp
++++ b/cpp/include/cudf/detail/null_mask.hpp
+@@ -7,6 +7,7 @@
+ #include <cudf/column/column.hpp>
+ #include <cudf/types.hpp>
+ #include <cudf/utilities/default_stream.hpp>
++#include <cudf/utilities/export.hpp>
+ #include <cudf/utilities/memory_resource.hpp>
+ #include <cudf/utilities/span.hpp>
+
+@@ -198,6 +199,23 @@ std::pair<rmm::device_buffer, size_type> bitmask_and(table_view const& view,
+                                                      cuda::stream_ref stream,
+                                                      rmm::device_async_resource_ref mr);
+
++/**
++ * @brief Computes the bitwise AND of the nullable columns' masks without
++ * computing a host-visible null count.
++ *
++ * The returned buffer is empty when @p view has no nullable columns. Otherwise
++ * it owns one bit per row, allocated from @p mr. All allocations and work are
++ * ordered on @p stream; this function does not synchronize the host.
++ *
++ * @param[in] view Table whose nullable column masks are combined
++ * @param[in] stream CUDA stream used for device memory operations and kernel launches
++ * @param[in] mr Device memory resource used for the returned mask and temporaries
++ * @return Device buffer containing the combined validity mask, or an empty buffer
++ */
++CUDF_EXPORT rmm::device_buffer bitmask_and_async(table_view const& view,
++                                                 cuda::stream_ref stream,
++                                                 rmm::device_async_resource_ref mr);
++
+ /**
+  * @copydoc cudf::segmented_bitmask_and
+  */
+diff --git a/cpp/src/binaryop/binaryop.cpp b/cpp/src/binaryop/binaryop.cpp
+index fd972555a6..1fc75303ec 100644
+--- a/cpp/src/binaryop/binaryop.cpp
++++ b/cpp/src/binaryop/binaryop.cpp
+@@ -237,7 +237,7 @@ std::unique_ptr<column> binary_operation(LhsType const& lhs,
+     if (rhs.is_empty()) return out;
+
+   auto out_view = out->mutable_view();
+-  cudf::binops::compiled::binary_operation(out_view, lhs, rhs, op, stream);
++  cudf::binops::compiled::binary_operation(out_view, lhs, rhs, op, stream, mr);
+   // TODO: consider having the binary_operation count nulls instead
+   out->set_null_count(cudf::detail::null_count(out_view.null_mask(), 0, out->size(), stream));
+   return out;
+diff --git a/cpp/src/binaryop/compiled/binary_ops.cu b/cpp/src/binaryop/compiled/binary_ops.cu
+index 0e639d90e9..37f687c389 100644
+--- a/cpp/src/binaryop/compiled/binary_ops.cu
++++ b/cpp/src/binaryop/compiled/binary_ops.cu
+@@ -325,7 +325,8 @@ void operator_dispatcher(mutable_column_view& out,
+                          bool is_lhs_scalar,
+                          bool is_rhs_scalar,
+                          binary_operator op,
+-                         cuda::stream_ref stream)
++                         cuda::stream_ref stream,
++                         rmm::device_async_resource_ref mr)
+ {
+   // clang-format off
+ switch (op) {
+@@ -342,7 +343,7 @@ case binary_operator::INT_POW:               apply_binary_op<ops::IntPow>(out, l
+ case binary_operator::EQUAL:
+ case binary_operator::NOT_EQUAL:
+ if(out.type().id() != type_id::BOOL8) CUDF_FAIL("Output type of Comparison operator should be bool type");
+-dispatch_equality_op(out, lhs, rhs, is_lhs_scalar, is_rhs_scalar, op, stream); break;
++dispatch_equality_op(out, lhs, rhs, is_lhs_scalar, is_rhs_scalar, op, stream, mr); break;
+ case binary_operator::LESS:                 apply_binary_op<ops::Less>(out, lhs, rhs, is_lhs_scalar, is_rhs_scalar, stream); break;
+ case binary_operator::GREATER:              apply_binary_op<ops::Greater>(out, lhs, rhs, is_lhs_scalar, is_rhs_scalar, stream); break;
+ case binary_operator::LESS_EQUAL:           apply_binary_op<ops::LessEqual>(out, lhs, rhs, is_lhs_scalar, is_rhs_scalar, stream); break;
+@@ -372,6 +373,24 @@ default:;
+   // clang-format on
+ }
+
++void operator_dispatcher(mutable_column_view& out,
++                         column_view const& lhs,
++                         column_view const& rhs,
++                         bool is_lhs_scalar,
++                         bool is_rhs_scalar,
++                         binary_operator op,
++                         cuda::stream_ref stream)
++{
++  operator_dispatcher(out,
++                      lhs,
++                      rhs,
++                      is_lhs_scalar,
++                      is_rhs_scalar,
++                      op,
++                      stream,
++                      cudf::get_current_device_resource_ref());
++}
++
+ // vector_vector
+ void binary_operation(mutable_column_view& out,
+                       column_view const& lhs,
+@@ -381,6 +400,15 @@ void binary_operation(mutable_column_view& out,
+ {
+   operator_dispatcher(out, lhs, rhs, false, false, op, stream);
+ }
++void binary_operation(mutable_column_view& out,
++                      column_view const& lhs,
++                      column_view const& rhs,
++                      binary_operator op,
++                      cuda::stream_ref stream,
++                      rmm::device_async_resource_ref mr)
++{
++  operator_dispatcher(out, lhs, rhs, false, false, op, stream, mr);
++}
+ // scalar_vector
+ void binary_operation(mutable_column_view& out,
+                       scalar const& lhs,
+@@ -391,6 +419,16 @@ void binary_operation(mutable_column_view& out,
+   auto [lhsv, aux] = scalar_to_column_view(lhs, stream);
+   operator_dispatcher(out, lhsv, rhs, true, false, op, stream);
+ }
++void binary_operation(mutable_column_view& out,
++                      scalar const& lhs,
++                      column_view const& rhs,
++                      binary_operator op,
++                      cuda::stream_ref stream,
++                      rmm::device_async_resource_ref mr)
++{
++  auto [lhsv, aux] = scalar_to_column_view(lhs, stream, mr);
++  operator_dispatcher(out, lhsv, rhs, true, false, op, stream, mr);
++}
+ // vector_scalar
+ void binary_operation(mutable_column_view& out,
+                       column_view const& lhs,
+@@ -401,6 +439,16 @@ void binary_operation(mutable_column_view& out,
+   auto [rhsv, aux] = scalar_to_column_view(rhs, stream);
+   operator_dispatcher(out, lhs, rhsv, false, true, op, stream);
+ }
++void binary_operation(mutable_column_view& out,
++                      column_view const& lhs,
++                      scalar const& rhs,
++                      binary_operator op,
++                      cuda::stream_ref stream,
++                      rmm::device_async_resource_ref mr)
++{
++  auto [rhsv, aux] = scalar_to_column_view(rhs, stream, mr);
++  operator_dispatcher(out, lhs, rhsv, false, true, op, stream, mr);
++}
+
+ namespace detail {
+ void apply_sorting_struct_binary_op(mutable_column_view& out,
+diff --git a/cpp/src/binaryop/compiled/binary_ops.hpp b/cpp/src/binaryop/compiled/binary_ops.hpp
+index d2e0d8865f..f88c0af88d 100644
+--- a/cpp/src/binaryop/compiled/binary_ops.hpp
++++ b/cpp/src/binaryop/compiled/binary_ops.hpp
+@@ -125,16 +125,34 @@ void binary_operation(mutable_column_view& out,
+                       column_view const& rhs,
+                       binary_operator op,
+                       cuda::stream_ref stream);
++void binary_operation(mutable_column_view& out,
++                      scalar const& lhs,
++                      column_view const& rhs,
++                      binary_operator op,
++                      cuda::stream_ref stream,
++                      rmm::device_async_resource_ref mr);
+ void binary_operation(mutable_column_view& out,
+                       column_view const& lhs,
+                       scalar const& rhs,
+                       binary_operator op,
+                       cuda::stream_ref stream);
++void binary_operation(mutable_column_view& out,
++                      column_view const& lhs,
++                      scalar const& rhs,
++                      binary_operator op,
++                      cuda::stream_ref stream,
++                      rmm::device_async_resource_ref mr);
+ void binary_operation(mutable_column_view& out,
+                       column_view const& lhs,
+                       column_view const& rhs,
+                       binary_operator op,
+                       cuda::stream_ref stream);
++void binary_operation(mutable_column_view& out,
++                      column_view const& lhs,
++                      column_view const& rhs,
++                      binary_operator op,
++                      cuda::stream_ref stream,
++                      rmm::device_async_resource_ref mr);
+
+ // Defined in util.cpp
+ /**
+@@ -203,6 +221,14 @@ void dispatch_equality_op(mutable_column_view& out,
+                           bool is_rhs_scalar,
+                           binary_operator op,
+                           cuda::stream_ref stream);
++void dispatch_equality_op(mutable_column_view& out,
++                          column_view const& lhs,
++                          column_view const& rhs,
++                          bool is_lhs_scalar,
++                          bool is_rhs_scalar,
++                          binary_operator op,
++                          cuda::stream_ref stream,
++                          rmm::device_async_resource_ref mr);
+ }  // namespace compiled
+ }  // namespace binops
+ }  // namespace cudf
+diff --git a/cpp/src/binaryop/compiled/equality_ops.cu b/cpp/src/binaryop/compiled/equality_ops.cu
+index 8303fb43a6..567818669b 100644
+--- a/cpp/src/binaryop/compiled/equality_ops.cu
++++ b/cpp/src/binaryop/compiled/equality_ops.cu
+@@ -14,24 +14,25 @@ void dispatch_equality_op(mutable_column_view& out,
+                           bool is_lhs_scalar,
+                           bool is_rhs_scalar,
+                           binary_operator op,
+-                          cuda::stream_ref stream)
++                          cuda::stream_ref stream,
++                          rmm::device_async_resource_ref mr)
+ {
+   CUDF_EXPECTS(op == binary_operator::EQUAL || op == binary_operator::NOT_EQUAL,
+                "Unsupported operator for these types",
+                cudf::data_type_error);
+   auto common_dtype = get_common_type(out.type(), lhs.type(), rhs.type());
+-  auto outd         = mutable_column_device_view::create(out, stream);
+-  auto lhsd         = column_device_view::create(lhs, stream);
+-  auto rhsd         = column_device_view::create(rhs, stream);
++  auto outd         = mutable_column_device_view::create(out, stream, mr);
++  auto lhsd         = column_device_view::create(lhs, stream, mr);
++  auto rhsd         = column_device_view::create(rhs, stream, mr);
+   if (common_dtype) {
+     if (op == binary_operator::EQUAL) {
+-      thrust::for_each_n(rmm::exec_policy_nosync(stream, cudf::get_current_device_resource_ref()),
++      thrust::for_each_n(rmm::exec_policy_nosync(stream, mr),
+                          cuda::counting_iterator<size_type>{0},
+                          out.size(),
+                          binary_op_device_dispatcher<ops::Equal>{
+                            *common_dtype, *outd, *lhsd, *rhsd, is_lhs_scalar, is_rhs_scalar});
+     } else if (op == binary_operator::NOT_EQUAL) {
+-      thrust::for_each_n(rmm::exec_policy_nosync(stream, cudf::get_current_device_resource_ref()),
++      thrust::for_each_n(rmm::exec_policy_nosync(stream, mr),
+                          cuda::counting_iterator<size_type>{0},
+                          out.size(),
+                          binary_op_device_dispatcher<ops::NotEqual>{
+@@ -39,13 +40,13 @@ void dispatch_equality_op(mutable_column_view& out,
+     }
+   } else {
+     if (op == binary_operator::EQUAL) {
+-      thrust::for_each_n(rmm::exec_policy_nosync(stream, cudf::get_current_device_resource_ref()),
++      thrust::for_each_n(rmm::exec_policy_nosync(stream, mr),
+                          cuda::counting_iterator<size_type>{0},
+                          out.size(),
+                          binary_op_double_device_dispatcher<ops::Equal>{
+                            *outd, *lhsd, *rhsd, is_lhs_scalar, is_rhs_scalar});
+     } else if (op == binary_operator::NOT_EQUAL) {
+-      thrust::for_each_n(rmm::exec_policy_nosync(stream, cudf::get_current_device_resource_ref()),
++      thrust::for_each_n(rmm::exec_policy_nosync(stream, mr),
+                          cuda::counting_iterator<size_type>{0},
+                          out.size(),
+                          binary_op_double_device_dispatcher<ops::NotEqual>{
+@@ -54,4 +55,22 @@ void dispatch_equality_op(mutable_column_view& out,
+   }
+ }
+
++void dispatch_equality_op(mutable_column_view& out,
++                          column_view const& lhs,
++                          column_view const& rhs,
++                          bool is_lhs_scalar,
++                          bool is_rhs_scalar,
++                          binary_operator op,
++                          cuda::stream_ref stream)
++{
++  dispatch_equality_op(out,
++                       lhs,
++                       rhs,
++                       is_lhs_scalar,
++                       is_rhs_scalar,
++                       op,
++                       stream,
++                       cudf::get_current_device_resource_ref());
++}
++
+ }  // namespace cudf::binops::compiled
+diff --git a/cpp/src/bitmask/null_mask.cu b/cpp/src/bitmask/null_mask.cu
+index 6eb9314cbf..642bb67e4f 100644
+--- a/cpp/src/bitmask/null_mask.cu
++++ b/cpp/src/bitmask/null_mask.cu
+@@ -652,7 +652,33 @@ std::pair<rmm::device_buffer, size_type> bitmask_and(table_view const& view,
+   return std::pair(std::move(null_mask), 0);
+ }
+
++rmm::device_buffer bitmask_and_async(table_view const& view,
++                                     cuda::stream_ref stream,
++                                     rmm::device_async_resource_ref mr)
++{
++  rmm::device_buffer null_mask{0, stream, mr};
++  if (view.num_rows() == 0 or view.num_columns() == 0) { return null_mask; }
++
++  std::vector<bitmask_type const*> masks;
++  std::vector<size_type> offsets;
++  for (auto&& col : view) {
++    if (col.nullable()) {
++      masks.push_back(col.null_mask());
++      offsets.push_back(col.offset());
++    }
++  }
++
++  if (masks.empty()) { return null_mask; }
++  return cudf::detail::bitmask_binop_async(
++    [] __device__(bitmask_type left, bitmask_type right) { return left & right; },
++    masks,
++    offsets,
++    view.num_rows(),
++    stream,
++    mr);
++}
++
+ // Identity of bitwise AND, used to seed each segment's reduction
+ constexpr bitmask_type all_set_mask = ~bitmask_type{0};
+
+ // Returns the bitwise AND of the null masks of all columns in the same segment of the input masks

@@ -1,0 +1,1 @@
+SELECT r.rid, s.sid FROM regions r JOIN sites s ON ST_Intersects(ST_GeomFromWKB(r.geom), ST_GeomFromWKB(s.geom)) AND ST_X(ST_GeomFromWKB(s.mark)) < r.rid AND (r.rid = 0 OR s.sid <> 2) WHERE r.rid <> 11

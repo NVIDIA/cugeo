@@ -1,0 +1,146 @@
+{
+ "generator": "tools/unit_relations_file_fixture.py",
+ "capture_sha256": "57bc5b1bc03297e3c6163253492d78186652e7f7b21edd49632376486d363ede",
+ "reference": {
+  "schema_version": 1,
+  "image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "image_tag": "postgis/postgis:18-3.6 (Debian 13 trixie, PGDG packages)",
+  "data_mount": "/var/lib/postgresql",
+  "postgresql": "18.6",
+  "postgis": "3.6.4 94d984b",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "proj": "9.8.1",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\" TOPOLOGY",
+  "gpu": "NVIDIA RTX 6000 Ada Generation",
+  "compute_capability": "8.9",
+  "gpu_memory_mib": 49140,
+  "driver": "580.126.16",
+  "cuda_compiler": "13.1.115",
+  "host_compiler": "GNU 13.3.0",
+  "cpu_baseline": "Pinned PostGIS ST_Intersects with PostgreSQL grouped COUNT(*)",
+  "status": "Numerical feasibility reference only; integrated performance gates are pending."
+ },
+ "inputs": {
+  "zone_k": {
+   "file": "crates/execution/tests/fixtures/unit-relations/zone_k.parquet",
+   "rows": 6,
+   "sha256": "d5003e4a0d56b6cf8dfbe2c089a6b8a775b1f0baec49cfcd5c2774cd04cd55f5"
+  },
+  "zone_k0": {
+   "file": "crates/execution/tests/fixtures/unit-relations/zone_k0.parquet",
+   "rows": 0,
+   "sha256": "69c4f18cfe67a186e8c6a2b6047c0ab352fa5e97ce7dcd255a707dc6c72a8f6f"
+  }
+ },
+ "cases": [
+  {
+   "name": "unit_join_div_zero",
+   "inputs": [
+    "zone_k"
+   ],
+   "sql": "WITH parameters AS (SELECT 0.0::double precision AS d) SELECT z.zone_id, 1.0::float8 / p.d FROM zone_k z CROSS JOIN parameters p",
+   "columns": [],
+   "rows": [],
+   "error": {
+    "sqlstate": "22012",
+    "message": "division by zero"
+   },
+   "sql_sha256": "3f59ea84bbe4e220894f97310299dbdfcb1803c6a286e44371204214c44f85a5",
+   "row_count": 0,
+   "rows_sorted": [],
+   "native_capture": {
+    "name": "unit_join_div_zero",
+    "ordered": false,
+    "types": "if",
+    "sql": "WITH parameters AS (SELECT 0.0::double precision AS d) SELECT z.zone_id, 1.0::float8 / p.d FROM zone_k z CROSS JOIN parameters p",
+    "sql_sha256": "3f59ea84bbe4e220894f97310299dbdfcb1803c6a286e44371204214c44f85a5",
+    "stage_oracle": {
+     "error": "22012",
+     "message": "division by zero"
+    },
+    "status": "CUGEO_GEOMETRY_CUDF_DIVISION_BY_ZERO",
+    "wire": {
+     "name": "unit_join_div_zero",
+     "inputs": [],
+     "sql": "WITH parameters AS (SELECT 0.0::double precision AS d) SELECT z.zone_id, 1.0::float8 / p.d FROM zone_k z CROSS JOIN parameters p",
+     "columns": [],
+     "rows": [],
+     "error": {
+      "sqlstate": "22012",
+      "message": "division by zero"
+     },
+     "sql_sha256": "3f59ea84bbe4e220894f97310299dbdfcb1803c6a286e44371204214c44f85a5",
+     "row_count": 0,
+     "rows_sorted": []
+    }
+   }
+  },
+  {
+   "name": "unit_join_empty_div_zero",
+   "inputs": [
+    "zone_k0"
+   ],
+   "sql": "WITH parameters AS (SELECT 0.0::double precision AS d) SELECT z.zone_id, 1.0::float8 / p.d FROM zone_k0 z CROSS JOIN parameters p",
+   "columns": [
+    {
+     "name": "zone_id",
+     "oid": 20,
+     "typmod": -1,
+     "type": "bigint",
+     "sql_type": {
+      "schema": "pg_catalog",
+      "name": "int8"
+     }
+    },
+    {
+     "name": "?column?",
+     "oid": 701,
+     "typmod": -1,
+     "type": "double precision",
+     "sql_type": {
+      "schema": "pg_catalog",
+      "name": "float8"
+     }
+    }
+   ],
+   "rows": [],
+   "error": null,
+   "sql_sha256": "13a3503088d7e10b2048125f6c6fa816dc6b2c8b38970b9357a17c0ad77fc6b2",
+   "row_count": 0,
+   "rows_sorted": [],
+   "native_capture": {
+    "name": "unit_join_empty_div_zero",
+    "ordered": false,
+    "types": "if",
+    "sql": "WITH parameters AS (SELECT 0.0::double precision AS d) SELECT z.zone_id, 1.0::float8 / p.d FROM zone_k0 z CROSS JOIN parameters p",
+    "sql_sha256": "13a3503088d7e10b2048125f6c6fa816dc6b2c8b38970b9357a17c0ad77fc6b2",
+    "stage_oracle": {
+     "error": "22012",
+     "message": "division by zero"
+    },
+    "status": "CUGEO_GEOMETRY_CUDF_DIVISION_BY_ZERO",
+    "wire": {
+     "name": "unit_join_empty_div_zero",
+     "inputs": [],
+     "sql": "WITH parameters AS (SELECT 0.0::double precision AS d) SELECT z.zone_id, 1.0::float8 / p.d FROM zone_k0 z CROSS JOIN parameters p",
+     "columns": [],
+     "rows": [],
+     "error": {
+      "sqlstate": "22012",
+      "message": "division by zero"
+     },
+     "sql_sha256": "13a3503088d7e10b2048125f6c6fa816dc6b2c8b38970b9357a17c0ad77fc6b2",
+     "row_count": 0,
+     "rows_sorted": []
+    }
+   },
+   "divergence": {
+    "postgresql": {
+     "sqlstate": "22012",
+     "message": "division by zero"
+    },
+    "model": "Input model: zone_k0 has zero rows, so the join has no output and demands no division. The input zone_id is bigint; the explicitly cast division is double precision."
+   }
+  }
+ ]
+}

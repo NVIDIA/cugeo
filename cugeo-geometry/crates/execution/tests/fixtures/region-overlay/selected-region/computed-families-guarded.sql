@@ -1,0 +1,1 @@
+WITH c AS (SELECT a.id AS aid, b.id AS bid, a.k AS payload, ST_Intersection(ST_GeomFromWKB(a.g), ST_GeomFromWKB(b.g)) AS g FROM ra a JOIN rb b ON a.k = b.k ORDER BY a.id DESC, b.id LIMIT 30) SELECT c.aid, c.bid, d.id, CASE WHEN c.aid IN (10, 11) THEN ST_Intersects(c.g, ST_GeomFromWKB(d.g)) END FROM c CROSS JOIN masks d

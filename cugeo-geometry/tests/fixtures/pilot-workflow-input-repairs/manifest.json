@@ -1,0 +1,69 @@
+{
+ "cases": [
+  "10000/exclusion_zones/0",
+  "10000/exclusion_zones/499",
+  "10000/exclusion_zones/5",
+  "10000/exclusion_zones/60",
+  "10000/zones/0",
+  "10000/zones/5",
+  "10000/zones/99",
+  "100000/exclusion_zones/0",
+  "100000/exclusion_zones/4999",
+  "100000/exclusion_zones/5",
+  "100000/exclusion_zones/60",
+  "100000/zones/0",
+  "100000/zones/5",
+  "100000/zones/999",
+  "1000000/exclusion_zones/0",
+  "1000000/exclusion_zones/49999",
+  "1000000/exclusion_zones/5",
+  "1000000/exclusion_zones/60",
+  "1000000/zones/0",
+  "1000000/zones/5",
+  "1000000/zones/9999",
+  "tiny/buildings/4",
+  "tiny/buildings/5",
+  "tiny/parcels/4",
+  "tiny/parcels/5"
+ ],
+ "donor": {
+  "path": "benchmarks/shootout",
+  "revision": "df04ce715479c9480714db70a4c06245020653f2"
+ },
+ "generator": "not in the repository: scratch/pilot_workflow_input_repairs_capture.py; an untracked scratch script, never committed",
+ "input_sha256": {
+  "tests/fixtures/pilot-workflow-inputs/admin_boundary.parquet": "352deaf57f937925fb55a391ab41e01349e61a85770c6bbec2b9b158a3e659c8",
+  "tests/fixtures/pilot-workflow-inputs/buildings.parquet": "7834c4b3d4d647b49162668ddab769c36487bbe0c0b5c96f30f6b12f8c10ef14",
+  "tests/fixtures/pilot-workflow-inputs/buildings_all_served.parquet": "28f2b5a69523d0c1bc52300478506abd37544d9e0e084969796728fe62d8e4e4",
+  "tests/fixtures/pilot-workflow-inputs/buildings_empty.parquet": "f2eaf9c006870cffea46b2583f9112d7d2893655e618eefedaadc425c2c24da4",
+  "tests/fixtures/pilot-workflow-inputs/exclusion_zones.parquet": "e34dcc52849852a66fbc7828a7bab78e86a54b08c79b1828a43f0779462ed7fa",
+  "tests/fixtures/pilot-workflow-inputs/network.parquet": "94bf8d53fd7e8c75af25321fe85545fd738ce54f4f076bac67168f1511c5a4eb",
+  "tests/fixtures/pilot-workflow-inputs/parcels.parquet": "5f49b565000fef4f2842ff6e865d91b70be3b30be9ff7b4080f8a6670a1520e4",
+  "tests/fixtures/pilot-workflow-inputs/transit.parquet": "108f068186f6286296dcc4e81f77f0c1e52beee15ca3f80dabb2e78a6d574311",
+  "tests/fixtures/pilot-workflow-inputs/zones.parquet": "3c1061a10f97c3936f9532ba38ae820aa56535d8c5be461a466a02f1defb8be6"
+ },
+ "parameters": {
+  "buffer_segments_per_quadrant": 8,
+  "gap_centroid_radius": 35.0,
+  "gap_transit_radius": 125.0,
+  "network_radius": 25.0,
+  "site_transit_radius": 200.0,
+  "study_area_inset_fraction": 0.2
+ },
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\" TOPOLOGY",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "repairs_capture": "Outside the tree, on the dev machine, in a private scratch database of the reference: the raw WKB of source_rows for zones, exclusion_zones, admin_boundary and, at 10000 and 100000, parcels, loaded with SRID 0 at each scale in pilot_workflow_input_scale.SCALES. repairs.parquet holds, for every zone and exclusion-zone row whose ST_AsBinary(ST_MakeValid(ST_GeomFromWKB(raw, 0))) differs from raw, that WKB as `repaired` with the sha256 of `raw`. Every such raw row fails ST_IsValid, every repaired row passes it, and every other loaded row passes it. anchors.parquet is the earlier capture of the 25 anchor cases; the 3 invalid ones equal the new repairs byte for byte.",
+ "sha256": {
+  "anchors.parquet": "ba354322e577d074f4c85d13b645c9f91dc9c0bbaf212c58e86eece7aeadec42",
+  "repairs.parquet": "6a4316ffca0b63366b262309ea3da92a03e2df99ecb10dffe120b775f778c89b"
+ }
+}

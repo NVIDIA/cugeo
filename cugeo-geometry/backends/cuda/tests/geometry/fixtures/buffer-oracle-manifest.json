@@ -1,0 +1,47 @@
+{
+ "capture_sha256": "6624c08ddcd90cf3aa56f4852367da1fc3f9727be654441b406d38630405bd1d",
+ "fixtures": {
+  "buffer-max-quad-oracle.tsv": {
+   "cases_sha256": "ae3e4a1620a6773369e25309b26a5ebca72dbbe482c5de9aa0c633884bf75706"
+  },
+  "buffer-nonfinite-oracle.tsv": {
+   "cases_sha256": "ba077bb35a8efb21990ca13d085616470052ff695c1ee093d7262918c345d9e0"
+  },
+  "buffer-oracle.tsv": {
+   "cases_sha256": "66fa52b36de6c4243a3197c6dede51319e26d2be544218fb71fff90424c45a91"
+  },
+  "buffer-ringless-oracle.tsv": {
+   "cases_sha256": "833b0fd30d5cca2dd8530076fa262cecca594e89bfde2d2fd913fdf43e551a2b"
+  },
+  "buffer-snap-oracle.tsv": {
+   "cases_sha256": "852924969eb933c852fe1f9fe5ab05b97803ff0bc726b2ce7fc356a10c188e1e"
+  },
+  "region-overlay-oracle.tsv": {
+   "cases_sha256": "805b0dc1b2c72a47167f54596e37bb57e368e79b5c21ec5db8de4c90b835c010"
+  },
+  "region-union-oracle.tsv": {
+   "cases_sha256": "77ff5b8473eb6c8772c2bf6fd081ce4b6d8ae49f8acf5c33fbbd29803abd537b"
+  }
+ },
+ "generator": "tools/geometry_buffer_oracle.py",
+ "reference": {
+  "build": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\" TOPOLOGY",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "buffer-max-quad-oracle.tsv": "cd4fbba15adb7c6ec2c6613f70aeb09b2803356b7e12e87a85628632dc5a051b",
+  "buffer-nonfinite-oracle.tsv": "088f24cd42ba3cb46ffb8e837d2ac591d0fa469237caab5baa28e80020b6760b",
+  "buffer-oracle.tsv": "f79a953c14491b92874124550406c6b9d23f3bafa26cdf5321497b6d12b10afd",
+  "buffer-ringless-oracle.tsv": "f8970ce8f4afd0e274131007f8683b34228aa51aae75793aa230969150ed9eb7",
+  "buffer-snap-oracle.tsv": "bc8705903794406a13a94642a50132ebd1633e6741b30b027c1a65dbbf5248c5",
+  "region-overlay-oracle.tsv": "a8aa2738b620acbabaad9748d8c83f51aefaeed8a129cf2b7a78170350c4b330",
+  "region-union-oracle.tsv": "1005d6cfe3be1ef230aff0b2d66304e52902b813018b43e9312b0cbd43e8858f"
+ }
+}

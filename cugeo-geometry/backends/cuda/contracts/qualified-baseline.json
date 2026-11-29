@@ -1,0 +1,17 @@
+{
+  "implementation": "spatial-cuda:point-zone-counts",
+  "implementation_version": 1,
+  "abi_version": 1,
+  "profile": "postgis:3.5.2:geometry:xy",
+  "profile_version": 1,
+  "kernel_source_sha256": "cacdfb12a3faf825690c63ca0a801d50dde5df96dead6d03b19eb54cd9447004",
+  "cuda_architectures": "89",
+  "floating_point_flags": "--fmad=false;--ftz=false;--prec-div=true;--prec-sqrt=true",
+  "sources": {
+    "src/spatial_execution/query.cu": "f1b0fed3ce97bcbfd097c9ee6d01d39f83cee609ddb99f2f323e9fd856edd37e",
+    "include/spatial_execution/query.h": "81ace45ac9e1869d4fd325c98e41dd9eb5565edbfab1ad85d979cf859c6f0046",
+    "include/spatial_execution/runtime.h": "79ea57485b7b786559512693281c64108d83fa720d1efcafaf6e81b3c69d905e",
+    "include/spatial_execution/paired.h": "6037b3fb9729a0b97e9930070802fc270aff47b4ad01a35db46d6ed7219ad33c",
+    "include/spatial_execution/device_arena.hpp": "233687d3afe1c7ddadc1bea962fac3c54124f6383fda6cfc34ba5e78a937e97c"
+  }
+}

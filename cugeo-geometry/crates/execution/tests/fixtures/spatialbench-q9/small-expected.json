@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "purpose": "Scalar CASE and deterministic bounded TopK acceptance; geometry stages are deliberately out of scope.",
+  "limit": 5,
+  "rows": [
+    {
+      "case": "union_zero",
+      "building_1": 4,
+      "building_2": 9,
+      "area1": { "text": "1.0", "ieee754_bits": "3ff0000000000000" },
+      "area2": { "text": "1.0", "ieee754_bits": "3ff0000000000000" },
+      "overlap_area": { "text": "2.0", "ieee754_bits": "4000000000000000" },
+      "iou": { "text": "1.0", "ieee754_bits": "3ff0000000000000" }
+    },
+    {
+      "case": "else_tie_first",
+      "building_1": 1,
+      "building_2": 4,
+      "area1": { "text": "1.0", "ieee754_bits": "3ff0000000000000" },
+      "area2": { "text": "2.0", "ieee754_bits": "4000000000000000" },
+      "overlap_area": { "text": "1.0", "ieee754_bits": "3ff0000000000000" },
+      "iou": { "text": "0.5", "ieee754_bits": "3fe0000000000000" }
+    },
+    {
+      "case": "else_tie_second",
+      "building_1": 1,
+      "building_2": 8,
+      "area1": { "text": "1.0", "ieee754_bits": "3ff0000000000000" },
+      "area2": { "text": "2.0", "ieee754_bits": "4000000000000000" },
+      "overlap_area": { "text": "1.0", "ieee754_bits": "3ff0000000000000" },
+      "iou": { "text": "0.5", "ieee754_bits": "3fe0000000000000" }
+    },
+    {
+      "case": "else",
+      "building_1": 2,
+      "building_2": 7,
+      "area1": { "text": "2.0", "ieee754_bits": "4000000000000000" },
+      "area2": { "text": "3.0", "ieee754_bits": "4008000000000000" },
+      "overlap_area": { "text": "1.0", "ieee754_bits": "3ff0000000000000" },
+      "iou": { "text": "0.25", "ieee754_bits": "3fd0000000000000" }
+    },
+    {
+      "case": "overlap_negative_zero",
+      "building_1": 3,
+      "building_2": 6,
+      "area1": { "text": "0.0", "ieee754_bits": "0000000000000000" },
+      "area2": { "text": "0.0", "ieee754_bits": "0000000000000000" },
+      "overlap_area": { "text": "-0.0", "ieee754_bits": "8000000000000000" },
+      "iou": { "text": "0.0", "ieee754_bits": "0000000000000000" }
+    }
+  ],
+  "discarded_after_limit": {
+    "case": "overlap_zero_after_limit",
+    "building_1": 7,
+    "building_2": 10,
+    "area1": { "text": "4.0", "ieee754_bits": "4010000000000000" },
+    "area2": { "text": "4.0", "ieee754_bits": "4010000000000000" },
+    "overlap_area": { "text": "0.0", "ieee754_bits": "0000000000000000" },
+    "iou": { "text": "0.0", "ieee754_bits": "0000000000000000" }
+  }
+}

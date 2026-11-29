@@ -1,0 +1,1 @@
+WITH s AS (SELECT a.id AS aid, b.id AS bid, a.k AS ap, c.k AS bp, ST_GeomFromWKB(a.g) AS ag, ST_Buffer(ST_GeomFromWKB(b.g), 0) AS bg FROM ra a JOIN rb b ON a.k = b.k OR (a.id = 17 AND b.id IN (1, 101)) OR (a.id = 1 AND b.id = 19) JOIN centers c ON c.id >= 203) SELECT aid, bid, ap, bp, ST_Contains(bg, ag) AS answer FROM s

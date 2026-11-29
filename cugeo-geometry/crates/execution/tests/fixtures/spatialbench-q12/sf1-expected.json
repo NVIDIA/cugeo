@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "source_repository": "apache/sedona-spatialbench",
+  "source_revision": "02572d236839e91a02625ea7c0b0e607452c3556",
+  "sql_source": "spatialbench-queries/print_queries.py::SpatialBenchBenchmark.q12",
+  "sql_source_sha256": "cef659dd50fef5bab479fe27e6e5af757fc991df6067727cd51b298a73d5e7ab",
+  "sql_sha256": "0814efb6495b494547e365ddb375a537d2cc8a8713798fd1ba3a722bbb917ab7",
+  "source_csv": "benchmark/answers/sf1/q12.csv",
+  "source_csv_sha256": "9ce2f06431a4d08120b0df76b714b8fedb378cb0a191d335067fe9f788992eb4",
+  "source_parquet": "benchmark/answers/sf1/q12.parquet",
+  "source_parquet_sha256": "1c277a9e8f93360aa5163635d0b96975cf33ab895a9400b0be10da726c8ac993",
+  "canonical_tsv_sha256": "922f6e9788216f05bf6a7ab704ad46e4115ac6b4f86b6868f0d76365e526ce81",
+  "rows_artifact": "sf1-expected.tsv",
+  "oracle_engine": "SedonaDB 0.4.0 canonical dialect (sedona-spatialbench benchmark/answers/sf1 at source_revision); not DuckDB cross-checked upstream (no KNN operator; brute-force LATERAL KNN at SF1 is ~1.8 h on 8 threads)",
+  "independent_cross_check": "tools/spatialbench_q12_sf1_crosscheck.py, DuckDB 1.5.5 spatial, 2026-09-25: a per-trip upper bound (mean of the 5 nearest one-vertex-per-building distances, numpy/scipy) excludes all but 100 of 6,000,000 trips with margin 0.00305 below the 100th average; exact DuckDB LATERAL ORDER BY ST_Distance LIMIT 5 over those candidates reproduces the oracle keys in order, all averages within rel 1e-6 / abs 1e-9 (max abs diff 1.42e-14, 95/100 bit-identical)",
+  "canonical_tsv_format": "UTF-8, LF, header included; decoded CSV fields joined by tabs in source order",
+  "row_count": 100,
+  "columns": [
+    { "name": "t_tripkey", "type": "int64", "nullable": true, "null_count": 0 },
+    { "name": "avg_distance_to_5_nearest", "type": "float64", "nullable": true, "null_count": 0 }
+  ],
+  "first_row": [1397637, 82.40977530183955],
+  "last_row": [358232, 80.07524631809912],
+  "comparison": {
+    "csv_parquet": "All 100 CSV cells equal the typed Parquet cells after int64/float64 CSV decoding.",
+    "float64": "Require exact trip keys and row order; compare the finite average-distance values with abs_tol=1e-12 and rel_tol=1e-12. The canonical TSV digest pins the source serialization, not cross-engine floating-point bit identity.",
+    "knn_bag": "Each non-null pickup contributes exactly five building rows. Duplicate building rows remain distinct neighbors. ST_KNN(..., 5, FALSE) and ST_Distance use planar source-coordinate units.",
+    "neighbor_ties": "The canonical SQL exposes no building key and specifies no ordering among equal-distance neighbors. Any choice at a fifth-neighbor distance tie has the same observable average; an implementation may use stable building row identity only as an internal deterministic tie-break.",
+    "result_ties": "Rank averages DESC and break exact average ties by t_tripkey ASC. The SF1 top 100 contains no exact adjacent average ties; the smallest adjacent float64 gap is 9.056437059484779e-05."
+  }
+}

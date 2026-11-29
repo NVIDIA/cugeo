@@ -1,0 +1,1 @@
+SELECT x, y, w FROM (SELECT o_id AS x, q_id AS y, v AS w FROM (SELECT o_id, q_id, 1.0::double precision / (o_id::double precision - 2.0::double precision) AS v FROM outer_rows) a) b WHERE x <> 2 AND w > 0 ORDER BY x

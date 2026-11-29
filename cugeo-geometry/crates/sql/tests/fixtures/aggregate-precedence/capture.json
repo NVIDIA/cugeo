@@ -1,0 +1,4804 @@
+{
+  "observations": [
+    {
+      "id": "A1",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT i4, max(nope) FROM numbers",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "16",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "A1",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT i4, max(nope) FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "16",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "A2",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0 ORDER BY max(nope)",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "74",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "A2",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0 ORDER BY max(nope) LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "74",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B1",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT max(nope), i4 FROM numbers",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "12",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B1",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT max(nope), i4 FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "12",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B2",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT i4, nope FROM numbers GROUP BY i8",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "12",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B2",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT i4, nope FROM numbers GROUP BY i8 LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "12",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B3",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT nope, i4 FROM numbers GROUP BY i8",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "8",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B3",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT nope, i4 FROM numbers GROUP BY i8 LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "8",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B4",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT i4 + nope FROM numbers GROUP BY i8",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "13",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B4",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT i4 + nope FROM numbers GROUP BY i8 LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "13",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B5",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT nope + i4 FROM numbers GROUP BY i8",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "8",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B5",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT nope + i4 FROM numbers GROUP BY i8 LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "8",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B6",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT i4, count(*) FROM numbers WHERE nope > 0",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "40",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B6",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT i4, count(*) FROM numbers WHERE nope > 0 LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "40",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B7",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT i4, count(*) FROM numbers GROUP BY nope",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "43",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B7",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT i4, count(*) FROM numbers GROUP BY nope LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "43",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B8",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT i4, count(*) FROM numbers ORDER BY nope",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "43",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B8",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT i4, count(*) FROM numbers ORDER BY nope LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "43",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B9",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT i4, count(*) FROM numbers GROUP BY i8 ORDER BY nope",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "55",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B9",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT i4, count(*) FROM numbers GROUP BY i8 ORDER BY nope LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "55",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B10",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT i4, max(x.i4) FROM numbers",
+      "values": null,
+      "sqlstate": "42P01",
+      "position": "16",
+      "routine": "errorMissingRTE"
+    },
+    {
+      "id": "B10",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT i4, max(x.i4) FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42P01",
+      "position": "16",
+      "routine": "errorMissingRTE"
+    },
+    {
+      "id": "B11",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT i4, max(numbers.nope) FROM numbers",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "16",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B11",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT i4, max(numbers.nope) FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "16",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B12",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT nope, max(alsonope) FROM numbers",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "8",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B12",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT nope, max(alsonope) FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "8",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B13",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT max(alsonope), nope FROM numbers",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "12",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B13",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT max(alsonope), nope FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "12",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "C1",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT i4, max(name) + 1 FROM numbers",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "22",
+      "routine": "op_error"
+    },
+    {
+      "id": "C1",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT i4, max(name) + 1 FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "22",
+      "routine": "op_error"
+    },
+    {
+      "id": "C2",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT max(name) + 1, i4 FROM numbers",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "18",
+      "routine": "op_error"
+    },
+    {
+      "id": "C2",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT max(name) + 1, i4 FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "18",
+      "routine": "op_error"
+    },
+    {
+      "id": "C3",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT i4, sum(name) FROM numbers",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "12",
+      "routine": "ParseFuncOrColumn"
+    },
+    {
+      "id": "C3",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT i4, sum(name) FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "12",
+      "routine": "ParseFuncOrColumn"
+    },
+    {
+      "id": "C4",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT i4 + name FROM numbers GROUP BY i8",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "11",
+      "routine": "op_error"
+    },
+    {
+      "id": "C4",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT i4 + name FROM numbers GROUP BY i8 LIMIT 2",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "11",
+      "routine": "op_error"
+    },
+    {
+      "id": "C5",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT name + i4 FROM numbers GROUP BY i8",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "13",
+      "routine": "op_error"
+    },
+    {
+      "id": "C5",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT name + i4 FROM numbers GROUP BY i8 LIMIT 2",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "13",
+      "routine": "op_error"
+    },
+    {
+      "id": "C6",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT i4, count(*) FROM numbers WHERE name > 0",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "45",
+      "routine": "op_error"
+    },
+    {
+      "id": "C6",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT i4, count(*) FROM numbers WHERE name > 0 LIMIT 2",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "45",
+      "routine": "op_error"
+    },
+    {
+      "id": "C7",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT i4, count(*) FROM numbers WHERE i8",
+      "values": null,
+      "sqlstate": "42804",
+      "position": "40",
+      "routine": "coerce_to_boolean"
+    },
+    {
+      "id": "C7",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT i4, count(*) FROM numbers WHERE i8 LIMIT 2",
+      "values": null,
+      "sqlstate": "42804",
+      "position": "40",
+      "routine": "coerce_to_boolean"
+    },
+    {
+      "id": "C8",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT i4, max(i4) FILTER (WHERE name) FROM numbers",
+      "values": null,
+      "sqlstate": "42804",
+      "position": "34",
+      "routine": "coerce_to_boolean"
+    },
+    {
+      "id": "C8",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT i4, max(i4) FILTER (WHERE name) FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42804",
+      "position": "34",
+      "routine": "coerce_to_boolean"
+    },
+    {
+      "id": "C9",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT i4, max(CASE WHEN f8 > 0 THEN name ELSE i8 END) FROM numbers",
+      "values": null,
+      "sqlstate": "42804",
+      "position": "38",
+      "routine": "select_common_type"
+    },
+    {
+      "id": "C9",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT i4, max(CASE WHEN f8 > 0 THEN name ELSE i8 END) FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42804",
+      "position": "38",
+      "routine": "select_common_type"
+    },
+    {
+      "id": "C10",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT max(name) + 1, nope FROM numbers",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "18",
+      "routine": "op_error"
+    },
+    {
+      "id": "C10",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT max(name) + 1, nope FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "18",
+      "routine": "op_error"
+    },
+    {
+      "id": "C11",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT nope, max(name) + 1 FROM numbers",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "8",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "C11",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT nope, max(name) + 1 FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "8",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "D1",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "54",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "D1",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0 LIMIT 2",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "54",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "D2",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0 AND max(nope) > 0",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "69",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "D2",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0 AND max(nope) > 0 LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "69",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "D3",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING max(nope) > 0 AND i4 > 0",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "58",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "D3",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING max(nope) > 0 AND i4 > 0 LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "58",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "D4",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > nope",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "59",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "D4",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > nope LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "59",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "D5",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING nope > i4",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "54",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "D5",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING nope > i4 LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "54",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "D6",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0 AND max(name) + 1 > 0",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "75",
+      "routine": "op_error"
+    },
+    {
+      "id": "D6",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0 AND max(name) + 1 > 0 LIMIT 2",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "75",
+      "routine": "op_error"
+    },
+    {
+      "id": "D7",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING max(name) + 1 > 0 AND i4 > 0",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "64",
+      "routine": "op_error"
+    },
+    {
+      "id": "D7",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING max(name) + 1 > 0 AND i4 > 0 LIMIT 2",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "64",
+      "routine": "op_error"
+    },
+    {
+      "id": "D8",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4",
+      "values": null,
+      "sqlstate": "42804",
+      "position": "54",
+      "routine": "coerce_to_boolean"
+    },
+    {
+      "id": "D8",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 LIMIT 2",
+      "values": null,
+      "sqlstate": "42804",
+      "position": "54",
+      "routine": "coerce_to_boolean"
+    },
+    {
+      "id": "D9",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING max(i8)",
+      "values": null,
+      "sqlstate": "42804",
+      "position": "54",
+      "routine": "coerce_to_boolean"
+    },
+    {
+      "id": "D9",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING max(i8) LIMIT 2",
+      "values": null,
+      "sqlstate": "42804",
+      "position": "54",
+      "routine": "coerce_to_boolean"
+    },
+    {
+      "id": "D10",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING max(count(*)) > 0",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "58",
+      "routine": "check_agg_arguments"
+    },
+    {
+      "id": "D10",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING max(count(*)) > 0 LIMIT 2",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "58",
+      "routine": "check_agg_arguments"
+    },
+    {
+      "id": "D11",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0 AND max(count(*)) > 0",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "69",
+      "routine": "check_agg_arguments"
+    },
+    {
+      "id": "D11",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0 AND max(count(*)) > 0 LIMIT 2",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "69",
+      "routine": "check_agg_arguments"
+    },
+    {
+      "id": "D12",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT i4, count(*) FROM numbers GROUP BY i8 HAVING max(nope) > 0",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "57",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "D12",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT i4, count(*) FROM numbers GROUP BY i8 HAVING max(nope) > 0 LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "57",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "D13",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT nope, count(*) FROM numbers GROUP BY i8 HAVING max(alsonope) > 0",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "8",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "D13",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT nope, count(*) FROM numbers GROUP BY i8 HAVING max(alsonope) > 0 LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "8",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "D14",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING nope > 0 ORDER BY alsonope",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "54",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "D14",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING nope > 0 ORDER BY alsonope LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "54",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "D15",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT count(*) FROM numbers GROUP BY nope ORDER BY alsonope",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "53",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "D15",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT count(*) FROM numbers GROUP BY nope ORDER BY alsonope LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "53",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "D16",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers WHERE nope GROUP BY i8 HAVING alsonope",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "41",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "D16",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers WHERE nope GROUP BY i8 HAVING alsonope LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "41",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "D17",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0 ORDER BY max(name) + 1",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "80",
+      "routine": "op_error"
+    },
+    {
+      "id": "D17",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0 ORDER BY max(name) + 1 LIMIT 2",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "80",
+      "routine": "op_error"
+    },
+    {
+      "id": "D18",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT i4, count(*) FROM numbers GROUP BY i8 HAVING max(name) + 1 > 0",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "63",
+      "routine": "op_error"
+    },
+    {
+      "id": "D18",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT i4, count(*) FROM numbers GROUP BY i8 HAVING max(name) + 1 > 0 LIMIT 2",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "63",
+      "routine": "op_error"
+    },
+    {
+      "id": "D19",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0 ORDER BY i4",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "70",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "D19",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0 ORDER BY i4 LIMIT 2",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "70",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "D20",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0 ORDER BY max(count(*))",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "74",
+      "routine": "check_agg_arguments"
+    },
+    {
+      "id": "D20",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0 ORDER BY max(count(*)) LIMIT 2",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "74",
+      "routine": "check_agg_arguments"
+    },
+    {
+      "id": "E1",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT i4, max(count(*)) FROM numbers",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "16",
+      "routine": "check_agg_arguments"
+    },
+    {
+      "id": "E1",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT i4, max(count(*)) FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "16",
+      "routine": "check_agg_arguments"
+    },
+    {
+      "id": "E2",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT max(count(*)), nope FROM numbers",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "12",
+      "routine": "check_agg_arguments"
+    },
+    {
+      "id": "E2",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT max(count(*)), nope FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "12",
+      "routine": "check_agg_arguments"
+    },
+    {
+      "id": "E3",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT nope, max(count(*)) FROM numbers",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "8",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "E3",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT nope, max(count(*)) FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "8",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "E4",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT i4, max(count(nope)) FROM numbers",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "22",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "E4",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT i4, max(count(nope)) FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "22",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "E5",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT i4, count(*) FROM numbers WHERE max(i8) > 0",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "40",
+      "routine": "check_agglevels_and_constraints"
+    },
+    {
+      "id": "E5",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT i4, count(*) FROM numbers WHERE max(i8) > 0 LIMIT 2",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "40",
+      "routine": "check_agglevels_and_constraints"
+    },
+    {
+      "id": "E6",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT i4, count(*) FROM numbers GROUP BY count(*)",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "43",
+      "routine": "check_agglevels_and_constraints"
+    },
+    {
+      "id": "E6",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT i4, count(*) FROM numbers GROUP BY count(*) LIMIT 2",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "43",
+      "routine": "check_agglevels_and_constraints"
+    },
+    {
+      "id": "E7",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT max(count(*)), max(name) + 1 FROM numbers",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "12",
+      "routine": "check_agg_arguments"
+    },
+    {
+      "id": "E7",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT max(count(*)), max(name) + 1 FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "12",
+      "routine": "check_agg_arguments"
+    },
+    {
+      "id": "E8",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT max(name) + 1, max(count(*)) FROM numbers",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "18",
+      "routine": "op_error"
+    },
+    {
+      "id": "E8",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT max(name) + 1, max(count(*)) FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "18",
+      "routine": "op_error"
+    },
+    {
+      "id": "F1",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT i4, count(*) FROM numbers",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "8",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "F1",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT i4, count(*) FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "8",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "F2",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers ORDER BY i4",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "44",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "F2",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers ORDER BY i4 LIMIT 2",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "44",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "F3",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT i8, count(*) AS n FROM numbers GROUP BY i8 ORDER BY i8 NULLS FIRST",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "F3",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT i8, count(*) AS n FROM numbers GROUP BY i8 ORDER BY i8 NULLS FIRST LIMIT 2",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "F4",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT i8, count(*) AS n FROM numbers GROUP BY i8 HAVING max(i4) > 0 ORDER BY i8 NULLS FIRST",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "F4",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT i8, count(*) AS n FROM numbers GROUP BY i8 HAVING max(i4) > 0 ORDER BY i8 NULLS FIRST LIMIT 2",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "F5",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT i8 AS k, max(i4) AS m FROM numbers GROUP BY k ORDER BY k NULLS FIRST",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "F5",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT i8 AS k, max(i4) AS m FROM numbers GROUP BY k ORDER BY k NULLS FIRST LIMIT 2",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "F6",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers ORDER BY max(i8)",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "F6",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers ORDER BY max(i8) LIMIT 2",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "F7",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING count(*) > 0 ORDER BY max(i4) NULLS FIRST, n",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "F7",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING count(*) > 0 ORDER BY max(i4) NULLS FIRST, n LIMIT 2",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "F8",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers ORDER BY n, 1 DESC",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "F8",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers ORDER BY n, 1 DESC LIMIT 2",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "F9",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT i8 + 1 AS k, count(*) AS n FROM numbers GROUP BY i8 + 1 ORDER BY k NULLS FIRST",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "F9",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT i8 + 1 AS k, count(*) AS n FROM numbers GROUP BY i8 + 1 ORDER BY k NULLS FIRST LIMIT 2",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "F10",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT i8, max(name) AS m FROM numbers GROUP BY i8 ORDER BY i8 NULLS FIRST",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "F10",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT i8, max(name) AS m FROM numbers GROUP BY i8 ORDER BY i8 NULLS FIRST LIMIT 2",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "F11",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n, max(i4) AS m FROM numbers",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "F11",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n, max(i4) AS m FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "G1",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT i4, max($1) FROM numbers",
+      "values": [
+        null
+      ],
+      "sqlstate": "42803",
+      "position": "8",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "G1",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT i4, max($1) FROM numbers LIMIT 2",
+      "values": [
+        null
+      ],
+      "sqlstate": "42803",
+      "position": "8",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "G2",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT max($1), i4 FROM numbers",
+      "values": [
+        null
+      ],
+      "sqlstate": "42803",
+      "position": "17",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "G2",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT max($1), i4 FROM numbers LIMIT 2",
+      "values": [
+        null
+      ],
+      "sqlstate": "42803",
+      "position": "17",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "G3",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > $1",
+      "values": [
+        null
+      ],
+      "sqlstate": "42803",
+      "position": "54",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "G3",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > $1 LIMIT 2",
+      "values": [
+        null
+      ],
+      "sqlstate": "42803",
+      "position": "54",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "G4",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING max($1) > 0",
+      "values": [
+        null
+      ],
+      "sqlstate": "42883",
+      "position": "62",
+      "routine": "op_error"
+    },
+    {
+      "id": "G4",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING max($1) > 0 LIMIT 2",
+      "values": [
+        null
+      ],
+      "sqlstate": "42883",
+      "position": "62",
+      "routine": "op_error"
+    },
+    {
+      "id": "G5",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT i4, count(*) FROM numbers WHERE $1 IS NULL",
+      "values": [
+        null
+      ],
+      "sqlstate": "42803",
+      "position": "8",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "G5",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT i4, count(*) FROM numbers WHERE $1 IS NULL LIMIT 2",
+      "values": [
+        null
+      ],
+      "sqlstate": "42803",
+      "position": "8",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "G6",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT i8, count(*) FROM numbers WHERE $1 IS NULL GROUP BY i8",
+      "values": [
+        null
+      ],
+      "sqlstate": "42P18",
+      "position": null,
+      "routine": "pg_analyze_and_rewrite_varparams"
+    },
+    {
+      "id": "G6",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT i8, count(*) FROM numbers WHERE $1 IS NULL GROUP BY i8 LIMIT 2",
+      "values": [
+        null
+      ],
+      "sqlstate": "42P18",
+      "position": null,
+      "routine": "pg_analyze_and_rewrite_varparams"
+    },
+    {
+      "id": "G7",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT i8, max(i4) + $1 AS m FROM numbers GROUP BY i8 ORDER BY i8 NULLS FIRST",
+      "values": [
+        "1"
+      ],
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "G7",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT i8, max(i4) + $1 AS m FROM numbers GROUP BY i8 ORDER BY i8 NULLS FIRST LIMIT 2",
+      "values": [
+        "1"
+      ],
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "G8",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT i8, count(*) AS n FROM numbers GROUP BY i8 HAVING max(i4) > $1 ORDER BY i8 NULLS FIRST",
+      "values": [
+        "0"
+      ],
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "G8",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT i8, count(*) AS n FROM numbers GROUP BY i8 HAVING max(i4) > $1 ORDER BY i8 NULLS FIRST LIMIT 2",
+      "values": [
+        "0"
+      ],
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "G9",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT i4, max(nope) + $1 FROM numbers",
+      "values": [
+        null
+      ],
+      "sqlstate": "42703",
+      "position": "16",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "G9",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT i4, max(nope) + $1 FROM numbers LIMIT 2",
+      "values": [
+        null
+      ],
+      "sqlstate": "42703",
+      "position": "16",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "G10",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers ORDER BY max($1)",
+      "values": [
+        null
+      ],
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "G10",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers ORDER BY max($1) LIMIT 2",
+      "values": [
+        null
+      ],
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "G11",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers ORDER BY i4, max($1::int8)",
+      "values": [
+        null
+      ],
+      "sqlstate": "42803",
+      "position": "44",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "G11",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers ORDER BY i4, max($1::int8) LIMIT 2",
+      "values": [
+        null
+      ],
+      "sqlstate": "42803",
+      "position": "44",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "G12",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers ORDER BY max($1::int8)",
+      "values": [
+        null
+      ],
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "G12",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers ORDER BY max($1::int8) LIMIT 2",
+      "values": [
+        null
+      ],
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "G13",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT $1, i4, max(nope) FROM numbers",
+      "values": [
+        null
+      ],
+      "sqlstate": "42703",
+      "position": "20",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "G13",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT $1, i4, max(nope) FROM numbers LIMIT 2",
+      "values": [
+        null
+      ],
+      "sqlstate": "42703",
+      "position": "20",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "G14",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > $1 AND max(nope) > 0",
+      "values": [
+        null
+      ],
+      "sqlstate": "42703",
+      "position": "70",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "G14",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > $1 AND max(nope) > 0 LIMIT 2",
+      "values": [
+        null
+      ],
+      "sqlstate": "42703",
+      "position": "70",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "G15",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT i4, max($1) + 1 FROM numbers",
+      "values": [
+        null
+      ],
+      "sqlstate": "42883",
+      "position": "20",
+      "routine": "op_error"
+    },
+    {
+      "id": "G15",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT i4, max($1) + 1 FROM numbers LIMIT 2",
+      "values": [
+        null
+      ],
+      "sqlstate": "42883",
+      "position": "20",
+      "routine": "op_error"
+    },
+    {
+      "id": "H1",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT numbers.*, max(nope) FROM numbers",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "23",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "H1",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT numbers.*, max(nope) FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "23",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "H2",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT numbers.*, count(*) FROM numbers",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "8",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "H2",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT numbers.*, count(*) FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "8",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "H3",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT numbers.* FROM numbers",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "H3",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT numbers.* FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "H4",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT *, max(nope) FROM numbers",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "15",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "H4",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT *, max(nope) FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "15",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "H5",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT *, count(*) FROM numbers",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "8",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "H5",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT *, count(*) FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "8",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "H6",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT numbers.*, max(nope) FROM numbers HAVING count(*) > 0",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "23",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "H6",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT numbers.*, max(nope) FROM numbers HAVING count(*) > 0 LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "23",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "I1",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT bool_and(bool_or(nope)) FROM numbers",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "25",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "I1",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT bool_and(bool_or(nope)) FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "25",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "I2",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT bool_or(bool_and(nope)) FROM numbers",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "25",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "I2",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT bool_or(bool_and(nope)) FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "25",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "I3",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT bool_and(bool_or(i4 > 0)) FROM numbers",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "17",
+      "routine": "check_agg_arguments"
+    },
+    {
+      "id": "I3",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT bool_and(bool_or(i4 > 0)) FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "17",
+      "routine": "check_agg_arguments"
+    },
+    {
+      "id": "I4",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT bool_or(bool_and(i4 > 0)) FROM numbers",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "16",
+      "routine": "check_agg_arguments"
+    },
+    {
+      "id": "I4",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT bool_or(bool_and(i4 > 0)) FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "16",
+      "routine": "check_agg_arguments"
+    },
+    {
+      "id": "I5",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers ORDER BY row_number() OVER ()",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "I5",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers ORDER BY row_number() OVER () LIMIT 2",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "I6",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 ORDER BY sum(count(*)) OVER ()",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "I6",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 ORDER BY sum(count(*)) OVER () LIMIT 2",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "I7",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT i4, count(*) FROM numbers ORDER BY row_number() OVER ()",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "8",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "I7",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT i4, count(*) FROM numbers ORDER BY row_number() OVER () LIMIT 2",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "8",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "I8",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT i4, count(*) FROM numbers GROUP BY i8 ORDER BY sum(count(*)) OVER ()",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "8",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "I8",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT i4, count(*) FROM numbers GROUP BY i8 ORDER BY sum(count(*)) OVER () LIMIT 2",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "8",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "I9",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT max(name) + 1 FROM numbers GROUP BY i8 HAVING nope > 0",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "18",
+      "routine": "op_error"
+    },
+    {
+      "id": "I9",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT max(name) + 1 FROM numbers GROUP BY i8 HAVING nope > 0 LIMIT 2",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "18",
+      "routine": "op_error"
+    },
+    {
+      "id": "I10",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT i4 + name, count(*) FROM numbers GROUP BY i8 HAVING max(alsonope) > 0",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "11",
+      "routine": "op_error"
+    },
+    {
+      "id": "I10",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT i4 + name, count(*) FROM numbers GROUP BY i8 HAVING max(alsonope) > 0 LIMIT 2",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "11",
+      "routine": "op_error"
+    },
+    {
+      "id": "I11",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT i4 + name, count(*) FROM numbers GROUP BY i8 HAVING i4 > nope",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "11",
+      "routine": "op_error"
+    },
+    {
+      "id": "I11",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT i4 + name, count(*) FROM numbers GROUP BY i8 HAVING i4 > nope LIMIT 2",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "11",
+      "routine": "op_error"
+    },
+    {
+      "id": "J1",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT count(*) FROM numbers ORDER BY max(count(*)), nope",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "43",
+      "routine": "check_agg_arguments"
+    },
+    {
+      "id": "J1",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT count(*) FROM numbers ORDER BY max(count(*)), nope LIMIT 2",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "43",
+      "routine": "check_agg_arguments"
+    },
+    {
+      "id": "J2",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT count(*) FROM numbers ORDER BY nope, max(count(*))",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "39",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "J2",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT count(*) FROM numbers ORDER BY nope, max(count(*)) LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "39",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "J3",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT count(*) FROM numbers ORDER BY max(name) + 1, nope",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "49",
+      "routine": "op_error"
+    },
+    {
+      "id": "J3",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT count(*) FROM numbers ORDER BY max(name) + 1, nope LIMIT 2",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "49",
+      "routine": "op_error"
+    },
+    {
+      "id": "J4",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT count(*) FROM numbers ORDER BY nope, max(name) + 1",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "39",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "J4",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT count(*) FROM numbers ORDER BY nope, max(name) + 1 LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "39",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "J5",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT count(*) FROM numbers GROUP BY nope ORDER BY max(count(*)), alsnope",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "57",
+      "routine": "check_agg_arguments"
+    },
+    {
+      "id": "J5",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT count(*) FROM numbers GROUP BY nope ORDER BY max(count(*)), alsnope LIMIT 2",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "57",
+      "routine": "check_agg_arguments"
+    },
+    {
+      "id": "J6",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT count(*) FROM numbers GROUP BY nope ORDER BY max(name) + 1, alsnope",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "63",
+      "routine": "op_error"
+    },
+    {
+      "id": "J6",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT count(*) FROM numbers GROUP BY nope ORDER BY max(name) + 1, alsnope LIMIT 2",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "63",
+      "routine": "op_error"
+    },
+    {
+      "id": "K1",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT count(*) FROM points ORDER BY max(nope) OVER ()",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "42",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "K1",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT count(*) FROM points ORDER BY max(nope) OVER () LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "42",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "K2",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT count(*) FROM points ORDER BY max(id) OVER ()",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "42",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "K2",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT count(*) FROM points ORDER BY max(id) OVER () LIMIT 2",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "42",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "K3",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT count(*) FROM points p ORDER BY max(p.nope) OVER ()",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "44",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "K3",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT count(*) FROM points p ORDER BY max(p.nope) OVER () LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "44",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "K4",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT DISTINCT count(*) FROM points p, points q ORDER BY max(id)",
+      "values": null,
+      "sqlstate": "42702",
+      "position": "63",
+      "routine": "colNameToVar"
+    },
+    {
+      "id": "K4",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT DISTINCT count(*) FROM points p, points q ORDER BY max(id) LIMIT 2",
+      "values": null,
+      "sqlstate": "42702",
+      "position": "63",
+      "routine": "colNameToVar"
+    },
+    {
+      "id": "K5",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT DISTINCT count(*) FROM points p, points q ORDER BY max(p.id)",
+      "values": null,
+      "sqlstate": "42P10",
+      "position": "59",
+      "routine": "transformDistinctClause"
+    },
+    {
+      "id": "K5",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT DISTINCT count(*) FROM points p, points q ORDER BY max(p.id) LIMIT 2",
+      "values": null,
+      "sqlstate": "42P10",
+      "position": "59",
+      "routine": "transformDistinctClause"
+    },
+    {
+      "id": "K6",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT DISTINCT count(*) AS c FROM points p, points q ORDER BY c",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "K6",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT DISTINCT count(*) AS c FROM points p, points q ORDER BY c LIMIT 2",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "K7",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT count(*) FROM points p, points q ORDER BY max(id)",
+      "values": null,
+      "sqlstate": "42702",
+      "position": "54",
+      "routine": "colNameToVar"
+    },
+    {
+      "id": "K7",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT count(*) FROM points p, points q ORDER BY max(id) LIMIT 2",
+      "values": null,
+      "sqlstate": "42702",
+      "position": "54",
+      "routine": "colNameToVar"
+    },
+    {
+      "id": "K8",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT DISTINCT count(*) FROM points ORDER BY nope",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "47",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "K8",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT DISTINCT count(*) FROM points ORDER BY nope LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "47",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "L1",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT count(*) FROM points ORDER BY row_number() OVER (ORDER BY nope), max(label) + 1",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "84",
+      "routine": "op_error"
+    },
+    {
+      "id": "L1",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT count(*) FROM points ORDER BY row_number() OVER (ORDER BY nope), max(label) + 1 LIMIT 2",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "84",
+      "routine": "op_error"
+    },
+    {
+      "id": "L2",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT count(*) FROM points ORDER BY max(label) + 1, row_number() OVER (ORDER BY nope)",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "49",
+      "routine": "op_error"
+    },
+    {
+      "id": "L2",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT count(*) FROM points ORDER BY max(label) + 1, row_number() OVER (ORDER BY nope) LIMIT 2",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "49",
+      "routine": "op_error"
+    },
+    {
+      "id": "L3",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT count(*) FROM points ORDER BY row_number() OVER (ORDER BY nope), max(id) + 1",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "66",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "L3",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT count(*) FROM points ORDER BY row_number() OVER (ORDER BY nope), max(id) + 1 LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "66",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "L4",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT DISTINCT count(*) FROM points ORDER BY id",
+      "values": null,
+      "sqlstate": "42P10",
+      "position": "47",
+      "routine": "transformDistinctClause"
+    },
+    {
+      "id": "L4",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT DISTINCT count(*) FROM points ORDER BY id LIMIT 2",
+      "values": null,
+      "sqlstate": "42P10",
+      "position": "47",
+      "routine": "transformDistinctClause"
+    },
+    {
+      "id": "L5",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT count(*) FROM points ORDER BY id",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "38",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "L5",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT count(*) FROM points ORDER BY id LIMIT 2",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "38",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "L7",
+      "state": "nonempty",
+      "limit": false,
+      "sql": "SELECT DISTINCT count(*) FROM points ORDER BY max(id)",
+      "values": null,
+      "sqlstate": "42P10",
+      "position": "47",
+      "routine": "transformDistinctClause"
+    },
+    {
+      "id": "L7",
+      "state": "nonempty",
+      "limit": true,
+      "sql": "SELECT DISTINCT count(*) FROM points ORDER BY max(id) LIMIT 2",
+      "values": null,
+      "sqlstate": "42P10",
+      "position": "47",
+      "routine": "transformDistinctClause"
+    },
+    {
+      "id": "A1",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT i4, max(nope) FROM numbers",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "16",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "A1",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT i4, max(nope) FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "16",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "A2",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0 ORDER BY max(nope)",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "74",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "A2",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0 ORDER BY max(nope) LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "74",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B1",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT max(nope), i4 FROM numbers",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "12",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B1",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT max(nope), i4 FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "12",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B2",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT i4, nope FROM numbers GROUP BY i8",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "12",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B2",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT i4, nope FROM numbers GROUP BY i8 LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "12",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B3",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT nope, i4 FROM numbers GROUP BY i8",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "8",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B3",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT nope, i4 FROM numbers GROUP BY i8 LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "8",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B4",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT i4 + nope FROM numbers GROUP BY i8",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "13",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B4",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT i4 + nope FROM numbers GROUP BY i8 LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "13",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B5",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT nope + i4 FROM numbers GROUP BY i8",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "8",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B5",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT nope + i4 FROM numbers GROUP BY i8 LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "8",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B6",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT i4, count(*) FROM numbers WHERE nope > 0",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "40",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B6",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT i4, count(*) FROM numbers WHERE nope > 0 LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "40",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B7",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT i4, count(*) FROM numbers GROUP BY nope",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "43",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B7",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT i4, count(*) FROM numbers GROUP BY nope LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "43",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B8",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT i4, count(*) FROM numbers ORDER BY nope",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "43",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B8",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT i4, count(*) FROM numbers ORDER BY nope LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "43",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B9",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT i4, count(*) FROM numbers GROUP BY i8 ORDER BY nope",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "55",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B9",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT i4, count(*) FROM numbers GROUP BY i8 ORDER BY nope LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "55",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B10",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT i4, max(x.i4) FROM numbers",
+      "values": null,
+      "sqlstate": "42P01",
+      "position": "16",
+      "routine": "errorMissingRTE"
+    },
+    {
+      "id": "B10",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT i4, max(x.i4) FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42P01",
+      "position": "16",
+      "routine": "errorMissingRTE"
+    },
+    {
+      "id": "B11",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT i4, max(numbers.nope) FROM numbers",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "16",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B11",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT i4, max(numbers.nope) FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "16",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B12",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT nope, max(alsonope) FROM numbers",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "8",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B12",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT nope, max(alsonope) FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "8",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B13",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT max(alsonope), nope FROM numbers",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "12",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "B13",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT max(alsonope), nope FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "12",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "C1",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT i4, max(name) + 1 FROM numbers",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "22",
+      "routine": "op_error"
+    },
+    {
+      "id": "C1",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT i4, max(name) + 1 FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "22",
+      "routine": "op_error"
+    },
+    {
+      "id": "C2",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT max(name) + 1, i4 FROM numbers",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "18",
+      "routine": "op_error"
+    },
+    {
+      "id": "C2",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT max(name) + 1, i4 FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "18",
+      "routine": "op_error"
+    },
+    {
+      "id": "C3",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT i4, sum(name) FROM numbers",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "12",
+      "routine": "ParseFuncOrColumn"
+    },
+    {
+      "id": "C3",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT i4, sum(name) FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "12",
+      "routine": "ParseFuncOrColumn"
+    },
+    {
+      "id": "C4",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT i4 + name FROM numbers GROUP BY i8",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "11",
+      "routine": "op_error"
+    },
+    {
+      "id": "C4",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT i4 + name FROM numbers GROUP BY i8 LIMIT 2",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "11",
+      "routine": "op_error"
+    },
+    {
+      "id": "C5",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT name + i4 FROM numbers GROUP BY i8",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "13",
+      "routine": "op_error"
+    },
+    {
+      "id": "C5",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT name + i4 FROM numbers GROUP BY i8 LIMIT 2",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "13",
+      "routine": "op_error"
+    },
+    {
+      "id": "C6",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT i4, count(*) FROM numbers WHERE name > 0",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "45",
+      "routine": "op_error"
+    },
+    {
+      "id": "C6",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT i4, count(*) FROM numbers WHERE name > 0 LIMIT 2",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "45",
+      "routine": "op_error"
+    },
+    {
+      "id": "C7",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT i4, count(*) FROM numbers WHERE i8",
+      "values": null,
+      "sqlstate": "42804",
+      "position": "40",
+      "routine": "coerce_to_boolean"
+    },
+    {
+      "id": "C7",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT i4, count(*) FROM numbers WHERE i8 LIMIT 2",
+      "values": null,
+      "sqlstate": "42804",
+      "position": "40",
+      "routine": "coerce_to_boolean"
+    },
+    {
+      "id": "C8",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT i4, max(i4) FILTER (WHERE name) FROM numbers",
+      "values": null,
+      "sqlstate": "42804",
+      "position": "34",
+      "routine": "coerce_to_boolean"
+    },
+    {
+      "id": "C8",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT i4, max(i4) FILTER (WHERE name) FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42804",
+      "position": "34",
+      "routine": "coerce_to_boolean"
+    },
+    {
+      "id": "C9",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT i4, max(CASE WHEN f8 > 0 THEN name ELSE i8 END) FROM numbers",
+      "values": null,
+      "sqlstate": "42804",
+      "position": "38",
+      "routine": "select_common_type"
+    },
+    {
+      "id": "C9",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT i4, max(CASE WHEN f8 > 0 THEN name ELSE i8 END) FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42804",
+      "position": "38",
+      "routine": "select_common_type"
+    },
+    {
+      "id": "C10",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT max(name) + 1, nope FROM numbers",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "18",
+      "routine": "op_error"
+    },
+    {
+      "id": "C10",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT max(name) + 1, nope FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "18",
+      "routine": "op_error"
+    },
+    {
+      "id": "C11",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT nope, max(name) + 1 FROM numbers",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "8",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "C11",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT nope, max(name) + 1 FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "8",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "D1",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "54",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "D1",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0 LIMIT 2",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "54",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "D2",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0 AND max(nope) > 0",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "69",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "D2",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0 AND max(nope) > 0 LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "69",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "D3",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING max(nope) > 0 AND i4 > 0",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "58",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "D3",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING max(nope) > 0 AND i4 > 0 LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "58",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "D4",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > nope",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "59",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "D4",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > nope LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "59",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "D5",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING nope > i4",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "54",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "D5",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING nope > i4 LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "54",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "D6",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0 AND max(name) + 1 > 0",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "75",
+      "routine": "op_error"
+    },
+    {
+      "id": "D6",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0 AND max(name) + 1 > 0 LIMIT 2",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "75",
+      "routine": "op_error"
+    },
+    {
+      "id": "D7",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING max(name) + 1 > 0 AND i4 > 0",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "64",
+      "routine": "op_error"
+    },
+    {
+      "id": "D7",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING max(name) + 1 > 0 AND i4 > 0 LIMIT 2",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "64",
+      "routine": "op_error"
+    },
+    {
+      "id": "D8",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4",
+      "values": null,
+      "sqlstate": "42804",
+      "position": "54",
+      "routine": "coerce_to_boolean"
+    },
+    {
+      "id": "D8",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 LIMIT 2",
+      "values": null,
+      "sqlstate": "42804",
+      "position": "54",
+      "routine": "coerce_to_boolean"
+    },
+    {
+      "id": "D9",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING max(i8)",
+      "values": null,
+      "sqlstate": "42804",
+      "position": "54",
+      "routine": "coerce_to_boolean"
+    },
+    {
+      "id": "D9",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING max(i8) LIMIT 2",
+      "values": null,
+      "sqlstate": "42804",
+      "position": "54",
+      "routine": "coerce_to_boolean"
+    },
+    {
+      "id": "D10",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING max(count(*)) > 0",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "58",
+      "routine": "check_agg_arguments"
+    },
+    {
+      "id": "D10",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING max(count(*)) > 0 LIMIT 2",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "58",
+      "routine": "check_agg_arguments"
+    },
+    {
+      "id": "D11",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0 AND max(count(*)) > 0",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "69",
+      "routine": "check_agg_arguments"
+    },
+    {
+      "id": "D11",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0 AND max(count(*)) > 0 LIMIT 2",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "69",
+      "routine": "check_agg_arguments"
+    },
+    {
+      "id": "D12",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT i4, count(*) FROM numbers GROUP BY i8 HAVING max(nope) > 0",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "57",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "D12",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT i4, count(*) FROM numbers GROUP BY i8 HAVING max(nope) > 0 LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "57",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "D13",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT nope, count(*) FROM numbers GROUP BY i8 HAVING max(alsonope) > 0",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "8",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "D13",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT nope, count(*) FROM numbers GROUP BY i8 HAVING max(alsonope) > 0 LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "8",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "D14",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING nope > 0 ORDER BY alsonope",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "54",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "D14",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING nope > 0 ORDER BY alsonope LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "54",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "D15",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT count(*) FROM numbers GROUP BY nope ORDER BY alsonope",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "53",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "D15",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT count(*) FROM numbers GROUP BY nope ORDER BY alsonope LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "53",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "D16",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers WHERE nope GROUP BY i8 HAVING alsonope",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "41",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "D16",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers WHERE nope GROUP BY i8 HAVING alsonope LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "41",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "D17",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0 ORDER BY max(name) + 1",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "80",
+      "routine": "op_error"
+    },
+    {
+      "id": "D17",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0 ORDER BY max(name) + 1 LIMIT 2",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "80",
+      "routine": "op_error"
+    },
+    {
+      "id": "D18",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT i4, count(*) FROM numbers GROUP BY i8 HAVING max(name) + 1 > 0",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "63",
+      "routine": "op_error"
+    },
+    {
+      "id": "D18",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT i4, count(*) FROM numbers GROUP BY i8 HAVING max(name) + 1 > 0 LIMIT 2",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "63",
+      "routine": "op_error"
+    },
+    {
+      "id": "D19",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0 ORDER BY i4",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "70",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "D19",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0 ORDER BY i4 LIMIT 2",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "70",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "D20",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0 ORDER BY max(count(*))",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "74",
+      "routine": "check_agg_arguments"
+    },
+    {
+      "id": "D20",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0 ORDER BY max(count(*)) LIMIT 2",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "74",
+      "routine": "check_agg_arguments"
+    },
+    {
+      "id": "E1",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT i4, max(count(*)) FROM numbers",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "16",
+      "routine": "check_agg_arguments"
+    },
+    {
+      "id": "E1",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT i4, max(count(*)) FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "16",
+      "routine": "check_agg_arguments"
+    },
+    {
+      "id": "E2",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT max(count(*)), nope FROM numbers",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "12",
+      "routine": "check_agg_arguments"
+    },
+    {
+      "id": "E2",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT max(count(*)), nope FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "12",
+      "routine": "check_agg_arguments"
+    },
+    {
+      "id": "E3",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT nope, max(count(*)) FROM numbers",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "8",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "E3",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT nope, max(count(*)) FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "8",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "E4",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT i4, max(count(nope)) FROM numbers",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "22",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "E4",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT i4, max(count(nope)) FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "22",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "E5",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT i4, count(*) FROM numbers WHERE max(i8) > 0",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "40",
+      "routine": "check_agglevels_and_constraints"
+    },
+    {
+      "id": "E5",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT i4, count(*) FROM numbers WHERE max(i8) > 0 LIMIT 2",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "40",
+      "routine": "check_agglevels_and_constraints"
+    },
+    {
+      "id": "E6",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT i4, count(*) FROM numbers GROUP BY count(*)",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "43",
+      "routine": "check_agglevels_and_constraints"
+    },
+    {
+      "id": "E6",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT i4, count(*) FROM numbers GROUP BY count(*) LIMIT 2",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "43",
+      "routine": "check_agglevels_and_constraints"
+    },
+    {
+      "id": "E7",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT max(count(*)), max(name) + 1 FROM numbers",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "12",
+      "routine": "check_agg_arguments"
+    },
+    {
+      "id": "E7",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT max(count(*)), max(name) + 1 FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "12",
+      "routine": "check_agg_arguments"
+    },
+    {
+      "id": "E8",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT max(name) + 1, max(count(*)) FROM numbers",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "18",
+      "routine": "op_error"
+    },
+    {
+      "id": "E8",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT max(name) + 1, max(count(*)) FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "18",
+      "routine": "op_error"
+    },
+    {
+      "id": "F1",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT i4, count(*) FROM numbers",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "8",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "F1",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT i4, count(*) FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "8",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "F2",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers ORDER BY i4",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "44",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "F2",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers ORDER BY i4 LIMIT 2",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "44",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "F3",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT i8, count(*) AS n FROM numbers GROUP BY i8 ORDER BY i8 NULLS FIRST",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "F3",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT i8, count(*) AS n FROM numbers GROUP BY i8 ORDER BY i8 NULLS FIRST LIMIT 2",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "F4",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT i8, count(*) AS n FROM numbers GROUP BY i8 HAVING max(i4) > 0 ORDER BY i8 NULLS FIRST",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "F4",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT i8, count(*) AS n FROM numbers GROUP BY i8 HAVING max(i4) > 0 ORDER BY i8 NULLS FIRST LIMIT 2",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "F5",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT i8 AS k, max(i4) AS m FROM numbers GROUP BY k ORDER BY k NULLS FIRST",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "F5",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT i8 AS k, max(i4) AS m FROM numbers GROUP BY k ORDER BY k NULLS FIRST LIMIT 2",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "F6",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers ORDER BY max(i8)",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "F6",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers ORDER BY max(i8) LIMIT 2",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "F7",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING count(*) > 0 ORDER BY max(i4) NULLS FIRST, n",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "F7",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING count(*) > 0 ORDER BY max(i4) NULLS FIRST, n LIMIT 2",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "F8",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers ORDER BY n, 1 DESC",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "F8",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers ORDER BY n, 1 DESC LIMIT 2",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "F9",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT i8 + 1 AS k, count(*) AS n FROM numbers GROUP BY i8 + 1 ORDER BY k NULLS FIRST",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "F9",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT i8 + 1 AS k, count(*) AS n FROM numbers GROUP BY i8 + 1 ORDER BY k NULLS FIRST LIMIT 2",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "F10",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT i8, max(name) AS m FROM numbers GROUP BY i8 ORDER BY i8 NULLS FIRST",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "F10",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT i8, max(name) AS m FROM numbers GROUP BY i8 ORDER BY i8 NULLS FIRST LIMIT 2",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "F11",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n, max(i4) AS m FROM numbers",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "F11",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n, max(i4) AS m FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "G1",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT i4, max($1) FROM numbers",
+      "values": [
+        null
+      ],
+      "sqlstate": "42803",
+      "position": "8",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "G1",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT i4, max($1) FROM numbers LIMIT 2",
+      "values": [
+        null
+      ],
+      "sqlstate": "42803",
+      "position": "8",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "G2",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT max($1), i4 FROM numbers",
+      "values": [
+        null
+      ],
+      "sqlstate": "42803",
+      "position": "17",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "G2",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT max($1), i4 FROM numbers LIMIT 2",
+      "values": [
+        null
+      ],
+      "sqlstate": "42803",
+      "position": "17",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "G3",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > $1",
+      "values": [
+        null
+      ],
+      "sqlstate": "42803",
+      "position": "54",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "G3",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > $1 LIMIT 2",
+      "values": [
+        null
+      ],
+      "sqlstate": "42803",
+      "position": "54",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "G4",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING max($1) > 0",
+      "values": [
+        null
+      ],
+      "sqlstate": "42883",
+      "position": "62",
+      "routine": "op_error"
+    },
+    {
+      "id": "G4",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING max($1) > 0 LIMIT 2",
+      "values": [
+        null
+      ],
+      "sqlstate": "42883",
+      "position": "62",
+      "routine": "op_error"
+    },
+    {
+      "id": "G5",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT i4, count(*) FROM numbers WHERE $1 IS NULL",
+      "values": [
+        null
+      ],
+      "sqlstate": "42803",
+      "position": "8",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "G5",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT i4, count(*) FROM numbers WHERE $1 IS NULL LIMIT 2",
+      "values": [
+        null
+      ],
+      "sqlstate": "42803",
+      "position": "8",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "G6",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT i8, count(*) FROM numbers WHERE $1 IS NULL GROUP BY i8",
+      "values": [
+        null
+      ],
+      "sqlstate": "42P18",
+      "position": null,
+      "routine": "pg_analyze_and_rewrite_varparams"
+    },
+    {
+      "id": "G6",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT i8, count(*) FROM numbers WHERE $1 IS NULL GROUP BY i8 LIMIT 2",
+      "values": [
+        null
+      ],
+      "sqlstate": "42P18",
+      "position": null,
+      "routine": "pg_analyze_and_rewrite_varparams"
+    },
+    {
+      "id": "G7",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT i8, max(i4) + $1 AS m FROM numbers GROUP BY i8 ORDER BY i8 NULLS FIRST",
+      "values": [
+        "1"
+      ],
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "G7",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT i8, max(i4) + $1 AS m FROM numbers GROUP BY i8 ORDER BY i8 NULLS FIRST LIMIT 2",
+      "values": [
+        "1"
+      ],
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "G8",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT i8, count(*) AS n FROM numbers GROUP BY i8 HAVING max(i4) > $1 ORDER BY i8 NULLS FIRST",
+      "values": [
+        "0"
+      ],
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "G8",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT i8, count(*) AS n FROM numbers GROUP BY i8 HAVING max(i4) > $1 ORDER BY i8 NULLS FIRST LIMIT 2",
+      "values": [
+        "0"
+      ],
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "G9",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT i4, max(nope) + $1 FROM numbers",
+      "values": [
+        null
+      ],
+      "sqlstate": "42703",
+      "position": "16",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "G9",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT i4, max(nope) + $1 FROM numbers LIMIT 2",
+      "values": [
+        null
+      ],
+      "sqlstate": "42703",
+      "position": "16",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "G10",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers ORDER BY max($1)",
+      "values": [
+        null
+      ],
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "G10",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers ORDER BY max($1) LIMIT 2",
+      "values": [
+        null
+      ],
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "G11",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers ORDER BY i4, max($1::int8)",
+      "values": [
+        null
+      ],
+      "sqlstate": "42803",
+      "position": "44",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "G11",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers ORDER BY i4, max($1::int8) LIMIT 2",
+      "values": [
+        null
+      ],
+      "sqlstate": "42803",
+      "position": "44",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "G12",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers ORDER BY max($1::int8)",
+      "values": [
+        null
+      ],
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "G12",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers ORDER BY max($1::int8) LIMIT 2",
+      "values": [
+        null
+      ],
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "G13",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT $1, i4, max(nope) FROM numbers",
+      "values": [
+        null
+      ],
+      "sqlstate": "42703",
+      "position": "20",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "G13",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT $1, i4, max(nope) FROM numbers LIMIT 2",
+      "values": [
+        null
+      ],
+      "sqlstate": "42703",
+      "position": "20",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "G14",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > $1 AND max(nope) > 0",
+      "values": [
+        null
+      ],
+      "sqlstate": "42703",
+      "position": "70",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "G14",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > $1 AND max(nope) > 0 LIMIT 2",
+      "values": [
+        null
+      ],
+      "sqlstate": "42703",
+      "position": "70",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "G15",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT i4, max($1) + 1 FROM numbers",
+      "values": [
+        null
+      ],
+      "sqlstate": "42883",
+      "position": "20",
+      "routine": "op_error"
+    },
+    {
+      "id": "G15",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT i4, max($1) + 1 FROM numbers LIMIT 2",
+      "values": [
+        null
+      ],
+      "sqlstate": "42883",
+      "position": "20",
+      "routine": "op_error"
+    },
+    {
+      "id": "H1",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT numbers.*, max(nope) FROM numbers",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "23",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "H1",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT numbers.*, max(nope) FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "23",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "H2",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT numbers.*, count(*) FROM numbers",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "8",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "H2",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT numbers.*, count(*) FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "8",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "H3",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT numbers.* FROM numbers",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "H3",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT numbers.* FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "H4",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT *, max(nope) FROM numbers",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "15",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "H4",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT *, max(nope) FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "15",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "H5",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT *, count(*) FROM numbers",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "8",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "H5",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT *, count(*) FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "8",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "H6",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT numbers.*, max(nope) FROM numbers HAVING count(*) > 0",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "23",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "H6",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT numbers.*, max(nope) FROM numbers HAVING count(*) > 0 LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "23",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "I1",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT bool_and(bool_or(nope)) FROM numbers",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "25",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "I1",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT bool_and(bool_or(nope)) FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "25",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "I2",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT bool_or(bool_and(nope)) FROM numbers",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "25",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "I2",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT bool_or(bool_and(nope)) FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "25",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "I3",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT bool_and(bool_or(i4 > 0)) FROM numbers",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "17",
+      "routine": "check_agg_arguments"
+    },
+    {
+      "id": "I3",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT bool_and(bool_or(i4 > 0)) FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "17",
+      "routine": "check_agg_arguments"
+    },
+    {
+      "id": "I4",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT bool_or(bool_and(i4 > 0)) FROM numbers",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "16",
+      "routine": "check_agg_arguments"
+    },
+    {
+      "id": "I4",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT bool_or(bool_and(i4 > 0)) FROM numbers LIMIT 2",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "16",
+      "routine": "check_agg_arguments"
+    },
+    {
+      "id": "I5",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers ORDER BY row_number() OVER ()",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "I5",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers ORDER BY row_number() OVER () LIMIT 2",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "I6",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 ORDER BY sum(count(*)) OVER ()",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "I6",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 ORDER BY sum(count(*)) OVER () LIMIT 2",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "I7",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT i4, count(*) FROM numbers ORDER BY row_number() OVER ()",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "8",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "I7",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT i4, count(*) FROM numbers ORDER BY row_number() OVER () LIMIT 2",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "8",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "I8",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT i4, count(*) FROM numbers GROUP BY i8 ORDER BY sum(count(*)) OVER ()",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "8",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "I8",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT i4, count(*) FROM numbers GROUP BY i8 ORDER BY sum(count(*)) OVER () LIMIT 2",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "8",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "I9",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT max(name) + 1 FROM numbers GROUP BY i8 HAVING nope > 0",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "18",
+      "routine": "op_error"
+    },
+    {
+      "id": "I9",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT max(name) + 1 FROM numbers GROUP BY i8 HAVING nope > 0 LIMIT 2",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "18",
+      "routine": "op_error"
+    },
+    {
+      "id": "I10",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT i4 + name, count(*) FROM numbers GROUP BY i8 HAVING max(alsonope) > 0",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "11",
+      "routine": "op_error"
+    },
+    {
+      "id": "I10",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT i4 + name, count(*) FROM numbers GROUP BY i8 HAVING max(alsonope) > 0 LIMIT 2",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "11",
+      "routine": "op_error"
+    },
+    {
+      "id": "I11",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT i4 + name, count(*) FROM numbers GROUP BY i8 HAVING i4 > nope",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "11",
+      "routine": "op_error"
+    },
+    {
+      "id": "I11",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT i4 + name, count(*) FROM numbers GROUP BY i8 HAVING i4 > nope LIMIT 2",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "11",
+      "routine": "op_error"
+    },
+    {
+      "id": "J1",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT count(*) FROM numbers ORDER BY max(count(*)), nope",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "43",
+      "routine": "check_agg_arguments"
+    },
+    {
+      "id": "J1",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT count(*) FROM numbers ORDER BY max(count(*)), nope LIMIT 2",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "43",
+      "routine": "check_agg_arguments"
+    },
+    {
+      "id": "J2",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT count(*) FROM numbers ORDER BY nope, max(count(*))",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "39",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "J2",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT count(*) FROM numbers ORDER BY nope, max(count(*)) LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "39",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "J3",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT count(*) FROM numbers ORDER BY max(name) + 1, nope",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "49",
+      "routine": "op_error"
+    },
+    {
+      "id": "J3",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT count(*) FROM numbers ORDER BY max(name) + 1, nope LIMIT 2",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "49",
+      "routine": "op_error"
+    },
+    {
+      "id": "J4",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT count(*) FROM numbers ORDER BY nope, max(name) + 1",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "39",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "J4",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT count(*) FROM numbers ORDER BY nope, max(name) + 1 LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "39",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "J5",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT count(*) FROM numbers GROUP BY nope ORDER BY max(count(*)), alsnope",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "57",
+      "routine": "check_agg_arguments"
+    },
+    {
+      "id": "J5",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT count(*) FROM numbers GROUP BY nope ORDER BY max(count(*)), alsnope LIMIT 2",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "57",
+      "routine": "check_agg_arguments"
+    },
+    {
+      "id": "J6",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT count(*) FROM numbers GROUP BY nope ORDER BY max(name) + 1, alsnope",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "63",
+      "routine": "op_error"
+    },
+    {
+      "id": "J6",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT count(*) FROM numbers GROUP BY nope ORDER BY max(name) + 1, alsnope LIMIT 2",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "63",
+      "routine": "op_error"
+    },
+    {
+      "id": "K1",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT count(*) FROM points ORDER BY max(nope) OVER ()",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "42",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "K1",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT count(*) FROM points ORDER BY max(nope) OVER () LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "42",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "K2",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT count(*) FROM points ORDER BY max(id) OVER ()",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "42",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "K2",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT count(*) FROM points ORDER BY max(id) OVER () LIMIT 2",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "42",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "K3",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT count(*) FROM points p ORDER BY max(p.nope) OVER ()",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "44",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "K3",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT count(*) FROM points p ORDER BY max(p.nope) OVER () LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "44",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "K4",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT DISTINCT count(*) FROM points p, points q ORDER BY max(id)",
+      "values": null,
+      "sqlstate": "42702",
+      "position": "63",
+      "routine": "colNameToVar"
+    },
+    {
+      "id": "K4",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT DISTINCT count(*) FROM points p, points q ORDER BY max(id) LIMIT 2",
+      "values": null,
+      "sqlstate": "42702",
+      "position": "63",
+      "routine": "colNameToVar"
+    },
+    {
+      "id": "K5",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT DISTINCT count(*) FROM points p, points q ORDER BY max(p.id)",
+      "values": null,
+      "sqlstate": "42P10",
+      "position": "59",
+      "routine": "transformDistinctClause"
+    },
+    {
+      "id": "K5",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT DISTINCT count(*) FROM points p, points q ORDER BY max(p.id) LIMIT 2",
+      "values": null,
+      "sqlstate": "42P10",
+      "position": "59",
+      "routine": "transformDistinctClause"
+    },
+    {
+      "id": "K6",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT DISTINCT count(*) AS c FROM points p, points q ORDER BY c",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "K6",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT DISTINCT count(*) AS c FROM points p, points q ORDER BY c LIMIT 2",
+      "values": null,
+      "sqlstate": null,
+      "position": null,
+      "routine": null
+    },
+    {
+      "id": "K7",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT count(*) FROM points p, points q ORDER BY max(id)",
+      "values": null,
+      "sqlstate": "42702",
+      "position": "54",
+      "routine": "colNameToVar"
+    },
+    {
+      "id": "K7",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT count(*) FROM points p, points q ORDER BY max(id) LIMIT 2",
+      "values": null,
+      "sqlstate": "42702",
+      "position": "54",
+      "routine": "colNameToVar"
+    },
+    {
+      "id": "K8",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT DISTINCT count(*) FROM points ORDER BY nope",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "47",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "K8",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT DISTINCT count(*) FROM points ORDER BY nope LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "47",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "L1",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT count(*) FROM points ORDER BY row_number() OVER (ORDER BY nope), max(label) + 1",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "84",
+      "routine": "op_error"
+    },
+    {
+      "id": "L1",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT count(*) FROM points ORDER BY row_number() OVER (ORDER BY nope), max(label) + 1 LIMIT 2",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "84",
+      "routine": "op_error"
+    },
+    {
+      "id": "L2",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT count(*) FROM points ORDER BY max(label) + 1, row_number() OVER (ORDER BY nope)",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "49",
+      "routine": "op_error"
+    },
+    {
+      "id": "L2",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT count(*) FROM points ORDER BY max(label) + 1, row_number() OVER (ORDER BY nope) LIMIT 2",
+      "values": null,
+      "sqlstate": "42883",
+      "position": "49",
+      "routine": "op_error"
+    },
+    {
+      "id": "L3",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT count(*) FROM points ORDER BY row_number() OVER (ORDER BY nope), max(id) + 1",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "66",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "L3",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT count(*) FROM points ORDER BY row_number() OVER (ORDER BY nope), max(id) + 1 LIMIT 2",
+      "values": null,
+      "sqlstate": "42703",
+      "position": "66",
+      "routine": "errorMissingColumn"
+    },
+    {
+      "id": "L4",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT DISTINCT count(*) FROM points ORDER BY id",
+      "values": null,
+      "sqlstate": "42P10",
+      "position": "47",
+      "routine": "transformDistinctClause"
+    },
+    {
+      "id": "L4",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT DISTINCT count(*) FROM points ORDER BY id LIMIT 2",
+      "values": null,
+      "sqlstate": "42P10",
+      "position": "47",
+      "routine": "transformDistinctClause"
+    },
+    {
+      "id": "L5",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT count(*) FROM points ORDER BY id",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "38",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "L5",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT count(*) FROM points ORDER BY id LIMIT 2",
+      "values": null,
+      "sqlstate": "42803",
+      "position": "38",
+      "routine": "substitute_grouped_columns_mutator"
+    },
+    {
+      "id": "L7",
+      "state": "empty",
+      "limit": false,
+      "sql": "SELECT DISTINCT count(*) FROM points ORDER BY max(id)",
+      "values": null,
+      "sqlstate": "42P10",
+      "position": "47",
+      "routine": "transformDistinctClause"
+    },
+    {
+      "id": "L7",
+      "state": "empty",
+      "limit": true,
+      "sql": "SELECT DISTINCT count(*) FROM points ORDER BY max(id) LIMIT 2",
+      "values": null,
+      "sqlstate": "42P10",
+      "position": "47",
+      "routine": "transformDistinctClause"
+    }
+  ]
+}

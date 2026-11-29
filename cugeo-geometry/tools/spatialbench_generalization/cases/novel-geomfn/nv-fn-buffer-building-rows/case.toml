@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+parent = "none"
+class = "novel"
+expect = "reference"
+family = "geomfn"
+nearest = "Q9"
+why = "Full Buffer result rows with building payload, NULL geometry and duplicate identity"
+
+[admission]
+outcome = "admit"
+
+[compare]
+oracle = "duckdb,sedonadb"
+order = "bag"
+ties = "none"
+values = "exact"
+buffer = { column = "buffered", distance = 0.001, input = "boundary" }

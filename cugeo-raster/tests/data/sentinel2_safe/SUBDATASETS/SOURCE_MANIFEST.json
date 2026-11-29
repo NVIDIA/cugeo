@@ -1,0 +1,1979 @@
+{
+  "$schema": "https://curaster.local/schemas/fixture-oracle-manifest-v1.json",
+  "manifest_type": "curaster-fixture-oracle-manifest",
+  "schema_version": 1,
+  "fixtures": [
+    {
+      "id": "sentinel2-safe-l1c-10m",
+      "artifact": {
+        "path": "L1C.SAFE/MTD_MSIL1C.xml",
+        "sha256": "8195c80b06089b57c11ea37f38069e523745681dcb09a6a12eb8facb31067273",
+        "media_type": "application/xml"
+      },
+      "source": {
+        "id": "sentinel2-synthetic-grouped-safe",
+        "file": {
+          "path": "L1C.SAFE/MTD_MSIL1C.xml",
+          "sha256": "8195c80b06089b57c11ea37f38069e523745681dcb09a6a12eb8facb31067273",
+          "media_type": "application/xml"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_sentinel2_safe_fixtures.py",
+          "revision": "2026-11-20",
+          "retrieved_on": "2026-11-20",
+          "description": "Synthetic compact SAFE metadata and independently distinguishable samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Licensed under the Apache License, Version 2.0."
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "sentinel2-safe-subdatasets",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_sentinel2_safe_fixtures",
+          "--subdatasets",
+          "--reference-sources",
+          "rasterio/_base.pyx",
+          "frmts/sentinel2/sentinel2dataset.cpp"
+        ],
+        "options": {
+          "psd": "15.2",
+          "selector": "10m"
+        },
+        "inputs": [
+          {
+            "path": "../../../../scripts/generate_sentinel2_safe_fixtures.py",
+            "sha256": "f5af1c01be41ce704c8dfd94cc966acbed72973d6f6b4f756035a96ecc9f9b7a",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "../../../../scripts/sentinel2_subdataset_oracle.py",
+            "sha256": "400f05bbb7a71ac060595ddd4401532592d8106c05c54d25cc32498f9b3f6652",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "ORACLE.json",
+            "sha256": "ed88c5db33b423746f5fd9630804616529f123102a1b7d2e4ebfa9805bd4bb00",
+            "media_type": "application/json"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "77e6fe7d0a5c06cf18e30a902e2b64632d588b8a71008a12291f9544e51290cd",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B01.jp2",
+            "sha256": "3ee7f66d88864aaf33959065ad3c2a6f205e2094a64b81a88b5c17eed64f5d43",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B02.jp2",
+            "sha256": "6330e9b03994b8a69784522fd8114508dd762b41515e59161fb23fc56df0c978",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B03.jp2",
+            "sha256": "08054fb12804069eced9e10bfc149cd094c56a81cd1c73d85f7540a1d31b936a",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B04.jp2",
+            "sha256": "3eb500938fae8bd9d7d0a1a6fbbb1d5f5c6265803b266474b97fe962ae0ab91f",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B05.jp2",
+            "sha256": "422c49914ff2c810de7f956af74d91a3090113e70d1b5fbe6e14b82943716e81",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B06.jp2",
+            "sha256": "370b24628bb2f91ad41be126cabb524ae15533f15f565547bb030ccd28fbac58",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B07.jp2",
+            "sha256": "8d130e73faa5f3bca40030440f7248584fd8dbb3b2ef6e1a5bf2c54f5e46b96c",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B08.jp2",
+            "sha256": "817270eec01821a97d04cf3a5cbe68513824c1e616e453e36346f2ea01f9feb0",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B8A.jp2",
+            "sha256": "c46ddb5a7836828c02444563ddfb8bd763c66b59e76a0ab39f600861e40d861f",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B09.jp2",
+            "sha256": "a905d335f10dd9bf38b767f613986f05ef436d180eb59ed2a087e79a7b7a0c7b",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B10.jp2",
+            "sha256": "787f6fd660b501c052fca23e0383855f31a9d65204208b14e6c6b47548dec659",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B11.jp2",
+            "sha256": "d4fc61b425edf215378d91603ce21217415c9d8fe7c35de525c709d4dc958688",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B12.jp2",
+            "sha256": "272c794b90c8c2eef698a220e5bddb95e79c189725d84aa17b6ea50eff9426f2",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_TCI.jp2",
+            "sha256": "6314c316a36eeddf5b78399aa69be84bc602348d99ea1a5911f2df427f9667e6",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "PIXELS/L1C/10m/window.raw",
+            "sha256": "8b3f46bc3a2235dccae61c4934870d8ae4fffc51a54a1dae7518ce446825296c",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "PIXELS/L1C/10m/selected.raw",
+            "sha256": "1c2b03331cff97798be7709c64fa10ce9775e648870cdd0ff0205f255dd94dd0",
+            "media_type": "application/octet-stream"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "sentinel2",
+        "container": "safe",
+        "width": 384,
+        "height": 192,
+        "components": 4,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little-endian",
+        "interleave": "band",
+        "organization": "subdataset",
+        "block": null,
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          384,
+          192
+        ],
+        "metadata": {
+          "epsg": 32619,
+          "transform": [
+            300000.0,
+            10.0,
+            0.0,
+            4700040.0,
+            0.0,
+            -10.0
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "Rasterio",
+          "version": "1.4.4"
+        },
+        "driver": {
+          "required": "SENTINEL2",
+          "observed": "SENTINEL2"
+        },
+        "options": {
+          "gdal": "3.8.4",
+          "layout": "CHW"
+        },
+        "pixels": {
+          "path": "PIXELS/L1C/10m/full.raw",
+          "sha256": "7530cd3b437b576f14329654172b4910f2945d50316ef1dbe03f7f59016ab5ec",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "sentinel2-safe-l1c-20m",
+      "artifact": {
+        "path": "L1C.SAFE/MTD_MSIL1C.xml",
+        "sha256": "8195c80b06089b57c11ea37f38069e523745681dcb09a6a12eb8facb31067273",
+        "media_type": "application/xml"
+      },
+      "source": {
+        "id": "sentinel2-synthetic-grouped-safe",
+        "file": {
+          "path": "L1C.SAFE/MTD_MSIL1C.xml",
+          "sha256": "8195c80b06089b57c11ea37f38069e523745681dcb09a6a12eb8facb31067273",
+          "media_type": "application/xml"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_sentinel2_safe_fixtures.py",
+          "revision": "2026-11-20",
+          "retrieved_on": "2026-11-20",
+          "description": "Synthetic compact SAFE metadata and independently distinguishable samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Licensed under the Apache License, Version 2.0."
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "sentinel2-safe-subdatasets",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_sentinel2_safe_fixtures",
+          "--subdatasets",
+          "--reference-sources",
+          "rasterio/_base.pyx",
+          "frmts/sentinel2/sentinel2dataset.cpp"
+        ],
+        "options": {
+          "psd": "15.2",
+          "selector": "20m"
+        },
+        "inputs": [
+          {
+            "path": "../../../../scripts/generate_sentinel2_safe_fixtures.py",
+            "sha256": "f5af1c01be41ce704c8dfd94cc966acbed72973d6f6b4f756035a96ecc9f9b7a",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "../../../../scripts/sentinel2_subdataset_oracle.py",
+            "sha256": "400f05bbb7a71ac060595ddd4401532592d8106c05c54d25cc32498f9b3f6652",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "ORACLE.json",
+            "sha256": "ed88c5db33b423746f5fd9630804616529f123102a1b7d2e4ebfa9805bd4bb00",
+            "media_type": "application/json"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "77e6fe7d0a5c06cf18e30a902e2b64632d588b8a71008a12291f9544e51290cd",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B01.jp2",
+            "sha256": "3ee7f66d88864aaf33959065ad3c2a6f205e2094a64b81a88b5c17eed64f5d43",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B02.jp2",
+            "sha256": "6330e9b03994b8a69784522fd8114508dd762b41515e59161fb23fc56df0c978",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B03.jp2",
+            "sha256": "08054fb12804069eced9e10bfc149cd094c56a81cd1c73d85f7540a1d31b936a",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B04.jp2",
+            "sha256": "3eb500938fae8bd9d7d0a1a6fbbb1d5f5c6265803b266474b97fe962ae0ab91f",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B05.jp2",
+            "sha256": "422c49914ff2c810de7f956af74d91a3090113e70d1b5fbe6e14b82943716e81",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B06.jp2",
+            "sha256": "370b24628bb2f91ad41be126cabb524ae15533f15f565547bb030ccd28fbac58",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B07.jp2",
+            "sha256": "8d130e73faa5f3bca40030440f7248584fd8dbb3b2ef6e1a5bf2c54f5e46b96c",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B08.jp2",
+            "sha256": "817270eec01821a97d04cf3a5cbe68513824c1e616e453e36346f2ea01f9feb0",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B8A.jp2",
+            "sha256": "c46ddb5a7836828c02444563ddfb8bd763c66b59e76a0ab39f600861e40d861f",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B09.jp2",
+            "sha256": "a905d335f10dd9bf38b767f613986f05ef436d180eb59ed2a087e79a7b7a0c7b",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B10.jp2",
+            "sha256": "787f6fd660b501c052fca23e0383855f31a9d65204208b14e6c6b47548dec659",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B11.jp2",
+            "sha256": "d4fc61b425edf215378d91603ce21217415c9d8fe7c35de525c709d4dc958688",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B12.jp2",
+            "sha256": "272c794b90c8c2eef698a220e5bddb95e79c189725d84aa17b6ea50eff9426f2",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_TCI.jp2",
+            "sha256": "6314c316a36eeddf5b78399aa69be84bc602348d99ea1a5911f2df427f9667e6",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "PIXELS/L1C/20m/window.raw",
+            "sha256": "0ed072d6b107129b3f861ca7bcd6d1b9bc746d714729fe23e7af0926ecc7d14a",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "PIXELS/L1C/20m/selected.raw",
+            "sha256": "bdfaac3217b2216e22c6b1058e72fd62b4fefb56fe0e628b0ead22ab75deaef0",
+            "media_type": "application/octet-stream"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "sentinel2",
+        "container": "safe",
+        "width": 192,
+        "height": 96,
+        "components": 6,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little-endian",
+        "interleave": "band",
+        "organization": "subdataset",
+        "block": null,
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          192,
+          96
+        ],
+        "metadata": {
+          "epsg": 32619,
+          "transform": [
+            300000.0,
+            20.0,
+            0.0,
+            4700040.0,
+            0.0,
+            -20.0
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "Rasterio",
+          "version": "1.4.4"
+        },
+        "driver": {
+          "required": "SENTINEL2",
+          "observed": "SENTINEL2"
+        },
+        "options": {
+          "gdal": "3.8.4",
+          "layout": "CHW"
+        },
+        "pixels": {
+          "path": "PIXELS/L1C/20m/full.raw",
+          "sha256": "cb7de3fc324d423609010da3fac2d77b73cf9018ca5e0a1c0bdee860cceb786d",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "sentinel2-safe-l1c-60m",
+      "artifact": {
+        "path": "L1C.SAFE/MTD_MSIL1C.xml",
+        "sha256": "8195c80b06089b57c11ea37f38069e523745681dcb09a6a12eb8facb31067273",
+        "media_type": "application/xml"
+      },
+      "source": {
+        "id": "sentinel2-synthetic-grouped-safe",
+        "file": {
+          "path": "L1C.SAFE/MTD_MSIL1C.xml",
+          "sha256": "8195c80b06089b57c11ea37f38069e523745681dcb09a6a12eb8facb31067273",
+          "media_type": "application/xml"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_sentinel2_safe_fixtures.py",
+          "revision": "2026-11-20",
+          "retrieved_on": "2026-11-20",
+          "description": "Synthetic compact SAFE metadata and independently distinguishable samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Licensed under the Apache License, Version 2.0."
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "sentinel2-safe-subdatasets",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_sentinel2_safe_fixtures",
+          "--subdatasets",
+          "--reference-sources",
+          "rasterio/_base.pyx",
+          "frmts/sentinel2/sentinel2dataset.cpp"
+        ],
+        "options": {
+          "psd": "15.2",
+          "selector": "60m"
+        },
+        "inputs": [
+          {
+            "path": "../../../../scripts/generate_sentinel2_safe_fixtures.py",
+            "sha256": "f5af1c01be41ce704c8dfd94cc966acbed72973d6f6b4f756035a96ecc9f9b7a",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "../../../../scripts/sentinel2_subdataset_oracle.py",
+            "sha256": "400f05bbb7a71ac060595ddd4401532592d8106c05c54d25cc32498f9b3f6652",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "ORACLE.json",
+            "sha256": "ed88c5db33b423746f5fd9630804616529f123102a1b7d2e4ebfa9805bd4bb00",
+            "media_type": "application/json"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "77e6fe7d0a5c06cf18e30a902e2b64632d588b8a71008a12291f9544e51290cd",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B01.jp2",
+            "sha256": "3ee7f66d88864aaf33959065ad3c2a6f205e2094a64b81a88b5c17eed64f5d43",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B02.jp2",
+            "sha256": "6330e9b03994b8a69784522fd8114508dd762b41515e59161fb23fc56df0c978",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B03.jp2",
+            "sha256": "08054fb12804069eced9e10bfc149cd094c56a81cd1c73d85f7540a1d31b936a",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B04.jp2",
+            "sha256": "3eb500938fae8bd9d7d0a1a6fbbb1d5f5c6265803b266474b97fe962ae0ab91f",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B05.jp2",
+            "sha256": "422c49914ff2c810de7f956af74d91a3090113e70d1b5fbe6e14b82943716e81",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B06.jp2",
+            "sha256": "370b24628bb2f91ad41be126cabb524ae15533f15f565547bb030ccd28fbac58",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B07.jp2",
+            "sha256": "8d130e73faa5f3bca40030440f7248584fd8dbb3b2ef6e1a5bf2c54f5e46b96c",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B08.jp2",
+            "sha256": "817270eec01821a97d04cf3a5cbe68513824c1e616e453e36346f2ea01f9feb0",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B8A.jp2",
+            "sha256": "c46ddb5a7836828c02444563ddfb8bd763c66b59e76a0ab39f600861e40d861f",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B09.jp2",
+            "sha256": "a905d335f10dd9bf38b767f613986f05ef436d180eb59ed2a087e79a7b7a0c7b",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B10.jp2",
+            "sha256": "787f6fd660b501c052fca23e0383855f31a9d65204208b14e6c6b47548dec659",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B11.jp2",
+            "sha256": "d4fc61b425edf215378d91603ce21217415c9d8fe7c35de525c709d4dc958688",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B12.jp2",
+            "sha256": "272c794b90c8c2eef698a220e5bddb95e79c189725d84aa17b6ea50eff9426f2",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_TCI.jp2",
+            "sha256": "6314c316a36eeddf5b78399aa69be84bc602348d99ea1a5911f2df427f9667e6",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "PIXELS/L1C/60m/window.raw",
+            "sha256": "c24d905a532a5805daf3e7ce2a3070092b03bdc7629ac9c1930821a4a4c5f940",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "PIXELS/L1C/60m/selected.raw",
+            "sha256": "2ffa513542f9b6b07d2a01ce30fde4acf1908926d7c34c9d986b79ec1cabc234",
+            "media_type": "application/octet-stream"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "sentinel2",
+        "container": "safe",
+        "width": 64,
+        "height": 32,
+        "components": 3,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little-endian",
+        "interleave": "band",
+        "organization": "subdataset",
+        "block": null,
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          64,
+          32
+        ],
+        "metadata": {
+          "epsg": 32619,
+          "transform": [
+            300000.0,
+            60.0,
+            0.0,
+            4700040.0,
+            0.0,
+            -60.0
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "Rasterio",
+          "version": "1.4.4"
+        },
+        "driver": {
+          "required": "SENTINEL2",
+          "observed": "SENTINEL2"
+        },
+        "options": {
+          "gdal": "3.8.4",
+          "layout": "CHW"
+        },
+        "pixels": {
+          "path": "PIXELS/L1C/60m/full.raw",
+          "sha256": "3d546a4ea56ade4d6dd4915f4c25033abaa8eadff6dedf33a465ca2bc8650796",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "sentinel2-safe-l1c-tci",
+      "artifact": {
+        "path": "L1C.SAFE/MTD_MSIL1C.xml",
+        "sha256": "8195c80b06089b57c11ea37f38069e523745681dcb09a6a12eb8facb31067273",
+        "media_type": "application/xml"
+      },
+      "source": {
+        "id": "sentinel2-synthetic-grouped-safe",
+        "file": {
+          "path": "L1C.SAFE/MTD_MSIL1C.xml",
+          "sha256": "8195c80b06089b57c11ea37f38069e523745681dcb09a6a12eb8facb31067273",
+          "media_type": "application/xml"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_sentinel2_safe_fixtures.py",
+          "revision": "2026-11-20",
+          "retrieved_on": "2026-11-20",
+          "description": "Synthetic compact SAFE metadata and independently distinguishable samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Licensed under the Apache License, Version 2.0."
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "sentinel2-safe-subdatasets",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_sentinel2_safe_fixtures",
+          "--subdatasets",
+          "--reference-sources",
+          "rasterio/_base.pyx",
+          "frmts/sentinel2/sentinel2dataset.cpp"
+        ],
+        "options": {
+          "psd": "15.2",
+          "selector": "TCI"
+        },
+        "inputs": [
+          {
+            "path": "../../../../scripts/generate_sentinel2_safe_fixtures.py",
+            "sha256": "f5af1c01be41ce704c8dfd94cc966acbed72973d6f6b4f756035a96ecc9f9b7a",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "../../../../scripts/sentinel2_subdataset_oracle.py",
+            "sha256": "400f05bbb7a71ac060595ddd4401532592d8106c05c54d25cc32498f9b3f6652",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "ORACLE.json",
+            "sha256": "ed88c5db33b423746f5fd9630804616529f123102a1b7d2e4ebfa9805bd4bb00",
+            "media_type": "application/json"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "77e6fe7d0a5c06cf18e30a902e2b64632d588b8a71008a12291f9544e51290cd",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B01.jp2",
+            "sha256": "3ee7f66d88864aaf33959065ad3c2a6f205e2094a64b81a88b5c17eed64f5d43",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B02.jp2",
+            "sha256": "6330e9b03994b8a69784522fd8114508dd762b41515e59161fb23fc56df0c978",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B03.jp2",
+            "sha256": "08054fb12804069eced9e10bfc149cd094c56a81cd1c73d85f7540a1d31b936a",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B04.jp2",
+            "sha256": "3eb500938fae8bd9d7d0a1a6fbbb1d5f5c6265803b266474b97fe962ae0ab91f",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B05.jp2",
+            "sha256": "422c49914ff2c810de7f956af74d91a3090113e70d1b5fbe6e14b82943716e81",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B06.jp2",
+            "sha256": "370b24628bb2f91ad41be126cabb524ae15533f15f565547bb030ccd28fbac58",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B07.jp2",
+            "sha256": "8d130e73faa5f3bca40030440f7248584fd8dbb3b2ef6e1a5bf2c54f5e46b96c",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B08.jp2",
+            "sha256": "817270eec01821a97d04cf3a5cbe68513824c1e616e453e36346f2ea01f9feb0",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B8A.jp2",
+            "sha256": "c46ddb5a7836828c02444563ddfb8bd763c66b59e76a0ab39f600861e40d861f",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B09.jp2",
+            "sha256": "a905d335f10dd9bf38b767f613986f05ef436d180eb59ed2a087e79a7b7a0c7b",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B10.jp2",
+            "sha256": "787f6fd660b501c052fca23e0383855f31a9d65204208b14e6c6b47548dec659",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B11.jp2",
+            "sha256": "d4fc61b425edf215378d91603ce21217415c9d8fe7c35de525c709d4dc958688",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B12.jp2",
+            "sha256": "272c794b90c8c2eef698a220e5bddb95e79c189725d84aa17b6ea50eff9426f2",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_TCI.jp2",
+            "sha256": "6314c316a36eeddf5b78399aa69be84bc602348d99ea1a5911f2df427f9667e6",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "PIXELS/L1C/TCI/window.raw",
+            "sha256": "b377af23e40161987da67548f9464e4c054b40fe6644fb2e32f23effde3a8841",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "PIXELS/L1C/TCI/selected.raw",
+            "sha256": "5d91e7ef9c0c1747f3f921bbe3f172693aa9e195e6c13def9e7859e13c4af122",
+            "media_type": "application/octet-stream"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "sentinel2",
+        "container": "safe",
+        "width": 384,
+        "height": 192,
+        "components": 3,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "little-endian",
+        "interleave": "band",
+        "organization": "subdataset",
+        "block": null,
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          384,
+          192
+        ],
+        "metadata": {
+          "epsg": 32619,
+          "transform": [
+            300000.0,
+            10.0,
+            0.0,
+            4700040.0,
+            0.0,
+            -10.0
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "Rasterio",
+          "version": "1.4.4"
+        },
+        "driver": {
+          "required": "SENTINEL2",
+          "observed": "SENTINEL2"
+        },
+        "options": {
+          "gdal": "3.8.4",
+          "layout": "CHW"
+        },
+        "pixels": {
+          "path": "PIXELS/L1C/TCI/full.raw",
+          "sha256": "df15ca7ce3bbfab7c6f893f08fae12cd4f4978c908d387685fb00017af4eba20",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "sentinel2-safe-l2a-10m",
+      "artifact": {
+        "path": "L2A.SAFE/MTD_MSIL2A.xml",
+        "sha256": "37982c48c56cd5eee17f3afc593377c8c88d613c9728d1ebd56f8df06b96681b",
+        "media_type": "application/xml"
+      },
+      "source": {
+        "id": "sentinel2-synthetic-grouped-safe",
+        "file": {
+          "path": "L2A.SAFE/MTD_MSIL2A.xml",
+          "sha256": "37982c48c56cd5eee17f3afc593377c8c88d613c9728d1ebd56f8df06b96681b",
+          "media_type": "application/xml"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_sentinel2_safe_fixtures.py",
+          "revision": "2026-11-20",
+          "retrieved_on": "2026-11-20",
+          "description": "Synthetic compact SAFE metadata and independently distinguishable samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Licensed under the Apache License, Version 2.0."
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "sentinel2-safe-subdatasets",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_sentinel2_safe_fixtures",
+          "--subdatasets",
+          "--reference-sources",
+          "rasterio/_base.pyx",
+          "frmts/sentinel2/sentinel2dataset.cpp"
+        ],
+        "options": {
+          "psd": "15.2",
+          "selector": "10m"
+        },
+        "inputs": [
+          {
+            "path": "../../../../scripts/generate_sentinel2_safe_fixtures.py",
+            "sha256": "f5af1c01be41ce704c8dfd94cc966acbed72973d6f6b4f756035a96ecc9f9b7a",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "../../../../scripts/sentinel2_subdataset_oracle.py",
+            "sha256": "400f05bbb7a71ac060595ddd4401532592d8106c05c54d25cc32498f9b3f6652",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "ORACLE.json",
+            "sha256": "ed88c5db33b423746f5fd9630804616529f123102a1b7d2e4ebfa9805bd4bb00",
+            "media_type": "application/json"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "42a4cfa8be12aa05c991cc58cf96d13c07dc60f825a4d632696f164e8a64f5d2",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_B01_60m.jp2",
+            "sha256": "3ee7f66d88864aaf33959065ad3c2a6f205e2094a64b81a88b5c17eed64f5d43",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R10m/T19TCJ_20200102T030405_B02_10m.jp2",
+            "sha256": "6330e9b03994b8a69784522fd8114508dd762b41515e59161fb23fc56df0c978",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R10m/T19TCJ_20200102T030405_B03_10m.jp2",
+            "sha256": "08054fb12804069eced9e10bfc149cd094c56a81cd1c73d85f7540a1d31b936a",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R10m/T19TCJ_20200102T030405_B04_10m.jp2",
+            "sha256": "3eb500938fae8bd9d7d0a1a6fbbb1d5f5c6265803b266474b97fe962ae0ab91f",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B05_20m.jp2",
+            "sha256": "422c49914ff2c810de7f956af74d91a3090113e70d1b5fbe6e14b82943716e81",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B06_20m.jp2",
+            "sha256": "370b24628bb2f91ad41be126cabb524ae15533f15f565547bb030ccd28fbac58",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B07_20m.jp2",
+            "sha256": "8d130e73faa5f3bca40030440f7248584fd8dbb3b2ef6e1a5bf2c54f5e46b96c",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R10m/T19TCJ_20200102T030405_B08_10m.jp2",
+            "sha256": "817270eec01821a97d04cf3a5cbe68513824c1e616e453e36346f2ea01f9feb0",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B8A_20m.jp2",
+            "sha256": "c46ddb5a7836828c02444563ddfb8bd763c66b59e76a0ab39f600861e40d861f",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_B09_60m.jp2",
+            "sha256": "a905d335f10dd9bf38b767f613986f05ef436d180eb59ed2a087e79a7b7a0c7b",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B11_20m.jp2",
+            "sha256": "bebf934e8bb588e13051f67930b9dfaadd9b6e122682e03471f856d1413cce42",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B12_20m.jp2",
+            "sha256": "d4fc61b425edf215378d91603ce21217415c9d8fe7c35de525c709d4dc958688",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R10m/T19TCJ_20200102T030405_TCI_10m.jp2",
+            "sha256": "aa67ee18107390d6c2eb0a4952b83ae804675a59c9065a73c3a8addde13fdbcd",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B02_20m.jp2",
+            "sha256": "77b7d25d42754bb10989faeb17dfe41566230f9d1247e98add649d942ae4487a",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_AOT_20m.jp2",
+            "sha256": "b139d698c45e0d34ff16672bb61099f7053b03bcc5b699db4422f0d4269509fb",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_WVP_20m.jp2",
+            "sha256": "4867f1d9fdf57ec14f627d8845ecc1c43c03a0d0209c69c0b37cca730ce9a1bf",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_SCL_20m.jp2",
+            "sha256": "1f1a1678c9956fb9fb4dd26955246c259c9576584f7963ea85377c5a6c5fdfaf",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/QI_DATA/MSK_CLDPRB_20m.jp2",
+            "sha256": "802e4b606460c12c4fd6ebc6b1654db1585687ad53c4f62b17b2fd574fab24f2",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/QI_DATA/MSK_SNWPRB_20m.jp2",
+            "sha256": "6be0d238d0698a9713da8230bda1ff3d82f983cd4234d826a2b341ff11155b35",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_B02_60m.jp2",
+            "sha256": "103b22b3ed005e0e21c572feb48b10d370ce48991e70bd9ed8218a8a689d9d53",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_AOT_60m.jp2",
+            "sha256": "304a07a2999a4203b32e86c67244ce97aea5cb28874dd3d14cd61badb3eb3a99",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_WVP_60m.jp2",
+            "sha256": "34578343e8d88dbb485beb1df47968c151ea61da2ea28ac4e18322ea7be034e1",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_SCL_60m.jp2",
+            "sha256": "95538c7dcde3507acdf9a3795e5b13061a24e3dc085101a5a19ff5651032835a",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/QI_DATA/MSK_CLDPRB_60m.jp2",
+            "sha256": "21f60e2c7975aa31e645ac2604606dd634a76c611d3bd7eb72b83819a463da1c",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/QI_DATA/MSK_SNWPRB_60m.jp2",
+            "sha256": "7ac057bc316d5a92f6909282913a1679f4c02c135d6bf3f0217ae8f8500d9ecd",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "PIXELS/L2A/10m/window.raw",
+            "sha256": "8b3f46bc3a2235dccae61c4934870d8ae4fffc51a54a1dae7518ce446825296c",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "PIXELS/L2A/10m/selected.raw",
+            "sha256": "1c2b03331cff97798be7709c64fa10ce9775e648870cdd0ff0205f255dd94dd0",
+            "media_type": "application/octet-stream"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "sentinel2",
+        "container": "safe",
+        "width": 384,
+        "height": 192,
+        "components": 4,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little-endian",
+        "interleave": "band",
+        "organization": "subdataset",
+        "block": null,
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          384,
+          192
+        ],
+        "metadata": {
+          "epsg": 32619,
+          "transform": [
+            300000.0,
+            10.0,
+            0.0,
+            4700040.0,
+            0.0,
+            -10.0
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "Rasterio",
+          "version": "1.4.4"
+        },
+        "driver": {
+          "required": "SENTINEL2",
+          "observed": "SENTINEL2"
+        },
+        "options": {
+          "gdal": "3.8.4",
+          "layout": "CHW"
+        },
+        "pixels": {
+          "path": "PIXELS/L2A/10m/full.raw",
+          "sha256": "7530cd3b437b576f14329654172b4910f2945d50316ef1dbe03f7f59016ab5ec",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "sentinel2-safe-l2a-20m",
+      "artifact": {
+        "path": "L2A.SAFE/MTD_MSIL2A.xml",
+        "sha256": "37982c48c56cd5eee17f3afc593377c8c88d613c9728d1ebd56f8df06b96681b",
+        "media_type": "application/xml"
+      },
+      "source": {
+        "id": "sentinel2-synthetic-grouped-safe",
+        "file": {
+          "path": "L2A.SAFE/MTD_MSIL2A.xml",
+          "sha256": "37982c48c56cd5eee17f3afc593377c8c88d613c9728d1ebd56f8df06b96681b",
+          "media_type": "application/xml"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_sentinel2_safe_fixtures.py",
+          "revision": "2026-11-20",
+          "retrieved_on": "2026-11-20",
+          "description": "Synthetic compact SAFE metadata and independently distinguishable samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Licensed under the Apache License, Version 2.0."
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "sentinel2-safe-subdatasets",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_sentinel2_safe_fixtures",
+          "--subdatasets",
+          "--reference-sources",
+          "rasterio/_base.pyx",
+          "frmts/sentinel2/sentinel2dataset.cpp"
+        ],
+        "options": {
+          "psd": "15.2",
+          "selector": "20m"
+        },
+        "inputs": [
+          {
+            "path": "../../../../scripts/generate_sentinel2_safe_fixtures.py",
+            "sha256": "f5af1c01be41ce704c8dfd94cc966acbed72973d6f6b4f756035a96ecc9f9b7a",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "../../../../scripts/sentinel2_subdataset_oracle.py",
+            "sha256": "400f05bbb7a71ac060595ddd4401532592d8106c05c54d25cc32498f9b3f6652",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "ORACLE.json",
+            "sha256": "ed88c5db33b423746f5fd9630804616529f123102a1b7d2e4ebfa9805bd4bb00",
+            "media_type": "application/json"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "42a4cfa8be12aa05c991cc58cf96d13c07dc60f825a4d632696f164e8a64f5d2",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_B01_60m.jp2",
+            "sha256": "3ee7f66d88864aaf33959065ad3c2a6f205e2094a64b81a88b5c17eed64f5d43",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R10m/T19TCJ_20200102T030405_B02_10m.jp2",
+            "sha256": "6330e9b03994b8a69784522fd8114508dd762b41515e59161fb23fc56df0c978",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R10m/T19TCJ_20200102T030405_B03_10m.jp2",
+            "sha256": "08054fb12804069eced9e10bfc149cd094c56a81cd1c73d85f7540a1d31b936a",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R10m/T19TCJ_20200102T030405_B04_10m.jp2",
+            "sha256": "3eb500938fae8bd9d7d0a1a6fbbb1d5f5c6265803b266474b97fe962ae0ab91f",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B05_20m.jp2",
+            "sha256": "422c49914ff2c810de7f956af74d91a3090113e70d1b5fbe6e14b82943716e81",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B06_20m.jp2",
+            "sha256": "370b24628bb2f91ad41be126cabb524ae15533f15f565547bb030ccd28fbac58",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B07_20m.jp2",
+            "sha256": "8d130e73faa5f3bca40030440f7248584fd8dbb3b2ef6e1a5bf2c54f5e46b96c",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R10m/T19TCJ_20200102T030405_B08_10m.jp2",
+            "sha256": "817270eec01821a97d04cf3a5cbe68513824c1e616e453e36346f2ea01f9feb0",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B8A_20m.jp2",
+            "sha256": "c46ddb5a7836828c02444563ddfb8bd763c66b59e76a0ab39f600861e40d861f",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_B09_60m.jp2",
+            "sha256": "a905d335f10dd9bf38b767f613986f05ef436d180eb59ed2a087e79a7b7a0c7b",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B11_20m.jp2",
+            "sha256": "bebf934e8bb588e13051f67930b9dfaadd9b6e122682e03471f856d1413cce42",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B12_20m.jp2",
+            "sha256": "d4fc61b425edf215378d91603ce21217415c9d8fe7c35de525c709d4dc958688",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R10m/T19TCJ_20200102T030405_TCI_10m.jp2",
+            "sha256": "aa67ee18107390d6c2eb0a4952b83ae804675a59c9065a73c3a8addde13fdbcd",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B02_20m.jp2",
+            "sha256": "77b7d25d42754bb10989faeb17dfe41566230f9d1247e98add649d942ae4487a",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_AOT_20m.jp2",
+            "sha256": "b139d698c45e0d34ff16672bb61099f7053b03bcc5b699db4422f0d4269509fb",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_WVP_20m.jp2",
+            "sha256": "4867f1d9fdf57ec14f627d8845ecc1c43c03a0d0209c69c0b37cca730ce9a1bf",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_SCL_20m.jp2",
+            "sha256": "1f1a1678c9956fb9fb4dd26955246c259c9576584f7963ea85377c5a6c5fdfaf",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/QI_DATA/MSK_CLDPRB_20m.jp2",
+            "sha256": "802e4b606460c12c4fd6ebc6b1654db1585687ad53c4f62b17b2fd574fab24f2",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/QI_DATA/MSK_SNWPRB_20m.jp2",
+            "sha256": "6be0d238d0698a9713da8230bda1ff3d82f983cd4234d826a2b341ff11155b35",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_B02_60m.jp2",
+            "sha256": "103b22b3ed005e0e21c572feb48b10d370ce48991e70bd9ed8218a8a689d9d53",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_AOT_60m.jp2",
+            "sha256": "304a07a2999a4203b32e86c67244ce97aea5cb28874dd3d14cd61badb3eb3a99",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_WVP_60m.jp2",
+            "sha256": "34578343e8d88dbb485beb1df47968c151ea61da2ea28ac4e18322ea7be034e1",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_SCL_60m.jp2",
+            "sha256": "95538c7dcde3507acdf9a3795e5b13061a24e3dc085101a5a19ff5651032835a",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/QI_DATA/MSK_CLDPRB_60m.jp2",
+            "sha256": "21f60e2c7975aa31e645ac2604606dd634a76c611d3bd7eb72b83819a463da1c",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/QI_DATA/MSK_SNWPRB_60m.jp2",
+            "sha256": "7ac057bc316d5a92f6909282913a1679f4c02c135d6bf3f0217ae8f8500d9ecd",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "PIXELS/L2A/20m/window.raw",
+            "sha256": "79de6f4eb1b8bc4007192300ca59f793fc99ae022a3b518ccb149d81c5aeffc0",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "PIXELS/L2A/20m/selected.raw",
+            "sha256": "850b5b9958f60238a01db217429508593107e69d9ed07430d135abea69b3c8bc",
+            "media_type": "application/octet-stream"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "sentinel2",
+        "container": "safe",
+        "width": 192,
+        "height": 96,
+        "components": 11,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little-endian",
+        "interleave": "band",
+        "organization": "subdataset",
+        "block": null,
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          192,
+          96
+        ],
+        "metadata": {
+          "epsg": 32619,
+          "transform": [
+            300000.0,
+            20.0,
+            0.0,
+            4700040.0,
+            0.0,
+            -20.0
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "Rasterio",
+          "version": "1.4.4"
+        },
+        "driver": {
+          "required": "SENTINEL2",
+          "observed": "SENTINEL2"
+        },
+        "options": {
+          "gdal": "3.8.4",
+          "layout": "CHW"
+        },
+        "pixels": {
+          "path": "PIXELS/L2A/20m/full.raw",
+          "sha256": "400a7d9390a8d6a81390ebccb3e38d254e46de005483cb47ffc50cdd971cc046",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "sentinel2-safe-l2a-60m",
+      "artifact": {
+        "path": "L2A.SAFE/MTD_MSIL2A.xml",
+        "sha256": "37982c48c56cd5eee17f3afc593377c8c88d613c9728d1ebd56f8df06b96681b",
+        "media_type": "application/xml"
+      },
+      "source": {
+        "id": "sentinel2-synthetic-grouped-safe",
+        "file": {
+          "path": "L2A.SAFE/MTD_MSIL2A.xml",
+          "sha256": "37982c48c56cd5eee17f3afc593377c8c88d613c9728d1ebd56f8df06b96681b",
+          "media_type": "application/xml"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_sentinel2_safe_fixtures.py",
+          "revision": "2026-11-20",
+          "retrieved_on": "2026-11-20",
+          "description": "Synthetic compact SAFE metadata and independently distinguishable samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Licensed under the Apache License, Version 2.0."
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "sentinel2-safe-subdatasets",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_sentinel2_safe_fixtures",
+          "--subdatasets",
+          "--reference-sources",
+          "rasterio/_base.pyx",
+          "frmts/sentinel2/sentinel2dataset.cpp"
+        ],
+        "options": {
+          "psd": "15.2",
+          "selector": "60m"
+        },
+        "inputs": [
+          {
+            "path": "../../../../scripts/generate_sentinel2_safe_fixtures.py",
+            "sha256": "f5af1c01be41ce704c8dfd94cc966acbed72973d6f6b4f756035a96ecc9f9b7a",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "../../../../scripts/sentinel2_subdataset_oracle.py",
+            "sha256": "400f05bbb7a71ac060595ddd4401532592d8106c05c54d25cc32498f9b3f6652",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "ORACLE.json",
+            "sha256": "ed88c5db33b423746f5fd9630804616529f123102a1b7d2e4ebfa9805bd4bb00",
+            "media_type": "application/json"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "42a4cfa8be12aa05c991cc58cf96d13c07dc60f825a4d632696f164e8a64f5d2",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_B01_60m.jp2",
+            "sha256": "3ee7f66d88864aaf33959065ad3c2a6f205e2094a64b81a88b5c17eed64f5d43",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R10m/T19TCJ_20200102T030405_B02_10m.jp2",
+            "sha256": "6330e9b03994b8a69784522fd8114508dd762b41515e59161fb23fc56df0c978",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R10m/T19TCJ_20200102T030405_B03_10m.jp2",
+            "sha256": "08054fb12804069eced9e10bfc149cd094c56a81cd1c73d85f7540a1d31b936a",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R10m/T19TCJ_20200102T030405_B04_10m.jp2",
+            "sha256": "3eb500938fae8bd9d7d0a1a6fbbb1d5f5c6265803b266474b97fe962ae0ab91f",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B05_20m.jp2",
+            "sha256": "422c49914ff2c810de7f956af74d91a3090113e70d1b5fbe6e14b82943716e81",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B06_20m.jp2",
+            "sha256": "370b24628bb2f91ad41be126cabb524ae15533f15f565547bb030ccd28fbac58",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B07_20m.jp2",
+            "sha256": "8d130e73faa5f3bca40030440f7248584fd8dbb3b2ef6e1a5bf2c54f5e46b96c",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R10m/T19TCJ_20200102T030405_B08_10m.jp2",
+            "sha256": "817270eec01821a97d04cf3a5cbe68513824c1e616e453e36346f2ea01f9feb0",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B8A_20m.jp2",
+            "sha256": "c46ddb5a7836828c02444563ddfb8bd763c66b59e76a0ab39f600861e40d861f",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_B09_60m.jp2",
+            "sha256": "a905d335f10dd9bf38b767f613986f05ef436d180eb59ed2a087e79a7b7a0c7b",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B11_20m.jp2",
+            "sha256": "bebf934e8bb588e13051f67930b9dfaadd9b6e122682e03471f856d1413cce42",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B12_20m.jp2",
+            "sha256": "d4fc61b425edf215378d91603ce21217415c9d8fe7c35de525c709d4dc958688",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R10m/T19TCJ_20200102T030405_TCI_10m.jp2",
+            "sha256": "aa67ee18107390d6c2eb0a4952b83ae804675a59c9065a73c3a8addde13fdbcd",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B02_20m.jp2",
+            "sha256": "77b7d25d42754bb10989faeb17dfe41566230f9d1247e98add649d942ae4487a",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_AOT_20m.jp2",
+            "sha256": "b139d698c45e0d34ff16672bb61099f7053b03bcc5b699db4422f0d4269509fb",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_WVP_20m.jp2",
+            "sha256": "4867f1d9fdf57ec14f627d8845ecc1c43c03a0d0209c69c0b37cca730ce9a1bf",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_SCL_20m.jp2",
+            "sha256": "1f1a1678c9956fb9fb4dd26955246c259c9576584f7963ea85377c5a6c5fdfaf",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/QI_DATA/MSK_CLDPRB_20m.jp2",
+            "sha256": "802e4b606460c12c4fd6ebc6b1654db1585687ad53c4f62b17b2fd574fab24f2",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/QI_DATA/MSK_SNWPRB_20m.jp2",
+            "sha256": "6be0d238d0698a9713da8230bda1ff3d82f983cd4234d826a2b341ff11155b35",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_B02_60m.jp2",
+            "sha256": "103b22b3ed005e0e21c572feb48b10d370ce48991e70bd9ed8218a8a689d9d53",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_AOT_60m.jp2",
+            "sha256": "304a07a2999a4203b32e86c67244ce97aea5cb28874dd3d14cd61badb3eb3a99",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_WVP_60m.jp2",
+            "sha256": "34578343e8d88dbb485beb1df47968c151ea61da2ea28ac4e18322ea7be034e1",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_SCL_60m.jp2",
+            "sha256": "95538c7dcde3507acdf9a3795e5b13061a24e3dc085101a5a19ff5651032835a",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/QI_DATA/MSK_CLDPRB_60m.jp2",
+            "sha256": "21f60e2c7975aa31e645ac2604606dd634a76c611d3bd7eb72b83819a463da1c",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/QI_DATA/MSK_SNWPRB_60m.jp2",
+            "sha256": "7ac057bc316d5a92f6909282913a1679f4c02c135d6bf3f0217ae8f8500d9ecd",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "PIXELS/L2A/60m/window.raw",
+            "sha256": "7d9541943a1bd7af423c8a6afbf12ed1963d2067693dd5eabd94cf39f0dcce81",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "PIXELS/L2A/60m/selected.raw",
+            "sha256": "7494eb447062e9bdf8d85de93d3413749937d580c0d43ace01ceb78975dde236",
+            "media_type": "application/octet-stream"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "sentinel2",
+        "container": "safe",
+        "width": 64,
+        "height": 32,
+        "components": 7,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little-endian",
+        "interleave": "band",
+        "organization": "subdataset",
+        "block": null,
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          64,
+          32
+        ],
+        "metadata": {
+          "epsg": 32619,
+          "transform": [
+            300000.0,
+            60.0,
+            0.0,
+            4700040.0,
+            0.0,
+            -60.0
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "Rasterio",
+          "version": "1.4.4"
+        },
+        "driver": {
+          "required": "SENTINEL2",
+          "observed": "SENTINEL2"
+        },
+        "options": {
+          "gdal": "3.8.4",
+          "layout": "CHW"
+        },
+        "pixels": {
+          "path": "PIXELS/L2A/60m/full.raw",
+          "sha256": "692801781bbd2ebdc19014ecde757dee0447d20b094b42336f8774fdf8f8760a",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "sentinel2-safe-l2a-tci",
+      "artifact": {
+        "path": "L2A.SAFE/MTD_MSIL2A.xml",
+        "sha256": "37982c48c56cd5eee17f3afc593377c8c88d613c9728d1ebd56f8df06b96681b",
+        "media_type": "application/xml"
+      },
+      "source": {
+        "id": "sentinel2-synthetic-grouped-safe",
+        "file": {
+          "path": "L2A.SAFE/MTD_MSIL2A.xml",
+          "sha256": "37982c48c56cd5eee17f3afc593377c8c88d613c9728d1ebd56f8df06b96681b",
+          "media_type": "application/xml"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_sentinel2_safe_fixtures.py",
+          "revision": "2026-11-20",
+          "retrieved_on": "2026-11-20",
+          "description": "Synthetic compact SAFE metadata and independently distinguishable samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Licensed under the Apache License, Version 2.0."
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "sentinel2-safe-subdatasets",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_sentinel2_safe_fixtures",
+          "--subdatasets",
+          "--reference-sources",
+          "rasterio/_base.pyx",
+          "frmts/sentinel2/sentinel2dataset.cpp"
+        ],
+        "options": {
+          "psd": "15.2",
+          "selector": "TCI"
+        },
+        "inputs": [
+          {
+            "path": "../../../../scripts/generate_sentinel2_safe_fixtures.py",
+            "sha256": "f5af1c01be41ce704c8dfd94cc966acbed72973d6f6b4f756035a96ecc9f9b7a",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "../../../../scripts/sentinel2_subdataset_oracle.py",
+            "sha256": "400f05bbb7a71ac060595ddd4401532592d8106c05c54d25cc32498f9b3f6652",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "ORACLE.json",
+            "sha256": "ed88c5db33b423746f5fd9630804616529f123102a1b7d2e4ebfa9805bd4bb00",
+            "media_type": "application/json"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/MTD_TL.xml",
+            "sha256": "42a4cfa8be12aa05c991cc58cf96d13c07dc60f825a4d632696f164e8a64f5d2",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_B01_60m.jp2",
+            "sha256": "3ee7f66d88864aaf33959065ad3c2a6f205e2094a64b81a88b5c17eed64f5d43",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R10m/T19TCJ_20200102T030405_B02_10m.jp2",
+            "sha256": "6330e9b03994b8a69784522fd8114508dd762b41515e59161fb23fc56df0c978",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R10m/T19TCJ_20200102T030405_B03_10m.jp2",
+            "sha256": "08054fb12804069eced9e10bfc149cd094c56a81cd1c73d85f7540a1d31b936a",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R10m/T19TCJ_20200102T030405_B04_10m.jp2",
+            "sha256": "3eb500938fae8bd9d7d0a1a6fbbb1d5f5c6265803b266474b97fe962ae0ab91f",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B05_20m.jp2",
+            "sha256": "422c49914ff2c810de7f956af74d91a3090113e70d1b5fbe6e14b82943716e81",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B06_20m.jp2",
+            "sha256": "370b24628bb2f91ad41be126cabb524ae15533f15f565547bb030ccd28fbac58",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B07_20m.jp2",
+            "sha256": "8d130e73faa5f3bca40030440f7248584fd8dbb3b2ef6e1a5bf2c54f5e46b96c",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R10m/T19TCJ_20200102T030405_B08_10m.jp2",
+            "sha256": "817270eec01821a97d04cf3a5cbe68513824c1e616e453e36346f2ea01f9feb0",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B8A_20m.jp2",
+            "sha256": "c46ddb5a7836828c02444563ddfb8bd763c66b59e76a0ab39f600861e40d861f",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_B09_60m.jp2",
+            "sha256": "a905d335f10dd9bf38b767f613986f05ef436d180eb59ed2a087e79a7b7a0c7b",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B11_20m.jp2",
+            "sha256": "bebf934e8bb588e13051f67930b9dfaadd9b6e122682e03471f856d1413cce42",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B12_20m.jp2",
+            "sha256": "d4fc61b425edf215378d91603ce21217415c9d8fe7c35de525c709d4dc958688",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R10m/T19TCJ_20200102T030405_TCI_10m.jp2",
+            "sha256": "aa67ee18107390d6c2eb0a4952b83ae804675a59c9065a73c3a8addde13fdbcd",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B02_20m.jp2",
+            "sha256": "77b7d25d42754bb10989faeb17dfe41566230f9d1247e98add649d942ae4487a",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_AOT_20m.jp2",
+            "sha256": "b139d698c45e0d34ff16672bb61099f7053b03bcc5b699db4422f0d4269509fb",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_WVP_20m.jp2",
+            "sha256": "4867f1d9fdf57ec14f627d8845ecc1c43c03a0d0209c69c0b37cca730ce9a1bf",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_SCL_20m.jp2",
+            "sha256": "1f1a1678c9956fb9fb4dd26955246c259c9576584f7963ea85377c5a6c5fdfaf",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/QI_DATA/MSK_CLDPRB_20m.jp2",
+            "sha256": "802e4b606460c12c4fd6ebc6b1654db1585687ad53c4f62b17b2fd574fab24f2",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/QI_DATA/MSK_SNWPRB_20m.jp2",
+            "sha256": "6be0d238d0698a9713da8230bda1ff3d82f983cd4234d826a2b341ff11155b35",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_B02_60m.jp2",
+            "sha256": "103b22b3ed005e0e21c572feb48b10d370ce48991e70bd9ed8218a8a689d9d53",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_AOT_60m.jp2",
+            "sha256": "304a07a2999a4203b32e86c67244ce97aea5cb28874dd3d14cd61badb3eb3a99",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_WVP_60m.jp2",
+            "sha256": "34578343e8d88dbb485beb1df47968c151ea61da2ea28ac4e18322ea7be034e1",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_SCL_60m.jp2",
+            "sha256": "95538c7dcde3507acdf9a3795e5b13061a24e3dc085101a5a19ff5651032835a",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/QI_DATA/MSK_CLDPRB_60m.jp2",
+            "sha256": "21f60e2c7975aa31e645ac2604606dd634a76c611d3bd7eb72b83819a463da1c",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/QI_DATA/MSK_SNWPRB_60m.jp2",
+            "sha256": "7ac057bc316d5a92f6909282913a1679f4c02c135d6bf3f0217ae8f8500d9ecd",
+            "media_type": "image/jp2"
+          },
+          {
+            "path": "PIXELS/L2A/TCI/window.raw",
+            "sha256": "e72a399eccdf2e97cf93f070e8c2c8691fddf99c8e673ae5f1d9d3b567d98324",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "PIXELS/L2A/TCI/selected.raw",
+            "sha256": "08ad0c032cc978c326b17b3b00d3d18a1ecbbff0e25e7b38b35d8dc526ba31a1",
+            "media_type": "application/octet-stream"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "sentinel2",
+        "container": "safe",
+        "width": 384,
+        "height": 192,
+        "components": 3,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "little-endian",
+        "interleave": "band",
+        "organization": "subdataset",
+        "block": null,
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": [
+          0,
+          0,
+          384,
+          192
+        ],
+        "metadata": {
+          "epsg": 32619,
+          "transform": [
+            300000.0,
+            10.0,
+            0.0,
+            4700040.0,
+            0.0,
+            -10.0
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "Rasterio",
+          "version": "1.4.4"
+        },
+        "driver": {
+          "required": "SENTINEL2",
+          "observed": "SENTINEL2"
+        },
+        "options": {
+          "gdal": "3.8.4",
+          "layout": "CHW"
+        },
+        "pixels": {
+          "path": "PIXELS/L2A/TCI/full.raw",
+          "sha256": "1723131d66cb29b016912ce4eae43457446575f386e175d45ba96535a53f6672",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    }
+  ]
+}

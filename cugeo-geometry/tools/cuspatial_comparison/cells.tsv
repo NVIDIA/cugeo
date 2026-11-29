@@ -1,0 +1,41 @@
+family	cell	reason
+points	n=2^16,p=4096,v=64,d=uniform,h=0	points sweep: throughput against point count, 2^16 points
+points	n=2^18,p=4096,v=64,d=uniform,h=0	points sweep: throughput against point count, 2^18 points
+points	n=2^20,p=4096,v=64,d=uniform,h=0	points sweep: throughput against point count, 2^20 points
+points	n=2^22,p=4096,v=64,d=uniform,h=0	points sweep: throughput against point count, 2^22 points
+points	n=2^24,p=4096,v=64,d=uniform,h=0	center cell
+points	n=2^26,p=4096,v=64,d=uniform,h=0	points sweep: throughput against point count, 2^26 points
+points	n=2^27,p=4096,v=64,d=uniform,h=0	points sweep: throughput against point count, 2^27 points
+points	n=2^28,p=4096,v=64,d=uniform,h=0	points sweep: throughput against point count, 2^28 points
+points	n=2^29,p=4096,v=64,d=uniform,h=0	points sweep: throughput against point count, 2^29 points
+points	n=2^30,p=4096,v=64,d=uniform,h=0	points sweep: throughput against point count, 2^30 points
+polygons	n=2^24,p=16,v=64,d=uniform,h=0	polygon count sweep: 16 polygons
+polygons	n=2^24,p=256,v=64,d=uniform,h=0	polygon count sweep: 256 polygons
+polygons	n=2^24,p=4096,v=64,d=uniform,h=0	center cell
+polygons	n=2^24,p=65536,v=64,d=uniform,h=0	polygon count sweep: 65536 polygons
+polygons	n=2^24,p=2^20,v=64,d=uniform,h=0	polygon count sweep: 2^20 polygons
+vertices	n=2^24,p=4096,v=8,d=uniform,h=0	vertices per polygon sweep: 8 vertices
+vertices	n=2^24,p=4096,v=64,d=uniform,h=0	center cell
+vertices	n=2^24,p=4096,v=512,d=uniform,h=0	vertices per polygon sweep: 512 vertices
+vertices	n=2^24,p=4096,v=4096,d=uniform,h=0	vertices per polygon sweep: 4096 vertices
+vertices	n=2^24,p=4096,v=16384,d=uniform,h=0	vertices per polygon sweep: 16384 vertices
+shape	n=2^24,p=4096,v=64,d=uniform,h=0	center cell
+shape	n=2^24,p=4096,v=64,d=clustered,h=0	distribution: 64 Gaussian clusters
+shape	n=2^24,p=4096,v=64,d=skewed,h=0	distribution: density skewed toward one corner
+shape	n=2^24,p=4096,v=64,d=uniform,h=1	holes: one hole per polygon
+corners	n=2^26,p=16,v=64,d=uniform,h=0	many points, few small polygons: few quadrants meet each polygon box, at a point count cuSpatial holds
+corners	n=2^28,p=16,v=64,d=uniform,h=0	many points, few small polygons: few quadrants meet each polygon box
+corners	n=2^26,p=16,v=4096,d=uniform,h=0	many points, few large detailed polygons: the quadtree's strongest case, at a point count cuSpatial holds
+corners	n=2^28,p=16,v=4096,d=uniform,h=0	many points, few large detailed polygons: the quadtree's strongest case
+corners	n=2^30,p=16,v=4096,d=uniform,h=0	the largest point count with few large polygons
+corners	n=2^26,p=16,v=4096,d=clustered,h=0	few large polygons, clustered points, at a point count cuSpatial holds
+corners	n=2^28,p=16,v=4096,d=clustered,h=0	few large polygons, clustered points
+corners	n=2^26,p=16,v=4096,d=skewed,h=0	few large polygons, skewed points, at a point count cuSpatial holds
+corners	n=2^28,p=16,v=4096,d=skewed,h=0	few large polygons, skewed points
+corners	n=2^26,p=256,v=4096,d=clustered,h=1	clustered points, large polygons with holes, at a point count cuSpatial holds
+corners	n=2^28,p=256,v=4096,d=clustered,h=1	clustered points, large polygons with holes
+corners	n=2^26,p=2^20,v=8,d=uniform,h=0	many points, many small polygons, at a point count cuSpatial holds
+corners	n=2^28,p=2^20,v=8,d=uniform,h=0	many points, many small polygons
+corners	n=2^16,p=2^20,v=64,d=uniform,h=0	few points, many polygons: the opposite corner
+boundary	b=within	boundary family: points on and one ulp beside boundaries, ST_Within; checked, never timed
+boundary	b=intersects	boundary family as above, ST_Intersects; checked, never timed

@@ -1,0 +1,1 @@
+SELECT c.id, v.id, e.id FROM collapsed c JOIN invalid v ON v.id = (c.id - 1) % 3 + 1 JOIN shapes e ON e.k = 7 WHERE ST_Intersects(ST_Difference(ST_GeomFromWKB(v.g), ST_GeomFromWKB(e.g)), ST_MakeValid(ST_GeomFromWKB(c.g)))

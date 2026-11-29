@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+cugeo_geometry_cudf_add_live_stage_test(cugeo_geometry_cudf_live_stage_knn_top_k_test SUFFIX _int64_text
+  ENVIRONMENT "CUGEO_GEOMETRY_CUDF_TEST_INT64_TEXT=1"
+  SKIP_GROUPS ${_cugeo_geometry_cudf_int64_text_skip_cugeo_geometry_cudf_live_stage_knn_top_k_test})
+cugeo_geometry_cudf_add_router_coverage(cugeo_geometry_cudf_live_stage_knn_top_k_test
+  MERGE_GROUPS target_partitions_merge_0 target_partitions_merge_1
+    target_partitions_merge_2 target_partitions_merge_3
+  PATHS limit_zero target_partitions_reduced variants_0 variants_1)
+target_compile_definitions(cugeo_geometry_cudf_live_stage_knn_top_k_test PRIVATE CUGEO_GEOMETRY_CUDF_TEST_PINNED_CENSUS=1)
+cugeo_geometry_cudf_add_live_stage_test(cugeo_geometry_cudf_live_stage_knn_top_k_test SUFFIX _application_resource
+  ENVIRONMENT "CUGEO_GEOMETRY_CUDF_TEST_APPLICATION_RESOURCE=1" "CUGEO_GEOMETRY_CUDF_TEST_REQUIRE_HOST_STAGING=1"
+    "CUGEO_GEOMETRY_CUDF_TEST_REGISTERED_HOST=1"
+  SKIP_GROUPS ${_cugeo_geometry_cudf_application_resource_skip_cugeo_geometry_cudf_live_stage_knn_top_k_test})

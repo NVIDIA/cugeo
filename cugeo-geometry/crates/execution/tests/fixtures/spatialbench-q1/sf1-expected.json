@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "sql_source": "sedona-spatialbench/spatialbench-queries/print_queries.py",
+  "sql_source_revision": "2c88536a24b3c34c13cc93a465e9e7c199128833",
+  "sql_source_sha256": "2017ca7e9ca6ad234cfe393782495a015ade8f1ccb5ad34c493bfefb1b9bfc63",
+  "sql_sha256": "c3e013d4a736b0c462c3bac7d5e0cd349f041b5a5cf2cd280f8f58bbc7e5e962",
+  "source": "sedona-spatialbench/benchmark/answers/sf1/q1.csv",
+  "source_revision": "02572d236839e91a02625ea7c0b0e607452c3556",
+  "source_csv_sha256": "fb8f71673cb229b36f8556f694cdb347bb8b848fa080c6204187bc4501b9b004",
+  "source_parquet_sha256": "fc8bfa62ee7be780f453591020aef89119a38e404928bc92ed3f256b374cfe59",
+  "rows_artifact": "sf1-expected.tsv",
+  "canonical_tsv_sha256": "41fcc135911f9a44cc9f88354f5266140620d98d9602c39686147925fa3f8741",
+  "canonical_tsv_format": "UTF-8, LF, header included; decoded CSV fields joined by tabs in source order",
+  "input": {
+    "source": "sedona-spatialbench/spatialbench-data/v0.1.0/sf1/trip",
+    "row_count": 6000000,
+    "parquet_files": 2,
+    "rows_per_file": [3000000, 3000000]
+  },
+  "row_count": 94,
+  "columns": [
+    { "name": "t_tripkey", "type": "int64", "nullable": true, "null_count": 0 },
+    { "name": "pickup_lon", "type": "float64", "nullable": true, "null_count": 0 },
+    { "name": "pickup_lat", "type": "float64", "nullable": true, "null_count": 0 },
+    { "name": "t_pickuptime", "type": "timestamp[us]", "nullable": true, "null_count": 0 },
+    { "name": "distance_to_center", "type": "float64", "nullable": true, "null_count": 0 }
+  ],
+  "comparison": {
+    "t_tripkey": "exact signed int64",
+    "pickup_lon": "one unit in the donor CSV field's final displayed decimal digit plus binary64 roundoff",
+    "pickup_lat": "one unit in the donor CSV field's final displayed decimal digit plus binary64 roundoff",
+    "t_pickuptime": "exact timestamp[ms]; donor seconds text has zero fractional milliseconds",
+    "distance_to_center": "one unit in the donor CSV field's final displayed decimal digit plus binary64 roundoff"
+  },
+  "first_row": [1451371, -111.791052127, 34.826733457, "1998-08-12 06:47:01", 0.05243333056935387],
+  "last_row": [3872732, -111.314839774, 34.844786182, "1995-06-15 01:32:30", 0.4468552848425301]
+}

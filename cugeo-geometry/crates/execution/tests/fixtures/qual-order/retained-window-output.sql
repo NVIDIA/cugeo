@@ -1,0 +1,1 @@
+SELECT id, ST_X(ST_GeomFromWKB(qa.geom)), ROW_NUMBER() OVER (PARTITION BY k ORDER BY id) FROM qa WHERE b <> 0 ORDER BY id

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "sql_source": "sedona-spatialbench/spatialbench-queries/print_queries.py::SpatialBenchBenchmark.q8",
+  "sql_source_revision": "2c88536a24b3c34c13cc93a465e9e7c199128833",
+  "sql_source_sha256": "2017ca7e9ca6ad234cfe393782495a015ade8f1ccb5ad34c493bfefb1b9bfc63",
+  "sql_sha256": "f1c261554eb787824756f1042d8ed8a9eacc2ec4fa58a3c2ccf01c4709162f47",
+  "source_csv": "sedona-spatialbench/benchmark/answers/sf1/q8.csv",
+  "source_revision": "02572d236839e91a02625ea7c0b0e607452c3556",
+  "source_csv_sha256": "54dc666c91a40e4daff2641edcb2eff12fa6b32b4bb91def6c3bd22b55e5ac35",
+  "source_parquet_sha256": "d77769f69f97c4403c1f55fc82766fff63c6d27d0fc8016404383c884cd8c0ad",
+  "oracle_engine": "SedonaDB 0.4.0 canonical dialect (sedona-spatialbench benchmark/answers/sf1, unchanged at sql_source_revision); upstream cross-checked against DuckDB within rtol=1e-6",
+  "rows_artifact": "sf1-expected.tsv",
+  "canonical_tsv_sha256": "2d816c99e53a8b7254041adebb0eeae36905d0df8f9ad070a618b509f20b9b1b",
+  "canonical_tsv_format": "UTF-8, LF, header included; decoded CSV fields joined by tabs in source order",
+  "input": {
+    "trip": { "source": "sedona-spatialbench/spatialbench-data/v0.1.0/sf1/trip", "row_count": 6000000 },
+    "building": { "source": "sedona-spatialbench/spatialbench-data/v0.1.0/sf1/building/building.1.parquet", "row_count": 20000 }
+  },
+  "row_count": 100,
+  "columns": [
+    { "name": "b_buildingkey", "type": "int64", "nullable": true, "null_count": 0 },
+    { "name": "b_name", "type": "string", "nullable": true, "null_count": 0 },
+    { "name": "nearby_pickup_count", "type": "int64", "nullable": true, "null_count": 0 }
+  ],
+  "comparison": "All 100 CSV cells equal the typed Parquet cells. Every column is an integer or string, and ORDER BY nearby_pickup_count DESC, b_buildingkey ASC over the unique building key fixes row order, so the product TSV must equal the canonical TSV byte for byte.",
+  "first_row": [3779, "linen", 42],
+  "last_row": [1441, "rosy", 1]
+}

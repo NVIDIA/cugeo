@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "producer": "GDAL 3.8.4, released 2024/02/08",
+  "layout": "little-endian uint16 tight row-major",
+  "fixtures": {
+    "deflate_tile16_p2.tif": {
+      "sha256": "3770d842fa330c84ba923eba83d358bc58e2e429fdd9c7fc43ab2dd5faeec057",
+      "windows": {
+        "full": {
+          "window": [
+            0,
+            0,
+            83,
+            71
+          ],
+          "sha256": "280d8075f30839d648730503808d36279411ce4e38a9ecddc17995433858c7e4"
+        },
+        "odd_roi": {
+          "window": [
+            5,
+            3,
+            41,
+            29
+          ],
+          "sha256": "4b0607c194efc5c1d88855ed7802ab0f94584210f526ba8a6d8f8a2228785d3f"
+        },
+        "tile_crossing_roi": {
+          "window": [
+            15,
+            15,
+            18,
+            34
+          ],
+          "sha256": "4af5b74925701180f1eb134f1ea36609419aa2558c88e16c184a99d03a8f6a37"
+        },
+        "edge_roi": {
+          "window": [
+            64,
+            48,
+            19,
+            23
+          ],
+          "sha256": "2d72d21f55bcec7f02eeadd028882c29f4ab18b2b8aa4bd7cc6bcb5a3fa3fc38"
+        }
+      }
+    },
+    "deflate_tile256_p2.tif": {
+      "sha256": "60b5328152ab40a930bb586e9246cd5426e9f5ffab564cf86a915e7caca5aef8",
+      "windows": {
+        "full": {
+          "window": [
+            0,
+            0,
+            300,
+            280
+          ],
+          "sha256": "551d82be191cce4a0733fd402aa22857a013dc957fa05d3dcc897489a819a9d3"
+        },
+        "odd_roi": {
+          "window": [
+            17,
+            23,
+            101,
+            77
+          ],
+          "sha256": "37db3e2da80d355eb151296c84ce6217a784081d74d52eba80a32f220d3e8d66"
+        },
+        "tile_crossing_roi": {
+          "window": [
+            250,
+            250,
+            13,
+            11
+          ],
+          "sha256": "ab984d6a4cbb7bffe7168a8c8c47b851ad3d11cfa08d9324ce43d6043d51bb9b"
+        },
+        "edge_roi": {
+          "window": [
+            256,
+            256,
+            44,
+            24
+          ],
+          "sha256": "7292dd7fdfcce222af13d2f66a14f65f8499b2b028cdd1ec51d0713ea305ced7"
+        }
+      }
+    },
+    "deflate32946_tile16_p2.tif": {
+      "sha256": "54aa07e83c4968f7eda4d95806969e0e1a05ac2978bc7bc242271b7493d91639",
+      "windows": {
+        "full": {
+          "window": [
+            0,
+            0,
+            83,
+            71
+          ],
+          "sha256": "280d8075f30839d648730503808d36279411ce4e38a9ecddc17995433858c7e4"
+        },
+        "odd_roi": {
+          "window": [
+            5,
+            3,
+            41,
+            29
+          ],
+          "sha256": "4b0607c194efc5c1d88855ed7802ab0f94584210f526ba8a6d8f8a2228785d3f"
+        },
+        "tile_crossing_roi": {
+          "window": [
+            15,
+            15,
+            18,
+            34
+          ],
+          "sha256": "4af5b74925701180f1eb134f1ea36609419aa2558c88e16c184a99d03a8f6a37"
+        },
+        "edge_roi": {
+          "window": [
+            64,
+            48,
+            19,
+            23
+          ],
+          "sha256": "2d72d21f55bcec7f02eeadd028882c29f4ab18b2b8aa4bd7cc6bcb5a3fa3fc38"
+        }
+      }
+    }
+  }
+}

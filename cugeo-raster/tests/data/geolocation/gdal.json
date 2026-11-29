@@ -1,0 +1,139 @@
+{
+  "approximation": "Direct GDALTransformer calls; no approximate transformer or Warp",
+  "comparison": "exact binary64 equality",
+  "config": {
+    "GDAL_GEOLOC_INVERSE_METHOD": "BACKMAP",
+    "GDAL_GEOLOC_USE_TEMP_DATASETS": "NO",
+    "GDAL_NUM_THREADS": "1",
+    "OGR_CT_FORCE_TRADITIONAL_GIS_ORDER": "YES",
+    "PROJ_NETWORK": "OFF"
+  },
+  "crs": "EPSG:32631; traditional GIS X/Y order",
+  "gdal": "3.8.4",
+  "observations": [
+    {
+      "direction": "forward",
+      "id": "gdal_corner",
+      "input": [
+        1.5,
+        2.5
+      ],
+      "output": [
+        1.5,
+        2.5
+      ],
+      "population": "affine_forward",
+      "success": 1
+    },
+    {
+      "direction": "inverse",
+      "id": "gdal_corner",
+      "input": [
+        1.5,
+        2.5
+      ],
+      "output": [
+        1.5,
+        2.5
+      ],
+      "population": "affine_inverse",
+      "success": 1
+    },
+    {
+      "direction": "forward",
+      "id": "gdal_center",
+      "input": [
+        0.75,
+        1.75
+      ],
+      "output": [
+        0.25,
+        1.25
+      ],
+      "population": "affine_forward",
+      "success": 1
+    },
+    {
+      "direction": "inverse",
+      "id": "gdal_center",
+      "input": [
+        0.25,
+        1.25
+      ],
+      "output": [
+        0.75,
+        1.75
+      ],
+      "population": "affine_inverse",
+      "success": 1
+    },
+    {
+      "direction": "forward",
+      "id": "gdal_outer_7/2",
+      "input": [
+        3.5,
+        2.5
+      ],
+      "output": [
+        4.59375,
+        2.5
+      ],
+      "population": "outer_forward",
+      "success": 1
+    },
+    {
+      "direction": "inverse",
+      "id": "gdal_outer_7/2",
+      "input": [
+        4.59375,
+        2.5
+      ],
+      "output": [
+        3.5,
+        2.5
+      ],
+      "population": "outer_inverse",
+      "success": 1
+    },
+    {
+      "direction": "forward",
+      "id": "gdal_outer_15/4",
+      "input": [
+        3.75,
+        3.75
+      ],
+      "output": [
+        5.5078125,
+        3.75
+      ],
+      "population": "outer_forward",
+      "success": 1
+    },
+    {
+      "direction": "inverse",
+      "id": "gdal_outer_15/4",
+      "input": [
+        5.5078125,
+        3.75
+      ],
+      "output": [
+        3.75,
+        3.75
+      ],
+      "population": "outer_inverse",
+      "success": 1
+    }
+  ],
+  "populations": {
+    "affine_forward": 2,
+    "affine_inverse": 2,
+    "outer_forward": 2,
+    "outer_inverse": 2
+  },
+  "provenance": "https://github.com/OSGeo/gdal/blob/v3.8.4/alg/gdalgeoloc.cpp",
+  "scope": "Comparator observations; exact root-set truth is independent. No runtime fallback.",
+  "transformer_options": [
+    "SRC_METHOD=GEOLOC_ARRAY",
+    "GEOLOC_BACKMAP_OVERSAMPLE_FACTOR=1.3"
+  ]
+}

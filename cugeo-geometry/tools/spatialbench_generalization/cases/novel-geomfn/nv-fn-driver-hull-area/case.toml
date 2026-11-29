@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+parent = "none"
+class = "novel"
+expect = "reference"
+family = "geomfn"
+nearest = "Q5"
+why = "Q5 hull aggregate grouped by driver (no month, no HAVING), different LIMIT"
+
+[admission]
+outcome = "admit"
+
+[compare]
+oracle = "duckdb,sedonadb"
+order = "ordered"
+ties = "final-row"
+values = "float"

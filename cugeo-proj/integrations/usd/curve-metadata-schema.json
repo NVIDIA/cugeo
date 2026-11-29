@@ -1,0 +1,258 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cugeo-proj.invalid/schemas/usd-curve-metadata-v1.schema.json",
+  "title": "cugeo.proj.usd.curve-metadata.v1",
+  "description": "Canonical keys authored in a projected BasisCurves tile root's cugeo_proj custom-data dictionary.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema", "geometryMode", "adapterVersion", "cugeoProjVersion", "cugeoProjAbi",
+    "planExplain", "preparedExplain", "exportMode", "crsSchemaMode", "axisMapping",
+    "targetXUnitToMetre", "targetYUnitToMetre", "heightPolicy", "invalidRowPolicy",
+    "originPolicy", "hostArrayStorage", "requestedQuantizationErrorMetres",
+    "observedHorizontalQuantizationErrorMetres",
+    "observedVerticalQuantizationErrorMetres", "sourceCount", "authoredCount",
+    "failedCount", "droppedCount", "idsAuthored", "stableControlPointIdPrimvar",
+    "sourceFeaturePolicy", "sourceFeatureIdPrimvar", "sourceFeatureCount",
+    "sourceFeatureIds", "sourceFeatureTagCounts", "sourceFeatureTagKeys",
+    "sourceFeatureTagValues", "sourceFeatureTagPolicy",
+    "sourceIdSummaryKind", "sourceIdMinimum", "sourceIdMaximum", "sourceLabel",
+    "tileOriginMetres", "localBoundsMetres", "worldBoundsMetres", "curveCount",
+    "controlPointCount", "curveType", "basis", "wrap", "widthsPolicy",
+    "widthsInterpolation", "ribbonNormalsPolicy", "ribbonNormalsInterpolation",
+    "curveRepresentation", "overlayPresentationPolicy",
+    "overlayPresentationConsumer", "overlayDepthBiasConstantFactor",
+    "overlayDepthBiasSlopeScaleFactor", "overlayAffectsAuthoredGeometry",
+    "overlayElevationSemantics"
+  ],
+  "properties": {
+    "schema": { "const": "cugeo.proj.usd.curve-metadata.v1" },
+    "geometryMode": { "const": "basis-curves" },
+    "adapterVersion": { "type": "string", "minLength": 1 },
+    "cugeoProjVersion": { "type": "string", "minLength": 1 },
+    "cugeoProjAbi": { "type": "integer", "minimum": 1 },
+    "planExplain": { "type": "string", "minLength": 1 },
+    "preparedExplain": { "type": "string", "minLength": 1 },
+    "exportMode": { "const": "bake-to-target" },
+    "crsSchemaMode": { "enum": ["disabled", "require-compatible", "best-effort"] },
+    "axisMapping": { "type": "string", "minLength": 1 },
+    "targetXUnitToMetre": { "type": "number", "exclusiveMinimum": 0 },
+    "targetYUnitToMetre": { "type": "number", "exclusiveMinimum": 0 },
+    "heightPolicy": {
+      "enum": [
+        "zero", "passthrough-metres", "ellipsoidal-to-ecef",
+        "constant-ellipsoidal-height-to-ecef"
+      ]
+    },
+    "constantEllipsoidalHeightMetres": { "const": 0 },
+    "invalidRowPolicy": { "const": "reject" },
+    "originPolicy": { "enum": ["explicit", "bounds-centre"] },
+    "hostArrayStorage": { "const": "pinned-foreign-vtarray" },
+    "requestedQuantizationErrorMetres": { "type": "number", "minimum": 0 },
+    "observedHorizontalQuantizationErrorMetres": { "type": "number", "minimum": 0 },
+    "observedVerticalQuantizationErrorMetres": { "type": "number", "minimum": 0 },
+    "sourceCount": { "type": "integer", "minimum": 1 },
+    "authoredCount": { "type": "integer", "minimum": 1 },
+    "failedCount": { "const": 0 },
+    "droppedCount": { "const": 0 },
+    "idsAuthored": { "const": true },
+    "stableControlPointIdPrimvar": {
+      "const": "primvars:cugeo_proj:sourceControlPointId"
+    },
+    "sourceFeaturePolicy": {
+      "enum": ["none", "uniform-element-id-with-root-tag-catalog"]
+    },
+    "sourceFeatureIdPrimvar": { "type": "string" },
+    "sourceFeatureCount": { "type": "integer", "minimum": 0 },
+    "sourceFeatureIds": {
+      "type": "array", "items": { "type": "integer" }, "uniqueItems": true
+    },
+    "sourceFeatureTagCounts": {
+      "type": "array", "items": { "type": "integer", "minimum": 0 }
+    },
+    "sourceFeatureTagKeys": {
+      "type": "array", "items": { "type": "string", "minLength": 1 }
+    },
+    "sourceFeatureTagValues": {
+      "type": "array", "items": { "type": "string" }
+    },
+    "sourceFeatureTagPolicy": {
+      "const": "opaque-caller-supplied-no-parsing-or-styling"
+    },
+    "sourceIdSummaryKind": { "const": "authored-id-min-max" },
+    "sourceIdMinimum": { "type": "integer" },
+    "sourceIdMaximum": { "type": "integer" },
+    "sourceLabel": { "type": "string" },
+    "tileOriginMetres": {
+      "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3
+    },
+    "localBoundsMetres": {
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "items": {
+        "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3
+      }
+    },
+    "worldBoundsMetres": {
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "items": {
+        "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3
+      }
+    },
+    "curveCount": { "type": "integer", "minimum": 1 },
+    "controlPointCount": { "type": "integer", "minimum": 1 },
+    "curveType": { "enum": ["linear", "cubic"] },
+    "basis": { "enum": ["none", "bezier", "bspline", "catmullRom"] },
+    "wrap": { "enum": ["nonperiodic", "periodic", "pinned"] },
+    "widthsPolicy": { "enum": ["none", "caller-supplied-metres"] },
+    "widthsInterpolation": {
+      "enum": ["none", "constant", "uniform", "varying", "vertex"]
+    },
+    "ribbonNormalsPolicy": {
+      "enum": ["none", "caller-supplied-target-usd-frame"]
+    },
+    "ribbonNormalsInterpolation": {
+      "enum": ["none", "uniform", "varying", "vertex"]
+    },
+    "curveRepresentation": { "enum": ["tube", "oriented-ribbon"] },
+    "overlayPresentationPolicy": {
+      "enum": ["none", "consumer-defined-depth-bias"]
+    },
+    "overlayPresentationConsumer": { "type": "string" },
+    "overlayDepthBiasConstantFactor": { "type": "number" },
+    "overlayDepthBiasSlopeScaleFactor": { "type": "number" },
+    "overlayAffectsAuthoredGeometry": { "const": false },
+    "overlayElevationSemantics": { "const": "none" }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "sourceFeaturePolicy": { "const": "none" } },
+        "required": ["sourceFeaturePolicy"]
+      },
+      "then": {
+        "properties": {
+          "sourceFeatureIdPrimvar": { "const": "" },
+          "sourceFeatureCount": { "const": 0 },
+          "sourceFeatureIds": { "maxItems": 0 },
+          "sourceFeatureTagCounts": { "maxItems": 0 },
+          "sourceFeatureTagKeys": { "maxItems": 0 },
+          "sourceFeatureTagValues": { "maxItems": 0 }
+        }
+      },
+      "else": {
+        "properties": {
+          "sourceFeatureIdPrimvar": {
+            "const": "primvars:cugeo_proj:sourceFeatureId"
+          },
+          "sourceFeatureCount": { "minimum": 1 },
+          "sourceFeatureIds": { "minItems": 1 },
+          "sourceFeatureTagCounts": { "minItems": 1 }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "overlayPresentationPolicy": { "const": "none" } },
+        "required": ["overlayPresentationPolicy"]
+      },
+      "then": {
+        "properties": {
+          "overlayPresentationConsumer": { "const": "" },
+          "overlayDepthBiasConstantFactor": { "const": 0 },
+          "overlayDepthBiasSlopeScaleFactor": { "const": 0 }
+        }
+      },
+      "else": {
+        "properties": {
+          "overlayPresentationConsumer": { "minLength": 1 }
+        },
+        "not": {
+          "properties": {
+            "overlayDepthBiasConstantFactor": { "const": 0 },
+            "overlayDepthBiasSlopeScaleFactor": { "const": 0 }
+          },
+          "required": [
+            "overlayDepthBiasConstantFactor",
+            "overlayDepthBiasSlopeScaleFactor"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "heightPolicy": { "const": "constant-ellipsoidal-height-to-ecef" } },
+        "required": ["heightPolicy"]
+      },
+      "then": { "required": ["constantEllipsoidalHeightMetres"] },
+      "else": { "not": { "required": ["constantEllipsoidalHeightMetres"] } }
+    },
+    {
+      "if": {
+        "properties": { "curveType": { "const": "linear" } },
+        "required": ["curveType"]
+      },
+      "then": {
+        "properties": {
+          "basis": { "const": "none" },
+          "wrap": { "enum": ["nonperiodic", "periodic"] }
+        }
+      },
+      "else": {
+        "properties": {
+          "basis": { "enum": ["bezier", "bspline", "catmullRom"] }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "basis": { "const": "bezier" } },
+        "required": ["basis"]
+      },
+      "then": { "properties": { "wrap": { "enum": ["nonperiodic", "periodic"] } } }
+    },
+    {
+      "if": {
+        "properties": { "widthsPolicy": { "const": "none" } },
+        "required": ["widthsPolicy"]
+      },
+      "then": { "properties": { "widthsInterpolation": { "const": "none" } } },
+      "else": {
+        "properties": {
+          "widthsInterpolation": {
+            "enum": ["constant", "uniform", "varying", "vertex"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "ribbonNormalsPolicy": { "const": "none" } },
+        "required": ["ribbonNormalsPolicy"]
+      },
+      "then": {
+        "properties": {
+          "ribbonNormalsInterpolation": { "const": "none" },
+          "curveRepresentation": { "const": "tube" }
+        }
+      },
+      "else": {
+        "properties": {
+          "ribbonNormalsInterpolation": { "enum": ["uniform", "varying", "vertex"] },
+          "curveRepresentation": { "const": "oriented-ribbon" }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "wrap": { "const": "pinned" } },
+        "required": ["wrap"]
+      },
+      "then": {
+        "properties": {
+          "widthsInterpolation": { "enum": ["none", "constant", "uniform", "vertex"] },
+          "ribbonNormalsInterpolation": { "enum": ["none", "uniform", "vertex"] }
+        }
+      }
+    }
+  ]
+}

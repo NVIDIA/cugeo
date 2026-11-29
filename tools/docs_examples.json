@@ -1,0 +1,515 @@
+{
+  "pages": [
+    "docs/site/example-validation.md",
+    "cugeo-geometry/docs/site/guide/tutorial/find-the-buildings-with-the-most-nearby-taxi-pickups.md",
+    "cugeo-geometry/docs/site/guide/tutorial/count-observations-by-region-in-one-deferred-query.md",
+    "cugeo-proj/docs/guide/how-to/transform-coordinate-columns-already-in-memory.md",
+    "cugeo-proj/docs/guide/tutorial/project-survey-points-onto-a-utm-map.md",
+    "cugeo-raster/docs/tutorials/first-read.md",
+    "cugeo-raster/docs/tutorials/write-file.md",
+    "cugeo-raster/docs/tutorials/reproject.md",
+    "cugeo-raster/docs/tutorials/valid-pixels.md",
+    "docs/site/integration-examples/reproject-then-join.md",
+    "cugeo-geometry/docs/site/guide/tutorial/assign-locations-to-districts-with-dataframes.md",
+    "cugeo-geometry/docs/site/guide/explanation/how-coordinates-determine-distance-and-area.md",
+    "cugeo-geometry/docs/site/guide/explanation/why-a-geometry-can-have-bounds-and-still-fail-a-predicate.md",
+    "cugeo-geometry/docs/site/guide/explanation/why-a-spatial-join-returns-these-rows.md",
+    "cugeo-geometry/docs/site/guide/how-to/build-and-link-the-geometry-sdk.md",
+    "cugeo-geometry/docs/site/guide/how-to/clip-features-and-dissolve-the-result-by-region.md",
+    "cugeo-geometry/docs/site/guide/how-to/embed-a-spatial-join-in-velox.md",
+    "cugeo-geometry/docs/site/guide/how-to/find-nearest-features-and-handle-ties.md",
+    "cugeo-geometry/docs/site/guide/how-to/install-geometry-for-the-interface-you-use.md",
+    "cugeo-geometry/docs/site/guide/how-to/measure-a-spatial-query-on-your-workload.md",
+    "cugeo-geometry/docs/site/guide/how-to/pass-query-inputs-and-results-between-python-libraries.md",
+    "cugeo-geometry/docs/site/guide/how-to/process-a-result-that-strains-gpu-memory.md",
+    "cugeo-geometry/docs/site/guide/how-to/put-two-layers-in-the-same-coordinate-system.md",
+    "cugeo-geometry/docs/site/guide/how-to/query-your-own-map-layers.md",
+    "cugeo-geometry/docs/site/guide/how-to/reuse-a-boundary-layer-across-queries.md",
+    "cugeo-geometry/docs/site/guide/how-to/rewrite-a-parquet-layer-as-geoparquet.md",
+    "cugeo-geometry/docs/site/guide/how-to/run-sql-with-cugeo-geometry-query.md",
+    "cugeo-geometry/docs/site/guide/tutorial/match-points-to-regions-already-on-the-gpu.md",
+    "cugeo-proj/docs/guide/explanation/where-a-batch-runs-and-when-its-output-is-ready.md",
+    "cugeo-proj/docs/guide/how-to/diagnose-a-refused-transform-or-failed-coordinate.md",
+    "cugeo-proj/docs/guide/how-to/embed-a-transform-in-a-native-application.md",
+    "cugeo-proj/docs/guide/how-to/install-proj-for-your-cuda-version.md",
+    "cugeo-proj/docs/guide/how-to/select-and-reproduce-an-operation-for-a-region.md",
+    "cugeo-proj/docs/guide/how-to/transform-3d-positions-between-reference-frames.md",
+    "cugeo-proj/docs/guide/how-to/transform-heights-using-a-local-grid.md",
+    "cugeo-proj/docs/guide/reference/build-capabilities-and-qualification-records.md",
+    "cugeo-proj/docs/guide/reference/python-api.md",
+    "cugeo-proj/docs/guide/tutorial/keep-track-of-points-outside-a-projections-domain.md",
+    "cugeo-raster/docs/guide/explanation/where-image-data-moves-during-a-gpu-read.md",
+    "cugeo-raster/docs/guide/how-to/batch-chip-reads-within-a-memory-budget.md",
+    "cugeo-raster/docs/guide/how-to/check-coverage-and-diagnose-invalid-output.md",
+    "cugeo-raster/docs/guide/how-to/composite-repeated-observations-of-the-same-area.md",
+    "cugeo-raster/docs/guide/how-to/embed-raster-in-a-native-application.md",
+    "cugeo-raster/docs/guide/how-to/feed-gpu-chip-batches-to-an-array-or-tensor-consumer.md",
+    "cugeo-raster/docs/guide/how-to/measure-a-raster-pipeline-on-your-workload.md",
+    "cugeo-raster/docs/guide/how-to/qualify-a-new-decoder-or-storage-route.md",
+    "cugeo-raster/docs/guide/how-to/sample-pixels-at-map-coordinates.md",
+    "cugeo-raster/docs/guide/how-to/warp-imagery-with-longitude-and-latitude-arrays.md",
+    "cugeo-raster/docs/guide/reference/build-features-and-extension-interfaces.md",
+    "cugeo-raster/docs/guide/tutorial/align-two-images-for-comparison.md",
+    "cugeo-raster/docs/guide/tutorial/orthorectify-an-image-onto-its-terrain-grid.md",
+    "cugeo-raster/docs/guide/tutorial/read-a-scene-one-window-at-a-time.md",
+    "docs/site/guide/how-to/check-a-change-before-review.md",
+    "docs/site/guide/how-to/take-a-validated-change-through-review.md"
+  ],
+  "cases": [
+    {
+      "id": "geometry",
+      "gpu": true,
+      "source": "cugeo-geometry/docs/site/guide/tutorial/find-the-buildings-with-the-most-nearby-taxi-pickups.md",
+      "args": [],
+      "inputs": [
+        "cugeo-geometry/crates/execution/tests/fixtures/spatialbench-q8-local-files/trip.parquet",
+        "cugeo-geometry/crates/execution/tests/fixtures/spatialbench-q8-local-files/building.parquet",
+        "cugeo-geometry/crates/execution/tests/fixtures/spatialbench-q8-local-files/q8.sql",
+        "cugeo-geometry/crates/execution/tests/fixtures/spatialbench-q8-local-files/q8-expected.json",
+        "cugeo-geometry/tests/fixtures/reference-environment.json",
+        "tools/docs_sphinx.py",
+        "cugeo-geometry/uv.lock"
+      ],
+      "kind": "sphinx",
+      "group": "geometry",
+      "libraries": [
+        "geometry"
+      ]
+    },
+    {
+      "id": "geometry-deferred",
+      "gpu": true,
+      "source": "cugeo-geometry/docs/site/guide/tutorial/count-observations-by-region-in-one-deferred-query.md",
+      "args": [],
+      "inputs": [
+        "cugeo-geometry/crates/execution/tests/fixtures/materialized-joins/join-points.parquet",
+        "cugeo-geometry/crates/execution/tests/fixtures/materialized-joins/join-regions.parquet",
+        "cugeo-geometry/crates/execution/tests/fixtures/materialized-joins/join-points-left-within.sql",
+        "cugeo-geometry/crates/execution/tests/fixtures/materialized-joins/join-points-left-within.tsv",
+        "cugeo-geometry/crates/execution/tests/fixtures/materialized-joins/join-count.sql",
+        "cugeo-geometry/crates/execution/tests/fixtures/materialized-joins/join-count.tsv",
+        "cugeo-geometry/crates/execution/tests/fixtures/materialized-joins/join-count-schema.json",
+        "cugeo-geometry/crates/execution/tests/fixtures/materialized-joins/manifest.json",
+        "cugeo-geometry/tests/fixtures/reference-environment.json",
+        "tools/docs_sphinx.py",
+        "cugeo-geometry/uv.lock"
+      ],
+      "kind": "sphinx",
+      "group": "geometry-deferred",
+      "libraries": [
+        "geometry"
+      ]
+    },
+    {
+      "id": "geometry-eager",
+      "gpu": true,
+      "source": "cugeo-geometry/docs/site/guide/tutorial/assign-locations-to-districts-with-dataframes.md",
+      "args": [],
+      "inputs": [
+        "cugeo-geometry/docs/site/guide/tutorial/assets/locations.parquet",
+        "cugeo-geometry/docs/site/guide/tutorial/assets/districts.parquet",
+        "cugeo-geometry/tests/fixtures/reference-environment.json",
+        "tools/docs_sphinx.py",
+        "cugeo-geometry/uv.lock"
+      ],
+      "kind": "sphinx",
+      "group": "eager",
+      "libraries": [
+        "geometry"
+      ]
+    },
+    {
+      "id": "proj-host",
+      "gpu": false,
+      "source": "cugeo-proj/docs/guide/how-to/transform-coordinate-columns-already-in-memory.md",
+      "args": [],
+      "inputs": [
+        "tools/docs_sphinx.py",
+        "cugeo-geometry/uv.lock"
+      ],
+      "kind": "sphinx",
+      "group": "proj-host",
+      "libraries": [
+        "proj"
+      ]
+    },
+    {
+      "id": "proj-gpu",
+      "gpu": true,
+      "source": "cugeo-proj/docs/guide/how-to/transform-coordinate-columns-already-in-memory.md",
+      "args": [],
+      "inputs": [
+        "tools/docs_sphinx.py",
+        "cugeo-geometry/uv.lock"
+      ],
+      "kind": "sphinx",
+      "group": "proj-gpu",
+      "libraries": [
+        "proj"
+      ]
+    },
+    {
+      "id": "proj-device",
+      "gpu": true,
+      "source": "cugeo-proj/examples/device.py",
+      "args": [],
+      "inputs": [
+        "cugeo-geometry/uv.lock",
+        "cugeo-proj/docs/guide/tutorial/project-survey-points-onto-a-utm-map.md"
+      ],
+      "stdout": "easting (m): [...]\nnorthing (m): [...]\nstatus: ['OK', 'OK']\nChecked against pyproj PROJ ...: max error <= 1e-6 m\n",
+      "stdout_ellipsis": true,
+      "libraries": [
+        "proj"
+      ]
+    },
+    {
+      "id": "reproject-join",
+      "libraries": [
+        "geometry",
+        "proj"
+      ],
+      "gpu": true,
+      "source": "docs/site/integration-examples/reproject-then-join.py",
+      "args": [],
+      "inputs": [
+        "docs/site/integration-examples/reproject-then-join.md",
+        "docs/site/integration-examples/reproject-then-join.json",
+        "cugeo-geometry/tests/fixtures/reference-environment.json",
+        "cugeo-geometry/uv.lock"
+      ],
+      "stdout": "(1, 'Library', 10, 'Depot')\n(1, 'Library', 20, 'Corridor')\n(2, 'Station', 20, 'Corridor')\n(3, None, 10, 'Depot')\n(3, None, 20, 'Corridor')\nChecked every coordinate (<= 1e-6 m) and every ordered join row\n"
+    },
+    {
+      "id": "proj-outside-domain",
+      "gpu": true,
+      "source": "cugeo-proj/docs/guide/tutorial/keep-track-of-points-outside-a-projections-domain.md",
+      "args": [],
+      "inputs": [
+        "tools/docs_sphinx.py",
+        "cugeo-geometry/uv.lock"
+      ],
+      "kind": "sphinx",
+      "group": "proj-outside-domain",
+      "libraries": [
+        "proj"
+      ]
+    },
+    {
+      "id": "proj-python-api",
+      "gpu": true,
+      "source": "cugeo-proj/docs/guide/reference/python-api.md",
+      "args": [],
+      "inputs": [
+        "tools/docs_sphinx.py",
+        "cugeo-geometry/uv.lock"
+      ],
+      "kind": "sphinx",
+      "group": "proj-python-api",
+      "libraries": [
+        "proj"
+      ]
+    },
+    {
+      "id": "proj-diagnose",
+      "gpu": false,
+      "source": "cugeo-proj/docs/guide/how-to/diagnose-a-refused-transform-or-failed-coordinate.md",
+      "args": [],
+      "inputs": [
+        "tools/docs_sphinx.py",
+        "cugeo-geometry/uv.lock"
+      ],
+      "kind": "sphinx",
+      "group": "proj-diagnose",
+      "libraries": [
+        "proj"
+      ]
+    },
+    {
+      "id": "proj-reproduce",
+      "gpu": false,
+      "source": "cugeo-proj/docs/guide/how-to/select-and-reproduce-an-operation-for-a-region.md",
+      "args": [],
+      "inputs": [
+        "tools/docs_sphinx.py",
+        "cugeo-geometry/uv.lock"
+      ],
+      "kind": "sphinx",
+      "group": "proj-reproduce",
+      "libraries": [
+        "proj"
+      ]
+    },
+    {
+      "id": "proj-geocentric",
+      "gpu": false,
+      "source": "cugeo-proj/docs/guide/how-to/transform-3d-positions-between-reference-frames.md",
+      "args": [],
+      "inputs": [
+        "tools/docs_sphinx.py",
+        "cugeo-geometry/uv.lock"
+      ],
+      "kind": "sphinx",
+      "group": "proj-geocentric",
+      "libraries": [
+        "proj"
+      ]
+    },
+    {
+      "id": "geometry-measure",
+      "gpu": true,
+      "source": "cugeo-geometry/docs/site/guide/how-to/measure-a-spatial-query-on-your-workload.md",
+      "args": [],
+      "inputs": [
+        "cugeo-geometry/crates/execution/tests/fixtures/spatialbench-q8-local-files/trip.parquet",
+        "cugeo-geometry/crates/execution/tests/fixtures/spatialbench-q8-local-files/building.parquet",
+        "cugeo-geometry/tests/fixtures/reference-environment.json",
+        "tools/docs_sphinx.py",
+        "cugeo-geometry/uv.lock"
+      ],
+      "kind": "sphinx",
+      "group": "geometry-measure",
+      "libraries": [
+        "geometry"
+      ]
+    },
+    {
+      "id": "geometry-interchange",
+      "gpu": true,
+      "source": "cugeo-geometry/docs/site/guide/how-to/pass-query-inputs-and-results-between-python-libraries.md",
+      "args": [],
+      "inputs": [
+        "cugeo-geometry/tests/fixtures/reference-environment.json",
+        "tools/docs_sphinx.py",
+        "cugeo-geometry/uv.lock"
+      ],
+      "kind": "sphinx",
+      "group": "geometry-interchange",
+      "libraries": [
+        "geometry"
+      ]
+    },
+    {
+      "id": "geometry-chunked",
+      "gpu": true,
+      "source": "cugeo-geometry/docs/site/guide/how-to/process-a-result-that-strains-gpu-memory.md",
+      "args": [],
+      "inputs": [
+        "cugeo-geometry/tests/fixtures/reference-environment.json",
+        "tools/docs_sphinx.py",
+        "cugeo-geometry/uv.lock"
+      ],
+      "kind": "sphinx",
+      "group": "geometry-chunked",
+      "libraries": [
+        "geometry"
+      ]
+    },
+    {
+      "id": "geometry-map-layers",
+      "gpu": true,
+      "source": "cugeo-geometry/docs/site/guide/how-to/query-your-own-map-layers.md",
+      "args": [],
+      "inputs": [
+        "cugeo-geometry/tests/fixtures/eager-files/points.csv",
+        "cugeo-geometry/tests/fixtures/reference-environment.json",
+        "tools/docs_sphinx.py",
+        "cugeo-geometry/uv.lock"
+      ],
+      "kind": "sphinx",
+      "group": "geometry-map-layers",
+      "libraries": [
+        "geometry"
+      ]
+    },
+    {
+      "id": "geometry-boundary",
+      "gpu": true,
+      "source": "cugeo-geometry/docs/site/guide/how-to/reuse-a-boundary-layer-across-queries.md",
+      "args": [],
+      "inputs": [
+        "cugeo-geometry/crates/execution/tests/fixtures/spatialbench-q10-local-files/q10.sql",
+        "cugeo-geometry/crates/execution/tests/fixtures/spatialbench-q10-local-files/zone.parquet",
+        "cugeo-geometry/crates/execution/tests/fixtures/spatialbench-q10-local-files/trip.parquet",
+        "cugeo-geometry/tests/fixtures/reference-environment.json",
+        "tools/docs_sphinx.py",
+        "cugeo-geometry/uv.lock"
+      ],
+      "kind": "sphinx",
+      "group": "geometry-boundary",
+      "libraries": [
+        "geometry"
+      ]
+    },
+    {
+      "id": "proj-capabilities",
+      "gpu": false,
+      "source": "cugeo-proj/docs/guide/reference/build-capabilities-and-qualification-records.md",
+      "args": [],
+      "inputs": [
+        "tools/docs_sphinx.py",
+        "cugeo-geometry/uv.lock"
+      ],
+      "kind": "sphinx",
+      "group": "proj-capabilities",
+      "libraries": [
+        "proj"
+      ]
+    },
+    {
+      "id": "raster-composite",
+      "gpu": false,
+      "source": "cugeo-raster/docs/guide/how-to/composite-repeated-observations-of-the-same-area.md",
+      "args": [],
+      "inputs": [
+        "tools/docs_sphinx.py",
+        "cugeo-geometry/uv.lock"
+      ],
+      "kind": "sphinx",
+      "group": "raster-composite",
+      "libraries": [
+        "raster"
+      ]
+    },
+    {
+      "id": "raster-masks",
+      "gpu": false,
+      "source": "cugeo-raster/docs/guide/how-to/check-coverage-and-diagnose-invalid-output.md",
+      "args": [],
+      "inputs": [
+        "cugeo-raster/tests/data/dataset_masks/internal.tif",
+        "tools/docs_sphinx.py",
+        "cugeo-geometry/uv.lock"
+      ],
+      "kind": "sphinx",
+      "group": "raster-masks",
+      "libraries": [
+        "raster"
+      ]
+    },
+    {
+      "id": "raster-windows",
+      "gpu": false,
+      "source": "cugeo-raster/docs/guide/tutorial/read-a-scene-one-window-at-a-time.md",
+      "args": [],
+      "inputs": [
+        "cugeo-raster/tests/data/dataset_masks/nodata.tif",
+        "tools/docs_sphinx.py",
+        "cugeo-geometry/uv.lock"
+      ],
+      "kind": "sphinx",
+      "group": "raster-windows",
+      "libraries": [
+        "raster"
+      ]
+    },
+    {
+      "id": "raster-sample",
+      "gpu": false,
+      "source": "cugeo-raster/docs/guide/how-to/sample-pixels-at-map-coordinates.md",
+      "args": [],
+      "inputs": [
+        "cugeo-raster/docs/guide/tutorial/assets/rpc-image.tif",
+        "tools/docs_sphinx.py",
+        "cugeo-geometry/uv.lock"
+      ],
+      "kind": "sphinx",
+      "group": "raster-sample",
+      "libraries": [
+        "raster"
+      ]
+    },
+    {
+      "id": "raster-capabilities",
+      "gpu": false,
+      "source": "cugeo-raster/docs/guide/reference/build-features-and-extension-interfaces.md",
+      "args": [],
+      "inputs": [
+        "tools/docs_sphinx.py",
+        "cugeo-geometry/uv.lock"
+      ],
+      "kind": "sphinx",
+      "group": "raster-capabilities",
+      "libraries": [
+        "raster"
+      ]
+    },
+    {
+      "id": "raster-warp",
+      "gpu": true,
+      "source": "cugeo-raster/docs/guide/how-to/warp-imagery-with-longitude-and-latitude-arrays.md",
+      "args": [],
+      "inputs": [
+        "cugeo-raster/uv.lock",
+        "tools/docs_sphinx.py",
+        "cugeo-geometry/uv.lock"
+      ],
+      "kind": "sphinx",
+      "group": "raster-warp",
+      "build": "raster-cuda",
+      "libraries": [
+        "raster",
+        "proj"
+      ]
+    },
+    {
+      "id": "raster-align",
+      "gpu": true,
+      "source": "cugeo-raster/docs/guide/tutorial/align-two-images-for-comparison.md",
+      "args": [],
+      "inputs": [
+        "cugeo-raster/tests/data/allocating_reproject.json",
+        "cugeo-raster/tests/data/allocating_reproject.npz",
+        "cugeo-raster/uv.lock",
+        "tools/docs_sphinx.py",
+        "cugeo-geometry/uv.lock"
+      ],
+      "kind": "sphinx",
+      "group": "raster-align",
+      "build": "raster-cuda",
+      "libraries": [
+        "raster",
+        "proj"
+      ]
+    },
+    {
+      "id": "raster-ortho",
+      "gpu": true,
+      "source": "cugeo-raster/docs/guide/tutorial/orthorectify-an-image-onto-its-terrain-grid.md",
+      "args": [],
+      "inputs": [
+        "cugeo-raster/docs/guide/tutorial/assets/rpc-image.tif",
+        "cugeo-raster/docs/guide/tutorial/assets/terrain.tif",
+        "cugeo-raster/uv.lock",
+        "tools/docs_sphinx.py",
+        "cugeo-geometry/uv.lock"
+      ],
+      "kind": "sphinx",
+      "group": "raster-ortho",
+      "build": "raster-cuda",
+      "libraries": [
+        "raster",
+        "proj"
+      ]
+    },
+    {
+      "id": "raster-chips",
+      "gpu": true,
+      "source": "cugeo-raster/docs/guide/how-to/batch-chip-reads-within-a-memory-budget.md",
+      "args": [],
+      "inputs": [
+        "cugeo-raster/tests/data/nvtiff_c1/deflate_tile16_p2.tif",
+        "cugeo-raster/uv.lock",
+        "tools/docs_sphinx.py",
+        "cugeo-geometry/uv.lock"
+      ],
+      "kind": "sphinx",
+      "group": "raster-chips",
+      "build": "raster-cuda",
+      "libraries": [
+        "raster",
+        "proj"
+      ]
+    }
+  ]
+}

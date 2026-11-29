@@ -1,0 +1,1 @@
+SELECT id, d38_0, d38_10 FROM wd WHERE d38_0 = d38_10

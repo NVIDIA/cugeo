@@ -1,0 +1,1 @@
+SELECT id, ST_SetSRID(ST_CollectionExtract(ST_GeomFromWKB(geom), 3), 4326) AS g, ST_SetSRID(ST_CollectionExtract(ST_GeomFromWKB(geom), 3), 0) AS unlabeled, ST_SetSRID(ST_CollectionExtract(ST_GeomFromWKB(geom), 3), NULL) AS missing FROM collections ORDER BY id

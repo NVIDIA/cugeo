@@ -1,0 +1,2471 @@
+{
+ "capture_sha256": "6390523e874f7aefd22f15ab22e69a28ac67c80ae51e0a8c0512688b99057cbb",
+ "cases": [
+  {
+   "kinds": "iiab",
+   "name": "intersection-measures",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiaib",
+   "name": "difference-measures",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiaib",
+   "name": "union-measures",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiaib",
+   "name": "symdifference-measures",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iii",
+   "name": "intersection-vertices",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iig",
+   "name": "intersection-geometry",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iig",
+   "name": "difference-geometry",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iig",
+   "name": "union-geometry",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iig",
+   "name": "symdifference-geometry",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iaai",
+   "name": "constant-operand",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "igggggaab",
+   "name": "constant-pair-overlays",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "igggggaab",
+   "name": "constant-pair-overlays-ordered",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "kinds": "iag",
+   "name": "constant-pair-touching-geometry",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "kinds": "iabggg",
+   "name": "constant-pair-spike",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "kinds": "iai",
+   "name": "nested-overlays",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "ii",
+   "name": "filtered-by-overlap",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iia",
+   "name": "largest-differences",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "kinds": "iiai",
+   "name": "grouped-unions",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iii",
+   "name": "vertices-guarded-by-case",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iabi",
+   "name": "self-difference",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iaib",
+   "name": "rows-measures",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "ia",
+   "name": "rows-filtered-by-constant",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "ig",
+   "name": "rows-geometry",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "ia",
+   "name": "rows-ordered",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "kinds": "iiai",
+   "name": "rows-grouped",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iig",
+   "name": "zone-stream-pairs",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iig",
+   "name": "zone-stream-left",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiaba",
+   "name": "spatial-join-overlaps",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iia",
+   "name": "self-join-overlaps",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiag",
+   "name": "self-join-overlaps-ordered",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "kinds": "iibg",
+   "name": "cross-join-clip",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiba",
+   "name": "comma-join-overlaps",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iia",
+   "name": "keyless-left-overlap",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iai",
+   "name": "no-pairs",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iag",
+   "name": "null-operand-column",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "igga",
+   "name": "left-join-null-page",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "igab",
+   "name": "left-join-limit-one-constant",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "igab",
+   "name": "left-join-constant-field",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "ig",
+   "name": "left-join-constant-field-on",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "ii",
+   "name": "left-join-constant-distance-on",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iabab",
+   "name": "left-join-touching-constants",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iab",
+   "name": "left-join-disjoint-constants",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "igg",
+   "name": "scalar-subquery-overlays",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "kinds": "iai",
+   "name": "z-operand-measures",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "ig",
+   "name": "z-operand-geometry",
+   "ordered": false,
+   "refusal": {
+    "message": "would keep the Z or M ordinates",
+    "native_status": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+    "refusal_class": "missing_capability"
+   }
+  },
+  {
+   "kinds": "ig",
+   "name": "z-column-output",
+   "ordered": false,
+   "refusal": {
+    "message": "would keep the Z or M ordinates",
+    "native_status": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+    "refusal_class": "missing_capability"
+   }
+  },
+  {
+   "kinds": "ii",
+   "name": "intersection-vertices-touching",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iig",
+   "name": "intersection-geometry-touching",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "ia",
+   "name": "point-operands",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "ia",
+   "name": "grid-size",
+   "ordered": false,
+   "refusal": {
+    "message": "an overlay with a grid size",
+    "native_status": null,
+    "refusal_class": "missing_capability"
+   }
+  },
+  {
+   "kinds": "g",
+   "name": "union-aggregate-points",
+   "ordered": false,
+   "refusal": {
+    "message": "not an XY Polygon or MultiPolygon",
+    "native_status": "CUGEO_GEOMETRY_CUDF_BACKEND_MISMATCH",
+    "refusal_class": "missing_capability"
+   }
+  },
+  {
+   "kinds": "ia",
+   "name": "union-aggregate-window",
+   "ordered": false,
+   "refusal": {
+    "message": "the ST_Union(geometry) aggregate over a window is not admitted",
+    "native_status": null,
+    "refusal_class": "unsupported_meaning"
+   }
+  },
+  {
+   "kinds": "ia",
+   "name": "line-operand-bound",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "ia",
+   "name": "line-operand-unbounded",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "ia",
+   "name": "invalid-operand-answered",
+   "ordered": false,
+   "refusal": {
+    "message": "an operand is not a valid polygon",
+    "native_status": "CUGEO_GEOMETRY_CUDF_BACKEND_MISMATCH",
+    "refusal_class": "missing_capability"
+   }
+  },
+  {
+   "kinds": "a",
+   "name": "union-aggregate",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iu",
+   "name": "union-aggregate-geometry",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iu",
+   "name": "union-aggregate-singletons",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiaib",
+   "name": "union-aggregate-measures",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "u",
+   "name": "union-aggregate-empties",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "u",
+   "name": "union-aggregate-empty-polygons",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "u",
+   "name": "union-aggregate-null-column",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "u",
+   "name": "union-aggregate-no-rows",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iu",
+   "name": "union-aggregate-pairs",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "ii",
+   "name": "union-aggregate-having",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "computed-ra-on",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "computed-ra-where",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "computed-ra-contains",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "computed-ra-on-tenth",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "computed-ra-where-tenth",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "computed-ra-contains-tenth",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "computed-ra-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "computed-ra-projected-on",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "computed-ra-projected-where",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "computed-ra-carried",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "computed-centers-on",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "computed-centers-where",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "computed-centers-contains",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "computed-centers-on-tenth",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "computed-centers-where-tenth",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "computed-centers-contains-tenth",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "computed-centers-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "computed-centers-projected-on",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "computed-centers-projected-where",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiib",
+   "name": "computed-centers-carried",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "empty": true,
+   "kinds": "ii",
+   "name": "computed-centers-empty-0",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "empty": true,
+   "kinds": "ii",
+   "name": "computed-centers-empty--0.5",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iibb",
+   "name": "computed-null-empty",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "computed-paged-region",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "source-point-region",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "computed-centroid-region",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "empty": true,
+   "kinds": "iiii",
+   "name": "computed-demand-nan-residual",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "empty": true,
+   "kinds": "iiii",
+   "name": "computed-demand-nan-residual-finite",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "empty": true,
+   "kinds": "iiii",
+   "name": "computed-demand-infinity-empty",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "empty": true,
+   "kinds": "iiii",
+   "name": "computed-demand-infinity-empty-finite",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "empty": true,
+   "kinds": "iiii",
+   "name": "computed-demand-negative-infinity-residual",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "empty": true,
+   "kinds": "iiii",
+   "name": "computed-demand-negative-infinity-residual-finite",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "empty": true,
+   "kinds": "iiii",
+   "name": "computed-demand-projected-residual",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "empty": true,
+   "kinds": "iiii",
+   "name": "computed-demand-projected-residual-finite",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "empty": true,
+   "kinds": "iiii",
+   "name": "computed-demand-cte-empty",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "empty": true,
+   "kinds": "iiii",
+   "name": "computed-demand-cte-empty-finite",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "empty": true,
+   "kinds": "iiii",
+   "name": "computed-demand-unknown-residual",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "empty": true,
+   "kinds": "iiii",
+   "name": "computed-demand-unknown-residual-finite",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "empty": true,
+   "kinds": "ii",
+   "name": "computed-demand-null",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-regions-intersects-on",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-regions-intersects-where",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-regions-intersects-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-regions-intersects-where-equivalent",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-regions-intersects-projected-where",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-regions-contains-on",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-regions-contains-where",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-regions-contains-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-regions-contains-where-equivalent",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-regions-contains-projected-where",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-regions-within-on",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-regions-within-where",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-regions-within-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-regions-within-where-equivalent",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-regions-within-projected-where",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-regions-covers-on",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-regions-covers-where",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-regions-covers-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-regions-covers-where-equivalent",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-regions-covers-projected-where",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-regions-coveredby-on",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-regions-coveredby-where",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-regions-coveredby-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-regions-coveredby-where-equivalent",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-regions-coveredby-projected-where",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-regions-touches-on",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-regions-touches-where",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-regions-touches-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-regions-touches-where-equivalent",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-regions-touches-projected-where",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-regions-left-direct",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-regions-left-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-regions-prefix",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-regions-carried",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-regions-fanout",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-regions-computed-raw",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-regions-raw-computed",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-regions-equality",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-regions-range",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-regions-self",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-regions-nested",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iigg",
+   "name": "computed-regions-semi-direct",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iigg",
+   "name": "computed-regions-anti-direct",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iigg",
+   "name": "computed-regions-semi-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iigg",
+   "name": "computed-regions-anti-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iigg",
+   "name": "computed-regions-semi-repeated-left",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iigg",
+   "name": "computed-regions-anti-repeated-left",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iigg",
+   "name": "computed-regions-semi-duplicate-right",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iigg",
+   "name": "computed-regions-anti-duplicate-right",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iigg",
+   "name": "computed-regions-semi-prefix",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iigg",
+   "name": "computed-regions-anti-prefix",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "empty": true,
+   "kinds": "iigg",
+   "name": "computed-regions-semi-empty-right",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iigg",
+   "name": "computed-regions-anti-empty-right",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iigg",
+   "name": "computed-regions-semi-carried",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iigg",
+   "name": "computed-regions-anti-carried",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiigg",
+   "name": "computed-regions-semi-fanout",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiigg",
+   "name": "computed-regions-anti-fanout",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iigg",
+   "name": "computed-regions-semi-nested",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iigg",
+   "name": "computed-regions-anti-nested",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iigg",
+   "name": "computed-regions-semi-shared",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iigg",
+   "name": "computed-regions-anti-shared",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiggg",
+   "name": "computed-regions-semi-nonoperand",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiggg",
+   "name": "computed-regions-anti-nonoperand",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iigg",
+   "name": "computed-regions-semi-contains",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iigg",
+   "name": "computed-regions-anti-contains",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iigg",
+   "name": "computed-regions-semi-within",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iigg",
+   "name": "computed-regions-anti-within",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iigg",
+   "name": "computed-regions-semi-covers",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iigg",
+   "name": "computed-regions-anti-covers",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iigg",
+   "name": "computed-regions-semi-coveredby",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iigg",
+   "name": "computed-regions-anti-coveredby",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iigg",
+   "name": "computed-regions-semi-touches",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iigg",
+   "name": "computed-regions-anti-touches",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "computed-left-point",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "computed-left-region",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "ii",
+   "name": "computed-semi",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "ii",
+   "name": "computed-anti",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "computed-covered-residual",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "empty": true,
+   "kinds": "iiii",
+   "name": "computed-demand-point",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "empty": true,
+   "kinds": "iiii",
+   "name": "computed-demand-point-finite",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "areal-parcels-polygons-join",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "areal-parcels-polygons-left",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "ii",
+   "name": "areal-parcels-polygons-exists",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "ii",
+   "name": "areal-parcels-polygons-not-exists",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "areal-parcels-points-join",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "areal-parcels-points-left",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "ii",
+   "name": "areal-parcels-points-exists",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "ii",
+   "name": "areal-parcels-points-not-exists",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "ii",
+   "name": "areal-parcels-scalar",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "areal-parcels_unbounded-polygons-join",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "areal-parcels_unbounded-polygons-left",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "ii",
+   "name": "areal-parcels_unbounded-polygons-exists",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "ii",
+   "name": "areal-parcels_unbounded-polygons-not-exists",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "areal-parcels_unbounded-points-join",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "areal-parcels_unbounded-points-left",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "ii",
+   "name": "areal-parcels_unbounded-points-exists",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "ii",
+   "name": "areal-parcels_unbounded-points-not-exists",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "ii",
+   "name": "areal-parcels_unbounded-scalar",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "areal-lots-polygons-join",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "areal-lots-polygons-left",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "ii",
+   "name": "areal-lots-polygons-exists",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "ii",
+   "name": "areal-lots-polygons-not-exists",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "areal-lots-points-join",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "areal-lots-points-left",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "ii",
+   "name": "areal-lots-points-exists",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "ii",
+   "name": "areal-lots-points-not-exists",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "ii",
+   "name": "areal-lots-scalar",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "areal-ra-polygons-join",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "areal-ra-polygons-left",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "ii",
+   "name": "areal-ra-polygons-exists",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "ii",
+   "name": "areal-ra-polygons-not-exists",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "areal-ra-points-join",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "areal-ra-points-left",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "ii",
+   "name": "areal-ra-points-exists",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "ii",
+   "name": "areal-ra-points-not-exists",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "ii",
+   "name": "areal-ra-scalar",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "areal-preserved-polygons-left",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "ii",
+   "name": "areal-preserved-polygons-exists",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "ii",
+   "name": "areal-preserved-polygons-not-exists",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "areal-preserved-points-left",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "ii",
+   "name": "areal-preserved-points-exists",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "ii",
+   "name": "areal-preserved-points-not-exists",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "areal-intersects-rb",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "areal-intersects-rb-reversed",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "areal-intersects-centers",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "areal-intersects-centers-reversed",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "areal-contains-rb",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "areal-contains-rb-reversed",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "areal-contains-centers",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "empty": true,
+   "kinds": "iiii",
+   "name": "areal-contains-centers-reversed",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "areal-within-rb",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "areal-within-rb-reversed",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "empty": true,
+   "kinds": "iiii",
+   "name": "areal-within-centers",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "areal-within-centers-reversed",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "areal-covers-rb",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "areal-covers-rb-reversed",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "areal-covers-centers",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "empty": true,
+   "kinds": "iiii",
+   "name": "areal-covers-centers-reversed",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "areal-coveredby-rb",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "areal-coveredby-rb-reversed",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "empty": true,
+   "kinds": "iiii",
+   "name": "areal-coveredby-centers",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "areal-coveredby-centers-reversed",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "areal-touches-rb",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "areal-touches-rb-reversed",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "areal-touches-centers",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "areal-touches-centers-reversed",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-envelope-intersects",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-envelope-intersects-reversed",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-envelope-contains",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-envelope-contains-reversed",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-envelope-within",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-envelope-within-reversed",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-envelope-covers",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-envelope-covers-reversed",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-envelope-coveredby",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-envelope-coveredby-reversed",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-envelope-touches",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-envelope-touches-reversed",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-envelope-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-envelope-projected-reversed",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiigg",
+   "name": "computed-envelope-fanout",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiiig",
+   "name": "computed-envelope-nested",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "computed-envelope-parcels",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "computed-envelope-parcels_unbounded",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "computed-envelope-lots",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "computed-envelope-points-buffers",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiii",
+   "name": "computed-envelope-points-points",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iii",
+   "name": "computed-any-family",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iii",
+   "name": "computed-any-family-left",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "ii",
+   "name": "computed-any-family-exists",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiib",
+   "name": "computed-any-family-pairs",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iii",
+   "name": "computed-any-family-polygonal",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iii",
+   "name": "computed-any-family-left-polygonal",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "ii",
+   "name": "computed-any-family-exists-polygonal",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiib",
+   "name": "computed-any-family-pairs-polygonal",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iii",
+   "name": "computed-any-family-points",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iii",
+   "name": "computed-any-family-collections-polygonal",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iii",
+   "name": "computed-any-family-collections",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiib",
+   "name": "computed-direct-intersects",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iiib",
+   "name": "computed-direct-contains",
+   "ordered": false,
+   "refusal": {
+    "message": "a computed operand's result type holds",
+    "native_status": null,
+    "refusal_class": "missing_capability",
+    "stage": "physical_lowering"
+   }
+  },
+  {
+   "kinds": "iiib",
+   "name": "computed-direct-within",
+   "ordered": false,
+   "refusal": {
+    "message": "a computed operand's result type holds",
+    "native_status": null,
+    "refusal_class": "missing_capability",
+    "stage": "physical_lowering"
+   }
+  },
+  {
+   "kinds": "iii",
+   "name": "computed-any-family-within",
+   "ordered": false,
+   "refusal": {
+    "message": "a computed operand's result type holds",
+    "native_status": null,
+    "refusal_class": "missing_capability",
+    "stage": "physical_lowering"
+   }
+  },
+  {
+   "kinds": "iib",
+   "name": "computed-direct-collection-intersects",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "iib",
+   "name": "computed-direct-collection-contains",
+   "ordered": false,
+   "refusal": {
+    "message": "a computed operand's result type holds",
+    "native_status": null,
+    "refusal_class": "missing_capability",
+    "stage": "physical_lowering"
+   }
+  },
+  {
+   "kinds": "ii",
+   "name": "computed-multipoint-intersects",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "kinds": "ig",
+   "name": "unary-union-points",
+   "ordered": false,
+   "refusal": {
+    "message": "unary union",
+    "native_status": "CUGEO_GEOMETRY_CUDF_BACKEND_MISMATCH",
+    "refusal_class": "missing_capability"
+   }
+  },
+  {
+   "kinds": "ig",
+   "name": "unary-union-collections",
+   "ordered": false,
+   "refusal": {
+    "message": "GeometryCollection",
+    "native_status": "CUGEO_GEOMETRY_CUDF_BACKEND_MISMATCH",
+    "refusal_class": "missing_capability"
+   }
+  },
+  {
+   "kinds": "ig",
+   "name": "unary-union-xyz-output",
+   "ordered": false,
+   "refusal": {
+    "message": "Z or M",
+    "native_status": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+    "refusal_class": "missing_capability",
+    "stage": "input_load"
+   }
+  },
+  {
+   "kinds": "iai",
+   "name": "unary-union-xyz-measures",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "kinds": "iga",
+   "name": "unary-union-intersection-case",
+   "ordered": true,
+   "refusal": null
+  }
+ ],
+ "generator": "not in the repository: tools/region_overlay_file_fixture.py; removed with the live PostGIS reference",
+ "invalid": [
+  {
+   "name": "invalid-intersection",
+   "sqlstate": "XX000"
+  },
+  {
+   "name": "invalid-union",
+   "sqlstate": "XX000"
+  },
+  {
+   "name": "invalid-self-join-overlap",
+   "sqlstate": "XX000"
+  }
+ ],
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\"",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "areal-contains-centers-reversed.sql": "f154f42250ca00f6b8053dd7a6f03c8914406811da263614f8bf599964d766a4",
+  "areal-contains-centers-reversed.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "areal-contains-centers.sql": "45fb34cf9bb833632314300f27287d6c9ccc6d70f800cf175bdb9010ca1687d2",
+  "areal-contains-centers.tsv": "10119c23caf1419a9c2eb779bd8d00a8cced1f32f0e467d9ba163a2e90584398",
+  "areal-contains-rb-reversed.sql": "944274292c4a7f81ec61fc7072c42e69b3eec4e112d0c5214e42011d3f451a25",
+  "areal-contains-rb-reversed.tsv": "413a082a82b514c22ed805f1a13933b8d09fad3a854c1622e63104702e4df364",
+  "areal-contains-rb.sql": "363cf771af852d89dad1cda4deda16d4e0ed4850b62a8d6efa74beef6c840e0c",
+  "areal-contains-rb.tsv": "9d1b53eb3c1333a9f304f16d49fb09b7a660bf5c2849dc320e988b24f6f2e787",
+  "areal-coveredby-centers-reversed.sql": "16bce53c2ee9046490f481e57a8dd57beb1aebe9ac13516e7debd931f2ba7d2f",
+  "areal-coveredby-centers-reversed.tsv": "10119c23caf1419a9c2eb779bd8d00a8cced1f32f0e467d9ba163a2e90584398",
+  "areal-coveredby-centers.sql": "b274192f19fff8e5aeae0155b0030a98eaa54c23135b273571fb3c143a50de75",
+  "areal-coveredby-centers.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "areal-coveredby-rb-reversed.sql": "df4000b6eea97e95fbaa4c6b06897853a2f38740e3a9cbe5ed274ce427a75c82",
+  "areal-coveredby-rb-reversed.tsv": "9d1b53eb3c1333a9f304f16d49fb09b7a660bf5c2849dc320e988b24f6f2e787",
+  "areal-coveredby-rb.sql": "7a61b6ebe66a578e4da14791fc8ea439982a87a876c7a426f0502c5c3ac54a11",
+  "areal-coveredby-rb.tsv": "413a082a82b514c22ed805f1a13933b8d09fad3a854c1622e63104702e4df364",
+  "areal-covers-centers-reversed.sql": "538bebdee052c08243705f67b7299358be5177ba55c35bfb2a80c0ba709032e1",
+  "areal-covers-centers-reversed.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "areal-covers-centers.sql": "6b81afdbc6ba00ec4f9cda7d1edfe913b6670384fa85bac9fafa9e3bb793b484",
+  "areal-covers-centers.tsv": "10119c23caf1419a9c2eb779bd8d00a8cced1f32f0e467d9ba163a2e90584398",
+  "areal-covers-rb-reversed.sql": "38717dffa4eab966fe931354ab37ed4ac3dc8bdc4fcf449101c22adbbe13c960",
+  "areal-covers-rb-reversed.tsv": "413a082a82b514c22ed805f1a13933b8d09fad3a854c1622e63104702e4df364",
+  "areal-covers-rb.sql": "de558d9e9a177325ba1d344af9ca225f0dd7e965a678bec365a1f646db8a4afa",
+  "areal-covers-rb.tsv": "9d1b53eb3c1333a9f304f16d49fb09b7a660bf5c2849dc320e988b24f6f2e787",
+  "areal-intersects-centers-reversed.sql": "f0d3ff678c5a75cd30c8e1d5673c68c28d1b624f12ede95d64f3f05cbd2cbb4a",
+  "areal-intersects-centers-reversed.tsv": "4e87710e2c6f8a764bdd22dc1ae3d3a1b48a8387fc5757cec1b6aa61778d736a",
+  "areal-intersects-centers.sql": "75d48bb4510d683650c572cfa77849a83ba09be6ea2e6f8f4e0916270a0a4ff4",
+  "areal-intersects-centers.tsv": "4e87710e2c6f8a764bdd22dc1ae3d3a1b48a8387fc5757cec1b6aa61778d736a",
+  "areal-intersects-rb-reversed.sql": "950e98cf33528ec8db05e33d224275d85eab8a9e3abf58159599fdd6fa59cd5a",
+  "areal-intersects-rb-reversed.tsv": "d853c9d66aae244c14f001871e9a332f674066e1811494c74f7cdfb2718c484e",
+  "areal-intersects-rb.sql": "0da708058f915bc526b480a8456dbf50a96e540850bd8d611c6d0031bcddb80e",
+  "areal-intersects-rb.tsv": "d853c9d66aae244c14f001871e9a332f674066e1811494c74f7cdfb2718c484e",
+  "areal-lots-points-exists.sql": "42b07636a54e46075e145ca4cb9702ee991bfbe6c75b5c04827b4e5347867a1d",
+  "areal-lots-points-exists.tsv": "9a5e3f365c825ec3028d48fe3c435b074c0774420fbb5361e2bc0ce16abdcc1d",
+  "areal-lots-points-join.sql": "6483062a9057677c0b01988c62135c3bddda94f12a0e311fbfa1897e9443503c",
+  "areal-lots-points-join.tsv": "7458f6a571ddd1efcaa55490929cac39b6964c539c3d9a888918fbc4b7588010",
+  "areal-lots-points-left.sql": "3ec24888d0b3707974f7fca918aaf2b44c9eb0b752fda9aa9785a54db2b78fbf",
+  "areal-lots-points-left.tsv": "8f8aa94bdb7f6ee09810eaa519a4dce5668d254038184ef6e5571656c91152f3",
+  "areal-lots-points-not-exists.sql": "7017ef0d7d5c1be9a99070ccbf6b081ea5ac3fa7f07d744e78fa6c71ba30d023",
+  "areal-lots-points-not-exists.tsv": "6a7f7568203ed9bfb7d56f658d9194a9f773e2b742a243ced623e801e2882e43",
+  "areal-lots-polygons-exists.sql": "4eac60bb720f2ea13ba4ee697c6545a7d46b2f609db738c486c61bf1e17187b7",
+  "areal-lots-polygons-exists.tsv": "c9d2daa00ef01ed8eae92715bade83720c2f6c6bbccd658a74fb2db142c4024f",
+  "areal-lots-polygons-join.sql": "6483771500160562642a1fb3ee03f0da9d72c5df861b71485b3a10690d17d3c4",
+  "areal-lots-polygons-join.tsv": "8dba2c2a0f993e9c3a5ac462962acde1cceeff2cde4f0eeae0e8957dbbced63d",
+  "areal-lots-polygons-left.sql": "30204b96fecb80b0dc3739f3166bcf7843a0f877f4806ddfde8c70c974cec336",
+  "areal-lots-polygons-left.tsv": "045dd1cd5e249b8f7b195a07595938072c450dc4aec10a764022539605e73343",
+  "areal-lots-polygons-not-exists.sql": "5bd58cfe952951629b28886c2e0e202251aca0b2fd924b9f5396a20088b11be0",
+  "areal-lots-polygons-not-exists.tsv": "03b98ec164a0dc2d434bb556bc7bee8fb8a6ac4e531d12b854ede52b4ec13a21",
+  "areal-lots-scalar.sql": "05165d29d3e4792cd5c98697a3cf729ed8e23d67c7bbd2acae5ff00ef5211b8a",
+  "areal-lots-scalar.tsv": "9a5e3f365c825ec3028d48fe3c435b074c0774420fbb5361e2bc0ce16abdcc1d",
+  "areal-parcels-points-exists.sql": "f5a2e14e1de8b84788ae2ecd2fcbc2bd10b8a766e8fa9c050ce2ea00a60f64c3",
+  "areal-parcels-points-exists.tsv": "ea75ecc681136703020703137aadb24db4975afefa50e6e5a48deea902fa72c3",
+  "areal-parcels-points-join.sql": "75d48bb4510d683650c572cfa77849a83ba09be6ea2e6f8f4e0916270a0a4ff4",
+  "areal-parcels-points-join.tsv": "4e87710e2c6f8a764bdd22dc1ae3d3a1b48a8387fc5757cec1b6aa61778d736a",
+  "areal-parcels-points-left.sql": "c76c36460f0f99b90f3840ddb884e50efa0f53f036d9d90fea809db3735b88aa",
+  "areal-parcels-points-left.tsv": "4b354df5a573ee1526f98cbc06e019e893738a0e813896e6cf49787b51c93d17",
+  "areal-parcels-points-not-exists.sql": "3c3941271a46356e032d5cb108e6b82e737d590a3b42eb7a7765459a78257bfe",
+  "areal-parcels-points-not-exists.tsv": "415ef4919da3d2481dc122e7f6631fa092926e2c8d0f0debcf5f3f4dd37c367e",
+  "areal-parcels-polygons-exists.sql": "260bf62f938bd2e5b8f7d0187a1c70a4cf348cef4d329f005d5987c484a60c1e",
+  "areal-parcels-polygons-exists.tsv": "175d7a663dbea638894d8b11a558b4521a14b4b15830255683d92ad9b9c3a13d",
+  "areal-parcels-polygons-join.sql": "0da708058f915bc526b480a8456dbf50a96e540850bd8d611c6d0031bcddb80e",
+  "areal-parcels-polygons-join.tsv": "d853c9d66aae244c14f001871e9a332f674066e1811494c74f7cdfb2718c484e",
+  "areal-parcels-polygons-left.sql": "36eb39fceef50580bc1d58dd8e26deb9390a1ce2ac26386c31d6c051b9c97640",
+  "areal-parcels-polygons-left.tsv": "09da74d64c9e0bd691339ca1b5cf53260c167890d14c853baec67ea899029488",
+  "areal-parcels-polygons-not-exists.sql": "b7bc6547e17bbfcf2c1b8d37f901ac03aa72c03093409559f74e6a697ec08e80",
+  "areal-parcels-polygons-not-exists.tsv": "35df8132d54450413c0de4ffdfe609fa0176158dbdaea0fd6b560eb5c03d9d73",
+  "areal-parcels-scalar.sql": "0eb32df14b537ceaec5c84f0a990d56cdcbaf21966eb18f4bb30ca908690dc6c",
+  "areal-parcels-scalar.tsv": "57b6e4693eb16789d56cae5f8b816676f9fe56ab65f05151f08785b2ed52f58b",
+  "areal-parcels_unbounded-points-exists.sql": "8b83e94562371a0afd377b9f7a08b370fa0562016328f443a01dff807a70d387",
+  "areal-parcels_unbounded-points-exists.tsv": "ea75ecc681136703020703137aadb24db4975afefa50e6e5a48deea902fa72c3",
+  "areal-parcels_unbounded-points-join.sql": "6e7d6e5ac5fcb9a121f83fe5e2dd1dffc484cdf45204dc3440752ce233f23d34",
+  "areal-parcels_unbounded-points-join.tsv": "4e87710e2c6f8a764bdd22dc1ae3d3a1b48a8387fc5757cec1b6aa61778d736a",
+  "areal-parcels_unbounded-points-left.sql": "761ae3386d165bbe72d7274c4eda560a67e47565fa1f9bd2447496f9f24ff189",
+  "areal-parcels_unbounded-points-left.tsv": "4b354df5a573ee1526f98cbc06e019e893738a0e813896e6cf49787b51c93d17",
+  "areal-parcels_unbounded-points-not-exists.sql": "66407fc8f079ca45c66b5ebd8f7e9000b0977a9c30e20e2b9e31294e02d8fbdb",
+  "areal-parcels_unbounded-points-not-exists.tsv": "415ef4919da3d2481dc122e7f6631fa092926e2c8d0f0debcf5f3f4dd37c367e",
+  "areal-parcels_unbounded-polygons-exists.sql": "a575f673655cc03212fdf426e6b04bd152329b04b1695cd4eadaaff84b885571",
+  "areal-parcels_unbounded-polygons-exists.tsv": "175d7a663dbea638894d8b11a558b4521a14b4b15830255683d92ad9b9c3a13d",
+  "areal-parcels_unbounded-polygons-join.sql": "07358f7d62e3d8c1206b8693dee4d930040f41b96d83fcd9462fb52459b748df",
+  "areal-parcels_unbounded-polygons-join.tsv": "d853c9d66aae244c14f001871e9a332f674066e1811494c74f7cdfb2718c484e",
+  "areal-parcels_unbounded-polygons-left.sql": "2669046724cd16e72f2dc0c06b44565955d0733ca804c392b3b5d43a941c38cc",
+  "areal-parcels_unbounded-polygons-left.tsv": "09da74d64c9e0bd691339ca1b5cf53260c167890d14c853baec67ea899029488",
+  "areal-parcels_unbounded-polygons-not-exists.sql": "2c22152dc18260d85e929404d9877e0c10e6353a1e1c02b80ff1e3d854f113fc",
+  "areal-parcels_unbounded-polygons-not-exists.tsv": "35df8132d54450413c0de4ffdfe609fa0176158dbdaea0fd6b560eb5c03d9d73",
+  "areal-parcels_unbounded-scalar.sql": "ae11cddab1031467ea811c20e06d31ccc9dadc1e24f290e2bdc6c583a0931808",
+  "areal-parcels_unbounded-scalar.tsv": "57b6e4693eb16789d56cae5f8b816676f9fe56ab65f05151f08785b2ed52f58b",
+  "areal-preserved-points-exists.sql": "1a71bb17406afbd5db260800b1963c1fb699285a1cca35943821621b24a18c4a",
+  "areal-preserved-points-exists.tsv": "f060210e170313cc380a271dff8de5edbf9288ac38abb9d8cedff54bec17e0b3",
+  "areal-preserved-points-left.sql": "895832f4e54cbb54939962e1b2be0341ff97d8e8c569150b4a794efe848c24d9",
+  "areal-preserved-points-left.tsv": "f2903ee6dfdfdce9ef9dce228c60c01636e0ca6b463660e9f1993c918b720998",
+  "areal-preserved-points-not-exists.sql": "9c5cdd9ad82ff9afea9e31de1541a6b583e088c53fb02767cae5b8cb64c11c96",
+  "areal-preserved-points-not-exists.tsv": "a2deded95cd0740a9a4ddff9aa2dee5377772cae1d1a9f61bf0f619e31528e60",
+  "areal-preserved-polygons-exists.sql": "1a19d37e5f8a0a93d19ab98286b2a5bb296bbe4e538987ab0a4263f34d6ca260",
+  "areal-preserved-polygons-exists.tsv": "366df23e274cf346e0a65cd4bb59696095dd0e3819d758ad2a347b8605b46a7b",
+  "areal-preserved-polygons-left.sql": "4215c431e646bfb5d49e217562ddb4f29776ad7fea743a73cc8a8e1f10b02ad0",
+  "areal-preserved-polygons-left.tsv": "55f8463fa0a3053fc887f98ff1537529664c390ec5d9823bdb8c117b06944617",
+  "areal-preserved-polygons-not-exists.sql": "43d02ea9c09b12ad8721743562d037b94317f85623f5dd31d3f8e20976a01361",
+  "areal-preserved-polygons-not-exists.tsv": "7e933a829cc7f294e9e9943f400fc1385ef216b75e6c5c2ebb8d37b640e793db",
+  "areal-ra-points-exists.sql": "c9be398894caccde19371d5369769b949d742dd19cf8c50664c682cfb475595a",
+  "areal-ra-points-exists.tsv": "4c627fcb5c46731971e440c0e5ccae15a9ba772d3c1c41bb79a697bd196e8a3a",
+  "areal-ra-points-join.sql": "c4b7db8804529f9f2ec7211f5d6776c4e7d029b914182a2efe4b3c17a6af4465",
+  "areal-ra-points-join.tsv": "b41737b1ecb30e2211325b0cb0630cccb8a912754ce7f02ac8a55c1c895c61e1",
+  "areal-ra-points-left.sql": "45140605e275083d03a0ffc52871440ab02901c262a7fdf7b46f73cbab2b6444",
+  "areal-ra-points-left.tsv": "bf9e4c480902f5ecc738ec3a79dcbb4c8d270d7978ca196e1fe2ace158e0a49e",
+  "areal-ra-points-not-exists.sql": "5b40eebd5e38e67ddd24297c8427070661ee8caf3bcac7427da60c349efb2f3c",
+  "areal-ra-points-not-exists.tsv": "b1314dce64d2b4f36768d6bdfb8b1898d42e5505ea86d84bed9ae8e7e168f160",
+  "areal-ra-polygons-exists.sql": "cd904ac7f12504e444f16e43212435c38e28ad0814ef0dd2a45080ed7d6f9b09",
+  "areal-ra-polygons-exists.tsv": "23f4f5d6cbed2ee2f499a96ca0d84f2ce712cd84215626cd0301075d74ed59b2",
+  "areal-ra-polygons-join.sql": "a4a0b02328250931efac89c4876dfba133e13acca843e7646ceef76d2c94cd6e",
+  "areal-ra-polygons-join.tsv": "875be7f9de898215f6afa46c2d3ef0a510d4011319b3ada80ca934fa89b428c2",
+  "areal-ra-polygons-left.sql": "c4a9014b2196fe4b868967d3493c4ac83ef6e4472eeb173bdb7a4a90afe876fd",
+  "areal-ra-polygons-left.tsv": "c4b63d9f4ce1791198280fbd5b30367cdf6c42eac3fc92f7d6e94a45cc3ca095",
+  "areal-ra-polygons-not-exists.sql": "e9de968e84667d56dbe20deb88e423117c462eb9d63a90a35e8b38ae8ddfdd1a",
+  "areal-ra-polygons-not-exists.tsv": "204a00f36f169bbdfe2b91d6d77ac212d2d373b6c7d9b98d2bbacfa3e55f7c44",
+  "areal-ra-scalar.sql": "36911e191ea77f38e2b435db945af072dfbbc82217a1798e2e3a3fb2d49bca10",
+  "areal-ra-scalar.tsv": "4c627fcb5c46731971e440c0e5ccae15a9ba772d3c1c41bb79a697bd196e8a3a",
+  "areal-touches-centers-reversed.sql": "1ea95311128c3575568ca2fce3e6aadd9d796c3f925d34781476984079e87845",
+  "areal-touches-centers-reversed.tsv": "e5bcbc78471145d21f208ecc1c690d93f60ac469d07356cf41446147ff66e122",
+  "areal-touches-centers.sql": "77ab87920bd74bc042961648282aa191284ca79ccba192b0e4a85fe4fdc3662e",
+  "areal-touches-centers.tsv": "e5bcbc78471145d21f208ecc1c690d93f60ac469d07356cf41446147ff66e122",
+  "areal-touches-rb-reversed.sql": "516bb7180ce2faef09109613bf51d9d053d1ec30f30d251d0d636fbebc6b7e6c",
+  "areal-touches-rb-reversed.tsv": "a29fb78b0d95920851b4e91597a89d08604719969ba68cd227c7c91b27d7865d",
+  "areal-touches-rb.sql": "e64df24866a9ba0834a485129bda7adc7cb95168f1db3b9621e5b56c382b40af",
+  "areal-touches-rb.tsv": "a29fb78b0d95920851b4e91597a89d08604719969ba68cd227c7c91b27d7865d",
+  "areal-within-centers-reversed.sql": "7d5c4c6e075b69e97ea4b2bb4774e2afaec5f2eafef4e5bbbc392d3b1bb14d6f",
+  "areal-within-centers-reversed.tsv": "10119c23caf1419a9c2eb779bd8d00a8cced1f32f0e467d9ba163a2e90584398",
+  "areal-within-centers.sql": "07ee332a3ff131c10f00c1458a4a3caad58cae9c2a8490df4a6a10a2b8149236",
+  "areal-within-centers.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "areal-within-rb-reversed.sql": "dac47dbd4f64a93c3b4a593b2bc42e44a814f2c3d8bacf3eb78d13caa8ee0c7c",
+  "areal-within-rb-reversed.tsv": "9d1b53eb3c1333a9f304f16d49fb09b7a660bf5c2849dc320e988b24f6f2e787",
+  "areal-within-rb.sql": "83eaf32889b94e996a77eb5ef18afdbef74952121e61375bfb3bad61f40d8f00",
+  "areal-within-rb.tsv": "413a082a82b514c22ed805f1a13933b8d09fad3a854c1622e63104702e4df364",
+  "bad.parquet": "c25df36e03696d65d001c96d4d4a5956c7314b6c51fafae2277eaec5809abbc6",
+  "centers.parquet": "038a01daf6dd0651e90870fb0cd0a0a8fa8036e4211935a55dba0aaef3b401ef",
+  "comma-join-overlaps.sql": "30c556b20b319ab60d5e4cbe8f5f3639dd933a09b34a74555686433c87592094",
+  "comma-join-overlaps.tsv": "ac2d0cfccf44b5b39044e4d6f1fb02dd3af849e22ce6eb9039f6b8216b5639c0",
+  "computed-anti.sql": "5640907c43956593270b7bf3c5468c025d80e0a592f343090c2335ec5c36f315",
+  "computed-anti.tsv": "6ec8dbbeb193885e46a4aea666e15121b88c3835ba6b0bfd967bf0b2d1c8d80f",
+  "computed-any-family-collections-polygonal.sql": "801a63573530eeee0042b8b75080fdc583111585ebc71deb362652d196806ee1",
+  "computed-any-family-collections-polygonal.tsv": "fa13c57825b0875c05cfde8b6db2315b20003db41418776f0ee1a56602861a5a",
+  "computed-any-family-collections.sql": "289cc19631abd587657300cfb5698f8d4c1e489f5fe59e0529dabea664f5827a",
+  "computed-any-family-collections.tsv": "5bea8c9e0ca80074d0a76b6a702d565afe07e270b45378da888711ecc108cfee",
+  "computed-any-family-exists-polygonal.sql": "d2d4e0937634ae659e5514f0b3771264526bd8bda772e5d7c59015c7d450b124",
+  "computed-any-family-exists-polygonal.tsv": "218997087f88a3c6c27cc39e92346c22ed29a3106a93709d510fda8aae80283d",
+  "computed-any-family-exists.sql": "1f1528e8814b9df2a6b4b9523a76a3e5a761d0d3261c70487e6568fcc108860f",
+  "computed-any-family-exists.tsv": "5b62e8074d52cd12d2dd8199d10ee38432f77b9ac153330b4a402cb48c382621",
+  "computed-any-family-left-polygonal.sql": "5e8fb171379160326b40b4fed2c66e62779f38b41505f1bb3d702b318782b338",
+  "computed-any-family-left-polygonal.tsv": "04813af5e9cd9171d900b955708eb39c41b371debe8e07d8b3ee76574555467f",
+  "computed-any-family-left.sql": "9b706c32b99fdb6799500aa6da669651d03ccf535630bc51e20c239e0ec81919",
+  "computed-any-family-left.tsv": "a0614f69c4837376ed31e65e2f809d6c3538194c0d414444992d5530e5782e7c",
+  "computed-any-family-pairs-polygonal.sql": "e594932665bdaa2886683ad58eb781a81ae5893f335a1858cba5e7523a38d58c",
+  "computed-any-family-pairs-polygonal.tsv": "9129a7b1d3f90bece3ec9da9f05f7ff998bea01a696ca2c3a574297c34645fc3",
+  "computed-any-family-pairs.sql": "103a6dc61598141209b7cba33342a1ef10b11c3d3d5c6a344bf7a655576995e9",
+  "computed-any-family-pairs.tsv": "48ba0052396699eecf569ba0afcec4c22a53484604e8d6620d21b4c1cbbd9e94",
+  "computed-any-family-points.sql": "1a3549f0b54ef34cfc1beb34bd23f327badd6469e64c297fbf55ab6bd1b5be34",
+  "computed-any-family-points.tsv": "bca2e1de8a55882a62be1f88e8b6b2a11225deb53fc93ce4e0b31ebf01a7e20b",
+  "computed-any-family-polygonal.sql": "3faba3410482c11e727742d1faaa1250d60bcea4b3b1e8c3a71072de0ab8e9f8",
+  "computed-any-family-polygonal.tsv": "5ca4656a0f8a800991850b6bcaf38382c5ba4cdaa7476382559ce28ed5e3bbd7",
+  "computed-any-family-within.sql": "dbee74dce901a52e60b425d7b2c9d3a8fb1d9f693bb86ae84b9a320cf576f982",
+  "computed-any-family.sql": "02206b8071ad77b6500c0c3c1f348f6a8f16adc0c2a599daa6991e141de7ec6c",
+  "computed-any-family.tsv": "b409b8fb53a00be70bf1a2c89719f5db8873ebedf344bb86c62376bd3eda568b",
+  "computed-centers-carried.sql": "c25f3b6807cb010b485245c7f60e7e998fd1d848007ab6ed266a50b040c3035f",
+  "computed-centers-carried.tsv": "d90bf94779c814fb50d3bcd7c2f9f28f1d9017a35e2586da5d333f6d10207b25",
+  "computed-centers-contains-tenth.sql": "fbc09b88d3fcafd986b5c7d63e79744c6f93ac47bdb2ab1fd5683124c340fdbc",
+  "computed-centers-contains-tenth.tsv": "a578cb39911ad87ca9681de676c41497127e9211a34466da8e7bed0743fd7358",
+  "computed-centers-contains.sql": "cf994c3856090df108c607ab0db60dbc31f21d03f0688cb44540011cee746d02",
+  "computed-centers-contains.tsv": "a578cb39911ad87ca9681de676c41497127e9211a34466da8e7bed0743fd7358",
+  "computed-centers-empty--0.5.sql": "e84554f74dce83a7e3f7e197903efbe39120ee63cb64114e366e80e1fd87d785",
+  "computed-centers-empty--0.5.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "computed-centers-empty-0.sql": "ec1546a9d5d7512a6382bc03a8847d2dcd876042da9039df23a31f6e4ab84baf",
+  "computed-centers-empty-0.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "computed-centers-on-tenth.sql": "6dbb5b96da4faf61c26ccdfe353a72d0fd77063c49a066a7b350a4700432c66e",
+  "computed-centers-on-tenth.tsv": "a578cb39911ad87ca9681de676c41497127e9211a34466da8e7bed0743fd7358",
+  "computed-centers-on.sql": "0fa1e8b48cc52117ff18c9faefbadc57b3a1c2a8a91ca00fddb8d3c1b792a052",
+  "computed-centers-on.tsv": "9537b1248883ef5015c226df50fd834845b6b47853e97ac3abe444e094b4e645",
+  "computed-centers-projected-on.sql": "f40d7c525c836d81b87f207d119eb620ed41571f1037268f7226094b7410961d",
+  "computed-centers-projected-on.tsv": "9537b1248883ef5015c226df50fd834845b6b47853e97ac3abe444e094b4e645",
+  "computed-centers-projected-where.sql": "f46375a36b4e441be1b6d499298556a2270a5e246ba5b93318fa46ffabbac614",
+  "computed-centers-projected-where.tsv": "9537b1248883ef5015c226df50fd834845b6b47853e97ac3abe444e094b4e645",
+  "computed-centers-projected.sql": "8cbc75c14ae531a433c55b6986737f84e43ada5430ce5ec13602f0d2c86913fc",
+  "computed-centers-projected.tsv": "a578cb39911ad87ca9681de676c41497127e9211a34466da8e7bed0743fd7358",
+  "computed-centers-where-tenth.sql": "7fc612ec8aad8ea8f14f18fdc71c09fd0c3145c1b6e713f84f1544ca3bbebed8",
+  "computed-centers-where-tenth.tsv": "a578cb39911ad87ca9681de676c41497127e9211a34466da8e7bed0743fd7358",
+  "computed-centers-where.sql": "9478109151e40cb71deecf1985e5265a52c7fca348b9410d4ef92e0bddd0d30b",
+  "computed-centers-where.tsv": "9537b1248883ef5015c226df50fd834845b6b47853e97ac3abe444e094b4e645",
+  "computed-centroid-region.sql": "7e2532bafdb1e800a31b583f69fc4bad4285f717ba3f0981a0817af8616ff061",
+  "computed-centroid-region.tsv": "eac6c3e9adb9bb3ff2968a632c6b4bb036169d2215358ffd1dc6ee21e8087433",
+  "computed-covered-residual.sql": "a1a868a3254732819ec5e5900a9f233dbe9240b10a2522dfa38e6f521d15917a",
+  "computed-covered-residual.tsv": "8f0de69df3aa9fe5234dfae44e7fc2c03abc8ffae47108a95511b6254817a3fa",
+  "computed-demand-cte-empty-finite.sql": "fb0e37cd870cde7fcb764b2ce5546f70c8ef44417f88939e049e99d420cceebc",
+  "computed-demand-cte-empty-finite.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "computed-demand-cte-empty.sql": "711986406aed12b820883581269f89a17a82fb8ae6475975a5acb42ac3b0223e",
+  "computed-demand-cte-empty.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "computed-demand-infinity-empty-finite.sql": "5a68014560498c6a0c7f46fd980356f9c0ef82ea0ff3724c2777eced089b710c",
+  "computed-demand-infinity-empty-finite.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "computed-demand-infinity-empty.sql": "47179524e5c3ef4db7fca79075727acae12fca8b34905e86992e825806fad664",
+  "computed-demand-infinity-empty.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "computed-demand-nan-residual-finite.sql": "b5c0e1f70ca8cc8c3f677031a05813da3ac25cb17919998cf45e0e6dd64fe09a",
+  "computed-demand-nan-residual-finite.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "computed-demand-nan-residual.sql": "fe9fa4f9c974ee6ad5e05460a151c4127f6bde7175caa8eab5c711c275f86ed2",
+  "computed-demand-nan-residual.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "computed-demand-negative-infinity-residual-finite.sql": "b5c0e1f70ca8cc8c3f677031a05813da3ac25cb17919998cf45e0e6dd64fe09a",
+  "computed-demand-negative-infinity-residual-finite.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "computed-demand-negative-infinity-residual.sql": "d8469ced23a6b8a6139866bb937720ec7fb079af573204498348d1b4fa69f43f",
+  "computed-demand-negative-infinity-residual.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "computed-demand-null.sql": "75778373a55aedef49197d30751cb9d359ecf4c13d6646fd3bb82981f65d2c0d",
+  "computed-demand-null.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "computed-demand-point-finite.sql": "bc2926f215b614ae415761de7691b2b76858b13ca95795c2767a3df1926785a7",
+  "computed-demand-point-finite.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "computed-demand-point.sql": "f6813a08b5347455f6497f903481facbfeadc97d290b2e172869953520bb0789",
+  "computed-demand-point.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "computed-demand-projected-residual-finite.sql": "df99d99c17440dc2cc9b1636bab1863f2cfa1a6e192de1d6a7aa20dc1dc57a1f",
+  "computed-demand-projected-residual-finite.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "computed-demand-projected-residual.sql": "8623a9edc87e324bd5992901a0685a1707ca1383a02cffbb66324100563827f4",
+  "computed-demand-projected-residual.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "computed-demand-unknown-residual-finite.sql": "6f975e0c1daa75ddf4a675a8aa399f5d9a3a107d54d399d48e190774f7c69be3",
+  "computed-demand-unknown-residual-finite.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "computed-demand-unknown-residual.sql": "7015c0cd555b01dc54656e8e746e9c4d8a270c04b3317101ba3c6c1efe7058be",
+  "computed-demand-unknown-residual.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "computed-direct-collection-contains.sql": "fa044f4bc3dda7358e7cb549e1e0e534ab09a8cca556150f298d5ccc2c17cc7a",
+  "computed-direct-collection-intersects.sql": "f4c2f4b6e714c94f0bbeeb1ba1124d56f2fa5e83132546b10dab214f86c2326c",
+  "computed-direct-collection-intersects.tsv": "c384cf0f77f2c0ea2bc996ca734b24d068301fd8b0fdd0a07bd98d499834e305",
+  "computed-direct-contains.sql": "c3617f30a462689f053ea4c2652e3c3a3e062de27f0ec60725ecfb9b2cd7d68c",
+  "computed-direct-intersects.sql": "667b9bea7b58cca0b0db2a19d841b0089fa9985de7b6d520494684c2dc0c6786",
+  "computed-direct-intersects.tsv": "48ba0052396699eecf569ba0afcec4c22a53484604e8d6620d21b4c1cbbd9e94",
+  "computed-direct-within.sql": "0bdc89eb5d1c746ac2742aad86b188ca33c4eee60fe442f5bbb977226d06bb5b",
+  "computed-envelope-contains-reversed.sql": "267f1bca393efbf2fd670835ae464344dcf6f8a89ec69190cec559ca556730de",
+  "computed-envelope-contains-reversed.tsv": "3588021a5c848967eba823731b2cfe6f06415ad828ac7830725149b4df9a92d1",
+  "computed-envelope-contains.sql": "e5663893931ca84bc93a65ef5c0b8ae9325d45a8ac4752ad68e056c0cf325551",
+  "computed-envelope-contains.tsv": "3f841cad52a06d11b403d100a68a1a95e115820bade1860ef87f5ccdd5122aaf",
+  "computed-envelope-coveredby-reversed.sql": "ed06e52dc54e4808685a32da601ff04266ab28e19a71b536deb3f03e1f8c4863",
+  "computed-envelope-coveredby-reversed.tsv": "61c84d21678aa1914c3741b83af9638bdcda3401e306707ff8bebc4858d57a54",
+  "computed-envelope-coveredby.sql": "07a25312bd4b3b69b9764aefc4a25936aaf58500e448f005b6bfe9d850cefa12",
+  "computed-envelope-coveredby.tsv": "3bf11e0b47020326047486ebe2304b3bb03dcf97c1d79574a3c13db97c6164b6",
+  "computed-envelope-covers-reversed.sql": "c1b94caf11bb821109f3499dd801561abc904c43fa0808856ac7685e81e42162",
+  "computed-envelope-covers-reversed.tsv": "3588021a5c848967eba823731b2cfe6f06415ad828ac7830725149b4df9a92d1",
+  "computed-envelope-covers.sql": "5e865f9c2bd77db896953c5d1f926286e4dc10901baab702f488e670831289df",
+  "computed-envelope-covers.tsv": "3f841cad52a06d11b403d100a68a1a95e115820bade1860ef87f5ccdd5122aaf",
+  "computed-envelope-fanout.sql": "349a690037040cffbf21581de1e771fb78b52089d8a155a948e88a51dfe6f5ac",
+  "computed-envelope-fanout.tsv": "4758a818795b82ae6ea70d90b5b8c7e68179b36aeb6956cbd033aece6be6c37c",
+  "computed-envelope-intersects-reversed.sql": "df133a5265c854fb0af1e9b28d60fdfe49f8f2f56adba1bf27bee2a8584ad323",
+  "computed-envelope-intersects-reversed.tsv": "caa4c7ebfc28d8747ef917d95c0c9510fa507f5232f631bebd2aeab1ef0ab4e5",
+  "computed-envelope-intersects.sql": "0ab691fcf6289e157ebbe74c73223f5f9434d8afc4761603d55db497db1edc88",
+  "computed-envelope-intersects.tsv": "7eeac8bfeead9aa24ce30c9ffbf40fb314fda4dcc238b061afef4f9902ce66f1",
+  "computed-envelope-lots.sql": "ddb1e7360c7664bc16b46124d25813cb2130ea7ef0274114ddccb9c29102fbb0",
+  "computed-envelope-lots.tsv": "7458f6a571ddd1efcaa55490929cac39b6964c539c3d9a888918fbc4b7588010",
+  "computed-envelope-nested.sql": "0cd8991b95b8f4716930d5b0435284a6628b604ad8d6f75091f35dbdbd33b4b8",
+  "computed-envelope-nested.tsv": "6949d6406a329eb0425d847913f428f189ed9f6eec2cf78ee0d783e07cc2a4ad",
+  "computed-envelope-parcels.sql": "640ad540d4ce0a4adbd6124c868c195e9196acd3db6f543fb379fa07ef40b1d9",
+  "computed-envelope-parcels.tsv": "4e87710e2c6f8a764bdd22dc1ae3d3a1b48a8387fc5757cec1b6aa61778d736a",
+  "computed-envelope-parcels_unbounded.sql": "251be8dac7f706e57b9db042fdde5f9c62eb4e424d02451a097012db3fbe1866",
+  "computed-envelope-parcels_unbounded.tsv": "4e87710e2c6f8a764bdd22dc1ae3d3a1b48a8387fc5757cec1b6aa61778d736a",
+  "computed-envelope-points-buffers.sql": "c24d56d4c3c5413483fceccc8f77bad579d1175ca9472012df035ff891161a9a",
+  "computed-envelope-points-buffers.tsv": "d1ecfc3726834d77cf530f1766e53f697052ca08ccd4e31ecdd8177ac4c92b42",
+  "computed-envelope-points-points.sql": "5e9aff55a3a77cbd29f10762d670e0ab2bcde6d0eae18d1dafd3f2ebcd1c1dec",
+  "computed-envelope-points-points.tsv": "1331aac647ace7a0979c6b9fa8229a465ba9755c904ba468192ce5e59ac3e30d",
+  "computed-envelope-projected-reversed.sql": "10c4a50e0fd694d7fe17b283cf30383c2c78b9d13ca6576cb8017412980216cc",
+  "computed-envelope-projected-reversed.tsv": "bd024a8e3cd365f5e560994f8b7c5abc77b908b491ab06b74f55f6ff6d7d3bb5",
+  "computed-envelope-projected.sql": "a584681a040e276e16b86ec614b85e61dc11d62fb7fef247593bea7c53f1bdc3",
+  "computed-envelope-projected.tsv": "bd024a8e3cd365f5e560994f8b7c5abc77b908b491ab06b74f55f6ff6d7d3bb5",
+  "computed-envelope-touches-reversed.sql": "877fe0d615272ae414a8c27b0159b280345fa9ed19c01c1704d4a11f507f5983",
+  "computed-envelope-touches-reversed.tsv": "29a37a610ad4c600dfbd3d358fa530c27388d1d4a02e13b676524481b9283afb",
+  "computed-envelope-touches.sql": "57b61aaf7aa02bae6d4c943bdd81b196c2937fa606c27b04818758787d566d0f",
+  "computed-envelope-touches.tsv": "45a9aa892f16be6973b91f677a2e13c40b86a6b04f42656a2f62e1760ebed4dd",
+  "computed-envelope-within-reversed.sql": "1099dfa1305e43d0ca915df1b088efe879692d7fd7ad6bb87efc91d595fad9fe",
+  "computed-envelope-within-reversed.tsv": "61c84d21678aa1914c3741b83af9638bdcda3401e306707ff8bebc4858d57a54",
+  "computed-envelope-within.sql": "b0f1cd9868f5d232fe1056c6425d387cb3671a2f51b264c230665b9cb1ae7cfb",
+  "computed-envelope-within.tsv": "3bf11e0b47020326047486ebe2304b3bb03dcf97c1d79574a3c13db97c6164b6",
+  "computed-left-point.sql": "45b58d50021bb09363a6182d8c2c9de77cea69a8a75ccd084c1600b3dbbd3028",
+  "computed-left-point.tsv": "bd81a830701f757555130880bd2c3ec9d7b47c490352da131b2a28c27ddcd098",
+  "computed-left-region.sql": "ebcf9320864218bec55ee272f8eebb5e7fdd6d6cd9b62ce6f6c9b78ac5e1e770",
+  "computed-left-region.tsv": "2f6366c41f61553d002e281695a1e04cf4a303ad803f8cd99c0ec665db55f2c9",
+  "computed-multipoint-intersects.sql": "2287979ec6fe9fa3a587266200f19bdb8f6ca9a8c04326e68dc9e0931d1c324c",
+  "computed-multipoint-intersects.tsv": "87ded11698942d6789efa19d4e804a38cada211f5760ea892965a83b6b8f2f87",
+  "computed-null-empty.sql": "7cccf46ef7fc435efa74b181eb872debb61d91b46db11798d649da727ae0a779",
+  "computed-null-empty.tsv": "501652a89ef6e3eb32428a3e6da2fbb609647a7b45eff929d980cf69dc99186a",
+  "computed-paged-region.sql": "17a336011a09e6a14a166963d096bce8610bdd4088e8ee8b6ed513f0e74182b9",
+  "computed-paged-region.tsv": "4a09df89baab27ed3a3f0db95bdd5854006623ac8d2aec9bed155061cd824d50",
+  "computed-ra-carried.sql": "8f98536d49d99b6e25e6b0db06a864248d4a31921c8fa4fee84739081a4a491c",
+  "computed-ra-carried.tsv": "72a832b6bd484e953534923c00c1cb91e13e157881485cd82cafde8105a86390",
+  "computed-ra-contains-tenth.sql": "5dfb45574f3ade611cb411016e716d20eab07c612f7adb2eb624f86d10acaf6d",
+  "computed-ra-contains-tenth.tsv": "cbfe27538ed0473bf9b94453416756e16a9e40d724803612eb57a1cc6974e21a",
+  "computed-ra-contains.sql": "811d8a4e0a6c465e2c225f9f00355a186f0dd5c7429ae0f23b65a492f8c5ec1e",
+  "computed-ra-contains.tsv": "c708451658d6420a7401d4cbe4d0828d88c6221a7ec221ea06981c8ffe303d47",
+  "computed-ra-on-tenth.sql": "889c81bbabffb02fb2279c6df9e1d7e805f3d6c1f1827bf146346f7951ad4d0b",
+  "computed-ra-on-tenth.tsv": "cbfe27538ed0473bf9b94453416756e16a9e40d724803612eb57a1cc6974e21a",
+  "computed-ra-on.sql": "84992d83b997585a506e47d60e8558c5072ee9daaa769446cc2a8ae377536227",
+  "computed-ra-on.tsv": "ae2d4d0f52a179da48213bd19af866915bfc217fed12a54bff6d37eabc53533b",
+  "computed-ra-projected-on.sql": "d856787f40f5860a8dde7db3126ca9102460c0b03e923bcd2d2e41ba89ea5b63",
+  "computed-ra-projected-on.tsv": "ae2d4d0f52a179da48213bd19af866915bfc217fed12a54bff6d37eabc53533b",
+  "computed-ra-projected-where.sql": "ab735a918cbc6d02355b4e401f6e860ae68f5e6b2d4656fd0313e6803ae8c706",
+  "computed-ra-projected-where.tsv": "ae2d4d0f52a179da48213bd19af866915bfc217fed12a54bff6d37eabc53533b",
+  "computed-ra-projected.sql": "e4472a407c3e4e9049708f97ac69b9f64727056439ea4e64575a8ef8bfedad62",
+  "computed-ra-projected.tsv": "c708451658d6420a7401d4cbe4d0828d88c6221a7ec221ea06981c8ffe303d47",
+  "computed-ra-where-tenth.sql": "6657406d3f41656d7699e0c65f73704541f5de5ac672207e01fb4b7bb1cc4844",
+  "computed-ra-where-tenth.tsv": "cbfe27538ed0473bf9b94453416756e16a9e40d724803612eb57a1cc6974e21a",
+  "computed-ra-where.sql": "2fad2830d57c7f008218765ecb9ba887d97658bf404e29b40b2f594dc452acf3",
+  "computed-ra-where.tsv": "ae2d4d0f52a179da48213bd19af866915bfc217fed12a54bff6d37eabc53533b",
+  "computed-regions-anti-carried.sql": "09e06305ac993bfd62418984062b45f575b2384986459bd8cb8718e615b8f7c3",
+  "computed-regions-anti-carried.tsv": "c64ceedb6a7a2a34cee48fe58d541c424cc3dd67c1da5f642c079c826a5dc303",
+  "computed-regions-anti-contains.sql": "2d9ef9b4967f78790c2ed0afd6139162f31ead221cf62428bddb1fd1d94ed001",
+  "computed-regions-anti-contains.tsv": "43a034cc39e85c89c69f43203d369b4966b7c25f322032034a9cca34b3b55c0b",
+  "computed-regions-anti-coveredby.sql": "e83218d4dce4609dfb67309488d58821a01330dfe66d677e8c6c4881db1bc016",
+  "computed-regions-anti-coveredby.tsv": "07c6736338e7268a2bf1ca78d0c979e90decd3f833482f93a79e93d8608b886d",
+  "computed-regions-anti-covers.sql": "f970f00d9cd8c45eade801a6b108d87defb45244855c2e1b72f382bd2c359733",
+  "computed-regions-anti-covers.tsv": "43a034cc39e85c89c69f43203d369b4966b7c25f322032034a9cca34b3b55c0b",
+  "computed-regions-anti-direct.sql": "e5ee7750e435047c600c29bdeffc51a47174b9ff57f78abee99100e4bece147d",
+  "computed-regions-anti-direct.tsv": "8e78f1384252ee45b0f647d17fc96d28be7d19abbcae5214f3e375e1e00d1a70",
+  "computed-regions-anti-duplicate-right.sql": "aaf38ecfa05c38dacb17a3af91d991dc8426f10369f0d5d9263a212f69a1a355",
+  "computed-regions-anti-duplicate-right.tsv": "574f7f4ad8d581d482c9d1272efa54b9f712ae28d39a74e9894dbf867560249d",
+  "computed-regions-anti-empty-right.sql": "4bd33acc182fb64ac208543b06b558825fddf3a787ec6585347d0a38243f8ce0",
+  "computed-regions-anti-empty-right.tsv": "fa1b0b0600b8ec5f9051e6154b95dea8639867a05a330edeeac0d62b341b783f",
+  "computed-regions-anti-fanout.sql": "0eb97a50fa6d077dea37f5d85ba3e30743a54de0b74bb636a4a12328d71449f9",
+  "computed-regions-anti-fanout.tsv": "4668c9a1ea9fdf88886626b68b81c12649353a8a8ee2463a7fca4e08aa261e0d",
+  "computed-regions-anti-nested.sql": "280d524657cce832a0a786719b910c1812815398ec980355cb9ea6a6c2b81abc",
+  "computed-regions-anti-nested.tsv": "61e828923bc24fc4559f21583c7b61d3cef9a136eb62eda0a8ecf27331a77adc",
+  "computed-regions-anti-nonoperand.sql": "672610fcbdcdb8a84b7ece133e15485c2886a9c54e815157d091f5173e1b8fb6",
+  "computed-regions-anti-nonoperand.tsv": "bf7be1812b9f22bc9aeb82c4e7a75c43ee66b62fc57bd69501c4948fe1e68e38",
+  "computed-regions-anti-prefix.sql": "d607549ba7afb13d2b6ad9dc1fc3a8161189bdf24aa813cb67a042b0ec047456",
+  "computed-regions-anti-prefix.tsv": "2d7b425e46c07ddb1ca779cb53736e0a04cd1734e82b31e3bc3764e26c5f8101",
+  "computed-regions-anti-projected.sql": "2e89ce8d39add1bd303f22ffaf898f221c35a537ea51d6f71c9c69d55d1c5738",
+  "computed-regions-anti-projected.tsv": "8e78f1384252ee45b0f647d17fc96d28be7d19abbcae5214f3e375e1e00d1a70",
+  "computed-regions-anti-repeated-left.sql": "4e0bb886cae09c34b364e061fa304f66eedfe08ccf0beac200d426384fd6d3db",
+  "computed-regions-anti-repeated-left.tsv": "2922daf56ee3b9ee9b80f6e091e694cae4082ae4561d204d773d843171baf6a2",
+  "computed-regions-anti-shared.sql": "af0f0026f3bc5c955c10d5307b736323ecb66ff967983b4c37dbe132a6a51a37",
+  "computed-regions-anti-shared.tsv": "c52765f5d49e9ec740d55e411bd3379899d8108290cf5ff32482bc39a752fbe2",
+  "computed-regions-anti-touches.sql": "bc9170df2b3181122be55a022f308742bb0b2e8d320725ab77fa18fec593eb50",
+  "computed-regions-anti-touches.tsv": "9aad21690e04de8e2a64baa743712b652cd40a68cb0e6d228b9d54801af2faca",
+  "computed-regions-anti-within.sql": "77ae4b2e9dba74a7354a822c162a9c0e59844b3c5423c91c9264c28c1531916b",
+  "computed-regions-anti-within.tsv": "07c6736338e7268a2bf1ca78d0c979e90decd3f833482f93a79e93d8608b886d",
+  "computed-regions-carried.sql": "f18095e210d7b330ac78d96fbf54d7088175771eef8e9557a80dcbc41317d173",
+  "computed-regions-carried.tsv": "8104ac2d1681b45595edcf4c610d3911ff8dcb4cd37067de0b3dd3245c008d91",
+  "computed-regions-computed-raw.sql": "6fa2999f213ee9f88b18a1141386d3def37de3ae7a054ad1f0d9b7d5bfb62247",
+  "computed-regions-computed-raw.tsv": "c08d68f15d0808a7c29837c9cfe13d0074f2b68bf8011dc343d5ef0684ecedf1",
+  "computed-regions-contains-on.sql": "0e53ef9b9bd8bee673edcfdd2822f382ef4c8e53a2ee034eb6bb8b1dbf43bb85",
+  "computed-regions-contains-on.tsv": "95b05e9963b72cab9ad973be9ab3a5791ff9a91cb8d57c8f7ae3c5b8473b065c",
+  "computed-regions-contains-projected-where.sql": "0db9b1e3db0ad244e43f6deea45c2b9677108ffb63efb68395cad991a0d11259",
+  "computed-regions-contains-projected-where.tsv": "95b05e9963b72cab9ad973be9ab3a5791ff9a91cb8d57c8f7ae3c5b8473b065c",
+  "computed-regions-contains-projected.sql": "d55de8a532495781961ecb771d0a88e890c8ee17b44a57edbeafef6dca02d7a2",
+  "computed-regions-contains-projected.tsv": "95b05e9963b72cab9ad973be9ab3a5791ff9a91cb8d57c8f7ae3c5b8473b065c",
+  "computed-regions-contains-where-equivalent.sql": "046d8a7f83a08862d0e6213a861a7247107c548dad90c39e0da73719c300df91",
+  "computed-regions-contains-where-equivalent.tsv": "95b05e9963b72cab9ad973be9ab3a5791ff9a91cb8d57c8f7ae3c5b8473b065c",
+  "computed-regions-contains-where.sql": "ed9e10d0ebac2bf967818cacbb623890bd1ebaf004374186dfb3bf3ea70f2a7a",
+  "computed-regions-contains-where.tsv": "2ed5210f9c5e0b3cc089809e5599d961a77638ec12fba103d1ccf65e90b680d1",
+  "computed-regions-coveredby-on.sql": "c5f083d4e49d829888b1c60edd84a7eb3ea3f986e25087a3f8505017a11d3f39",
+  "computed-regions-coveredby-on.tsv": "2ed5210f9c5e0b3cc089809e5599d961a77638ec12fba103d1ccf65e90b680d1",
+  "computed-regions-coveredby-projected-where.sql": "a654e3c526135e92092135f8e0cd657321271c160ec5263f32be88b1f107deb4",
+  "computed-regions-coveredby-projected-where.tsv": "2ed5210f9c5e0b3cc089809e5599d961a77638ec12fba103d1ccf65e90b680d1",
+  "computed-regions-coveredby-projected.sql": "3d330b2a60a935f1b7c5d7d15207a5fda0fbbe6696a9f1181ac88a98befb10af",
+  "computed-regions-coveredby-projected.tsv": "2ed5210f9c5e0b3cc089809e5599d961a77638ec12fba103d1ccf65e90b680d1",
+  "computed-regions-coveredby-where-equivalent.sql": "56bf68152c368cf853b4f5d8a9144bd9223f6bd046632756fe00947463c92f29",
+  "computed-regions-coveredby-where-equivalent.tsv": "2ed5210f9c5e0b3cc089809e5599d961a77638ec12fba103d1ccf65e90b680d1",
+  "computed-regions-coveredby-where.sql": "d0bc2deae93b315f8c7368bb09835533a9294bd0c1306acd101ccf625a4b2a6e",
+  "computed-regions-coveredby-where.tsv": "95b05e9963b72cab9ad973be9ab3a5791ff9a91cb8d57c8f7ae3c5b8473b065c",
+  "computed-regions-covers-on.sql": "13231a22c2a1d6350d2ee5d22fc408ba6c2b4752321622eb4e23076dc77e5fe8",
+  "computed-regions-covers-on.tsv": "95b05e9963b72cab9ad973be9ab3a5791ff9a91cb8d57c8f7ae3c5b8473b065c",
+  "computed-regions-covers-projected-where.sql": "27864714c571495f72bccb0bcc5791652f5ea1e6c0997590c8407c61943a4440",
+  "computed-regions-covers-projected-where.tsv": "95b05e9963b72cab9ad973be9ab3a5791ff9a91cb8d57c8f7ae3c5b8473b065c",
+  "computed-regions-covers-projected.sql": "644060daa211af6fc9372e646fd8ad4ec7d689aae1926935d5abcdc2c9a14831",
+  "computed-regions-covers-projected.tsv": "95b05e9963b72cab9ad973be9ab3a5791ff9a91cb8d57c8f7ae3c5b8473b065c",
+  "computed-regions-covers-where-equivalent.sql": "c0f725e42c27c9d7337a2d7c0b0369bfcdbd014c8848b739df6254d657509751",
+  "computed-regions-covers-where-equivalent.tsv": "95b05e9963b72cab9ad973be9ab3a5791ff9a91cb8d57c8f7ae3c5b8473b065c",
+  "computed-regions-covers-where.sql": "44bd2e991830e4a1b02869e9e954790789960e988416ee210d8549c37f61664f",
+  "computed-regions-covers-where.tsv": "2ed5210f9c5e0b3cc089809e5599d961a77638ec12fba103d1ccf65e90b680d1",
+  "computed-regions-equality.sql": "efdca83c4f42961dd3d411fa041e4b8e10eee1e4377743893a32b794d2fc5b01",
+  "computed-regions-equality.tsv": "3debd7c43836dd3cc6252e5eab2a736a7c9cdb3a24f55a55944114a7757711e4",
+  "computed-regions-fanout.sql": "9a1c74e90bbb1c743022934d5015ea23d70dcea5dd521efd6b674fbc27bdf03b",
+  "computed-regions-fanout.tsv": "d74b6c2bff21b2107b04d009fc1a394df6e5d3bbf73b39d74dc798dc82c9441a",
+  "computed-regions-intersects-on.sql": "9b229d1cfb75b5264625e070ce7f8afca5808d7dcdbd6dc4e19339890255094b",
+  "computed-regions-intersects-on.tsv": "6282d42ed7e9513208ab9bca20189e177bb4f7c1d28056e07a54decedddf7789",
+  "computed-regions-intersects-projected-where.sql": "a3d09b0c0b84ec8d72de56556f96635d32b1ff9bb16e62d28b9ba36214f68c06",
+  "computed-regions-intersects-projected-where.tsv": "6282d42ed7e9513208ab9bca20189e177bb4f7c1d28056e07a54decedddf7789",
+  "computed-regions-intersects-projected.sql": "0a92afcd0b08c577cac64c40b63f874ffccba2b50930893f98b04995cff72e49",
+  "computed-regions-intersects-projected.tsv": "6282d42ed7e9513208ab9bca20189e177bb4f7c1d28056e07a54decedddf7789",
+  "computed-regions-intersects-where-equivalent.sql": "55e34d34a5cc45a6174e8201ec38d8922cbeb85f5b174b1efd8e79248d4e494b",
+  "computed-regions-intersects-where-equivalent.tsv": "6282d42ed7e9513208ab9bca20189e177bb4f7c1d28056e07a54decedddf7789",
+  "computed-regions-intersects-where.sql": "d3e592913a95d5f1ade7e75da547bc33eb9ac81d76cf022276d9490a10725d18",
+  "computed-regions-intersects-where.tsv": "6282d42ed7e9513208ab9bca20189e177bb4f7c1d28056e07a54decedddf7789",
+  "computed-regions-left-direct.sql": "992726d638d5aad479373990f05894f42d467112d432c6de3784e67cc0a579f8",
+  "computed-regions-left-direct.tsv": "84f27da8bf210e159dad9fa96a440963395e7125ca15e8ee8e1cf5ba88139f58",
+  "computed-regions-left-projected.sql": "dc91b2a732fd5437af0fc4e82ea1b5ad975e51b6293bdba567a293790a9658ea",
+  "computed-regions-left-projected.tsv": "84f27da8bf210e159dad9fa96a440963395e7125ca15e8ee8e1cf5ba88139f58",
+  "computed-regions-nested.sql": "3aa875b8ecb97185c39c3bc43d2c6e6d4cecc627937071db771fcf47e49cf5e8",
+  "computed-regions-nested.tsv": "df2b21e990b7a10915b6f503f58189ca6b6894c8a0eda3de5c2dfb64542b624b",
+  "computed-regions-prefix.sql": "915fce6972d5b1d6587e0b39c399a66203d3fabb1d2791edf4621acd950e8634",
+  "computed-regions-prefix.tsv": "8104ac2d1681b45595edcf4c610d3911ff8dcb4cd37067de0b3dd3245c008d91",
+  "computed-regions-range.sql": "5b1e86cf379b6f50f63b9d0c3392c6b9a74538e18ef6e3bd0d4aab41047c6b24",
+  "computed-regions-range.tsv": "a00404e357a4d0372840800e1bde7a9d4f0f17a6060e947e2217569085c1b346",
+  "computed-regions-raw-computed.sql": "a0560271646b17ffd075e095b1228b979980024fe1f95f3be9371b35a7851acf",
+  "computed-regions-raw-computed.tsv": "571bd19baea24746b6e2e89615358f2ed3a028087bf597e387ea621f22b120de",
+  "computed-regions-self.sql": "47d21cf554d58d1b5b07a543b944d5e5bc18141a2b90a3fb7dbf5178b2e6303f",
+  "computed-regions-self.tsv": "cfe48ba5033c4b904f215e4d30cbe28ecda3244f1a6879c65648b57634f067ae",
+  "computed-regions-semi-carried.sql": "3b080cdf9e88502159c6e9b92f43531c8084fb98ca570be2f8ce26eb00459c58",
+  "computed-regions-semi-carried.tsv": "18cb3ab77744b8f30ee488fabddea7ad2fb831f32e79a27a315ce80617d622b5",
+  "computed-regions-semi-contains.sql": "792bfd9da82a3b8268804ff6655b0f03a1980a6387dc7e653a16904bd6eb5bca",
+  "computed-regions-semi-contains.tsv": "4c0ff9bd05bc451ff33e9e87470227fc93108c6b2635cb6ea55be2448ae751bd",
+  "computed-regions-semi-coveredby.sql": "81092cf2cbcf04d36e5b07850db5937eddd9bddef3eae350cb00c9774fce22e4",
+  "computed-regions-semi-coveredby.tsv": "3f53a16aa0d0a4cbc2ceb71698e1c41b9c6359d80723769ae9f4a07df7bf3598",
+  "computed-regions-semi-covers.sql": "b0317e4e93493ace13b17586b982193ba12dd352a2f6c334c1eb6df66e2c3867",
+  "computed-regions-semi-covers.tsv": "4c0ff9bd05bc451ff33e9e87470227fc93108c6b2635cb6ea55be2448ae751bd",
+  "computed-regions-semi-direct.sql": "3ed1190208b02998b6d51e4ad29dddb01f8f0972ccb323147c6c2a02e3c06d6a",
+  "computed-regions-semi-direct.tsv": "a40c7b0eb60862e5fce82df8685e63e9da1db6426f8e202fbfaee87982ce46d1",
+  "computed-regions-semi-duplicate-right.sql": "56e70edcbe699beaa0602819a157812c631358634eb88065af09d864d988459d",
+  "computed-regions-semi-duplicate-right.tsv": "db6e505e667910884cfbaeb3fdb518a53bb3c1b4ba8373ceac5435886087dd9f",
+  "computed-regions-semi-empty-right.sql": "4cc76918bc0fbfb7c5ecda0687f515e772f93da3e456d21d8692d45207dbcaba",
+  "computed-regions-semi-empty-right.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "computed-regions-semi-fanout.sql": "9ff71a280a87fbbf31b542adc15d863da5f8f0908eea7f3c03be61c31d17807f",
+  "computed-regions-semi-fanout.tsv": "7b7f9e164ce4ed837b348c8808fe1d26910559c930d969967cedcbc062398cf8",
+  "computed-regions-semi-nested.sql": "cae7b34ae7ee916614f6fc0f525d73cdc1068d3830c92671cabe21d7fe11aafd",
+  "computed-regions-semi-nested.tsv": "f382f8737fcef1f20c697ccf62a5fc2ed2d8c2c6813b81e2cb8ad5eed7ce3a8f",
+  "computed-regions-semi-nonoperand.sql": "96b1d9771e5ca714153c2ec133310805751284f8655d76f9983b80004a464a42",
+  "computed-regions-semi-nonoperand.tsv": "e7f804e8e52efaaff2391a2f23615952340db81e96cde28a6204cd8150f70648",
+  "computed-regions-semi-prefix.sql": "5d115218461f487810c24c9448f5f4d0ac1b2f7509b2dc2018eee2127c2ed34d",
+  "computed-regions-semi-prefix.tsv": "da32482826324fdf60a4f6792526610f0b7dde2baff63aa300ed3aef971f757b",
+  "computed-regions-semi-projected.sql": "f1e384b41aff6fab5617d5ba673633b9307819fb6670c951b40eb12a7b63844f",
+  "computed-regions-semi-projected.tsv": "a40c7b0eb60862e5fce82df8685e63e9da1db6426f8e202fbfaee87982ce46d1",
+  "computed-regions-semi-repeated-left.sql": "9380cd8c9542457346a03151c6a3f1687f9c1dc505a361d1f703f3ee7b2749fa",
+  "computed-regions-semi-repeated-left.tsv": "da32482826324fdf60a4f6792526610f0b7dde2baff63aa300ed3aef971f757b",
+  "computed-regions-semi-shared.sql": "755673de429c251ee89295682f1bc31f27314868d3265f2a80a977e7e9220ef6",
+  "computed-regions-semi-shared.tsv": "0fa2f36ea3849427bbbd809d211f4a0976c666d33053c4bcc1d9a9090bdb299c",
+  "computed-regions-semi-touches.sql": "def8b2dcf9deac55873d6c4799a78cd623b2b1144ce3a286bef8c1377f5b3512",
+  "computed-regions-semi-touches.tsv": "2b143b94c5af2535cb24b364e10296cfa2b1beac770ba04261d1a83955f8b7c4",
+  "computed-regions-semi-within.sql": "26a573d1772dd308f6e3905e55e0e9e89076e97ca845bf34028a837bf4f050fa",
+  "computed-regions-semi-within.tsv": "3f53a16aa0d0a4cbc2ceb71698e1c41b9c6359d80723769ae9f4a07df7bf3598",
+  "computed-regions-touches-on.sql": "14ade6e351cfe3a079538014839bc1e9fac0a0c2480936501a6feacf33508f4d",
+  "computed-regions-touches-on.tsv": "419d22b0e86620593f831b4ac3606723ba181f8050a1718febd0b275924162aa",
+  "computed-regions-touches-projected-where.sql": "c680d40fa1d0b8237729500ca02718fe72ad6f1f1acd562475d4bd681dbbc0f1",
+  "computed-regions-touches-projected-where.tsv": "419d22b0e86620593f831b4ac3606723ba181f8050a1718febd0b275924162aa",
+  "computed-regions-touches-projected.sql": "8528954f9810854a2773fb202639f2abbde991eb1f11133e87dc25e89174902b",
+  "computed-regions-touches-projected.tsv": "419d22b0e86620593f831b4ac3606723ba181f8050a1718febd0b275924162aa",
+  "computed-regions-touches-where-equivalent.sql": "ee0798de13329654c9be991c7b27ef988f4dc6c119394cd08b00c492a990b86f",
+  "computed-regions-touches-where-equivalent.tsv": "419d22b0e86620593f831b4ac3606723ba181f8050a1718febd0b275924162aa",
+  "computed-regions-touches-where.sql": "7a606103558446c756339e7e0bfc4a85b2436053e5a06a80499901d8c3cf8a69",
+  "computed-regions-touches-where.tsv": "419d22b0e86620593f831b4ac3606723ba181f8050a1718febd0b275924162aa",
+  "computed-regions-within-on.sql": "e75d30fdae142a6ee2961a039b88a5cdffd0464ff678c07b5a5581e7ce1f9a2f",
+  "computed-regions-within-on.tsv": "2ed5210f9c5e0b3cc089809e5599d961a77638ec12fba103d1ccf65e90b680d1",
+  "computed-regions-within-projected-where.sql": "e2df3e9f699fb3bb97e2d1d29012b0e8554a1942fe1430ef6f279cd7ed4c46b0",
+  "computed-regions-within-projected-where.tsv": "2ed5210f9c5e0b3cc089809e5599d961a77638ec12fba103d1ccf65e90b680d1",
+  "computed-regions-within-projected.sql": "32d55b78c4fee95a5d73d23f8567c8db24c16a882da6ad8306f7d0c9524ec3d6",
+  "computed-regions-within-projected.tsv": "2ed5210f9c5e0b3cc089809e5599d961a77638ec12fba103d1ccf65e90b680d1",
+  "computed-regions-within-where-equivalent.sql": "60fb0bec19d7701b114b02e41b9241c39a9f69e381a7fdeda563077d1b094573",
+  "computed-regions-within-where-equivalent.tsv": "2ed5210f9c5e0b3cc089809e5599d961a77638ec12fba103d1ccf65e90b680d1",
+  "computed-regions-within-where.sql": "1f430c269daedb555a2a8dd6989a0d8a02daca7d05a56e30735eee614ceb8cc3",
+  "computed-regions-within-where.tsv": "95b05e9963b72cab9ad973be9ab3a5791ff9a91cb8d57c8f7ae3c5b8473b065c",
+  "computed-semi.sql": "a81943702f93211f51b02647b5a4235ef29783dea0cdf6f99f9ee04a982062cf",
+  "computed-semi.tsv": "16e037d0ecc74fad4a4f25e2fef5f4e54445f39995e71eb5c96c680e9a0e3316",
+  "constant-operand.sql": "ebbeba6963e70a8fe9f05e0d450716977ff0b155f19e76df1f5207050ab300c2",
+  "constant-operand.tsv": "b113ff4c177f4a05518a97287c6de1ea52415c06c0d0cf94650d341a48f0bb82",
+  "constant-pair-overlays-ordered.sql": "c328076c9d0061061d8f1d9e2797d71862b0ab40c5024569eaa2c648c046e442",
+  "constant-pair-overlays-ordered.tsv": "e4058bf42139562295fb58c24c7735fc46f7266e99847a825a053acf16eecd2a",
+  "constant-pair-overlays.sql": "05fba8952d4e81a1a5959a74fd86d1dc6e097619165b8088db6f3f46e9595dba",
+  "constant-pair-overlays.tsv": "124142445b957c35bf9fc372f89648948cc1a05ed86b12ecaeee8e91cc0a4eb4",
+  "constant-pair-spike.sql": "311835d5c4def62dafca20ad354f17f559cba0fbfba4cd563814f38699f77857",
+  "constant-pair-spike.tsv": "6fb5194d261cd4244dfceb67ef2e75be92095046aed4d8afa6fdab52239e46a7",
+  "constant-pair-touching-geometry.sql": "9e3e145ec185efa7d4e012a798d13972acd0f8072df789d32ef3d62cf1fdb69e",
+  "constant-pair-touching-geometry.tsv": "14e38033bb473b3c3acb30b7fea435877e813bd52c62edbb693b7c2a4e077564",
+  "cross-join-clip.sql": "5a40a0d9a3abd83caf06b6d0e951f5636577b440bafac88275afdbd6057144f7",
+  "cross-join-clip.tsv": "771ca081e110ad1112e202ee5004f59ee3a6897c120234f63e31965071d3d931",
+  "difference-geometry.sql": "098183d19a8da954c583b8ff5d17798b58e4ca3fc63a21ba5620769024672c43",
+  "difference-geometry.tsv": "709efc2a5830a754a18882023c15a357ca770846dfa54ca3752d602b0340f3a9",
+  "difference-measures.sql": "a210c97b3bcdbfaafbd6315bb976ac767bc6d3ab166937051eb0950b582eb7cd",
+  "difference-measures.tsv": "7885a3527adf859c913d5c2b0ed3246998cf8989713350b4562a830d9d05d96a",
+  "filtered-by-overlap.sql": "1ac425c4b6684060eb9493f1b75ec1729c00c6851941f5a61cfe2362f88b06f2",
+  "filtered-by-overlap.tsv": "8a08bfca5b50abfdb4fa378c14fb177da83ee7e1c7353d487d295d3fa42aecf3",
+  "grid-size.sql": "0f1fc8f56e30c670ee8ef9217efa579dad7455dee30681bb88689cb9bc8fa9b7",
+  "grouped-unions.sql": "65b5b29199b7139dbbf028ccc73f13ae4775f46047f9655b38431c3852f88a16",
+  "grouped-unions.tsv": "19579487359da85f04ac7578274b8b38dca9209cabfa6222c7ffd1d7ee92b7fd",
+  "intersection-geometry-touching.sql": "fe07f8c065e2ed929f6f45562bc3292878e24c02f76cec1a6c5415ea4073d792",
+  "intersection-geometry-touching.tsv": "19bd55d1ca811b63e17ac2eecc79758427a153bc02bf1778d8484b4f1d654df5",
+  "intersection-geometry.sql": "13f715e15deae2e2b5c36f25b81af82285348f86f79ec98289631e03a18205ba",
+  "intersection-geometry.tsv": "ff6596879461755ef4fd3725753841cfb344ad7b5c3f006e46acebe712044877",
+  "intersection-measures.sql": "3bb1e8aa912c2a87f0e6f25ddf96221f311025b3db6ac624f2f6b91d5c3dfa5c",
+  "intersection-measures.tsv": "06dcffb600567ed9959df4fb04e25ffd00a002af4271ff8b87348f299db39e81",
+  "intersection-vertices-touching.sql": "e86282aca03d26e6924c2e90cdecb658a92f37bee3a366158912b3bb2aedcddb",
+  "intersection-vertices-touching.tsv": "bee9606d9af104987d22b430476f769ab0ea68a0f1429b2157a81d9cf30343d6",
+  "intersection-vertices.sql": "8fc8ee5cf30d17d497aa2b3f800895bec0f7f184138fcf870b0a8842075962f0",
+  "intersection-vertices.tsv": "d57fdeff3d8db2d8274cd6c385f13c55ad6b300c55cefbf9cd595f73b6ab2f27",
+  "invalid-intersection.sql": "e9b423c18e2259111c07834e6624b9ba6e004bef4aefb00c5f453914acc0e682",
+  "invalid-operand-answered.sql": "94af98c2c407a449ba0a15c103b70e0c47e930646fd80625ae38bda0cb2f59c8",
+  "invalid-self-join-overlap.sql": "8a76cb8841cd361aca108475915c038b3c742cd7d6a49051984f60297a6bbace",
+  "invalid-union.sql": "ef2ec42484b1925d73a0598deb323816d15a29a629ae42bec5624bbe5b9021cf",
+  "join_points.parquet": "bc472c648b496410b7cd38c42e7393cfa0e4e47138dd5748fc5a9d58d5f01b9c",
+  "keyless-left-overlap.sql": "d90eee98eeda5221971d86fe7d1452e7b6953063eec6df3103500bfefc2e7c9f",
+  "keyless-left-overlap.tsv": "02befd509ec16fd28b78a48c363743c88a89071e413f8049103412192fdba2b1",
+  "largest-differences.sql": "b321c4f8e65c1f9ba784e7ba1737feb3fdb7ceda24a734a788ec798b7582e02f",
+  "largest-differences.tsv": "1841d44d479b397d7686cb813136ff2b6e087e2210a5ebd2e39bb642f4a6fff9",
+  "left-join-constant-distance-on.sql": "9148213338de0c3a43096bfebc2ad47ce3aa731fdee0ac0affa6f8fdee649400",
+  "left-join-constant-distance-on.tsv": "839515fcdaf7cbfef3cd894481ac310ffa1f14663bc68450900522a86eec8a94",
+  "left-join-constant-field-on.sql": "d2474fd7576f0fb7696d662255c6b034403b2783aaedc8cc85383462e57842a0",
+  "left-join-constant-field-on.tsv": "ff33619c973701c3d6e4828a03c3a51a58613fedca648487d98c1354774e43f9",
+  "left-join-constant-field.sql": "376728c260a7b9342978b2ceeb190a70d5118f2ba8752b3c5906d770115a5dee",
+  "left-join-constant-field.tsv": "994e05be7ce4fe07cf5f6c9a655d6cd7303735902123c3d8ae9d2a64c4d56c09",
+  "left-join-disjoint-constants.sql": "47bcc56d0fc9561869d7a879c01b6df9439165e44dd9e1135394b9181a805f25",
+  "left-join-disjoint-constants.tsv": "dff2027487b69e903e8454952c64f36d7aebdda0631541d4c4d6896c406f58e5",
+  "left-join-limit-one-constant.sql": "cdf65499318f34d5a31cd473e0cd3e050a51c09bdada455e249c1973fd20590d",
+  "left-join-limit-one-constant.tsv": "77c4b31c7c3255cd7434b5f33c851ad1080bf1dfa0dc826a54a414d550afa845",
+  "left-join-null-page.sql": "3bd2197854ca1a5280e0954cf636826c9e77faf330aad9b3b597b3fe5f38ed47",
+  "left-join-null-page.tsv": "41b934fbd5cad8a3b874cac00d3233831476682e448eb088762e745aedc44ca0",
+  "left-join-touching-constants.sql": "86d293a41f472cfa2eaecb7f8386f5200f3a01d7b1b030cc931df6a8b2bcda9c",
+  "left-join-touching-constants.tsv": "f29c17602cfdba00c9f35b4de8e65bd76b97e81f470afdd792cdcc7b15d407d5",
+  "line-operand-bound.sql": "c741c72ae1a56a1e8344ff902616788fa6ec7e1f4c75c221f79e9b1ac55d2041",
+  "line-operand-bound.tsv": "fadaf282266dac77f30c17209a2ecb183c47cdd57f30e13466c176fe511469b3",
+  "line-operand-unbounded.sql": "9a5edd9561ab91f4fe522c4f9ae49620560eb4cc053d2f032819cbbd0b900567",
+  "line-operand-unbounded.tsv": "fadaf282266dac77f30c17209a2ecb183c47cdd57f30e13466c176fe511469b3",
+  "lns.parquet": "2cedd0d6dffcaa715025220c00f74a8c98f08e302aafcb4c9258cf6ab621b326",
+  "lns_unbounded.parquet": "aed4d72e8233476929d598290119ceb0530fc33a84f952e5ca6d8c77fb5d6585",
+  "lots.parquet": "c193075bc50fd07f794ba660c5b63a6ae24c2eaa74c842f123114de87fceccc7",
+  "masks.parquet": "239d6f492b19a966946050c684e3bfaee8fa2e74124498c0cacbfa1de3612924",
+  "nested-overlays.sql": "df57604911dd4cafa065774f53c6b38a05c46b0bc335ae3d9c69b3eee107e9bf",
+  "nested-overlays.tsv": "bd2cb114e6ebbc0bfbd040824ad2257fe3081eab62077becb187deac837daf24",
+  "no-pairs.sql": "38e4bbfc0629a089c6d8cd4f19e614ed02daac74e6c85981bb1f06ced19a7fe6",
+  "no-pairs.tsv": "3fc9fa2093f944e49f5c885e317f0ce4a2c6df619b5b9dcf30b607647815e8e2",
+  "null-operand-column.sql": "c63ce8909a1898c630a31e52e8d24aada274429463410d1e66ccabfd3b0377ca",
+  "null-operand-column.tsv": "5ce824a99b663af2c6ec6b3320f2f02f882d23f4717942adf161542c2eb029d5",
+  "parcels.parquet": "4097f3526227b9b31a604a2dee3d7adac0d6475e502078da3862c2f7b754dd47",
+  "parcels_unbounded.parquet": "ac8d11c632c506fae3d937e287e9a57f294cce9eb19224fb346cf8706c1c298d",
+  "point-operands.sql": "31afee069dca0deb7918d62f89814c5d2d246e0eaaebb73a72c15d5c38d48276",
+  "point-operands.tsv": "fadaf282266dac77f30c17209a2ecb183c47cdd57f30e13466c176fe511469b3",
+  "pts.parquet": "cb61576834c2260f1dc6b1a97050ea2efa93efadc6825d9b3a138522800b5789",
+  "ra.parquet": "feb77e82a68421ab660b66d19b91d5b0ace0475df70c27111ffee873ddb6011b",
+  "rb.parquet": "bda8ab2fba627dfe489bd606c9891551becde2f3dd88ac64e707e73ac4ee4dc2",
+  "rows-filtered-by-constant.sql": "97f32fafc08c9e85ff3244e550e013c89a696b312248d620387fac4caa574b0e",
+  "rows-filtered-by-constant.tsv": "75f1a96c19a5c00338b0372524a6cf423c1877f9daf7db734f7df5adfc3627fc",
+  "rows-geometry.sql": "1f0c9fbab3c67bf4dad9701f9d1e0766bde04bddb1eb32d061e5d6ecd4751415",
+  "rows-geometry.tsv": "fe57c4f1fe34634d7a860f4b97e9a7790145d84866f44fbb2b9a085f4df4f8f8",
+  "rows-grouped.sql": "bfc0360f03c6a618e025af21cbf32b2d6e2850020e30cf0b23cad486edaf41c9",
+  "rows-grouped.tsv": "a6c0aa7b593c94ccf8ffe3c0df0f6971dec76d749d5b921bb1af770a7e372187",
+  "rows-measures.sql": "0944b64260286ff28c21c7008a0fa46092ca6feca6949c39fe91f5e6d4f33acf",
+  "rows-measures.tsv": "a9f69eee00d5548feef5e347fdf1e4b27e6370c9d92a90c3edd1ec35abc4643e",
+  "rows-ordered.sql": "d5b10eceaeaa1f0b73752b3be841bf106cf9b684f42f38c250391addf612f095",
+  "rows-ordered.tsv": "835c6d905347209e8482d6d2ef8b315a794e4ecf5aee973bb69dfa7ad486130c",
+  "scalar-subquery-overlays.sql": "59be685e9981f77c16cef4c55cb419b6c4e42e61125d5704d3d955556fdf00d8",
+  "scalar-subquery-overlays.tsv": "3ad4a32ffa93e4c22f2c7b44636f895aae0e480846ab76258b01d0aff43b7616",
+  "self-difference.sql": "1119a7296b7220cd9118c7dbf168c366ad1b5ef682bbd876bba6f96c5a6dc02c",
+  "self-difference.tsv": "ed227343832155a7c59a2e3a4b9aaaf1ffae6ca16d2ab01077aac7d884400db1",
+  "self-join-overlaps-ordered.sql": "abc3a82154f092f0adb180ef2b1069d7d9f79fb9db16e9539582164506836a86",
+  "self-join-overlaps-ordered.tsv": "8a6f335bff756fe933b9f09f10ed0a46ea07e34d5ab9301dc5085c421259a4e6",
+  "self-join-overlaps.sql": "7e09d43a358b810574072bbeb74c55d929594c5ce3589bce1a789bba69c68f70",
+  "self-join-overlaps.tsv": "a178f4bd13c1a141cb0efb69783a1176e4ad747512f2f5ef1140dbdb838549e7",
+  "source-point-region.sql": "95641b54965759aca8d5f3711cefd04e962bc9aec7af299eff0d41ee70e77cd2",
+  "source-point-region.tsv": "89d84c2c75ff65c1413b0a32d00ab03baf35fc7aa1a46db4f22c716807692e4f",
+  "spatial-join-overlaps.sql": "23e6c13dfe9b8ed5801eecf0a7b3943fec62bbd8c482715a675478635d3b20d2",
+  "spatial-join-overlaps.tsv": "002b25c1a0cd5a3804307c61bc43d5a4f7990c0abf0d09b9ae8adc7eed24d3a0",
+  "symdifference-geometry.sql": "04628db1926d2eb6199aaa2f170b21450f7f23a55d07753a1a42c1a4097c9402",
+  "symdifference-geometry.tsv": "73440877ef44bd2487557f13d64d8b71600c69ac6d977c6e55932cf037a8c3f0",
+  "symdifference-measures.sql": "25cd166c1a034aa92d574d92f7e2e8dbbe9fbd9783319e7a4642b26fcb38cde7",
+  "symdifference-measures.tsv": "a37ab1fe97d31c1e738da3c4bca630605d26985bfc5345b86e31f802a4f1410c",
+  "unary-union-collections.sql": "55dbcf0208217c2bb2b36092af775df96e8c4dffa53099dd3587d46dd30db61e",
+  "unary-union-intersection-case.sql": "8e724356c4ec772ca6fb0dc0e998624109173cc0c72c2f74aba06c5f763afa40",
+  "unary-union-intersection-case.tsv": "e14c4bddc50364b87415ee79291c77de3995b4795d7576d3c8607be9c8e41690",
+  "unary-union-points.sql": "41476bfe6fe1a6d64c7742d31f3c2ad2410c450aa64ad0665e70901ba55be812",
+  "unary-union-xyz-measures.sql": "d3e897d5fbaf302e57ea13d13fd298fb944cf1d4cdf5072754403e1822d750c1",
+  "unary-union-xyz-measures.tsv": "5c9b1146c5a1e4d77edb0910717ada1aaf25aa50a6718b97794857654d3474b3",
+  "unary-union-xyz-output.sql": "1a03358633cad4acbd41395f9bf96b1d83fbe567520a3961a2913f5c765ea6a0",
+  "unary_collections.parquet": "25905efaa0f26633bab80d5e481be4b899048bddf1dda9345e4c9f77340c66b9",
+  "unary_points.parquet": "a0e21583fd33c57b1313661be0a2464278a972e5d9e1e3082d825a9fe840cec6",
+  "unary_xyz.parquet": "b986185306334959d3afdd34f5f9c619c364c97b2b7e25bb13fa514e11fec4d9",
+  "union-aggregate-empties.sql": "8202148fcbabb15492b3c475f606c5db7cb2ae0d0bd4e357b353a13f36207ced",
+  "union-aggregate-empties.tsv": "467279db42f9cb7059fe34592e35a19832f1eb5d3a41d90ba89babff0dc8711d",
+  "union-aggregate-empty-polygons.sql": "a6248842ca95ea61a7df1c2b17d72aa42b3c7c53787b53380daa914afc4ba345",
+  "union-aggregate-empty-polygons.tsv": "ac08cd838abda42d2d4ee9ffebf33ef01795560911b74d037ab902c795c7ea7b",
+  "union-aggregate-geometry.sql": "22582d6c6c2d6c5de2e3f3d75e4ff5046d9d3b68bad41005c528459a19f8d8cc",
+  "union-aggregate-geometry.tsv": "f5da6f2b7956299686cf9b41f4e01d1c9f4eaeb07ee4c9ab3140711b30848cc1",
+  "union-aggregate-having.sql": "2ce475935053bdef2b47050a2b15c8d429308c802743015cc69af515c28001f5",
+  "union-aggregate-having.tsv": "67407880e39648256e3c34e5f685414106ffdf0874c3c4563cce2ec54f8f5165",
+  "union-aggregate-measures.sql": "096c8d8215970c9dd9996c1b2f523933983f090bfd75f5f41e1570138af8bc4c",
+  "union-aggregate-measures.tsv": "e67def26b8133e15f7ca174a3b0648474cdd0cc5ccbee8a4dc3fa9aa271ffee8",
+  "union-aggregate-no-rows.sql": "77f350bc5bf1a7e295f6692d4ec0e43b1946e7de96acb2a484400523c0e2c998",
+  "union-aggregate-no-rows.tsv": "b7433f3a592333a02415fb191c55935b192cad18507eedb19c1c2d859fd3dc24",
+  "union-aggregate-null-column.sql": "5fb3ed1c668a5ab3e03eeecc90e22062f8fec544aa73b95db59e93d2847b5dbc",
+  "union-aggregate-null-column.tsv": "b7433f3a592333a02415fb191c55935b192cad18507eedb19c1c2d859fd3dc24",
+  "union-aggregate-pairs.sql": "5fa26166683a0fdafbbb7ebcffa8dcf09c5f7973a7d5f79f986f8574d9099cab",
+  "union-aggregate-pairs.tsv": "bd9683b0395f74f275dd6d01f9b97538b9170f8b8f82b54e8264a0371d5d8661",
+  "union-aggregate-points.sql": "6552122e0a49309a1276d2f8619ec8aa85ba93821071d46ad3617caa19412ec9",
+  "union-aggregate-singletons.sql": "8789cf72998eda2ddfee4e993f40cde91ec486270e40b81a7578b10f37720cee",
+  "union-aggregate-singletons.tsv": "85ffeb25e46cd5bbf90e6f600c4652590b9cf87183858b27142e7b4ebb33e906",
+  "union-aggregate-window.sql": "f01420cb5cf9d5949ec8c86a60ef91687ba558897ddbf743936734ee09621643",
+  "union-aggregate.sql": "054453928f9a8f7173e5504a7e6de4f37f20689a8a8bf5ac015ed1577a96ad1b",
+  "union-aggregate.tsv": "ab6ee7d72e7b11fd00c3d04dbf53a61cc636f9e9dfa3b5272351ad4f2879a229",
+  "union-geometry.sql": "d30541061261a3e8dbc686a65268579383ecd6eb5614279b5b5fe793d530126d",
+  "union-geometry.tsv": "3dfad69a350ca4f395375628d085fc593758bfe8da901896f774a5534336b9cf",
+  "union-measures.sql": "a3f842daa1b0a2e8c4f8bd526e91a956a3d632007acb9763a46c272e53eb1049",
+  "union-measures.tsv": "c3261110fe9285e6054590882f9449e368f7bffb663e4d99b90b047b57611486",
+  "vertices-guarded-by-case.sql": "247d88f86782cf9ad21d1811135be95871badfe2c07aee4f951438185a28a09a",
+  "vertices-guarded-by-case.tsv": "e19f82ec95e4607507e147ad03908e1a75ac906e5e697486ef37f111dcd5ff00",
+  "voids.parquet": "6c80867d7b876ba1479e35412df68abc485489dc7be4db420f34c8c9e041d1cc",
+  "z-column-output.sql": "a6655a52fe8dad295f724e3b5e5d37a12f99a720faa4ed84934d52d51f02e70a",
+  "z-operand-geometry.sql": "c656a4e390890b467bf1de82a72d7d18c09fef18ad611450fc81b0004a3ca076",
+  "z-operand-measures.sql": "67e39a9a7383ebdab74c137ec9d6c5dffc0cd0cd8808218bea52089c91c986bf",
+  "z-operand-measures.tsv": "6dad13caf82db43bd1e41347c91b151d5f4a2d97b3d161edd3dfd51b356b6839",
+  "zone-stream-left.sql": "77318e80dd5e91b95ab53ee07453d13dc97d84555bd0bd416cc99f04d9e1e30f",
+  "zone-stream-left.tsv": "0fff5426a713be776e0dc07431001a3a178420dc33c68724b73a819fae3d729d",
+  "zone-stream-pairs.sql": "33259e245f9afbd8b9d8c75696fe4a33038abca2a7d437bd6d30c6c551192e50",
+  "zone-stream-pairs.tsv": "c1d6a1545fae68d6cbc31398e2cf2ee7d8040f41332c435a5d2c3a5eda8866e3",
+  "zs.parquet": "d4908caf7c97ab21d46cd2397b2808a1d418c2fc2c7e855d8da93f174e7ebe53"
+ }
+}

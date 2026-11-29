@@ -1,0 +1,1 @@
+SELECT id, d38_0 FROM wd WHERE d38_0 >= 1000000

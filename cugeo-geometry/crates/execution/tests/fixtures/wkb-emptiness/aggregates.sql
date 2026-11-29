@@ -1,0 +1,1 @@
+SELECT bool_or(ST_IsEmpty(ST_GeomFromWKB(geom))) AS o, bool_and(ST_IsEmpty(ST_GeomFromWKB(geom))) AS a, count(geom) AS c, sum(CASE WHEN ST_IsEmpty(ST_GeomFromWKB(geom)) THEN 1 ELSE 0 END) AS s FROM geoms

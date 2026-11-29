@@ -1,0 +1,1220 @@
+{
+  "expressions": [
+    {
+      "dependencies": [
+        {
+          "kind": "Input",
+          "name": "points"
+        },
+        {
+          "field": 10,
+          "kind": "Field"
+        },
+        {
+          "field": 10,
+          "kind": "Interpretation",
+          "property": "spatial:axis"
+        },
+        {
+          "field": 10,
+          "kind": "Interpretation",
+          "property": "spatial:crs"
+        },
+        {
+          "field": 10,
+          "kind": "Interpretation",
+          "property": "spatial:edges"
+        },
+        {
+          "field": 10,
+          "kind": "Interpretation",
+          "property": "spatial:precision"
+        },
+        {
+          "field": 10,
+          "kind": "Interpretation",
+          "property": "spatial:storage"
+        },
+        {
+          "field": 10,
+          "kind": "Interpretation",
+          "property": "spatial:units"
+        }
+      ],
+      "domain": {
+        "join": 2,
+        "kind": "JoinPairs",
+        "left": 0,
+        "right": 1
+      },
+      "id": 0,
+      "inference": "declared-field",
+      "kind": {
+        "field": 10,
+        "kind": "Field"
+      },
+      "origin": 0,
+      "presentation": {
+        "alias": null,
+        "annotations": {},
+        "source": {
+          "adapter": "fixture",
+          "location": "expression:0"
+        }
+      },
+      "value_type": {
+        "data": {
+          "detail": {
+            "axes": [
+              "XY"
+            ],
+            "families": [
+              "Point"
+            ],
+            "may_be_empty": true,
+            "properties": [
+              {
+                "affects_meaning": true,
+                "definition_digest": "3b5fd36b9348f62460471c9e7bce58ea1306b9e70a0b30128571a55d3b9a6d0d",
+                "id": "spatial:crs",
+                "value": {
+                  "state": "Absent"
+                }
+              },
+              {
+                "affects_meaning": true,
+                "definition_digest": "a8759c073584f91c8f9f942eb2c5302bed4f22b3fd0c56c11e788f07d5e3305a",
+                "id": "spatial:storage",
+                "value": {
+                  "state": "Uniform",
+                  "value": {
+                    "kind": "Text",
+                    "value": "xy"
+                  }
+                }
+              },
+              {
+                "affects_meaning": true,
+                "definition_digest": "f99213605f1824f80507763ba2b57400e6616e943a9bcb55fb7241f8ee5d0f32",
+                "id": "spatial:axis",
+                "value": {
+                  "state": "Uniform",
+                  "value": {
+                    "kind": "Text",
+                    "value": "xy"
+                  }
+                }
+              },
+              {
+                "affects_meaning": true,
+                "definition_digest": "54f078f2917fd2f7ef953ccd0660bc753750dd190fb3cf444529d25ac4bb947d",
+                "id": "spatial:units",
+                "value": {
+                  "state": "Uniform",
+                  "value": {
+                    "kind": "Text",
+                    "value": "coordinate"
+                  }
+                }
+              },
+              {
+                "affects_meaning": true,
+                "definition_digest": "ce580317c65ce5c1a623b296281f53a04bcc5ad6fbf207b02a35679f58e2cd60",
+                "id": "spatial:precision",
+                "value": {
+                  "state": "Uniform",
+                  "value": {
+                    "kind": "Text",
+                    "value": "binary64"
+                  }
+                }
+              },
+              {
+                "affects_meaning": true,
+                "definition_digest": "3bcb2bb39d19b17cd178471e52cc5552ff44963183a02717157baed2594e12e0",
+                "id": "spatial:edges",
+                "value": {
+                  "state": "Uniform",
+                  "value": {
+                    "kind": "Text",
+                    "value": "planar"
+                  }
+                }
+              }
+            ]
+          },
+          "kind": "Geometry"
+        },
+        "nullable": true
+      }
+    },
+    {
+      "dependencies": [
+        {
+          "kind": "Input",
+          "name": "zones"
+        },
+        {
+          "field": 20,
+          "kind": "Field"
+        },
+        {
+          "field": 20,
+          "kind": "Interpretation",
+          "property": "spatial:axis"
+        },
+        {
+          "field": 20,
+          "kind": "Interpretation",
+          "property": "spatial:crs"
+        },
+        {
+          "field": 20,
+          "kind": "Interpretation",
+          "property": "spatial:edges"
+        },
+        {
+          "field": 20,
+          "kind": "Interpretation",
+          "property": "spatial:precision"
+        },
+        {
+          "field": 20,
+          "kind": "Interpretation",
+          "property": "spatial:storage"
+        },
+        {
+          "field": 20,
+          "kind": "Interpretation",
+          "property": "spatial:units"
+        }
+      ],
+      "domain": {
+        "join": 2,
+        "kind": "JoinPairs",
+        "left": 0,
+        "right": 1
+      },
+      "id": 1,
+      "inference": "declared-field",
+      "kind": {
+        "field": 20,
+        "kind": "Field"
+      },
+      "origin": 1,
+      "presentation": {
+        "alias": null,
+        "annotations": {},
+        "source": {
+          "adapter": "fixture",
+          "location": "expression:1"
+        }
+      },
+      "value_type": {
+        "data": {
+          "detail": {
+            "axes": [
+              "XY"
+            ],
+            "families": [
+              "Polygon",
+              "MultiPolygon"
+            ],
+            "may_be_empty": true,
+            "properties": [
+              {
+                "affects_meaning": true,
+                "definition_digest": "3b5fd36b9348f62460471c9e7bce58ea1306b9e70a0b30128571a55d3b9a6d0d",
+                "id": "spatial:crs",
+                "value": {
+                  "state": "Absent"
+                }
+              },
+              {
+                "affects_meaning": true,
+                "definition_digest": "a8759c073584f91c8f9f942eb2c5302bed4f22b3fd0c56c11e788f07d5e3305a",
+                "id": "spatial:storage",
+                "value": {
+                  "state": "Uniform",
+                  "value": {
+                    "kind": "Text",
+                    "value": "xy"
+                  }
+                }
+              },
+              {
+                "affects_meaning": true,
+                "definition_digest": "f99213605f1824f80507763ba2b57400e6616e943a9bcb55fb7241f8ee5d0f32",
+                "id": "spatial:axis",
+                "value": {
+                  "state": "Uniform",
+                  "value": {
+                    "kind": "Text",
+                    "value": "xy"
+                  }
+                }
+              },
+              {
+                "affects_meaning": true,
+                "definition_digest": "54f078f2917fd2f7ef953ccd0660bc753750dd190fb3cf444529d25ac4bb947d",
+                "id": "spatial:units",
+                "value": {
+                  "state": "Uniform",
+                  "value": {
+                    "kind": "Text",
+                    "value": "coordinate"
+                  }
+                }
+              },
+              {
+                "affects_meaning": true,
+                "definition_digest": "ce580317c65ce5c1a623b296281f53a04bcc5ad6fbf207b02a35679f58e2cd60",
+                "id": "spatial:precision",
+                "value": {
+                  "state": "Uniform",
+                  "value": {
+                    "kind": "Text",
+                    "value": "binary64"
+                  }
+                }
+              },
+              {
+                "affects_meaning": true,
+                "definition_digest": "3bcb2bb39d19b17cd178471e52cc5552ff44963183a02717157baed2594e12e0",
+                "id": "spatial:edges",
+                "value": {
+                  "state": "Uniform",
+                  "value": {
+                    "kind": "Text",
+                    "value": "planar"
+                  }
+                }
+              }
+            ]
+          },
+          "kind": "Geometry"
+        },
+        "nullable": true
+      }
+    },
+    {
+      "dependencies": [
+        {
+          "kind": "Input",
+          "name": "points"
+        },
+        {
+          "kind": "Input",
+          "name": "zones"
+        },
+        {
+          "field": 10,
+          "kind": "Field"
+        },
+        {
+          "field": 20,
+          "kind": "Field"
+        },
+        {
+          "field": 10,
+          "kind": "Interpretation",
+          "property": "spatial:axis"
+        },
+        {
+          "field": 10,
+          "kind": "Interpretation",
+          "property": "spatial:crs"
+        },
+        {
+          "field": 10,
+          "kind": "Interpretation",
+          "property": "spatial:edges"
+        },
+        {
+          "field": 10,
+          "kind": "Interpretation",
+          "property": "spatial:precision"
+        },
+        {
+          "field": 10,
+          "kind": "Interpretation",
+          "property": "spatial:storage"
+        },
+        {
+          "field": 10,
+          "kind": "Interpretation",
+          "property": "spatial:units"
+        },
+        {
+          "field": 20,
+          "kind": "Interpretation",
+          "property": "spatial:axis"
+        },
+        {
+          "field": 20,
+          "kind": "Interpretation",
+          "property": "spatial:crs"
+        },
+        {
+          "field": 20,
+          "kind": "Interpretation",
+          "property": "spatial:edges"
+        },
+        {
+          "field": 20,
+          "kind": "Interpretation",
+          "property": "spatial:precision"
+        },
+        {
+          "field": 20,
+          "kind": "Interpretation",
+          "property": "spatial:storage"
+        },
+        {
+          "field": 20,
+          "kind": "Interpretation",
+          "property": "spatial:units"
+        }
+      ],
+      "domain": {
+        "join": 2,
+        "kind": "JoinPairs",
+        "left": 0,
+        "right": 1
+      },
+      "id": 2,
+      "inference": "catalog-result-v1",
+      "kind": {
+        "arguments": [
+          0,
+          1
+        ],
+        "kind": "Call",
+        "operation": "Intersects",
+        "overload": "geometry_geometry"
+      },
+      "origin": 2,
+      "presentation": {
+        "alias": null,
+        "annotations": {},
+        "source": {
+          "adapter": "fixture",
+          "location": "expression:2"
+        }
+      },
+      "value_type": {
+        "data": {
+          "kind": "Boolean"
+        },
+        "nullable": true
+      }
+    },
+    {
+      "dependencies": [
+        {
+          "kind": "Input",
+          "name": "zones"
+        },
+        {
+          "field": 21,
+          "kind": "Field"
+        }
+      ],
+      "domain": {
+        "kind": "Rows",
+        "relation": 2
+      },
+      "id": 3,
+      "inference": "declared-field",
+      "kind": {
+        "field": 21,
+        "kind": "Field"
+      },
+      "origin": 3,
+      "presentation": {
+        "alias": null,
+        "annotations": {},
+        "source": {
+          "adapter": "fixture",
+          "location": "expression:3"
+        }
+      },
+      "value_type": {
+        "data": {
+          "kind": "Int64"
+        },
+        "nullable": true
+      }
+    },
+    {
+      "dependencies": [
+        {
+          "kind": "Input",
+          "name": "zones"
+        },
+        {
+          "field": 21,
+          "kind": "Field"
+        }
+      ],
+      "domain": {
+        "kind": "Rows",
+        "relation": 2
+      },
+      "id": 4,
+      "inference": "declared-field",
+      "kind": {
+        "field": 21,
+        "kind": "Field"
+      },
+      "origin": 3,
+      "presentation": {
+        "alias": null,
+        "annotations": {},
+        "source": {
+          "adapter": "fixture",
+          "location": "expression:3"
+        }
+      },
+      "value_type": {
+        "data": {
+          "kind": "Int64"
+        },
+        "nullable": true
+      }
+    }
+  ],
+  "pairing": null,
+  "relations": [
+    {
+      "active_geometry": 10,
+      "fields": [
+        {
+          "field": {
+            "id": 10,
+            "name": "geom",
+            "value_type": {
+              "data": {
+                "detail": {
+                  "axes": [
+                    "XY"
+                  ],
+                  "families": [
+                    "Point"
+                  ],
+                  "may_be_empty": true,
+                  "properties": [
+                    {
+                      "affects_meaning": true,
+                      "definition_digest": "3b5fd36b9348f62460471c9e7bce58ea1306b9e70a0b30128571a55d3b9a6d0d",
+                      "id": "spatial:crs",
+                      "value": {
+                        "state": "Absent"
+                      }
+                    },
+                    {
+                      "affects_meaning": true,
+                      "definition_digest": "a8759c073584f91c8f9f942eb2c5302bed4f22b3fd0c56c11e788f07d5e3305a",
+                      "id": "spatial:storage",
+                      "value": {
+                        "state": "Uniform",
+                        "value": {
+                          "kind": "Text",
+                          "value": "xy"
+                        }
+                      }
+                    },
+                    {
+                      "affects_meaning": true,
+                      "definition_digest": "f99213605f1824f80507763ba2b57400e6616e943a9bcb55fb7241f8ee5d0f32",
+                      "id": "spatial:axis",
+                      "value": {
+                        "state": "Uniform",
+                        "value": {
+                          "kind": "Text",
+                          "value": "xy"
+                        }
+                      }
+                    },
+                    {
+                      "affects_meaning": true,
+                      "definition_digest": "54f078f2917fd2f7ef953ccd0660bc753750dd190fb3cf444529d25ac4bb947d",
+                      "id": "spatial:units",
+                      "value": {
+                        "state": "Uniform",
+                        "value": {
+                          "kind": "Text",
+                          "value": "coordinate"
+                        }
+                      }
+                    },
+                    {
+                      "affects_meaning": true,
+                      "definition_digest": "ce580317c65ce5c1a623b296281f53a04bcc5ad6fbf207b02a35679f58e2cd60",
+                      "id": "spatial:precision",
+                      "value": {
+                        "state": "Uniform",
+                        "value": {
+                          "kind": "Text",
+                          "value": "binary64"
+                        }
+                      }
+                    },
+                    {
+                      "affects_meaning": true,
+                      "definition_digest": "3bcb2bb39d19b17cd178471e52cc5552ff44963183a02717157baed2594e12e0",
+                      "id": "spatial:edges",
+                      "value": {
+                        "state": "Uniform",
+                        "value": {
+                          "kind": "Text",
+                          "value": "planar"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "kind": "Geometry"
+              },
+              "nullable": true
+            }
+          },
+          "lineage": {
+            "field": 0,
+            "input": "points",
+            "kind": "Input"
+          }
+        }
+      ],
+      "id": 0,
+      "kind": {
+        "host": null,
+        "input": "points",
+        "kind": "Read"
+      },
+      "literal_boundary": false,
+      "presentation": {
+        "alias": null,
+        "annotations": {},
+        "source": null
+      },
+      "row_identity": {
+        "domain": "point-rows",
+        "input": "points",
+        "kind": "Source",
+        "occurrence": 0
+      },
+      "shape": "Relation"
+    },
+    {
+      "active_geometry": 20,
+      "fields": [
+        {
+          "field": {
+            "id": 20,
+            "name": "geom",
+            "value_type": {
+              "data": {
+                "detail": {
+                  "axes": [
+                    "XY"
+                  ],
+                  "families": [
+                    "Polygon",
+                    "MultiPolygon"
+                  ],
+                  "may_be_empty": true,
+                  "properties": [
+                    {
+                      "affects_meaning": true,
+                      "definition_digest": "3b5fd36b9348f62460471c9e7bce58ea1306b9e70a0b30128571a55d3b9a6d0d",
+                      "id": "spatial:crs",
+                      "value": {
+                        "state": "Absent"
+                      }
+                    },
+                    {
+                      "affects_meaning": true,
+                      "definition_digest": "a8759c073584f91c8f9f942eb2c5302bed4f22b3fd0c56c11e788f07d5e3305a",
+                      "id": "spatial:storage",
+                      "value": {
+                        "state": "Uniform",
+                        "value": {
+                          "kind": "Text",
+                          "value": "xy"
+                        }
+                      }
+                    },
+                    {
+                      "affects_meaning": true,
+                      "definition_digest": "f99213605f1824f80507763ba2b57400e6616e943a9bcb55fb7241f8ee5d0f32",
+                      "id": "spatial:axis",
+                      "value": {
+                        "state": "Uniform",
+                        "value": {
+                          "kind": "Text",
+                          "value": "xy"
+                        }
+                      }
+                    },
+                    {
+                      "affects_meaning": true,
+                      "definition_digest": "54f078f2917fd2f7ef953ccd0660bc753750dd190fb3cf444529d25ac4bb947d",
+                      "id": "spatial:units",
+                      "value": {
+                        "state": "Uniform",
+                        "value": {
+                          "kind": "Text",
+                          "value": "coordinate"
+                        }
+                      }
+                    },
+                    {
+                      "affects_meaning": true,
+                      "definition_digest": "ce580317c65ce5c1a623b296281f53a04bcc5ad6fbf207b02a35679f58e2cd60",
+                      "id": "spatial:precision",
+                      "value": {
+                        "state": "Uniform",
+                        "value": {
+                          "kind": "Text",
+                          "value": "binary64"
+                        }
+                      }
+                    },
+                    {
+                      "affects_meaning": true,
+                      "definition_digest": "3bcb2bb39d19b17cd178471e52cc5552ff44963183a02717157baed2594e12e0",
+                      "id": "spatial:edges",
+                      "value": {
+                        "state": "Uniform",
+                        "value": {
+                          "kind": "Text",
+                          "value": "planar"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "kind": "Geometry"
+              },
+              "nullable": true
+            }
+          },
+          "lineage": {
+            "field": 0,
+            "input": "zones",
+            "kind": "Input"
+          }
+        },
+        {
+          "field": {
+            "id": 21,
+            "name": "id",
+            "value_type": {
+              "data": {
+                "kind": "Int64"
+              },
+              "nullable": true
+            }
+          },
+          "lineage": {
+            "field": 1,
+            "input": "zones",
+            "kind": "Input"
+          }
+        }
+      ],
+      "id": 1,
+      "kind": {
+        "host": null,
+        "input": "zones",
+        "kind": "Read"
+      },
+      "literal_boundary": false,
+      "presentation": {
+        "alias": null,
+        "annotations": {},
+        "source": null
+      },
+      "row_identity": {
+        "domain": "zone-rows",
+        "input": "zones",
+        "kind": "Source",
+        "occurrence": 1
+      },
+      "shape": "Relation"
+    },
+    {
+      "active_geometry": null,
+      "fields": [
+        {
+          "field": {
+            "id": 10,
+            "name": "geom",
+            "value_type": {
+              "data": {
+                "detail": {
+                  "axes": [
+                    "XY"
+                  ],
+                  "families": [
+                    "Point"
+                  ],
+                  "may_be_empty": true,
+                  "properties": [
+                    {
+                      "affects_meaning": true,
+                      "definition_digest": "3b5fd36b9348f62460471c9e7bce58ea1306b9e70a0b30128571a55d3b9a6d0d",
+                      "id": "spatial:crs",
+                      "value": {
+                        "state": "Absent"
+                      }
+                    },
+                    {
+                      "affects_meaning": true,
+                      "definition_digest": "a8759c073584f91c8f9f942eb2c5302bed4f22b3fd0c56c11e788f07d5e3305a",
+                      "id": "spatial:storage",
+                      "value": {
+                        "state": "Uniform",
+                        "value": {
+                          "kind": "Text",
+                          "value": "xy"
+                        }
+                      }
+                    },
+                    {
+                      "affects_meaning": true,
+                      "definition_digest": "f99213605f1824f80507763ba2b57400e6616e943a9bcb55fb7241f8ee5d0f32",
+                      "id": "spatial:axis",
+                      "value": {
+                        "state": "Uniform",
+                        "value": {
+                          "kind": "Text",
+                          "value": "xy"
+                        }
+                      }
+                    },
+                    {
+                      "affects_meaning": true,
+                      "definition_digest": "54f078f2917fd2f7ef953ccd0660bc753750dd190fb3cf444529d25ac4bb947d",
+                      "id": "spatial:units",
+                      "value": {
+                        "state": "Uniform",
+                        "value": {
+                          "kind": "Text",
+                          "value": "coordinate"
+                        }
+                      }
+                    },
+                    {
+                      "affects_meaning": true,
+                      "definition_digest": "ce580317c65ce5c1a623b296281f53a04bcc5ad6fbf207b02a35679f58e2cd60",
+                      "id": "spatial:precision",
+                      "value": {
+                        "state": "Uniform",
+                        "value": {
+                          "kind": "Text",
+                          "value": "binary64"
+                        }
+                      }
+                    },
+                    {
+                      "affects_meaning": true,
+                      "definition_digest": "3bcb2bb39d19b17cd178471e52cc5552ff44963183a02717157baed2594e12e0",
+                      "id": "spatial:edges",
+                      "value": {
+                        "state": "Uniform",
+                        "value": {
+                          "kind": "Text",
+                          "value": "planar"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "kind": "Geometry"
+              },
+              "nullable": true
+            }
+          },
+          "lineage": {
+            "field": 0,
+            "input": "points",
+            "kind": "Input"
+          }
+        },
+        {
+          "field": {
+            "id": 20,
+            "name": "geom",
+            "value_type": {
+              "data": {
+                "detail": {
+                  "axes": [
+                    "XY"
+                  ],
+                  "families": [
+                    "Polygon",
+                    "MultiPolygon"
+                  ],
+                  "may_be_empty": true,
+                  "properties": [
+                    {
+                      "affects_meaning": true,
+                      "definition_digest": "3b5fd36b9348f62460471c9e7bce58ea1306b9e70a0b30128571a55d3b9a6d0d",
+                      "id": "spatial:crs",
+                      "value": {
+                        "state": "Absent"
+                      }
+                    },
+                    {
+                      "affects_meaning": true,
+                      "definition_digest": "a8759c073584f91c8f9f942eb2c5302bed4f22b3fd0c56c11e788f07d5e3305a",
+                      "id": "spatial:storage",
+                      "value": {
+                        "state": "Uniform",
+                        "value": {
+                          "kind": "Text",
+                          "value": "xy"
+                        }
+                      }
+                    },
+                    {
+                      "affects_meaning": true,
+                      "definition_digest": "f99213605f1824f80507763ba2b57400e6616e943a9bcb55fb7241f8ee5d0f32",
+                      "id": "spatial:axis",
+                      "value": {
+                        "state": "Uniform",
+                        "value": {
+                          "kind": "Text",
+                          "value": "xy"
+                        }
+                      }
+                    },
+                    {
+                      "affects_meaning": true,
+                      "definition_digest": "54f078f2917fd2f7ef953ccd0660bc753750dd190fb3cf444529d25ac4bb947d",
+                      "id": "spatial:units",
+                      "value": {
+                        "state": "Uniform",
+                        "value": {
+                          "kind": "Text",
+                          "value": "coordinate"
+                        }
+                      }
+                    },
+                    {
+                      "affects_meaning": true,
+                      "definition_digest": "ce580317c65ce5c1a623b296281f53a04bcc5ad6fbf207b02a35679f58e2cd60",
+                      "id": "spatial:precision",
+                      "value": {
+                        "state": "Uniform",
+                        "value": {
+                          "kind": "Text",
+                          "value": "binary64"
+                        }
+                      }
+                    },
+                    {
+                      "affects_meaning": true,
+                      "definition_digest": "3bcb2bb39d19b17cd178471e52cc5552ff44963183a02717157baed2594e12e0",
+                      "id": "spatial:edges",
+                      "value": {
+                        "state": "Uniform",
+                        "value": {
+                          "kind": "Text",
+                          "value": "planar"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "kind": "Geometry"
+              },
+              "nullable": true
+            }
+          },
+          "lineage": {
+            "field": 0,
+            "input": "zones",
+            "kind": "Input"
+          }
+        },
+        {
+          "field": {
+            "id": 21,
+            "name": "id",
+            "value_type": {
+              "data": {
+                "kind": "Int64"
+              },
+              "nullable": true
+            }
+          },
+          "lineage": {
+            "field": 1,
+            "input": "zones",
+            "kind": "Input"
+          }
+        }
+      ],
+      "id": 2,
+      "kind": {
+        "condition": 2,
+        "join": "Inner",
+        "kind": "Join",
+        "left": 0,
+        "right": 1
+      },
+      "literal_boundary": false,
+      "presentation": {
+        "alias": null,
+        "annotations": {},
+        "source": null
+      },
+      "row_identity": {
+        "kind": "Join",
+        "left": 0,
+        "null_extended": false,
+        "right": 1
+      },
+      "shape": "Relation"
+    },
+    {
+      "active_geometry": null,
+      "fields": [
+        {
+          "field": {
+            "id": 30,
+            "name": "id",
+            "value_type": {
+              "data": {
+                "kind": "Int64"
+              },
+              "nullable": true
+            }
+          },
+          "lineage": {
+            "kind": "Expression",
+            "occurrence": 3
+          }
+        },
+        {
+          "field": {
+            "id": 31,
+            "name": "count_31",
+            "value_type": {
+              "data": {
+                "kind": "Int64"
+              },
+              "nullable": false
+            }
+          },
+          "lineage": {
+            "argument": null,
+            "kind": "Count",
+            "relation": 2
+          }
+        },
+        {
+          "field": {
+            "id": 32,
+            "name": "count_32",
+            "value_type": {
+              "data": {
+                "kind": "Int64"
+              },
+              "nullable": false
+            }
+          },
+          "lineage": {
+            "argument": 4,
+            "kind": "Count",
+            "relation": 2
+          }
+        }
+      ],
+      "id": 3,
+      "kind": {
+        "aggregates": [
+          {
+            "argument": null,
+            "function": "Count",
+            "output": 31
+          },
+          {
+            "argument": 4,
+            "function": "Count",
+            "output": 32
+          }
+        ],
+        "input": 2,
+        "keys": [
+          3
+        ],
+        "kind": "Aggregate"
+      },
+      "literal_boundary": false,
+      "presentation": {
+        "alias": null,
+        "annotations": {},
+        "source": null
+      },
+      "row_identity": {
+        "input": 2,
+        "keys": [
+          3
+        ],
+        "kind": "Group"
+      },
+      "shape": "Relation"
+    }
+  ],
+  "requirements": [
+    {
+      "dependencies": [
+        {
+          "kind": "Input",
+          "name": "points"
+        },
+        {
+          "kind": "Input",
+          "name": "zones"
+        },
+        {
+          "field": 10,
+          "kind": "Field"
+        },
+        {
+          "field": 20,
+          "kind": "Field"
+        },
+        {
+          "field": 10,
+          "kind": "Interpretation",
+          "property": "spatial:axis"
+        },
+        {
+          "field": 10,
+          "kind": "Interpretation",
+          "property": "spatial:crs"
+        },
+        {
+          "field": 10,
+          "kind": "Interpretation",
+          "property": "spatial:edges"
+        },
+        {
+          "field": 10,
+          "kind": "Interpretation",
+          "property": "spatial:precision"
+        },
+        {
+          "field": 10,
+          "kind": "Interpretation",
+          "property": "spatial:storage"
+        },
+        {
+          "field": 10,
+          "kind": "Interpretation",
+          "property": "spatial:units"
+        },
+        {
+          "field": 20,
+          "kind": "Interpretation",
+          "property": "spatial:axis"
+        },
+        {
+          "field": 20,
+          "kind": "Interpretation",
+          "property": "spatial:crs"
+        },
+        {
+          "field": 20,
+          "kind": "Interpretation",
+          "property": "spatial:edges"
+        },
+        {
+          "field": 20,
+          "kind": "Interpretation",
+          "property": "spatial:precision"
+        },
+        {
+          "field": 20,
+          "kind": "Interpretation",
+          "property": "spatial:storage"
+        },
+        {
+          "field": 20,
+          "kind": "Interpretation",
+          "property": "spatial:units"
+        }
+      ],
+      "domain": {
+        "join": 2,
+        "kind": "JoinPairs",
+        "left": 0,
+        "right": 1
+      },
+      "error_phase": "OperationBody",
+      "guard": {
+        "kind": "OperandsNonNull",
+        "operands": [
+          0,
+          1
+        ]
+      },
+      "id": 0,
+      "kind": "ProfileEvaluation",
+      "occurrence": 2,
+      "profile": "postgis:3.6.4:geometry:xy",
+      "subject": {
+        "kind": "Expression",
+        "occurrence": 2
+      }
+    }
+  ],
+  "result": {
+    "fields": [
+      {
+        "id": 30,
+        "name": "id",
+        "value_type": {
+          "data": {
+            "kind": "Int64"
+          },
+          "nullable": true
+        }
+      },
+      {
+        "id": 31,
+        "name": "count_31",
+        "value_type": {
+          "data": {
+            "kind": "Int64"
+          },
+          "nullable": false
+        }
+      },
+      {
+        "id": 32,
+        "name": "count_32",
+        "value_type": {
+          "data": {
+            "kind": "Int64"
+          },
+          "nullable": false
+        }
+      }
+    ],
+    "multiplicity": "original row occurrences; grouping and NULL extension follow relation contracts",
+    "order": "unspecified",
+    "restoration": null,
+    "scalar_type": null,
+    "shape": "Relation"
+  },
+  "root": {
+    "kind": "Relation",
+    "relation": 3
+  }
+}

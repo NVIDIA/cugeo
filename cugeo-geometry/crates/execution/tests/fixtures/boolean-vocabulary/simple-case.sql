@@ -1,0 +1,1 @@
+SELECT id, CASE i8 WHEN 1 THEN 'one' WHEN 2 THEN 'two' ELSE 'other' END AS a, CASE t WHEN 'x' THEN i4 WHEN 'y' THEN i8 END AS w, CASE b WHEN true THEN 1 WHEN false THEN 0 END AS c, CASE i4 WHEN NULL THEN 'null' ELSE 'not' END AS n, CASE NULL::bigint WHEN 1 THEN 'x' ELSE 'none' END AS m, CASE f WHEN 0.5 THEN 1 ELSE 2 END AS ff FROM vals

@@ -1,0 +1,1 @@
+SELECT id, ST_Length(ST_Centroid(ST_GeomFromWKB(geom))) AS c, ST_Length(ST_Buffer(ST_GeomFromWKB(geom), 1.0)) AS b, ST_Length(ST_MakePoint(1.0, 2.0)) AS p, ST_Length(ST_GeomFromText('POINT (1 2)')) AS t, ST_Length(ST_GeomFromText('POLYGON ((0 0, 1 0, 1 1, 0 0))')) AS q FROM flat ORDER BY id

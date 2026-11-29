@@ -1,0 +1,1 @@
+SELECT id, ST_GeometryType(ST_ConvexHull(ST_GeomFromWKB(geom))) AS t, ST_NPoints(ST_ConvexHull(ST_GeomFromWKB(geom))) AS n, ST_Area(ST_ConvexHull(ST_GeomFromWKB(geom))) AS a, ST_XMin(ST_ConvexHull(ST_GeomFromWKB(geom))) AS x0, ST_YMax(ST_ConvexHull(ST_GeomFromWKB(geom))) AS y1, ST_IsEmpty(ST_ConvexHull(ST_GeomFromWKB(geom))) AS e FROM shapes

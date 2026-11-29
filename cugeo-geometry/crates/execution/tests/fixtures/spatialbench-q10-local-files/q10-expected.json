@@ -1,0 +1,181 @@
+{
+  "schema": 1,
+  "result_schema": [
+    {
+      "name": "z_zonekey",
+      "sql_type": "bigint",
+      "nullable": true,
+      "exact_encoding": "json-integer"
+    },
+    {
+      "name": "pickup_zone",
+      "sql_type": "text",
+      "nullable": true,
+      "exact_encoding": "utf8"
+    },
+    {
+      "name": "avg_duration",
+      "sql_type": "interval",
+      "nullable": true,
+      "exact_encoding": "signed-total-microseconds"
+    },
+    {
+      "name": "avg_distance",
+      "sql_type": "numeric",
+      "nullable": true,
+      "exact_encoding": "postgresql-numeric-display-text-and-scale"
+    },
+    {
+      "name": "num_trips",
+      "sql_type": "bigint",
+      "nullable": false,
+      "exact_encoding": "json-integer"
+    }
+  ],
+  "rows": [
+    {
+      "z_zonekey": 5,
+      "pickup_zone": "multi-day",
+      "avg_duration": {
+        "total_microseconds": 259200000000
+      },
+      "avg_distance": {
+        "text": "5.5555500000000000",
+        "scale": 16
+      },
+      "num_trips": 1
+    },
+    {
+      "z_zonekey": 20,
+      "pickup_zone": "nullable-fields",
+      "avg_duration": {
+        "total_microseconds": 86400000000
+      },
+      "avg_distance": {
+        "text": "0.50000000000000000000",
+        "scale": 20
+      },
+      "num_trips": 5
+    },
+    {
+      "z_zonekey": 30,
+      "pickup_zone": "repeating-third",
+      "avg_duration": {
+        "total_microseconds": 86400000000
+      },
+      "avg_distance": {
+        "text": "0.33333333333333333333",
+        "scale": 20
+      },
+      "num_trips": 2
+    },
+    {
+      "z_zonekey": null,
+      "pickup_zone": null,
+      "avg_duration": {
+        "total_microseconds": 86400000000
+      },
+      "avg_distance": {
+        "text": "6.0000000000000000",
+        "scale": 16
+      },
+      "num_trips": 1
+    },
+    {
+      "z_zonekey": 10,
+      "pickup_zone": "duplicate-half-ms",
+      "avg_duration": {
+        "total_microseconds": 500
+      },
+      "avg_distance": {
+        "text": "1.5000000000000000",
+        "scale": 16
+      },
+      "num_trips": 4
+    },
+    {
+      "z_zonekey": 40,
+      "pickup_zone": "negative",
+      "avg_duration": {
+        "total_microseconds": -2000
+      },
+      "avg_distance": {
+        "text": "4.0000000000000000",
+        "scale": 16
+      },
+      "num_trips": 1
+    },
+    {
+      "z_zonekey": 50,
+      "pickup_zone": "empty-zone",
+      "avg_duration": null,
+      "avg_distance": null,
+      "num_trips": 0
+    }
+  ],
+  "spatialbench_comparison": {
+    "columns": [
+      "z_zonekey",
+      "pickup_zone",
+      "avg_duration_seconds",
+      "avg_distance",
+      "num_trips"
+    ],
+    "normalization": {
+      "avg_duration_seconds": "exact reduced fraction of seconds encoded as numerator/denominator",
+      "avg_distance": "exact reduced fraction of decimal128(15,5) values encoded as numerator/denominator",
+      "null": "JSON null"
+    },
+    "rows": [
+      [
+        5,
+        "multi-day",
+        "259200/1",
+        "111111/20000",
+        1
+      ],
+      [
+        20,
+        "nullable-fields",
+        "86400/1",
+        "1/2",
+        5
+      ],
+      [
+        30,
+        "repeating-third",
+        "86400/1",
+        "1/3",
+        2
+      ],
+      [
+        null,
+        null,
+        "86400/1",
+        "6/1",
+        1
+      ],
+      [
+        10,
+        "duplicate-half-ms",
+        "1/2000",
+        "3/2",
+        4
+      ],
+      [
+        40,
+        "negative",
+        "-1/500",
+        "4/1",
+        1
+      ],
+      [
+        50,
+        "empty-zone",
+        null,
+        null,
+        0
+      ]
+    ]
+  }
+}

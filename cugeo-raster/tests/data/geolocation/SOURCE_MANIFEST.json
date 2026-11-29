@@ -1,0 +1,120 @@
+{
+  "$schema": "https://curaster.local/schemas/fixture-oracle-manifest-v1.json",
+  "fixtures": [
+    {
+      "artifact": {
+        "path": "inputs.json",
+        "sha256": "4eaca6baa2a47fddf4e22ca20819721e5fbf330209c439d347bebe739bd5d05e"
+      },
+      "expectation": {
+        "destination_mutation": "expected-output",
+        "failure_phase": null,
+        "outcome": "success",
+        "support_classification": "required"
+      },
+      "id": "geolocation-exact-root-sets",
+      "oracle": {
+        "driver": {
+          "observed": "stdlib-exact",
+          "required": "stdlib-exact"
+        },
+        "expected_error": null,
+        "options": {
+          "comparison": "exact",
+          "gdal_comparator": {
+            "path": "gdal.json",
+            "sha256": "897cce6bc4c396f830d547420e9119010bbe40a9b5e8cad98a4fd66d34b851eb"
+          },
+          "root_order": "unordered"
+        },
+        "pixels": {
+          "path": "roots.json",
+          "sha256": "10f4dfe20f24cb0504d2509aaaa5022b3c02931466f21a4fde14758f695010ae"
+        },
+        "producer": {
+          "name": "independent exact bilinear elimination",
+          "version": "1"
+        },
+        "status": null
+      },
+      "recipe": {
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_geolocation_oracle"
+        ],
+        "id": "geolocation-exact-root-sets",
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_geolocation_oracle.py",
+            "sha256": "b72049b438be5922491bfc4573a7f5f302b6a256829606c440f2ffa9dbc5e40c"
+          },
+          {
+            "path": "../../../scripts/geolocation_exact.py",
+            "sha256": "a9750028cf3ac851a6dd7fa53c64704dec4a9ddb3ecafdab43dca6536d4c073d"
+          },
+          {
+            "path": "../../../scripts/geolocation_gdal.py",
+            "sha256": "8db4944c63288228b2cb921825f86dafccd2ddbfac0ffddb374c34c0ce77177c"
+          }
+        ],
+        "kind": "generation",
+        "options": {
+          "domain": "closed complete cells and clipped outer band"
+        },
+        "seed": 0,
+        "tool": {
+          "name": "Python stdlib Fraction/quadratic fields",
+          "version": "1"
+        },
+        "version": "1"
+      },
+      "source": {
+        "file": {
+          "path": "../../../scripts/generate_geolocation_oracle.py",
+          "sha256": "b72049b438be5922491bfc4573a7f5f302b6a256829606c440f2ffa9dbc5e40c"
+        },
+        "id": "synthetic-bilinear-equations",
+        "license": {
+          "name": "Apache License 2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null,
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        },
+        "provenance": {
+          "description": "Exact analytical synthetic metadata; no external source code adopted.",
+          "kind": "first-party",
+          "origin": "scripts/generate_geolocation_oracle.py",
+          "retrieved_on": "repository generation",
+          "revision": "b72049b438be5922491bfc4573a7f5f302b6a256829606c440f2ffa9dbc5e40c"
+        }
+      },
+      "structure": {
+        "block": null,
+        "byte_order": "UTF-8",
+        "components": 2,
+        "compression": "none",
+        "container": "JSON",
+        "dtype": "exact rational/quadratic",
+        "format_family": "geometry-test-metadata",
+        "height": 1,
+        "interleave": "JSON records",
+        "levels": 1,
+        "metadata": {
+          "sample_bits_meaning": "UTF-8 code unit"
+        },
+        "organization": "case array",
+        "predictor": "none",
+        "sample_bits": 8,
+        "source_window": null,
+        "width": 79
+      }
+    }
+  ],
+  "manifest_type": "curaster-fixture-oracle-manifest",
+  "schema_version": 1
+}

@@ -1,0 +1,251 @@
+{
+  "points": {
+    "schema": {
+      "osm_id": "string",
+      "name": "string",
+      "barrier": "string",
+      "highway": "string",
+      "ref": "string",
+      "address": "string",
+      "is_in": "string",
+      "place": "string",
+      "man_made": "string",
+      "other_tags": "string"
+    },
+    "rows": [
+      {
+        "osm_id": "1",
+        "name": "Tagged",
+        "barrier": null,
+        "highway": null,
+        "ref": null,
+        "address": null,
+        "is_in": null,
+        "place": null,
+        "man_made": null,
+        "other_tags": "\"custom\"=>\"a\\\"b\\\\c\",\"empty\"=>\"\"",
+        "geometry": "0101000000000000000000f03f000000000000f03f",
+        "consumer": {
+          "npoints": 1,
+          "area": 0,
+          "length": 0
+        }
+      },
+      {
+        "osm_id": "20",
+        "name": "Origin",
+        "barrier": null,
+        "highway": null,
+        "ref": null,
+        "address": null,
+        "is_in": null,
+        "place": null,
+        "man_made": null,
+        "other_tags": null,
+        "geometry": "010100000000000000000000000000000000000000",
+        "consumer": {
+          "npoints": 1,
+          "area": 0,
+          "length": 0
+        }
+      }
+    ],
+    "warnings": []
+  },
+  "lines": {
+    "schema": {
+      "osm_id": "string",
+      "name": "string",
+      "highway": "string",
+      "waterway": "string",
+      "aerialway": "string",
+      "barrier": "string",
+      "man_made": "string",
+      "railway": "string",
+      "z_order": "int32",
+      "other_tags": "string"
+    },
+    "rows": [
+      {
+        "osm_id": "100",
+        "name": "Road",
+        "highway": "residential",
+        "waterway": null,
+        "aerialway": null,
+        "barrier": null,
+        "man_made": null,
+        "railway": "rail",
+        "z_order": -2,
+        "other_tags": "\"layer\"=>\"-2\",\"bridge\"=>\"yes\"",
+        "geometry": "010200000002000000000000000000f03f000000000000f03f0000000000001440000000000000f03f",
+        "consumer": {
+          "npoints": 2,
+          "area": 0,
+          "length": 4
+        }
+      },
+      {
+        "osm_id": "103",
+        "name": "Origin road",
+        "highway": "service",
+        "waterway": null,
+        "aerialway": null,
+        "barrier": null,
+        "man_made": null,
+        "railway": null,
+        "z_order": 0,
+        "other_tags": null,
+        "geometry": "01020000000300000000000000000000000000000000000000000000000000f03f00000000000000000000000000000000000000000000f03f",
+        "reference_geometry": "01020000000300000000000000000000000000000000000000000000000000f03f00000000000000000000000000000000000000000000f03f",
+        "reference_defect": "GDAL node index treats valid origin as missing; expected from input node/member coordinates",
+        "consumer": {
+          "npoints": 3,
+          "area": 0,
+          "length": 2.414213562373095
+        }
+      }
+    ],
+    "warnings": []
+  },
+  "multilinestrings": {
+    "schema": {
+      "osm_id": "string",
+      "name": "string",
+      "type": "string",
+      "other_tags": "string"
+    },
+    "rows": [
+      {
+        "osm_id": "1001",
+        "name": "Route",
+        "type": "route",
+        "other_tags": null,
+        "geometry": "010500000002000000010200000002000000000000000000f03f000000000000f03f0000000000001440000000000000f03f01020000000300000000000000000000000000000000000000000000000000f03f00000000000000000000000000000000000000000000f03f",
+        "reference_geometry": "010500000002000000010200000002000000000000000000f03f000000000000f03f0000000000001440000000000000f03f01020000000300000000000000000000000000000000000000000000000000f03f00000000000000000000000000000000000000000000f03f",
+        "reference_defect": "GDAL node index treats valid origin as missing; expected from input node/member coordinates",
+        "consumer": {
+          "npoints": 5,
+          "area": 0,
+          "length": 6.414213562373095
+        }
+      }
+    ],
+    "warnings": []
+  },
+  "multipolygons": {
+    "schema": {
+      "osm_id": "string",
+      "osm_way_id": "string",
+      "name": "string",
+      "type": "string",
+      "aeroway": "string",
+      "amenity": "string",
+      "admin_level": "string",
+      "barrier": "string",
+      "boundary": "string",
+      "building": "string",
+      "craft": "string",
+      "geological": "string",
+      "historic": "string",
+      "land_area": "string",
+      "landuse": "string",
+      "leisure": "string",
+      "man_made": "string",
+      "military": "string",
+      "natural": "string",
+      "office": "string",
+      "place": "string",
+      "shop": "string",
+      "sport": "string",
+      "tourism": "string",
+      "other_tags": "string"
+    },
+    "rows": [
+      {
+        "osm_id": "1000",
+        "osm_way_id": null,
+        "name": "With hole",
+        "type": "multipolygon",
+        "aeroway": null,
+        "amenity": null,
+        "admin_level": null,
+        "barrier": null,
+        "boundary": null,
+        "building": "yes",
+        "craft": null,
+        "geological": null,
+        "historic": null,
+        "land_area": null,
+        "landuse": null,
+        "leisure": null,
+        "man_made": null,
+        "military": null,
+        "natural": null,
+        "office": null,
+        "place": null,
+        "shop": null,
+        "sport": null,
+        "tourism": null,
+        "other_tags": null,
+        "geometry": "01060000000100000001030000000200000005000000000000000000f03f000000000000f03f0000000000001440000000000000f03f00000000000014400000000000001440000000000000f03f0000000000001440000000000000f03f000000000000f03f050000000000000000000040000000000000004000000000000000400000000000000840000000000000084000000000000008400000000000000840000000000000004000000000000000400000000000000040",
+        "consumer": {
+          "npoints": 10,
+          "area": 15,
+          "length": 0
+        }
+      },
+      {
+        "osm_id": null,
+        "osm_way_id": "104",
+        "name": "Standalone",
+        "type": null,
+        "aeroway": null,
+        "amenity": null,
+        "admin_level": null,
+        "barrier": null,
+        "boundary": null,
+        "building": null,
+        "craft": null,
+        "geological": null,
+        "historic": null,
+        "land_area": null,
+        "landuse": "meadow",
+        "leisure": null,
+        "man_made": null,
+        "military": null,
+        "natural": null,
+        "office": null,
+        "place": null,
+        "shop": null,
+        "sport": null,
+        "tourism": null,
+        "other_tags": null,
+        "geometry": "01060000000100000001030000000100000005000000000000000000f03f000000000000f03f0000000000001440000000000000f03f00000000000014400000000000001440000000000000f03f0000000000001440000000000000f03f000000000000f03f",
+        "consumer": {
+          "npoints": 5,
+          "area": 16,
+          "length": 0
+        }
+      }
+    ],
+    "warnings": []
+  },
+  "other_relations": {
+    "schema": {
+      "osm_id": "string",
+      "name": "string",
+      "type": "string",
+      "other_tags": "string"
+    },
+    "rows": [
+      {
+        "osm_id": "1002",
+        "name": "Site",
+        "type": "site",
+        "other_tags": null,
+        "geometry": "0107000000020000000101000000000000000000f03f000000000000f03f010200000002000000000000000000f03f000000000000f03f0000000000001440000000000000f03f"
+      }
+    ],
+    "warnings": []
+  }
+}

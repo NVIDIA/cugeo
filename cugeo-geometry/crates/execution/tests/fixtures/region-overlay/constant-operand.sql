@@ -1,0 +1,1 @@
+SELECT a.id, ST_Area(ST_Intersection(ST_GeomFromWKB(a.g), ST_GeomFromText('POLYGON((1 1, 9 1, 9 2.5, 1 2.5, 1 1))'))) AS i, ST_Area(ST_Difference(ST_GeomFromText('POLYGON((1 1, 9 1, 9 2.5, 1 2.5, 1 1))'), ST_GeomFromWKB(a.g))) AS d, ST_NPoints(ST_Union(ST_GeomFromWKB(a.g), ST_GeomFromText('POLYGON((1 1, 9 1, 9 2.5, 1 2.5, 1 1))'))) AS n FROM ra a

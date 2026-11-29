@@ -1,0 +1,1 @@
+SELECT z.key, count(p.id) AS n, bool_or(p.b) AS o, bool_or(ST_IsEmpty(ST_GeomFromWKB(p.geom))) AS e FROM (SELECT key, key % 2 AS par, CASE WHEN key % 3 <> 0 THEN key - 1 END AS k FROM zns) z LEFT JOIN vals p ON p.i8 IS NOT DISTINCT FROM z.k GROUP BY z.key

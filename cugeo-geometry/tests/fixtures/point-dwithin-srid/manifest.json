@@ -1,0 +1,47 @@
+{
+ "capture": {
+  "author_input": "cuGeo-authored Point pairs and join SRID/radius labels",
+  "capture_sha256": {
+   "one.jsonl": "f4a3b2d2d41dd0b1d6af60a407c72e086332b2cc6ecf83eb1393ba16f6ec993f",
+   "routes.sql": "9d16677757ee4df9bb2625ee2ccc113cc38e40b5ec581056eee3199e047a9b97",
+   "run-reference.sh": "25f54aa06c4d2085d1462bfd674ffea3aad8dcaffa4d901f2e80d456c0c88bc8",
+   "two.jsonl": "f4a3b2d2d41dd0b1d6af60a407c72e086332b2cc6ecf83eb1393ba16f6ec993f"
+  },
+  "image": "sha256:a7698f8665a6a346eb79b199f08cb10b1e990a203d83cb41caa6f4a3c8ec0f0c arm64",
+  "producer": "pinned independent external reference, network off, byte-identical twin runs",
+  "reference": {
+   "encoding": "UTF8",
+   "full": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\"",
+   "kind": "reference",
+   "lc_collate": "C",
+   "lc_ctype": "C",
+   "postgresql": "PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit"
+  },
+  "rows": 9,
+  "sha256": {
+   "rows.jsonl": "895fed1dd1cbc373b19ba3a9825b766274bc35c40710687252c939b4ffb9b802"
+  }
+ },
+ "generator": "not in the repository: Independent external exact SQL capture; cases.cmake renders stored records only",
+ "input_sha256": {
+  "tests/fixtures/transform-accuracy/capture-environment.json": "8d80402fe8b7cc139aa72b37f2be7cf73551a18dd9fcf042ad2ec99cdfcfa3b3"
+ },
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/tmp/m13-db",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "initdb -D /tmp/m13-db --no-locale --encoding=UTF8 --auth-local=trust --auth-host=reject",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\"",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "row_semantics": "inputs.json binds complete Point coordinates, label order, duplicates and SQL. rows.jsonl retains byte-identical captured answers; no reference is run by consumers.",
+ "sha256": {
+  "capture-receipt.json": "5ab1d3f8af3f3e12d5c0788fac2be7af5ee6cf55248c249b0d8194ca851e7022",
+  "cases.cmake": "10d9f8ca44f125aa5b5933d6329fcdc500d5eb158c53e6085131dddbb2359d5d",
+  "inputs.json": "159fe6370219262c8d13a38a6b38cb59f2167d7d7f711a589a08f212674a4512",
+  "rows.jsonl": "895fed1dd1cbc373b19ba3a9825b766274bc35c40710687252c939b4ffb9b802"
+ }
+}

@@ -1,0 +1,1 @@
+SELECT id, d38_10 FROM wd WHERE d38_10 > 1.5

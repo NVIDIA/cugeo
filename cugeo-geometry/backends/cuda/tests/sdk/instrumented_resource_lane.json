@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "scope": "Separate initcheck execution lane; does not qualify normal-cap admission",
+  "executable": "cugeo_geometry_cuda_sdk_resource_limits",
+  "environment": {
+    "CUGEO_GEOMETRY_CUDA_TEST_FENCE_AFTER_COPY": "1",
+    "CUGEO_GEOMETRY_CUDA_TEST_INSTRUMENTED_RESIDENCY_MIB": "256"
+  },
+  "owned_device_bytes": 12582912,
+  "second_owned_pressure_bytes": 10485760,
+  "host_output_bytes": 250,
+  "output_rows": 2,
+  "residency_admission_bytes": "measured warm baseline + 268435456",
+  "external_cuda_pressure_bytes": 268435456,
+  "normal_lane_unchanged": {
+    "residency_admission_bytes": "measured warm baseline + 14680064",
+    "external_cuda_pressure_bytes": 8388608
+  },
+  "work": [
+    "real geometry upload and retained index preparation",
+    "live grouped result lease",
+    "per-pair copied staging rejection and retry",
+    "residency admission rejection and retry",
+    "prepared asynchronous query with output and CUB selection scratch",
+    "exact owned and host accounting, output limit rejection",
+    "consumer copy and lease retirement",
+    "owned scratch pressure rejection and same-cap retry"
+  ]
+}

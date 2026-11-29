@@ -1,0 +1,68 @@
+{
+ "cases": [
+  {
+   "name": "text-concat",
+   "streams": true
+  },
+  {
+   "name": "text-concat-conditional",
+   "streams": true
+  },
+  {
+   "name": "text-concat-grouped",
+   "streams": true
+  },
+  {
+   "name": "replace-literals",
+   "streams": true
+  },
+  {
+   "name": "replace-columns",
+   "streams": true
+  },
+  {
+   "name": "replace-long",
+   "streams": false
+  },
+  {
+   "name": "replace-concat",
+   "streams": true
+  },
+  {
+   "name": "replace-filter-grouped",
+   "streams": true
+  }
+ ],
+ "generator": "not in the repository: off-repository text-functions capture: pinned PostgreSQL/PostGIS aarch64 build, COPY text rows",
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\"",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "longs.parquet": "01660413a0f87bf6d860bd7052a49f17ec7cd454b0eb88c4ddf228ce4010a8b8",
+  "replace-columns.sql": "eeb74cd686f815423c9a02f28676bec7e34e8942decded7f98f53b087250114c",
+  "replace-columns.tsv": "87f1a7c31000acc19eb9f0910b229a57ee9cdb22a0446e3d37b96313f4b89378",
+  "replace-concat.sql": "f256147adfb07e655f615472e98886cbdcc845c7d1cc40673c500efce25e2870",
+  "replace-concat.tsv": "937a7bad4603dbb76ab5c61c4b7943ea6ee27cfa77f6b318f60c32a7cfefccb8",
+  "replace-filter-grouped.sql": "9221d9ee2464c59b6174f9a2199d30ecf60598946219f7aee6bec5e621134a71",
+  "replace-filter-grouped.tsv": "3977ed9b87f0fe13111651afb1ce742d18a2c08cfa7aece1bf16b834ff272a38",
+  "replace-literals.sql": "e4786b2f142a3af3cf2402fac9315350d1edda6b659c635f5285f7144560b69d",
+  "replace-literals.tsv": "8135cdf11632898295cb2342c0e58df7ddbd78d9286335b1e8ccc2246e9a5f84",
+  "replace-long.sql": "86824fbc49c4c536a62fd8469c614066247cb65a43fb11e42a8670e9897cfbba",
+  "replace-long.tsv": "11aa3a1bd2f86d18a2913256948790cc87003b78e9b319e7e05f6a30b1f55803",
+  "text-concat-conditional.sql": "c0ce1daa3edc3a9c6794c7f5efc83a4bf1ac3bf871f8c47aa5fca40b934e0d97",
+  "text-concat-conditional.tsv": "5e7ae80df3906e9b6937f3be2bf2fbd2a95628fb6445e755b86a322450c010e0",
+  "text-concat-grouped.sql": "035cf7190ea4dae403fabc2d987f906a9918440a8092fa750590e7c7865614d3",
+  "text-concat-grouped.tsv": "30314f8582e68e0258b56d7379f979b364518a84a921bc425ed04aea444af45d",
+  "text-concat.sql": "544a7be59aedb3280ac0148e9a7fa4f4b55e30c434cb57162423a527897b76b8",
+  "text-concat.tsv": "79f8d2c6cb3ecfdd1ae3bb543e3ab433e950a56086dcba5349cf5d7917984e12",
+  "texts.parquet": "3e33bf816d672eb750db6051d120694d21d8a63f237d38a83b647ac934cfda13"
+ }
+}

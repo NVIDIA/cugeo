@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "profile": "postgis:3.6.4:geometry:xy",
+  "measurement": "release build; monotonic wall clock; total allocator bytes requested during bind, excluding fixture construction; warm process; 100 samples per plan",
+  "frozen_before_measurement": "2026-09-11",
+  "cases": [
+    { "name": "grouped_intersects", "max_p95_ms": 10.0, "max_allocation_bytes": 4194304 },
+    { "name": "boolean_chain_96", "max_p95_ms": 200.0, "max_allocation_bytes": 67108864 }
+  ],
+  "data_boundary": "Both cases accept declarations only. No geometry data, statistics, callbacks or device state are passed to bind.",
+  "later_gates": ["L01", "L02", "L03", "L04", "L05"]
+}

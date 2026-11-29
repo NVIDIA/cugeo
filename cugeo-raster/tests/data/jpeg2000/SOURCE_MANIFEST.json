@@ -1,0 +1,1668 @@
+{
+  "$schema": "https://curaster.local/schemas/fixture-oracle-manifest-v1.json",
+  "manifest_type": "curaster-fixture-oracle-manifest",
+  "schema_version": 1,
+  "fixtures": [
+    {
+      "id": "jpeg2000.geojp2-u8-c1",
+      "artifact": {
+        "path": "geojp2_u8_c1.jp2",
+        "sha256": "18eb9a73077b49222d4de8608464079e65c3df4b0cfc624a721d49d30eba6f6b",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "sentinel2-bgr-10m-1001-square",
+        "file": {
+          "path": "../sentinel2_bgr_10m_1001x1001.tif",
+          "sha256": "90e611b06752b44ddafd0259d12becd685ce10d0676bd533e4ede93bb7b655ce",
+          "media_type": "image/tiff"
+        },
+        "provenance": {
+          "kind": "derived-third-party",
+          "origin": "https://raw.githubusercontent.com/mommermi/geotiff_sample/52e65c3e5529d3c5bc51788cec60dc94ba92b80a/sample.tif",
+          "revision": "52e65c3e5529d3c5bc51788cec60dc94ba92b80a",
+          "retrieved_on": "2026-09-11",
+          "description": "Renamed byte-identical Sentinel-2 crop; original product identity is unavailable."
+        },
+        "license": {
+          "name": "Copernicus Sentinel data legal notice",
+          "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+          "record": {
+            "path": "../README.md",
+            "sha256": "4370b9ad8dfd8be02076043e6ff9df0190a4f6d771bb7c3449fbe8472567d268",
+            "media_type": "text/markdown"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Contains modified Copernicus Sentinel data 2020"
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "gdal-jp2openjpeg-crop-v1",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "gdal_translate",
+          "version": "GDAL 3.8.4"
+        },
+        "command": [
+          "gdal_translate",
+          "-q",
+          "-of",
+          "JP2OpenJPEG",
+          "-srcwin",
+          "7",
+          "11",
+          "32",
+          "24",
+          "-b",
+          "1",
+          "-ot",
+          "Byte",
+          "-co",
+          "CODEC=JP2",
+          "-co",
+          "REVERSIBLE=YES",
+          "-co",
+          "QUALITY=100",
+          "-co",
+          "RESOLUTIONS=3",
+          "-co",
+          "YCC=NO",
+          "-co",
+          "GeoJP2=YES",
+          "-co",
+          "GMLJP2=NO",
+          "../sentinel2_bgr_10m_1001x1001.tif",
+          "geojp2_u8_c1.jp2"
+        ],
+        "options": {
+          "codec": "JP2",
+          "reversible": true,
+          "quality": 100,
+          "resolutions": 3,
+          "ycc": false,
+          "geojp2": true,
+          "gmljp2": false
+        },
+        "inputs": [
+          {
+            "path": "../sentinel2_bgr_10m_1001x1001.tif",
+            "sha256": "90e611b06752b44ddafd0259d12becd685ce10d0676bd533e4ede93bb7b655ce",
+            "media_type": "image/tiff"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 32,
+        "height": 24,
+        "components": 1,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": null,
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": [
+          7,
+          11,
+          32,
+          24
+        ],
+        "metadata": {
+          "authority": "geojp2",
+          "transform": [
+            590590.0,
+            10.0,
+            0.0,
+            5790520.0,
+            0.0,
+            -10.0
+          ],
+          "epsg": 32631,
+          "pixel_interpretation": "area",
+          "nodata": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "gdal_translate",
+          "version": "GDAL 3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "output_format": "ENVI",
+          "interleave": "BIP",
+          "sample_byte_order": "native-little-endian"
+        },
+        "pixels": {
+          "path": "geojp2_u8_c1.oracle.bip",
+          "sha256": "069af124b2f3cf012a5020a5fbb99a474031f732f11b3429aac3f1e6beb13aab",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "qualified-candidate",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "jpeg2000.geojp2-u16-c3",
+      "artifact": {
+        "path": "geojp2_u16_c3.jp2",
+        "sha256": "75d20d072c412835e59637fbd4a30089a2002838d15ecf046b9b1b4d5fee6cb1",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "sentinel2-bgr-10m-1001-square",
+        "file": {
+          "path": "../sentinel2_bgr_10m_1001x1001.tif",
+          "sha256": "90e611b06752b44ddafd0259d12becd685ce10d0676bd533e4ede93bb7b655ce",
+          "media_type": "image/tiff"
+        },
+        "provenance": {
+          "kind": "derived-third-party",
+          "origin": "https://raw.githubusercontent.com/mommermi/geotiff_sample/52e65c3e5529d3c5bc51788cec60dc94ba92b80a/sample.tif",
+          "revision": "52e65c3e5529d3c5bc51788cec60dc94ba92b80a",
+          "retrieved_on": "2026-09-11",
+          "description": "Renamed byte-identical Sentinel-2 crop; original product identity is unavailable."
+        },
+        "license": {
+          "name": "Copernicus Sentinel data legal notice",
+          "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+          "record": {
+            "path": "../README.md",
+            "sha256": "4370b9ad8dfd8be02076043e6ff9df0190a4f6d771bb7c3449fbe8472567d268",
+            "media_type": "text/markdown"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Contains modified Copernicus Sentinel data 2020"
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "gdal-jp2openjpeg-crop-v1",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "gdal_translate",
+          "version": "GDAL 3.8.4"
+        },
+        "command": [
+          "gdal_translate",
+          "-q",
+          "-of",
+          "JP2OpenJPEG",
+          "-srcwin",
+          "17",
+          "23",
+          "40",
+          "28",
+          "-ot",
+          "UInt16",
+          "-colorinterp",
+          "red,green,blue",
+          "-co",
+          "CODEC=JP2",
+          "-co",
+          "REVERSIBLE=YES",
+          "-co",
+          "QUALITY=100",
+          "-co",
+          "RESOLUTIONS=3",
+          "-co",
+          "YCC=NO",
+          "-co",
+          "GeoJP2=YES",
+          "-co",
+          "GMLJP2=NO",
+          "../sentinel2_bgr_10m_1001x1001.tif",
+          "geojp2_u16_c3.jp2"
+        ],
+        "options": {
+          "codec": "JP2",
+          "reversible": true,
+          "quality": 100,
+          "resolutions": 3,
+          "ycc": false,
+          "geojp2": true,
+          "gmljp2": false,
+          "color_interpretation": [
+            "red",
+            "green",
+            "blue"
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../sentinel2_bgr_10m_1001x1001.tif",
+            "sha256": "90e611b06752b44ddafd0259d12becd685ce10d0676bd533e4ede93bb7b655ce",
+            "media_type": "image/tiff"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 40,
+        "height": 28,
+        "components": 3,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": null,
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": [
+          17,
+          23,
+          40,
+          28
+        ],
+        "metadata": {
+          "authority": "geojp2",
+          "transform": [
+            590690.0,
+            10.0,
+            0.0,
+            5790400.0,
+            0.0,
+            -10.0
+          ],
+          "epsg": 32631,
+          "pixel_interpretation": "area",
+          "nodata": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "gdal_translate",
+          "version": "GDAL 3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "output_format": "ENVI",
+          "interleave": "BIP",
+          "sample_byte_order": "native-little-endian"
+        },
+        "pixels": {
+          "path": "geojp2_u16_c3.oracle.bip",
+          "sha256": "65c9853cde42c18b8890a28b4ddad416b6cf8a2525ca49e275ffff90f6969313",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "qualified-candidate",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "jpeg2000.raw-j2k-u8-c1",
+      "artifact": {
+        "path": "raw_u8_c1.j2k",
+        "sha256": "0f3d8360a3993f8f61cea71915d478d111cc221e881c891ed22d9d4fa781feee",
+        "media_type": "image/j2k"
+      },
+      "source": {
+        "id": "sentinel2-bgr-10m-1001-square",
+        "file": {
+          "path": "../sentinel2_bgr_10m_1001x1001.tif",
+          "sha256": "90e611b06752b44ddafd0259d12becd685ce10d0676bd533e4ede93bb7b655ce",
+          "media_type": "image/tiff"
+        },
+        "provenance": {
+          "kind": "derived-third-party",
+          "origin": "https://raw.githubusercontent.com/mommermi/geotiff_sample/52e65c3e5529d3c5bc51788cec60dc94ba92b80a/sample.tif",
+          "revision": "52e65c3e5529d3c5bc51788cec60dc94ba92b80a",
+          "retrieved_on": "2026-09-11",
+          "description": "Renamed byte-identical Sentinel-2 crop; original product identity is unavailable."
+        },
+        "license": {
+          "name": "Copernicus Sentinel data legal notice",
+          "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+          "record": {
+            "path": "../README.md",
+            "sha256": "4370b9ad8dfd8be02076043e6ff9df0190a4f6d771bb7c3449fbe8472567d268",
+            "media_type": "text/markdown"
+          },
+          "redistribution": "allowed-with-notice",
+          "required_notice": "Contains modified Copernicus Sentinel data 2020"
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "gdal-jp2openjpeg-crop-v1",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "gdal_translate",
+          "version": "GDAL 3.8.4"
+        },
+        "command": [
+          "gdal_translate",
+          "-q",
+          "-of",
+          "JP2OpenJPEG",
+          "-srcwin",
+          "7",
+          "11",
+          "32",
+          "24",
+          "-b",
+          "1",
+          "-ot",
+          "Byte",
+          "-co",
+          "CODEC=J2K",
+          "-co",
+          "REVERSIBLE=YES",
+          "-co",
+          "QUALITY=100",
+          "-co",
+          "RESOLUTIONS=3",
+          "-co",
+          "YCC=NO",
+          "../sentinel2_bgr_10m_1001x1001.tif",
+          "raw_u8_c1.j2k"
+        ],
+        "options": {
+          "codec": "J2K",
+          "reversible": true,
+          "quality": 100,
+          "resolutions": 3,
+          "ycc": false,
+          "geojp2": false,
+          "gmljp2": false
+        },
+        "inputs": [
+          {
+            "path": "../sentinel2_bgr_10m_1001x1001.tif",
+            "sha256": "90e611b06752b44ddafd0259d12becd685ce10d0676bd533e4ede93bb7b655ce",
+            "media_type": "image/tiff"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "j2k",
+        "width": 32,
+        "height": 24,
+        "components": 1,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": null,
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": [
+          7,
+          11,
+          32,
+          24
+        ],
+        "metadata": {
+          "authority": "none",
+          "transform": null,
+          "epsg": null,
+          "pixel_interpretation": null,
+          "nodata": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "gdal_translate",
+          "version": "GDAL 3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "output_format": "ENVI",
+          "interleave": "BIP",
+          "sample_byte_order": "native-little-endian"
+        },
+        "pixels": {
+          "path": "raw_u8_c1.oracle.bip",
+          "sha256": "069af124b2f3cf012a5020a5fbb99a474031f732f11b3429aac3f1e6beb13aab",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "qualified-candidate",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "jpeg2000.jp0-raw-u8-c4-tiled-rpcl",
+      "artifact": {
+        "path": "raw_u8_c4_tiled.j2k",
+        "sha256": "bd7380ae92d1c22c2e33ea12146f049b5cf5b7198ba1717a8862a4e1943d4983",
+        "media_type": "image/j2k"
+      },
+      "source": {
+        "id": "curaster-jpeg2000-jp0-closed-form-source",
+        "file": {
+          "path": "../../../scripts/generate_jpeg2000_qualification.py",
+          "sha256": "bf9b6bae686b514564da71abb04ca4f6199e02a6668dd023f41ec3a97dd5390f",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cuRaster repository",
+          "revision": "jpeg2000-jp0-generator-1.2.1",
+          "retrieved_on": "2026-09-16",
+          "description": "Closed-form integer raster samples generated without random input."
+        },
+        "license": {
+          "name": "Apache License 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "jp0-c4-tiled-rpcl-v1",
+        "version": "1.2.1",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4"
+        },
+        "command": [
+          "python3",
+          "scripts/generate_jpeg2000_qualification.py",
+          "--update-checked-in"
+        ],
+        "options": {
+          "gdal_codestream_identity": {
+            "name": "GDAL",
+            "version": "3.8.4",
+            "driver": "JP2OpenJPEG"
+          },
+          "closed_form_seed": "x/y/band integer formula; no PRNG",
+          "creation_options": [
+            "CODEC=J2K",
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=5",
+            "BLOCKXSIZE=64",
+            "BLOCKYSIZE=48",
+            "CODEBLOCK_WIDTH=16",
+            "CODEBLOCK_HEIGHT=16",
+            "PROGRESSION=RPCL",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO"
+          ],
+          "required_windows": {
+            "odd": [
+              7,
+              9,
+              65,
+              49
+            ],
+            "tile_and_code_block_crossing": [
+              55,
+              39,
+              31,
+              27
+            ],
+            "edge": [
+              113,
+              81,
+              17,
+              17
+            ]
+          }
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_jpeg2000_qualification.py",
+            "sha256": "bf9b6bae686b514564da71abb04ca4f6199e02a6668dd023f41ec3a97dd5390f",
+            "media_type": "text/x-python"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "j2k",
+        "width": 130,
+        "height": 98,
+        "components": 4,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "codestream-tile",
+          "width": 64,
+          "height": 48
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 5,
+        "source_window": null,
+        "metadata": {
+          "authority": "none",
+          "progression": "RPCL",
+          "code_block": [
+            16,
+            16
+          ],
+          "tiles": [
+            3,
+            3
+          ],
+          "component_sampling": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "layout": "tightly-packed-bip",
+          "color_conversion": "none",
+          "selection": "full-resolution"
+        },
+        "pixels": {
+          "path": "raw_u8_c4_tiled.oracle.bip",
+          "sha256": "f2b9b7b9c4881e8a7500f3774520fcb27b7d6108cb61ea98b36aaf89d4848361",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "qualified-candidate",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "jpeg2000.jp0-raw-u8-c4-tiled-rpcl-resolution-discard1",
+      "artifact": {
+        "path": "raw_u8_c4_tiled.j2k",
+        "sha256": "bd7380ae92d1c22c2e33ea12146f049b5cf5b7198ba1717a8862a4e1943d4983",
+        "media_type": "image/j2k"
+      },
+      "source": {
+        "id": "curaster-jpeg2000-jp0-closed-form-source",
+        "file": {
+          "path": "../../../scripts/generate_jpeg2000_qualification.py",
+          "sha256": "bf9b6bae686b514564da71abb04ca4f6199e02a6668dd023f41ec3a97dd5390f",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cuRaster repository",
+          "revision": "jpeg2000-jp0-generator-1.2.1",
+          "retrieved_on": "2026-09-16",
+          "description": "Closed-form integer raster samples generated without random input."
+        },
+        "license": {
+          "name": "Apache License 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "jp0-c4-resolution-oracle-v1",
+        "version": "1.2.1",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4"
+        },
+        "command": [
+          "python3",
+          "scripts/generate_jpeg2000_qualification.py",
+          "--update-checked-in"
+        ],
+        "options": {
+          "gdal_codestream_identity": {
+            "name": "GDAL",
+            "version": "3.8.4",
+            "driver": "JP2OpenJPEG"
+          },
+          "closed_form_seed": "x/y/band integer formula; no PRNG",
+          "creation_options": [
+            "CODEC=J2K",
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=5",
+            "BLOCKXSIZE=64",
+            "BLOCKYSIZE=48",
+            "CODEBLOCK_WIDTH=16",
+            "CODEBLOCK_HEIGHT=16",
+            "PROGRESSION=RPCL",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO"
+          ],
+          "required_windows": {
+            "odd": [
+              7,
+              9,
+              65,
+              49
+            ],
+            "tile_and_code_block_crossing": [
+              55,
+              39,
+              31,
+              27
+            ],
+            "edge": [
+              113,
+              81,
+              17,
+              17
+            ]
+          },
+          "resolution_discard_levels": 1,
+          "output_shape": [
+            65,
+            49
+          ]
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_jpeg2000_qualification.py",
+            "sha256": "bf9b6bae686b514564da71abb04ca4f6199e02a6668dd023f41ec3a97dd5390f",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "raw_u8_c4_tiled.j2k",
+            "sha256": "bd7380ae92d1c22c2e33ea12146f049b5cf5b7198ba1717a8862a4e1943d4983",
+            "media_type": "image/j2k"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "j2k",
+        "width": 130,
+        "height": 98,
+        "components": 4,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "codestream-tile",
+          "width": 64,
+          "height": 48
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 5,
+        "source_window": null,
+        "metadata": {
+          "authority": "none",
+          "progression": "RPCL",
+          "code_block": [
+            16,
+            16
+          ],
+          "tiles": [
+            3,
+            3
+          ],
+          "component_sampling": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "selection": {
+            "kind": "codestream-resolution",
+            "discard_levels": 1,
+            "output_shape": [
+              65,
+              49
+            ]
+          }
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "layout": "tightly-packed-bip",
+          "color_conversion": "none",
+          "selection": "JP2OpenJPEG codestream overview 0",
+          "output_shape": [
+            65,
+            49
+          ]
+        },
+        "pixels": {
+          "path": "raw_u8_c4_tiled.resolution_discard1.oracle.bip",
+          "sha256": "02ee1ed65008b7a0cfb66e76a266bbb381df91a9926479ab94cbb5dc459d45d7",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "qualified-candidate",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "jpeg2000.jp0-unsupported-signed-i16-c1",
+      "artifact": {
+        "path": "unsupported_signed_i16_c1.j2k",
+        "sha256": "acda37a48f0cd3f85ba00cc41b90e1a3e8794ba4191d5feef82be93a336a4b7b",
+        "media_type": "image/j2k"
+      },
+      "source": {
+        "id": "curaster-jpeg2000-jp0-closed-form-source",
+        "file": {
+          "path": "../../../scripts/generate_jpeg2000_qualification.py",
+          "sha256": "bf9b6bae686b514564da71abb04ca4f6199e02a6668dd023f41ec3a97dd5390f",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cuRaster repository",
+          "revision": "jpeg2000-jp0-generator-1.2.1",
+          "retrieved_on": "2026-09-16",
+          "description": "Closed-form integer raster samples generated without random input."
+        },
+        "license": {
+          "name": "Apache License 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "jp0-unsupported-signed-v1",
+        "version": "1.2.1",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4"
+        },
+        "command": [
+          "python3",
+          "scripts/generate_jpeg2000_qualification.py",
+          "--update-checked-in"
+        ],
+        "options": {
+          "gdal_codestream_identity": {
+            "name": "GDAL",
+            "version": "3.8.4",
+            "driver": "JP2OpenJPEG"
+          },
+          "generation_options": [
+            "CODEC=J2K",
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3"
+          ],
+          "mutation": null,
+          "valid_complete_codestream": true,
+          "expected_error_contains": "signed JPEG2000 components are unsupported",
+          "expected_failure_phase": "parse",
+          "destination_mutation": "must-remain-unchanged"
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_jpeg2000_qualification.py",
+            "sha256": "bf9b6bae686b514564da71abb04ca4f6199e02a6668dd023f41ec3a97dd5390f",
+            "media_type": "text/x-python"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "j2k",
+        "width": 47,
+        "height": 35,
+        "components": 1,
+        "dtype": "int16",
+        "sample_bits": 16,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "codestream-tile",
+          "width": 47,
+          "height": 35
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": null,
+        "metadata": {
+          "authority": "none"
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "cuRaster native JPEG2000 inspection",
+          "version": "cuRaster 0.1.0"
+        },
+        "driver": {
+          "required": "cuRaster-native-jpeg2000-inspector",
+          "observed": "cuRaster-native-jpeg2000-inspector"
+        },
+        "options": {
+          "contract": "native component identity; no conversion or fallback",
+          "producer_revision": {
+            "kind": "source-sha256",
+            "crate": "curaster",
+            "crate_version": "0.1.0",
+            "sources": [
+              {
+                "path": "../../../src/jpeg2000.rs",
+                "sha256": "6a7cdbce1bc8ed57d4afe102eb11ef5cd843d5262be4268fbce7bac272b95daa"
+              }
+            ]
+          }
+        },
+        "pixels": null,
+        "status": null,
+        "expected_error": {
+          "category": "unsupported-sample",
+          "code": null,
+          "message_contains": "signed JPEG2000 components are unsupported"
+        }
+      },
+      "expectation": {
+        "support_classification": "explicit-rejection",
+        "outcome": "failure",
+        "failure_phase": "parse",
+        "destination_mutation": "must-remain-unchanged"
+      }
+    },
+    {
+      "id": "jpeg2000.jp0-unsupported-subsampled-ycbcr420-c3",
+      "artifact": {
+        "path": "unsupported_subsampled_ycbcr420_c3.j2k",
+        "sha256": "3b7d5af108573d16203216cccb32bc95d3825bb34c0153a6a09dde57e4ab8a97",
+        "media_type": "image/j2k"
+      },
+      "source": {
+        "id": "curaster-jpeg2000-jp0-closed-form-source",
+        "file": {
+          "path": "../../../scripts/generate_jpeg2000_qualification.py",
+          "sha256": "bf9b6bae686b514564da71abb04ca4f6199e02a6668dd023f41ec3a97dd5390f",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cuRaster repository",
+          "revision": "jpeg2000-jp0-generator-1.2.1",
+          "retrieved_on": "2026-09-16",
+          "description": "Closed-form integer raster samples generated without random input."
+        },
+        "license": {
+          "name": "Apache License 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "jp0-unsupported-subsampled-v1",
+        "version": "1.2.1",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "GDAL 3.8.4"
+        },
+        "command": [
+          "python3",
+          "scripts/generate_jpeg2000_qualification.py",
+          "--update-checked-in"
+        ],
+        "options": {
+          "gdal_codestream_identity": {
+            "name": "GDAL",
+            "version": "3.8.4",
+            "driver": "JP2OpenJPEG"
+          },
+          "generation_options": [
+            "CODEC=J2K",
+            "REVERSIBLE=NO",
+            "QUALITY=100",
+            "RESOLUTIONS=4",
+            "YCBCR420=YES"
+          ],
+          "mutation": null,
+          "valid_complete_codestream": true,
+          "expected_error_contains": "subsampled JPEG2000 components are unsupported",
+          "expected_failure_phase": "parse",
+          "destination_mutation": "must-remain-unchanged",
+          "known_investigation_gap": {
+            "backend": "retained-nvimagecodec-nvjpeg2k",
+            "observed": "accepted-without-unchanged-component-proof",
+            "promotion_eligible": false
+          }
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_jpeg2000_qualification.py",
+            "sha256": "bf9b6bae686b514564da71abb04ca4f6199e02a6668dd023f41ec3a97dd5390f",
+            "media_type": "text/x-python"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "j2k",
+        "width": 128,
+        "height": 96,
+        "components": 3,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "codestream-tile",
+          "width": 128,
+          "height": 96
+        },
+        "compression": "jpeg2000-irreversible",
+        "predictor": "none",
+        "levels": 4,
+        "source_window": null,
+        "metadata": {
+          "authority": "none",
+          "component_sampling": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "cuRaster native JPEG2000 inspection",
+          "version": "cuRaster 0.1.0"
+        },
+        "driver": {
+          "required": "cuRaster-native-jpeg2000-inspector",
+          "observed": "cuRaster-native-jpeg2000-inspector"
+        },
+        "options": {
+          "contract": "native component identity; no conversion or fallback",
+          "producer_revision": {
+            "kind": "source-sha256",
+            "crate": "curaster",
+            "crate_version": "0.1.0",
+            "sources": [
+              {
+                "path": "../../../src/jpeg2000.rs",
+                "sha256": "6a7cdbce1bc8ed57d4afe102eb11ef5cd843d5262be4268fbce7bac272b95daa"
+              }
+            ]
+          }
+        },
+        "pixels": null,
+        "status": null,
+        "expected_error": {
+          "category": "unsupported-component-shape",
+          "code": null,
+          "message_contains": "subsampled JPEG2000 components are unsupported"
+        }
+      },
+      "expectation": {
+        "support_classification": "explicit-rejection",
+        "outcome": "failure",
+        "failure_phase": "parse",
+        "destination_mutation": "must-remain-unchanged"
+      }
+    },
+    {
+      "id": "jpeg2000.jp0-corrupt-siz-length",
+      "artifact": {
+        "path": "corrupt_siz_length.j2k",
+        "sha256": "0daaf1c0bb7d59daa1a71f2a0651ebded69a1e6a5085b85365c0eb1d82043c76",
+        "media_type": "image/j2k"
+      },
+      "source": {
+        "id": "curaster-jpeg2000-jp0-c4-seed",
+        "file": {
+          "path": "raw_u8_c4_tiled.j2k",
+          "sha256": "bd7380ae92d1c22c2e33ea12146f049b5cf5b7198ba1717a8862a4e1943d4983",
+          "media_type": "image/j2k"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cuRaster repository",
+          "revision": "jpeg2000-jp0-generator-1.2.1",
+          "retrieved_on": "2026-09-16",
+          "description": "Deterministic lossless C4 codestream generated by the first-party JP0 generator."
+        },
+        "license": {
+          "name": "Apache License 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "mutation",
+        "id": "jp0-corrupt-siz-v1",
+        "version": "1.2.1",
+        "seed": 0,
+        "tool": {
+          "name": "generate_jpeg2000_qualification.py",
+          "version": "1.2.1"
+        },
+        "command": [
+          "python3",
+          "scripts/generate_jpeg2000_qualification.py",
+          "--update-checked-in"
+        ],
+        "options": {
+          "gdal_codestream_identity": {
+            "name": "GDAL",
+            "version": "3.8.4",
+            "driver": "JP2OpenJPEG"
+          },
+          "generation_options": null,
+          "mutation": "replace SIZ Lsiz at bytes 4..6 with 0xffff",
+          "valid_complete_codestream": false,
+          "expected_error_contains": "SIZ marker exceeds codestream",
+          "expected_failure_phase": "parse",
+          "destination_mutation": "must-remain-unchanged"
+        },
+        "inputs": [
+          {
+            "path": "raw_u8_c4_tiled.j2k",
+            "sha256": "bd7380ae92d1c22c2e33ea12146f049b5cf5b7198ba1717a8862a4e1943d4983",
+            "media_type": "image/j2k"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "j2k",
+        "width": 130,
+        "height": 98,
+        "components": 4,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "codestream-tile",
+          "width": 64,
+          "height": 48
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 5,
+        "source_window": null,
+        "metadata": {
+          "authority": "none"
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "cuRaster native JPEG2000 inspection",
+          "version": "cuRaster 0.1.0"
+        },
+        "driver": {
+          "required": "cuRaster-native-jpeg2000-inspector",
+          "observed": "cuRaster-native-jpeg2000-inspector"
+        },
+        "options": {
+          "contract": "native component identity; no conversion or fallback",
+          "producer_revision": {
+            "kind": "source-sha256",
+            "crate": "curaster",
+            "crate_version": "0.1.0",
+            "sources": [
+              {
+                "path": "../../../src/jpeg2000.rs",
+                "sha256": "6a7cdbce1bc8ed57d4afe102eb11ef5cd843d5262be4268fbce7bac272b95daa"
+              }
+            ]
+          }
+        },
+        "pixels": null,
+        "status": null,
+        "expected_error": {
+          "category": "invalid-codestream",
+          "code": null,
+          "message_contains": "SIZ marker exceeds codestream"
+        }
+      },
+      "expectation": {
+        "support_classification": "explicit-rejection",
+        "outcome": "failure",
+        "failure_phase": "parse",
+        "destination_mutation": "must-remain-unchanged"
+      }
+    },
+    {
+      "id": "jpeg2000.jp0-truncated-codestream",
+      "artifact": {
+        "path": "truncated_codestream.j2k",
+        "sha256": "8c121d56d729991b3fbb259f864e3718c838663aad53c498585fae10b83b18a5",
+        "media_type": "image/j2k"
+      },
+      "source": {
+        "id": "curaster-jpeg2000-jp0-c4-seed",
+        "file": {
+          "path": "raw_u8_c4_tiled.j2k",
+          "sha256": "bd7380ae92d1c22c2e33ea12146f049b5cf5b7198ba1717a8862a4e1943d4983",
+          "media_type": "image/j2k"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cuRaster repository",
+          "revision": "jpeg2000-jp0-generator-1.2.1",
+          "retrieved_on": "2026-09-16",
+          "description": "Deterministic lossless C4 codestream generated by the first-party JP0 generator."
+        },
+        "license": {
+          "name": "Apache License 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "mutation",
+        "id": "jp0-truncated-codestream-v1",
+        "version": "1.2.1",
+        "seed": 0,
+        "tool": {
+          "name": "generate_jpeg2000_qualification.py",
+          "version": "1.2.1"
+        },
+        "command": [
+          "python3",
+          "scripts/generate_jpeg2000_qualification.py",
+          "--update-checked-in"
+        ],
+        "options": {
+          "gdal_codestream_identity": {
+            "name": "GDAL",
+            "version": "3.8.4",
+            "driver": "JP2OpenJPEG"
+          },
+          "generation_options": null,
+          "mutation": "retain bytes 0..60, including the complete SIZ marker",
+          "valid_complete_codestream": false,
+          "expected_error_contains": "JPEG2000",
+          "expected_failure_phase": "parse",
+          "destination_mutation": "must-remain-unchanged"
+        },
+        "inputs": [
+          {
+            "path": "raw_u8_c4_tiled.j2k",
+            "sha256": "bd7380ae92d1c22c2e33ea12146f049b5cf5b7198ba1717a8862a4e1943d4983",
+            "media_type": "image/j2k"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "j2k",
+        "width": 130,
+        "height": 98,
+        "components": 4,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "codestream-tile",
+          "width": 64,
+          "height": 48
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 5,
+        "source_window": null,
+        "metadata": {
+          "authority": "none"
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "cuRaster private JPEG2000 candidate probe",
+          "version": "cuRaster 0.1.0"
+        },
+        "driver": {
+          "required": "cuRaster-private-jpeg2000-candidate-probe",
+          "observed": "cuRaster-private-jpeg2000-candidate-probe"
+        },
+        "options": {
+          "contract": "native component identity; no conversion or fallback",
+          "producer_revision": {
+            "kind": "source-sha256",
+            "crate": "curaster",
+            "crate_version": "0.1.0",
+            "sources": [
+              {
+                "path": "../../../experiments/nvjpeg2k/nvjpeg2k_adapter.cpp",
+                "sha256": "ddd529aefc0eb269e72b0e08e4f43dd51ce5091b5f7c041d66e8a8595dab49b7"
+              },
+              {
+                "path": "../../../experiments/nvjpeg2k/nvjpeg2k_adapter.hpp",
+                "sha256": "dad65882d7b2b3a0daf110f98f55b8a7896ae7f3da5c2b21898286fcc5e2d46d"
+              },
+              {
+                "path": "../../../experiments/nvjpeg2k/nvimagecodec_retained_adapter.cpp",
+                "sha256": "a37268a4977cb7ab596d4f93abb85b3c6e0d20ca68e7f2eef39266912f83d3a6"
+              },
+              {
+                "path": "../../../experiments/nvjpeg2k/nvimagecodec_retained_adapter.hpp",
+                "sha256": "ecdd70bce876bb83473510e421e4a298ba1ad765abb4c6b525170362a827f2a5"
+              },
+              {
+                "path": "../../../benchmarks/benchmark_jpeg2000_device.cu",
+                "sha256": "87399fc526e6bd17ce211639d560ff22dbdf1560fedd53ef87e68d21446eaf53"
+              }
+            ]
+          }
+        },
+        "pixels": null,
+        "status": null,
+        "expected_error": {
+          "category": "truncated-codestream",
+          "code": null,
+          "message_contains": "JPEG2000"
+        }
+      },
+      "expectation": {
+        "support_classification": "explicit-rejection",
+        "outcome": "failure",
+        "failure_phase": "parse",
+        "destination_mutation": "must-remain-unchanged"
+      }
+    },
+    {
+      "id": "jpeg2000.jp0-unsupported-mixed-precision-c4",
+      "artifact": {
+        "path": "unsupported_mixed_precision_c4.j2k",
+        "sha256": "65859758b082e4460948183882ae7ab0c7833d34ee4387b663b935d8807617d8",
+        "media_type": "image/j2k"
+      },
+      "source": {
+        "id": "curaster-jpeg2000-jp0-c4-seed",
+        "file": {
+          "path": "raw_u8_c4_tiled.j2k",
+          "sha256": "bd7380ae92d1c22c2e33ea12146f049b5cf5b7198ba1717a8862a4e1943d4983",
+          "media_type": "image/j2k"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cuRaster repository",
+          "revision": "jpeg2000-jp0-generator-1.2.1",
+          "retrieved_on": "2026-09-16",
+          "description": "Deterministic lossless C4 codestream generated by the first-party JP0 generator."
+        },
+        "license": {
+          "name": "Apache License 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "mutation",
+        "id": "jp0-mixed-precision-v1",
+        "version": "1.2.1",
+        "seed": 0,
+        "tool": {
+          "name": "generate_jpeg2000_qualification.py",
+          "version": "1.2.1"
+        },
+        "command": [
+          "python3",
+          "scripts/generate_jpeg2000_qualification.py",
+          "--update-checked-in"
+        ],
+        "options": {
+          "gdal_codestream_identity": {
+            "name": "GDAL",
+            "version": "3.8.4",
+            "driver": "JP2OpenJPEG"
+          },
+          "generation_options": null,
+          "mutation": "set component 1 Ssiz to unsigned 12-bit at byte 45",
+          "valid_complete_codestream": false,
+          "expected_error_contains": "different type/precision",
+          "expected_failure_phase": "parse",
+          "destination_mutation": "must-remain-unchanged"
+        },
+        "inputs": [
+          {
+            "path": "raw_u8_c4_tiled.j2k",
+            "sha256": "bd7380ae92d1c22c2e33ea12146f049b5cf5b7198ba1717a8862a4e1943d4983",
+            "media_type": "image/j2k"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "j2k",
+        "width": 130,
+        "height": 98,
+        "components": 4,
+        "dtype": "mixed-uint8-uint12",
+        "sample_bits": 12,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "codestream-tile",
+          "width": 64,
+          "height": 48
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 5,
+        "source_window": null,
+        "metadata": {
+          "authority": "none"
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "cuRaster native JPEG2000 inspection",
+          "version": "cuRaster 0.1.0"
+        },
+        "driver": {
+          "required": "cuRaster-native-jpeg2000-inspector",
+          "observed": "cuRaster-native-jpeg2000-inspector"
+        },
+        "options": {
+          "contract": "native component identity; no conversion or fallback",
+          "producer_revision": {
+            "kind": "source-sha256",
+            "crate": "curaster",
+            "crate_version": "0.1.0",
+            "sources": [
+              {
+                "path": "../../../src/jpeg2000.rs",
+                "sha256": "6a7cdbce1bc8ed57d4afe102eb11ef5cd843d5262be4268fbce7bac272b95daa"
+              }
+            ]
+          }
+        },
+        "pixels": null,
+        "status": null,
+        "expected_error": {
+          "category": "unsupported-sample",
+          "code": null,
+          "message_contains": "different type/precision"
+        }
+      },
+      "expectation": {
+        "support_classification": "explicit-rejection",
+        "outcome": "failure",
+        "failure_phase": "parse",
+        "destination_mutation": "must-remain-unchanged"
+      }
+    },
+    {
+      "id": "jpeg2000.jp0-unsupported-mixed-dimensions-c4",
+      "artifact": {
+        "path": "unsupported_mixed_dimensions_c4.j2k",
+        "sha256": "32660e7f78b8e0a130d5b95d32ea77c2db6cbe202108b0db22ec2586a96cb42b",
+        "media_type": "image/j2k"
+      },
+      "source": {
+        "id": "curaster-jpeg2000-jp0-c4-seed",
+        "file": {
+          "path": "raw_u8_c4_tiled.j2k",
+          "sha256": "bd7380ae92d1c22c2e33ea12146f049b5cf5b7198ba1717a8862a4e1943d4983",
+          "media_type": "image/j2k"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cuRaster repository",
+          "revision": "jpeg2000-jp0-generator-1.2.1",
+          "retrieved_on": "2026-09-16",
+          "description": "Deterministic lossless C4 codestream generated by the first-party JP0 generator."
+        },
+        "license": {
+          "name": "Apache License 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "mutation",
+        "id": "jp0-mixed-dimensions-v1",
+        "version": "1.2.1",
+        "seed": 0,
+        "tool": {
+          "name": "generate_jpeg2000_qualification.py",
+          "version": "1.2.1"
+        },
+        "command": [
+          "python3",
+          "scripts/generate_jpeg2000_qualification.py",
+          "--update-checked-in"
+        ],
+        "options": {
+          "gdal_codestream_identity": {
+            "name": "GDAL",
+            "version": "3.8.4",
+            "driver": "JP2OpenJPEG"
+          },
+          "generation_options": null,
+          "mutation": "set component 1 XRsiz to 2 at byte 46",
+          "valid_complete_codestream": false,
+          "expected_error_contains": "subsampled JPEG2000 components are unsupported",
+          "expected_failure_phase": "parse",
+          "destination_mutation": "must-remain-unchanged"
+        },
+        "inputs": [
+          {
+            "path": "raw_u8_c4_tiled.j2k",
+            "sha256": "bd7380ae92d1c22c2e33ea12146f049b5cf5b7198ba1717a8862a4e1943d4983",
+            "media_type": "image/j2k"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "j2k",
+        "width": 130,
+        "height": 98,
+        "components": 4,
+        "dtype": "uint8-subsampled",
+        "sample_bits": 8,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "codestream-tile",
+          "width": 64,
+          "height": 48
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 5,
+        "source_window": null,
+        "metadata": {
+          "authority": "none"
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "cuRaster native JPEG2000 inspection",
+          "version": "cuRaster 0.1.0"
+        },
+        "driver": {
+          "required": "cuRaster-native-jpeg2000-inspector",
+          "observed": "cuRaster-native-jpeg2000-inspector"
+        },
+        "options": {
+          "contract": "native component identity; no conversion or fallback",
+          "producer_revision": {
+            "kind": "source-sha256",
+            "crate": "curaster",
+            "crate_version": "0.1.0",
+            "sources": [
+              {
+                "path": "../../../src/jpeg2000.rs",
+                "sha256": "6a7cdbce1bc8ed57d4afe102eb11ef5cd843d5262be4268fbce7bac272b95daa"
+              }
+            ]
+          }
+        },
+        "pixels": null,
+        "status": null,
+        "expected_error": {
+          "category": "unsupported-component-shape",
+          "code": null,
+          "message_contains": "subsampled JPEG2000 components are unsupported"
+        }
+      },
+      "expectation": {
+        "support_classification": "explicit-rejection",
+        "outcome": "failure",
+        "failure_phase": "parse",
+        "destination_mutation": "must-remain-unchanged"
+      }
+    }
+  ]
+}

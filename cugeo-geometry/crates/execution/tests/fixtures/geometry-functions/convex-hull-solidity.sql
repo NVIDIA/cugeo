@@ -1,0 +1,1 @@
+SELECT id, ST_Area(ST_GeomFromWKB(geom)) / ST_Area(ST_ConvexHull(ST_GeomFromWKB(geom))) AS solidity FROM flat WHERE ST_Intersects(ST_ConvexHull(ST_GeomFromWKB(geom)), ST_GeomFromText('POINT (1 1)')) AND ST_Area(ST_ConvexHull(ST_GeomFromWKB(geom))) > 0 ORDER BY solidity, id

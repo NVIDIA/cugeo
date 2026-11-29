@@ -1,0 +1,130 @@
+{
+ "capture_sha256": "a2c3e195490d7adcb42e0b25011761c8f10c605b49193e392b20fd93097454a3",
+ "cases": [
+  {
+   "expected": "points-q9.tsv",
+   "name": "points-q9",
+   "ordered": true,
+   "postgis_differs": false,
+   "sql": "q9.sql",
+   "table": "points.parquet",
+   "types": "iiffff"
+  },
+  {
+   "expected": "points-declared-q9.tsv",
+   "name": "points-declared-q9",
+   "ordered": true,
+   "postgis_differs": false,
+   "sql": "q9.sql",
+   "table": "points-declared.parquet",
+   "types": "iiffff"
+  },
+  {
+   "expected": "points-neq.tsv",
+   "name": "points-neq",
+   "ordered": false,
+   "postgis_differs": false,
+   "sql": "neq-overlap.sql",
+   "table": "points.parquet",
+   "types": "iif"
+  },
+  {
+   "expected": "mixed-q9.tsv",
+   "name": "mixed-q9",
+   "ordered": true,
+   "postgis_differs": false,
+   "sql": "q9.sql",
+   "table": "mixed.parquet",
+   "types": "iiffff"
+  },
+  {
+   "expected": "mixed-declared-q9.tsv",
+   "name": "mixed-declared-q9",
+   "ordered": true,
+   "postgis_differs": false,
+   "sql": "q9.sql",
+   "table": "mixed-declared.parquet",
+   "types": "iiffff"
+  },
+  {
+   "expected": "mixed-neq.tsv",
+   "name": "mixed-neq",
+   "ordered": false,
+   "postgis_differs": false,
+   "sql": "neq-overlap.sql",
+   "table": "mixed.parquet",
+   "types": "iif"
+  },
+  {
+   "expected": "point-polygon-q9.tsv",
+   "name": "point-polygon-q9",
+   "ordered": true,
+   "postgis_differs": false,
+   "sql": "q9.sql",
+   "table": "point-polygon.parquet",
+   "types": "iiffff"
+  },
+  {
+   "expected": "point-polygon-declared-q9.tsv",
+   "name": "point-polygon-declared-q9",
+   "ordered": true,
+   "postgis_differs": false,
+   "sql": "q9.sql",
+   "table": "point-polygon-declared.parquet",
+   "types": "iiffff"
+  },
+  {
+   "expected": "point-polygon-neq.tsv",
+   "name": "point-polygon-neq",
+   "ordered": false,
+   "postgis_differs": false,
+   "sql": "neq-overlap.sql",
+   "table": "point-polygon.parquet",
+   "types": "iif"
+  },
+  {
+   "expected": "zero-length-q9.tsv",
+   "name": "zero-length-q9",
+   "ordered": true,
+   "postgis_differs": false,
+   "sql": "q9.sql",
+   "table": "zero-length.parquet",
+   "types": "iiffff"
+  }
+ ],
+ "generator": "tools/region_pair_families_file_fixture.py",
+ "reference": {
+  "build": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\"",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "mixed-declared-q9.tsv": "15754926d6b131991436ab144e5cd80f9023748cce66ce57c91c8823bdf3eb57",
+  "mixed-declared.parquet": "8ebfc81d3dc5a2f288f4dc3e2d8be3125ecfe217b6e4f010ac98e2c58ae8ada9",
+  "mixed-neq.tsv": "a575c20aeea184a148e345f6284118fe389715c6e5e439b96f4b30083d1db36c",
+  "mixed-q9.tsv": "15754926d6b131991436ab144e5cd80f9023748cce66ce57c91c8823bdf3eb57",
+  "mixed.parquet": "bdedc21d6a9df970f0aead75b315e81a2757936a2ed02ca8a90b77218289ce71",
+  "neq-overlap.sql": "4e0b780c47edc548c037d11634217d00b740b96de03a7436145532602c0c5137",
+  "point-polygon-declared-q9.tsv": "9742f2516467151d000e5f83c085092891d44c8a001751cd5e9e6e55f76d292a",
+  "point-polygon-declared.parquet": "ff93e1361e152cf1c91fa3085200122061c1c6731ad81c5adbe00953aad9b7d6",
+  "point-polygon-neq.tsv": "3d4aa8701172e006fec1cff101d12bad3b2c99854ebb71ada74b17433253da9e",
+  "point-polygon-q9.tsv": "9742f2516467151d000e5f83c085092891d44c8a001751cd5e9e6e55f76d292a",
+  "point-polygon-resident-input.json": "2b22eb4712570e4cdf2b334388e00ee478e92c4199231b09c54825ee5dbd422c",
+  "point-polygon-resident.parquet": "0fcbba0f3cb6b9bacbeac7258cc253acc054efd321ee4c68d3f00bb794a4e7c1",
+  "point-polygon.parquet": "874e6833c55bc7077bec9f080ce64c86c98a36602d6a586b342aebf3c27ce650",
+  "points-declared-q9.tsv": "c2fc82722c76fa7e9d42a0a3d7196eb44f0460f5922d77a587c5555262148145",
+  "points-declared.parquet": "91b5f1b12249df06aee33fbdd85e3ee95a89b2896d3b0bf85ecfa247e401b96c",
+  "points-neq.tsv": "4840de827866cdea2bb16b08e9f224d7435ff1ac06ee288a236a0a12119224b4",
+  "points-q9.tsv": "c2fc82722c76fa7e9d42a0a3d7196eb44f0460f5922d77a587c5555262148145",
+  "points.parquet": "23f1f32257ab33b2c01a0cc00430482d940367d7ef719dd00aed75d5e8e3618f",
+  "q9.sql": "74687dbcf70721ef17a0bd0f5a2d1d45c0db3a92d15859aba58d373cfa59d086",
+  "zero-length-q9.tsv": "050f0fb3fc92d926042ed7540c40b5cd644e025c9ec861fc36434c891d0209de",
+  "zero-length.parquet": "17bd5e98329effb4aec8456ff61378d9012c8aa3364132d2b9522f87cce13017"
+ }
+}

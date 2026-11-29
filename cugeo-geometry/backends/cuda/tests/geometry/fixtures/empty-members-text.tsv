@@ -1,0 +1,164 @@
+format	dimension	text	outcome	type	empty	members	member_sequences
+wkt	XY	MULTIPOLYGON(EMPTY,((0 0,4 0,4 4,0 4,0 0)),((10 0,13 0,13 3,10 3,10 0),(11 1,11 2,12 1,11 1)))	ok	ST_MultiPolygon	f	3	EMPTY|0.0 0.0,4.0 0.0,4.0 4.0,0.0 4.0,0.0 0.0|10.0 0.0,13.0 0.0,13.0 3.0,10.0 3.0,10.0 0.0;11.0 1.0,11.0 2.0,12.0 1.0,11.0 1.0
+wkt	XY	MULTIPOLYGON(((0 0,4 0,4 4,0 4,0 0)),EMPTY,((10 0,13 0,13 3,10 3,10 0),(11 1,11 2,12 1,11 1)))	ok	ST_MultiPolygon	f	3	0.0 0.0,4.0 0.0,4.0 4.0,0.0 4.0,0.0 0.0|EMPTY|10.0 0.0,13.0 0.0,13.0 3.0,10.0 3.0,10.0 0.0;11.0 1.0,11.0 2.0,12.0 1.0,11.0 1.0
+wkt	XY	MULTIPOLYGON(((0 0,4 0,4 4,0 4,0 0)),((10 0,13 0,13 3,10 3,10 0),(11 1,11 2,12 1,11 1)),EMPTY)	ok	ST_MultiPolygon	f	3	0.0 0.0,4.0 0.0,4.0 4.0,0.0 4.0,0.0 0.0|10.0 0.0,13.0 0.0,13.0 3.0,10.0 3.0,10.0 0.0;11.0 1.0,11.0 2.0,12.0 1.0,11.0 1.0|EMPTY
+wkt	XY	MULTIPOLYGON(EMPTY,EMPTY)	ok	ST_MultiPolygon	t	2	EMPTY|EMPTY
+wkt	XY	MULTIPOLYGON EMPTY	ok	ST_MultiPolygon	t	0	-
+wkt	XY	MULTIPOINT(EMPTY,(1 1),(2 2))	ok	ST_MultiPoint	f	3	EMPTY|1.0 1.0|2.0 2.0
+wkt	XY	MULTIPOINT((1 1),EMPTY,(2 2))	ok	ST_MultiPoint	f	3	1.0 1.0|EMPTY|2.0 2.0
+wkt	XY	MULTIPOINT((1 1),(2 2),EMPTY)	ok	ST_MultiPoint	f	3	1.0 1.0|2.0 2.0|EMPTY
+wkt	XY	MULTIPOINT(EMPTY,EMPTY)	ok	ST_MultiPoint	t	2	EMPTY|EMPTY
+wkt	XY	MULTIPOINT EMPTY	ok	ST_MultiPoint	t	0	-
+wkt	XY	MULTILINESTRING(EMPTY,(0 0,1 1),(2 2,3 3,4 2))	ok	ST_MultiLineString	f	3	EMPTY|0.0 0.0,1.0 1.0|2.0 2.0,3.0 3.0,4.0 2.0
+wkt	XY	MULTILINESTRING((0 0,1 1),EMPTY,(2 2,3 3,4 2))	ok	ST_MultiLineString	f	3	0.0 0.0,1.0 1.0|EMPTY|2.0 2.0,3.0 3.0,4.0 2.0
+wkt	XY	MULTILINESTRING((0 0,1 1),(2 2,3 3,4 2),EMPTY)	ok	ST_MultiLineString	f	3	0.0 0.0,1.0 1.0|2.0 2.0,3.0 3.0,4.0 2.0|EMPTY
+wkt	XY	MULTILINESTRING(EMPTY,EMPTY)	ok	ST_MultiLineString	t	2	EMPTY|EMPTY
+wkt	XY	MULTILINESTRING EMPTY	ok	ST_MultiLineString	t	0	-
+wkt	XY	POINT(5 5)	ok	ST_Point	f	1	5.0 5.0
+wkt	XY	POINT EMPTY	ok	ST_Point	t	0	-
+wkt	XY	LINESTRING(20 0,22 0,22 2)	ok	ST_LineString	f	1	20.0 0.0,22.0 0.0,22.0 2.0
+wkt	XY	LINESTRING EMPTY	ok	ST_LineString	t	0	-
+wkt	XY	POLYGON((0 0,4 0,4 4,0 4,0 0))	ok	ST_Polygon	f	1	0.0 0.0,4.0 0.0,4.0 4.0,0.0 4.0,0.0 0.0
+wkt	XY	POLYGON EMPTY	ok	ST_Polygon	t	0	-
+wkt	XYZ	MULTIPOLYGON Z(EMPTY,((0 0 100.5,4 0 104.5,4 4 104.5,0 4 100.5,0 0 100.5)),((10 0 110.5,13 0 113.5,13 3 113.5,10 3 110.5,10 0 110.5),(11 1 111.5,11 2 111.5,12 1 112.5,11 1 111.5)))	ok	ST_MultiPolygon	f	3	EMPTY|0.0 0.0 100.5,4.0 0.0 104.5,4.0 4.0 104.5,0.0 4.0 100.5,0.0 0.0 100.5|10.0 0.0 110.5,13.0 0.0 113.5,13.0 3.0 113.5,10.0 3.0 110.5,10.0 0.0 110.5;11.0 1.0 111.5,11.0 2.0 111.5,12.0 1.0 112.5,11.0 1.0 111.5
+wkt	XYZ	MULTIPOLYGON Z(((0 0 100.5,4 0 104.5,4 4 104.5,0 4 100.5,0 0 100.5)),EMPTY,((10 0 110.5,13 0 113.5,13 3 113.5,10 3 110.5,10 0 110.5),(11 1 111.5,11 2 111.5,12 1 112.5,11 1 111.5)))	ok	ST_MultiPolygon	f	3	0.0 0.0 100.5,4.0 0.0 104.5,4.0 4.0 104.5,0.0 4.0 100.5,0.0 0.0 100.5|EMPTY|10.0 0.0 110.5,13.0 0.0 113.5,13.0 3.0 113.5,10.0 3.0 110.5,10.0 0.0 110.5;11.0 1.0 111.5,11.0 2.0 111.5,12.0 1.0 112.5,11.0 1.0 111.5
+wkt	XYZ	MULTIPOLYGON Z(((0 0 100.5,4 0 104.5,4 4 104.5,0 4 100.5,0 0 100.5)),((10 0 110.5,13 0 113.5,13 3 113.5,10 3 110.5,10 0 110.5),(11 1 111.5,11 2 111.5,12 1 112.5,11 1 111.5)),EMPTY)	ok	ST_MultiPolygon	f	3	0.0 0.0 100.5,4.0 0.0 104.5,4.0 4.0 104.5,0.0 4.0 100.5,0.0 0.0 100.5|10.0 0.0 110.5,13.0 0.0 113.5,13.0 3.0 113.5,10.0 3.0 110.5,10.0 0.0 110.5;11.0 1.0 111.5,11.0 2.0 111.5,12.0 1.0 112.5,11.0 1.0 111.5|EMPTY
+wkt	XYZ	MULTIPOLYGON Z(EMPTY,EMPTY)	ok	ST_MultiPolygon	t	2	EMPTY|EMPTY
+wkt	XYZ	MULTIPOLYGON Z EMPTY	ok	ST_MultiPolygon	t	0	-
+wkt	XYZ	MULTIPOINT Z(EMPTY,(1 1 101.5),(2 2 102.5))	ok	ST_MultiPoint	f	3	EMPTY|1.0 1.0 101.5|2.0 2.0 102.5
+wkt	XYZ	MULTIPOINT Z((1 1 101.5),EMPTY,(2 2 102.5))	ok	ST_MultiPoint	f	3	1.0 1.0 101.5|EMPTY|2.0 2.0 102.5
+wkt	XYZ	MULTIPOINT Z((1 1 101.5),(2 2 102.5),EMPTY)	ok	ST_MultiPoint	f	3	1.0 1.0 101.5|2.0 2.0 102.5|EMPTY
+wkt	XYZ	MULTIPOINT Z(EMPTY,EMPTY)	ok	ST_MultiPoint	t	2	EMPTY|EMPTY
+wkt	XYZ	MULTIPOINT Z EMPTY	ok	ST_MultiPoint	t	0	-
+wkt	XYZ	MULTILINESTRING Z(EMPTY,(0 0 100.5,1 1 101.5),(2 2 102.5,3 3 103.5,4 2 104.5))	ok	ST_MultiLineString	f	3	EMPTY|0.0 0.0 100.5,1.0 1.0 101.5|2.0 2.0 102.5,3.0 3.0 103.5,4.0 2.0 104.5
+wkt	XYZ	MULTILINESTRING Z((0 0 100.5,1 1 101.5),EMPTY,(2 2 102.5,3 3 103.5,4 2 104.5))	ok	ST_MultiLineString	f	3	0.0 0.0 100.5,1.0 1.0 101.5|EMPTY|2.0 2.0 102.5,3.0 3.0 103.5,4.0 2.0 104.5
+wkt	XYZ	MULTILINESTRING Z((0 0 100.5,1 1 101.5),(2 2 102.5,3 3 103.5,4 2 104.5),EMPTY)	ok	ST_MultiLineString	f	3	0.0 0.0 100.5,1.0 1.0 101.5|2.0 2.0 102.5,3.0 3.0 103.5,4.0 2.0 104.5|EMPTY
+wkt	XYZ	MULTILINESTRING Z(EMPTY,EMPTY)	ok	ST_MultiLineString	t	2	EMPTY|EMPTY
+wkt	XYZ	MULTILINESTRING Z EMPTY	ok	ST_MultiLineString	t	0	-
+wkt	XYZ	POINT Z(5 5 105.5)	ok	ST_Point	f	1	5.0 5.0 105.5
+wkt	XYZ	POINT Z EMPTY	ok	ST_Point	t	0	-
+wkt	XYZ	LINESTRING Z(20 0 120.5,22 0 122.5,22 2 122.5)	ok	ST_LineString	f	1	20.0 0.0 120.5,22.0 0.0 122.5,22.0 2.0 122.5
+wkt	XYZ	LINESTRING Z EMPTY	ok	ST_LineString	t	0	-
+wkt	XYZ	POLYGON Z((0 0 100.5,4 0 104.5,4 4 104.5,0 4 100.5,0 0 100.5))	ok	ST_Polygon	f	1	0.0 0.0 100.5,4.0 0.0 104.5,4.0 4.0 104.5,0.0 4.0 100.5,0.0 0.0 100.5
+wkt	XYZ	POLYGON Z EMPTY	ok	ST_Polygon	t	0	-
+wkt	XYM	MULTIPOLYGON M(EMPTY,((0 0 -200.25,4 0 -200.25,4 4 -196.25,0 4 -196.25,0 0 -200.25)),((10 0 -200.25,13 0 -200.25,13 3 -197.25,10 3 -197.25,10 0 -200.25),(11 1 -199.25,11 2 -198.25,12 1 -199.25,11 1 -199.25)))	ok	ST_MultiPolygon	f	3	EMPTY|0.0 0.0 -200.25,4.0 0.0 -200.25,4.0 4.0 -196.25,0.0 4.0 -196.25,0.0 0.0 -200.25|10.0 0.0 -200.25,13.0 0.0 -200.25,13.0 3.0 -197.25,10.0 3.0 -197.25,10.0 0.0 -200.25;11.0 1.0 -199.25,11.0 2.0 -198.25,12.0 1.0 -199.25,11.0 1.0 -199.25
+wkt	XYM	MULTIPOLYGON M(((0 0 -200.25,4 0 -200.25,4 4 -196.25,0 4 -196.25,0 0 -200.25)),EMPTY,((10 0 -200.25,13 0 -200.25,13 3 -197.25,10 3 -197.25,10 0 -200.25),(11 1 -199.25,11 2 -198.25,12 1 -199.25,11 1 -199.25)))	ok	ST_MultiPolygon	f	3	0.0 0.0 -200.25,4.0 0.0 -200.25,4.0 4.0 -196.25,0.0 4.0 -196.25,0.0 0.0 -200.25|EMPTY|10.0 0.0 -200.25,13.0 0.0 -200.25,13.0 3.0 -197.25,10.0 3.0 -197.25,10.0 0.0 -200.25;11.0 1.0 -199.25,11.0 2.0 -198.25,12.0 1.0 -199.25,11.0 1.0 -199.25
+wkt	XYM	MULTIPOLYGON M(((0 0 -200.25,4 0 -200.25,4 4 -196.25,0 4 -196.25,0 0 -200.25)),((10 0 -200.25,13 0 -200.25,13 3 -197.25,10 3 -197.25,10 0 -200.25),(11 1 -199.25,11 2 -198.25,12 1 -199.25,11 1 -199.25)),EMPTY)	ok	ST_MultiPolygon	f	3	0.0 0.0 -200.25,4.0 0.0 -200.25,4.0 4.0 -196.25,0.0 4.0 -196.25,0.0 0.0 -200.25|10.0 0.0 -200.25,13.0 0.0 -200.25,13.0 3.0 -197.25,10.0 3.0 -197.25,10.0 0.0 -200.25;11.0 1.0 -199.25,11.0 2.0 -198.25,12.0 1.0 -199.25,11.0 1.0 -199.25|EMPTY
+wkt	XYM	MULTIPOLYGON M(EMPTY,EMPTY)	ok	ST_MultiPolygon	t	2	EMPTY|EMPTY
+wkt	XYM	MULTIPOLYGON M EMPTY	ok	ST_MultiPolygon	t	0	-
+wkt	XYM	MULTIPOINT M(EMPTY,(1 1 -199.25),(2 2 -198.25))	ok	ST_MultiPoint	f	3	EMPTY|1.0 1.0 -199.25|2.0 2.0 -198.25
+wkt	XYM	MULTIPOINT M((1 1 -199.25),EMPTY,(2 2 -198.25))	ok	ST_MultiPoint	f	3	1.0 1.0 -199.25|EMPTY|2.0 2.0 -198.25
+wkt	XYM	MULTIPOINT M((1 1 -199.25),(2 2 -198.25),EMPTY)	ok	ST_MultiPoint	f	3	1.0 1.0 -199.25|2.0 2.0 -198.25|EMPTY
+wkt	XYM	MULTIPOINT M(EMPTY,EMPTY)	ok	ST_MultiPoint	t	2	EMPTY|EMPTY
+wkt	XYM	MULTIPOINT M EMPTY	ok	ST_MultiPoint	t	0	-
+wkt	XYM	MULTILINESTRING M(EMPTY,(0 0 -200.25,1 1 -199.25),(2 2 -198.25,3 3 -197.25,4 2 -198.25))	ok	ST_MultiLineString	f	3	EMPTY|0.0 0.0 -200.25,1.0 1.0 -199.25|2.0 2.0 -198.25,3.0 3.0 -197.25,4.0 2.0 -198.25
+wkt	XYM	MULTILINESTRING M((0 0 -200.25,1 1 -199.25),EMPTY,(2 2 -198.25,3 3 -197.25,4 2 -198.25))	ok	ST_MultiLineString	f	3	0.0 0.0 -200.25,1.0 1.0 -199.25|EMPTY|2.0 2.0 -198.25,3.0 3.0 -197.25,4.0 2.0 -198.25
+wkt	XYM	MULTILINESTRING M((0 0 -200.25,1 1 -199.25),(2 2 -198.25,3 3 -197.25,4 2 -198.25),EMPTY)	ok	ST_MultiLineString	f	3	0.0 0.0 -200.25,1.0 1.0 -199.25|2.0 2.0 -198.25,3.0 3.0 -197.25,4.0 2.0 -198.25|EMPTY
+wkt	XYM	MULTILINESTRING M(EMPTY,EMPTY)	ok	ST_MultiLineString	t	2	EMPTY|EMPTY
+wkt	XYM	MULTILINESTRING M EMPTY	ok	ST_MultiLineString	t	0	-
+wkt	XYM	POINT M(5 5 -195.25)	ok	ST_Point	f	1	5.0 5.0 -195.25
+wkt	XYM	POINT M EMPTY	ok	ST_Point	t	0	-
+wkt	XYM	LINESTRING M(20 0 -200.25,22 0 -200.25,22 2 -198.25)	ok	ST_LineString	f	1	20.0 0.0 -200.25,22.0 0.0 -200.25,22.0 2.0 -198.25
+wkt	XYM	LINESTRING M EMPTY	ok	ST_LineString	t	0	-
+wkt	XYM	POLYGON M((0 0 -200.25,4 0 -200.25,4 4 -196.25,0 4 -196.25,0 0 -200.25))	ok	ST_Polygon	f	1	0.0 0.0 -200.25,4.0 0.0 -200.25,4.0 4.0 -196.25,0.0 4.0 -196.25,0.0 0.0 -200.25
+wkt	XYM	POLYGON M EMPTY	ok	ST_Polygon	t	0	-
+wkt	XYZM	MULTIPOLYGON ZM(EMPTY,((0 0 100.5 -200.25,4 0 104.5 -200.25,4 4 104.5 -196.25,0 4 100.5 -196.25,0 0 100.5 -200.25)),((10 0 110.5 -200.25,13 0 113.5 -200.25,13 3 113.5 -197.25,10 3 110.5 -197.25,10 0 110.5 -200.25),(11 1 111.5 -199.25,11 2 111.5 -198.25,12 1 112.5 -199.25,11 1 111.5 -199.25)))	ok	ST_MultiPolygon	f	3	EMPTY|0.0 0.0 100.5 -200.25,4.0 0.0 104.5 -200.25,4.0 4.0 104.5 -196.25,0.0 4.0 100.5 -196.25,0.0 0.0 100.5 -200.25|10.0 0.0 110.5 -200.25,13.0 0.0 113.5 -200.25,13.0 3.0 113.5 -197.25,10.0 3.0 110.5 -197.25,10.0 0.0 110.5 -200.25;11.0 1.0 111.5 -199.25,11.0 2.0 111.5 -198.25,12.0 1.0 112.5 -199.25,11.0 1.0 111.5 -199.25
+wkt	XYZM	MULTIPOLYGON ZM(((0 0 100.5 -200.25,4 0 104.5 -200.25,4 4 104.5 -196.25,0 4 100.5 -196.25,0 0 100.5 -200.25)),EMPTY,((10 0 110.5 -200.25,13 0 113.5 -200.25,13 3 113.5 -197.25,10 3 110.5 -197.25,10 0 110.5 -200.25),(11 1 111.5 -199.25,11 2 111.5 -198.25,12 1 112.5 -199.25,11 1 111.5 -199.25)))	ok	ST_MultiPolygon	f	3	0.0 0.0 100.5 -200.25,4.0 0.0 104.5 -200.25,4.0 4.0 104.5 -196.25,0.0 4.0 100.5 -196.25,0.0 0.0 100.5 -200.25|EMPTY|10.0 0.0 110.5 -200.25,13.0 0.0 113.5 -200.25,13.0 3.0 113.5 -197.25,10.0 3.0 110.5 -197.25,10.0 0.0 110.5 -200.25;11.0 1.0 111.5 -199.25,11.0 2.0 111.5 -198.25,12.0 1.0 112.5 -199.25,11.0 1.0 111.5 -199.25
+wkt	XYZM	MULTIPOLYGON ZM(((0 0 100.5 -200.25,4 0 104.5 -200.25,4 4 104.5 -196.25,0 4 100.5 -196.25,0 0 100.5 -200.25)),((10 0 110.5 -200.25,13 0 113.5 -200.25,13 3 113.5 -197.25,10 3 110.5 -197.25,10 0 110.5 -200.25),(11 1 111.5 -199.25,11 2 111.5 -198.25,12 1 112.5 -199.25,11 1 111.5 -199.25)),EMPTY)	ok	ST_MultiPolygon	f	3	0.0 0.0 100.5 -200.25,4.0 0.0 104.5 -200.25,4.0 4.0 104.5 -196.25,0.0 4.0 100.5 -196.25,0.0 0.0 100.5 -200.25|10.0 0.0 110.5 -200.25,13.0 0.0 113.5 -200.25,13.0 3.0 113.5 -197.25,10.0 3.0 110.5 -197.25,10.0 0.0 110.5 -200.25;11.0 1.0 111.5 -199.25,11.0 2.0 111.5 -198.25,12.0 1.0 112.5 -199.25,11.0 1.0 111.5 -199.25|EMPTY
+wkt	XYZM	MULTIPOLYGON ZM(EMPTY,EMPTY)	ok	ST_MultiPolygon	t	2	EMPTY|EMPTY
+wkt	XYZM	MULTIPOLYGON ZM EMPTY	ok	ST_MultiPolygon	t	0	-
+wkt	XYZM	MULTIPOINT ZM(EMPTY,(1 1 101.5 -199.25),(2 2 102.5 -198.25))	ok	ST_MultiPoint	f	3	EMPTY|1.0 1.0 101.5 -199.25|2.0 2.0 102.5 -198.25
+wkt	XYZM	MULTIPOINT ZM((1 1 101.5 -199.25),EMPTY,(2 2 102.5 -198.25))	ok	ST_MultiPoint	f	3	1.0 1.0 101.5 -199.25|EMPTY|2.0 2.0 102.5 -198.25
+wkt	XYZM	MULTIPOINT ZM((1 1 101.5 -199.25),(2 2 102.5 -198.25),EMPTY)	ok	ST_MultiPoint	f	3	1.0 1.0 101.5 -199.25|2.0 2.0 102.5 -198.25|EMPTY
+wkt	XYZM	MULTIPOINT ZM(EMPTY,EMPTY)	ok	ST_MultiPoint	t	2	EMPTY|EMPTY
+wkt	XYZM	MULTIPOINT ZM EMPTY	ok	ST_MultiPoint	t	0	-
+wkt	XYZM	MULTILINESTRING ZM(EMPTY,(0 0 100.5 -200.25,1 1 101.5 -199.25),(2 2 102.5 -198.25,3 3 103.5 -197.25,4 2 104.5 -198.25))	ok	ST_MultiLineString	f	3	EMPTY|0.0 0.0 100.5 -200.25,1.0 1.0 101.5 -199.25|2.0 2.0 102.5 -198.25,3.0 3.0 103.5 -197.25,4.0 2.0 104.5 -198.25
+wkt	XYZM	MULTILINESTRING ZM((0 0 100.5 -200.25,1 1 101.5 -199.25),EMPTY,(2 2 102.5 -198.25,3 3 103.5 -197.25,4 2 104.5 -198.25))	ok	ST_MultiLineString	f	3	0.0 0.0 100.5 -200.25,1.0 1.0 101.5 -199.25|EMPTY|2.0 2.0 102.5 -198.25,3.0 3.0 103.5 -197.25,4.0 2.0 104.5 -198.25
+wkt	XYZM	MULTILINESTRING ZM((0 0 100.5 -200.25,1 1 101.5 -199.25),(2 2 102.5 -198.25,3 3 103.5 -197.25,4 2 104.5 -198.25),EMPTY)	ok	ST_MultiLineString	f	3	0.0 0.0 100.5 -200.25,1.0 1.0 101.5 -199.25|2.0 2.0 102.5 -198.25,3.0 3.0 103.5 -197.25,4.0 2.0 104.5 -198.25|EMPTY
+wkt	XYZM	MULTILINESTRING ZM(EMPTY,EMPTY)	ok	ST_MultiLineString	t	2	EMPTY|EMPTY
+wkt	XYZM	MULTILINESTRING ZM EMPTY	ok	ST_MultiLineString	t	0	-
+wkt	XYZM	POINT ZM(5 5 105.5 -195.25)	ok	ST_Point	f	1	5.0 5.0 105.5 -195.25
+wkt	XYZM	POINT ZM EMPTY	ok	ST_Point	t	0	-
+wkt	XYZM	LINESTRING ZM(20 0 120.5 -200.25,22 0 122.5 -200.25,22 2 122.5 -198.25)	ok	ST_LineString	f	1	20.0 0.0 120.5 -200.25,22.0 0.0 122.5 -200.25,22.0 2.0 122.5 -198.25
+wkt	XYZM	LINESTRING ZM EMPTY	ok	ST_LineString	t	0	-
+wkt	XYZM	POLYGON ZM((0 0 100.5 -200.25,4 0 104.5 -200.25,4 4 104.5 -196.25,0 4 100.5 -196.25,0 0 100.5 -200.25))	ok	ST_Polygon	f	1	0.0 0.0 100.5 -200.25,4.0 0.0 104.5 -200.25,4.0 4.0 104.5 -196.25,0.0 4.0 100.5 -196.25,0.0 0.0 100.5 -200.25
+wkt	XYZM	POLYGON ZM EMPTY	ok	ST_Polygon	t	0	-
+wkt	XY	MULTIPOINT(EMPTY,1 1,2 2)	ok	ST_MultiPoint	f	3	EMPTY|1.0 1.0|2.0 2.0
+wkt	XY	MULTIPOINT(1 1,EMPTY,2 2)	ok	ST_MultiPoint	f	3	1.0 1.0|EMPTY|2.0 2.0
+wkt	XY	MULTIPOINT(1 1,2 2,EMPTY)	ok	ST_MultiPoint	f	3	1.0 1.0|2.0 2.0|EMPTY
+wkt	XY	MULTIPOINT((1 1),EMPTY,2 2)	ok	ST_MultiPoint	f	3	1.0 1.0|EMPTY|2.0 2.0
+wkt	XY	MULTIPOINT(1 1,(2 2))	ok	ST_MultiPoint	f	2	1.0 1.0|2.0 2.0
+wkt	XY	multipoint ( empty , ( 1 1 ) )	ok	ST_MultiPoint	f	2	EMPTY|1.0 1.0
+wkt	XY	MultiLineString(Empty,(0 0,1 1))	ok	ST_MultiLineString	f	2	EMPTY|0.0 0.0,1.0 1.0
+wkt	XY	MULTIPOINT(EMPTY)	ok	ST_MultiPoint	t	1	EMPTY
+wkt	XY	MULTILINESTRING(EMPTY)	ok	ST_MultiLineString	t	1	EMPTY
+wkt	XY	MULTIPOLYGON(EMPTY)	ok	ST_MultiPolygon	t	1	EMPTY
+wkt	XYZ	MULTIPOINT Z (EMPTY,EMPTY)	ok	ST_MultiPoint	t	2	EMPTY|EMPTY
+wkt	XYM	MULTIPOINTM(EMPTY,1 1 5)	ok	ST_MultiPoint	f	2	EMPTY|1.0 1.0 5.0
+wkt	-	MULTIPOINT((EMPTY))	parse error - invalid geometry	-	-	-	-
+wkt	-	MULTIPOINT(EMPTY 1)	parse error - invalid geometry	-	-	-	-
+wkt	-	MULTIPOINT(EMPTYX)	parse error - invalid geometry	-	-	-	-
+wkt	-	MULTIPOINT(EMPTY,)	parse error - invalid geometry	-	-	-	-
+wkt	-	MULTIPOINT(,EMPTY)	parse error - invalid geometry	-	-	-	-
+wkt	-	MULTIPOINT(EMPTY EMPTY)	parse error - invalid geometry	-	-	-	-
+wkt	-	MULTIPOINT(EMPTY(1 1))	parse error - invalid geometry	-	-	-	-
+wkt	-	MULTIPOINT((1 1) EMPTY)	parse error - invalid geometry	-	-	-	-
+wkt	-	MULTIPOINT(1 1 EMPTY)	parse error - invalid geometry	-	-	-	-
+wkt	-	MULTILINESTRING((EMPTY))	parse error - invalid geometry	-	-	-	-
+wkt	-	MULTILINESTRING(EMPTY (0 0,1 1))	parse error - invalid geometry	-	-	-	-
+wkt	-	MULTIPOLYGON((EMPTY))	parse error - invalid geometry	-	-	-	-
+wkt	-	POINT(EMPTY)	parse error - invalid geometry	-	-	-	-
+wkt	-	LINESTRING(EMPTY)	parse error - invalid geometry	-	-	-	-
+wkt	-	POLYGON(EMPTY)	parse error - invalid geometry	-	-	-	-
+wkt	-	MULTIPOINT(EMPTY,1 1 1)	Dimensions mismatch in lwcollection	-	-	-	-
+wkt	-	MULTIPOINT(1 1 1,EMPTY)	Dimensions mismatch in lwcollection	-	-	-	-
+wkt	-	MULTIPOINT(1 1 1 1,EMPTY)	Dimensions mismatch in lwcollection	-	-	-	-
+wkt	-	MULTILINESTRING(EMPTY,(0 0 0,1 1 1))	Dimensions mismatch in lwcollection	-	-	-	-
+wkt	-	MULTIPOLYGON(EMPTY,((0 0 0,1 0 0,1 1 0,0 0 0)))	Dimensions mismatch in lwcollection	-	-	-	-
+wkt	-	MULTIPOINT Z (EMPTY,1 1)	can not mix dimensionality in a geometry	-	-	-	-
+wkt	-	MULTIPOINT M (EMPTY,1 1 1 1)	can not mix dimensionality in a geometry	-	-	-	-
+wkt	-	MULTIPOLYGON(EMPTY,((0 0,1 0,1 1,0 1)))	geometry contains non-closed rings	-	-	-	-
+wkt	-	MULTILINESTRING((0 0,1 1),EMPTY,(2 2))	geometry requires more points	-	-	-	-
+geojson	XY	{"type":"MultiPolygon","coordinates":[[],[[[0.0,0.0],[4.0,0.0],[4.0,4.0],[0.0,4.0],[0.0,0.0]]],[[[10.0,0.0],[13.0,0.0],[13.0,3.0],[10.0,3.0],[10.0,0.0]],[[11.0,1.0],[11.0,2.0],[12.0,1.0],[11.0,1.0]]]]}	ok	ST_MultiPolygon	f	3	EMPTY|0.0 0.0,4.0 0.0,4.0 4.0,0.0 4.0,0.0 0.0|10.0 0.0,13.0 0.0,13.0 3.0,10.0 3.0,10.0 0.0;11.0 1.0,11.0 2.0,12.0 1.0,11.0 1.0
+geojson	XY	{"type":"MultiPolygon","coordinates":[[[[0.0,0.0],[4.0,0.0],[4.0,4.0],[0.0,4.0],[0.0,0.0]]],[],[[[10.0,0.0],[13.0,0.0],[13.0,3.0],[10.0,3.0],[10.0,0.0]],[[11.0,1.0],[11.0,2.0],[12.0,1.0],[11.0,1.0]]]]}	ok	ST_MultiPolygon	f	3	0.0 0.0,4.0 0.0,4.0 4.0,0.0 4.0,0.0 0.0|EMPTY|10.0 0.0,13.0 0.0,13.0 3.0,10.0 3.0,10.0 0.0;11.0 1.0,11.0 2.0,12.0 1.0,11.0 1.0
+geojson	XY	{"type":"MultiPolygon","coordinates":[[[[0.0,0.0],[4.0,0.0],[4.0,4.0],[0.0,4.0],[0.0,0.0]]],[[[10.0,0.0],[13.0,0.0],[13.0,3.0],[10.0,3.0],[10.0,0.0]],[[11.0,1.0],[11.0,2.0],[12.0,1.0],[11.0,1.0]]],[]]}	ok	ST_MultiPolygon	f	3	0.0 0.0,4.0 0.0,4.0 4.0,0.0 4.0,0.0 0.0|10.0 0.0,13.0 0.0,13.0 3.0,10.0 3.0,10.0 0.0;11.0 1.0,11.0 2.0,12.0 1.0,11.0 1.0|EMPTY
+geojson	XY	{"type":"MultiPolygon","coordinates":[[],[]]}	ok	ST_MultiPolygon	t	0	-
+geojson	XY	{"type":"MultiPolygon","coordinates":[]}	ok	ST_MultiPolygon	t	0	-
+geojson	XY	{"type":"MultiPoint","coordinates":[[],[1.0,1.0],[2.0,2.0]]}	ok	ST_MultiPoint	f	3	EMPTY|1.0 1.0|2.0 2.0
+geojson	XY	{"type":"MultiPoint","coordinates":[[1.0,1.0],[],[2.0,2.0]]}	ok	ST_MultiPoint	f	3	1.0 1.0|EMPTY|2.0 2.0
+geojson	XY	{"type":"MultiPoint","coordinates":[[1.0,1.0],[2.0,2.0],[]]}	ok	ST_MultiPoint	f	3	1.0 1.0|2.0 2.0|EMPTY
+geojson	XY	{"type":"MultiPoint","coordinates":[[],[]]}	ok	ST_MultiPoint	t	0	-
+geojson	XY	{"type":"MultiPoint","coordinates":[]}	ok	ST_MultiPoint	t	0	-
+geojson	XY	{"type":"MultiLineString","coordinates":[[],[[0.0,0.0],[1.0,1.0]],[[2.0,2.0],[3.0,3.0],[4.0,2.0]]]}	ok	ST_MultiLineString	f	3	EMPTY|0.0 0.0,1.0 1.0|2.0 2.0,3.0 3.0,4.0 2.0
+geojson	XY	{"type":"MultiLineString","coordinates":[[[0.0,0.0],[1.0,1.0]],[],[[2.0,2.0],[3.0,3.0],[4.0,2.0]]]}	ok	ST_MultiLineString	f	3	0.0 0.0,1.0 1.0|EMPTY|2.0 2.0,3.0 3.0,4.0 2.0
+geojson	XY	{"type":"MultiLineString","coordinates":[[[0.0,0.0],[1.0,1.0]],[[2.0,2.0],[3.0,3.0],[4.0,2.0]],[]]}	ok	ST_MultiLineString	f	3	0.0 0.0,1.0 1.0|2.0 2.0,3.0 3.0,4.0 2.0|EMPTY
+geojson	XY	{"type":"MultiLineString","coordinates":[[],[]]}	ok	ST_MultiLineString	t	0	-
+geojson	XY	{"type":"MultiLineString","coordinates":[]}	ok	ST_MultiLineString	t	0	-
+geojson	XY	{"type":"Point","coordinates":[5.0,5.0]}	ok	ST_Point	f	1	5.0 5.0
+geojson	XY	{"type":"Point","coordinates":[]}	ok	ST_Point	t	0	-
+geojson	XY	{"type":"LineString","coordinates":[[20.0,0.0],[22.0,0.0],[22.0,2.0]]}	ok	ST_LineString	f	1	20.0 0.0,22.0 0.0,22.0 2.0
+geojson	XY	{"type":"LineString","coordinates":[]}	ok	ST_LineString	t	0	-
+geojson	XY	{"type":"Polygon","coordinates":[[[0.0,0.0],[4.0,0.0],[4.0,4.0],[0.0,4.0],[0.0,0.0]]]}	ok	ST_Polygon	f	1	0.0 0.0,4.0 0.0,4.0 4.0,0.0 4.0,0.0 0.0
+geojson	XY	{"type":"Polygon","coordinates":[]}	ok	ST_Polygon	t	0	-
+geojson	XYZ	{"type":"MultiPolygon","coordinates":[[],[[[0.0,0.0,100.5],[4.0,0.0,104.5],[4.0,4.0,104.5],[0.0,4.0,100.5],[0.0,0.0,100.5]]],[[[10.0,0.0,110.5],[13.0,0.0,113.5],[13.0,3.0,113.5],[10.0,3.0,110.5],[10.0,0.0,110.5]],[[11.0,1.0,111.5],[11.0,2.0,111.5],[12.0,1.0,112.5],[11.0,1.0,111.5]]]]}	ok	ST_MultiPolygon	f	3	EMPTY|0.0 0.0 100.5,4.0 0.0 104.5,4.0 4.0 104.5,0.0 4.0 100.5,0.0 0.0 100.5|10.0 0.0 110.5,13.0 0.0 113.5,13.0 3.0 113.5,10.0 3.0 110.5,10.0 0.0 110.5;11.0 1.0 111.5,11.0 2.0 111.5,12.0 1.0 112.5,11.0 1.0 111.5
+geojson	XYZ	{"type":"MultiPolygon","coordinates":[[[[0.0,0.0,100.5],[4.0,0.0,104.5],[4.0,4.0,104.5],[0.0,4.0,100.5],[0.0,0.0,100.5]]],[],[[[10.0,0.0,110.5],[13.0,0.0,113.5],[13.0,3.0,113.5],[10.0,3.0,110.5],[10.0,0.0,110.5]],[[11.0,1.0,111.5],[11.0,2.0,111.5],[12.0,1.0,112.5],[11.0,1.0,111.5]]]]}	ok	ST_MultiPolygon	f	3	0.0 0.0 100.5,4.0 0.0 104.5,4.0 4.0 104.5,0.0 4.0 100.5,0.0 0.0 100.5|EMPTY|10.0 0.0 110.5,13.0 0.0 113.5,13.0 3.0 113.5,10.0 3.0 110.5,10.0 0.0 110.5;11.0 1.0 111.5,11.0 2.0 111.5,12.0 1.0 112.5,11.0 1.0 111.5
+geojson	XYZ	{"type":"MultiPolygon","coordinates":[[[[0.0,0.0,100.5],[4.0,0.0,104.5],[4.0,4.0,104.5],[0.0,4.0,100.5],[0.0,0.0,100.5]]],[[[10.0,0.0,110.5],[13.0,0.0,113.5],[13.0,3.0,113.5],[10.0,3.0,110.5],[10.0,0.0,110.5]],[[11.0,1.0,111.5],[11.0,2.0,111.5],[12.0,1.0,112.5],[11.0,1.0,111.5]]],[]]}	ok	ST_MultiPolygon	f	3	0.0 0.0 100.5,4.0 0.0 104.5,4.0 4.0 104.5,0.0 4.0 100.5,0.0 0.0 100.5|10.0 0.0 110.5,13.0 0.0 113.5,13.0 3.0 113.5,10.0 3.0 110.5,10.0 0.0 110.5;11.0 1.0 111.5,11.0 2.0 111.5,12.0 1.0 112.5,11.0 1.0 111.5|EMPTY
+geojson	XY	{"type":"MultiPolygon","coordinates":[[],[]]}	ok	ST_MultiPolygon	t	0	-
+geojson	XY	{"type":"MultiPolygon","coordinates":[]}	ok	ST_MultiPolygon	t	0	-
+geojson	XYZ	{"type":"MultiPoint","coordinates":[[],[1.0,1.0,101.5],[2.0,2.0,102.5]]}	ok	ST_MultiPoint	f	3	EMPTY|1.0 1.0 101.5|2.0 2.0 102.5
+geojson	XYZ	{"type":"MultiPoint","coordinates":[[1.0,1.0,101.5],[],[2.0,2.0,102.5]]}	ok	ST_MultiPoint	f	3	1.0 1.0 101.5|EMPTY|2.0 2.0 102.5
+geojson	XYZ	{"type":"MultiPoint","coordinates":[[1.0,1.0,101.5],[2.0,2.0,102.5],[]]}	ok	ST_MultiPoint	f	3	1.0 1.0 101.5|2.0 2.0 102.5|EMPTY
+geojson	XY	{"type":"MultiPoint","coordinates":[[],[]]}	ok	ST_MultiPoint	t	0	-
+geojson	XY	{"type":"MultiPoint","coordinates":[]}	ok	ST_MultiPoint	t	0	-
+geojson	XYZ	{"type":"MultiLineString","coordinates":[[],[[0.0,0.0,100.5],[1.0,1.0,101.5]],[[2.0,2.0,102.5],[3.0,3.0,103.5],[4.0,2.0,104.5]]]}	ok	ST_MultiLineString	f	3	EMPTY|0.0 0.0 100.5,1.0 1.0 101.5|2.0 2.0 102.5,3.0 3.0 103.5,4.0 2.0 104.5
+geojson	XYZ	{"type":"MultiLineString","coordinates":[[[0.0,0.0,100.5],[1.0,1.0,101.5]],[],[[2.0,2.0,102.5],[3.0,3.0,103.5],[4.0,2.0,104.5]]]}	ok	ST_MultiLineString	f	3	0.0 0.0 100.5,1.0 1.0 101.5|EMPTY|2.0 2.0 102.5,3.0 3.0 103.5,4.0 2.0 104.5
+geojson	XYZ	{"type":"MultiLineString","coordinates":[[[0.0,0.0,100.5],[1.0,1.0,101.5]],[[2.0,2.0,102.5],[3.0,3.0,103.5],[4.0,2.0,104.5]],[]]}	ok	ST_MultiLineString	f	3	0.0 0.0 100.5,1.0 1.0 101.5|2.0 2.0 102.5,3.0 3.0 103.5,4.0 2.0 104.5|EMPTY
+geojson	XY	{"type":"MultiLineString","coordinates":[[],[]]}	ok	ST_MultiLineString	t	0	-
+geojson	XY	{"type":"MultiLineString","coordinates":[]}	ok	ST_MultiLineString	t	0	-
+geojson	XYZ	{"type":"Point","coordinates":[5.0,5.0,105.5]}	ok	ST_Point	f	1	5.0 5.0 105.5
+geojson	XY	{"type":"Point","coordinates":[]}	ok	ST_Point	t	0	-
+geojson	XYZ	{"type":"LineString","coordinates":[[20.0,0.0,120.5],[22.0,0.0,122.5],[22.0,2.0,122.5]]}	ok	ST_LineString	f	1	20.0 0.0 120.5,22.0 0.0 122.5,22.0 2.0 122.5
+geojson	XY	{"type":"LineString","coordinates":[]}	ok	ST_LineString	t	0	-
+geojson	XYZ	{"type":"Polygon","coordinates":[[[0.0,0.0,100.5],[4.0,0.0,104.5],[4.0,4.0,104.5],[0.0,4.0,100.5],[0.0,0.0,100.5]]]}	ok	ST_Polygon	f	1	0.0 0.0 100.5,4.0 0.0 104.5,4.0 4.0 104.5,0.0 4.0 100.5,0.0 0.0 100.5
+geojson	XY	{"type":"Polygon","coordinates":[]}	ok	ST_Polygon	t	0	-
+geojson	-	{"type":"MultiPoint","coordinates":[[],[1]]}	Too few ordinates in GeoJSON	-	-	-	-

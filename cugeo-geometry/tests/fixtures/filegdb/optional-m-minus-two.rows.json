@@ -1,0 +1,47 @@
+[
+  {
+    "columns": null,
+    "name": "Measured",
+    "rows": [
+      {
+        "attributes": {},
+        "coordinates": [
+          [
+            1.0,
+            2.0,
+            null,
+            -256.25
+          ]
+        ],
+        "dimensions": [
+          false,
+          true
+        ],
+        "fid": 1,
+        "state": "NONEMPTY",
+        "topology": {
+          "family": "MultiPoint",
+          "parts": [
+            {
+              "coordinates": [
+                [
+                  1.0,
+                  2.0,
+                  -256.25
+                ]
+              ],
+              "family": "Point"
+            }
+          ]
+        },
+        "wkb": "01d40700000100000001d1070000000000000000f03f000000000000004000000000000470c0",
+        "wkt": "MULTIPOINT M ((1 2 -256.25))"
+      }
+    ],
+    "schema": {
+      "arrow": "OBJECTID: int64 not null\nSHAPE: binary\n  -- field metadata --\n  ARROW:extension:name: 'geoarrow.wkb'",
+      "crs": null,
+      "geometry_type": "MultiPoint"
+    }
+  }
+]

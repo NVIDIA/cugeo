@@ -1,0 +1,1 @@
+SELECT t.id, ST_Intersection(t.r, ST_GeomFromText('POLYGON((0 0,4 0,4 4,0 4,0 0))')) FROM (SELECT s.id, ST_MakeValid(ST_GeomFromWKB(s.g)) AS r FROM shapes s) t WHERE ST_GeometryType(t.r) IN ('ST_Polygon', 'ST_MultiPolygon')

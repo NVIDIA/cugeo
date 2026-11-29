@@ -1,0 +1,11 @@
+--- a/python/pylibcudf/pylibcudf/libcudf/interop.pxd
++++ b/python/pylibcudf/pylibcudf/libcudf/interop.pxd
+@@ -169,6 +169,8 @@
+       Py_DECREF(private_data->owner);
+       private_data->parent.release(&private_data->parent);
+       array->release = nullptr;
++      array->private_data = nullptr;
++      delete private_data;
+     }
+ 
+     template <typename ViewType>

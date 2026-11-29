@@ -1,0 +1,24 @@
+{
+ "capture_sha256": "e8f11e6ae99a3d10922e3625b6abd5bd052ebc3f8fe228002456e0a6377562ce",
+ "generator": "tools/srid_catalog_fixture.py",
+ "ordering": "srid ASC",
+ "query": "SELECT srid, auth_name, auth_srid FROM spatial_ref_sys ORDER BY srid",
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\"",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "row_count": 8500,
+ "schema_query": "SELECT json_agg(json_build_object(\n    'name', attname, 'type', format_type(atttypid, atttypmod),\n    'nullable', NOT attnotnull) ORDER BY attnum)\n    FROM pg_attribute WHERE attrelid = 'spatial_ref_sys'::regclass\n    AND attnum > 0 AND attname IN ('srid', 'auth_name', 'auth_srid')",
+ "schema_sha256": "8f7d902a66cfdee4f95374603af255e12f2332e6ce58239b3bed4d83b0f8aa3a",
+ "sha256": {
+  "catalog.json": "2e6d2cb87adb04af42f5ee86618063aa7596815fdb11cf2d76bd2388f8ec7b2e"
+ },
+ "source": "spatial_ref_sys"
+}

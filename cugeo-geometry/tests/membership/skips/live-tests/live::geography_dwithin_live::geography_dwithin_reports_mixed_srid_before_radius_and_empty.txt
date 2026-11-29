@@ -1,0 +1,1 @@
+skips for a missing CUGEO_PROJ_LIBRARY: the gate's cugeo-geometry-cudf build links no cugeo-proj, which resolves the SRID 4269 operand; that ST_DWithin raises the mixed-SRID error (status 31, XX000) before a negative radius or an EMPTY operand, and returns NULL for a NULL one, is then unchecked

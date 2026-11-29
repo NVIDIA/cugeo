@@ -1,0 +1,1 @@
+WITH p AS (SELECT id, k, ST_Centroid(ST_GeomFromWKB(g)) AS pt FROM join_points WHERE id > 8 ORDER BY id DESC, k NULLS LAST LIMIT 6), r AS (SELECT id, k, ST_Buffer(ST_GeomFromWKB(r.g), 0.5) AS buffered FROM centers r WHERE id > 0 ORDER BY id DESC LIMIT 20) SELECT p.id, r.id, p.k, r.k, ST_IsEmpty(p.pt) FROM p JOIN r ON ST_Intersects(p.pt, r.buffered)

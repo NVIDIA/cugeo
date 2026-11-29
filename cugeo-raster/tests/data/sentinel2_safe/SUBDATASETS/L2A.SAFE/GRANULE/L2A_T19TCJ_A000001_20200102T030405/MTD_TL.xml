@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+SPDX-License-Identifier: Apache-2.0
+-->
+
+<n1:Level-2A_Tile_ID xmlns:n1="https://psd-15.sentinel2.eo.esa.int/PSD/S2_PDI_Level-2A_Tile_Metadata.xsd">
+  <n1:General_Info>
+    <L1C_TILE_ID>S2A_OPER_MSI_L1C_TL_TEST_20200102T030405_A000001_T19TCJ_N05.13</L1C_TILE_ID>
+    <TILE_ID>S2A_OPER_MSI_L2A_TL_TEST_20200102T030405_A000001_T19TCJ_N05.13</TILE_ID>
+    <DATASTRIP_ID>S2A_OPER_MSI_L2A_DS_TEST_20200102T030405_S20200102T030405_N05.13</DATASTRIP_ID>
+    <DOWNLINK_PRIORITY>NOMINAL</DOWNLINK_PRIORITY>
+    <SENSING_TIME>2020-01-02T03:04:05.000Z</SENSING_TIME>
+    <Archiving_Info>
+      <ARCHIVING_CENTRE>TEST</ARCHIVING_CENTRE>
+      <ARCHIVING_TIME>2020-01-02T03:04:05.000Z</ARCHIVING_TIME>
+    </Archiving_Info>
+  </n1:General_Info>
+  <n1:Geometric_Info>
+    <Tile_Geocoding>
+      <HORIZONTAL_CS_NAME>WGS 84 / UTM zone 19N</HORIZONTAL_CS_NAME>
+      <HORIZONTAL_CS_CODE>EPSG:32619</HORIZONTAL_CS_CODE>
+      <Size resolution="10">
+        <NROWS>192</NROWS>
+        <NCOLS>384</NCOLS>
+      </Size>
+      <Size resolution="20">
+        <NROWS>96</NROWS>
+        <NCOLS>192</NCOLS>
+      </Size>
+      <Size resolution="60">
+        <NROWS>32</NROWS>
+        <NCOLS>64</NCOLS>
+      </Size>
+      <Geoposition resolution="10">
+        <ULX>300000.0</ULX>
+        <ULY>4700040.0</ULY>
+        <XDIM>10</XDIM>
+        <YDIM>-10</YDIM>
+      </Geoposition>
+      <Geoposition resolution="20">
+        <ULX>300000.0</ULX>
+        <ULY>4700040.0</ULY>
+        <XDIM>20</XDIM>
+        <YDIM>-20</YDIM>
+      </Geoposition>
+      <Geoposition resolution="60">
+        <ULX>300000.0</ULX>
+        <ULY>4700040.0</ULY>
+        <XDIM>60</XDIM>
+        <YDIM>-60</YDIM>
+      </Geoposition>
+    </Tile_Geocoding>
+    <Tile_Angles>
+      <Sun_Angles_Grid>
+        <Zenith>
+          <COL_STEP unit="m">60</COL_STEP>
+          <ROW_STEP unit="m">60</ROW_STEP>
+          <Values_List>
+            <VALUES>0 0</VALUES>
+          </Values_List>
+        </Zenith>
+        <Azimuth>
+          <COL_STEP unit="m">60</COL_STEP>
+          <ROW_STEP unit="m">60</ROW_STEP>
+          <Values_List>
+            <VALUES>0 0</VALUES>
+          </Values_List>
+        </Azimuth>
+      </Sun_Angles_Grid>
+      <Mean_Sun_Angle>
+        <ZENITH_ANGLE unit="deg">0</ZENITH_ANGLE>
+        <AZIMUTH_ANGLE unit="deg">0</AZIMUTH_ANGLE>
+      </Mean_Sun_Angle>
+      <Viewing_Incidence_Angles_Grids bandId="1" detectorId="01">
+        <Zenith>
+          <COL_STEP unit="m">60</COL_STEP>
+          <ROW_STEP unit="m">60</ROW_STEP>
+          <Values_List>
+            <VALUES>0 0</VALUES>
+          </Values_List>
+        </Zenith>
+        <Azimuth>
+          <COL_STEP unit="m">60</COL_STEP>
+          <ROW_STEP unit="m">60</ROW_STEP>
+          <Values_List>
+            <VALUES>0 0</VALUES>
+          </Values_List>
+        </Azimuth>
+      </Viewing_Incidence_Angles_Grids>
+      <Mean_Viewing_Incidence_Angle_List />
+    </Tile_Angles>
+  </n1:Geometric_Info>
+  <n1:Quality_Indicators_Info>
+    <Image_Content_QI>
+      <CLOUDY_PIXEL_PERCENTAGE>0</CLOUDY_PIXEL_PERCENTAGE>
+      <CLOUDY_PIXEL_OVER_LAND_PERCENTAGE>0</CLOUDY_PIXEL_OVER_LAND_PERCENTAGE>
+      <DEGRADED_MSI_DATA_PERCENTAGE>0</DEGRADED_MSI_DATA_PERCENTAGE>
+      <NODATA_PIXEL_PERCENTAGE>0</NODATA_PIXEL_PERCENTAGE>
+      <SATURATED_DEFECTIVE_PIXEL_PERCENTAGE>0</SATURATED_DEFECTIVE_PIXEL_PERCENTAGE>
+      <CAST_SHADOW_PERCENTAGE>0</CAST_SHADOW_PERCENTAGE>
+      <CLOUD_SHADOW_PERCENTAGE>0</CLOUD_SHADOW_PERCENTAGE>
+      <VEGETATION_PERCENTAGE>0</VEGETATION_PERCENTAGE>
+      <NOT_VEGETATED_PERCENTAGE>0</NOT_VEGETATED_PERCENTAGE>
+      <WATER_PERCENTAGE>0</WATER_PERCENTAGE>
+      <UNCLASSIFIED_PERCENTAGE>0</UNCLASSIFIED_PERCENTAGE>
+      <MEDIUM_PROBA_CLOUDS_PERCENTAGE>0</MEDIUM_PROBA_CLOUDS_PERCENTAGE>
+      <HIGH_PROBA_CLOUDS_PERCENTAGE>0</HIGH_PROBA_CLOUDS_PERCENTAGE>
+      <THIN_CIRRUS_PERCENTAGE>0</THIN_CIRRUS_PERCENTAGE>
+      <SNOW_ICE_PERCENTAGE>0</SNOW_ICE_PERCENTAGE>
+      <RADIATIVE_TRANSFER_ACCURACY>0</RADIATIVE_TRANSFER_ACCURACY>
+      <WATER_VAPOUR_RETRIEVAL_ACCURACY>0</WATER_VAPOUR_RETRIEVAL_ACCURACY>
+      <AOT_RETRIEVAL_ACCURACY>0</AOT_RETRIEVAL_ACCURACY>
+      <AOT_RETRIEVAL_METHOD>DEFAULT</AOT_RETRIEVAL_METHOD>
+      <GRANULE_MEAN_AOT>0</GRANULE_MEAN_AOT>
+      <GRANULE_MEAN_WV>0</GRANULE_MEAN_WV>
+      <OZONE_SOURCE>CONFIG</OZONE_SOURCE>
+      <OZONE_VALUE>0</OZONE_VALUE>
+    </Image_Content_QI>
+    <Pixel_Level_QI geometry="FULL_RESOLUTION">
+      <MASK_FILENAME type="MSK_QUALIT" bandId="1">GRANULE/L2A_T19TCJ_A000001_20200102T030405/QI_DATA/MSK_QUALIT_B02.jp2</MASK_FILENAME>
+      <MASK_FILENAME type="MSK_CLDPRB">GRANULE/L2A_T19TCJ_A000001_20200102T030405/QI_DATA/MSK_CLDPRB_20m.jp2</MASK_FILENAME>
+      <MASK_FILENAME type="MSK_SNWPRB">GRANULE/L2A_T19TCJ_A000001_20200102T030405/QI_DATA/MSK_SNWPRB_20m.jp2</MASK_FILENAME>
+      <MASK_FILENAME type="MSK_CLDPRB">GRANULE/L2A_T19TCJ_A000001_20200102T030405/QI_DATA/MSK_CLDPRB_60m.jp2</MASK_FILENAME>
+      <MASK_FILENAME type="MSK_SNWPRB">GRANULE/L2A_T19TCJ_A000001_20200102T030405/QI_DATA/MSK_SNWPRB_60m.jp2</MASK_FILENAME>
+    </Pixel_Level_QI>
+    <PVI_FILENAME>T19TCJ_20200102T030405_PVI</PVI_FILENAME>
+  </n1:Quality_Indicators_Info>
+</n1:Level-2A_Tile_ID>

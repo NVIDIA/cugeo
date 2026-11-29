@@ -1,0 +1,367 @@
+{
+  "argument_layout_version": 3,
+  "artifact_id": "cuda-c-geocentric-fp64-v1",
+  "calculation_precision": "float64",
+  "combined_source_sha256": "14e93d7f7a224330b9a7c415b4336355b65bebc899dea2489c785f60fbd330a2",
+  "compiler": {
+    "executable": {
+      "default": "/usr/local/cuda/bin/nvcc",
+      "environment_override": "CUDACXX"
+    },
+    "name": "nvcc",
+    "options": [
+      "-std=c++17",
+      "-O3",
+      "--prec-div=true",
+      "--prec-sqrt=true",
+      "-Xcompiler",
+      "-fPIC",
+      "-Iinclude",
+      "-c"
+    ]
+  },
+  "composed_dependencies": [
+    {
+      "artifact_id": "cuda-c-cylindrical-fp64-v1",
+      "artifact_manifest": "artifacts/cuda/cylindrical_manifest.json",
+      "purpose": "exact EPSG:3857 inverse stage for the projected-surface profile"
+    },
+    {
+      "artifact_id": "cuda-c-poder-engsager6-v2",
+      "artifact_manifest": "artifacts/cuda/utm_manifest.json",
+      "purpose": "exact EPSG:32631 inverse stage for the UTM 31N projected-surface profile"
+    }
+  ],
+  "dimensions": [
+    2,
+    3
+  ],
+  "directions": [
+    "forward",
+    "inverse"
+  ],
+  "entrypoints": [
+    "cugeo_proj_geocentric_plan_create_v1",
+    "cugeo_proj_geocentric_plan_explain_v1",
+    "cugeo_proj_geocentric_selection_explain_v1",
+    "cugeo_proj_geocentric_transform_host_v1",
+    "cugeo_proj_geocentric_prepare_cuda",
+    "cugeo_proj_geocentric_prepared_explain_v1",
+    "cugeo_proj_geocentric_prepared_release_v1",
+    "cugeo_proj_geocentric_workspace_create_for_count_v1",
+    "cugeo_proj_geocentric_workspace_release_v1",
+    "cugeo_proj_geocentric_enqueue_v1",
+    "cugeo_proj_geocentric_execution_query_v1",
+    "cugeo_proj_geocentric_execution_wait_v1",
+    "cugeo_proj_geocentric_execution_release_v1"
+  ],
+  "epsg_method_codes": [
+    1024,
+    9602,
+    9807
+  ],
+  "lifecycle": {
+    "execution": "enqueue/query/wait/release",
+    "plan": "caller-owned value descriptor; no release required",
+    "prepared": "prepare/release",
+    "workspace": "create-for-count/release"
+  },
+  "schema_version": 1,
+  "selection_explain_contract": {
+    "crs_dimension_policy": "EPSG:4979 is three-dimensional; EPSG:4326, EPSG:3857, and EPSG:32631 profiles inject explicit ellipsoidal height zero",
+    "retained_fields": [
+      "selected_operation",
+      "operation_definition",
+      "raw_stages[].operation_authority",
+      "raw_stages[].operation_code",
+      "raw_stages[].method_authority",
+      "raw_stages[].method_code",
+      "proj_version",
+      "proj_database_version"
+    ]
+  },
+  "source_epsg_codes": [
+    3857,
+    4326,
+    4979,
+    32631
+  ],
+  "sources": [
+    {
+      "path": "kernels/cuda/operations/geocentric.cu",
+      "sha256": "1748122f63e1e1cc928cfbebbaeba2cc3ee3869244ac293573bc2975b23eefe3"
+    },
+    {
+      "path": "kernels/cuda/operations/geocentric/rows.cuh",
+      "sha256": "f0bedfaf0b7489f15d5c7b1612b6bc5e5bea48116568d71bd758ee6cab433820"
+    },
+    {
+      "path": "kernels/cuda/operations/geocentric/validation.cuh",
+      "sha256": "e15717d3ff6221ae5bfe976306309d3b1a854b0af7b9950abc0def826178015d"
+    },
+    {
+      "path": "config/cuda-build-contract.json",
+      "sha256": "8278e7e6725cdd42e134b7ccc5c5892538e27bd849a6d3106ed73f4e92f28beb"
+    },
+    {
+      "path": "kernels/cuda/common/abi_validation.cuh",
+      "sha256": "27e3ed4ff2e8487d67c91b554e722409b9b842ffb473b227cbbf30855fdca0b0"
+    },
+    {
+      "path": "kernels/cuda/common/execution_release.hpp",
+      "sha256": "f8136967f4bc3c16489dd7537682abfffc03d2bcf3da44cb3f26760bc9ad3c8c"
+    },
+    {
+      "path": "kernels/cuda/common/native_status.cuh",
+      "sha256": "de024d5058fef0857ee4b8de819d3b83fb3ff58d33541ef5fe07525edf30cd77"
+    },
+    {
+      "path": "kernels/cuda/resources/device_memory.cuh",
+      "sha256": "4e6df6f41eb8e0b8ba627c8df02afc828c2cb60d294e50cd01cc820ff20269cf"
+    },
+    {
+      "path": "kernels/cuda/common/runtime.cuh",
+      "sha256": "5ecad6ac80ba54a502844d94d094ac9e9475b92794b99daac6190a3cbb7663a6"
+    },
+    {
+      "path": "kernels/cuda/common/launch_safety.cuh",
+      "sha256": "43a860626b2d515f00c1b01ff24628f054c7f537eab2cf126b34fa9dcdf663fa"
+    },
+    {
+      "path": "kernels/cuda/generated/cuda_argument_layouts.cuh",
+      "sha256": "09a38ea6a7b48e037f3dcc8e170d637837c2afdba2036831550e60c768213af4"
+    },
+    {
+      "path": "registry/cuda_argument_layouts.json",
+      "sha256": "6f476ba4ebd1ad095efd54493e3e0423f69ff09637bf7aaa249dad7880fe1551"
+    },
+    {
+      "path": "include/cugeo/proj/proj.h",
+      "sha256": "4752e4811ad07731469924539e1bfdc7e2fcd78091053818d8a4f805729e0a23"
+    },
+    {
+      "path": "include/cugeo/proj/geocentric.h",
+      "sha256": "dbb5afd04eb6f62efcaca4782e21ad760e77787eb60348d7cbff8131b2085a03"
+    },
+    {
+      "path": "src/ffi/mod.rs",
+      "sha256": "e3d8e9cdd458dbddcd0efb04f6936c57ba4fc60fdb62dcbb2a1c7a0cbd710e88"
+    },
+    {
+      "path": "src/ffi/common.rs",
+      "sha256": "3830a0f89ce479b295db0f2d59c0a302332342669fe07b9f9be61c1927fa6278"
+    },
+    {
+      "path": "src/ffi/descriptors.rs",
+      "sha256": "17109c94e24352957f6f8eabd15f992cd2248a669dbda154beb7248d1785953e"
+    },
+    {
+      "path": "src/ffi/geocentric.rs",
+      "sha256": "d83f474a2c77e65b366981f5198448111f8ccff28c64b3d5083d329ea2b38c65"
+    },
+    {
+      "path": "src/geocentric.rs",
+      "sha256": "5ab1fec0bd2a5f0cb5b18e513e5829e97eacf2600e62478bdb81a67bb032ed94"
+    },
+    {
+      "path": "src/cuda_arguments/mod.rs",
+      "sha256": "33bb696255732ff667b25236d1008a433b23138f850feb1e72752b08bfb76578"
+    },
+    {
+      "path": "src/cuda_arguments/cylindrical.rs",
+      "sha256": "bd28f6f9749f46a3c2d779801799260754afd1f627fd9bb07602cbb0a9a5b604"
+    },
+    {
+      "path": "src/cuda_arguments/utm.rs",
+      "sha256": "23fc3d11da4117656278cdf84a7fac8405e4e26b8d2f7cf26558a2f6ae256c81"
+    },
+    {
+      "path": "src/generated/cuda_argument_layouts.rs",
+      "sha256": "6988ea510eb4cb1198730440e8ab69513ea1aba270eb9ecba8640963e0f883b2"
+    },
+    {
+      "path": "src/lowering/azimuthal/tests.rs",
+      "sha256": "8c11040636aac86508fdc7203c21358a3685b361e188578dd6feb268b5bd8b4e"
+    },
+    {
+      "path": "src/lowering/azimuthal.rs",
+      "sha256": "e49f46416a72473fed3ec9849fe1d12b2ef141bc2c73fb5751daee4e3860a9e7"
+    },
+    {
+      "path": "src/lowering/common.rs",
+      "sha256": "1c90caad44d2e6b7da09733d4b3df1705d1b9f3d3ecdc5a38dde950b1befc2ba"
+    },
+    {
+      "path": "src/lowering/conformal/tests.rs",
+      "sha256": "201eb9f3b44f2224ef0b36c98134deca91a12364ac2ead12d77d129a66664e93"
+    },
+    {
+      "path": "src/lowering/conformal.rs",
+      "sha256": "94902cdc980b7e38f6eb770f2f31f13fd7e411d1e0b532273149d903b9ed039b"
+    },
+    {
+      "path": "src/lowering/cylindrical/tests.rs",
+      "sha256": "b3c10e92394a3881f5fc4d2d53e0fa0ea1bafa67966b155b2d969b1296601451"
+    },
+    {
+      "path": "src/lowering/cylindrical.rs",
+      "sha256": "b074b24269f150fa4a38fdec70b38dfbd1aa088dbc56081d354c076f558cdb9b"
+    },
+    {
+      "path": "src/lowering/domain/azimuthal.rs",
+      "sha256": "b0b9e5cfe9ca694481d4121eaf0439f4a974ea4bae54e726a796b31c843c2f11"
+    },
+    {
+      "path": "src/lowering/domain/tests.rs",
+      "sha256": "a97861e867252a1a522811cf7bb264e6903406bce511af4f6cd46781dc970663"
+    },
+    {
+      "path": "src/lowering/domain.rs",
+      "sha256": "3f7beb50cccdfa37e7fde5dbf37e954b610b73aa26b7ec8b98fb133db38ef2fa"
+    },
+    {
+      "path": "src/lowering/equal_area/tests.rs",
+      "sha256": "18a8e9e34b1397344efc033f84297cc1003d17057f43f5ad7a36dd0bf1f1a390"
+    },
+    {
+      "path": "src/lowering/equal_area.rs",
+      "sha256": "51562021b2b5f30e092a3d76ad93278baf1f11aff84dc7a1aada65da48889eff"
+    },
+    {
+      "path": "src/lowering/geocentric.rs",
+      "sha256": "9d6389b92f3a7e92f3eac109da90a5195d879f9eea310e676073863b81d9c2b1"
+    },
+    {
+      "path": "src/lowering/mod.rs",
+      "sha256": "3e2ddee1aeda999f0378501589006c55883a6e5e3fc62222dc80985473bf4121"
+    },
+    {
+      "path": "src/lowering/repair/tests.rs",
+      "sha256": "4c4ad4ed03af217f9be1c93ea5a29d90504cb82b37af49fb6d96a5f988e0c261"
+    },
+    {
+      "path": "src/lowering/repair.rs",
+      "sha256": "99100b3f80f8a36a20d3573d816e8a42f32773ebce8b19b09a0147fb40ae7786"
+    },
+    {
+      "path": "src/lowering/sinu_robin/tests.rs",
+      "sha256": "56d0dac5340b415e5f81eae9d34bc935a9bfbff398b04913d9d0ec924e9d6491"
+    },
+    {
+      "path": "src/lowering/sinu_robin.rs",
+      "sha256": "baf78a1ad6731b94c157e08015a60e58bb65276f4c409a6c1600376c9da60101"
+    },
+    {
+      "path": "src/lowering/specialized/tests.rs",
+      "sha256": "18cb7147d5249fc4f6d0b208e07db77669131c44943cabecad9a6a3acdc8efe0"
+    },
+    {
+      "path": "src/lowering/specialized.rs",
+      "sha256": "39b98308711ad67f1d161097afb03c50b307380afe5ef601757952a98575d2fc"
+    },
+    {
+      "path": "src/lowering/stage_parameters.rs",
+      "sha256": "880980bc2a2b3fbebb25cfbea9e5a3fe18719fb2930b5d05c8cef4fae68c7370"
+    },
+    {
+      "path": "src/lowering/tmerc/tests.rs",
+      "sha256": "fade89de4a52ffcca0b39dd69acdd0bf29120925125520d678b3cd2f495d2824"
+    },
+    {
+      "path": "src/lowering/tmerc.rs",
+      "sha256": "cb5a3759243ad58727224d545b1b5f9143bab7d50fdff2bb3040b66dd3dd9363"
+    },
+    {
+      "path": "src/lowering/world/tests.rs",
+      "sha256": "aef280d04f3e41d2be26094c0d46e9024ceaff0e679880668b374dc0be55c7fc"
+    },
+    {
+      "path": "src/lowering/world.rs",
+      "sha256": "002ddc6f98db3179087360caafd88ae101b3e7e21678cec3a2d2929f1e172276"
+    },
+    {
+      "path": "src/math.rs",
+      "sha256": "3339207c2cfd59f64b864381e32c6a30ce6889cb6b206b87d14d405688f43e12"
+    },
+    {
+      "path": "src/operation.rs",
+      "sha256": "a472d1d88764be0422bab929c15b0e69c9218196c5b333597f2d0f53592b22b8"
+    },
+    {
+      "path": "src/proj.rs",
+      "sha256": "7de1bb70c3a66889149bfb45c156d2a8b2cb7730dd727480189461097272b1d6"
+    },
+    {
+      "path": "src/registry/contract_tests.rs",
+      "sha256": "0612ffd2186f4ab223f407b342bf094a46d6d90dfacb03139b33c8c53f5e1909"
+    },
+    {
+      "path": "src/registry/field_schema.rs",
+      "sha256": "166e7d503da771513e527dcce1377a978701f3c86928af9b23d8d33ace535899"
+    },
+    {
+      "path": "src/registry/load.rs",
+      "sha256": "b60e78bc66e416b0fe7809c1bd8283f9df6783b5c423195d7e1f64ad4c79d587"
+    },
+    {
+      "path": "src/registry/mod.rs",
+      "sha256": "23730ba95eab3a8196af1b073ffb82c326c84651f1eb3d615026fc2cafd01334"
+    },
+    {
+      "path": "src/registry/model.rs",
+      "sha256": "b8bd2403ec9a448dc8f9be678c1eeada41c48c7438ef7b2ad2f5f6d229d7a3cf"
+    },
+    {
+      "path": "src/registry/query.rs",
+      "sha256": "6b6da99e59b716453de3a965f72449fbe51674258c6bcb5e2efdeaa784dd916d"
+    },
+    {
+      "path": "src/registry/validation/frame.rs",
+      "sha256": "ff524ffc6ec8796527ada97530f3c0f8ca90705f4d5b3533fdbfc09e45948c37"
+    },
+    {
+      "path": "src/registry/validation/geocentric.rs",
+      "sha256": "2c10e2821cb290d867417d5dddaf4b02f6fb0a4aab3bc930751687531c267ddc"
+    },
+    {
+      "path": "src/registry/validation/helmert.rs",
+      "sha256": "b5676b323e5b756d6f63cb349f242f59c34020fd2aa02443f8cfec17cf02b265"
+    },
+    {
+      "path": "src/registry/validation/mod.rs",
+      "sha256": "feff8d0087483c7b77741968ce04cf362d876ca6143b212e7153b686fe8f3ade"
+    },
+    {
+      "path": "src/registry/validation/projection.rs",
+      "sha256": "5d24dcf5b3daa6d667433b2e3864b8db3cbc933533e96682b38535c8140bbac4"
+    },
+    {
+      "path": "registry/operations.json",
+      "sha256": "d44f7646bbda2bae8061c25646801dcd827b4084cba1a58def3b8675c41c0981"
+    }
+  ],
+  "storage_dtype": "float64",
+  "target_architectures": {
+    "default_ptx": [
+      "compute_75"
+    ],
+    "default_sass": [
+      "sm_75",
+      "sm_89",
+      "sm_90",
+      "sm_100"
+    ],
+    "environment_override": "CUGEO_PROJ_CUDA_ARCHS",
+    "minimum_toolkit_versions": {
+      "sm_100": "12.8",
+      "sm_75": "10.0",
+      "sm_89": "11.8",
+      "sm_90": "11.8"
+    },
+    "ptx_policy": "first configured architecture",
+    "unsupported_default_policy": "omit targets unsupported by the detected CUDA toolkit"
+  },
+  "target_epsg_codes": [
+    4978
+  ]
+}

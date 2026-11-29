@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "kind": "spatialbench-q7-local-files",
+  "sql": "-- Q7: Detect potential route detours by comparing reported vs. geometric distances\nWITH trip_lengths AS (\n   SELECT\n       t.t_tripkey,\n       t.t_distance AS reported_distance_m,\n       ST_Length(\n               ST_MakeLine(\n                       ST_GeomFromWKB(t.t_pickuploc),\n                       ST_GeomFromWKB(t.t_dropoffloc)\n               )\n       ) / 0.000009 AS line_distance_m -- 1 meter = 0.000009 degree\n   FROM trip t\n)\nSELECT\n   t.t_tripkey,\n   t.reported_distance_m,\n   t.line_distance_m,\n   t.reported_distance_m / NULLIF(t.line_distance_m, 0) AS detour_ratio\nFROM trip_lengths t\nORDER BY detour_ratio DESC NULLS LAST, reported_distance_m DESC, t_tripkey ASC\nLIMIT 100 -- Return only the top 100 highest-detour trips (bounded result set)\n",
+  "tables": {
+    "trip": {
+      "path": "trip.parquet",
+      "format": "parquet",
+      "geometry_encoding": {
+        "t_pickuploc": "WKB",
+        "t_dropoffloc": "WKB"
+      },
+      "projected_columns": [
+        "t_tripkey",
+        "t_distance",
+        "t_pickuploc",
+        "t_dropoffloc"
+      ]
+    },
+    "journey": {
+      "path": "journey-renamed.parquet",
+      "format": "parquet",
+      "geometry_encoding": {
+        "origin_blob": "WKB",
+        "destination_blob": "WKB"
+      },
+      "projected_columns": [
+        "ride_identifier",
+        "observed_m",
+        "origin_blob",
+        "destination_blob"
+      ]
+    }
+  },
+  "inputs": {
+    "trip": {
+      "role": "global/page TopK, cross-row-group merge, reported/key tie-breaks, and cutoff",
+      "row_count": 128,
+      "parquet_row_group_size": 17,
+      "parquet_row_group_count": 8,
+      "physical_schema": [
+        {
+          "name": "t_tripkey",
+          "type": "int64",
+          "nullable": false
+        },
+        {
+          "name": "t_pickuploc",
+          "type": "binary",
+          "nullable": false
+        },
+        {
+          "name": "t_dropoffloc",
+          "type": "binary",
+          "nullable": false
+        },
+        {
+          "name": "t_distance",
+          "type": "decimal128(15, 5)",
+          "nullable": false
+        },
+        {
+          "name": "unprojected_note",
+          "type": "string",
+          "nullable": false
+        }
+      ]
+    },
+    "journey": {
+      "role": "fully renamed/reordered under-limit nullable semantics",
+      "row_count": 17,
+      "parquet_row_group_size": 5,
+      "parquet_row_group_count": 4,
+      "cases": [
+        "zero-line retention",
+        "NULL pickup",
+        "NULL dropoff",
+        "NULL reported",
+        "NULL key",
+        "ratio NULLS LAST",
+        "reported DESC default NULLS FIRST",
+        "key ASC default NULLS LAST",
+        "Point EMPTY",
+        "signed zero",
+        "2D length ignores Z",
+        "diagonal",
+        "reversed endpoints",
+        "zero reported",
+        "duplicate occurrences"
+      ]
+    }
+  },
+  "parquet_layout": {
+    "data_page_size_bytes": 256,
+    "write_batch_size": 8
+  },
+  "reference_semantics": {
+    "length": "PostGIS geometry ST_Length is 2D; Point Z ordinates do not contribute",
+    "empty": "ST_MakeLine(Point EMPTY, Point) and the both-empty form yield a valid zero-length line",
+    "zero": "NULLIF compares both signed zero encodings equal to numeric zero, so division yields NULL",
+    "srid": "absent SRIDs are compatible; mixed present SRIDs are an error and are intentionally outside these successful fixtures",
+    "duplicates": "duplicate input occurrences are retained"
+  },
+  "expected": {
+    "canonical": {
+      "path": "q7-expected.json",
+      "row_count": 100
+    },
+    "renamed_under_limit": {
+      "path": "renamed-q7-expected.json",
+      "row_count": 17
+    },
+    "comparison": "exact validity, int64 values, Numeric text, and IEEE-754 binary64 bits"
+  }
+}

@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+# Local pre-implementation planning and bringup material. Keep it out of repository history.
+/.planning/
+
+# Locally persisted benchmark/evidence bundles. These may contain large fixtures,
+# profiler traces, databases, and build products; preserve or publish them separately.
+/artifacts/
+
+# Machine-local architecture qualification and A/B comparison packets.
+/.local-evidence/
+/.baselines/
+
+# Release evidence is intentionally absent until a release program is approved.
+/release-evidence/
+
+# Reproducible, large benchmark fixtures generated from the vendored seed.
+/benchmarks/data/generated/
+
+# Immutable correctness seed fetched by scripts/fetch_test_fixture.sh.
+# Provenance and the pinned digest remain
+# tracked in tests/data/README.md.
+/tests/data/sentinel2_bgr_10m_1001x1001.tif
+
+# Native and Python build products.
+/target/
+**/target/
+/build/
+/dist/
+/*.egg-info/
+/.venv/
+**/__pycache__/
+*.py[cod]
+*.so
+
+# Native test dumps named core.<executable>.<pid> in the crate root.
+/core.*.[0-9]*
+
+# CUDA file-I/O driver log emitted by local qualification runs.
+/cufile.log

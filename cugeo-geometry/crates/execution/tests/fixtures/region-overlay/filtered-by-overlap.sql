@@ -1,0 +1,1 @@
+SELECT a.id, b.id FROM ra a JOIN rb b ON a.k = b.k WHERE ST_Area(ST_Intersection(ST_GeomFromWKB(a.g), ST_GeomFromWKB(b.g))) > 1 AND NOT ST_IsEmpty(ST_Difference(ST_GeomFromWKB(a.g), ST_GeomFromWKB(b.g)))

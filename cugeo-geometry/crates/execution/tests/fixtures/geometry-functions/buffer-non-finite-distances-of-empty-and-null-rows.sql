@@ -1,0 +1,1 @@
+SELECT id, ST_IsEmpty(ST_Buffer(ST_GeomFromWKB(geom), 'NaN'::float8)) AS e, ST_GeometryType(ST_Buffer(ST_GeomFromWKB(geom), 'Infinity'::float8)) AS t, ST_NPoints(ST_Buffer(ST_GeomFromWKB(geom), '-Infinity'::float8)) AS n FROM shapes WHERE ST_NPoints(ST_GeomFromWKB(geom)) = 0 OR id = 15 ORDER BY id

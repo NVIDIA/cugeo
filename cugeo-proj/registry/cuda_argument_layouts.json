@@ -1,0 +1,336 @@
+{
+  "schema_version": 1,
+  "argument_layout_version": 3,
+  "wire": {
+    "parameter_count": 48,
+    "size_bytes": 400,
+    "alignment_bytes": 8,
+    "offsets": {
+      "argument_layout_version": 0,
+      "method": 4,
+      "direction": 8,
+      "variant": 12,
+      "parameters": 16
+    }
+  },
+  "methods": [
+    {"name": "utm", "id": 1, "family": "utm", "layout": "utm-fixed"},
+    {"name": "web-mercator", "id": 2, "family": "cylindrical", "layout": "cylindrical"},
+    {"name": "mercator", "id": 3, "family": "cylindrical", "layout": "cylindrical"},
+    {"name": "equidistant-cylindrical", "id": 4, "family": "cylindrical", "layout": "cylindrical"},
+    {"name": "lambert-conformal-conic", "id": 5, "family": "conformal", "layout": "conformal-lcc"},
+    {"name": "albers-equal-area", "id": 6, "family": "equal-area", "layout": "equal-area-aea"},
+    {"name": "cylindrical-equal-area", "id": 7, "family": "equal-area", "layout": "equal-area-cea"},
+    {"name": "lambert-azimuthal-equal-area", "id": 8, "family": "equal-area", "layout": "equal-area-laea"},
+    {"name": "polar-stereographic", "id": 9, "family": "conformal", "layout": "conformal-polar"},
+    {"name": "orthographic", "id": 10, "family": "azimuthal", "layout": "azimuthal"},
+    {"name": "gnomonic", "id": 11, "family": "azimuthal", "layout": "azimuthal"},
+    {"name": "azimuthal-equidistant", "id": 12, "family": "azimuthal", "layout": "azimuthal"},
+    {"name": "sinusoidal", "id": 13, "family": "sinu-robin", "layout": "sinusoidal"},
+    {"name": "equal-earth", "id": 14, "family": "world", "layout": "world"},
+    {"name": "mollweide", "id": 15, "family": "world", "layout": "world"},
+    {"name": "eckert-iv", "id": 16, "family": "world", "layout": "world"},
+    {"name": "eckert-vi", "id": 17, "family": "world", "layout": "world"},
+    {"name": "robinson", "id": 18, "family": "sinu-robin", "layout": "robinson"},
+    {"name": "natural-earth", "id": 19, "family": "world", "layout": "world"},
+    {"name": "oblique-mercator", "id": 20, "family": "specialized", "layout": "oblique-mercator"},
+    {"name": "krovak", "id": 21, "family": "specialized", "layout": "krovak"},
+    {"name": "geostationary", "id": 22, "family": "specialized", "layout": "geostationary"},
+    {"name": "oblique-stereographic", "id": 23, "family": "repair", "layout": "oblique-stereographic"},
+    {"name": "winkel-tripel", "id": 24, "family": "repair", "layout": "winkel-tripel"}
+  ],
+  "variants": {
+    "utm": {"fixed-zone": 0, "general-tmerc": 1},
+    "cylindrical-profile": {"generic": 0, "mercator-variant-b": 1},
+    "lambert-conformal-conic-setup": {"one-standard-parallel": 1, "two-standard-parallel": 2},
+    "polar-stereographic-setup": {"variant-a": 1, "variant-b": 2, "variant-c": 3},
+    "albers-equal-area-profile": {"generic": 0, "niwa": 1, "custom-ellipsoidal-north": 2},
+    "cylindrical-equal-area-profile": {"generic": 0, "epsg-6933": 1},
+    "lambert-azimuthal-equal-area": {"oblique": 0, "equatorial": 1, "north-polar": 2, "south-polar": 3, "custom-wgs84-oblique": 4},
+    "azimuthal-equidistant-profile": {"generic": 0, "equatorial-authalic-sphere": 1, "oblique-authalic-sphere": 2, "north-polar-authalic-sphere": 3, "south-polar-authalic-sphere": 4},
+    "mollweide-profile": {"generic": 0, "registered-authalic-sphere": 1},
+    "oblique-mercator": {"variant-a": 0, "variant-b": 1},
+    "krovak-orientation": {"regular": 0, "north-oriented": 1},
+    "geostationary-sweep": {"x": 0, "y": 1},
+    "oblique-stereographic": {"wgs84": 0, "amersfoort": 1},
+    "winkel-tripel": {"spherical-analytic-jacobian": 0},
+    "utm_arithmetic": {"double_angle": 1, "auxiliary_latitude": 2, "auxiliary_latitude_south_pole_strict": 3, "double_angle_fused": 4, "auxiliary_latitude_fused": 5, "auxiliary_latitude_south_pole_strict_fused": 6, "double_angle_fused_loop": 7, "auxiliary_latitude_fused_loop": 8, "auxiliary_latitude_south_pole_strict_fused_loop": 9},
+    "utm_ellipsoid": {"wgs84": 0, "grs80": 1}
+  },
+  "layouts": {
+    "utm-fixed": {
+      "maximum_used_slot": 15,
+      "slots": {
+        "zone": 0,
+        "south": 1,
+        "ellipsoid": 2,
+        "arithmetic_profile": 15
+      }
+    },
+    "cylindrical": {
+      "maximum_used_slot": 16,
+      "slots": {
+        "semi_major_metres": 0,
+        "eccentricity": 1,
+        "scale_factor": 2,
+        "central_meridian_radians": 3,
+        "false_easting_metres": 4,
+        "false_northing_metres": 5,
+        "cosine_standard_parallel": 6,
+        "forward_longitude_min_degrees": 7,
+        "forward_longitude_max_degrees": 8,
+        "forward_latitude_min_degrees": 9,
+        "forward_latitude_max_degrees": 10,
+        "inverse_easting_min_metres": 11,
+        "inverse_easting_max_metres": 12,
+        "inverse_northing_min_metres": 13,
+        "inverse_northing_max_metres": 14,
+        "inverse_semi_major": 15,
+        "inverse_scale_factor": 16
+      }
+    },
+    "tmerc-general": {
+      "maximum_used_slot": 47,
+      "slots": {
+        "semi_major_metres": 0,
+        "flattening": 1,
+        "scale_factor": 2,
+        "central_meridian_radians": 3,
+        "latitude_origin_radians": 4,
+        "false_easting_metres": 5,
+        "false_northing_metres": 6,
+        "x_unit_to_metre": 7,
+        "y_unit_to_metre": 8,
+        "forward_longitude_min_degrees": 9,
+        "forward_longitude_max_degrees": 10,
+        "forward_latitude_min_degrees": 11,
+        "forward_latitude_max_degrees": 12,
+        "inverse_x_min": 13,
+        "inverse_x_max": 14,
+        "inverse_y_min": 15,
+        "inverse_y_max": 16,
+        "normalized_meridian_quadrant": 17,
+        "normalized_origin_northing": 18,
+        "gaussian_to_geodetic_0": 19,
+        "gaussian_to_geodetic_1": 20,
+        "gaussian_to_geodetic_2": 21,
+        "gaussian_to_geodetic_3": 22,
+        "gaussian_to_geodetic_4": 23,
+        "gaussian_to_geodetic_5": 24,
+        "geodetic_to_gaussian_0": 25,
+        "geodetic_to_gaussian_1": 26,
+        "geodetic_to_gaussian_2": 27,
+        "geodetic_to_gaussian_3": 28,
+        "geodetic_to_gaussian_4": 29,
+        "geodetic_to_gaussian_5": 30,
+        "ellipsoidal_to_spherical_0": 31,
+        "ellipsoidal_to_spherical_1": 32,
+        "ellipsoidal_to_spherical_2": 33,
+        "ellipsoidal_to_spherical_3": 34,
+        "ellipsoidal_to_spherical_4": 35,
+        "ellipsoidal_to_spherical_5": 36,
+        "spherical_to_ellipsoidal_0": 37,
+        "spherical_to_ellipsoidal_1": 38,
+        "spherical_to_ellipsoidal_2": 39,
+        "spherical_to_ellipsoidal_3": 40,
+        "spherical_to_ellipsoidal_4": 41,
+        "spherical_to_ellipsoidal_5": 42,
+        "forward_delta_longitude_min_degrees": 43,
+        "forward_delta_longitude_max_degrees": 44,
+        "normalized_easting_limit": 45,
+        "central_meridian_degrees": 46,
+        "origin_meridian": 47
+      }
+    },
+    "conformal-lcc": {
+      "maximum_used_slot": 29,
+      "slots": {
+        "semi_major_metres": 0, "eccentricity": 1, "eccentricity_squared": 2,
+        "central_meridian_radians": 3, "false_easting_metres": 4, "false_northing_metres": 5,
+        "x_unit_to_metre": 6, "y_unit_to_metre": 7,
+        "cone_constant": 8, "cone_scale_constant": 9, "normalized_origin_radius": 10,
+        "scale_factor": 11, "setup_profile": 12,
+        "forward_longitude_min_degrees": 16, "forward_longitude_max_degrees": 17,
+        "forward_latitude_min_degrees": 18, "forward_latitude_max_degrees": 19,
+        "inverse_x_min": 20, "inverse_x_max": 21, "inverse_y_min": 22, "inverse_y_max": 23,
+        "gaussian_to_geodetic_0": 24, "gaussian_to_geodetic_1": 25, "gaussian_to_geodetic_2": 26,
+        "gaussian_to_geodetic_3": 27, "gaussian_to_geodetic_4": 28, "gaussian_to_geodetic_5": 29
+      }
+    },
+    "conformal-polar": {
+      "maximum_used_slot": 23,
+      "slots": {
+        "semi_major_metres": 0, "eccentricity": 1, "eccentricity_squared": 2,
+        "central_meridian_radians": 3, "false_easting_metres": 4, "false_northing_metres": 5,
+        "x_unit_to_metre": 6, "y_unit_to_metre": 7,
+        "normalized_polar_scale": 8, "hemisphere_sign": 9, "setup_profile": 10,
+        "forward_longitude_min_degrees": 16, "forward_longitude_max_degrees": 17,
+        "forward_latitude_min_degrees": 18, "forward_latitude_max_degrees": 19,
+        "inverse_x_min": 20, "inverse_x_max": 21, "inverse_y_min": 22, "inverse_y_max": 23
+      }
+    },
+    "equal-area-aea": {
+      "maximum_used_slot": 19,
+      "slots": {
+        "semi_major_metres": 0, "eccentricity": 1, "eccentricity_squared": 2,
+        "central_meridian_radians": 3, "false_easting_metres": 4, "false_northing_metres": 5,
+        "forward_longitude_min_degrees": 6, "forward_longitude_max_degrees": 7,
+        "forward_latitude_min_degrees": 8, "forward_latitude_max_degrees": 9,
+        "inverse_x_min_metres": 10, "inverse_x_max_metres": 11,
+        "inverse_y_min_metres": 12, "inverse_y_max_metres": 13,
+        "cone_constant": 14, "authalic_cone_constant": 15, "normalized_origin_radius": 16,
+        "authalic_q_at_pole": 17, "excluded_longitude_upper_degrees": 18,
+        "excluded_longitude_lower_degrees": 19
+      }
+    },
+    "equal-area-cea": {
+      "maximum_used_slot": 15,
+      "slots": {
+        "semi_major_metres": 0, "eccentricity": 1, "eccentricity_squared": 2,
+        "central_meridian_radians": 3, "false_easting_metres": 4, "false_northing_metres": 5,
+        "forward_longitude_min_degrees": 6, "forward_longitude_max_degrees": 7,
+        "forward_latitude_min_degrees": 8, "forward_latitude_max_degrees": 9,
+        "inverse_x_min_metres": 10, "inverse_x_max_metres": 11,
+        "inverse_y_min_metres": 12, "inverse_y_max_metres": 13,
+        "authalic_q_at_pole": 14, "standard_parallel_scale": 15
+      }
+    },
+    "equal-area-laea": {
+      "maximum_used_slot": 20,
+      "slots": {
+        "semi_major_metres": 0, "eccentricity": 1, "eccentricity_squared": 2,
+        "central_meridian_radians": 3, "false_easting_metres": 4, "false_northing_metres": 5,
+        "forward_longitude_min_degrees": 6, "forward_longitude_max_degrees": 7,
+        "forward_latitude_min_degrees": 8, "forward_latitude_max_degrees": 9,
+        "inverse_x_min_metres": 10, "inverse_x_max_metres": 11,
+        "inverse_y_min_metres": 12, "inverse_y_max_metres": 13,
+        "normalized_authalic_radius": 14, "axis_adjustment": 15, "authalic_q_at_pole": 16,
+        "sine_authalic_origin_latitude": 17, "cosine_authalic_origin_latitude": 18,
+        "geodetic_origin_latitude_radians": 19, "authalic_origin_latitude_radians": 20
+      }
+    },
+    "azimuthal": {
+      "maximum_used_slot": 18,
+      "slots": {
+        "radius_metres": 0, "sine_origin_latitude": 1, "cosine_origin_latitude": 2,
+        "central_meridian_radians": 3, "false_easting_metres": 4, "false_northing_metres": 5,
+        "forward_longitude_min_degrees": 6, "forward_longitude_max_degrees": 7,
+        "forward_latitude_min_degrees": 8, "forward_latitude_max_degrees": 9,
+        "inverse_x_min_metres": 10, "inverse_x_max_metres": 11,
+        "inverse_y_min_metres": 12, "inverse_y_max_metres": 13,
+        "eccentricity_squared": 14, "inverse_radius": 15, "forward_minimum_cosine_c": 16,
+        "inverse_minimum_cosine_latitude_squared": 17, "inverse_maximum_normalized_radius": 18
+      }
+    },
+    "sinusoidal": {
+      "maximum_used_slot": 21,
+      "slots": {
+        "semi_major_metres": 0, "eccentricity_squared": 1,
+        "meridional_coefficient_0": 2, "meridional_coefficient_1": 3,
+        "meridional_coefficient_2": 4, "meridional_coefficient_3": 5,
+        "meridional_coefficient_4": 6, "meridional_coefficient_5": 7,
+        "meridional_coefficient_6": 8, "meridional_coefficient_7": 9,
+        "normalized_meridional_pole": 10, "central_meridian_radians": 11,
+        "false_easting_metres": 12, "false_northing_metres": 13,
+        "forward_longitude_min_degrees": 14, "forward_longitude_max_degrees": 15,
+        "forward_latitude_min_degrees": 16, "forward_latitude_max_degrees": 17,
+        "inverse_x_min_metres": 18, "inverse_x_max_metres": 19,
+        "inverse_y_min_metres": 20, "inverse_y_max_metres": 21
+      }
+    },
+    "robinson": {
+      "maximum_used_slot": 11,
+      "slots": {
+        "radius_metres": 0, "central_meridian_radians": 1,
+        "false_easting_metres": 2, "false_northing_metres": 3,
+        "forward_longitude_min_degrees": 4, "forward_longitude_max_degrees": 5,
+        "forward_latitude_min_degrees": 6, "forward_latitude_max_degrees": 7,
+        "inverse_x_min_metres": 8, "inverse_x_max_metres": 9,
+        "inverse_y_min_metres": 10, "inverse_y_max_metres": 11
+      }
+    },
+    "world": {
+      "maximum_used_slot": 15,
+      "slots": {
+        "semi_major_or_radius_metres": 0, "eccentricity": 1, "eccentricity_squared": 2,
+        "authalic_q_at_pole": 3, "authalic_radius_ratio": 4,
+        "central_meridian_radians": 5, "false_easting_metres": 6, "false_northing_metres": 7,
+        "forward_longitude_min_degrees": 8, "forward_longitude_max_degrees": 9,
+        "forward_latitude_min_degrees": 10, "forward_latitude_max_degrees": 11,
+        "inverse_x_min_metres": 12, "inverse_x_max_metres": 13,
+        "inverse_y_min_metres": 14, "inverse_y_max_metres": 15
+      }
+    },
+    "oblique-mercator": {
+      "maximum_used_slot": 23,
+      "slots": {
+        "semi_major_metres": 0, "eccentricity": 1, "b": 2, "normalized_a": 3, "h": 4,
+        "sine_gamma_zero": 5, "cosine_gamma_zero": 6, "sine_gamma_c": 7, "cosine_gamma_c": 8,
+        "u_offset": 9, "adjusted_central_meridian_radians": 10,
+        "false_easting_metres": 11, "false_northing_metres": 12, "method_variant": 13,
+        "azimuth_initial_line_radians": 14, "rectified_grid_angle_radians": 15,
+        "forward_longitude_min_degrees": 16, "forward_longitude_max_degrees": 17,
+        "forward_latitude_min_degrees": 18, "forward_latitude_max_degrees": 19,
+        "inverse_x_min_metres": 20, "inverse_x_max_metres": 21,
+        "inverse_y_min_metres": 22, "inverse_y_max_metres": 23
+      }
+    },
+    "krovak": {
+      "maximum_used_slot": 23,
+      "slots": {
+        "semi_major_metres": 0, "eccentricity": 1, "b": 2, "scale_factor": 3,
+        "cone_constant": 4, "normalized_origin_radius": 5, "tangent_half_p": 6,
+        "sine_alpha_c": 7, "cosine_alpha_c": 8, "central_meridian_radians": 9,
+        "x_offset_metres": 10, "y_offset_metres": 11, "orientation": 12,
+        "easting_axis_sign": 13, "northing_axis_sign": 14, "offset_convention": 15,
+        "forward_longitude_min_degrees": 16, "forward_longitude_max_degrees": 17,
+        "forward_latitude_min_degrees": 18, "forward_latitude_max_degrees": 19,
+        "inverse_x_min_metres": 20, "inverse_x_max_metres": 21,
+        "inverse_y_min_metres": 22, "inverse_y_max_metres": 23
+      }
+    },
+    "geostationary": {
+      "maximum_used_slot": 17,
+      "slots": {
+        "semi_major_metres": 0, "satellite_height_metres": 1, "satellite_distance_metres": 2,
+        "equatorial_radius_squared": 3, "polar_radius_squared": 4,
+        "central_meridian_radians": 5, "false_easting_metres": 6, "false_northing_metres": 7,
+        "sweep_axis": 8, "minimum_unit_vector_discriminant": 9,
+        "forward_longitude_min_degrees": 10, "forward_longitude_max_degrees": 11,
+        "forward_latitude_min_degrees": 12, "forward_latitude_max_degrees": 13,
+        "inverse_x_min_metres": 14, "inverse_x_max_metres": 15,
+        "inverse_y_min_metres": 16, "inverse_y_max_metres": 17
+      }
+    },
+    "oblique-stereographic": {
+      "maximum_used_slot": 47,
+      "slots": {
+        "semi_major_metres": 0, "eccentricity": 1, "scale_factor": 2,
+        "central_meridian_radians": 3, "false_easting_metres": 4, "false_northing_metres": 5,
+        "gauss_multiplier": 6, "inverse_gauss_multiplier": 7,
+        "normalized_gauss_radius": 8, "twice_normalized_gauss_radius": 9,
+        "log_origin_constant": 10, "sine_conformal_origin": 11, "cosine_conformal_origin": 12,
+        "forward_longitude_min_degrees": 13, "forward_longitude_max_degrees": 14,
+        "forward_latitude_min_degrees": 15, "forward_latitude_max_degrees": 16,
+        "inverse_x_min_metres": 17, "inverse_x_max_metres": 18,
+        "inverse_y_min_metres": 19, "inverse_y_max_metres": 20,
+        "maximum_projected_radius_metres": 21, "projected_residual_budget_metres": 22,
+        "geographic_correction_budget_metres": 23, "algorithm_variant": 47
+      }
+    },
+    "winkel-tripel": {
+      "maximum_used_slot": 47,
+      "slots": {
+        "radius_metres": 0, "standard_parallel_radians": 1, "cosine_standard_parallel": 2,
+        "central_meridian_radians": 3, "false_easting_metres": 4, "false_northing_metres": 5,
+        "forward_longitude_min_degrees": 6, "forward_longitude_max_degrees": 7,
+        "forward_latitude_min_degrees": 8, "forward_latitude_max_degrees": 9,
+        "inverse_x_min_metres": 10, "inverse_x_max_metres": 11,
+        "inverse_y_min_metres": 12, "inverse_y_max_metres": 13,
+        "projected_residual_budget_metres": 14, "geographic_correction_budget_metres": 15,
+        "minimum_relative_determinant": 16, "series_alpha_squared": 17,
+        "algorithm_variant": 47
+      }
+    }
+  }
+}

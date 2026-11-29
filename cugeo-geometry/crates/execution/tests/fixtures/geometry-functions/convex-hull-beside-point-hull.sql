@@ -1,0 +1,1 @@
+SELECT ST_Area(ST_ConvexHull(ST_Collect(ST_GeomFromWKB(a)))) AS h, ST_NPoints(ST_ConvexHull(ST_GeomFromText('POLYGON ((0 0, 1 0, 0 1, 0 0))'))) AS n, ST_Area(ST_ConvexHull(ST_GeomFromText('POLYGON ((0 0, 2 0, 0 2, 0 0))'))) AS s FROM tracks

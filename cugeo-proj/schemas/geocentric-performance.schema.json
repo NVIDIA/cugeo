@@ -1,0 +1,294 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cugeo-proj.invalid/schemas/geocentric-performance.v1.json",
+  "title": "cugeo-proj geocentric device-resident performance record",
+  "type": "object",
+  "required": [
+    "schema",
+    "qualification_status",
+    "reason",
+    "identity",
+    "configuration",
+    "correctness",
+    "rounds",
+    "summaries"
+  ],
+  "properties": {
+    "schema": {
+      "enum": [
+        "cugeo.proj.geocentric-performance.v1",
+        "cugeo.proj.geocentric-performance-preflight.v1"
+      ]
+    },
+    "qualification_status": {"enum": ["evidence", "preflight-only"]},
+    "reason": {"type": ["string", "null"]},
+    "identity": {
+      "type": "object",
+      "required": [
+        "git_head",
+        "git_status",
+        "source_tree_clean",
+        "source_bundle_sha256",
+        "library",
+        "registry_sha256",
+        "cuda_source_sha256",
+        "benchmark_sha256",
+        "schema_sha256",
+        "workloads_sha256",
+        "qualification_record_sha256",
+        "cugeo_proj_version",
+        "cupy_version",
+        "pyproj_version",
+        "proj_version",
+        "proj_network_enabled",
+        "cuda",
+        "power_clock_controls"
+      ],
+      "properties": {
+        "git_head": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "git_status": {"type": "string"},
+        "source_tree_clean": {"type": "boolean"},
+        "source_bundle_sha256": {"$ref": "#/$defs/sha256"},
+        "library": {
+          "type": "object",
+          "required": ["path", "sha256", "size_bytes"],
+          "properties": {
+            "path": {"type": "string", "minLength": 1},
+            "sha256": {"$ref": "#/$defs/sha256"},
+            "size_bytes": {"type": "integer", "minimum": 1}
+          },
+          "additionalProperties": false
+        },
+        "registry_sha256": {"$ref": "#/$defs/sha256"},
+        "cuda_source_sha256": {"$ref": "#/$defs/sha256"},
+        "benchmark_sha256": {"$ref": "#/$defs/sha256"},
+        "schema_sha256": {"$ref": "#/$defs/sha256"},
+        "workloads_sha256": {"$ref": "#/$defs/sha256"},
+        "qualification_record_sha256": {
+          "oneOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]
+        },
+        "cugeo_proj_version": {"type": "string", "minLength": 1},
+        "cupy_version": {"type": "string", "minLength": 1},
+        "pyproj_version": {"type": "string", "minLength": 1},
+        "proj_version": {"type": "string", "minLength": 1},
+        "proj_network_enabled": {"const": false},
+        "cuda": {"$ref": "#/$defs/lane"},
+        "power_clock_controls": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "configuration": {
+      "type": "object",
+      "required": [
+        "rows",
+        "warmups",
+        "samples_per_case",
+        "release_sampling_floor_met",
+        "seed",
+        "dtype",
+        "layout",
+        "stream",
+        "timed_boundary",
+        "planning_included",
+        "allocation_included",
+        "transfers_included",
+        "synchronization_included",
+        "result_materialization_included",
+        "correctness_oracle",
+        "corpora",
+        "case_order"
+      ],
+      "properties": {
+        "rows": {"type": "integer", "minimum": 1},
+        "warmups": {"type": "integer", "minimum": 0},
+        "samples_per_case": {"type": "integer", "minimum": 1},
+        "release_sampling_floor_met": {"type": "boolean"},
+        "seed": {"type": "integer", "minimum": 0},
+        "dtype": {"const": "float64"},
+        "layout": {"const": "contiguous-soa"},
+        "stream": {"const": "non-blocking non-default caller stream"},
+        "timed_boundary": {"const": "device-resident-enqueue-through-kernel-completion"},
+        "planning_included": {"const": false},
+        "allocation_included": {"const": false},
+        "transfers_included": {"const": false},
+        "synchronization_included": {"const": true},
+        "result_materialization_included": {"const": false},
+        "correctness_oracle": {"const": "cugeo-proj-host-PROJ-network-disabled"},
+        "corpora": {"const": ["representative", "adversarial"]},
+        "case_order": {
+          "type": "array",
+          "minItems": 10,
+          "maxItems": 10,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        }
+      },
+      "additionalProperties": false
+    },
+    "correctness": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": [
+          "case_id",
+          "rows_by_status",
+          "status_mismatch_count",
+          "validity_mismatch_count",
+          "failed_row_non_nan_count",
+          "maximum_ecef_error_metres",
+          "output_sha256"
+        ],
+        "properties": {
+          "case_id": {"type": "string", "minLength": 1},
+          "rows_by_status": {"$ref": "#/$defs/statusCounts"},
+          "status_mismatch_count": {"const": 0},
+          "validity_mismatch_count": {"const": 0},
+          "failed_row_non_nan_count": {"const": 0},
+          "maximum_ecef_error_metres": {"type": "number", "minimum": 0, "maximum": 0.000001},
+          "output_sha256": {"$ref": "#/$defs/sha256"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "rounds": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["index", "order", "elapsed_ms"],
+        "properties": {
+          "index": {"type": "integer", "minimum": 0},
+          "order": {
+            "type": "array",
+            "minItems": 10,
+            "maxItems": 10,
+            "uniqueItems": true,
+            "items": {"type": "string", "minLength": 1}
+          },
+          "elapsed_ms": {
+            "type": "object",
+            "minProperties": 10,
+            "maxProperties": 10,
+            "additionalProperties": {"type": "number", "exclusiveMinimum": 0}
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "summaries": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": [
+          "case_id",
+          "operation_id",
+          "direction",
+          "corpus",
+          "dimensions",
+          "semantic_fingerprint",
+          "prepared_source_digest",
+          "cuda_artifacts",
+          "argument_layout_version",
+          "samples",
+          "median_ms",
+          "p97_5_ms",
+          "median_coordinates_per_second"
+        ],
+        "properties": {
+          "case_id": {"type": "string", "minLength": 1},
+          "operation_id": {"type": "string", "pattern": "^geocentric:"},
+          "direction": {"enum": ["forward", "inverse"]},
+          "corpus": {"enum": ["representative", "adversarial"]},
+          "dimensions": {"enum": [2, 3]},
+          "semantic_fingerprint": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+          "prepared_source_digest": {"$ref": "#/$defs/sha256"},
+          "cuda_artifacts": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {"type": "string", "pattern": "^cuda-c-"}
+          },
+          "argument_layout_version": {"const": 1},
+          "samples": {"type": "integer", "minimum": 1},
+          "median_ms": {"type": "number", "exclusiveMinimum": 0},
+          "p97_5_ms": {"type": "number", "exclusiveMinimum": 0},
+          "median_coordinates_per_second": {"type": "number", "exclusiveMinimum": 0}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"schema": {"const": "cugeo.proj.geocentric-performance.v1"}}},
+      "then": {
+        "properties": {
+          "qualification_status": {"const": "evidence"},
+          "reason": {"type": "null"},
+          "identity": {
+            "properties": {
+              "git_status": {"const": ""},
+              "source_tree_clean": {"const": true},
+              "qualification_record_sha256": {"$ref": "#/$defs/sha256"},
+              "power_clock_controls": {"not": {"const": "unrecorded"}}
+            }
+          },
+          "configuration": {
+            "properties": {"release_sampling_floor_met": {"const": true}}
+          }
+        }
+      }
+    },
+    {
+      "if": {"properties": {"schema": {"const": "cugeo.proj.geocentric-performance-preflight.v1"}}},
+      "then": {
+        "properties": {
+          "qualification_status": {"const": "preflight-only"},
+          "reason": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "lane": {
+      "type": "object",
+      "required": [
+        "device_uuid",
+        "device_name",
+        "compute_capability",
+        "multiprocessors",
+        "total_global_memory_bytes",
+        "driver_version",
+        "runtime_version"
+      ],
+      "properties": {
+        "device_uuid": {"type": "string", "pattern": "^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$"},
+        "device_name": {"type": "string", "minLength": 1},
+        "compute_capability": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+$"},
+        "multiprocessors": {"type": "integer", "minimum": 1},
+        "total_global_memory_bytes": {"type": "integer", "minimum": 1},
+        "driver_version": {"type": "integer", "minimum": 1},
+        "runtime_version": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": false
+    },
+    "statusCounts": {
+      "type": "object",
+      "required": ["0", "1", "2", "3", "4"],
+      "properties": {
+        "0": {"type": "integer", "minimum": 0},
+        "1": {"type": "integer", "minimum": 0},
+        "2": {"type": "integer", "minimum": 0},
+        "3": {"type": "integer", "minimum": 0},
+        "4": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

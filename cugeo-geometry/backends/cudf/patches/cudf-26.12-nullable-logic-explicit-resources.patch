@@ -1,0 +1,247 @@
+diff --git a/cpp/include/cudf/detail/binaryop.hpp b/cpp/include/cudf/detail/binaryop.hpp
+index a83bd008919ec69eb970ed5aea2150eaebe1736f..81fc50277183b483ec9eceaf721270f344217cbe 100644
+--- a/cpp/include/cudf/detail/binaryop.hpp
++++ b/cpp/include/cudf/detail/binaryop.hpp
+@@ -6,14 +6,64 @@
+
+ #include <cudf/binaryop.hpp>
+ #include <cudf/utilities/default_stream.hpp>
++#include <cudf/utilities/export.hpp>
+ #include <cudf/utilities/memory_resource.hpp>
+
++#include <rmm/device_buffer.hpp>
++
+ #include <cuda/stream>
+
+ namespace cudf {
+ //! Inner interfaces and implementations
+ namespace detail {
+
++/**
++ * @brief Boolean values and optional validity without a host-visible null count.
++ *
++ * `data` addresses the first logical Boolean value. `null_mask_offset` applies
++ * only to `null_mask`. When `is_scalar` is true, row zero is broadcast.
++ */
++struct CUDF_EXPORT nullable_boolean_view {
++  bool const* data;
++  bitmask_type const* null_mask;
++  size_type size;
++  size_type null_mask_offset;
++  bool is_scalar;
++};
++
++/**
++ * @brief Stream-ordered Boolean values and validity owned independently.
++ *
++ * No null count is stored or computed. An empty `null_mask` means all values
++ * are valid; otherwise callers must retain both buffers through stream
++ * completion and keep validity separate from an owning `cudf::column` until an
++ * exact null count is available.
++ */
++struct CUDF_EXPORT async_nullable_boolean_result {
++  rmm::device_buffer data;
++  rmm::device_buffer null_mask;
++  size_type size;
++};
++
++/**
++ * @brief Asynchronously applies Boolean NOT without materializing a null count.
++ */
++CUDF_EXPORT async_nullable_boolean_result nullable_boolean_not_async(
++  nullable_boolean_view input,
++  cuda::stream_ref stream,
++  rmm::device_async_resource_ref mr);
++
++/**
++ * @brief Asynchronously applies `NULL_LOGICAL_AND` or `NULL_LOGICAL_OR` without
++ * materializing a null count.
++ */
++CUDF_EXPORT async_nullable_boolean_result null_logical_binary_operation_async(
++  nullable_boolean_view lhs,
++  nullable_boolean_view rhs,
++  binary_operator op,
++  cuda::stream_ref stream,
++  rmm::device_async_resource_ref mr);
++
+ /**
+  * @copydoc cudf::binary_operation(column_view const&, column_view const&,
+  * std::string const&, data_type, cuda::stream_ref, rmm::device_async_resource_ref)
+diff --git a/cpp/src/binaryop/compiled/binary_ops.cu b/cpp/src/binaryop/compiled/binary_ops.cu
+index 37f687c389ea88714f1e1f3a41e832029d881bba..c53d6774dcd2dd8c10b047ac1fb0937fbb036619 100644
+--- a/cpp/src/binaryop/compiled/binary_ops.cu
++++ b/cpp/src/binaryop/compiled/binary_ops.cu
+@@ -10,10 +10,12 @@
+ #include <cudf/binaryop.hpp>
+ #include <cudf/column/column_device_view.cuh>
+ #include <cudf/column/column_factories.hpp>
++#include <cudf/detail/binaryop.hpp>
+ #include <cudf/detail/null_mask.hpp>
+ #include <cudf/detail/structs/utilities.hpp>
+ #include <cudf/scalar/scalar_device_view.cuh>
+ #include <cudf/strings/detail/strings_children.cuh>
++#include <cudf/utilities/bit.hpp>
+ #include <cudf/utilities/memory_resource.hpp>
+
+ #include <rmm/device_uvector.hpp>
+@@ -22,8 +24,11 @@
+ #include <cuda/functional>
+ #include <cuda/iterator>
+ #include <cuda/stream>
++#include <thrust/for_each.h>
+ #include <thrust/transform.h>
+
++#include <limits>
++
+ namespace cudf {
+ namespace binops {
+ namespace compiled {
+@@ -526,4 +531,148 @@ void apply_sorting_struct_binary_op(mutable_column_view& out,
+ }  // namespace detail
+ }  // namespace compiled
+ }  // namespace binops
++
++namespace detail {
++namespace {
++
++void validate_nullable_boolean_input(nullable_boolean_view input)
++{
++  CUDF_EXPECTS(input.size >= 0, "Boolean input size cannot be negative");
++  CUDF_EXPECTS(input.null_mask_offset >= 0, "Boolean null-mask offset cannot be negative");
++  CUDF_EXPECTS(input.size == 0 || input.data != nullptr, "Non-empty Boolean input has no data");
++  CUDF_EXPECTS(!input.is_scalar || input.size == 1, "Boolean scalar must have one row");
++
++  auto const max_input_row =
++    input.is_scalar || input.size == 0 ? size_type{0} : input.size - 1;
++  CUDF_EXPECTS(input.null_mask == nullptr ||
++                 input.null_mask_offset <= std::numeric_limits<size_type>::max() - max_input_row,
++               "Boolean null-mask offset and row index overflow size_type");
++}
++
++[[nodiscard]] size_type nullable_boolean_output_size(nullable_boolean_view lhs,
++                                                     nullable_boolean_view rhs)
++{
++  validate_nullable_boolean_input(lhs);
++  validate_nullable_boolean_input(rhs);
++  CUDF_EXPECTS(lhs.is_scalar || rhs.is_scalar || lhs.size == rhs.size,
++               "Boolean column sizes do not match");
++  return lhs.is_scalar ? rhs.size : lhs.size;
++}
++
++[[nodiscard]] __device__ bool nullable_boolean_is_valid(nullable_boolean_view input,
++                                                        size_type row) noexcept
++{
++  auto const input_row = input.is_scalar ? size_type{0} : row;
++  return input.null_mask == nullptr ||
++         cudf::bit_is_set(input.null_mask, input.null_mask_offset + input_row);
++}
++
++[[nodiscard]] __device__ bool nullable_boolean_value(nullable_boolean_view input,
++                                                     size_type row) noexcept
++{
++  return input.data[input.is_scalar ? size_type{0} : row];
++}
++
++struct nullable_boolean_not_fn {
++  nullable_boolean_view input;
++  bool* output_data;
++  bitmask_type* output_mask;
++
++  __device__ void operator()(size_type row) const
++  {
++    auto const valid = nullable_boolean_is_valid(input, row);
++    output_data[row] = valid && !nullable_boolean_value(input, row);
++    if (!valid) { cudf::clear_bit(output_mask, row); }
++  }
++};
++
++struct null_logical_binary_fn {
++  nullable_boolean_view lhs;
++  nullable_boolean_view rhs;
++  bool* output_data;
++  bitmask_type* output_mask;
++  binary_operator op;
++
++  __device__ void operator()(size_type row) const
++  {
++    auto const lhs_valid = nullable_boolean_is_valid(lhs, row);
++    auto const rhs_valid = nullable_boolean_is_valid(rhs, row);
++    auto const lhs_value = lhs_valid && nullable_boolean_value(lhs, row);
++    auto const rhs_value = rhs_valid && nullable_boolean_value(rhs, row);
++
++    auto const output_valid =
++      op == binary_operator::NULL_LOGICAL_AND
++        ? (lhs_valid && rhs_valid) || (lhs_valid && !lhs_value) || (rhs_valid && !rhs_value)
++        : (lhs_valid && rhs_valid) || (lhs_valid && lhs_value) || (rhs_valid && rhs_value);
++    output_data[row] = op == binary_operator::NULL_LOGICAL_AND ? lhs_value && rhs_value
++                                                               : lhs_value || rhs_value;
++    if (!output_valid) { cudf::clear_bit(output_mask, row); }
++  }
++};
++
++[[nodiscard]] async_nullable_boolean_result allocate_nullable_boolean_result(
++  size_type size,
++  bool nullable,
++  cuda::stream_ref stream,
++  rmm::device_async_resource_ref mr)
++{
++  if (size == 0) {
++    return {rmm::device_buffer{0, stream, mr}, rmm::device_buffer{0, stream, mr}, 0};
++  }
++  return {rmm::device_buffer{static_cast<std::size_t>(size) * sizeof(bool), stream, mr},
++          nullable ? cudf::detail::create_null_mask(size, mask_state::ALL_VALID, stream, mr)
++                   : rmm::device_buffer{0, stream, mr},
++          size};
++}
++
++}  // namespace
++
++async_nullable_boolean_result nullable_boolean_not_async(
++  nullable_boolean_view input,
++  cuda::stream_ref stream,
++  rmm::device_async_resource_ref mr)
++{
++  validate_nullable_boolean_input(input);
++
++  auto result = allocate_nullable_boolean_result(input.size, input.null_mask != nullptr, stream, mr);
++  if (result.size == 0) { return result; }
++
++  thrust::for_each_n(
++    rmm::exec_policy_nosync(stream, mr),
++    cuda::counting_iterator<size_type>{0},
++    result.size,
++    nullable_boolean_not_fn{input,
++                            static_cast<bool*>(result.data.data()),
++                            static_cast<bitmask_type*>(result.null_mask.data())});
++  return result;
++}
++
++async_nullable_boolean_result null_logical_binary_operation_async(
++  nullable_boolean_view lhs,
++  nullable_boolean_view rhs,
++  binary_operator op,
++  cuda::stream_ref stream,
++  rmm::device_async_resource_ref mr)
++{
++  CUDF_EXPECTS(op == binary_operator::NULL_LOGICAL_AND ||
++                 op == binary_operator::NULL_LOGICAL_OR,
++               "Only null-aware Boolean AND/OR are supported");
++  auto const size = nullable_boolean_output_size(lhs, rhs);
++  auto result      = allocate_nullable_boolean_result(
++    size, lhs.null_mask != nullptr || rhs.null_mask != nullptr, stream, mr);
++  if (result.size == 0) { return result; }
++
++  thrust::for_each_n(
++    rmm::exec_policy_nosync(stream, mr),
++    cuda::counting_iterator<size_type>{0},
++    result.size,
++    null_logical_binary_fn{lhs,
++                           rhs,
++                           static_cast<bool*>(result.data.data()),
++                           static_cast<bitmask_type*>(result.null_mask.data()),
++                           op});
++  return result;
++}
++
++}  // namespace detail
+ }  // namespace cudf

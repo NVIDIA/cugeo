@@ -1,0 +1,1 @@
+SELECT 1 / 0 FROM qa LIMIT 1

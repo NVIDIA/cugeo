@@ -1,0 +1,42 @@
+{
+ "capture_sha256": "b47746e889afac028444ec6ed30757559faedb1e4172f6d3187b30167d3cb3a7",
+ "columns": [
+  "id",
+  "b",
+  "i4",
+  "i8",
+  "f8",
+  "d10",
+  "d18",
+  "geometry",
+  "ts_ms",
+  "ts_us",
+  "day",
+  "d9",
+  "d38",
+  "stamp_s",
+  "stamp_ms",
+  "stamp_us",
+  "stamp_ns",
+  "span_s",
+  "span_ms",
+  "span_us",
+  "span_ns"
+ ],
+ "generator": "tools/cudf_attribute_file_fixture.py",
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\" TOPOLOGY",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "postgis.json": "dd3045bc5bfe49a0fe876836df6b5f23a9bba41e4c1cb9da176020b77c572411",
+  "values.parquet": "d348ae608a5f0793ace3e239fa15b3fc4446ff489f4671c91143e9491f7754b2"
+ }
+}

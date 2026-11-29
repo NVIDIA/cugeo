@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cugeo-proj.invalid/schemas/usd-point-instancer-metadata-v1.schema.json",
+  "title": "cugeo.proj.usd.point-instancer-metadata.v1",
+  "description": "Canonical keys authored in a projected PointInstancer tile root's cugeo_proj custom-data dictionary.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema", "geometryMode", "adapterVersion", "cugeoProjVersion", "cugeoProjAbi",
+    "planExplain", "preparedExplain", "exportMode", "crsSchemaMode", "axisMapping",
+    "targetXUnitToMetre", "targetYUnitToMetre", "heightPolicy", "invalidRowPolicy",
+    "originPolicy", "hostArrayStorage", "requestedQuantizationErrorMetres",
+    "observedHorizontalQuantizationErrorMetres",
+    "observedVerticalQuantizationErrorMetres", "sourceCount", "authoredCount",
+    "failedCount", "droppedCount", "idsAuthored", "stableInstanceIdAttribute",
+    "sourceIdSummaryKind", "sourceIdMinimum", "sourceIdMaximum", "sourceLabel",
+    "tileOriginMetres", "positionWorldBoundsMetres", "localBoundsMetres",
+    "worldBoundsMetres", "instanceCount", "prototypeCount", "prototypePolicy",
+    "prototypeIndexPolicy", "prototypeNames", "prototypeAssetPaths",
+    "prototypePrimPaths", "orientationPolicy", "scalePolicy"
+  ],
+  "properties": {
+    "schema": { "const": "cugeo.proj.usd.point-instancer-metadata.v1" },
+    "geometryMode": { "const": "point-instancer" },
+    "adapterVersion": { "type": "string", "minLength": 1 },
+    "cugeoProjVersion": { "type": "string", "minLength": 1 },
+    "cugeoProjAbi": { "type": "integer", "minimum": 1 },
+    "planExplain": { "type": "string", "minLength": 1 },
+    "preparedExplain": { "type": "string", "minLength": 1 },
+    "exportMode": { "const": "bake-to-target" },
+    "crsSchemaMode": { "enum": ["disabled", "require-compatible", "best-effort"] },
+    "axisMapping": { "type": "string", "minLength": 1 },
+    "targetXUnitToMetre": { "type": "number", "exclusiveMinimum": 0 },
+    "targetYUnitToMetre": { "type": "number", "exclusiveMinimum": 0 },
+    "heightPolicy": {
+      "enum": [
+        "zero", "passthrough-metres", "ellipsoidal-to-ecef",
+        "constant-ellipsoidal-height-to-ecef"
+      ]
+    },
+    "constantEllipsoidalHeightMetres": { "const": 0 },
+    "invalidRowPolicy": { "const": "reject" },
+    "originPolicy": { "enum": ["explicit", "bounds-centre"] },
+    "hostArrayStorage": { "const": "pinned-foreign-vtarray" },
+    "requestedQuantizationErrorMetres": { "type": "number", "minimum": 0 },
+    "observedHorizontalQuantizationErrorMetres": { "type": "number", "minimum": 0 },
+    "observedVerticalQuantizationErrorMetres": { "type": "number", "minimum": 0 },
+    "sourceCount": { "type": "integer", "minimum": 1 },
+    "authoredCount": { "type": "integer", "minimum": 1 },
+    "failedCount": { "const": 0 },
+    "droppedCount": { "const": 0 },
+    "idsAuthored": { "const": true },
+    "stableInstanceIdAttribute": { "const": "ids" },
+    "sourceIdSummaryKind": { "const": "authored-id-min-max" },
+    "sourceIdMinimum": { "type": "integer" },
+    "sourceIdMaximum": { "type": "integer" },
+    "sourceLabel": { "type": "string" },
+    "tileOriginMetres": {
+      "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3
+    },
+    "positionWorldBoundsMetres": {
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "items": {
+        "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3
+      }
+    },
+    "localBoundsMetres": {
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "items": {
+        "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3
+      }
+    },
+    "worldBoundsMetres": {
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "items": {
+        "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3
+      }
+    },
+    "instanceCount": { "type": "integer", "minimum": 1 },
+    "prototypeCount": { "type": "integer", "minimum": 1 },
+    "prototypePolicy": { "const": "external-references-below-instancer" },
+    "prototypeIndexPolicy": { "const": "caller-supplied" },
+    "prototypeNames": {
+      "type": "array", "items": { "type": "string", "minLength": 1 },
+      "minItems": 1, "uniqueItems": true
+    },
+    "prototypeAssetPaths": {
+      "type": "array", "items": { "type": "string", "minLength": 1 },
+      "minItems": 1
+    },
+    "prototypePrimPaths": {
+      "type": "array", "items": { "type": "string", "pattern": "^/" },
+      "minItems": 1
+    },
+    "orientationPolicy": {
+      "enum": ["none", "caller-supplied-target-usd-frame-unit-quatf"]
+    },
+    "scalePolicy": {
+      "enum": ["none", "caller-supplied-positive-target-usd-frame"]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "heightPolicy": { "const": "constant-ellipsoidal-height-to-ecef" } },
+        "required": ["heightPolicy"]
+      },
+      "then": { "required": ["constantEllipsoidalHeightMetres"] },
+      "else": { "not": { "required": ["constantEllipsoidalHeightMetres"] } }
+    }
+  ]
+}

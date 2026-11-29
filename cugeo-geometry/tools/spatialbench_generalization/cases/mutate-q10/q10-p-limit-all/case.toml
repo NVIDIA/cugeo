@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+parent = "Q10"
+class = "param"
+expect = "reference"
+why = "LIMIT above the zone count (all groups)"
+
+[admission]
+outcome = "admit"
+
+[compare]
+oracle = "sedonadb,duckdb"
+order = "ordered"
+ties = "final-row"
+values = "float"
+# SedonaDB truncates AVG(interval) to ms while the engine orders by the exact us value, so zones
+# whose avg_duration ties at ms precision may appear in either order: bag-compare within such groups.
+tie_columns = ["avg_duration"]
+tie_atol = 0.0005

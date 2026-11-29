@@ -1,0 +1,34 @@
+{
+ "capture_sha256": "e59476a0977cbcfbb63f83cbf20a5f0603fa6f1d19690f6783fb01c85260160d",
+ "generator": "backends/cudf/tests/fixtures/stage_oracle/collect/families/generate.py",
+ "input_sha256": {
+  "backends/cudf/tests/fixtures/stage_oracle/collect/families/reference-request.json": "e9a78841bf758094428df5485b541a82d1c5c159ec4cd61cc81368fa195a54f3"
+ },
+ "query_count": 5,
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\" TOPOLOGY",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "row_count": 23,
+ "sha256": {
+  "capture-receipt.json": "24f80cf071396516abab469d3efd4cd29e97978f09892eadabbe8f9e06010277",
+  "empty.parquet": "ca2c343543a49f302b2c35c4d35e73e837951f4a073b9f56529e5c34fc2b1e05",
+  "input-identity.json": "287c7e87315a1ab57875a0246ef61cba1cc89939300b4ab6f297f50f4d9a0e02",
+  "mixed_dimensions.parquet": "e83862560d40b934200b4d3e697a569bb3427a1edbe90ec39156f0405f8e470f",
+  "multi.parquet": "32aa14c1c044a8cb3408ba9c63af6686ab0523473d441aa65c28c8a249a20d68",
+  "polygon.parquet": "045934af6406e19839e8d7f6917a8126e25a71110c52ca9f668de31f1280e4f8",
+  "reference-request.json": "301f2f29c7d6c233dbb456b3b87975cf5240fb83934cc980e960305fb805f11e",
+  "reference-request.sql": "e59476a0977cbcfbb63f83cbf20a5f0603fa6f1d19690f6783fb01c85260160d",
+  "reference.json": "969fe94fef3926ddedf04f24c5f91133443c04a5bcf8b182b69d2be2f0395da1",
+  "results.json": "52535d6a8eab0dc3d261e266eb93ad6456017a416d2dc881225193f664455993",
+  "runtime-attestation.json": "04ebe6f6a2f2ba7936f1ce042d48cf8deddaf616ce32f4f9ce11fb88ef80abb6",
+  "xyz.parquet": "5dbda4661bfebfc81b62499066291077064f9884ab1bf34307541e56d507d1cc"
+ }
+}

@@ -1,0 +1,838 @@
+{
+ "capture_sha256": "9fe39f6f797b0479360c5c53bc6c5b195cc88cf729e759b735ecabddd68ccf82",
+ "cases": [
+  {
+   "empty": false,
+   "kinds": "iitg",
+   "name": "repair",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "itg",
+   "name": "repair-filtered",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "ig",
+   "name": "repair-sorted",
+   "ordered": true
+  },
+  {
+   "empty": false,
+   "kinds": "itg",
+   "name": "repair-top",
+   "ordered": true
+  },
+  {
+   "empty": false,
+   "kinds": "tig",
+   "name": "repair-join",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "tig",
+   "name": "repair-left-join",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "iig",
+   "name": "repair-fanout",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "ig",
+   "name": "repair-subquery",
+   "ordered": true
+  },
+  {
+   "empty": false,
+   "kinds": "ig",
+   "name": "repair-constant",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "iggg",
+   "name": "repair-beside-input",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "ig",
+   "name": "repair-null-parameter",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "ig",
+   "name": "invalid-parameter-null-rows",
+   "ordered": false
+  },
+  {
+   "empty": true,
+   "kinds": "ig",
+   "name": "invalid-parameter-no-rows",
+   "ordered": false
+  },
+  {
+   "empty": true,
+   "kinds": "ig",
+   "name": "invalid-constant",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "ig",
+   "name": "invalid-parameter-limit",
+   "ordered": true
+  },
+  {
+   "empty": false,
+   "kinds": "tig",
+   "name": "invalid-parameter-left-join",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "iit",
+   "name": "intersects-repair",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "i",
+   "name": "intersects-repair-id",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "ii",
+   "name": "join-on-repair",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "i",
+   "name": "intersects-repair-point",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "ig",
+   "name": "intersects-projected-repair",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "ii",
+   "name": "intersects-repair-join",
+   "ordered": false
+  },
+  {
+   "empty": true,
+   "kinds": "ii",
+   "name": "intersects-repair-guarded-error",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "iit",
+   "name": "intersects-repair-left-join",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "i",
+   "name": "intersects-repair-exists",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "i",
+   "name": "intersects-repair-not-exists",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "ii",
+   "name": "intersects-repairs",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "ii",
+   "name": "intersects-repair-residual",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "iti",
+   "name": "intersects-projected-repair-join",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "ii",
+   "name": "intersects-repair-mixed-collection-join",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "ii",
+   "name": "intersects-repair-mixed-collection-residual",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "iii",
+   "name": "intersects-repair-overlay-join",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "iii",
+   "name": "intersects-repair-overlay-residual",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "i",
+   "name": "intersects-invalid",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "i",
+   "name": "intersects-invalid-reversed",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "ii",
+   "name": "intersects-invalid-join",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "ii",
+   "name": "intersects-invalid-left-join",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "ii",
+   "name": "intersects-collapsed",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "ii",
+   "name": "intersects-collapsed-reversed",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "ii",
+   "name": "intersects-invalid-repairs",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "i",
+   "name": "is-empty-projected-repair",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "itc",
+   "name": "centroid-repair",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "if",
+   "name": "area-repair",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "i",
+   "name": "contains-repair-polygons",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "i",
+   "name": "within-repair-polygons",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "ii",
+   "name": "contains-projected-repair-residual",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "ic",
+   "name": "intersection-repair",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "iic",
+   "name": "intersection-repairs",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "ii",
+   "name": "intersects-invalid-residual",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "i",
+   "name": "intersects-invalid-constant-point",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "i",
+   "name": "intersects-invalid-constant-point-reversed",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "i",
+   "name": "intersects-declared-case-constant-point",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "i",
+   "name": "intersects-mixed-repaired-rows",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "i",
+   "name": "intersects-mixed-projected-repaired-rows",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "ig",
+   "name": "case-intersects_operands-publication",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "it",
+   "name": "case-intersects_operands-type",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "ig",
+   "name": "case-declared_intersects_operands-publication",
+   "ordered": false
+  },
+  {
+   "empty": false,
+   "kinds": "it",
+   "name": "case-declared_intersects_operands-type",
+   "ordered": false
+  }
+ ],
+ "divergences": [
+  {
+   "model": "No input shape has id < 0, so the constant repair has no demanded output.",
+   "name": "invalid-constant",
+   "postgresql": {
+    "message": "Unsupported value for 'method', 'unknown'. Use 'linework' or 'structure'.",
+    "sqlstate": "XX000"
+   },
+   "rows": []
+  }
+ ],
+ "errors": [
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_INVALID_MAKEVALID_PARAMETERS",
+   "divergence": {
+    "cugeo_message": "invalid ST_MakeValid parameters",
+    "reason": "the native MakeValid body reports the invalid-parameter class without echoing the string",
+    "wording": true
+   },
+   "name": "invalid-method",
+   "postgresql": {
+    "message": "Unsupported value for 'method', 'unknown'. Use 'linework' or 'structure'.",
+    "sqlstate": "XX000"
+   },
+   "sqlstate": "XX000"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_INVALID_MAKEVALID_PARAMETERS",
+   "divergence": {
+    "cugeo_message": "invalid ST_MakeValid parameters",
+    "reason": "the native MakeValid body reports the invalid-parameter class without echoing the string",
+    "wording": true
+   },
+   "name": "invalid-method-empty-rows",
+   "postgresql": {
+    "message": "Unsupported value for 'method', 'unknown'. Use 'linework' or 'structure'.",
+    "sqlstate": "XX000"
+   },
+   "sqlstate": "XX000"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_INVALID_MAKEVALID_PARAMETERS",
+   "divergence": {
+    "cugeo_message": "invalid ST_MakeValid parameters",
+    "reason": "the native MakeValid body reports the invalid-parameter class without echoing the string",
+    "wording": true
+   },
+   "name": "invalid-keepcollapsed",
+   "postgresql": {
+    "message": "Unsupported value for 'keepcollapsed', 'maybe'. Use 'true' or 'false'",
+    "sqlstate": "XX000"
+   },
+   "sqlstate": "XX000"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_INVALID_MAKEVALID_PARAMETERS",
+   "divergence": {
+    "cugeo_message": "invalid ST_MakeValid parameters",
+    "reason": "the native MakeValid body reports the invalid-parameter class without echoing the string",
+    "wording": true
+   },
+   "name": "invalid-separator",
+   "postgresql": {
+    "message": "Option string entry 'foo' lacks separator '='",
+    "sqlstate": "XX000"
+   },
+   "sqlstate": "XX000"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_INVALID_MAKEVALID_PARAMETERS",
+   "divergence": {
+    "cugeo_message": "invalid ST_MakeValid parameters",
+    "reason": "the native MakeValid body reports the invalid-parameter class without echoing the string",
+    "wording": true
+   },
+   "name": "invalid-empty-method",
+   "postgresql": {
+    "message": "Unsupported value for 'method', ''. Use 'linework' or 'structure'.",
+    "sqlstate": "XX000"
+   },
+   "sqlstate": "XX000"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_INVALID_MAKEVALID_PARAMETERS",
+   "divergence": {
+    "cugeo_message": "invalid ST_MakeValid parameters",
+    "reason": "the native MakeValid body reports the invalid-parameter class without echoing the string",
+    "wording": true
+   },
+   "name": "invalid-first-method",
+   "postgresql": {
+    "message": "Unsupported value for 'method', 'bogus'. Use 'linework' or 'structure'.",
+    "sqlstate": "XX000"
+   },
+   "sqlstate": "XX000"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_INVALID_MAKEVALID_PARAMETERS",
+   "divergence": {
+    "cugeo_message": "invalid ST_MakeValid parameters",
+    "reason": "the native MakeValid body reports the invalid-parameter class without echoing the string",
+    "wording": true
+   },
+   "name": "invalid-truncated",
+   "postgresql": {
+    "message": "Option string entry 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx' lacks separator '='",
+    "sqlstate": "XX000"
+   },
+   "sqlstate": "XX000"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_INVALID_MAKEVALID_PARAMETERS",
+   "divergence": {
+    "cugeo_message": "invalid ST_MakeValid parameters",
+    "reason": "the native MakeValid body reports the invalid-parameter class without echoing the string",
+    "wording": true
+   },
+   "name": "invalid-constant-demanded",
+   "postgresql": {
+    "message": "Unsupported value for 'method', 'unknown'. Use 'linework' or 'structure'.",
+    "sqlstate": "XX000"
+   },
+   "sqlstate": "XX000"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_INVALID_MAKEVALID_PARAMETERS",
+   "divergence": {
+    "cugeo_message": "invalid ST_MakeValid parameters",
+    "reason": "the native MakeValid body reports the invalid-parameter class without echoing the string",
+    "wording": true
+   },
+   "name": "intersects-repair-demanded-error",
+   "postgresql": {
+    "message": "Unsupported value for 'method', 'unknown'. Use 'linework' or 'structure'.",
+    "sqlstate": "XX000"
+   },
+   "sqlstate": "XX000"
+  },
+  {
+   "code": "UndefinedFunction",
+   "divergence": null,
+   "name": "integer-operand-accepted",
+   "postgresql": {
+    "message": "function st_makevalid(bigint, unknown) does not exist",
+    "sqlstate": "42883"
+   },
+   "sqlstate": "42883"
+  },
+  {
+   "code": "UndefinedFunction",
+   "divergence": null,
+   "name": "integer-literal-accepted",
+   "postgresql": {
+    "message": "function st_makevalid(integer, unknown) does not exist",
+    "sqlstate": "42883"
+   },
+   "sqlstate": "42883"
+  },
+  {
+   "code": "UndefinedFunction",
+   "divergence": null,
+   "name": "integer-operand-rejected",
+   "postgresql": {
+    "message": "function st_makevalid(integer, unknown) does not exist",
+    "sqlstate": "42883"
+   },
+   "sqlstate": "42883"
+  },
+  {
+   "code": "UndefinedFunction",
+   "divergence": null,
+   "name": "integer-parameters",
+   "postgresql": {
+    "message": "function st_makevalid(geometry, integer) does not exist",
+    "sqlstate": "42883"
+   },
+   "sqlstate": "42883"
+  }
+ ],
+ "generator": "not in the repository: tools/makevalid_file_fixture.py; removed with the live PostGIS reference",
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\"",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "refusals": [
+  {
+   "name": "accepted-linework",
+   "native_status": null,
+   "refusal_class": "missing_capability"
+  },
+  {
+   "name": "accepted-structure",
+   "native_status": null,
+   "refusal_class": "missing_capability"
+  },
+  {
+   "name": "accepted-empty",
+   "native_status": null,
+   "refusal_class": "missing_capability"
+  },
+  {
+   "name": "accepted-unknown-key",
+   "native_status": null,
+   "refusal_class": "missing_capability"
+  },
+  {
+   "name": "accepted-case",
+   "native_status": null,
+   "refusal_class": "missing_capability"
+  },
+  {
+   "name": "accepted-truncated",
+   "native_status": null,
+   "refusal_class": "missing_capability"
+  },
+  {
+   "name": "declared-points",
+   "native_status": null,
+   "refusal_class": "missing_capability"
+  },
+  {
+   "name": "area-of-repair",
+   "native_status": "CUGEO_GEOMETRY_CUDF_BACKEND_MISMATCH",
+   "refusal_class": "missing_capability"
+  },
+  {
+   "name": "centroid-collection",
+   "native_status": "CUGEO_GEOMETRY_CUDF_BACKEND_MISMATCH",
+   "refusal_class": "missing_capability"
+  },
+  {
+   "name": "contains-repair",
+   "native_status": "CUGEO_GEOMETRY_CUDF_BACKEND_MISMATCH",
+   "refusal_class": "missing_capability"
+  },
+  {
+   "name": "undeclared-point",
+   "native_status": "CUGEO_GEOMETRY_CUDF_BACKEND_MISMATCH",
+   "refusal_class": "missing_capability"
+  },
+  {
+   "name": "xyz",
+   "native_status": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+   "refusal_class": "missing_capability"
+  },
+  {
+   "name": "intersects-declared-collection-case-constant-point",
+   "native_status": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+   "refusal_class": "missing_capability"
+  },
+  {
+   "name": "intersects-mixed-constant-repair",
+   "native_status": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+   "refusal_class": "missing_capability"
+  },
+  {
+   "name": "intersects-mixed-constant-repair-reversed",
+   "native_status": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+   "refusal_class": "missing_capability"
+  },
+  {
+   "name": "intersects-mixed-constant-point",
+   "native_status": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+   "refusal_class": "missing_capability"
+  },
+  {
+   "name": "intersects-mixed-constant-point-reversed",
+   "native_status": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+   "refusal_class": "missing_capability"
+  },
+  {
+   "name": "intersects-coalesced-constant-point",
+   "native_status": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+   "refusal_class": "missing_capability"
+  }
+ ],
+ "sha256": {
+  "accepted-case.sql": "7b2b3665daff878d8f178054a9ad8be19ecc4be443d7983864a13c778e5c5a8e",
+  "accepted-empty.sql": "7b865174dbf13fc463100d591c22f5c0cc33b5a052b32e6c1e1c26001e23a01b",
+  "accepted-linework.sql": "a471806d0050c3ec3c31d0ea4d3151dcdf121c6b5d29da80cf42d717687b7593",
+  "accepted-structure.sql": "8dbe98cf92952c50018cc961b3abf6ae9f34bdfcfa984cfc6acb373f0af04047",
+  "accepted-truncated.sql": "8e61716f85928a061bd6206c6cabda89658369d7d6dee28c1345538043817be8",
+  "accepted-unknown-key.sql": "bded71135c899732efd5ea55e869830c7a301723056c5dc9deb4882173724c58",
+  "area-of-repair.sql": "5e1458e5ac1226f9ec600f6b87d4b3f358e04dc2630719aa892078abce811fb0",
+  "area-repair.sql": "1f38c22ac69e214143e0dd4fdac9e9e4c524fcd66482de15a5f671a7c7ff59d2",
+  "area-repair.tsv": "b43b24366c01f60d78526e18856adc8beb2205a7da67993143df632beea33c0c",
+  "case-declared_intersects_operands-publication.sql": "14a5d6581a4017a78b4735f1443857ff389ca2b945bffdbd40447b83a92efbcd",
+  "case-declared_intersects_operands-publication.tsv": "230bf3b8ea150f3d3b7c0e08a606923e194f0af85d6dbf60344b7fe5128098f0",
+  "case-declared_intersects_operands-type.sql": "75f75250b988d33d9d6319ff94d7d136f56ebe048e680a0e0e7deee5ca81644c",
+  "case-declared_intersects_operands-type.tsv": "acfd5184b9dfde6c5ed763eeb6194410541010ba25386ca76cdecd9605c44c4e",
+  "case-intersects_operands-publication.sql": "ec0299a35813f72b039137ea6f3b1fcedecb541c9a57f76a963006605f2a4ddb",
+  "case-intersects_operands-publication.tsv": "d1e2ff4aad86e05da6d0cce1587a6a8f01dc49fea565c0fb4d6758cb9daa0025",
+  "case-intersects_operands-type.sql": "4816f51cef1e909504da4f22c1129cdb53d23d18cac4bb8a50f8bc9da7032bfc",
+  "case-intersects_operands-type.tsv": "aaf3e75371cd8a19ca4bd90d52eba909288a79d6846fb7556e001235024fc309",
+  "centroid-collection.sql": "be589df35a94ba5308ce08953679ab95941225c062a67a255c33632d10a37a6b",
+  "centroid-repair.sql": "8bfea8407bc16f76ce0293bd625efc91f94b0ff6b05bc0f1eb1740b6d24006a8",
+  "centroid-repair.tsv": "2825a77882a1c82feb60f441a6b06566b302088829b25dad4e99fac95ab738d6",
+  "collapsed.parquet": "ec91438901eb023a7c180eb7b59d8b18d33fa46b1f2accc806352102cb28ee6e",
+  "contains-projected-repair-residual.sql": "9680d6018ad7499c2f25651f794f050ebce5d2ea48ed5b32d8d40258cf2a3246",
+  "contains-projected-repair-residual.tsv": "3711c24eb98a68a93a8f1c2414f23597fc8ab0e63f823fee71902507ce79970f",
+  "contains-repair-polygons.sql": "1a7ead17df5c01d1caadb9c4e53e043ffe3ce87210125d1d561bd2bf2b4d3c24",
+  "contains-repair-polygons.tsv": "8ae42f5767fb384286ad2b1c08ccde55b88494a63e74c82a3df06e1904e95a7c",
+  "contains-repair.sql": "4528c75f0e97ada5fb33147391d49a82eaaff14dffa8f661a7ca0f0864b5f7aa",
+  "declared-points.sql": "920ea56a965f2c0c1b08d6ea4ed6bffa0a6e8477489478536eaf3c73c03d6823",
+  "declared_collection_intersects_operands.parquet": "1b78b5dc495a43b2c41398831b5367f3a6f4c228aff663bcb5bc0271b255318e",
+  "declared_intersects_operands.parquet": "0f8fa270738bc33d8e421859d28eef64627fe2defc133c2de692470fe5f4aa53",
+  "integer-literal-accepted.sql": "e7e96bd6bdd5799f0a77b649ccb07f42458a10a293167452462fd7d82893c16a",
+  "integer-operand-accepted.sql": "283064abfa2edf9321870c2cd2c32302d24ff89926d8de7395e5e460446c3b57",
+  "integer-operand-rejected.sql": "7b5bc2c1a08ce571f90d5d443ddf3699df6723e814f417c9d691acd8e70ee145",
+  "integer-parameters.sql": "30cf4b93bcc85d04bf5260912b83e5f8dfe7e885cae3105f10f38dd6ef64c352",
+  "intersection-repair.sql": "ea9320dd9ca0b05d4bba3fbeceba041f604aecb7b5aa53a8f2a7792d53049f78",
+  "intersection-repair.tsv": "a7f16fd8647acf57c4af7f73e3e70ce4eedeb3e167364a465102f99479520276",
+  "intersection-repairs.sql": "ae2083310c29c2f385804238d6bb7a22bd98da36ee829d8deb5130c8320e47bf",
+  "intersection-repairs.tsv": "01631707623ffdf7b511d0ee95f7ad2426135a491bc86a7b43a60243fc9db011",
+  "intersects-coalesced-constant-point.sql": "c2f4670961218c46946e9ffc259b0f4a3f8b5793b9ec31e49543ddaa8627ae18",
+  "intersects-collapsed-reversed.sql": "03c13a57d3c458789b0d72247d80d08df8a63894ec8aaf7a8982a32e1e052227",
+  "intersects-collapsed-reversed.tsv": "abaacab9f7dd50ebc10d52ab629578c410ee75804b5b37b7444a01db36dfab99",
+  "intersects-collapsed.sql": "bae46fca7a809805c74b81f834f83da932d16384ffc2d6c997190436157a3196",
+  "intersects-collapsed.tsv": "abaacab9f7dd50ebc10d52ab629578c410ee75804b5b37b7444a01db36dfab99",
+  "intersects-declared-case-constant-point.sql": "1cb869f5db4ae96614a4641e94177d49950d885ecae59a92c63862d0bf1a715c",
+  "intersects-declared-case-constant-point.tsv": "e9921e51c6c13cf7fae490190b0cfd65afb0793ec91431d4fda037d2e690b385",
+  "intersects-declared-collection-case-constant-point.sql": "17f2664289b1cea2faa1121ff953c25f87b199bcf87a14e57b993701621212d1",
+  "intersects-invalid-constant-point-reversed.sql": "f18b03a7b1b3a3186225367820d69024e35f4aaeffb7cdb4f3c5ed653d28afae",
+  "intersects-invalid-constant-point-reversed.tsv": "14c5e74c4b96ccef41cd94db73a9ec3348038ac094feca4fd897cecffa07cdae",
+  "intersects-invalid-constant-point.sql": "4099a71d53adf09e5db666b60e7fdeabdc7f5e37fe9d236dbf0f8c3122c3e391",
+  "intersects-invalid-constant-point.tsv": "14c5e74c4b96ccef41cd94db73a9ec3348038ac094feca4fd897cecffa07cdae",
+  "intersects-invalid-join.sql": "eeb7b7775865554f2e02c15dc924af93a063299514e10f03027b508feb4f5637",
+  "intersects-invalid-join.tsv": "a6b556e795f970a8eaa359f44b2678e001f82d357548915b84beaf59cd817e1a",
+  "intersects-invalid-left-join.sql": "18fbbd0a590c952c4c3f62074e0a15fbde3210d9530ede1f93611006160ad876",
+  "intersects-invalid-left-join.tsv": "bab971385bcdd598a2158d0cdef068da28876a8b99c38197ce2a365e4fef5a96",
+  "intersects-invalid-repairs.sql": "4194706510447d21856674666c5d89dec524ec1f7f3727f57f92a768c8a64a13",
+  "intersects-invalid-repairs.tsv": "726186d01206c50d09b895caf5770f67d6bd923eeaef9b4ae1cdff978252aed2",
+  "intersects-invalid-residual.sql": "3e5515ddf3e1bbebff9cf5a3033027ccebe85be1386f3966944bfabc4c276ff5",
+  "intersects-invalid-residual.tsv": "1b71395b376f031f6269636a61187c5cb576a5bf1d3321fb4f66339e41b977a9",
+  "intersects-invalid-reversed.sql": "ed3c0fa569fa0c3a46c0bbaa5111aab4ccb0f097225d7b2c36170e0dd020b662",
+  "intersects-invalid-reversed.tsv": "8f4ce2960e37e81bdfc18c4482592529d189d0f7c524d72693c75af462b7f0a5",
+  "intersects-invalid.sql": "aec934a011accf0a73d5b6ffd4182dc2b49803de350b139ddff2f8cab172b5a0",
+  "intersects-invalid.tsv": "8f4ce2960e37e81bdfc18c4482592529d189d0f7c524d72693c75af462b7f0a5",
+  "intersects-mixed-constant-point-reversed.sql": "eeb6b2bbd4c18e6127f3fa5c532bda0d8d2301b254f6cfb2f780218f77c71b2b",
+  "intersects-mixed-constant-point.sql": "a0f25c0e68317d4671801d0ca4dd3d0dd6f9ea01cc7cec5f778f1d570b01bc3f",
+  "intersects-mixed-constant-repair-reversed.sql": "792aaa76686fa7f77207d2cfdbf9740bb32e5b819761e2869e019241d70ba4a4",
+  "intersects-mixed-constant-repair.sql": "40f66049957a07a1a6096f314704d5d03a31c46f50a56fb60511072c9593647a",
+  "intersects-mixed-projected-repaired-rows.sql": "67dad26a17d0261e6f0fe319c0d60b18048a83f2ff930110b9c3469c044891bb",
+  "intersects-mixed-projected-repaired-rows.tsv": "ed157267ec74e1cd3eae3409b3c71d0105d6478472f6f99b7f61f809592210ff",
+  "intersects-mixed-repaired-rows.sql": "7b4279515579c3931643c04da29dafe1d3943ed5d55f5042c352e93bdd0eec93",
+  "intersects-mixed-repaired-rows.tsv": "ed157267ec74e1cd3eae3409b3c71d0105d6478472f6f99b7f61f809592210ff",
+  "intersects-projected-repair-join.sql": "d889a1cee5aba48f0f9bc6cb5a21e16fa543c78ea712db1ff59387a42141b1c1",
+  "intersects-projected-repair-join.tsv": "459290a37367f90b1ffa845df994353b60eb67c48cbe8dff493f48fb2488d0b2",
+  "intersects-projected-repair.sql": "7badd5dc4b950c74c339f7f8000030ca3aac00b8f9e8a44118255208e1ac9e1e",
+  "intersects-projected-repair.tsv": "f709e7498c6e45e442d2508b7ceb08bf2a8218ba352104f4f3bacf79c9de4be7",
+  "intersects-repair-demanded-error.sql": "5601774496cdf8448d929c1c5917ab1df81434e1d273aab4524e716c3a9238e6",
+  "intersects-repair-exists.sql": "77532f5ddfff96f7ccb20de465a64837723007f6c8c159a9e5ac83fc43a477fb",
+  "intersects-repair-exists.tsv": "5f8d9fdb6b53ba41fdd696f3d64efd49ccd955f28099788d019fa3006f193fee",
+  "intersects-repair-guarded-error.sql": "689653c09dc026a4f1d129ed22071c816af0a8211d516d5143e10c3195553188",
+  "intersects-repair-guarded-error.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "intersects-repair-id.sql": "c89f8213a6c70ff20006259205f8adff4b1412486a0e3adb25b779a8d7304d92",
+  "intersects-repair-id.tsv": "c12a3447c46d04d85b22114cbebbab60b6749ac137021ec925b6bf6eddb01dce",
+  "intersects-repair-join.sql": "5b0c19d4804af421fe0e03cd7238bc404808c8805664c9104dfcb5e9571bb643",
+  "intersects-repair-join.tsv": "af5d2ed0259de4af42ff06bbd6804b2ea70bbc290fbf1b5cee060de6a069b3ab",
+  "intersects-repair-left-join.sql": "3a8265ca89f80bbdbc007030d84bc162ad3fefaef39770c27996bb64b22d41f2",
+  "intersects-repair-left-join.tsv": "29a9a89ae8b953772a720dd6db931b307c526af3fd7fc1520f194cc4cdd6ff1a",
+  "intersects-repair-mixed-collection-join.sql": "e624e34d24ffc460b35eae19c5e686cd1b719b9969aec0f3dd286b9543b63390",
+  "intersects-repair-mixed-collection-join.tsv": "255c3e69d27830fd9bd44fed7ab7483c025f1b36dbd5dee4b3ff5ce3400476b3",
+  "intersects-repair-mixed-collection-residual.sql": "105f9cca1924605c9e0d6911fa4375c851f4b1184f82df52b73cbcbfa966957b",
+  "intersects-repair-mixed-collection-residual.tsv": "61aa118bc49e1820a346f58a2d2fb3312fd26f03113cac805a98202316226e99",
+  "intersects-repair-not-exists.sql": "e761310b1cc0427cfd304f02fe88b1db204ca189497c0a51d61092ce5c33111b",
+  "intersects-repair-not-exists.tsv": "2fe890f2408620d3ad170547a1a13ae706bcbc200ba3552bc3d7c8f79909960c",
+  "intersects-repair-overlay-join.sql": "9629b793a28d48991cae76c92653e899fef16823ce7efa4ddb001fe72da36f9a",
+  "intersects-repair-overlay-join.tsv": "914206b0f0344280678a51a0cc743e165bd951b6fa26069b92f919fc785e43d6",
+  "intersects-repair-overlay-residual.sql": "2e381ddb07b5d0e0de1f813540cf0f702cd25be1412c889de99e016cd2ec8a45",
+  "intersects-repair-overlay-residual.tsv": "b198586cfd23d71f8ecc99641b97a0347e40147fb0d2c169a102bf4b109a6e88",
+  "intersects-repair-point.sql": "9bbb88cff50c252555dedb0b0072b19b73719d821c6440b7eec342bd718b4864",
+  "intersects-repair-point.tsv": "14e296fefda653561c77c93ec52d289ab59147f8d81f13b05287a6d20b3db90a",
+  "intersects-repair-residual.sql": "6571ddee58f8668d4a313ffa0d6f2a8cde23c4794e6a445c9c8e7f4fa6f32122",
+  "intersects-repair-residual.tsv": "9d71b7ba2a2a8e4138473b60a77c5b3ce8558883bba29adba130cc7cd36bd18d",
+  "intersects-repair.sql": "70b4e09b29601f0f863e6bd767189e2b5c14ed632da1c1278e5a33bb06ed5495",
+  "intersects-repair.tsv": "9af83197b10e0f7fcaf18d7a5303fa130137425a987dcb388016064016ca8705",
+  "intersects-repairs.sql": "bdb5f3860ba5f4ea6dad4878bebe34e077a6195a3f0dda54709405678883e73c",
+  "intersects-repairs.tsv": "c1f382b526c22bf073d779097f06e5c779dc76e396ff89d2af9d55b1543f18d4",
+  "intersects_operands.parquet": "a678d7a8d9639a7e066864a5d3f8545d824b34a4fa9a18b6f60e22d545f4847e",
+  "invalid-constant-demanded.sql": "d2f528ea84191c639cb94639bd545c76988080dbeb1bc572eac94934eb392c0f",
+  "invalid-constant.sql": "d8e956e2a5d875f7c61c55e26d994eb99021a0e0d450911ef2568b678833b919",
+  "invalid-constant.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "invalid-empty-method.sql": "db710dccfb8d675c3ac81c2d56e327e5e6cb96ae14d9827b2eb52173fbcdd8cb",
+  "invalid-first-method.sql": "c948ab65fec029a7ee60a75f338b2fe034b5a7b2397f11730c5177b5990695d5",
+  "invalid-keepcollapsed.sql": "cfe3495e1b1afdec9b0b798021d752e99f75a21c136e2e7878088a0054437b61",
+  "invalid-method-empty-rows.sql": "6a3615cfedc75177ede87104047f3edec9d3ae59ee941540ba2356fe9520489c",
+  "invalid-method.sql": "ad9eefa80c791c3476f7e822b834ba0627f23de0088dcf426a26890cf9fd37c1",
+  "invalid-parameter-left-join.sql": "f8ddbe6d3a553d927fc5aeb6d519257a9e3b6b3c330b72718bc650db3ae58588",
+  "invalid-parameter-left-join.tsv": "1260395d964ce653ccdd1f1b491113f746171b9a2322130f8b1d33db8c5b9193",
+  "invalid-parameter-limit.sql": "59dc2a3dfcccaa74a4aa2d610535550c4d3f27214d81a3f7aa1cb797d2b9c9f2",
+  "invalid-parameter-limit.tsv": "fe84c0dd6d0861b2255b73cafc20bc9d19b298a7c6d40924238458b9566da0b0",
+  "invalid-parameter-no-rows.sql": "fc7f6246aade6aaf662820ea39fe7ab2540e856648f24d3950acb2e533e16838",
+  "invalid-parameter-no-rows.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "invalid-parameter-null-rows.sql": "ff8a06c73147c6fd1cfdff8c14688fa5103e62c1a7802ae1ab091e529d4f0d79",
+  "invalid-parameter-null-rows.tsv": "fe84c0dd6d0861b2255b73cafc20bc9d19b298a7c6d40924238458b9566da0b0",
+  "invalid-separator.sql": "20a175311da15dd90d821af3c3a45b98c6eb0aebf46477a7b3bf194653433995",
+  "invalid-truncated.sql": "7ef7fb80dda43301c36e5d469a76513774e282095e1bcb832d779937626a7095",
+  "invalid.parquet": "7b2e071f53e760de930d49e8e1719b9d40e7c13b2716e3f5d52467fccbd03ccc",
+  "is-empty-projected-repair.sql": "3061905eee2f5b9990c1c9d27fdb7384856ada9fbcd2c74477dfe0dcb1b1d8ba",
+  "is-empty-projected-repair.tsv": "c12a3447c46d04d85b22114cbebbab60b6749ac137021ec925b6bf6eddb01dce",
+  "join-on-repair.sql": "f090d4f0b9a693aeaec473190784edb6b6053e1e3f2eacfede2693bec2012b74",
+  "join-on-repair.tsv": "166d43d2aedaa9763ef7d3f3331d58625586cce06bdac6674db0d252f018f9c8",
+  "mixed.parquet": "eb3f8558bb787546d215d67fa41f20cf1a8bc0315adc570d905d662cac287d1b",
+  "probes.parquet": "14e5d6f930bb44288a9e4f07ca5798d342d0d6cacd308bf2842af324424c5792",
+  "pts.parquet": "d634957bc463a96074f3ad22a1faee866d0e82c360820aead171edb229ae5083",
+  "repair-beside-input.sql": "7382d0eddad0de0d0b06586b69a9da8ed9aab31b3266847e13395b01afc12818",
+  "repair-beside-input.tsv": "f3a90c70a3434058f2036ee0c204ddf3ab873d5c436754af03344ea35d87bc04",
+  "repair-constant.sql": "f9f9075751e0262ae28117418317c8d722ece4c6d771afba636fa26a3e0b2e12",
+  "repair-constant.tsv": "982b7b36c78b1195cfbda2d377eef7843483493d0ca36fe875a1e0fb28bf4123",
+  "repair-fanout.sql": "92e15d0c9c3a9b4f0e53e76fb4069239ded9050afed6831e32e17102bcb52274",
+  "repair-fanout.tsv": "e3880f62a26f1ec46bdf5958a73fd16ea5062465c7042c757a46a8de8e8a39f1",
+  "repair-filtered.sql": "eeffa77ebb92e3b987de23e8ba9eb05621b2515ba0c1f355a11ad7c8647018ca",
+  "repair-filtered.tsv": "17cc90d64f808732029d6d0b76c1328d89901f20aacec40060ee4f02306de421",
+  "repair-join.sql": "dee160ec9a452eb1de87b81a5060549b5ff7f144bc7c0edd3337bda65370e6f8",
+  "repair-join.tsv": "48788b0bc709e073685b80823699f6ba798c7b2ca4bc1b9df4c62db9c887d4aa",
+  "repair-left-join.sql": "3626280d607db1b79c1728ad24531d24542db9051639f0bee2ec33275f1f3552",
+  "repair-left-join.tsv": "c1e032674e1010a89bca66d4d032bbde93f0ab2ed4b995bcb00236c42b1ef9f9",
+  "repair-null-parameter.sql": "4c84ff3783fe011bd41b1c1dd59cb6fabe839e56588f1ac66502948e25582b98",
+  "repair-null-parameter.tsv": "a65e2eb5a1c0b79118971a098be167eb0929b87a690d3e5ae0273be349ed1385",
+  "repair-sorted.sql": "d51d2bb5501f84d45dfe82cb686bb73dae2c9eef7312ed411c1bfc66abd9250c",
+  "repair-sorted.tsv": "6f3b39a9e904218f78a2432e7d6fa5a42f54d0fa08ae8bcbed969257fa6e15ae",
+  "repair-subquery.sql": "59fcde94531c4fa734df14ef4deab89bb6c513bb7a07244c7b7efdaa93d4f89e",
+  "repair-subquery.tsv": "6ab08d8e873037650f51068e10b82f3200064a89051deeec293d7d537c7fece9",
+  "repair-top.sql": "ef239ad6307035c41986d7ff7c21df680c9c9f744d303f3122110a52c2ab21b9",
+  "repair-top.tsv": "fb116521a68c6c742705602882f0ca34b1d4f4c71990bc5bcc98944cb4ac3acc",
+  "repair.sql": "6c29a0a10ace3b470f7e61584dc04bd0f551f42b7b8a56e6a080daf6b1f98573",
+  "repair.tsv": "e34cb1b56d199c0010bd3a9c9a97bbcdf05d67bb73c638bb9c831fc85d2bda05",
+  "shapes.parquet": "48f96d9378aa5c0126cf38aa42b5c90684af0d051e87eaaab84f0a138b285cfc",
+  "undeclared-point.sql": "5b2b38e830f7759d4a066dcd3df88ccbe417b7b7afa4fcd6da8d7ec7a4694eb4",
+  "within-repair-polygons.sql": "14c529f71f5178dad264c87f4334a46a3f743e08cdef28130072eadba99ef903",
+  "within-repair-polygons.tsv": "8ae42f5767fb384286ad2b1c08ccde55b88494a63e74c82a3df06e1904e95a7c",
+  "xyz.sql": "8ebc84df55e3ac6b8c7e0a8629e1f4a6e33f8d181c37672b0c515f20788da1a3",
+  "zones.parquet": "6e8a66dd4b0fd23d95db3b45a2e2dcbffb3ec8f54bea156e5abd926e30a5bab3",
+  "zs.parquet": "f485255335c018fa1988984f9f47b1fb2f7b526ff38fa94bf35b2c9f296f3f95"
+ },
+ "signatures": [
+  {
+   "axes": "xyz",
+   "name": "polygonz-integer-parameters",
+   "parameters": "1",
+   "postgresql": {
+    "message": "function st_makevalid(geometry, integer) does not exist",
+    "sqlstate": "42883"
+   }
+  },
+  {
+   "axes": "xym",
+   "name": "polygonm-integer-parameters",
+   "parameters": "1",
+   "postgresql": {
+    "message": "function st_makevalid(geometry, integer) does not exist",
+    "sqlstate": "42883"
+   }
+  },
+  {
+   "axes": "xyzm",
+   "name": "polygonzm-integer-parameters",
+   "parameters": "1",
+   "postgresql": {
+    "message": "function st_makevalid(geometry, integer) does not exist",
+    "sqlstate": "42883"
+   }
+  }
+ ],
+ "tables": [
+  "shapes",
+  "zones",
+  "pts",
+  "mixed",
+  "zs",
+  "probes",
+  "collapsed",
+  "invalid",
+  "intersects_operands",
+  "declared_intersects_operands",
+  "declared_collection_intersects_operands"
+ ]
+}

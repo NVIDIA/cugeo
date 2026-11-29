@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "kind": "spatialbench-q12-local-files",
+  "sql": "-- Q12: Rank trip pickups by the average distance to their 5 nearest buildings (KNN join).\n-- The top results are the most isolated pickups (farthest from surrounding buildings).\nWITH trip_with_geom AS (\n   SELECT t_tripkey, ST_GeomFromWKB(t_pickuploc) as pickup_geom\n   FROM trip\n),\n    building_with_geom AS (\n        SELECT ST_GeomFromWKB(b_boundary) as boundary_geom\n        FROM building\n    ),\n    knn AS (\n        SELECT\n            t.t_tripkey,\n            ST_Distance(t.pickup_geom, b.boundary_geom) AS distance_to_building\n        FROM trip_with_geom t JOIN building_with_geom b\n                                  ON ST_KNN(t.pickup_geom, b.boundary_geom, 5, FALSE)\n    )\nSELECT\n   t_tripkey,\n   AVG(distance_to_building) AS avg_distance_to_5_nearest\nFROM knn\nGROUP BY t_tripkey\nORDER BY avg_distance_to_5_nearest DESC, t_tripkey ASC\nLIMIT 100 -- Return only the top 100 most-isolated pickups (bounded result set)\n",
+  "tables": {
+    "trip": {
+      "path": "trip.parquet",
+      "format": "parquet",
+      "geometry_encoding": {
+        "t_pickuploc": "WKB"
+      },
+      "projected_columns": [
+        "t_pickuploc",
+        "t_tripkey"
+      ],
+      "source_field_ids": {
+        "t_pickuploc": 0,
+        "t_tripkey": 2
+      }
+    },
+    "building": {
+      "path": "building.parquet",
+      "format": "parquet",
+      "geometry_encoding": {
+        "b_boundary": "WKB"
+      },
+      "projected_columns": [
+        "b_boundary"
+      ],
+      "source_field_ids": {
+        "b_boundary": 0
+      }
+    },
+    "ride_log": {
+      "path": "ride-log-renamed.parquet",
+      "format": "parquet",
+      "geometry_encoding": {
+        "origin_blob": "WKB"
+      },
+      "projected_columns": [
+        "origin_blob",
+        "ride_ref"
+      ],
+      "source_field_ids": {
+        "origin_blob": 1,
+        "ride_ref": 2
+      }
+    },
+    "structure_dim": {
+      "path": "structure-renamed.parquet",
+      "format": "parquet",
+      "geometry_encoding": {
+        "footprint_blob": "WKB"
+      },
+      "projected_columns": [
+        "footprint_blob"
+      ],
+      "source_field_ids": {
+        "footprint_blob": 1
+      }
+    }
+  },
+  "inputs": {
+    "trip": {
+      "row_count": 108,
+      "parquet_row_group_size": 29,
+      "parquet_row_group_count": 4,
+      "sha256": "f4868c542d0ec5b91d7ce5782fcaa07fb66ee39c90a244812552f08987ebcdb1"
+    },
+    "building": {
+      "row_count": 10,
+      "parquet_row_group_size": 4,
+      "parquet_row_group_count": 3,
+      "sha256": "05f5a334d351445b98b0bab377b3a227b9c9b259333d5d6d226d8d6584167581"
+    },
+    "ride_log": {
+      "row_count": 108,
+      "parquet_row_group_size": 31,
+      "parquet_row_group_count": 4,
+      "sha256": "8e1bdce744a5779ff80ce3a05f2d22556b2ee8bfbacf3d569a376ab9eaf04853"
+    },
+    "structure_dim": {
+      "row_count": 10,
+      "parquet_row_group_size": 6,
+      "parquet_row_group_count": 2,
+      "sha256": "de6922bcd4647e1f2d3bf3602ebb6f09aff1a209bbd9ef58de2fc17a5da06ded"
+    }
+  },
+  "expected": {
+    "path": "q12-expected.json",
+    "sha256": "dc21cd751327c7ae8ea78cfc026477b545c65a12df357858e268334def8b5edd",
+    "row_count": 100,
+    "renamed_path": "renamed-q12-expected.json",
+    "renamed_sha256": "b70254dd4cecb1618ccf98755a0859add491baa2c41554e18f2928f45d7472d0",
+    "renamed_row_count": 37
+  },
+  "sf1_oracle": {
+    "metadata_path": "../spatialbench-q12/sf1-expected.json",
+    "row_count": 100,
+    "canonical_tsv_sha256": "922f6e9788216f05bf6a7ab704ad46e4115ac6b4f86b6868f0d76365e526ce81"
+  },
+  "reference_semantics": {
+    "knn": "five nearest target rows per valid left row; duplicate targets remain distinct",
+    "null_empty": "NULL and typed-empty query or target geometry emits no KNN pair",
+    "ties": "stable target source row is an internal tie break; tied fifth-neighbor distance leaves the observable average unchanged",
+    "average": "Float64 AVG over the complete KNN bag for each trip key"
+  },
+  "parquet_layout": {
+    "compression": "NONE",
+    "data_page_size_bytes": 256,
+    "write_batch_size": 8
+  }
+}

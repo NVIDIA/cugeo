@@ -1,0 +1,35 @@
+{
+ "capture_sha256": "e3005017c3d2e0124fbbc18de2e79137ad064511d4356232443958af0684f64e",
+ "cases": [
+  {
+   "name": "hit-rows"
+  }
+ ],
+ "generator": "not in the repository: tools/bounded_filtered_read_file_fixture.py; removed with the live PostGIS reference",
+ "integer_cases": [
+  {
+   "name": "keyed-hit-rows"
+  }
+ ],
+ "marked_row_groups": 7,
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\"",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "hit-rows.sql": "3d895afbb877a178b9354503aae2a1419bcfbe9cfa6323d10311458e62170d43",
+  "hit-rows.tsv": "7e056e901702e2dfedfec7051fdc1b426be375419778347f136a338b52a643f9",
+  "integer-cases.tsv": "66f60b30f359aad11aafa82b2247a50e1be30e2cd83152e319ad2a4e6c62a089",
+  "keyed-hit-rows.sql": "a786527cf441b52ec38c9d3510bfd8778c16dc8070855cede756a7a654103096",
+  "keyed-hit-rows.tsv": "2e12c41b189d4bb4c129b1dc5a9639d24d29b217d29c15f2db4f424ac7751918",
+  "keyed.parquet": "d2ded6f399b7218b6eaca1db1a5465a90cfa597b09a90cce856c434925179edf",
+  "wide.parquet": "54a98de0056bb4a992edf611fa54828d639cfa92cc56b8ec8e78fa60b0ff6d7f"
+ }
+}

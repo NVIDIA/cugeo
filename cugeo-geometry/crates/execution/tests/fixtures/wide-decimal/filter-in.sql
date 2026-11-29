@@ -1,0 +1,1 @@
+SELECT id, d19_0 FROM wd WHERE d19_0 IN (0, 1, -1, 42)

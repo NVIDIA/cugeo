@@ -1,0 +1,1266 @@
+{
+ "capture_sha256": "2451b707b34f02143537286c1e759dbba3b70a720b00ebc690d053042b70e36f",
+ "cases": [
+  {
+   "columns": [
+    {
+     "name": "n",
+     "oid": 20,
+     "sql_type": {
+      "name": "int8",
+      "schema": "pg_catalog"
+     },
+     "type": "bigint",
+     "typmod": -1
+    }
+   ],
+   "error": null,
+   "inputs": [],
+   "name": "pub_count_unit",
+   "rows": [
+    [
+     "1"
+    ]
+   ],
+   "sql": "SELECT count(*) AS n"
+  },
+  {
+   "columns": [
+    {
+     "name": "n",
+     "oid": 20,
+     "sql_type": {
+      "name": "int8",
+      "schema": "pg_catalog"
+     },
+     "type": "bigint",
+     "typmod": -1
+    }
+   ],
+   "error": null,
+   "inputs": [],
+   "name": "pub_count_unit_false",
+   "rows": [
+    [
+     "0"
+    ]
+   ],
+   "sql": "SELECT count(*) AS n WHERE false"
+  },
+  {
+   "columns": [
+    {
+     "name": "v",
+     "oid": 20,
+     "sql_type": {
+      "name": "int8",
+      "schema": "pg_catalog"
+     },
+     "type": "bigint",
+     "typmod": -1
+    }
+   ],
+   "error": null,
+   "inputs": [],
+   "name": "pub_scalar_subquery",
+   "rows": [
+    [
+     "1"
+    ]
+   ],
+   "sql": "SELECT (SELECT 1::int8) AS v"
+  },
+  {
+   "columns": [
+    {
+     "name": "e",
+     "oid": 16,
+     "sql_type": {
+      "name": "bool",
+      "schema": "pg_catalog"
+     },
+     "type": "boolean",
+     "typmod": -1
+    }
+   ],
+   "error": null,
+   "inputs": [],
+   "name": "pub_exists_unit",
+   "rows": [
+    [
+     "t"
+    ]
+   ],
+   "sql": "SELECT EXISTS (SELECT 1) AS e"
+  },
+  {
+   "columns": [
+    {
+     "name": "i_key",
+     "oid": 23,
+     "sql_type": {
+      "name": "int4",
+      "schema": "pg_catalog"
+     },
+     "type": "integer",
+     "typmod": -1
+    }
+   ],
+   "error": null,
+   "inputs": [
+    "items"
+   ],
+   "name": "pub_unit_equi_join",
+   "rows": [
+    [
+     "1"
+    ]
+   ],
+   "sql": "SELECT i.i_key FROM items i\nJOIN (SELECT 1::int4 AS k) p ON i.i_key = p.k"
+  },
+  {
+   "columns": [
+    {
+     "name": "b",
+     "oid": 16,
+     "sql_type": {
+      "name": "bool",
+      "schema": "pg_catalog"
+     },
+     "type": "boolean",
+     "typmod": -1
+    },
+    {
+     "name": "i4",
+     "oid": 23,
+     "sql_type": {
+      "name": "int4",
+      "schema": "pg_catalog"
+     },
+     "type": "integer",
+     "typmod": -1
+    },
+    {
+     "name": "i8",
+     "oid": 20,
+     "sql_type": {
+      "name": "int8",
+      "schema": "pg_catalog"
+     },
+     "type": "bigint",
+     "typmod": -1
+    },
+    {
+     "name": "f",
+     "oid": 701,
+     "sql_type": {
+      "name": "float8",
+      "schema": "pg_catalog"
+     },
+     "type": "double precision",
+     "typmod": -1
+    },
+    {
+     "name": "s",
+     "oid": 25,
+     "sql_type": {
+      "name": "text",
+      "schema": "pg_catalog"
+     },
+     "type": "text",
+     "typmod": -1
+    },
+    {
+     "name": "n",
+     "oid": 1700,
+     "sql_type": {
+      "name": "numeric",
+      "schema": "pg_catalog"
+     },
+     "type": "numeric",
+     "typmod": -1
+    },
+    {
+     "name": "ts",
+     "oid": 1114,
+     "sql_type": {
+      "name": "timestamp",
+      "schema": "pg_catalog"
+     },
+     "type": "timestamp without time zone",
+     "typmod": -1
+    },
+    {
+     "name": "iv",
+     "oid": 1186,
+     "sql_type": {
+      "name": "interval",
+      "schema": "pg_catalog"
+     },
+     "type": "interval",
+     "typmod": -1
+    }
+   ],
+   "error": null,
+   "inputs": [],
+   "name": "pub_literals",
+   "rows": [
+    [
+     "t",
+     "7",
+     "9000000000",
+     "1.5",
+     "\u00e4",
+     "12.34",
+     "2024-01-02 03:04:05.000006",
+     "1 day 02:00:00.000003"
+    ]
+   ],
+   "sql": "SELECT true AS b, 7::int4 AS i4, 9000000000::int8 AS i8, 1.5::float8 AS f,\n '\u00e4'::text AS s, 12.34::numeric AS n, TIMESTAMP '2024-01-02 03:04:05.000006' AS ts,\n INTERVAL '1 day 02:00:00.000003' AS iv"
+  },
+  {
+   "columns": [
+    {
+     "name": "b",
+     "oid": 16,
+     "sql_type": {
+      "name": "bool",
+      "schema": "pg_catalog"
+     },
+     "type": "boolean",
+     "typmod": -1
+    },
+    {
+     "name": "i4",
+     "oid": 23,
+     "sql_type": {
+      "name": "int4",
+      "schema": "pg_catalog"
+     },
+     "type": "integer",
+     "typmod": -1
+    },
+    {
+     "name": "i8",
+     "oid": 20,
+     "sql_type": {
+      "name": "int8",
+      "schema": "pg_catalog"
+     },
+     "type": "bigint",
+     "typmod": -1
+    },
+    {
+     "name": "f",
+     "oid": 701,
+     "sql_type": {
+      "name": "float8",
+      "schema": "pg_catalog"
+     },
+     "type": "double precision",
+     "typmod": -1
+    },
+    {
+     "name": "s",
+     "oid": 25,
+     "sql_type": {
+      "name": "text",
+      "schema": "pg_catalog"
+     },
+     "type": "text",
+     "typmod": -1
+    },
+    {
+     "name": "n",
+     "oid": 1700,
+     "sql_type": {
+      "name": "numeric",
+      "schema": "pg_catalog"
+     },
+     "type": "numeric",
+     "typmod": -1
+    },
+    {
+     "name": "ts",
+     "oid": 1114,
+     "sql_type": {
+      "name": "timestamp",
+      "schema": "pg_catalog"
+     },
+     "type": "timestamp without time zone",
+     "typmod": -1
+    },
+    {
+     "name": "iv",
+     "oid": 1186,
+     "sql_type": {
+      "name": "interval",
+      "schema": "pg_catalog"
+     },
+     "type": "interval",
+     "typmod": -1
+    },
+    {
+     "name": "g",
+     "oid": 48025,
+     "sql_type": {
+      "name": "geometry",
+      "schema": "public"
+     },
+     "type": "geometry",
+     "typmod": -1
+    },
+    {
+     "name": "e",
+     "oid": 16,
+     "sql_type": {
+      "name": "bool",
+      "schema": "pg_catalog"
+     },
+     "type": "boolean",
+     "typmod": -1
+    }
+   ],
+   "error": null,
+   "inputs": [],
+   "name": "pub_typed_nulls",
+   "rows": [
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   ],
+   "sql": "SELECT NULL::boolean AS b, NULL::int4 AS i4, NULL::int8 AS i8,\n NULL::float8 AS f, NULL::text AS s, NULL::numeric AS n, NULL::timestamp AS ts,\n NULL::interval AS iv, NULL::geometry AS g, ST_IsEmpty(NULL::geometry) AS e"
+  },
+  {
+   "columns": [
+    {
+     "name": "inset_fraction",
+     "oid": 701,
+     "sql_type": {
+      "name": "float8",
+      "schema": "pg_catalog"
+     },
+     "type": "double precision",
+     "typmod": -1
+    }
+   ],
+   "error": null,
+   "inputs": [],
+   "name": "pub_parameters",
+   "rows": [
+    [
+     "0.2"
+    ]
+   ],
+   "sql": "WITH parameters AS (SELECT 0.2::double precision AS inset_fraction)\nSELECT * FROM parameters"
+  },
+  {
+   "columns": [
+    {
+     "name": "Inset Fraction",
+     "oid": 701,
+     "sql_type": {
+      "name": "float8",
+      "schema": "pg_catalog"
+     },
+     "type": "double precision",
+     "typmod": -1
+    },
+    {
+     "name": "k",
+     "oid": 701,
+     "sql_type": {
+      "name": "float8",
+      "schema": "pg_catalog"
+     },
+     "type": "double precision",
+     "typmod": -1
+    }
+   ],
+   "error": null,
+   "inputs": [],
+   "name": "pub_parameters_aliases",
+   "rows": [
+    [
+     "0.2",
+     "0.2"
+    ]
+   ],
+   "sql": "WITH parameters AS (SELECT 0.2::double precision AS inset_fraction)\nSELECT inset_fraction AS \"Inset Fraction\", inset_fraction AS k FROM parameters"
+  },
+  {
+   "columns": [
+    {
+     "name": "v",
+     "oid": 23,
+     "sql_type": {
+      "name": "int4",
+      "schema": "pg_catalog"
+     },
+     "type": "integer",
+     "typmod": -1
+    }
+   ],
+   "error": null,
+   "inputs": [],
+   "name": "pub_false_filter",
+   "rows": [],
+   "sql": "SELECT 1 AS v WHERE false"
+  },
+  {
+   "columns": [
+    {
+     "name": "inset_fraction",
+     "oid": 701,
+     "sql_type": {
+      "name": "float8",
+      "schema": "pg_catalog"
+     },
+     "type": "double precision",
+     "typmod": -1
+    }
+   ],
+   "error": null,
+   "inputs": [],
+   "name": "pub_parameters_false_filter",
+   "rows": [],
+   "sql": "WITH parameters AS (SELECT 0.2::double precision AS inset_fraction)\nSELECT inset_fraction FROM parameters WHERE inset_fraction > 1"
+  },
+  {
+   "columns": [
+    {
+     "name": "i_key",
+     "oid": 23,
+     "sql_type": {
+      "name": "int4",
+      "schema": "pg_catalog"
+     },
+     "type": "integer",
+     "typmod": -1
+    },
+    {
+     "name": "i_owner",
+     "oid": 23,
+     "sql_type": {
+      "name": "int4",
+      "schema": "pg_catalog"
+     },
+     "type": "integer",
+     "typmod": -1
+    },
+    {
+     "name": "i_label",
+     "oid": 25,
+     "sql_type": {
+      "name": "text",
+      "schema": "pg_catalog"
+     },
+     "type": "text",
+     "typmod": -1
+    },
+    {
+     "name": "inset_fraction",
+     "oid": 701,
+     "sql_type": {
+      "name": "float8",
+      "schema": "pg_catalog"
+     },
+     "type": "double precision",
+     "typmod": -1
+    }
+   ],
+   "error": null,
+   "inputs": [
+    "items"
+   ],
+   "name": "pub_join_unit_left",
+   "rows": [
+    [
+     "1",
+     "10",
+     "alpha",
+     "0.2"
+    ],
+    [
+     "2",
+     "20",
+     "beta",
+     "0.2"
+    ],
+    [
+     "3",
+     "10",
+     null,
+     "0.2"
+    ],
+    [
+     "4",
+     null,
+     "gamma",
+     "0.2"
+    ],
+    [
+     "5",
+     "30",
+     "",
+     "0.2"
+    ],
+    [
+     "6",
+     "20",
+     "delta",
+     "0.2"
+    ]
+   ],
+   "sql": "WITH parameters AS (SELECT 0.2::double precision AS inset_fraction)\nSELECT i.i_key, i.i_owner, i.i_label, p.inset_fraction FROM parameters p CROSS JOIN items i"
+  },
+  {
+   "columns": [
+    {
+     "name": "i_key",
+     "oid": 23,
+     "sql_type": {
+      "name": "int4",
+      "schema": "pg_catalog"
+     },
+     "type": "integer",
+     "typmod": -1
+    },
+    {
+     "name": "i_owner",
+     "oid": 23,
+     "sql_type": {
+      "name": "int4",
+      "schema": "pg_catalog"
+     },
+     "type": "integer",
+     "typmod": -1
+    },
+    {
+     "name": "i_label",
+     "oid": 25,
+     "sql_type": {
+      "name": "text",
+      "schema": "pg_catalog"
+     },
+     "type": "text",
+     "typmod": -1
+    },
+    {
+     "name": "inset_fraction",
+     "oid": 701,
+     "sql_type": {
+      "name": "float8",
+      "schema": "pg_catalog"
+     },
+     "type": "double precision",
+     "typmod": -1
+    }
+   ],
+   "error": null,
+   "inputs": [
+    "items"
+   ],
+   "name": "pub_join_unit_right",
+   "rows": [
+    [
+     "1",
+     "10",
+     "alpha",
+     "0.2"
+    ],
+    [
+     "2",
+     "20",
+     "beta",
+     "0.2"
+    ],
+    [
+     "3",
+     "10",
+     null,
+     "0.2"
+    ],
+    [
+     "4",
+     null,
+     "gamma",
+     "0.2"
+    ],
+    [
+     "5",
+     "30",
+     "",
+     "0.2"
+    ],
+    [
+     "6",
+     "20",
+     "delta",
+     "0.2"
+    ]
+   ],
+   "sql": "WITH parameters AS (SELECT 0.2::double precision AS inset_fraction)\nSELECT i.i_key, i.i_owner, i.i_label, p.inset_fraction FROM items i CROSS JOIN parameters p"
+  },
+  {
+   "columns": [
+    {
+     "name": "i_key",
+     "oid": 23,
+     "sql_type": {
+      "name": "int4",
+      "schema": "pg_catalog"
+     },
+     "type": "integer",
+     "typmod": -1
+    },
+    {
+     "name": "i_owner",
+     "oid": 23,
+     "sql_type": {
+      "name": "int4",
+      "schema": "pg_catalog"
+     },
+     "type": "integer",
+     "typmod": -1
+    },
+    {
+     "name": "i_flag",
+     "oid": 16,
+     "sql_type": {
+      "name": "bool",
+      "schema": "pg_catalog"
+     },
+     "type": "boolean",
+     "typmod": -1
+    },
+    {
+     "name": "i_count",
+     "oid": 20,
+     "sql_type": {
+      "name": "int8",
+      "schema": "pg_catalog"
+     },
+     "type": "bigint",
+     "typmod": -1
+    },
+    {
+     "name": "i_score",
+     "oid": 701,
+     "sql_type": {
+      "name": "float8",
+      "schema": "pg_catalog"
+     },
+     "type": "double precision",
+     "typmod": -1
+    },
+    {
+     "name": "i_label",
+     "oid": 25,
+     "sql_type": {
+      "name": "text",
+      "schema": "pg_catalog"
+     },
+     "type": "text",
+     "typmod": -1
+    },
+    {
+     "name": "i_blob",
+     "oid": 17,
+     "sql_type": {
+      "name": "bytea",
+      "schema": "pg_catalog"
+     },
+     "type": "bytea",
+     "typmod": -1
+    },
+    {
+     "name": "i_seen_us",
+     "oid": 1114,
+     "sql_type": {
+      "name": "timestamp",
+      "schema": "pg_catalog"
+     },
+     "type": "timestamp without time zone",
+     "typmod": -1
+    },
+    {
+     "name": "i_seen_ms",
+     "oid": 1114,
+     "sql_type": {
+      "name": "timestamp",
+      "schema": "pg_catalog"
+     },
+     "type": "timestamp without time zone",
+     "typmod": -1
+    },
+    {
+     "name": "inset_fraction",
+     "oid": 701,
+     "sql_type": {
+      "name": "float8",
+      "schema": "pg_catalog"
+     },
+     "type": "double precision",
+     "typmod": -1
+    }
+   ],
+   "error": null,
+   "inputs": [
+    "items"
+   ],
+   "name": "pub_join_star",
+   "rows": [
+    [
+     "1",
+     "10",
+     "t",
+     "7",
+     "1.5",
+     "alpha",
+     "\\x0102",
+     "2024-01-02 03:04:05",
+     "2024-01-02 03:04:00",
+     "0.2"
+    ],
+    [
+     "2",
+     "20",
+     "f",
+     "-3",
+     null,
+     "beta",
+     "\\x00ff",
+     "2024-01-02 03:04:05.001001",
+     "2024-01-02 03:04:01",
+     "0.2"
+    ],
+    [
+     "3",
+     "10",
+     null,
+     "0",
+     "-2.25",
+     null,
+     null,
+     "2024-01-02 03:04:05.002002",
+     "2024-01-02 03:04:02",
+     "0.2"
+    ],
+    [
+     "4",
+     null,
+     "t",
+     "9000000000",
+     "0",
+     "gamma",
+     "\\x",
+     "2024-01-02 03:04:05.003003",
+     "2024-01-02 03:04:03",
+     "0.2"
+    ],
+    [
+     "5",
+     "30",
+     "f",
+     "12",
+     "10000000000",
+     "",
+     "\\x616263",
+     "2024-01-02 03:04:05.004004",
+     "2024-01-02 03:04:04",
+     "0.2"
+    ],
+    [
+     "6",
+     "20",
+     "t",
+     "5",
+     "3",
+     "delta",
+     "\\x7f",
+     null,
+     "2024-01-02 03:04:05",
+     "0.2"
+    ]
+   ],
+   "sql": "WITH parameters AS (SELECT 0.2::double precision AS inset_fraction)\nSELECT * FROM items CROSS JOIN parameters"
+  },
+  {
+   "columns": [
+    {
+     "name": "i_owner",
+     "oid": 23,
+     "sql_type": {
+      "name": "int4",
+      "schema": "pg_catalog"
+     },
+     "type": "integer",
+     "typmod": -1
+    },
+    {
+     "name": "inset_fraction",
+     "oid": 701,
+     "sql_type": {
+      "name": "float8",
+      "schema": "pg_catalog"
+     },
+     "type": "double precision",
+     "typmod": -1
+    }
+   ],
+   "error": null,
+   "inputs": [
+    "items"
+   ],
+   "name": "pub_join_duplicates",
+   "rows": [
+    [
+     "10",
+     "0.2"
+    ],
+    [
+     "10",
+     "0.2"
+    ],
+    [
+     "20",
+     "0.2"
+    ],
+    [
+     "20",
+     "0.2"
+    ],
+    [
+     "30",
+     "0.2"
+    ],
+    [
+     null,
+     "0.2"
+    ]
+   ],
+   "sql": "WITH parameters AS (SELECT 0.2::double precision AS inset_fraction)\nSELECT i.i_owner, p.inset_fraction FROM items i CROSS JOIN parameters p"
+  },
+  {
+   "columns": [
+    {
+     "name": "c_custkey",
+     "oid": 20,
+     "sql_type": {
+      "name": "int8",
+      "schema": "pg_catalog"
+     },
+     "type": "bigint",
+     "typmod": -1
+    },
+    {
+     "name": "c_name",
+     "oid": 25,
+     "sql_type": {
+      "name": "text",
+      "schema": "pg_catalog"
+     },
+     "type": "text",
+     "typmod": -1
+    },
+    {
+     "name": "inset_fraction",
+     "oid": 701,
+     "sql_type": {
+      "name": "float8",
+      "schema": "pg_catalog"
+     },
+     "type": "double precision",
+     "typmod": -1
+    }
+   ],
+   "error": null,
+   "inputs": [
+    "customer"
+   ],
+   "name": "pub_join_empty_unit_left",
+   "rows": [],
+   "sql": "WITH parameters AS (SELECT 0.2::double precision AS inset_fraction)\nSELECT c.c_custkey, c.c_name, p.inset_fraction FROM parameters p CROSS JOIN customer c"
+  },
+  {
+   "columns": [
+    {
+     "name": "c_custkey",
+     "oid": 20,
+     "sql_type": {
+      "name": "int8",
+      "schema": "pg_catalog"
+     },
+     "type": "bigint",
+     "typmod": -1
+    },
+    {
+     "name": "c_name",
+     "oid": 25,
+     "sql_type": {
+      "name": "text",
+      "schema": "pg_catalog"
+     },
+     "type": "text",
+     "typmod": -1
+    },
+    {
+     "name": "inset_fraction",
+     "oid": 701,
+     "sql_type": {
+      "name": "float8",
+      "schema": "pg_catalog"
+     },
+     "type": "double precision",
+     "typmod": -1
+    }
+   ],
+   "error": null,
+   "inputs": [
+    "customer"
+   ],
+   "name": "pub_join_empty_unit_right",
+   "rows": [],
+   "sql": "WITH parameters AS (SELECT 0.2::double precision AS inset_fraction)\nSELECT c.c_custkey, c.c_name, p.inset_fraction FROM customer c CROSS JOIN parameters p"
+  },
+  {
+   "columns": [
+    {
+     "name": "i_key",
+     "oid": 23,
+     "sql_type": {
+      "name": "int4",
+      "schema": "pg_catalog"
+     },
+     "type": "integer",
+     "typmod": -1
+    },
+    {
+     "name": "i_score",
+     "oid": 701,
+     "sql_type": {
+      "name": "float8",
+      "schema": "pg_catalog"
+     },
+     "type": "double precision",
+     "typmod": -1
+    },
+    {
+     "name": "shifted",
+     "oid": 701,
+     "sql_type": {
+      "name": "float8",
+      "schema": "pg_catalog"
+     },
+     "type": "double precision",
+     "typmod": -1
+    }
+   ],
+   "error": null,
+   "inputs": [
+    "items"
+   ],
+   "name": "pub_join_add",
+   "rows": [
+    [
+     "1",
+     "1.5",
+     "1.7"
+    ],
+    [
+     "2",
+     null,
+     null
+    ],
+    [
+     "3",
+     "-2.25",
+     "-2.05"
+    ],
+    [
+     "4",
+     "0",
+     "0.2"
+    ],
+    [
+     "5",
+     "10000000000",
+     "10000000000.2"
+    ],
+    [
+     "6",
+     "3",
+     "3.2"
+    ]
+   ],
+   "sql": "WITH parameters AS (SELECT 0.2::double precision AS inset_fraction)\nSELECT i.i_key, i.i_score, i.i_score + p.inset_fraction AS shifted FROM items i CROSS JOIN parameters p"
+  },
+  {
+   "columns": [
+    {
+     "name": "i_key",
+     "oid": 23,
+     "sql_type": {
+      "name": "int4",
+      "schema": "pg_catalog"
+     },
+     "type": "integer",
+     "typmod": -1
+    },
+    {
+     "name": "i_score",
+     "oid": 701,
+     "sql_type": {
+      "name": "float8",
+      "schema": "pg_catalog"
+     },
+     "type": "double precision",
+     "typmod": -1
+    },
+    {
+     "name": "shifted",
+     "oid": 701,
+     "sql_type": {
+      "name": "float8",
+      "schema": "pg_catalog"
+     },
+     "type": "double precision",
+     "typmod": -1
+    }
+   ],
+   "error": null,
+   "inputs": [
+    "items"
+   ],
+   "name": "pub_join_add_null",
+   "rows": [
+    [
+     "1",
+     "1.5",
+     null
+    ],
+    [
+     "2",
+     null,
+     null
+    ],
+    [
+     "3",
+     "-2.25",
+     null
+    ],
+    [
+     "4",
+     "0",
+     null
+    ],
+    [
+     "5",
+     "10000000000",
+     null
+    ],
+    [
+     "6",
+     "3",
+     null
+    ]
+   ],
+   "sql": "WITH parameters AS (SELECT NULL::double precision AS inset_fraction)\nSELECT i.i_key, i.i_score, i.i_score + p.inset_fraction AS shifted FROM parameters p CROSS JOIN items i"
+  },
+  {
+   "columns": [
+    {
+     "name": "c_custkey",
+     "oid": 20,
+     "sql_type": {
+      "name": "int8",
+      "schema": "pg_catalog"
+     },
+     "type": "bigint",
+     "typmod": -1
+    },
+    {
+     "name": "shifted",
+     "oid": 701,
+     "sql_type": {
+      "name": "float8",
+      "schema": "pg_catalog"
+     },
+     "type": "double precision",
+     "typmod": -1
+    }
+   ],
+   "error": null,
+   "inputs": [
+    "customer"
+   ],
+   "name": "pub_join_empty_add",
+   "rows": [],
+   "sql": "WITH parameters AS (SELECT 0.2::double precision AS inset_fraction)\nSELECT c.c_custkey, c.c_custkey + p.inset_fraction AS shifted FROM customer c CROSS JOIN parameters p"
+  },
+  {
+   "columns": [
+    {
+     "name": "x",
+     "oid": 20,
+     "sql_type": {
+      "name": "int8",
+      "schema": "pg_catalog"
+     },
+     "type": "bigint",
+     "typmod": -1
+    },
+    {
+     "name": "y",
+     "oid": 25,
+     "sql_type": {
+      "name": "text",
+      "schema": "pg_catalog"
+     },
+     "type": "text",
+     "typmod": -1
+    }
+   ],
+   "error": null,
+   "inputs": [],
+   "name": "pub_join_unit_unit",
+   "rows": [
+    [
+     "1",
+     "y"
+    ]
+   ],
+   "sql": "WITH a AS (SELECT 1::int8 AS x), b AS (SELECT 'y'::text AS y)\nSELECT a.x, b.y FROM a CROSS JOIN b"
+  },
+  {
+   "columns": [
+    {
+     "name": "i_key",
+     "oid": 23,
+     "sql_type": {
+      "name": "int4",
+      "schema": "pg_catalog"
+     },
+     "type": "integer",
+     "typmod": -1
+    },
+    {
+     "name": "q",
+     "oid": 701,
+     "sql_type": {
+      "name": "float8",
+      "schema": "pg_catalog"
+     },
+     "type": "double precision",
+     "typmod": -1
+    }
+   ],
+   "error": {
+    "message": "division by zero",
+    "position": null,
+    "routine": "float_zero_divide_error",
+    "sqlstate": "22012"
+   },
+   "inputs": [
+    "items"
+   ],
+   "name": "pub_join_div_zero",
+   "rows": [],
+   "sql": "WITH parameters AS (SELECT 0.0::double precision AS d)\nSELECT i.i_key, i.i_score / p.d AS q FROM items i CROSS JOIN parameters p"
+  },
+  {
+   "columns": [
+    {
+     "name": "c_custkey",
+     "oid": 20,
+     "sql_type": {
+      "name": "int8",
+      "schema": "pg_catalog"
+     },
+     "type": "bigint",
+     "typmod": -1
+    },
+    {
+     "name": "q",
+     "oid": 701,
+     "sql_type": {
+      "name": "float8",
+      "schema": "pg_catalog"
+     },
+     "type": "double precision",
+     "typmod": -1
+    }
+   ],
+   "divergence": {
+    "model": "Input model: the customer input has zero rows, so the join has no output and demands no division.",
+    "model_sql": "WITH parameters AS (SELECT 0.0::double precision AS d)\nSELECT c.c_custkey, 1.0::float8 / NULLIF(p.d, 0) AS q FROM customer c CROSS JOIN parameters p",
+    "postgresql": {
+     "message": "division by zero",
+     "position": null,
+     "routine": "float_zero_divide_error",
+     "sqlstate": "22012"
+    }
+   },
+   "error": null,
+   "inputs": [
+    "customer"
+   ],
+   "name": "pub_join_empty_div_zero",
+   "rows": [],
+   "sql": "WITH parameters AS (SELECT 0.0::double precision AS d)\nSELECT c.c_custkey, 1.0::float8 / p.d AS q FROM customer c CROSS JOIN parameters p"
+  }
+ ],
+ "generator": "not in the repository: tools/unit_relations_file_fixture.py; removed with the live PostGIS reference",
+ "input_sha256": {
+  "crates/execution/tests/fixtures/ordinary-columns/items.parquet": "9618014ee2b845721f1a7521ce243f7a9bb0101ae6c974db84659c32e855af3d",
+  "crates/execution/tests/fixtures/zero-row-inputs/q5-customer-zero-rows.parquet": "cb764ba6988d07080229e17a09d0e7f26bc09a8e04cfbff4470d77e576c871f7"
+ },
+ "inputs": {
+  "customer": {
+   "file": "crates/execution/tests/fixtures/zero-row-inputs/q5-customer-zero-rows.parquet",
+   "rows": 0
+  },
+  "items": {
+   "file": "crates/execution/tests/fixtures/ordinary-columns/items.parquet",
+   "rows": 6
+  }
+ },
+ "profile": {
+  "DateStyle": "ISO, MDY",
+  "IntervalStyle": "postgres",
+  "TimeZone": "Etc/UTC",
+  "client_encoding": "UTF8",
+  "extra_float_digits": "1",
+  "plan_cache_mode": "auto",
+  "search_path": "\"$user\", public",
+  "server_encoding": "UTF8",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)",
+  "standard_conforming_strings": "on"
+ },
+ "reference": {
+  "build": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\"",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "native-planning-errors.json": "41f3b6c8faced05e1bfd46f653c5db43a36d5f5e56871cbbd1790a207817c04c",
+  "zone_k.parquet": "d5003e4a0d56b6cf8dfbe2c089a6b8a775b1f0baec49cfcd5c2774cd04cd55f5",
+  "zone_k0.parquet": "69c4f18cfe67a186e8c6a2b6047c0ab352fa5e97ce7dcd255a707dc6c72a8f6f"
+ }
+}

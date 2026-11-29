@@ -1,0 +1,1 @@
+SELECT k, t2, h FROM qa WHERE k = 1 OR k IS NULL ORDER BY id

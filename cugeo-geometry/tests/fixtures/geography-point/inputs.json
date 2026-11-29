@@ -1,0 +1,7167 @@
+{
+ "pairs": [
+  {
+   "id": "coincident",
+   "left": "POINT(0 0)",
+   "right": "POINT(0 0)"
+  },
+  {
+   "id": "signed-zero",
+   "left": "POINT(-0 -0)",
+   "right": "POINT(0 0)"
+  },
+  {
+   "id": "equator",
+   "left": "POINT(0 0)",
+   "right": "POINT(1 0)"
+  },
+  {
+   "id": "meridian",
+   "left": "POINT(0 0)",
+   "right": "POINT(0 1)"
+  },
+  {
+   "id": "sphere-rounded",
+   "left": "POINT(0 0)",
+   "right": "POINT(0.1 0.05)"
+  },
+  {
+   "id": "spheroid-rounded",
+   "left": "POINT(0 0)",
+   "right": "POINT(0.2 0.1)"
+  },
+  {
+   "id": "dateline",
+   "left": "POINT(179.9999 20)",
+   "right": "POINT(-179.9999 20)"
+  },
+  {
+   "id": "dateline-equal",
+   "left": "POINT(-180 0)",
+   "right": "POINT(180 0)"
+  },
+  {
+   "id": "north-pole",
+   "left": "POINT(0 90)",
+   "right": "POINT(137 90)"
+  },
+  {
+   "id": "south-pole",
+   "left": "POINT(-30 -90)",
+   "right": "POINT(120 -90)"
+  },
+  {
+   "id": "near-pole",
+   "left": "POINT(0 89.999999)",
+   "right": "POINT(179 89.999999)"
+  },
+  {
+   "id": "poles",
+   "left": "POINT(45 90)",
+   "right": "POINT(-150 -90)"
+  },
+  {
+   "id": "antipodal",
+   "left": "POINT(0 0)",
+   "right": "POINT(180 0)"
+  },
+  {
+   "id": "antipodal-oblique",
+   "left": "POINT(21 37)",
+   "right": "POINT(-159 -37)"
+  },
+  {
+   "id": "near-antipodal",
+   "left": "POINT(0 0)",
+   "right": "POINT(179.999999 0.000001)"
+  },
+  {
+   "id": "near-antipodal-oblique",
+   "left": "POINT(21 37)",
+   "right": "POINT(-158.999999 -37.000001)"
+  },
+  {
+   "id": "short",
+   "left": "POINT(1 2)",
+   "right": "POINT(1.000000000001 2.000000000001)"
+  },
+  {
+   "id": "subnormal",
+   "left": "POINT(0 0)",
+   "right": "POINT(5e-324 0)"
+  },
+  {
+   "id": "wrap",
+   "left": "POINT(540 100)",
+   "right": "POINT(-180 80)"
+  },
+  {
+   "id": "z",
+   "left": "POINT Z(10 20 100)",
+   "right": "POINT Z(10.01 20.01 -900)"
+  },
+  {
+   "id": "m",
+   "left": "POINT M(10 20 100)",
+   "right": "POINT M(10.01 20.01 -900)"
+  },
+  {
+   "id": "zm",
+   "left": "POINT ZM(10 20 100 7)",
+   "right": "POINT ZM(10.01 20.01 -900 8)"
+  },
+  {
+   "id": "empty-left",
+   "left": "POINT EMPTY",
+   "right": "POINT(1 2)"
+  },
+  {
+   "id": "empty-both",
+   "left": "POINT EMPTY",
+   "right": "POINT EMPTY"
+  },
+  {
+   "id": "null-left",
+   "left": null,
+   "right": "POINT(1 2)"
+  },
+  {
+   "id": "null-empty",
+   "left": null,
+   "right": "POINT EMPTY"
+  },
+  {
+   "id": "null-both",
+   "left": null,
+   "right": null
+  },
+  {
+   "id": "global-00",
+   "left": "POINT(131.736603 56.39496199999999)",
+   "right": "POINT(115.03939200000002 -36.723079)"
+  },
+  {
+   "id": "global-01",
+   "left": "POINT(-48.54722000000001 -68.814195)",
+   "right": "POINT(-35.19826800000001 -17.993577000000002)"
+  },
+  {
+   "id": "global-02",
+   "left": "POINT(139.795955 11.043406000000004)",
+   "right": "POINT(-82.474998 -75.463259)"
+  },
+  {
+   "id": "global-03",
+   "left": "POINT(-97.70178 36.23235)",
+   "right": "POINT(-26.35952499999999 51.702417999999994)"
+  },
+  {
+   "id": "global-04",
+   "left": "POINT(-110.903027 -53.221105)",
+   "right": "POINT(83.34200399999997 -5.832409999999996)"
+  },
+  {
+   "id": "global-05",
+   "left": "POINT(-146.791542 89.944106)",
+   "right": "POINT(-51.993888999999996 -62.793727000000004)"
+  },
+  {
+   "id": "global-06",
+   "left": "POINT(-140.663727 13.263962000000006)",
+   "right": "POINT(167.317608 10.558690999999996)"
+  },
+  {
+   "id": "global-07",
+   "left": "POINT(-158.062609 -34.325509)",
+   "right": "POINT(-146.57879400000002 -37.721315)"
+  },
+  {
+   "id": "global-08",
+   "left": "POINT(150.50255099999998 50.479907)",
+   "right": "POINT(-19.216306000000003 13.508690000000001)"
+  },
+  {
+   "id": "global-09",
+   "left": "POINT(171.449901 -3.2796440000000047)",
+   "right": "POINT(164.16745100000003 -38.573851)"
+  },
+  {
+   "id": "global-10",
+   "left": "POINT(-153.128855 28.801286000000005)",
+   "right": "POINT(-159.337009 -56.3006)"
+  },
+  {
+   "id": "global-11",
+   "left": "POINT(-29.114911000000006 81.24992700000001)",
+   "right": "POINT(28.65092100000001 40.74635900000001)"
+  },
+  {
+   "id": "global-12",
+   "left": "POINT(87.02055899999999 81.698136)",
+   "right": "POINT(-31.63743500000001 5.496413000000004)"
+  },
+  {
+   "id": "global-13",
+   "left": "POINT(-11.727442999999994 -57.019349)",
+   "right": "POINT(-37.61620400000001 -1.3143129999999985)"
+  },
+  {
+   "id": "global-14",
+   "left": "POINT(126.17470300000002 -37.809854)",
+   "right": "POINT(2.995586000000003 54.30639400000001)"
+  },
+  {
+   "id": "global-15",
+   "left": "POINT(-11.731842 2.7142690000000016)",
+   "right": "POINT(51.02760599999999 48.66970599999999)"
+  },
+  {
+   "id": "global-16",
+   "left": "POINT(-15.453382000000005 55.998444000000006)",
+   "right": "POINT(-48.781025 12.969785000000002)"
+  },
+  {
+   "id": "global-17",
+   "left": "POINT(-13.401566000000003 50.495783999999986)",
+   "right": "POINT(-70.833913 34.343132)"
+  },
+  {
+   "id": "global-18",
+   "left": "POINT(165.198573 38.15801300000001)",
+   "right": "POINT(-134.510946 38.01656600000001)"
+  },
+  {
+   "id": "global-19",
+   "left": "POINT(85.184303 -2.4172559999999947)",
+   "right": "POINT(173.82001100000002 28.836281999999997)"
+  },
+  {
+   "id": "global-20",
+   "left": "POINT(-30.85642100000001 42.45212900000001)",
+   "right": "POINT(15.84291300000001 -51.624335)"
+  },
+  {
+   "id": "global-21",
+   "left": "POINT(-142.277577 -34.402994)",
+   "right": "POINT(-141.26492100000002 -2.6459569999999957)"
+  },
+  {
+   "id": "global-22",
+   "left": "POINT(-17.861998999999997 -77.288592)",
+   "right": "POINT(13.915493999999995 -72.245602)"
+  },
+  {
+   "id": "global-23",
+   "left": "POINT(40.27349100000001 -65.772442)",
+   "right": "POINT(156.52027299999997 -58.755593000000005)"
+  }
+ ],
+ "casts": [
+  "POINT(0 0)",
+  "SRID=0;POINT(1 2)",
+  "SRID=4326;POINT(-0 -0)",
+  "SRID=4326;POINT(181 91)",
+  "SRID=4326;POINT(-541 -271)",
+  "SRID=4326;POINT(1e20 1e20)",
+  "SRID=4326;POINT(NaN 0)",
+  "SRID=4326;POINT(0 NaN)",
+  "SRID=4326;POINT(Infinity 0)",
+  "SRID=4326;POINT(0 -Infinity)",
+  "SRID=4326;POINT EMPTY",
+  "SRID=4269;POINT(1 2)",
+  "SRID=3857;POINT(1 2)"
+ ],
+ "distance_sweep": [
+  {
+   "id": "near-coincident-000",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(0.0 -74.99999999999999)",
+   "approximate_m": 1e-09
+  },
+  {
+   "id": "near-coincident-001",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(0.0 -74.99999999999999)",
+   "approximate_m": 2e-09
+  },
+  {
+   "id": "near-coincident-002",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(0.0 -74.99999999999996)",
+   "approximate_m": 5e-09
+  },
+  {
+   "id": "near-coincident-003",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(0.0 -74.99999999999991)",
+   "approximate_m": 1e-08
+  },
+  {
+   "id": "near-coincident-004",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(0.0 -74.99999999999982)",
+   "approximate_m": 2e-08
+  },
+  {
+   "id": "near-coincident-005",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(0.0 -74.99999999999955)",
+   "approximate_m": 5e-08
+  },
+  {
+   "id": "near-coincident-006",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(0.0 -74.9999999999991)",
+   "approximate_m": 1e-07
+  },
+  {
+   "id": "near-coincident-007",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(0.0 -74.99999999999821)",
+   "approximate_m": 2e-07
+  },
+  {
+   "id": "near-coincident-008",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(0.0 -74.99999999999551)",
+   "approximate_m": 5e-07
+  },
+  {
+   "id": "near-coincident-009",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(0.0 -74.99999999999102)",
+   "approximate_m": 1e-06
+  },
+  {
+   "id": "near-coincident-010",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(0.0 -74.99999999998204)",
+   "approximate_m": 2e-06
+  },
+  {
+   "id": "near-coincident-011",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(0.0 -74.99999999995508)",
+   "approximate_m": 5e-06
+  },
+  {
+   "id": "near-coincident-012",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(0.0 -74.99999999991017)",
+   "approximate_m": 1e-05
+  },
+  {
+   "id": "near-coincident-013",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(0.0 -74.99999999982033)",
+   "approximate_m": 2e-05
+  },
+  {
+   "id": "near-coincident-014",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(0.0 -74.99999999955084)",
+   "approximate_m": 5e-05
+  },
+  {
+   "id": "near-coincident-015",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(0.0 -74.99999999910169)",
+   "approximate_m": 0.0001
+  },
+  {
+   "id": "near-coincident-016",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(0.0 -74.99999999820338)",
+   "approximate_m": 0.0002
+  },
+  {
+   "id": "near-coincident-017",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(0.0 -74.99999999550845)",
+   "approximate_m": 0.0005
+  },
+  {
+   "id": "near-coincident-018",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(0.0 -74.99999999101689)",
+   "approximate_m": 0.001
+  },
+  {
+   "id": "near-coincident-019",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(0.0 -74.99999998203377)",
+   "approximate_m": 0.002
+  },
+  {
+   "id": "near-coincident-020",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(0.0 -74.99999995508445)",
+   "approximate_m": 0.005
+  },
+  {
+   "id": "near-coincident-021",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(0.0 -74.99999991016888)",
+   "approximate_m": 0.01
+  },
+  {
+   "id": "near-coincident-022",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(0.0 -74.99999982033776)",
+   "approximate_m": 0.02
+  },
+  {
+   "id": "near-coincident-023",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(0.0 -74.99999955084441)",
+   "approximate_m": 0.05
+  },
+  {
+   "id": "near-coincident-024",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(0.0 -74.99999910168883)",
+   "approximate_m": 0.1
+  },
+  {
+   "id": "near-coincident-025",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(0.0 -74.99999820337764)",
+   "approximate_m": 0.2
+  },
+  {
+   "id": "near-coincident-026",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(0.0 -74.99999550844413)",
+   "approximate_m": 0.5
+  },
+  {
+   "id": "near-coincident-027",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(0.0 -74.99999101688825)",
+   "approximate_m": 1.0
+  },
+  {
+   "id": "near-coincident-028",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(3.5932446999640676e-14 -75.0)",
+   "approximate_m": 1e-09
+  },
+  {
+   "id": "near-coincident-029",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(7.186489399928135e-14 -75.0)",
+   "approximate_m": 2e-09
+  },
+  {
+   "id": "near-coincident-030",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(1.796622349982034e-13 -75.0)",
+   "approximate_m": 5e-09
+  },
+  {
+   "id": "near-coincident-031",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(3.593244699964068e-13 -75.0)",
+   "approximate_m": 1e-08
+  },
+  {
+   "id": "near-coincident-032",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(7.186489399928136e-13 -75.0)",
+   "approximate_m": 2e-08
+  },
+  {
+   "id": "near-coincident-033",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(1.7966223499820337e-12 -75.0)",
+   "approximate_m": 5e-08
+  },
+  {
+   "id": "near-coincident-034",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(3.5932446999640674e-12 -75.0)",
+   "approximate_m": 1e-07
+  },
+  {
+   "id": "near-coincident-035",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(7.186489399928135e-12 -75.0)",
+   "approximate_m": 2e-07
+  },
+  {
+   "id": "near-coincident-036",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(1.796622349982034e-11 -75.0)",
+   "approximate_m": 5e-07
+  },
+  {
+   "id": "near-coincident-037",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(3.593244699964068e-11 -75.0)",
+   "approximate_m": 1e-06
+  },
+  {
+   "id": "near-coincident-038",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(7.186489399928135e-11 -75.0)",
+   "approximate_m": 2e-06
+  },
+  {
+   "id": "near-coincident-039",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(1.796622349982034e-10 -75.0)",
+   "approximate_m": 5e-06
+  },
+  {
+   "id": "near-coincident-040",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(3.593244699964068e-10 -75.0)",
+   "approximate_m": 1e-05
+  },
+  {
+   "id": "near-coincident-041",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(7.186489399928136e-10 -75.0)",
+   "approximate_m": 2e-05
+  },
+  {
+   "id": "near-coincident-042",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(1.796622349982034e-09 -75.0)",
+   "approximate_m": 5e-05
+  },
+  {
+   "id": "near-coincident-043",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(3.593244699964068e-09 -75.0)",
+   "approximate_m": 0.0001
+  },
+  {
+   "id": "near-coincident-044",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(7.186489399928136e-09 -75.0)",
+   "approximate_m": 0.0002
+  },
+  {
+   "id": "near-coincident-045",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(1.7966223499820337e-08 -75.0)",
+   "approximate_m": 0.0005
+  },
+  {
+   "id": "near-coincident-046",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(3.5932446999640673e-08 -75.0)",
+   "approximate_m": 0.001
+  },
+  {
+   "id": "near-coincident-047",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(7.186489399928135e-08 -75.0)",
+   "approximate_m": 0.002
+  },
+  {
+   "id": "near-coincident-048",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(1.7966223499820338e-07 -75.0)",
+   "approximate_m": 0.005
+  },
+  {
+   "id": "near-coincident-049",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(3.5932446999640676e-07 -75.0)",
+   "approximate_m": 0.01
+  },
+  {
+   "id": "near-coincident-050",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(7.186489399928135e-07 -75.0)",
+   "approximate_m": 0.02
+  },
+  {
+   "id": "near-coincident-051",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(1.7966223499820339e-06 -75.0)",
+   "approximate_m": 0.05
+  },
+  {
+   "id": "near-coincident-052",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(3.5932446999640677e-06 -75.0)",
+   "approximate_m": 0.1
+  },
+  {
+   "id": "near-coincident-053",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(7.186489399928135e-06 -75.0)",
+   "approximate_m": 0.2
+  },
+  {
+   "id": "near-coincident-054",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(1.796622349982034e-05 -75.0)",
+   "approximate_m": 0.5
+  },
+  {
+   "id": "near-coincident-055",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(3.593244699964068e-05 -75.0)",
+   "approximate_m": 1.0
+  },
+  {
+   "id": "near-coincident-056",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(2.1559468199784404e-14 -74.99999999999999)",
+   "approximate_m": 1e-09
+  },
+  {
+   "id": "near-coincident-057",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(4.311893639956881e-14 -74.99999999999999)",
+   "approximate_m": 2e-09
+  },
+  {
+   "id": "near-coincident-058",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(1.0779734099892202e-13 -74.99999999999996)",
+   "approximate_m": 5e-09
+  },
+  {
+   "id": "near-coincident-059",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(2.1559468199784405e-13 -74.99999999999993)",
+   "approximate_m": 1e-08
+  },
+  {
+   "id": "near-coincident-060",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(4.311893639956881e-13 -74.99999999999986)",
+   "approximate_m": 2e-08
+  },
+  {
+   "id": "near-coincident-061",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(1.0779734099892201e-12 -74.99999999999964)",
+   "approximate_m": 5e-08
+  },
+  {
+   "id": "near-coincident-062",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(2.1559468199784403e-12 -74.99999999999928)",
+   "approximate_m": 1e-07
+  },
+  {
+   "id": "near-coincident-063",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(4.3118936399568805e-12 -74.99999999999856)",
+   "approximate_m": 2e-07
+  },
+  {
+   "id": "near-coincident-064",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(1.0779734099892202e-11 -74.9999999999964)",
+   "approximate_m": 5e-07
+  },
+  {
+   "id": "near-coincident-065",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(2.1559468199784404e-11 -74.99999999999281)",
+   "approximate_m": 1e-06
+  },
+  {
+   "id": "near-coincident-066",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(4.311893639956881e-11 -74.99999999998563)",
+   "approximate_m": 2e-06
+  },
+  {
+   "id": "near-coincident-067",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(1.0779734099892203e-10 -74.99999999996406)",
+   "approximate_m": 5e-06
+  },
+  {
+   "id": "near-coincident-068",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(2.1559468199784406e-10 -74.99999999992814)",
+   "approximate_m": 1e-05
+  },
+  {
+   "id": "near-coincident-069",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(4.311893639956881e-10 -74.99999999985627)",
+   "approximate_m": 2e-05
+  },
+  {
+   "id": "near-coincident-070",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(1.0779734099892202e-09 -74.99999999964068)",
+   "approximate_m": 5e-05
+  },
+  {
+   "id": "near-coincident-071",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(2.1559468199784405e-09 -74.99999999928136)",
+   "approximate_m": 0.0001
+  },
+  {
+   "id": "near-coincident-072",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(4.311893639956881e-09 -74.9999999985627)",
+   "approximate_m": 0.0002
+  },
+  {
+   "id": "near-coincident-073",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(1.0779734099892201e-08 -74.99999999640676)",
+   "approximate_m": 0.0005
+  },
+  {
+   "id": "near-coincident-074",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(2.1559468199784402e-08 -74.99999999281351)",
+   "approximate_m": 0.001
+  },
+  {
+   "id": "near-coincident-075",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(4.3118936399568804e-08 -74.99999998562703)",
+   "approximate_m": 0.002
+  },
+  {
+   "id": "near-coincident-076",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(1.0779734099892202e-07 -74.99999996406756)",
+   "approximate_m": 0.005
+  },
+  {
+   "id": "near-coincident-077",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(2.1559468199784404e-07 -74.99999992813511)",
+   "approximate_m": 0.01
+  },
+  {
+   "id": "near-coincident-078",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(4.311893639956881e-07 -74.99999985627021)",
+   "approximate_m": 0.02
+  },
+  {
+   "id": "near-coincident-079",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(1.0779734099892202e-06 -74.99999964067553)",
+   "approximate_m": 0.05
+  },
+  {
+   "id": "near-coincident-080",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(2.1559468199784405e-06 -74.99999928135107)",
+   "approximate_m": 0.1
+  },
+  {
+   "id": "near-coincident-081",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(4.311893639956881e-06 -74.99999856270212)",
+   "approximate_m": 0.2
+  },
+  {
+   "id": "near-coincident-082",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(1.0779734099892204e-05 -74.9999964067553)",
+   "approximate_m": 0.5
+  },
+  {
+   "id": "near-coincident-083",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(2.1559468199784408e-05 -74.9999928135106)",
+   "approximate_m": 1.0
+  },
+  {
+   "id": "near-coincident-084",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(-2.8745957599712545e-14 -75.0)",
+   "approximate_m": 1e-09
+  },
+  {
+   "id": "near-coincident-085",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(-5.749191519942509e-14 -74.99999999999999)",
+   "approximate_m": 2e-09
+  },
+  {
+   "id": "near-coincident-086",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(-1.4372978799856273e-13 -74.99999999999997)",
+   "approximate_m": 5e-09
+  },
+  {
+   "id": "near-coincident-087",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(-2.8745957599712546e-13 -74.99999999999994)",
+   "approximate_m": 1e-08
+  },
+  {
+   "id": "near-coincident-088",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(-5.749191519942509e-13 -74.99999999999989)",
+   "approximate_m": 2e-08
+  },
+  {
+   "id": "near-coincident-089",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(-1.4372978799856271e-12 -74.99999999999973)",
+   "approximate_m": 5e-08
+  },
+  {
+   "id": "near-coincident-090",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(-2.8745957599712542e-12 -74.99999999999946)",
+   "approximate_m": 1e-07
+  },
+  {
+   "id": "near-coincident-091",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(-5.7491915199425084e-12 -74.99999999999892)",
+   "approximate_m": 2e-07
+  },
+  {
+   "id": "near-coincident-092",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(-1.4372978799856271e-11 -74.9999999999973)",
+   "approximate_m": 5e-07
+  },
+  {
+   "id": "near-coincident-093",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(-2.8745957599712542e-11 -74.99999999999461)",
+   "approximate_m": 1e-06
+  },
+  {
+   "id": "near-coincident-094",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(-5.7491915199425084e-11 -74.99999999998921)",
+   "approximate_m": 2e-06
+  },
+  {
+   "id": "near-coincident-095",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(-1.4372978799856273e-10 -74.99999999997306)",
+   "approximate_m": 5e-06
+  },
+  {
+   "id": "near-coincident-096",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(-2.8745957599712547e-10 -74.9999999999461)",
+   "approximate_m": 1e-05
+  },
+  {
+   "id": "near-coincident-097",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(-5.749191519942509e-10 -74.9999999998922)",
+   "approximate_m": 2e-05
+  },
+  {
+   "id": "near-coincident-098",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(-1.4372978799856272e-09 -74.9999999997305)",
+   "approximate_m": 5e-05
+  },
+  {
+   "id": "near-coincident-099",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(-2.8745957599712543e-09 -74.99999999946101)",
+   "approximate_m": 0.0001
+  },
+  {
+   "id": "near-coincident-100",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(-5.749191519942509e-09 -74.99999999892202)",
+   "approximate_m": 0.0002
+  },
+  {
+   "id": "near-coincident-101",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(-1.437297879985627e-08 -74.99999999730507)",
+   "approximate_m": 0.0005
+  },
+  {
+   "id": "near-coincident-102",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(-2.874595759971254e-08 -74.99999999461014)",
+   "approximate_m": 0.001
+  },
+  {
+   "id": "near-coincident-103",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(-5.749191519942508e-08 -74.99999998922027)",
+   "approximate_m": 0.002
+  },
+  {
+   "id": "near-coincident-104",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(-1.4372978799856272e-07 -74.99999997305066)",
+   "approximate_m": 0.005
+  },
+  {
+   "id": "near-coincident-105",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(-2.8745957599712544e-07 -74.99999994610133)",
+   "approximate_m": 0.01
+  },
+  {
+   "id": "near-coincident-106",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(-5.749191519942509e-07 -74.99999989220265)",
+   "approximate_m": 0.02
+  },
+  {
+   "id": "near-coincident-107",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(-1.4372978799856273e-06 -74.99999973050664)",
+   "approximate_m": 0.05
+  },
+  {
+   "id": "near-coincident-108",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(-2.8745957599712545e-06 -74.99999946101329)",
+   "approximate_m": 0.1
+  },
+  {
+   "id": "near-coincident-109",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(-5.749191519942509e-06 -74.99999892202659)",
+   "approximate_m": 0.2
+  },
+  {
+   "id": "near-coincident-110",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(-1.4372978799856273e-05 -74.99999730506647)",
+   "approximate_m": 0.5
+  },
+  {
+   "id": "near-coincident-111",
+   "group": "near-coincident",
+   "left": "POINT(0.0 -75.0)",
+   "right": "POINT(-2.8745957599712545e-05 -74.99999461013294)",
+   "approximate_m": 1.0
+  },
+  {
+   "id": "near-coincident-112",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(0.0 8.983111749910169e-15)",
+   "approximate_m": 1e-09
+  },
+  {
+   "id": "near-coincident-113",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(0.0 1.7966223499820338e-14)",
+   "approximate_m": 2e-09
+  },
+  {
+   "id": "near-coincident-114",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(0.0 4.491555874955085e-14)",
+   "approximate_m": 5e-09
+  },
+  {
+   "id": "near-coincident-115",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(0.0 8.98311174991017e-14)",
+   "approximate_m": 1e-08
+  },
+  {
+   "id": "near-coincident-116",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(0.0 1.796622349982034e-13)",
+   "approximate_m": 2e-08
+  },
+  {
+   "id": "near-coincident-117",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(0.0 4.491555874955084e-13)",
+   "approximate_m": 5e-08
+  },
+  {
+   "id": "near-coincident-118",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(0.0 8.983111749910168e-13)",
+   "approximate_m": 1e-07
+  },
+  {
+   "id": "near-coincident-119",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(0.0 1.7966223499820337e-12)",
+   "approximate_m": 2e-07
+  },
+  {
+   "id": "near-coincident-120",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(0.0 4.491555874955085e-12)",
+   "approximate_m": 5e-07
+  },
+  {
+   "id": "near-coincident-121",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(0.0 8.98311174991017e-12)",
+   "approximate_m": 1e-06
+  },
+  {
+   "id": "near-coincident-122",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(0.0 1.796622349982034e-11)",
+   "approximate_m": 2e-06
+  },
+  {
+   "id": "near-coincident-123",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(0.0 4.491555874955085e-11)",
+   "approximate_m": 5e-06
+  },
+  {
+   "id": "near-coincident-124",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(0.0 8.98311174991017e-11)",
+   "approximate_m": 1e-05
+  },
+  {
+   "id": "near-coincident-125",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(0.0 1.796622349982034e-10)",
+   "approximate_m": 2e-05
+  },
+  {
+   "id": "near-coincident-126",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(0.0 4.491555874955085e-10)",
+   "approximate_m": 5e-05
+  },
+  {
+   "id": "near-coincident-127",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(0.0 8.98311174991017e-10)",
+   "approximate_m": 0.0001
+  },
+  {
+   "id": "near-coincident-128",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(0.0 1.796622349982034e-09)",
+   "approximate_m": 0.0002
+  },
+  {
+   "id": "near-coincident-129",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(0.0 4.491555874955084e-09)",
+   "approximate_m": 0.0005
+  },
+  {
+   "id": "near-coincident-130",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(0.0 8.983111749910168e-09)",
+   "approximate_m": 0.001
+  },
+  {
+   "id": "near-coincident-131",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(0.0 1.7966223499820337e-08)",
+   "approximate_m": 0.002
+  },
+  {
+   "id": "near-coincident-132",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(0.0 4.4915558749550845e-08)",
+   "approximate_m": 0.005
+  },
+  {
+   "id": "near-coincident-133",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(0.0 8.983111749910169e-08)",
+   "approximate_m": 0.01
+  },
+  {
+   "id": "near-coincident-134",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(0.0 1.7966223499820338e-07)",
+   "approximate_m": 0.02
+  },
+  {
+   "id": "near-coincident-135",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(0.0 4.4915558749550846e-07)",
+   "approximate_m": 0.05
+  },
+  {
+   "id": "near-coincident-136",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(0.0 8.983111749910169e-07)",
+   "approximate_m": 0.1
+  },
+  {
+   "id": "near-coincident-137",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(0.0 1.7966223499820339e-06)",
+   "approximate_m": 0.2
+  },
+  {
+   "id": "near-coincident-138",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(0.0 4.491555874955085e-06)",
+   "approximate_m": 0.5
+  },
+  {
+   "id": "near-coincident-139",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(0.0 8.98311174991017e-06)",
+   "approximate_m": 1.0
+  },
+  {
+   "id": "near-coincident-140",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(8.983111749910169e-15 0.0)",
+   "approximate_m": 1e-09
+  },
+  {
+   "id": "near-coincident-141",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(1.7966223499820338e-14 0.0)",
+   "approximate_m": 2e-09
+  },
+  {
+   "id": "near-coincident-142",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(4.491555874955085e-14 0.0)",
+   "approximate_m": 5e-09
+  },
+  {
+   "id": "near-coincident-143",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(8.98311174991017e-14 0.0)",
+   "approximate_m": 1e-08
+  },
+  {
+   "id": "near-coincident-144",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(1.796622349982034e-13 0.0)",
+   "approximate_m": 2e-08
+  },
+  {
+   "id": "near-coincident-145",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(4.491555874955084e-13 0.0)",
+   "approximate_m": 5e-08
+  },
+  {
+   "id": "near-coincident-146",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(8.983111749910168e-13 0.0)",
+   "approximate_m": 1e-07
+  },
+  {
+   "id": "near-coincident-147",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(1.7966223499820337e-12 0.0)",
+   "approximate_m": 2e-07
+  },
+  {
+   "id": "near-coincident-148",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(4.491555874955085e-12 0.0)",
+   "approximate_m": 5e-07
+  },
+  {
+   "id": "near-coincident-149",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(8.98311174991017e-12 0.0)",
+   "approximate_m": 1e-06
+  },
+  {
+   "id": "near-coincident-150",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(1.796622349982034e-11 0.0)",
+   "approximate_m": 2e-06
+  },
+  {
+   "id": "near-coincident-151",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(4.491555874955085e-11 0.0)",
+   "approximate_m": 5e-06
+  },
+  {
+   "id": "near-coincident-152",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(8.98311174991017e-11 0.0)",
+   "approximate_m": 1e-05
+  },
+  {
+   "id": "near-coincident-153",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(1.796622349982034e-10 0.0)",
+   "approximate_m": 2e-05
+  },
+  {
+   "id": "near-coincident-154",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(4.491555874955085e-10 0.0)",
+   "approximate_m": 5e-05
+  },
+  {
+   "id": "near-coincident-155",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(8.98311174991017e-10 0.0)",
+   "approximate_m": 0.0001
+  },
+  {
+   "id": "near-coincident-156",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(1.796622349982034e-09 0.0)",
+   "approximate_m": 0.0002
+  },
+  {
+   "id": "near-coincident-157",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(4.491555874955084e-09 0.0)",
+   "approximate_m": 0.0005
+  },
+  {
+   "id": "near-coincident-158",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(8.983111749910168e-09 0.0)",
+   "approximate_m": 0.001
+  },
+  {
+   "id": "near-coincident-159",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(1.7966223499820337e-08 0.0)",
+   "approximate_m": 0.002
+  },
+  {
+   "id": "near-coincident-160",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(4.4915558749550845e-08 0.0)",
+   "approximate_m": 0.005
+  },
+  {
+   "id": "near-coincident-161",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(8.983111749910169e-08 0.0)",
+   "approximate_m": 0.01
+  },
+  {
+   "id": "near-coincident-162",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(1.7966223499820338e-07 0.0)",
+   "approximate_m": 0.02
+  },
+  {
+   "id": "near-coincident-163",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(4.4915558749550846e-07 0.0)",
+   "approximate_m": 0.05
+  },
+  {
+   "id": "near-coincident-164",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(8.983111749910169e-07 0.0)",
+   "approximate_m": 0.1
+  },
+  {
+   "id": "near-coincident-165",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(1.7966223499820339e-06 0.0)",
+   "approximate_m": 0.2
+  },
+  {
+   "id": "near-coincident-166",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(4.491555874955085e-06 0.0)",
+   "approximate_m": 0.5
+  },
+  {
+   "id": "near-coincident-167",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(8.98311174991017e-06 0.0)",
+   "approximate_m": 1.0
+  },
+  {
+   "id": "near-coincident-168",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(5.389867049946101e-15 7.186489399928136e-15)",
+   "approximate_m": 1e-09
+  },
+  {
+   "id": "near-coincident-169",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(1.0779734099892202e-14 1.4372978799856272e-14)",
+   "approximate_m": 2e-09
+  },
+  {
+   "id": "near-coincident-170",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(2.6949335249730506e-14 3.593244699964068e-14)",
+   "approximate_m": 5e-09
+  },
+  {
+   "id": "near-coincident-171",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(5.389867049946101e-14 7.186489399928137e-14)",
+   "approximate_m": 1e-08
+  },
+  {
+   "id": "near-coincident-172",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(1.0779734099892202e-13 1.4372978799856273e-13)",
+   "approximate_m": 2e-08
+  },
+  {
+   "id": "near-coincident-173",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(2.6949335249730503e-13 3.593244699964068e-13)",
+   "approximate_m": 5e-08
+  },
+  {
+   "id": "near-coincident-174",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(5.389867049946101e-13 7.186489399928136e-13)",
+   "approximate_m": 1e-07
+  },
+  {
+   "id": "near-coincident-175",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(1.0779734099892201e-12 1.4372978799856271e-12)",
+   "approximate_m": 2e-07
+  },
+  {
+   "id": "near-coincident-176",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(2.6949335249730505e-12 3.5932446999640678e-12)",
+   "approximate_m": 5e-07
+  },
+  {
+   "id": "near-coincident-177",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(5.389867049946101e-12 7.1864893999281355e-12)",
+   "approximate_m": 1e-06
+  },
+  {
+   "id": "near-coincident-178",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(1.0779734099892202e-11 1.4372978799856271e-11)",
+   "approximate_m": 2e-06
+  },
+  {
+   "id": "near-coincident-179",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(2.6949335249730508e-11 3.5932446999640683e-11)",
+   "approximate_m": 5e-06
+  },
+  {
+   "id": "near-coincident-180",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(5.3898670499461015e-11 7.186489399928137e-11)",
+   "approximate_m": 1e-05
+  },
+  {
+   "id": "near-coincident-181",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(1.0779734099892203e-10 1.4372978799856273e-10)",
+   "approximate_m": 2e-05
+  },
+  {
+   "id": "near-coincident-182",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(2.6949335249730506e-10 3.593244699964068e-10)",
+   "approximate_m": 5e-05
+  },
+  {
+   "id": "near-coincident-183",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(5.389867049946101e-10 7.186489399928136e-10)",
+   "approximate_m": 0.0001
+  },
+  {
+   "id": "near-coincident-184",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(1.0779734099892202e-09 1.4372978799856272e-09)",
+   "approximate_m": 0.0002
+  },
+  {
+   "id": "near-coincident-185",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(2.6949335249730503e-09 3.5932446999640674e-09)",
+   "approximate_m": 0.0005
+  },
+  {
+   "id": "near-coincident-186",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(5.3898670499461005e-09 7.186489399928135e-09)",
+   "approximate_m": 0.001
+  },
+  {
+   "id": "near-coincident-187",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(1.0779734099892201e-08 1.437297879985627e-08)",
+   "approximate_m": 0.002
+  },
+  {
+   "id": "near-coincident-188",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(2.6949335249730505e-08 3.593244699964068e-08)",
+   "approximate_m": 0.005
+  },
+  {
+   "id": "near-coincident-189",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(5.389867049946101e-08 7.186489399928136e-08)",
+   "approximate_m": 0.01
+  },
+  {
+   "id": "near-coincident-190",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(1.0779734099892202e-07 1.4372978799856272e-07)",
+   "approximate_m": 0.02
+  },
+  {
+   "id": "near-coincident-191",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(2.6949335249730506e-07 3.593244699964068e-07)",
+   "approximate_m": 0.05
+  },
+  {
+   "id": "near-coincident-192",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(5.389867049946101e-07 7.186489399928136e-07)",
+   "approximate_m": 0.1
+  },
+  {
+   "id": "near-coincident-193",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(1.0779734099892202e-06 1.4372978799856273e-06)",
+   "approximate_m": 0.2
+  },
+  {
+   "id": "near-coincident-194",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(2.694933524973051e-06 3.593244699964068e-06)",
+   "approximate_m": 0.5
+  },
+  {
+   "id": "near-coincident-195",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(5.389867049946102e-06 7.186489399928136e-06)",
+   "approximate_m": 1.0
+  },
+  {
+   "id": "near-coincident-196",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(-7.186489399928136e-15 5.389867049946101e-15)",
+   "approximate_m": 1e-09
+  },
+  {
+   "id": "near-coincident-197",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(-1.4372978799856272e-14 1.0779734099892202e-14)",
+   "approximate_m": 2e-09
+  },
+  {
+   "id": "near-coincident-198",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(-3.593244699964068e-14 2.6949335249730506e-14)",
+   "approximate_m": 5e-09
+  },
+  {
+   "id": "near-coincident-199",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(-7.186489399928137e-14 5.389867049946101e-14)",
+   "approximate_m": 1e-08
+  },
+  {
+   "id": "near-coincident-200",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(-1.4372978799856273e-13 1.0779734099892202e-13)",
+   "approximate_m": 2e-08
+  },
+  {
+   "id": "near-coincident-201",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(-3.593244699964068e-13 2.6949335249730503e-13)",
+   "approximate_m": 5e-08
+  },
+  {
+   "id": "near-coincident-202",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(-7.186489399928136e-13 5.389867049946101e-13)",
+   "approximate_m": 1e-07
+  },
+  {
+   "id": "near-coincident-203",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(-1.4372978799856271e-12 1.0779734099892201e-12)",
+   "approximate_m": 2e-07
+  },
+  {
+   "id": "near-coincident-204",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(-3.5932446999640678e-12 2.6949335249730505e-12)",
+   "approximate_m": 5e-07
+  },
+  {
+   "id": "near-coincident-205",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(-7.1864893999281355e-12 5.389867049946101e-12)",
+   "approximate_m": 1e-06
+  },
+  {
+   "id": "near-coincident-206",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(-1.4372978799856271e-11 1.0779734099892202e-11)",
+   "approximate_m": 2e-06
+  },
+  {
+   "id": "near-coincident-207",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(-3.5932446999640683e-11 2.6949335249730508e-11)",
+   "approximate_m": 5e-06
+  },
+  {
+   "id": "near-coincident-208",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(-7.186489399928137e-11 5.3898670499461015e-11)",
+   "approximate_m": 1e-05
+  },
+  {
+   "id": "near-coincident-209",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(-1.4372978799856273e-10 1.0779734099892203e-10)",
+   "approximate_m": 2e-05
+  },
+  {
+   "id": "near-coincident-210",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(-3.593244699964068e-10 2.6949335249730506e-10)",
+   "approximate_m": 5e-05
+  },
+  {
+   "id": "near-coincident-211",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(-7.186489399928136e-10 5.389867049946101e-10)",
+   "approximate_m": 0.0001
+  },
+  {
+   "id": "near-coincident-212",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(-1.4372978799856272e-09 1.0779734099892202e-09)",
+   "approximate_m": 0.0002
+  },
+  {
+   "id": "near-coincident-213",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(-3.5932446999640674e-09 2.6949335249730503e-09)",
+   "approximate_m": 0.0005
+  },
+  {
+   "id": "near-coincident-214",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(-7.186489399928135e-09 5.3898670499461005e-09)",
+   "approximate_m": 0.001
+  },
+  {
+   "id": "near-coincident-215",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(-1.437297879985627e-08 1.0779734099892201e-08)",
+   "approximate_m": 0.002
+  },
+  {
+   "id": "near-coincident-216",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(-3.593244699964068e-08 2.6949335249730505e-08)",
+   "approximate_m": 0.005
+  },
+  {
+   "id": "near-coincident-217",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(-7.186489399928136e-08 5.389867049946101e-08)",
+   "approximate_m": 0.01
+  },
+  {
+   "id": "near-coincident-218",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(-1.4372978799856272e-07 1.0779734099892202e-07)",
+   "approximate_m": 0.02
+  },
+  {
+   "id": "near-coincident-219",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(-3.593244699964068e-07 2.6949335249730506e-07)",
+   "approximate_m": 0.05
+  },
+  {
+   "id": "near-coincident-220",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(-7.186489399928136e-07 5.389867049946101e-07)",
+   "approximate_m": 0.1
+  },
+  {
+   "id": "near-coincident-221",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(-1.4372978799856273e-06 1.0779734099892202e-06)",
+   "approximate_m": 0.2
+  },
+  {
+   "id": "near-coincident-222",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(-3.593244699964068e-06 2.694933524973051e-06)",
+   "approximate_m": 0.5
+  },
+  {
+   "id": "near-coincident-223",
+   "group": "near-coincident",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(-7.186489399928136e-06 5.389867049946102e-06)",
+   "approximate_m": 1.0
+  },
+  {
+   "id": "near-coincident-224",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(0.0 45.00000000000001)",
+   "approximate_m": 1e-09
+  },
+  {
+   "id": "near-coincident-225",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(0.0 45.00000000000002)",
+   "approximate_m": 2e-09
+  },
+  {
+   "id": "near-coincident-226",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(0.0 45.00000000000004)",
+   "approximate_m": 5e-09
+  },
+  {
+   "id": "near-coincident-227",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(0.0 45.00000000000009)",
+   "approximate_m": 1e-08
+  },
+  {
+   "id": "near-coincident-228",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(0.0 45.00000000000018)",
+   "approximate_m": 2e-08
+  },
+  {
+   "id": "near-coincident-229",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(0.0 45.00000000000045)",
+   "approximate_m": 5e-08
+  },
+  {
+   "id": "near-coincident-230",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(0.0 45.000000000000895)",
+   "approximate_m": 1e-07
+  },
+  {
+   "id": "near-coincident-231",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(0.0 45.0000000000018)",
+   "approximate_m": 2e-07
+  },
+  {
+   "id": "near-coincident-232",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(0.0 45.00000000000449)",
+   "approximate_m": 5e-07
+  },
+  {
+   "id": "near-coincident-233",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(0.0 45.00000000000898)",
+   "approximate_m": 1e-06
+  },
+  {
+   "id": "near-coincident-234",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(0.0 45.00000000001797)",
+   "approximate_m": 2e-06
+  },
+  {
+   "id": "near-coincident-235",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(0.0 45.00000000004491)",
+   "approximate_m": 5e-06
+  },
+  {
+   "id": "near-coincident-236",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(0.0 45.000000000089834)",
+   "approximate_m": 1e-05
+  },
+  {
+   "id": "near-coincident-237",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(0.0 45.00000000017966)",
+   "approximate_m": 2e-05
+  },
+  {
+   "id": "near-coincident-238",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(0.0 45.000000000449155)",
+   "approximate_m": 5e-05
+  },
+  {
+   "id": "near-coincident-239",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(0.0 45.00000000089831)",
+   "approximate_m": 0.0001
+  },
+  {
+   "id": "near-coincident-240",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(0.0 45.00000000179662)",
+   "approximate_m": 0.0002
+  },
+  {
+   "id": "near-coincident-241",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(0.0 45.000000004491554)",
+   "approximate_m": 0.0005
+  },
+  {
+   "id": "near-coincident-242",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(0.0 45.000000008983115)",
+   "approximate_m": 0.001
+  },
+  {
+   "id": "near-coincident-243",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(0.0 45.00000001796622)",
+   "approximate_m": 0.002
+  },
+  {
+   "id": "near-coincident-244",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(0.0 45.00000004491556)",
+   "approximate_m": 0.005
+  },
+  {
+   "id": "near-coincident-245",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(0.0 45.00000008983112)",
+   "approximate_m": 0.01
+  },
+  {
+   "id": "near-coincident-246",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(0.0 45.00000017966224)",
+   "approximate_m": 0.02
+  },
+  {
+   "id": "near-coincident-247",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(0.0 45.000000449155586)",
+   "approximate_m": 0.05
+  },
+  {
+   "id": "near-coincident-248",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(0.0 45.00000089831118)",
+   "approximate_m": 0.1
+  },
+  {
+   "id": "near-coincident-249",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(0.0 45.00000179662235)",
+   "approximate_m": 0.2
+  },
+  {
+   "id": "near-coincident-250",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(0.0 45.00000449155588)",
+   "approximate_m": 0.5
+  },
+  {
+   "id": "near-coincident-251",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(0.0 45.00000898311175)",
+   "approximate_m": 1.0
+  },
+  {
+   "id": "near-coincident-252",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(1.3474667624865253e-14 45.0)",
+   "approximate_m": 1e-09
+  },
+  {
+   "id": "near-coincident-253",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(2.6949335249730506e-14 45.0)",
+   "approximate_m": 2e-09
+  },
+  {
+   "id": "near-coincident-254",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(6.737333812432627e-14 45.0)",
+   "approximate_m": 5e-09
+  },
+  {
+   "id": "near-coincident-255",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(1.3474667624865254e-13 45.0)",
+   "approximate_m": 1e-08
+  },
+  {
+   "id": "near-coincident-256",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(2.694933524973051e-13 45.0)",
+   "approximate_m": 2e-08
+  },
+  {
+   "id": "near-coincident-257",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(6.737333812432626e-13 45.0)",
+   "approximate_m": 5e-08
+  },
+  {
+   "id": "near-coincident-258",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(1.3474667624865253e-12 45.0)",
+   "approximate_m": 1e-07
+  },
+  {
+   "id": "near-coincident-259",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(2.6949335249730505e-12 45.0)",
+   "approximate_m": 2e-07
+  },
+  {
+   "id": "near-coincident-260",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(6.737333812432627e-12 45.0)",
+   "approximate_m": 5e-07
+  },
+  {
+   "id": "near-coincident-261",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(1.3474667624865254e-11 45.0)",
+   "approximate_m": 1e-06
+  },
+  {
+   "id": "near-coincident-262",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(2.6949335249730508e-11 45.0)",
+   "approximate_m": 2e-06
+  },
+  {
+   "id": "near-coincident-263",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(6.737333812432628e-11 45.0)",
+   "approximate_m": 5e-06
+  },
+  {
+   "id": "near-coincident-264",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(1.3474667624865255e-10 45.0)",
+   "approximate_m": 1e-05
+  },
+  {
+   "id": "near-coincident-265",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(2.694933524973051e-10 45.0)",
+   "approximate_m": 2e-05
+  },
+  {
+   "id": "near-coincident-266",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(6.737333812432627e-10 45.0)",
+   "approximate_m": 5e-05
+  },
+  {
+   "id": "near-coincident-267",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(1.3474667624865253e-09 45.0)",
+   "approximate_m": 0.0001
+  },
+  {
+   "id": "near-coincident-268",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(2.6949335249730507e-09 45.0)",
+   "approximate_m": 0.0002
+  },
+  {
+   "id": "near-coincident-269",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(6.737333812432626e-09 45.0)",
+   "approximate_m": 0.0005
+  },
+  {
+   "id": "near-coincident-270",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(1.3474667624865253e-08 45.0)",
+   "approximate_m": 0.001
+  },
+  {
+   "id": "near-coincident-271",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(2.6949335249730505e-08 45.0)",
+   "approximate_m": 0.002
+  },
+  {
+   "id": "near-coincident-272",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(6.737333812432626e-08 45.0)",
+   "approximate_m": 0.005
+  },
+  {
+   "id": "near-coincident-273",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(1.3474667624865253e-07 45.0)",
+   "approximate_m": 0.01
+  },
+  {
+   "id": "near-coincident-274",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(2.6949335249730506e-07 45.0)",
+   "approximate_m": 0.02
+  },
+  {
+   "id": "near-coincident-275",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(6.737333812432626e-07 45.0)",
+   "approximate_m": 0.05
+  },
+  {
+   "id": "near-coincident-276",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(1.3474667624865253e-06 45.0)",
+   "approximate_m": 0.1
+  },
+  {
+   "id": "near-coincident-277",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(2.6949335249730506e-06 45.0)",
+   "approximate_m": 0.2
+  },
+  {
+   "id": "near-coincident-278",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(6.737333812432627e-06 45.0)",
+   "approximate_m": 0.5
+  },
+  {
+   "id": "near-coincident-279",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(1.3474667624865255e-05 45.0)",
+   "approximate_m": 1.0
+  },
+  {
+   "id": "near-coincident-280",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(8.084800574919151e-15 45.00000000000001)",
+   "approximate_m": 1e-09
+  },
+  {
+   "id": "near-coincident-281",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(1.6169601149838302e-14 45.000000000000014)",
+   "approximate_m": 2e-09
+  },
+  {
+   "id": "near-coincident-282",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(4.042400287459576e-14 45.000000000000036)",
+   "approximate_m": 5e-09
+  },
+  {
+   "id": "near-coincident-283",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(8.084800574919152e-14 45.00000000000007)",
+   "approximate_m": 1e-08
+  },
+  {
+   "id": "near-coincident-284",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(1.6169601149838303e-13 45.00000000000014)",
+   "approximate_m": 2e-08
+  },
+  {
+   "id": "near-coincident-285",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(4.0424002874595755e-13 45.00000000000036)",
+   "approximate_m": 5e-08
+  },
+  {
+   "id": "near-coincident-286",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(8.084800574919151e-13 45.00000000000072)",
+   "approximate_m": 1e-07
+  },
+  {
+   "id": "near-coincident-287",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(1.6169601149838302e-12 45.000000000001435)",
+   "approximate_m": 2e-07
+  },
+  {
+   "id": "near-coincident-288",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(4.042400287459576e-12 45.000000000003595)",
+   "approximate_m": 5e-07
+  },
+  {
+   "id": "near-coincident-289",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(8.084800574919152e-12 45.000000000007184)",
+   "approximate_m": 1e-06
+  },
+  {
+   "id": "near-coincident-290",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(1.6169601149838304e-11 45.000000000014374)",
+   "approximate_m": 2e-06
+  },
+  {
+   "id": "near-coincident-291",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(4.042400287459576e-11 45.00000000003593)",
+   "approximate_m": 5e-06
+  },
+  {
+   "id": "near-coincident-292",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(8.084800574919152e-11 45.000000000071864)",
+   "approximate_m": 1e-05
+  },
+  {
+   "id": "near-coincident-293",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(1.6169601149838304e-10 45.00000000014373)",
+   "approximate_m": 2e-05
+  },
+  {
+   "id": "near-coincident-294",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(4.0424002874595756e-10 45.00000000035932)",
+   "approximate_m": 5e-05
+  },
+  {
+   "id": "near-coincident-295",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(8.084800574919151e-10 45.00000000071865)",
+   "approximate_m": 0.0001
+  },
+  {
+   "id": "near-coincident-296",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(1.6169601149838302e-09 45.0000000014373)",
+   "approximate_m": 0.0002
+  },
+  {
+   "id": "near-coincident-297",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(4.042400287459576e-09 45.00000000359324)",
+   "approximate_m": 0.0005
+  },
+  {
+   "id": "near-coincident-298",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(8.084800574919151e-09 45.000000007186486)",
+   "approximate_m": 0.001
+  },
+  {
+   "id": "near-coincident-299",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(1.6169601149838302e-08 45.00000001437298)",
+   "approximate_m": 0.002
+  },
+  {
+   "id": "near-coincident-300",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(4.0424002874595756e-08 45.000000035932445)",
+   "approximate_m": 0.005
+  },
+  {
+   "id": "near-coincident-301",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(8.084800574919151e-08 45.000000071864896)",
+   "approximate_m": 0.01
+  },
+  {
+   "id": "near-coincident-302",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(1.6169601149838302e-07 45.000000143729785)",
+   "approximate_m": 0.02
+  },
+  {
+   "id": "near-coincident-303",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(4.042400287459576e-07 45.00000035932447)",
+   "approximate_m": 0.05
+  },
+  {
+   "id": "near-coincident-304",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(8.084800574919152e-07 45.00000071864894)",
+   "approximate_m": 0.1
+  },
+  {
+   "id": "near-coincident-305",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(1.6169601149838303e-06 45.00000143729788)",
+   "approximate_m": 0.2
+  },
+  {
+   "id": "near-coincident-306",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(4.042400287459577e-06 45.0000035932447)",
+   "approximate_m": 0.5
+  },
+  {
+   "id": "near-coincident-307",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(8.084800574919153e-06 45.0000071864894)",
+   "approximate_m": 1.0
+  },
+  {
+   "id": "near-coincident-308",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(-1.0779734099892204e-14 45.00000000000001)",
+   "approximate_m": 1e-09
+  },
+  {
+   "id": "near-coincident-309",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(-2.1559468199784407e-14 45.000000000000014)",
+   "approximate_m": 2e-09
+  },
+  {
+   "id": "near-coincident-310",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(-5.3898670499461024e-14 45.00000000000003)",
+   "approximate_m": 5e-09
+  },
+  {
+   "id": "near-coincident-311",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(-1.0779734099892205e-13 45.00000000000006)",
+   "approximate_m": 1e-08
+  },
+  {
+   "id": "near-coincident-312",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(-2.155946819978441e-13 45.00000000000011)",
+   "approximate_m": 2e-08
+  },
+  {
+   "id": "near-coincident-313",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(-5.389867049946102e-13 45.00000000000027)",
+   "approximate_m": 5e-08
+  },
+  {
+   "id": "near-coincident-314",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(-1.0779734099892203e-12 45.00000000000054)",
+   "approximate_m": 1e-07
+  },
+  {
+   "id": "near-coincident-315",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(-2.1559468199784407e-12 45.00000000000108)",
+   "approximate_m": 2e-07
+  },
+  {
+   "id": "near-coincident-316",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(-5.389867049946102e-12 45.00000000000269)",
+   "approximate_m": 5e-07
+  },
+  {
+   "id": "near-coincident-317",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(-1.0779734099892204e-11 45.00000000000539)",
+   "approximate_m": 1e-06
+  },
+  {
+   "id": "near-coincident-318",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(-2.1559468199784407e-11 45.00000000001078)",
+   "approximate_m": 2e-06
+  },
+  {
+   "id": "near-coincident-319",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(-5.389867049946102e-11 45.00000000002695)",
+   "approximate_m": 5e-06
+  },
+  {
+   "id": "near-coincident-320",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(-1.0779734099892204e-10 45.0000000000539)",
+   "approximate_m": 1e-05
+  },
+  {
+   "id": "near-coincident-321",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(-2.1559468199784409e-10 45.000000000107796)",
+   "approximate_m": 2e-05
+  },
+  {
+   "id": "near-coincident-322",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(-5.389867049946102e-10 45.000000000269495)",
+   "approximate_m": 5e-05
+  },
+  {
+   "id": "near-coincident-323",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(-1.0779734099892204e-09 45.00000000053899)",
+   "approximate_m": 0.0001
+  },
+  {
+   "id": "near-coincident-324",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(-2.155946819978441e-09 45.00000000107797)",
+   "approximate_m": 0.0002
+  },
+  {
+   "id": "near-coincident-325",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(-5.389867049946101e-09 45.00000000269493)",
+   "approximate_m": 0.0005
+  },
+  {
+   "id": "near-coincident-326",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(-1.0779734099892203e-08 45.000000005389865)",
+   "approximate_m": 0.001
+  },
+  {
+   "id": "near-coincident-327",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(-2.1559468199784405e-08 45.000000010779736)",
+   "approximate_m": 0.002
+  },
+  {
+   "id": "near-coincident-328",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(-5.3898670499461017e-08 45.00000002694934)",
+   "approximate_m": 0.005
+  },
+  {
+   "id": "near-coincident-329",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(-1.0779734099892203e-07 45.000000053898674)",
+   "approximate_m": 0.01
+  },
+  {
+   "id": "near-coincident-330",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(-2.1559468199784407e-07 45.00000010779734)",
+   "approximate_m": 0.02
+  },
+  {
+   "id": "near-coincident-331",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(-5.389867049946102e-07 45.000000269493356)",
+   "approximate_m": 0.05
+  },
+  {
+   "id": "near-coincident-332",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(-1.0779734099892204e-06 45.000000538986704)",
+   "approximate_m": 0.1
+  },
+  {
+   "id": "near-coincident-333",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(-2.155946819978441e-06 45.00000107797341)",
+   "approximate_m": 0.2
+  },
+  {
+   "id": "near-coincident-334",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(-5.389867049946102e-06 45.00000269493353)",
+   "approximate_m": 0.5
+  },
+  {
+   "id": "near-coincident-335",
+   "group": "near-coincident",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(-1.0779734099892204e-05 45.00000538986705)",
+   "approximate_m": 1.0
+  },
+  {
+   "id": "near-coincident-336",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(0.0 75.00000000000001)",
+   "approximate_m": 1e-09
+  },
+  {
+   "id": "near-coincident-337",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(0.0 75.00000000000001)",
+   "approximate_m": 2e-09
+  },
+  {
+   "id": "near-coincident-338",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(0.0 75.00000000000004)",
+   "approximate_m": 5e-09
+  },
+  {
+   "id": "near-coincident-339",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(0.0 75.00000000000009)",
+   "approximate_m": 1e-08
+  },
+  {
+   "id": "near-coincident-340",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(0.0 75.00000000000018)",
+   "approximate_m": 2e-08
+  },
+  {
+   "id": "near-coincident-341",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(0.0 75.00000000000045)",
+   "approximate_m": 5e-08
+  },
+  {
+   "id": "near-coincident-342",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(0.0 75.0000000000009)",
+   "approximate_m": 1e-07
+  },
+  {
+   "id": "near-coincident-343",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(0.0 75.00000000000179)",
+   "approximate_m": 2e-07
+  },
+  {
+   "id": "near-coincident-344",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(0.0 75.00000000000449)",
+   "approximate_m": 5e-07
+  },
+  {
+   "id": "near-coincident-345",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(0.0 75.00000000000898)",
+   "approximate_m": 1e-06
+  },
+  {
+   "id": "near-coincident-346",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(0.0 75.00000000001796)",
+   "approximate_m": 2e-06
+  },
+  {
+   "id": "near-coincident-347",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(0.0 75.00000000004492)",
+   "approximate_m": 5e-06
+  },
+  {
+   "id": "near-coincident-348",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(0.0 75.00000000008983)",
+   "approximate_m": 1e-05
+  },
+  {
+   "id": "near-coincident-349",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(0.0 75.00000000017967)",
+   "approximate_m": 2e-05
+  },
+  {
+   "id": "near-coincident-350",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(0.0 75.00000000044916)",
+   "approximate_m": 5e-05
+  },
+  {
+   "id": "near-coincident-351",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(0.0 75.00000000089831)",
+   "approximate_m": 0.0001
+  },
+  {
+   "id": "near-coincident-352",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(0.0 75.00000000179662)",
+   "approximate_m": 0.0002
+  },
+  {
+   "id": "near-coincident-353",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(0.0 75.00000000449155)",
+   "approximate_m": 0.0005
+  },
+  {
+   "id": "near-coincident-354",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(0.0 75.00000000898311)",
+   "approximate_m": 0.001
+  },
+  {
+   "id": "near-coincident-355",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(0.0 75.00000001796623)",
+   "approximate_m": 0.002
+  },
+  {
+   "id": "near-coincident-356",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(0.0 75.00000004491555)",
+   "approximate_m": 0.005
+  },
+  {
+   "id": "near-coincident-357",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(0.0 75.00000008983112)",
+   "approximate_m": 0.01
+  },
+  {
+   "id": "near-coincident-358",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(0.0 75.00000017966224)",
+   "approximate_m": 0.02
+  },
+  {
+   "id": "near-coincident-359",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(0.0 75.00000044915559)",
+   "approximate_m": 0.05
+  },
+  {
+   "id": "near-coincident-360",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(0.0 75.00000089831117)",
+   "approximate_m": 0.1
+  },
+  {
+   "id": "near-coincident-361",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(0.0 75.00000179662236)",
+   "approximate_m": 0.2
+  },
+  {
+   "id": "near-coincident-362",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(0.0 75.00000449155587)",
+   "approximate_m": 0.5
+  },
+  {
+   "id": "near-coincident-363",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(0.0 75.00000898311175)",
+   "approximate_m": 1.0
+  },
+  {
+   "id": "near-coincident-364",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(3.5932446999640676e-14 75.0)",
+   "approximate_m": 1e-09
+  },
+  {
+   "id": "near-coincident-365",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(7.186489399928135e-14 75.0)",
+   "approximate_m": 2e-09
+  },
+  {
+   "id": "near-coincident-366",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(1.796622349982034e-13 75.0)",
+   "approximate_m": 5e-09
+  },
+  {
+   "id": "near-coincident-367",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(3.593244699964068e-13 75.0)",
+   "approximate_m": 1e-08
+  },
+  {
+   "id": "near-coincident-368",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(7.186489399928136e-13 75.0)",
+   "approximate_m": 2e-08
+  },
+  {
+   "id": "near-coincident-369",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(1.7966223499820337e-12 75.0)",
+   "approximate_m": 5e-08
+  },
+  {
+   "id": "near-coincident-370",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(3.5932446999640674e-12 75.0)",
+   "approximate_m": 1e-07
+  },
+  {
+   "id": "near-coincident-371",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(7.186489399928135e-12 75.0)",
+   "approximate_m": 2e-07
+  },
+  {
+   "id": "near-coincident-372",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(1.796622349982034e-11 75.0)",
+   "approximate_m": 5e-07
+  },
+  {
+   "id": "near-coincident-373",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(3.593244699964068e-11 75.0)",
+   "approximate_m": 1e-06
+  },
+  {
+   "id": "near-coincident-374",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(7.186489399928135e-11 75.0)",
+   "approximate_m": 2e-06
+  },
+  {
+   "id": "near-coincident-375",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(1.796622349982034e-10 75.0)",
+   "approximate_m": 5e-06
+  },
+  {
+   "id": "near-coincident-376",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(3.593244699964068e-10 75.0)",
+   "approximate_m": 1e-05
+  },
+  {
+   "id": "near-coincident-377",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(7.186489399928136e-10 75.0)",
+   "approximate_m": 2e-05
+  },
+  {
+   "id": "near-coincident-378",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(1.796622349982034e-09 75.0)",
+   "approximate_m": 5e-05
+  },
+  {
+   "id": "near-coincident-379",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(3.593244699964068e-09 75.0)",
+   "approximate_m": 0.0001
+  },
+  {
+   "id": "near-coincident-380",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(7.186489399928136e-09 75.0)",
+   "approximate_m": 0.0002
+  },
+  {
+   "id": "near-coincident-381",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(1.7966223499820337e-08 75.0)",
+   "approximate_m": 0.0005
+  },
+  {
+   "id": "near-coincident-382",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(3.5932446999640673e-08 75.0)",
+   "approximate_m": 0.001
+  },
+  {
+   "id": "near-coincident-383",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(7.186489399928135e-08 75.0)",
+   "approximate_m": 0.002
+  },
+  {
+   "id": "near-coincident-384",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(1.7966223499820338e-07 75.0)",
+   "approximate_m": 0.005
+  },
+  {
+   "id": "near-coincident-385",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(3.5932446999640676e-07 75.0)",
+   "approximate_m": 0.01
+  },
+  {
+   "id": "near-coincident-386",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(7.186489399928135e-07 75.0)",
+   "approximate_m": 0.02
+  },
+  {
+   "id": "near-coincident-387",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(1.7966223499820339e-06 75.0)",
+   "approximate_m": 0.05
+  },
+  {
+   "id": "near-coincident-388",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(3.5932446999640677e-06 75.0)",
+   "approximate_m": 0.1
+  },
+  {
+   "id": "near-coincident-389",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(7.186489399928135e-06 75.0)",
+   "approximate_m": 0.2
+  },
+  {
+   "id": "near-coincident-390",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(1.796622349982034e-05 75.0)",
+   "approximate_m": 0.5
+  },
+  {
+   "id": "near-coincident-391",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(3.593244699964068e-05 75.0)",
+   "approximate_m": 1.0
+  },
+  {
+   "id": "near-coincident-392",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(2.1559468199784404e-14 75.00000000000001)",
+   "approximate_m": 1e-09
+  },
+  {
+   "id": "near-coincident-393",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(4.311893639956881e-14 75.00000000000001)",
+   "approximate_m": 2e-09
+  },
+  {
+   "id": "near-coincident-394",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(1.0779734099892202e-13 75.00000000000004)",
+   "approximate_m": 5e-09
+  },
+  {
+   "id": "near-coincident-395",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(2.1559468199784405e-13 75.00000000000007)",
+   "approximate_m": 1e-08
+  },
+  {
+   "id": "near-coincident-396",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(4.311893639956881e-13 75.00000000000014)",
+   "approximate_m": 2e-08
+  },
+  {
+   "id": "near-coincident-397",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(1.0779734099892201e-12 75.00000000000036)",
+   "approximate_m": 5e-08
+  },
+  {
+   "id": "near-coincident-398",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(2.1559468199784403e-12 75.00000000000072)",
+   "approximate_m": 1e-07
+  },
+  {
+   "id": "near-coincident-399",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(4.3118936399568805e-12 75.00000000000144)",
+   "approximate_m": 2e-07
+  },
+  {
+   "id": "near-coincident-400",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(1.0779734099892202e-11 75.0000000000036)",
+   "approximate_m": 5e-07
+  },
+  {
+   "id": "near-coincident-401",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(2.1559468199784404e-11 75.00000000000719)",
+   "approximate_m": 1e-06
+  },
+  {
+   "id": "near-coincident-402",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(4.311893639956881e-11 75.00000000001437)",
+   "approximate_m": 2e-06
+  },
+  {
+   "id": "near-coincident-403",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(1.0779734099892203e-10 75.00000000003594)",
+   "approximate_m": 5e-06
+  },
+  {
+   "id": "near-coincident-404",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(2.1559468199784406e-10 75.00000000007186)",
+   "approximate_m": 1e-05
+  },
+  {
+   "id": "near-coincident-405",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(4.311893639956881e-10 75.00000000014373)",
+   "approximate_m": 2e-05
+  },
+  {
+   "id": "near-coincident-406",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(1.0779734099892202e-09 75.00000000035932)",
+   "approximate_m": 5e-05
+  },
+  {
+   "id": "near-coincident-407",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(2.1559468199784405e-09 75.00000000071864)",
+   "approximate_m": 0.0001
+  },
+  {
+   "id": "near-coincident-408",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(4.311893639956881e-09 75.0000000014373)",
+   "approximate_m": 0.0002
+  },
+  {
+   "id": "near-coincident-409",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(1.0779734099892201e-08 75.00000000359324)",
+   "approximate_m": 0.0005
+  },
+  {
+   "id": "near-coincident-410",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(2.1559468199784402e-08 75.00000000718649)",
+   "approximate_m": 0.001
+  },
+  {
+   "id": "near-coincident-411",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(4.3118936399568804e-08 75.00000001437297)",
+   "approximate_m": 0.002
+  },
+  {
+   "id": "near-coincident-412",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(1.0779734099892202e-07 75.00000003593244)",
+   "approximate_m": 0.005
+  },
+  {
+   "id": "near-coincident-413",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(2.1559468199784404e-07 75.00000007186489)",
+   "approximate_m": 0.01
+  },
+  {
+   "id": "near-coincident-414",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(4.311893639956881e-07 75.00000014372979)",
+   "approximate_m": 0.02
+  },
+  {
+   "id": "near-coincident-415",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(1.0779734099892202e-06 75.00000035932447)",
+   "approximate_m": 0.05
+  },
+  {
+   "id": "near-coincident-416",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(2.1559468199784405e-06 75.00000071864893)",
+   "approximate_m": 0.1
+  },
+  {
+   "id": "near-coincident-417",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(4.311893639956881e-06 75.00000143729788)",
+   "approximate_m": 0.2
+  },
+  {
+   "id": "near-coincident-418",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(1.0779734099892204e-05 75.0000035932447)",
+   "approximate_m": 0.5
+  },
+  {
+   "id": "near-coincident-419",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(2.1559468199784408e-05 75.0000071864894)",
+   "approximate_m": 1.0
+  },
+  {
+   "id": "near-coincident-420",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(-2.8745957599712545e-14 75.0)",
+   "approximate_m": 1e-09
+  },
+  {
+   "id": "near-coincident-421",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(-5.749191519942509e-14 75.00000000000001)",
+   "approximate_m": 2e-09
+  },
+  {
+   "id": "near-coincident-422",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(-1.4372978799856273e-13 75.00000000000003)",
+   "approximate_m": 5e-09
+  },
+  {
+   "id": "near-coincident-423",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(-2.8745957599712546e-13 75.00000000000006)",
+   "approximate_m": 1e-08
+  },
+  {
+   "id": "near-coincident-424",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(-5.749191519942509e-13 75.00000000000011)",
+   "approximate_m": 2e-08
+  },
+  {
+   "id": "near-coincident-425",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(-1.4372978799856271e-12 75.00000000000027)",
+   "approximate_m": 5e-08
+  },
+  {
+   "id": "near-coincident-426",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(-2.8745957599712542e-12 75.00000000000054)",
+   "approximate_m": 1e-07
+  },
+  {
+   "id": "near-coincident-427",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(-5.7491915199425084e-12 75.00000000000108)",
+   "approximate_m": 2e-07
+  },
+  {
+   "id": "near-coincident-428",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(-1.4372978799856271e-11 75.0000000000027)",
+   "approximate_m": 5e-07
+  },
+  {
+   "id": "near-coincident-429",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(-2.8745957599712542e-11 75.00000000000539)",
+   "approximate_m": 1e-06
+  },
+  {
+   "id": "near-coincident-430",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(-5.7491915199425084e-11 75.00000000001079)",
+   "approximate_m": 2e-06
+  },
+  {
+   "id": "near-coincident-431",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(-1.4372978799856273e-10 75.00000000002694)",
+   "approximate_m": 5e-06
+  },
+  {
+   "id": "near-coincident-432",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(-2.8745957599712547e-10 75.0000000000539)",
+   "approximate_m": 1e-05
+  },
+  {
+   "id": "near-coincident-433",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(-5.749191519942509e-10 75.0000000001078)",
+   "approximate_m": 2e-05
+  },
+  {
+   "id": "near-coincident-434",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(-1.4372978799856272e-09 75.0000000002695)",
+   "approximate_m": 5e-05
+  },
+  {
+   "id": "near-coincident-435",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(-2.8745957599712543e-09 75.00000000053899)",
+   "approximate_m": 0.0001
+  },
+  {
+   "id": "near-coincident-436",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(-5.749191519942509e-09 75.00000000107798)",
+   "approximate_m": 0.0002
+  },
+  {
+   "id": "near-coincident-437",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(-1.437297879985627e-08 75.00000000269493)",
+   "approximate_m": 0.0005
+  },
+  {
+   "id": "near-coincident-438",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(-2.874595759971254e-08 75.00000000538986)",
+   "approximate_m": 0.001
+  },
+  {
+   "id": "near-coincident-439",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(-5.749191519942508e-08 75.00000001077973)",
+   "approximate_m": 0.002
+  },
+  {
+   "id": "near-coincident-440",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(-1.4372978799856272e-07 75.00000002694934)",
+   "approximate_m": 0.005
+  },
+  {
+   "id": "near-coincident-441",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(-2.8745957599712544e-07 75.00000005389867)",
+   "approximate_m": 0.01
+  },
+  {
+   "id": "near-coincident-442",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(-5.749191519942509e-07 75.00000010779735)",
+   "approximate_m": 0.02
+  },
+  {
+   "id": "near-coincident-443",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(-1.4372978799856273e-06 75.00000026949336)",
+   "approximate_m": 0.05
+  },
+  {
+   "id": "near-coincident-444",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(-2.8745957599712545e-06 75.00000053898671)",
+   "approximate_m": 0.1
+  },
+  {
+   "id": "near-coincident-445",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(-5.749191519942509e-06 75.00000107797341)",
+   "approximate_m": 0.2
+  },
+  {
+   "id": "near-coincident-446",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(-1.4372978799856273e-05 75.00000269493353)",
+   "approximate_m": 0.5
+  },
+  {
+   "id": "near-coincident-447",
+   "group": "near-coincident",
+   "left": "POINT(0.0 75.0)",
+   "right": "POINT(-2.8745957599712545e-05 75.00000538986706)",
+   "approximate_m": 1.0
+  },
+  {
+   "id": "near-antipodal-448",
+   "group": "near-antipodal",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(-179.999999999999 1e-12)"
+  },
+  {
+   "id": "near-antipodal-449",
+   "group": "near-antipodal",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(-179.999999999 1e-09)"
+  },
+  {
+   "id": "near-antipodal-450",
+   "group": "near-antipodal",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(-179.999999 1e-06)"
+  },
+  {
+   "id": "near-antipodal-451",
+   "group": "near-antipodal",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(-179.999 0.001)"
+  },
+  {
+   "id": "near-antipodal-452",
+   "group": "near-antipodal",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(-179.9 0.1)"
+  },
+  {
+   "id": "near-antipodal-453",
+   "group": "near-antipodal",
+   "left": "POINT(21.0 37.0)",
+   "right": "POINT(-158.999999999999 -36.999999999999)"
+  },
+  {
+   "id": "near-antipodal-454",
+   "group": "near-antipodal",
+   "left": "POINT(21.0 37.0)",
+   "right": "POINT(-158.999999999 -36.999999999)"
+  },
+  {
+   "id": "near-antipodal-455",
+   "group": "near-antipodal",
+   "left": "POINT(21.0 37.0)",
+   "right": "POINT(-158.999999 -36.999999)"
+  },
+  {
+   "id": "near-antipodal-456",
+   "group": "near-antipodal",
+   "left": "POINT(21.0 37.0)",
+   "right": "POINT(-158.999 -36.999)"
+  },
+  {
+   "id": "near-antipodal-457",
+   "group": "near-antipodal",
+   "left": "POINT(21.0 37.0)",
+   "right": "POINT(-158.9 -36.9)"
+  },
+  {
+   "id": "near-antipodal-458",
+   "group": "near-antipodal",
+   "left": "POINT(-70.0 -68.0)",
+   "right": "POINT(109.999999999999 68.000000000001)"
+  },
+  {
+   "id": "near-antipodal-459",
+   "group": "near-antipodal",
+   "left": "POINT(-70.0 -68.0)",
+   "right": "POINT(109.999999999 68.000000001)"
+  },
+  {
+   "id": "near-antipodal-460",
+   "group": "near-antipodal",
+   "left": "POINT(-70.0 -68.0)",
+   "right": "POINT(109.999999 68.000001)"
+  },
+  {
+   "id": "near-antipodal-461",
+   "group": "near-antipodal",
+   "left": "POINT(-70.0 -68.0)",
+   "right": "POINT(109.999 68.001)"
+  },
+  {
+   "id": "near-antipodal-462",
+   "group": "near-antipodal",
+   "left": "POINT(-70.0 -68.0)",
+   "right": "POINT(109.9 68.1)"
+  },
+  {
+   "id": "symmetric-463",
+   "group": "symmetric",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(0.0 0.0)"
+  },
+  {
+   "id": "symmetric-464",
+   "group": "symmetric",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(0.0 -0.0)"
+  },
+  {
+   "id": "symmetric-465",
+   "group": "symmetric",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(0.1 0.0)"
+  },
+  {
+   "id": "symmetric-466",
+   "group": "symmetric",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(0.1 -0.0)"
+  },
+  {
+   "id": "symmetric-467",
+   "group": "symmetric",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(90.0 0.0)"
+  },
+  {
+   "id": "symmetric-468",
+   "group": "symmetric",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(90.0 -0.0)"
+  },
+  {
+   "id": "symmetric-469",
+   "group": "symmetric",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(179.4 0.0)"
+  },
+  {
+   "id": "symmetric-470",
+   "group": "symmetric",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(179.4 -0.0)"
+  },
+  {
+   "id": "symmetric-471",
+   "group": "symmetric",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(179.999999 0.0)"
+  },
+  {
+   "id": "symmetric-472",
+   "group": "symmetric",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(179.999999 -0.0)"
+  },
+  {
+   "id": "symmetric-473",
+   "group": "symmetric",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(180.0 0.0)"
+  },
+  {
+   "id": "symmetric-474",
+   "group": "symmetric",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(180.0 -0.0)"
+  },
+  {
+   "id": "symmetric-475",
+   "group": "symmetric",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(0.0 45.0)"
+  },
+  {
+   "id": "symmetric-476",
+   "group": "symmetric",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(0.0 -45.0)"
+  },
+  {
+   "id": "symmetric-477",
+   "group": "symmetric",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(0.1 45.0)"
+  },
+  {
+   "id": "symmetric-478",
+   "group": "symmetric",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(0.1 -45.0)"
+  },
+  {
+   "id": "symmetric-479",
+   "group": "symmetric",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(90.0 45.0)"
+  },
+  {
+   "id": "symmetric-480",
+   "group": "symmetric",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(90.0 -45.0)"
+  },
+  {
+   "id": "symmetric-481",
+   "group": "symmetric",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(179.4 45.0)"
+  },
+  {
+   "id": "symmetric-482",
+   "group": "symmetric",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(179.4 -45.0)"
+  },
+  {
+   "id": "symmetric-483",
+   "group": "symmetric",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(179.999999 45.0)"
+  },
+  {
+   "id": "symmetric-484",
+   "group": "symmetric",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(179.999999 -45.0)"
+  },
+  {
+   "id": "symmetric-485",
+   "group": "symmetric",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(180.0 45.0)"
+  },
+  {
+   "id": "symmetric-486",
+   "group": "symmetric",
+   "left": "POINT(0.0 45.0)",
+   "right": "POINT(180.0 -45.0)"
+  },
+  {
+   "id": "symmetric-487",
+   "group": "symmetric",
+   "left": "POINT(0.0 89.999999)",
+   "right": "POINT(0.0 89.999999)"
+  },
+  {
+   "id": "symmetric-488",
+   "group": "symmetric",
+   "left": "POINT(0.0 89.999999)",
+   "right": "POINT(0.0 -89.999999)"
+  },
+  {
+   "id": "symmetric-489",
+   "group": "symmetric",
+   "left": "POINT(0.0 89.999999)",
+   "right": "POINT(0.1 89.999999)"
+  },
+  {
+   "id": "symmetric-490",
+   "group": "symmetric",
+   "left": "POINT(0.0 89.999999)",
+   "right": "POINT(0.1 -89.999999)"
+  },
+  {
+   "id": "symmetric-491",
+   "group": "symmetric",
+   "left": "POINT(0.0 89.999999)",
+   "right": "POINT(90.0 89.999999)"
+  },
+  {
+   "id": "symmetric-492",
+   "group": "symmetric",
+   "left": "POINT(0.0 89.999999)",
+   "right": "POINT(90.0 -89.999999)"
+  },
+  {
+   "id": "symmetric-493",
+   "group": "symmetric",
+   "left": "POINT(0.0 89.999999)",
+   "right": "POINT(179.4 89.999999)"
+  },
+  {
+   "id": "symmetric-494",
+   "group": "symmetric",
+   "left": "POINT(0.0 89.999999)",
+   "right": "POINT(179.4 -89.999999)"
+  },
+  {
+   "id": "symmetric-495",
+   "group": "symmetric",
+   "left": "POINT(0.0 89.999999)",
+   "right": "POINT(179.999999 89.999999)"
+  },
+  {
+   "id": "symmetric-496",
+   "group": "symmetric",
+   "left": "POINT(0.0 89.999999)",
+   "right": "POINT(179.999999 -89.999999)"
+  },
+  {
+   "id": "symmetric-497",
+   "group": "symmetric",
+   "left": "POINT(0.0 89.999999)",
+   "right": "POINT(180.0 89.999999)"
+  },
+  {
+   "id": "symmetric-498",
+   "group": "symmetric",
+   "left": "POINT(0.0 89.999999)",
+   "right": "POINT(180.0 -89.999999)"
+  },
+  {
+   "id": "symmetric-499",
+   "group": "symmetric",
+   "left": "POINT(0.0 90.0)",
+   "right": "POINT(0.0 90.0)"
+  },
+  {
+   "id": "symmetric-500",
+   "group": "symmetric",
+   "left": "POINT(0.0 90.0)",
+   "right": "POINT(0.0 -90.0)"
+  },
+  {
+   "id": "symmetric-501",
+   "group": "symmetric",
+   "left": "POINT(0.0 90.0)",
+   "right": "POINT(0.1 90.0)"
+  },
+  {
+   "id": "symmetric-502",
+   "group": "symmetric",
+   "left": "POINT(0.0 90.0)",
+   "right": "POINT(0.1 -90.0)"
+  },
+  {
+   "id": "symmetric-503",
+   "group": "symmetric",
+   "left": "POINT(0.0 90.0)",
+   "right": "POINT(90.0 90.0)"
+  },
+  {
+   "id": "symmetric-504",
+   "group": "symmetric",
+   "left": "POINT(0.0 90.0)",
+   "right": "POINT(90.0 -90.0)"
+  },
+  {
+   "id": "symmetric-505",
+   "group": "symmetric",
+   "left": "POINT(0.0 90.0)",
+   "right": "POINT(179.4 90.0)"
+  },
+  {
+   "id": "symmetric-506",
+   "group": "symmetric",
+   "left": "POINT(0.0 90.0)",
+   "right": "POINT(179.4 -90.0)"
+  },
+  {
+   "id": "symmetric-507",
+   "group": "symmetric",
+   "left": "POINT(0.0 90.0)",
+   "right": "POINT(179.999999 90.0)"
+  },
+  {
+   "id": "symmetric-508",
+   "group": "symmetric",
+   "left": "POINT(0.0 90.0)",
+   "right": "POINT(179.999999 -90.0)"
+  },
+  {
+   "id": "symmetric-509",
+   "group": "symmetric",
+   "left": "POINT(0.0 90.0)",
+   "right": "POINT(180.0 90.0)"
+  },
+  {
+   "id": "symmetric-510",
+   "group": "symmetric",
+   "left": "POINT(0.0 90.0)",
+   "right": "POINT(180.0 -90.0)"
+  },
+  {
+   "id": "asymmetric-polar-511",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99)",
+   "right": "POINT(0.0 -89.999)"
+  },
+  {
+   "id": "asymmetric-polar-512",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99)",
+   "right": "POINT(37.0 -89.999)"
+  },
+  {
+   "id": "asymmetric-polar-513",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99)",
+   "right": "POINT(179.9 -89.999)"
+  },
+  {
+   "id": "asymmetric-polar-514",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99)",
+   "right": "POINT(0.0 -89.99999)"
+  },
+  {
+   "id": "asymmetric-polar-515",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99)",
+   "right": "POINT(37.0 -89.99999)"
+  },
+  {
+   "id": "asymmetric-polar-516",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99)",
+   "right": "POINT(179.9 -89.99999)"
+  },
+  {
+   "id": "asymmetric-polar-517",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99)",
+   "right": "POINT(0.0 -89.9999999)"
+  },
+  {
+   "id": "asymmetric-polar-518",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99)",
+   "right": "POINT(37.0 -89.9999999)"
+  },
+  {
+   "id": "asymmetric-polar-519",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99)",
+   "right": "POINT(179.9 -89.9999999)"
+  },
+  {
+   "id": "asymmetric-polar-520",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99)",
+   "right": "POINT(0.0 -89.999999999)"
+  },
+  {
+   "id": "asymmetric-polar-521",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99)",
+   "right": "POINT(37.0 -89.999999999)"
+  },
+  {
+   "id": "asymmetric-polar-522",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99)",
+   "right": "POINT(179.9 -89.999999999)"
+  },
+  {
+   "id": "asymmetric-polar-523",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99)",
+   "right": "POINT(0.0 -89.99999999999)"
+  },
+  {
+   "id": "asymmetric-polar-524",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99)",
+   "right": "POINT(37.0 -89.99999999999)"
+  },
+  {
+   "id": "asymmetric-polar-525",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99)",
+   "right": "POINT(179.9 -89.99999999999)"
+  },
+  {
+   "id": "asymmetric-polar-526",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99)",
+   "right": "POINT(0.0 -89.99999999999999)"
+  },
+  {
+   "id": "asymmetric-polar-527",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99)",
+   "right": "POINT(37.0 -89.99999999999999)"
+  },
+  {
+   "id": "asymmetric-polar-528",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99)",
+   "right": "POINT(179.9 -89.99999999999999)"
+  },
+  {
+   "id": "asymmetric-polar-529",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99)",
+   "right": "POINT(0.0 -90.0)"
+  },
+  {
+   "id": "asymmetric-polar-530",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99)",
+   "right": "POINT(37.0 -90.0)"
+  },
+  {
+   "id": "asymmetric-polar-531",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99)",
+   "right": "POINT(179.9 -90.0)"
+  },
+  {
+   "id": "asymmetric-polar-532",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.999)",
+   "right": "POINT(0.0 -89.99)"
+  },
+  {
+   "id": "asymmetric-polar-533",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.999)",
+   "right": "POINT(37.0 -89.99)"
+  },
+  {
+   "id": "asymmetric-polar-534",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.999)",
+   "right": "POINT(179.9 -89.99)"
+  },
+  {
+   "id": "asymmetric-polar-535",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.999)",
+   "right": "POINT(0.0 -89.99999)"
+  },
+  {
+   "id": "asymmetric-polar-536",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.999)",
+   "right": "POINT(37.0 -89.99999)"
+  },
+  {
+   "id": "asymmetric-polar-537",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.999)",
+   "right": "POINT(179.9 -89.99999)"
+  },
+  {
+   "id": "asymmetric-polar-538",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.999)",
+   "right": "POINT(0.0 -89.9999999)"
+  },
+  {
+   "id": "asymmetric-polar-539",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.999)",
+   "right": "POINT(37.0 -89.9999999)"
+  },
+  {
+   "id": "asymmetric-polar-540",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.999)",
+   "right": "POINT(179.9 -89.9999999)"
+  },
+  {
+   "id": "asymmetric-polar-541",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.999)",
+   "right": "POINT(0.0 -89.999999999)"
+  },
+  {
+   "id": "asymmetric-polar-542",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.999)",
+   "right": "POINT(37.0 -89.999999999)"
+  },
+  {
+   "id": "asymmetric-polar-543",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.999)",
+   "right": "POINT(179.9 -89.999999999)"
+  },
+  {
+   "id": "asymmetric-polar-544",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.999)",
+   "right": "POINT(0.0 -89.99999999999)"
+  },
+  {
+   "id": "asymmetric-polar-545",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.999)",
+   "right": "POINT(37.0 -89.99999999999)"
+  },
+  {
+   "id": "asymmetric-polar-546",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.999)",
+   "right": "POINT(179.9 -89.99999999999)"
+  },
+  {
+   "id": "asymmetric-polar-547",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.999)",
+   "right": "POINT(0.0 -89.99999999999999)"
+  },
+  {
+   "id": "asymmetric-polar-548",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.999)",
+   "right": "POINT(37.0 -89.99999999999999)"
+  },
+  {
+   "id": "asymmetric-polar-549",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.999)",
+   "right": "POINT(179.9 -89.99999999999999)"
+  },
+  {
+   "id": "asymmetric-polar-550",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.999)",
+   "right": "POINT(0.0 -90.0)"
+  },
+  {
+   "id": "asymmetric-polar-551",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.999)",
+   "right": "POINT(37.0 -90.0)"
+  },
+  {
+   "id": "asymmetric-polar-552",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.999)",
+   "right": "POINT(179.9 -90.0)"
+  },
+  {
+   "id": "asymmetric-polar-553",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999)",
+   "right": "POINT(0.0 -89.99)"
+  },
+  {
+   "id": "asymmetric-polar-554",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999)",
+   "right": "POINT(37.0 -89.99)"
+  },
+  {
+   "id": "asymmetric-polar-555",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999)",
+   "right": "POINT(179.9 -89.99)"
+  },
+  {
+   "id": "asymmetric-polar-556",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999)",
+   "right": "POINT(0.0 -89.999)"
+  },
+  {
+   "id": "asymmetric-polar-557",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999)",
+   "right": "POINT(37.0 -89.999)"
+  },
+  {
+   "id": "asymmetric-polar-558",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999)",
+   "right": "POINT(179.9 -89.999)"
+  },
+  {
+   "id": "asymmetric-polar-559",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999)",
+   "right": "POINT(0.0 -89.9999999)"
+  },
+  {
+   "id": "asymmetric-polar-560",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999)",
+   "right": "POINT(37.0 -89.9999999)"
+  },
+  {
+   "id": "asymmetric-polar-561",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999)",
+   "right": "POINT(179.9 -89.9999999)"
+  },
+  {
+   "id": "asymmetric-polar-562",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999)",
+   "right": "POINT(0.0 -89.999999999)"
+  },
+  {
+   "id": "asymmetric-polar-563",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999)",
+   "right": "POINT(37.0 -89.999999999)"
+  },
+  {
+   "id": "asymmetric-polar-564",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999)",
+   "right": "POINT(179.9 -89.999999999)"
+  },
+  {
+   "id": "asymmetric-polar-565",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999)",
+   "right": "POINT(0.0 -89.99999999999)"
+  },
+  {
+   "id": "asymmetric-polar-566",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999)",
+   "right": "POINT(37.0 -89.99999999999)"
+  },
+  {
+   "id": "asymmetric-polar-567",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999)",
+   "right": "POINT(179.9 -89.99999999999)"
+  },
+  {
+   "id": "asymmetric-polar-568",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999)",
+   "right": "POINT(0.0 -89.99999999999999)"
+  },
+  {
+   "id": "asymmetric-polar-569",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999)",
+   "right": "POINT(37.0 -89.99999999999999)"
+  },
+  {
+   "id": "asymmetric-polar-570",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999)",
+   "right": "POINT(179.9 -89.99999999999999)"
+  },
+  {
+   "id": "asymmetric-polar-571",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999)",
+   "right": "POINT(0.0 -90.0)"
+  },
+  {
+   "id": "asymmetric-polar-572",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999)",
+   "right": "POINT(37.0 -90.0)"
+  },
+  {
+   "id": "asymmetric-polar-573",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999)",
+   "right": "POINT(179.9 -90.0)"
+  },
+  {
+   "id": "asymmetric-polar-574",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.9999999)",
+   "right": "POINT(0.0 -89.99)"
+  },
+  {
+   "id": "asymmetric-polar-575",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.9999999)",
+   "right": "POINT(37.0 -89.99)"
+  },
+  {
+   "id": "asymmetric-polar-576",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.9999999)",
+   "right": "POINT(179.9 -89.99)"
+  },
+  {
+   "id": "asymmetric-polar-577",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.9999999)",
+   "right": "POINT(0.0 -89.999)"
+  },
+  {
+   "id": "asymmetric-polar-578",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.9999999)",
+   "right": "POINT(37.0 -89.999)"
+  },
+  {
+   "id": "asymmetric-polar-579",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.9999999)",
+   "right": "POINT(179.9 -89.999)"
+  },
+  {
+   "id": "asymmetric-polar-580",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.9999999)",
+   "right": "POINT(0.0 -89.99999)"
+  },
+  {
+   "id": "asymmetric-polar-581",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.9999999)",
+   "right": "POINT(37.0 -89.99999)"
+  },
+  {
+   "id": "asymmetric-polar-582",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.9999999)",
+   "right": "POINT(179.9 -89.99999)"
+  },
+  {
+   "id": "asymmetric-polar-583",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.9999999)",
+   "right": "POINT(0.0 -89.999999999)"
+  },
+  {
+   "id": "asymmetric-polar-584",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.9999999)",
+   "right": "POINT(37.0 -89.999999999)"
+  },
+  {
+   "id": "asymmetric-polar-585",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.9999999)",
+   "right": "POINT(179.9 -89.999999999)"
+  },
+  {
+   "id": "asymmetric-polar-586",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.9999999)",
+   "right": "POINT(0.0 -89.99999999999)"
+  },
+  {
+   "id": "asymmetric-polar-587",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.9999999)",
+   "right": "POINT(37.0 -89.99999999999)"
+  },
+  {
+   "id": "asymmetric-polar-588",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.9999999)",
+   "right": "POINT(179.9 -89.99999999999)"
+  },
+  {
+   "id": "asymmetric-polar-589",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.9999999)",
+   "right": "POINT(0.0 -89.99999999999999)"
+  },
+  {
+   "id": "asymmetric-polar-590",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.9999999)",
+   "right": "POINT(37.0 -89.99999999999999)"
+  },
+  {
+   "id": "asymmetric-polar-591",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.9999999)",
+   "right": "POINT(179.9 -89.99999999999999)"
+  },
+  {
+   "id": "asymmetric-polar-592",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.9999999)",
+   "right": "POINT(0.0 -90.0)"
+  },
+  {
+   "id": "asymmetric-polar-593",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.9999999)",
+   "right": "POINT(37.0 -90.0)"
+  },
+  {
+   "id": "asymmetric-polar-594",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.9999999)",
+   "right": "POINT(179.9 -90.0)"
+  },
+  {
+   "id": "asymmetric-polar-595",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.999999999)",
+   "right": "POINT(0.0 -89.99)"
+  },
+  {
+   "id": "asymmetric-polar-596",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.999999999)",
+   "right": "POINT(37.0 -89.99)"
+  },
+  {
+   "id": "asymmetric-polar-597",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.999999999)",
+   "right": "POINT(179.9 -89.99)"
+  },
+  {
+   "id": "asymmetric-polar-598",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.999999999)",
+   "right": "POINT(0.0 -89.999)"
+  },
+  {
+   "id": "asymmetric-polar-599",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.999999999)",
+   "right": "POINT(37.0 -89.999)"
+  },
+  {
+   "id": "asymmetric-polar-600",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.999999999)",
+   "right": "POINT(179.9 -89.999)"
+  },
+  {
+   "id": "asymmetric-polar-601",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.999999999)",
+   "right": "POINT(0.0 -89.99999)"
+  },
+  {
+   "id": "asymmetric-polar-602",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.999999999)",
+   "right": "POINT(37.0 -89.99999)"
+  },
+  {
+   "id": "asymmetric-polar-603",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.999999999)",
+   "right": "POINT(179.9 -89.99999)"
+  },
+  {
+   "id": "asymmetric-polar-604",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.999999999)",
+   "right": "POINT(0.0 -89.9999999)"
+  },
+  {
+   "id": "asymmetric-polar-605",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.999999999)",
+   "right": "POINT(37.0 -89.9999999)"
+  },
+  {
+   "id": "asymmetric-polar-606",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.999999999)",
+   "right": "POINT(179.9 -89.9999999)"
+  },
+  {
+   "id": "asymmetric-polar-607",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.999999999)",
+   "right": "POINT(0.0 -89.99999999999)"
+  },
+  {
+   "id": "asymmetric-polar-608",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.999999999)",
+   "right": "POINT(37.0 -89.99999999999)"
+  },
+  {
+   "id": "asymmetric-polar-609",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.999999999)",
+   "right": "POINT(179.9 -89.99999999999)"
+  },
+  {
+   "id": "asymmetric-polar-610",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.999999999)",
+   "right": "POINT(0.0 -89.99999999999999)"
+  },
+  {
+   "id": "asymmetric-polar-611",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.999999999)",
+   "right": "POINT(37.0 -89.99999999999999)"
+  },
+  {
+   "id": "asymmetric-polar-612",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.999999999)",
+   "right": "POINT(179.9 -89.99999999999999)"
+  },
+  {
+   "id": "asymmetric-polar-613",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.999999999)",
+   "right": "POINT(0.0 -90.0)"
+  },
+  {
+   "id": "asymmetric-polar-614",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.999999999)",
+   "right": "POINT(37.0 -90.0)"
+  },
+  {
+   "id": "asymmetric-polar-615",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.999999999)",
+   "right": "POINT(179.9 -90.0)"
+  },
+  {
+   "id": "asymmetric-polar-616",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999999999)",
+   "right": "POINT(0.0 -89.99)"
+  },
+  {
+   "id": "asymmetric-polar-617",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999999999)",
+   "right": "POINT(37.0 -89.99)"
+  },
+  {
+   "id": "asymmetric-polar-618",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999999999)",
+   "right": "POINT(179.9 -89.99)"
+  },
+  {
+   "id": "asymmetric-polar-619",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999999999)",
+   "right": "POINT(0.0 -89.999)"
+  },
+  {
+   "id": "asymmetric-polar-620",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999999999)",
+   "right": "POINT(37.0 -89.999)"
+  },
+  {
+   "id": "asymmetric-polar-621",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999999999)",
+   "right": "POINT(179.9 -89.999)"
+  },
+  {
+   "id": "asymmetric-polar-622",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999999999)",
+   "right": "POINT(0.0 -89.99999)"
+  },
+  {
+   "id": "asymmetric-polar-623",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999999999)",
+   "right": "POINT(37.0 -89.99999)"
+  },
+  {
+   "id": "asymmetric-polar-624",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999999999)",
+   "right": "POINT(179.9 -89.99999)"
+  },
+  {
+   "id": "asymmetric-polar-625",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999999999)",
+   "right": "POINT(0.0 -89.9999999)"
+  },
+  {
+   "id": "asymmetric-polar-626",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999999999)",
+   "right": "POINT(37.0 -89.9999999)"
+  },
+  {
+   "id": "asymmetric-polar-627",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999999999)",
+   "right": "POINT(179.9 -89.9999999)"
+  },
+  {
+   "id": "asymmetric-polar-628",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999999999)",
+   "right": "POINT(0.0 -89.999999999)"
+  },
+  {
+   "id": "asymmetric-polar-629",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999999999)",
+   "right": "POINT(37.0 -89.999999999)"
+  },
+  {
+   "id": "asymmetric-polar-630",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999999999)",
+   "right": "POINT(179.9 -89.999999999)"
+  },
+  {
+   "id": "asymmetric-polar-631",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999999999)",
+   "right": "POINT(0.0 -89.99999999999999)"
+  },
+  {
+   "id": "asymmetric-polar-632",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999999999)",
+   "right": "POINT(37.0 -89.99999999999999)"
+  },
+  {
+   "id": "asymmetric-polar-633",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999999999)",
+   "right": "POINT(179.9 -89.99999999999999)"
+  },
+  {
+   "id": "asymmetric-polar-634",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999999999)",
+   "right": "POINT(0.0 -90.0)"
+  },
+  {
+   "id": "asymmetric-polar-635",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999999999)",
+   "right": "POINT(37.0 -90.0)"
+  },
+  {
+   "id": "asymmetric-polar-636",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999999999)",
+   "right": "POINT(179.9 -90.0)"
+  },
+  {
+   "id": "asymmetric-polar-637",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999999999999)",
+   "right": "POINT(0.0 -89.99)"
+  },
+  {
+   "id": "asymmetric-polar-638",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999999999999)",
+   "right": "POINT(37.0 -89.99)"
+  },
+  {
+   "id": "asymmetric-polar-639",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999999999999)",
+   "right": "POINT(179.9 -89.99)"
+  },
+  {
+   "id": "asymmetric-polar-640",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999999999999)",
+   "right": "POINT(0.0 -89.999)"
+  },
+  {
+   "id": "asymmetric-polar-641",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999999999999)",
+   "right": "POINT(37.0 -89.999)"
+  },
+  {
+   "id": "asymmetric-polar-642",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999999999999)",
+   "right": "POINT(179.9 -89.999)"
+  },
+  {
+   "id": "asymmetric-polar-643",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999999999999)",
+   "right": "POINT(0.0 -89.99999)"
+  },
+  {
+   "id": "asymmetric-polar-644",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999999999999)",
+   "right": "POINT(37.0 -89.99999)"
+  },
+  {
+   "id": "asymmetric-polar-645",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999999999999)",
+   "right": "POINT(179.9 -89.99999)"
+  },
+  {
+   "id": "asymmetric-polar-646",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999999999999)",
+   "right": "POINT(0.0 -89.9999999)"
+  },
+  {
+   "id": "asymmetric-polar-647",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999999999999)",
+   "right": "POINT(37.0 -89.9999999)"
+  },
+  {
+   "id": "asymmetric-polar-648",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999999999999)",
+   "right": "POINT(179.9 -89.9999999)"
+  },
+  {
+   "id": "asymmetric-polar-649",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999999999999)",
+   "right": "POINT(0.0 -89.999999999)"
+  },
+  {
+   "id": "asymmetric-polar-650",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999999999999)",
+   "right": "POINT(37.0 -89.999999999)"
+  },
+  {
+   "id": "asymmetric-polar-651",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999999999999)",
+   "right": "POINT(179.9 -89.999999999)"
+  },
+  {
+   "id": "asymmetric-polar-652",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999999999999)",
+   "right": "POINT(0.0 -89.99999999999)"
+  },
+  {
+   "id": "asymmetric-polar-653",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999999999999)",
+   "right": "POINT(37.0 -89.99999999999)"
+  },
+  {
+   "id": "asymmetric-polar-654",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999999999999)",
+   "right": "POINT(179.9 -89.99999999999)"
+  },
+  {
+   "id": "asymmetric-polar-655",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999999999999)",
+   "right": "POINT(0.0 -90.0)"
+  },
+  {
+   "id": "asymmetric-polar-656",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999999999999)",
+   "right": "POINT(37.0 -90.0)"
+  },
+  {
+   "id": "asymmetric-polar-657",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -89.99999999999999)",
+   "right": "POINT(179.9 -90.0)"
+  },
+  {
+   "id": "asymmetric-polar-658",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -90.0)",
+   "right": "POINT(0.0 -89.99)"
+  },
+  {
+   "id": "asymmetric-polar-659",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -90.0)",
+   "right": "POINT(37.0 -89.99)"
+  },
+  {
+   "id": "asymmetric-polar-660",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -90.0)",
+   "right": "POINT(179.9 -89.99)"
+  },
+  {
+   "id": "asymmetric-polar-661",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -90.0)",
+   "right": "POINT(0.0 -89.999)"
+  },
+  {
+   "id": "asymmetric-polar-662",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -90.0)",
+   "right": "POINT(37.0 -89.999)"
+  },
+  {
+   "id": "asymmetric-polar-663",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -90.0)",
+   "right": "POINT(179.9 -89.999)"
+  },
+  {
+   "id": "asymmetric-polar-664",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -90.0)",
+   "right": "POINT(0.0 -89.99999)"
+  },
+  {
+   "id": "asymmetric-polar-665",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -90.0)",
+   "right": "POINT(37.0 -89.99999)"
+  },
+  {
+   "id": "asymmetric-polar-666",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -90.0)",
+   "right": "POINT(179.9 -89.99999)"
+  },
+  {
+   "id": "asymmetric-polar-667",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -90.0)",
+   "right": "POINT(0.0 -89.9999999)"
+  },
+  {
+   "id": "asymmetric-polar-668",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -90.0)",
+   "right": "POINT(37.0 -89.9999999)"
+  },
+  {
+   "id": "asymmetric-polar-669",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -90.0)",
+   "right": "POINT(179.9 -89.9999999)"
+  },
+  {
+   "id": "asymmetric-polar-670",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -90.0)",
+   "right": "POINT(0.0 -89.999999999)"
+  },
+  {
+   "id": "asymmetric-polar-671",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -90.0)",
+   "right": "POINT(37.0 -89.999999999)"
+  },
+  {
+   "id": "asymmetric-polar-672",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -90.0)",
+   "right": "POINT(179.9 -89.999999999)"
+  },
+  {
+   "id": "asymmetric-polar-673",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -90.0)",
+   "right": "POINT(0.0 -89.99999999999)"
+  },
+  {
+   "id": "asymmetric-polar-674",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -90.0)",
+   "right": "POINT(37.0 -89.99999999999)"
+  },
+  {
+   "id": "asymmetric-polar-675",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -90.0)",
+   "right": "POINT(179.9 -89.99999999999)"
+  },
+  {
+   "id": "asymmetric-polar-676",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -90.0)",
+   "right": "POINT(0.0 -89.99999999999999)"
+  },
+  {
+   "id": "asymmetric-polar-677",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -90.0)",
+   "right": "POINT(37.0 -89.99999999999999)"
+  },
+  {
+   "id": "asymmetric-polar-678",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 -90.0)",
+   "right": "POINT(179.9 -89.99999999999999)"
+  },
+  {
+   "id": "asymmetric-polar-679",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99)",
+   "right": "POINT(0.0 89.999)"
+  },
+  {
+   "id": "asymmetric-polar-680",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99)",
+   "right": "POINT(37.0 89.999)"
+  },
+  {
+   "id": "asymmetric-polar-681",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99)",
+   "right": "POINT(179.9 89.999)"
+  },
+  {
+   "id": "asymmetric-polar-682",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99)",
+   "right": "POINT(0.0 89.99999)"
+  },
+  {
+   "id": "asymmetric-polar-683",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99)",
+   "right": "POINT(37.0 89.99999)"
+  },
+  {
+   "id": "asymmetric-polar-684",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99)",
+   "right": "POINT(179.9 89.99999)"
+  },
+  {
+   "id": "asymmetric-polar-685",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99)",
+   "right": "POINT(0.0 89.9999999)"
+  },
+  {
+   "id": "asymmetric-polar-686",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99)",
+   "right": "POINT(37.0 89.9999999)"
+  },
+  {
+   "id": "asymmetric-polar-687",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99)",
+   "right": "POINT(179.9 89.9999999)"
+  },
+  {
+   "id": "asymmetric-polar-688",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99)",
+   "right": "POINT(0.0 89.999999999)"
+  },
+  {
+   "id": "asymmetric-polar-689",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99)",
+   "right": "POINT(37.0 89.999999999)"
+  },
+  {
+   "id": "asymmetric-polar-690",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99)",
+   "right": "POINT(179.9 89.999999999)"
+  },
+  {
+   "id": "asymmetric-polar-691",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99)",
+   "right": "POINT(0.0 89.99999999999)"
+  },
+  {
+   "id": "asymmetric-polar-692",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99)",
+   "right": "POINT(37.0 89.99999999999)"
+  },
+  {
+   "id": "asymmetric-polar-693",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99)",
+   "right": "POINT(179.9 89.99999999999)"
+  },
+  {
+   "id": "asymmetric-polar-694",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99)",
+   "right": "POINT(0.0 89.99999999999999)"
+  },
+  {
+   "id": "asymmetric-polar-695",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99)",
+   "right": "POINT(37.0 89.99999999999999)"
+  },
+  {
+   "id": "asymmetric-polar-696",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99)",
+   "right": "POINT(179.9 89.99999999999999)"
+  },
+  {
+   "id": "asymmetric-polar-697",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99)",
+   "right": "POINT(0.0 90.0)"
+  },
+  {
+   "id": "asymmetric-polar-698",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99)",
+   "right": "POINT(37.0 90.0)"
+  },
+  {
+   "id": "asymmetric-polar-699",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99)",
+   "right": "POINT(179.9 90.0)"
+  },
+  {
+   "id": "asymmetric-polar-700",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.999)",
+   "right": "POINT(0.0 89.99)"
+  },
+  {
+   "id": "asymmetric-polar-701",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.999)",
+   "right": "POINT(37.0 89.99)"
+  },
+  {
+   "id": "asymmetric-polar-702",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.999)",
+   "right": "POINT(179.9 89.99)"
+  },
+  {
+   "id": "asymmetric-polar-703",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.999)",
+   "right": "POINT(0.0 89.99999)"
+  },
+  {
+   "id": "asymmetric-polar-704",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.999)",
+   "right": "POINT(37.0 89.99999)"
+  },
+  {
+   "id": "asymmetric-polar-705",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.999)",
+   "right": "POINT(179.9 89.99999)"
+  },
+  {
+   "id": "asymmetric-polar-706",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.999)",
+   "right": "POINT(0.0 89.9999999)"
+  },
+  {
+   "id": "asymmetric-polar-707",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.999)",
+   "right": "POINT(37.0 89.9999999)"
+  },
+  {
+   "id": "asymmetric-polar-708",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.999)",
+   "right": "POINT(179.9 89.9999999)"
+  },
+  {
+   "id": "asymmetric-polar-709",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.999)",
+   "right": "POINT(0.0 89.999999999)"
+  },
+  {
+   "id": "asymmetric-polar-710",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.999)",
+   "right": "POINT(37.0 89.999999999)"
+  },
+  {
+   "id": "asymmetric-polar-711",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.999)",
+   "right": "POINT(179.9 89.999999999)"
+  },
+  {
+   "id": "asymmetric-polar-712",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.999)",
+   "right": "POINT(0.0 89.99999999999)"
+  },
+  {
+   "id": "asymmetric-polar-713",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.999)",
+   "right": "POINT(37.0 89.99999999999)"
+  },
+  {
+   "id": "asymmetric-polar-714",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.999)",
+   "right": "POINT(179.9 89.99999999999)"
+  },
+  {
+   "id": "asymmetric-polar-715",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.999)",
+   "right": "POINT(0.0 89.99999999999999)"
+  },
+  {
+   "id": "asymmetric-polar-716",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.999)",
+   "right": "POINT(37.0 89.99999999999999)"
+  },
+  {
+   "id": "asymmetric-polar-717",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.999)",
+   "right": "POINT(179.9 89.99999999999999)"
+  },
+  {
+   "id": "asymmetric-polar-718",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.999)",
+   "right": "POINT(0.0 90.0)"
+  },
+  {
+   "id": "asymmetric-polar-719",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.999)",
+   "right": "POINT(37.0 90.0)"
+  },
+  {
+   "id": "asymmetric-polar-720",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.999)",
+   "right": "POINT(179.9 90.0)"
+  },
+  {
+   "id": "asymmetric-polar-721",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999)",
+   "right": "POINT(0.0 89.99)"
+  },
+  {
+   "id": "asymmetric-polar-722",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999)",
+   "right": "POINT(37.0 89.99)"
+  },
+  {
+   "id": "asymmetric-polar-723",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999)",
+   "right": "POINT(179.9 89.99)"
+  },
+  {
+   "id": "asymmetric-polar-724",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999)",
+   "right": "POINT(0.0 89.999)"
+  },
+  {
+   "id": "asymmetric-polar-725",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999)",
+   "right": "POINT(37.0 89.999)"
+  },
+  {
+   "id": "asymmetric-polar-726",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999)",
+   "right": "POINT(179.9 89.999)"
+  },
+  {
+   "id": "asymmetric-polar-727",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999)",
+   "right": "POINT(0.0 89.9999999)"
+  },
+  {
+   "id": "asymmetric-polar-728",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999)",
+   "right": "POINT(37.0 89.9999999)"
+  },
+  {
+   "id": "asymmetric-polar-729",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999)",
+   "right": "POINT(179.9 89.9999999)"
+  },
+  {
+   "id": "asymmetric-polar-730",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999)",
+   "right": "POINT(0.0 89.999999999)"
+  },
+  {
+   "id": "asymmetric-polar-731",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999)",
+   "right": "POINT(37.0 89.999999999)"
+  },
+  {
+   "id": "asymmetric-polar-732",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999)",
+   "right": "POINT(179.9 89.999999999)"
+  },
+  {
+   "id": "asymmetric-polar-733",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999)",
+   "right": "POINT(0.0 89.99999999999)"
+  },
+  {
+   "id": "asymmetric-polar-734",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999)",
+   "right": "POINT(37.0 89.99999999999)"
+  },
+  {
+   "id": "asymmetric-polar-735",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999)",
+   "right": "POINT(179.9 89.99999999999)"
+  },
+  {
+   "id": "asymmetric-polar-736",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999)",
+   "right": "POINT(0.0 89.99999999999999)"
+  },
+  {
+   "id": "asymmetric-polar-737",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999)",
+   "right": "POINT(37.0 89.99999999999999)"
+  },
+  {
+   "id": "asymmetric-polar-738",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999)",
+   "right": "POINT(179.9 89.99999999999999)"
+  },
+  {
+   "id": "asymmetric-polar-739",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999)",
+   "right": "POINT(0.0 90.0)"
+  },
+  {
+   "id": "asymmetric-polar-740",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999)",
+   "right": "POINT(37.0 90.0)"
+  },
+  {
+   "id": "asymmetric-polar-741",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999)",
+   "right": "POINT(179.9 90.0)"
+  },
+  {
+   "id": "asymmetric-polar-742",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.9999999)",
+   "right": "POINT(0.0 89.99)"
+  },
+  {
+   "id": "asymmetric-polar-743",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.9999999)",
+   "right": "POINT(37.0 89.99)"
+  },
+  {
+   "id": "asymmetric-polar-744",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.9999999)",
+   "right": "POINT(179.9 89.99)"
+  },
+  {
+   "id": "asymmetric-polar-745",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.9999999)",
+   "right": "POINT(0.0 89.999)"
+  },
+  {
+   "id": "asymmetric-polar-746",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.9999999)",
+   "right": "POINT(37.0 89.999)"
+  },
+  {
+   "id": "asymmetric-polar-747",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.9999999)",
+   "right": "POINT(179.9 89.999)"
+  },
+  {
+   "id": "asymmetric-polar-748",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.9999999)",
+   "right": "POINT(0.0 89.99999)"
+  },
+  {
+   "id": "asymmetric-polar-749",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.9999999)",
+   "right": "POINT(37.0 89.99999)"
+  },
+  {
+   "id": "asymmetric-polar-750",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.9999999)",
+   "right": "POINT(179.9 89.99999)"
+  },
+  {
+   "id": "asymmetric-polar-751",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.9999999)",
+   "right": "POINT(0.0 89.999999999)"
+  },
+  {
+   "id": "asymmetric-polar-752",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.9999999)",
+   "right": "POINT(37.0 89.999999999)"
+  },
+  {
+   "id": "asymmetric-polar-753",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.9999999)",
+   "right": "POINT(179.9 89.999999999)"
+  },
+  {
+   "id": "asymmetric-polar-754",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.9999999)",
+   "right": "POINT(0.0 89.99999999999)"
+  },
+  {
+   "id": "asymmetric-polar-755",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.9999999)",
+   "right": "POINT(37.0 89.99999999999)"
+  },
+  {
+   "id": "asymmetric-polar-756",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.9999999)",
+   "right": "POINT(179.9 89.99999999999)"
+  },
+  {
+   "id": "asymmetric-polar-757",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.9999999)",
+   "right": "POINT(0.0 89.99999999999999)"
+  },
+  {
+   "id": "asymmetric-polar-758",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.9999999)",
+   "right": "POINT(37.0 89.99999999999999)"
+  },
+  {
+   "id": "asymmetric-polar-759",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.9999999)",
+   "right": "POINT(179.9 89.99999999999999)"
+  },
+  {
+   "id": "asymmetric-polar-760",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.9999999)",
+   "right": "POINT(0.0 90.0)"
+  },
+  {
+   "id": "asymmetric-polar-761",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.9999999)",
+   "right": "POINT(37.0 90.0)"
+  },
+  {
+   "id": "asymmetric-polar-762",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.9999999)",
+   "right": "POINT(179.9 90.0)"
+  },
+  {
+   "id": "asymmetric-polar-763",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.999999999)",
+   "right": "POINT(0.0 89.99)"
+  },
+  {
+   "id": "asymmetric-polar-764",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.999999999)",
+   "right": "POINT(37.0 89.99)"
+  },
+  {
+   "id": "asymmetric-polar-765",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.999999999)",
+   "right": "POINT(179.9 89.99)"
+  },
+  {
+   "id": "asymmetric-polar-766",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.999999999)",
+   "right": "POINT(0.0 89.999)"
+  },
+  {
+   "id": "asymmetric-polar-767",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.999999999)",
+   "right": "POINT(37.0 89.999)"
+  },
+  {
+   "id": "asymmetric-polar-768",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.999999999)",
+   "right": "POINT(179.9 89.999)"
+  },
+  {
+   "id": "asymmetric-polar-769",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.999999999)",
+   "right": "POINT(0.0 89.99999)"
+  },
+  {
+   "id": "asymmetric-polar-770",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.999999999)",
+   "right": "POINT(37.0 89.99999)"
+  },
+  {
+   "id": "asymmetric-polar-771",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.999999999)",
+   "right": "POINT(179.9 89.99999)"
+  },
+  {
+   "id": "asymmetric-polar-772",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.999999999)",
+   "right": "POINT(0.0 89.9999999)"
+  },
+  {
+   "id": "asymmetric-polar-773",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.999999999)",
+   "right": "POINT(37.0 89.9999999)"
+  },
+  {
+   "id": "asymmetric-polar-774",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.999999999)",
+   "right": "POINT(179.9 89.9999999)"
+  },
+  {
+   "id": "asymmetric-polar-775",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.999999999)",
+   "right": "POINT(0.0 89.99999999999)"
+  },
+  {
+   "id": "asymmetric-polar-776",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.999999999)",
+   "right": "POINT(37.0 89.99999999999)"
+  },
+  {
+   "id": "asymmetric-polar-777",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.999999999)",
+   "right": "POINT(179.9 89.99999999999)"
+  },
+  {
+   "id": "asymmetric-polar-778",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.999999999)",
+   "right": "POINT(0.0 89.99999999999999)"
+  },
+  {
+   "id": "asymmetric-polar-779",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.999999999)",
+   "right": "POINT(37.0 89.99999999999999)"
+  },
+  {
+   "id": "asymmetric-polar-780",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.999999999)",
+   "right": "POINT(179.9 89.99999999999999)"
+  },
+  {
+   "id": "asymmetric-polar-781",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.999999999)",
+   "right": "POINT(0.0 90.0)"
+  },
+  {
+   "id": "asymmetric-polar-782",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.999999999)",
+   "right": "POINT(37.0 90.0)"
+  },
+  {
+   "id": "asymmetric-polar-783",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.999999999)",
+   "right": "POINT(179.9 90.0)"
+  },
+  {
+   "id": "asymmetric-polar-784",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999999999)",
+   "right": "POINT(0.0 89.99)"
+  },
+  {
+   "id": "asymmetric-polar-785",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999999999)",
+   "right": "POINT(37.0 89.99)"
+  },
+  {
+   "id": "asymmetric-polar-786",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999999999)",
+   "right": "POINT(179.9 89.99)"
+  },
+  {
+   "id": "asymmetric-polar-787",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999999999)",
+   "right": "POINT(0.0 89.999)"
+  },
+  {
+   "id": "asymmetric-polar-788",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999999999)",
+   "right": "POINT(37.0 89.999)"
+  },
+  {
+   "id": "asymmetric-polar-789",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999999999)",
+   "right": "POINT(179.9 89.999)"
+  },
+  {
+   "id": "asymmetric-polar-790",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999999999)",
+   "right": "POINT(0.0 89.99999)"
+  },
+  {
+   "id": "asymmetric-polar-791",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999999999)",
+   "right": "POINT(37.0 89.99999)"
+  },
+  {
+   "id": "asymmetric-polar-792",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999999999)",
+   "right": "POINT(179.9 89.99999)"
+  },
+  {
+   "id": "asymmetric-polar-793",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999999999)",
+   "right": "POINT(0.0 89.9999999)"
+  },
+  {
+   "id": "asymmetric-polar-794",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999999999)",
+   "right": "POINT(37.0 89.9999999)"
+  },
+  {
+   "id": "asymmetric-polar-795",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999999999)",
+   "right": "POINT(179.9 89.9999999)"
+  },
+  {
+   "id": "asymmetric-polar-796",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999999999)",
+   "right": "POINT(0.0 89.999999999)"
+  },
+  {
+   "id": "asymmetric-polar-797",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999999999)",
+   "right": "POINT(37.0 89.999999999)"
+  },
+  {
+   "id": "asymmetric-polar-798",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999999999)",
+   "right": "POINT(179.9 89.999999999)"
+  },
+  {
+   "id": "asymmetric-polar-799",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999999999)",
+   "right": "POINT(0.0 89.99999999999999)"
+  },
+  {
+   "id": "asymmetric-polar-800",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999999999)",
+   "right": "POINT(37.0 89.99999999999999)"
+  },
+  {
+   "id": "asymmetric-polar-801",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999999999)",
+   "right": "POINT(179.9 89.99999999999999)"
+  },
+  {
+   "id": "asymmetric-polar-802",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999999999)",
+   "right": "POINT(0.0 90.0)"
+  },
+  {
+   "id": "asymmetric-polar-803",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999999999)",
+   "right": "POINT(37.0 90.0)"
+  },
+  {
+   "id": "asymmetric-polar-804",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999999999)",
+   "right": "POINT(179.9 90.0)"
+  },
+  {
+   "id": "asymmetric-polar-805",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999999999999)",
+   "right": "POINT(0.0 89.99)"
+  },
+  {
+   "id": "asymmetric-polar-806",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999999999999)",
+   "right": "POINT(37.0 89.99)"
+  },
+  {
+   "id": "asymmetric-polar-807",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999999999999)",
+   "right": "POINT(179.9 89.99)"
+  },
+  {
+   "id": "asymmetric-polar-808",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999999999999)",
+   "right": "POINT(0.0 89.999)"
+  },
+  {
+   "id": "asymmetric-polar-809",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999999999999)",
+   "right": "POINT(37.0 89.999)"
+  },
+  {
+   "id": "asymmetric-polar-810",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999999999999)",
+   "right": "POINT(179.9 89.999)"
+  },
+  {
+   "id": "asymmetric-polar-811",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999999999999)",
+   "right": "POINT(0.0 89.99999)"
+  },
+  {
+   "id": "asymmetric-polar-812",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999999999999)",
+   "right": "POINT(37.0 89.99999)"
+  },
+  {
+   "id": "asymmetric-polar-813",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999999999999)",
+   "right": "POINT(179.9 89.99999)"
+  },
+  {
+   "id": "asymmetric-polar-814",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999999999999)",
+   "right": "POINT(0.0 89.9999999)"
+  },
+  {
+   "id": "asymmetric-polar-815",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999999999999)",
+   "right": "POINT(37.0 89.9999999)"
+  },
+  {
+   "id": "asymmetric-polar-816",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999999999999)",
+   "right": "POINT(179.9 89.9999999)"
+  },
+  {
+   "id": "asymmetric-polar-817",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999999999999)",
+   "right": "POINT(0.0 89.999999999)"
+  },
+  {
+   "id": "asymmetric-polar-818",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999999999999)",
+   "right": "POINT(37.0 89.999999999)"
+  },
+  {
+   "id": "asymmetric-polar-819",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999999999999)",
+   "right": "POINT(179.9 89.999999999)"
+  },
+  {
+   "id": "asymmetric-polar-820",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999999999999)",
+   "right": "POINT(0.0 89.99999999999)"
+  },
+  {
+   "id": "asymmetric-polar-821",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999999999999)",
+   "right": "POINT(37.0 89.99999999999)"
+  },
+  {
+   "id": "asymmetric-polar-822",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999999999999)",
+   "right": "POINT(179.9 89.99999999999)"
+  },
+  {
+   "id": "asymmetric-polar-823",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999999999999)",
+   "right": "POINT(0.0 90.0)"
+  },
+  {
+   "id": "asymmetric-polar-824",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999999999999)",
+   "right": "POINT(37.0 90.0)"
+  },
+  {
+   "id": "asymmetric-polar-825",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 89.99999999999999)",
+   "right": "POINT(179.9 90.0)"
+  },
+  {
+   "id": "asymmetric-polar-826",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 90.0)",
+   "right": "POINT(0.0 89.99)"
+  },
+  {
+   "id": "asymmetric-polar-827",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 90.0)",
+   "right": "POINT(37.0 89.99)"
+  },
+  {
+   "id": "asymmetric-polar-828",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 90.0)",
+   "right": "POINT(179.9 89.99)"
+  },
+  {
+   "id": "asymmetric-polar-829",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 90.0)",
+   "right": "POINT(0.0 89.999)"
+  },
+  {
+   "id": "asymmetric-polar-830",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 90.0)",
+   "right": "POINT(37.0 89.999)"
+  },
+  {
+   "id": "asymmetric-polar-831",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 90.0)",
+   "right": "POINT(179.9 89.999)"
+  },
+  {
+   "id": "asymmetric-polar-832",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 90.0)",
+   "right": "POINT(0.0 89.99999)"
+  },
+  {
+   "id": "asymmetric-polar-833",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 90.0)",
+   "right": "POINT(37.0 89.99999)"
+  },
+  {
+   "id": "asymmetric-polar-834",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 90.0)",
+   "right": "POINT(179.9 89.99999)"
+  },
+  {
+   "id": "asymmetric-polar-835",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 90.0)",
+   "right": "POINT(0.0 89.9999999)"
+  },
+  {
+   "id": "asymmetric-polar-836",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 90.0)",
+   "right": "POINT(37.0 89.9999999)"
+  },
+  {
+   "id": "asymmetric-polar-837",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 90.0)",
+   "right": "POINT(179.9 89.9999999)"
+  },
+  {
+   "id": "asymmetric-polar-838",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 90.0)",
+   "right": "POINT(0.0 89.999999999)"
+  },
+  {
+   "id": "asymmetric-polar-839",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 90.0)",
+   "right": "POINT(37.0 89.999999999)"
+  },
+  {
+   "id": "asymmetric-polar-840",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 90.0)",
+   "right": "POINT(179.9 89.999999999)"
+  },
+  {
+   "id": "asymmetric-polar-841",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 90.0)",
+   "right": "POINT(0.0 89.99999999999)"
+  },
+  {
+   "id": "asymmetric-polar-842",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 90.0)",
+   "right": "POINT(37.0 89.99999999999)"
+  },
+  {
+   "id": "asymmetric-polar-843",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 90.0)",
+   "right": "POINT(179.9 89.99999999999)"
+  },
+  {
+   "id": "asymmetric-polar-844",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 90.0)",
+   "right": "POINT(0.0 89.99999999999999)"
+  },
+  {
+   "id": "asymmetric-polar-845",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 90.0)",
+   "right": "POINT(37.0 89.99999999999999)"
+  },
+  {
+   "id": "asymmetric-polar-846",
+   "group": "asymmetric-polar",
+   "left": "POINT(0.0 90.0)",
+   "right": "POINT(179.9 89.99999999999999)"
+  },
+  {
+   "id": "asymmetric-polar-847",
+   "group": "asymmetric-polar",
+   "left": "POINT(37.717 -89.99999982)",
+   "right": "POINT(-167.734 -89.99999999956)"
+  },
+  {
+   "id": "tiny-latitude-848",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1.7763568394002505e-15)",
+   "right": "POINT(0.1 -1.7763568394002505e-15)"
+  },
+  {
+   "id": "tiny-latitude-849",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1.7763568394002505e-15)",
+   "right": "POINT(0.1 3.552713678800501e-15)"
+  },
+  {
+   "id": "tiny-latitude-850",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1.7763568394002505e-15)",
+   "right": "POINT(0.1 1.0)"
+  },
+  {
+   "id": "tiny-latitude-851",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1.7763568394002505e-15)",
+   "right": "POINT(90.0 -1.7763568394002505e-15)"
+  },
+  {
+   "id": "tiny-latitude-852",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1.7763568394002505e-15)",
+   "right": "POINT(90.0 3.552713678800501e-15)"
+  },
+  {
+   "id": "tiny-latitude-853",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1.7763568394002505e-15)",
+   "right": "POINT(90.0 1.0)"
+  },
+  {
+   "id": "tiny-latitude-854",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1.7763568394002505e-15)",
+   "right": "POINT(170.0 -1.7763568394002505e-15)"
+  },
+  {
+   "id": "tiny-latitude-855",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1.7763568394002505e-15)",
+   "right": "POINT(170.0 3.552713678800501e-15)"
+  },
+  {
+   "id": "tiny-latitude-856",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1.7763568394002505e-15)",
+   "right": "POINT(170.0 1.0)"
+  },
+  {
+   "id": "tiny-latitude-857",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1.7763568394002505e-15)",
+   "right": "POINT(179.39 -1.7763568394002505e-15)"
+  },
+  {
+   "id": "tiny-latitude-858",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1.7763568394002505e-15)",
+   "right": "POINT(179.39 3.552713678800501e-15)"
+  },
+  {
+   "id": "tiny-latitude-859",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1.7763568394002505e-15)",
+   "right": "POINT(179.39 1.0)"
+  },
+  {
+   "id": "tiny-latitude-860",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1.7763568394002505e-15)",
+   "right": "POINT(179.9 -1.7763568394002505e-15)"
+  },
+  {
+   "id": "tiny-latitude-861",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1.7763568394002505e-15)",
+   "right": "POINT(179.9 3.552713678800501e-15)"
+  },
+  {
+   "id": "tiny-latitude-862",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1.7763568394002505e-15)",
+   "right": "POINT(179.9 1.0)"
+  },
+  {
+   "id": "tiny-latitude-863",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1.7763568394002505e-15)",
+   "right": "POINT(180.0 -1.7763568394002505e-15)"
+  },
+  {
+   "id": "tiny-latitude-864",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1.7763568394002505e-15)",
+   "right": "POINT(180.0 3.552713678800501e-15)"
+  },
+  {
+   "id": "tiny-latitude-865",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1.7763568394002505e-15)",
+   "right": "POINT(180.0 1.0)"
+  },
+  {
+   "id": "tiny-latitude-866",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 8.881784197001252e-16)",
+   "right": "POINT(0.1 -8.881784197001252e-16)"
+  },
+  {
+   "id": "tiny-latitude-867",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -8.881784197001252e-16)",
+   "right": "POINT(0.1 1.7763568394002505e-15)"
+  },
+  {
+   "id": "tiny-latitude-868",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 8.881784197001252e-16)",
+   "right": "POINT(0.1 1.0)"
+  },
+  {
+   "id": "tiny-latitude-869",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 8.881784197001252e-16)",
+   "right": "POINT(90.0 -8.881784197001252e-16)"
+  },
+  {
+   "id": "tiny-latitude-870",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -8.881784197001252e-16)",
+   "right": "POINT(90.0 1.7763568394002505e-15)"
+  },
+  {
+   "id": "tiny-latitude-871",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 8.881784197001252e-16)",
+   "right": "POINT(90.0 1.0)"
+  },
+  {
+   "id": "tiny-latitude-872",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 8.881784197001252e-16)",
+   "right": "POINT(170.0 -8.881784197001252e-16)"
+  },
+  {
+   "id": "tiny-latitude-873",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -8.881784197001252e-16)",
+   "right": "POINT(170.0 1.7763568394002505e-15)"
+  },
+  {
+   "id": "tiny-latitude-874",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 8.881784197001252e-16)",
+   "right": "POINT(170.0 1.0)"
+  },
+  {
+   "id": "tiny-latitude-875",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 8.881784197001252e-16)",
+   "right": "POINT(179.39 -8.881784197001252e-16)"
+  },
+  {
+   "id": "tiny-latitude-876",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -8.881784197001252e-16)",
+   "right": "POINT(179.39 1.7763568394002505e-15)"
+  },
+  {
+   "id": "tiny-latitude-877",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 8.881784197001252e-16)",
+   "right": "POINT(179.39 1.0)"
+  },
+  {
+   "id": "tiny-latitude-878",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 8.881784197001252e-16)",
+   "right": "POINT(179.9 -8.881784197001252e-16)"
+  },
+  {
+   "id": "tiny-latitude-879",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -8.881784197001252e-16)",
+   "right": "POINT(179.9 1.7763568394002505e-15)"
+  },
+  {
+   "id": "tiny-latitude-880",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 8.881784197001252e-16)",
+   "right": "POINT(179.9 1.0)"
+  },
+  {
+   "id": "tiny-latitude-881",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 8.881784197001252e-16)",
+   "right": "POINT(180.0 -8.881784197001252e-16)"
+  },
+  {
+   "id": "tiny-latitude-882",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -8.881784197001252e-16)",
+   "right": "POINT(180.0 1.7763568394002505e-15)"
+  },
+  {
+   "id": "tiny-latitude-883",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 8.881784197001252e-16)",
+   "right": "POINT(180.0 1.0)"
+  },
+  {
+   "id": "tiny-latitude-884",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 8.881784197001251e-16)",
+   "right": "POINT(0.1 -8.881784197001251e-16)"
+  },
+  {
+   "id": "tiny-latitude-885",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -8.881784197001251e-16)",
+   "right": "POINT(0.1 1.7763568394002503e-15)"
+  },
+  {
+   "id": "tiny-latitude-886",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 8.881784197001251e-16)",
+   "right": "POINT(0.1 1.0)"
+  },
+  {
+   "id": "tiny-latitude-887",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 8.881784197001251e-16)",
+   "right": "POINT(90.0 -8.881784197001251e-16)"
+  },
+  {
+   "id": "tiny-latitude-888",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -8.881784197001251e-16)",
+   "right": "POINT(90.0 1.7763568394002503e-15)"
+  },
+  {
+   "id": "tiny-latitude-889",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 8.881784197001251e-16)",
+   "right": "POINT(90.0 1.0)"
+  },
+  {
+   "id": "tiny-latitude-890",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 8.881784197001251e-16)",
+   "right": "POINT(170.0 -8.881784197001251e-16)"
+  },
+  {
+   "id": "tiny-latitude-891",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -8.881784197001251e-16)",
+   "right": "POINT(170.0 1.7763568394002503e-15)"
+  },
+  {
+   "id": "tiny-latitude-892",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 8.881784197001251e-16)",
+   "right": "POINT(170.0 1.0)"
+  },
+  {
+   "id": "tiny-latitude-893",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 8.881784197001251e-16)",
+   "right": "POINT(179.39 -8.881784197001251e-16)"
+  },
+  {
+   "id": "tiny-latitude-894",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -8.881784197001251e-16)",
+   "right": "POINT(179.39 1.7763568394002503e-15)"
+  },
+  {
+   "id": "tiny-latitude-895",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 8.881784197001251e-16)",
+   "right": "POINT(179.39 1.0)"
+  },
+  {
+   "id": "tiny-latitude-896",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 8.881784197001251e-16)",
+   "right": "POINT(179.9 -8.881784197001251e-16)"
+  },
+  {
+   "id": "tiny-latitude-897",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -8.881784197001251e-16)",
+   "right": "POINT(179.9 1.7763568394002503e-15)"
+  },
+  {
+   "id": "tiny-latitude-898",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 8.881784197001251e-16)",
+   "right": "POINT(179.9 1.0)"
+  },
+  {
+   "id": "tiny-latitude-899",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 8.881784197001251e-16)",
+   "right": "POINT(180.0 -8.881784197001251e-16)"
+  },
+  {
+   "id": "tiny-latitude-900",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -8.881784197001251e-16)",
+   "right": "POINT(180.0 1.7763568394002503e-15)"
+  },
+  {
+   "id": "tiny-latitude-901",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 8.881784197001251e-16)",
+   "right": "POINT(180.0 1.0)"
+  },
+  {
+   "id": "tiny-latitude-902",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-16)",
+   "right": "POINT(0.1 -1e-16)"
+  },
+  {
+   "id": "tiny-latitude-903",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-16)",
+   "right": "POINT(0.1 2e-16)"
+  },
+  {
+   "id": "tiny-latitude-904",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-16)",
+   "right": "POINT(0.1 1.0)"
+  },
+  {
+   "id": "tiny-latitude-905",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-16)",
+   "right": "POINT(90.0 -1e-16)"
+  },
+  {
+   "id": "tiny-latitude-906",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-16)",
+   "right": "POINT(90.0 2e-16)"
+  },
+  {
+   "id": "tiny-latitude-907",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-16)",
+   "right": "POINT(90.0 1.0)"
+  },
+  {
+   "id": "tiny-latitude-908",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-16)",
+   "right": "POINT(170.0 -1e-16)"
+  },
+  {
+   "id": "tiny-latitude-909",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-16)",
+   "right": "POINT(170.0 2e-16)"
+  },
+  {
+   "id": "tiny-latitude-910",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-16)",
+   "right": "POINT(170.0 1.0)"
+  },
+  {
+   "id": "tiny-latitude-911",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-16)",
+   "right": "POINT(179.39 -1e-16)"
+  },
+  {
+   "id": "tiny-latitude-912",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-16)",
+   "right": "POINT(179.39 2e-16)"
+  },
+  {
+   "id": "tiny-latitude-913",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-16)",
+   "right": "POINT(179.39 1.0)"
+  },
+  {
+   "id": "tiny-latitude-914",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-16)",
+   "right": "POINT(179.9 -1e-16)"
+  },
+  {
+   "id": "tiny-latitude-915",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-16)",
+   "right": "POINT(179.9 2e-16)"
+  },
+  {
+   "id": "tiny-latitude-916",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-16)",
+   "right": "POINT(179.9 1.0)"
+  },
+  {
+   "id": "tiny-latitude-917",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-16)",
+   "right": "POINT(180.0 -1e-16)"
+  },
+  {
+   "id": "tiny-latitude-918",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-16)",
+   "right": "POINT(180.0 2e-16)"
+  },
+  {
+   "id": "tiny-latitude-919",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-16)",
+   "right": "POINT(180.0 1.0)"
+  },
+  {
+   "id": "tiny-latitude-920",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-17)",
+   "right": "POINT(0.1 -1e-17)"
+  },
+  {
+   "id": "tiny-latitude-921",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-17)",
+   "right": "POINT(0.1 2e-17)"
+  },
+  {
+   "id": "tiny-latitude-922",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-17)",
+   "right": "POINT(0.1 1.0)"
+  },
+  {
+   "id": "tiny-latitude-923",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-17)",
+   "right": "POINT(90.0 -1e-17)"
+  },
+  {
+   "id": "tiny-latitude-924",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-17)",
+   "right": "POINT(90.0 2e-17)"
+  },
+  {
+   "id": "tiny-latitude-925",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-17)",
+   "right": "POINT(90.0 1.0)"
+  },
+  {
+   "id": "tiny-latitude-926",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-17)",
+   "right": "POINT(170.0 -1e-17)"
+  },
+  {
+   "id": "tiny-latitude-927",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-17)",
+   "right": "POINT(170.0 2e-17)"
+  },
+  {
+   "id": "tiny-latitude-928",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-17)",
+   "right": "POINT(170.0 1.0)"
+  },
+  {
+   "id": "tiny-latitude-929",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-17)",
+   "right": "POINT(179.39 -1e-17)"
+  },
+  {
+   "id": "tiny-latitude-930",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-17)",
+   "right": "POINT(179.39 2e-17)"
+  },
+  {
+   "id": "tiny-latitude-931",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-17)",
+   "right": "POINT(179.39 1.0)"
+  },
+  {
+   "id": "tiny-latitude-932",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-17)",
+   "right": "POINT(179.9 -1e-17)"
+  },
+  {
+   "id": "tiny-latitude-933",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-17)",
+   "right": "POINT(179.9 2e-17)"
+  },
+  {
+   "id": "tiny-latitude-934",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-17)",
+   "right": "POINT(179.9 1.0)"
+  },
+  {
+   "id": "tiny-latitude-935",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-17)",
+   "right": "POINT(180.0 -1e-17)"
+  },
+  {
+   "id": "tiny-latitude-936",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-17)",
+   "right": "POINT(180.0 2e-17)"
+  },
+  {
+   "id": "tiny-latitude-937",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-17)",
+   "right": "POINT(180.0 1.0)"
+  },
+  {
+   "id": "tiny-latitude-938",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-20)",
+   "right": "POINT(0.1 -1e-20)"
+  },
+  {
+   "id": "tiny-latitude-939",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-20)",
+   "right": "POINT(0.1 2e-20)"
+  },
+  {
+   "id": "tiny-latitude-940",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-20)",
+   "right": "POINT(0.1 1.0)"
+  },
+  {
+   "id": "tiny-latitude-941",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-20)",
+   "right": "POINT(90.0 -1e-20)"
+  },
+  {
+   "id": "tiny-latitude-942",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-20)",
+   "right": "POINT(90.0 2e-20)"
+  },
+  {
+   "id": "tiny-latitude-943",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-20)",
+   "right": "POINT(90.0 1.0)"
+  },
+  {
+   "id": "tiny-latitude-944",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-20)",
+   "right": "POINT(170.0 -1e-20)"
+  },
+  {
+   "id": "tiny-latitude-945",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-20)",
+   "right": "POINT(170.0 2e-20)"
+  },
+  {
+   "id": "tiny-latitude-946",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-20)",
+   "right": "POINT(170.0 1.0)"
+  },
+  {
+   "id": "tiny-latitude-947",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-20)",
+   "right": "POINT(179.39 -1e-20)"
+  },
+  {
+   "id": "tiny-latitude-948",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-20)",
+   "right": "POINT(179.39 2e-20)"
+  },
+  {
+   "id": "tiny-latitude-949",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-20)",
+   "right": "POINT(179.39 1.0)"
+  },
+  {
+   "id": "tiny-latitude-950",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-20)",
+   "right": "POINT(179.9 -1e-20)"
+  },
+  {
+   "id": "tiny-latitude-951",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-20)",
+   "right": "POINT(179.9 2e-20)"
+  },
+  {
+   "id": "tiny-latitude-952",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-20)",
+   "right": "POINT(179.9 1.0)"
+  },
+  {
+   "id": "tiny-latitude-953",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-20)",
+   "right": "POINT(180.0 -1e-20)"
+  },
+  {
+   "id": "tiny-latitude-954",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-20)",
+   "right": "POINT(180.0 2e-20)"
+  },
+  {
+   "id": "tiny-latitude-955",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-20)",
+   "right": "POINT(180.0 1.0)"
+  },
+  {
+   "id": "tiny-latitude-956",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-30)",
+   "right": "POINT(0.1 -1e-30)"
+  },
+  {
+   "id": "tiny-latitude-957",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-30)",
+   "right": "POINT(0.1 2e-30)"
+  },
+  {
+   "id": "tiny-latitude-958",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-30)",
+   "right": "POINT(0.1 1.0)"
+  },
+  {
+   "id": "tiny-latitude-959",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-30)",
+   "right": "POINT(90.0 -1e-30)"
+  },
+  {
+   "id": "tiny-latitude-960",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-30)",
+   "right": "POINT(90.0 2e-30)"
+  },
+  {
+   "id": "tiny-latitude-961",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-30)",
+   "right": "POINT(90.0 1.0)"
+  },
+  {
+   "id": "tiny-latitude-962",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-30)",
+   "right": "POINT(170.0 -1e-30)"
+  },
+  {
+   "id": "tiny-latitude-963",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-30)",
+   "right": "POINT(170.0 2e-30)"
+  },
+  {
+   "id": "tiny-latitude-964",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-30)",
+   "right": "POINT(170.0 1.0)"
+  },
+  {
+   "id": "tiny-latitude-965",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-30)",
+   "right": "POINT(179.39 -1e-30)"
+  },
+  {
+   "id": "tiny-latitude-966",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-30)",
+   "right": "POINT(179.39 2e-30)"
+  },
+  {
+   "id": "tiny-latitude-967",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-30)",
+   "right": "POINT(179.39 1.0)"
+  },
+  {
+   "id": "tiny-latitude-968",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-30)",
+   "right": "POINT(179.9 -1e-30)"
+  },
+  {
+   "id": "tiny-latitude-969",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-30)",
+   "right": "POINT(179.9 2e-30)"
+  },
+  {
+   "id": "tiny-latitude-970",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-30)",
+   "right": "POINT(179.9 1.0)"
+  },
+  {
+   "id": "tiny-latitude-971",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-30)",
+   "right": "POINT(180.0 -1e-30)"
+  },
+  {
+   "id": "tiny-latitude-972",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-30)",
+   "right": "POINT(180.0 2e-30)"
+  },
+  {
+   "id": "tiny-latitude-973",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-30)",
+   "right": "POINT(180.0 1.0)"
+  },
+  {
+   "id": "tiny-latitude-974",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-100)",
+   "right": "POINT(0.1 -1e-100)"
+  },
+  {
+   "id": "tiny-latitude-975",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-100)",
+   "right": "POINT(0.1 2e-100)"
+  },
+  {
+   "id": "tiny-latitude-976",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-100)",
+   "right": "POINT(0.1 1.0)"
+  },
+  {
+   "id": "tiny-latitude-977",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-100)",
+   "right": "POINT(90.0 -1e-100)"
+  },
+  {
+   "id": "tiny-latitude-978",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-100)",
+   "right": "POINT(90.0 2e-100)"
+  },
+  {
+   "id": "tiny-latitude-979",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-100)",
+   "right": "POINT(90.0 1.0)"
+  },
+  {
+   "id": "tiny-latitude-980",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-100)",
+   "right": "POINT(170.0 -1e-100)"
+  },
+  {
+   "id": "tiny-latitude-981",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-100)",
+   "right": "POINT(170.0 2e-100)"
+  },
+  {
+   "id": "tiny-latitude-982",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-100)",
+   "right": "POINT(170.0 1.0)"
+  },
+  {
+   "id": "tiny-latitude-983",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-100)",
+   "right": "POINT(179.39 -1e-100)"
+  },
+  {
+   "id": "tiny-latitude-984",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-100)",
+   "right": "POINT(179.39 2e-100)"
+  },
+  {
+   "id": "tiny-latitude-985",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-100)",
+   "right": "POINT(179.39 1.0)"
+  },
+  {
+   "id": "tiny-latitude-986",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-100)",
+   "right": "POINT(179.9 -1e-100)"
+  },
+  {
+   "id": "tiny-latitude-987",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-100)",
+   "right": "POINT(179.9 2e-100)"
+  },
+  {
+   "id": "tiny-latitude-988",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-100)",
+   "right": "POINT(179.9 1.0)"
+  },
+  {
+   "id": "tiny-latitude-989",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-100)",
+   "right": "POINT(180.0 -1e-100)"
+  },
+  {
+   "id": "tiny-latitude-990",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-100)",
+   "right": "POINT(180.0 2e-100)"
+  },
+  {
+   "id": "tiny-latitude-991",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-100)",
+   "right": "POINT(180.0 1.0)"
+  },
+  {
+   "id": "tiny-latitude-992",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-160)",
+   "right": "POINT(0.1 -1e-160)"
+  },
+  {
+   "id": "tiny-latitude-993",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-160)",
+   "right": "POINT(0.1 2e-160)"
+  },
+  {
+   "id": "tiny-latitude-994",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-160)",
+   "right": "POINT(0.1 1.0)"
+  },
+  {
+   "id": "tiny-latitude-995",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-160)",
+   "right": "POINT(90.0 -1e-160)"
+  },
+  {
+   "id": "tiny-latitude-996",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-160)",
+   "right": "POINT(90.0 2e-160)"
+  },
+  {
+   "id": "tiny-latitude-997",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-160)",
+   "right": "POINT(90.0 1.0)"
+  },
+  {
+   "id": "tiny-latitude-998",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-160)",
+   "right": "POINT(170.0 -1e-160)"
+  },
+  {
+   "id": "tiny-latitude-999",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-160)",
+   "right": "POINT(170.0 2e-160)"
+  },
+  {
+   "id": "tiny-latitude-1000",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-160)",
+   "right": "POINT(170.0 1.0)"
+  },
+  {
+   "id": "tiny-latitude-1001",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-160)",
+   "right": "POINT(179.39 -1e-160)"
+  },
+  {
+   "id": "tiny-latitude-1002",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-160)",
+   "right": "POINT(179.39 2e-160)"
+  },
+  {
+   "id": "tiny-latitude-1003",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-160)",
+   "right": "POINT(179.39 1.0)"
+  },
+  {
+   "id": "tiny-latitude-1004",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-160)",
+   "right": "POINT(179.9 -1e-160)"
+  },
+  {
+   "id": "tiny-latitude-1005",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-160)",
+   "right": "POINT(179.9 2e-160)"
+  },
+  {
+   "id": "tiny-latitude-1006",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-160)",
+   "right": "POINT(179.9 1.0)"
+  },
+  {
+   "id": "tiny-latitude-1007",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-160)",
+   "right": "POINT(180.0 -1e-160)"
+  },
+  {
+   "id": "tiny-latitude-1008",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-160)",
+   "right": "POINT(180.0 2e-160)"
+  },
+  {
+   "id": "tiny-latitude-1009",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-160)",
+   "right": "POINT(180.0 1.0)"
+  },
+  {
+   "id": "tiny-latitude-1010",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-200)",
+   "right": "POINT(0.1 -1e-200)"
+  },
+  {
+   "id": "tiny-latitude-1011",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-200)",
+   "right": "POINT(0.1 2e-200)"
+  },
+  {
+   "id": "tiny-latitude-1012",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-200)",
+   "right": "POINT(0.1 1.0)"
+  },
+  {
+   "id": "tiny-latitude-1013",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-200)",
+   "right": "POINT(90.0 -1e-200)"
+  },
+  {
+   "id": "tiny-latitude-1014",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-200)",
+   "right": "POINT(90.0 2e-200)"
+  },
+  {
+   "id": "tiny-latitude-1015",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-200)",
+   "right": "POINT(90.0 1.0)"
+  },
+  {
+   "id": "tiny-latitude-1016",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-200)",
+   "right": "POINT(170.0 -1e-200)"
+  },
+  {
+   "id": "tiny-latitude-1017",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-200)",
+   "right": "POINT(170.0 2e-200)"
+  },
+  {
+   "id": "tiny-latitude-1018",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-200)",
+   "right": "POINT(170.0 1.0)"
+  },
+  {
+   "id": "tiny-latitude-1019",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-200)",
+   "right": "POINT(179.39 -1e-200)"
+  },
+  {
+   "id": "tiny-latitude-1020",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-200)",
+   "right": "POINT(179.39 2e-200)"
+  },
+  {
+   "id": "tiny-latitude-1021",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-200)",
+   "right": "POINT(179.39 1.0)"
+  },
+  {
+   "id": "tiny-latitude-1022",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-200)",
+   "right": "POINT(179.9 -1e-200)"
+  },
+  {
+   "id": "tiny-latitude-1023",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-200)",
+   "right": "POINT(179.9 2e-200)"
+  },
+  {
+   "id": "tiny-latitude-1024",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-200)",
+   "right": "POINT(179.9 1.0)"
+  },
+  {
+   "id": "tiny-latitude-1025",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-200)",
+   "right": "POINT(180.0 -1e-200)"
+  },
+  {
+   "id": "tiny-latitude-1026",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-200)",
+   "right": "POINT(180.0 2e-200)"
+  },
+  {
+   "id": "tiny-latitude-1027",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-200)",
+   "right": "POINT(180.0 1.0)"
+  },
+  {
+   "id": "tiny-latitude-1028",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-300)",
+   "right": "POINT(0.1 -1e-300)"
+  },
+  {
+   "id": "tiny-latitude-1029",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-300)",
+   "right": "POINT(0.1 2e-300)"
+  },
+  {
+   "id": "tiny-latitude-1030",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-300)",
+   "right": "POINT(0.1 1.0)"
+  },
+  {
+   "id": "tiny-latitude-1031",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-300)",
+   "right": "POINT(90.0 -1e-300)"
+  },
+  {
+   "id": "tiny-latitude-1032",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-300)",
+   "right": "POINT(90.0 2e-300)"
+  },
+  {
+   "id": "tiny-latitude-1033",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-300)",
+   "right": "POINT(90.0 1.0)"
+  },
+  {
+   "id": "tiny-latitude-1034",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-300)",
+   "right": "POINT(170.0 -1e-300)"
+  },
+  {
+   "id": "tiny-latitude-1035",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-300)",
+   "right": "POINT(170.0 2e-300)"
+  },
+  {
+   "id": "tiny-latitude-1036",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-300)",
+   "right": "POINT(170.0 1.0)"
+  },
+  {
+   "id": "tiny-latitude-1037",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-300)",
+   "right": "POINT(179.39 -1e-300)"
+  },
+  {
+   "id": "tiny-latitude-1038",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-300)",
+   "right": "POINT(179.39 2e-300)"
+  },
+  {
+   "id": "tiny-latitude-1039",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-300)",
+   "right": "POINT(179.39 1.0)"
+  },
+  {
+   "id": "tiny-latitude-1040",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-300)",
+   "right": "POINT(179.9 -1e-300)"
+  },
+  {
+   "id": "tiny-latitude-1041",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-300)",
+   "right": "POINT(179.9 2e-300)"
+  },
+  {
+   "id": "tiny-latitude-1042",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-300)",
+   "right": "POINT(179.9 1.0)"
+  },
+  {
+   "id": "tiny-latitude-1043",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-300)",
+   "right": "POINT(180.0 -1e-300)"
+  },
+  {
+   "id": "tiny-latitude-1044",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -1e-300)",
+   "right": "POINT(180.0 2e-300)"
+  },
+  {
+   "id": "tiny-latitude-1045",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 1e-300)",
+   "right": "POINT(180.0 1.0)"
+  },
+  {
+   "id": "tiny-latitude-1046",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 5e-324)",
+   "right": "POINT(0.1 -5e-324)"
+  },
+  {
+   "id": "tiny-latitude-1047",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -5e-324)",
+   "right": "POINT(0.1 1e-323)"
+  },
+  {
+   "id": "tiny-latitude-1048",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 5e-324)",
+   "right": "POINT(0.1 1.0)"
+  },
+  {
+   "id": "tiny-latitude-1049",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 5e-324)",
+   "right": "POINT(90.0 -5e-324)"
+  },
+  {
+   "id": "tiny-latitude-1050",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -5e-324)",
+   "right": "POINT(90.0 1e-323)"
+  },
+  {
+   "id": "tiny-latitude-1051",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 5e-324)",
+   "right": "POINT(90.0 1.0)"
+  },
+  {
+   "id": "tiny-latitude-1052",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 5e-324)",
+   "right": "POINT(170.0 -5e-324)"
+  },
+  {
+   "id": "tiny-latitude-1053",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -5e-324)",
+   "right": "POINT(170.0 1e-323)"
+  },
+  {
+   "id": "tiny-latitude-1054",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 5e-324)",
+   "right": "POINT(170.0 1.0)"
+  },
+  {
+   "id": "tiny-latitude-1055",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 5e-324)",
+   "right": "POINT(179.39 -5e-324)"
+  },
+  {
+   "id": "tiny-latitude-1056",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -5e-324)",
+   "right": "POINT(179.39 1e-323)"
+  },
+  {
+   "id": "tiny-latitude-1057",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 5e-324)",
+   "right": "POINT(179.39 1.0)"
+  },
+  {
+   "id": "tiny-latitude-1058",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 5e-324)",
+   "right": "POINT(179.9 -5e-324)"
+  },
+  {
+   "id": "tiny-latitude-1059",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -5e-324)",
+   "right": "POINT(179.9 1e-323)"
+  },
+  {
+   "id": "tiny-latitude-1060",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 5e-324)",
+   "right": "POINT(179.9 1.0)"
+  },
+  {
+   "id": "tiny-latitude-1061",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 5e-324)",
+   "right": "POINT(180.0 -5e-324)"
+  },
+  {
+   "id": "tiny-latitude-1062",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 -5e-324)",
+   "right": "POINT(180.0 1e-323)"
+  },
+  {
+   "id": "tiny-latitude-1063",
+   "group": "tiny-latitude",
+   "left": "POINT(0.0 5e-324)",
+   "right": "POINT(180.0 1.0)"
+  },
+  {
+   "id": "equatorial-antipodal-1064",
+   "group": "equatorial-antipodal",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(179.39 0.0)"
+  },
+  {
+   "id": "equatorial-antipodal-1065",
+   "group": "equatorial-antipodal",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(179.39649408034543 0.0)"
+  },
+  {
+   "id": "equatorial-antipodal-1066",
+   "group": "equatorial-antipodal",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(179.39649408034546 0.0)"
+  },
+  {
+   "id": "equatorial-antipodal-1067",
+   "group": "equatorial-antipodal",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(179.3964940803455 0.0)"
+  },
+  {
+   "id": "equatorial-antipodal-1068",
+   "group": "equatorial-antipodal",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(179.39649408134545 0.0)"
+  },
+  {
+   "id": "equatorial-antipodal-1069",
+   "group": "equatorial-antipodal",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(179.4 0.0)"
+  },
+  {
+   "id": "equatorial-antipodal-1070",
+   "group": "equatorial-antipodal",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(179.9 0.0)"
+  },
+  {
+   "id": "equatorial-antipodal-1071",
+   "group": "equatorial-antipodal",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(179.999999 0.0)"
+  },
+  {
+   "id": "equatorial-antipodal-1072",
+   "group": "equatorial-antipodal",
+   "left": "POINT(0.0 0.0)",
+   "right": "POINT(180.0 0.0)"
+  }
+ ],
+ "sphere_transition_radii_m": [
+  "12431.986590173536",
+  "12431.986590173537",
+  "12431.98659017354"
+ ]
+}

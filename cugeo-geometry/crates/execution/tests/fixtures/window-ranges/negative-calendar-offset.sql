@@ -1,0 +1,1 @@
+SELECT id, COUNT(*) OVER (ORDER BY ts RANGE '1 month -31 days' PRECEDING) FROM wc

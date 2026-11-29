@@ -1,0 +1,24 @@
+{
+  "generator": "scripts/generate_geolocation_planning.py",
+  "generator_sha256": "2e80096ce6990600357f00bf4d3e506f634273c416bc8993b5302636d51baffb",
+  "provenance": "Original rational coordinate models; Apache-2.0",
+  "oracle": "GDAL 3.8.4 GDALGeoLocTransform and GDALSuggestedWarpOutput2 options=0",
+  "sources": {
+    "https://raw.githubusercontent.com/OSGeo/gdal/v3.8.4/alg/gdalgeoloc.cpp": "4afdbb09b05ffc1edd32609296915ef0e74ce7cd6642e6a1052592c477220c1f",
+    "https://raw.githubusercontent.com/OSGeo/gdal/v3.8.4/alg/gdalgeoloc.h": "372907248e0e154691280b4b7dd592fcdc17da0cb82331c6d6399286ac8822fb",
+    "https://raw.githubusercontent.com/OSGeo/gdal/v3.8.4/alg/rasterfill.cpp": "1dae3f4c6933563b498527dfc17dff16d7c35b78bfbf4c50f6acf5519de805e5",
+    "https://raw.githubusercontent.com/OSGeo/gdal/v3.8.4/alg/gdalgeoloc_dataset_accessor.h": "a8d27a80b6ac75f971ff7dbd5e6c42a03c899e53e607e54ed06368430fe64129"
+  },
+  "cases": 87,
+  "suggestions": 83,
+  "populations": {
+    "coordinate_rows": 729,
+    "fixed_inverse_rows": 729,
+    "suggestions": 83,
+    "failures": 4
+  },
+  "queries": 765,
+  "sha256": {
+    "cases.json": "43a7fbaa94c007eb01293cbdccd935085dc68878929c702d53eca1ee09c5390c"
+  }
+}

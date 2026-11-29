@@ -1,0 +1,150 @@
+{
+ "capture_sha256": "0b4968649f1304e57c0ca79cf4a2660669329a5eed1ff8b70f576ec15353100f",
+ "cases": [
+  {
+   "controls": [
+    "wrong_semijoin",
+    "wrong_antijoin"
+   ],
+   "declared_empty": false,
+   "name": "default",
+   "pois": "pois",
+   "rows": {
+    "candidates": 8,
+    "competitors": 3,
+    "complete": 2,
+    "frontage": 1,
+    "near_roads": 5,
+    "near_transit": 6,
+    "safe_sites": 4,
+    "trade_areas": 2,
+    "transit_access": 3,
+    "wrong_antijoin": 3,
+    "wrong_semijoin": 2
+   }
+  },
+  {
+   "controls": [
+    "wrong_semijoin",
+    "wrong_antijoin"
+   ],
+   "declared_empty": false,
+   "name": "no_competitors",
+   "pois": "pois_no_competitors",
+   "rows": {
+    "candidates": 8,
+    "competitors": 0,
+    "complete": 3,
+    "frontage": 1,
+    "near_roads": 5,
+    "near_transit": 6,
+    "safe_sites": 5,
+    "trade_areas": 3,
+    "transit_access": 3,
+    "wrong_antijoin": 0,
+    "wrong_semijoin": 3
+   }
+  },
+  {
+   "controls": [],
+   "declared_empty": true,
+   "name": "all_excluded",
+   "pois": "pois_all_excluded",
+   "rows": {
+    "candidates": 8,
+    "competitors": 1,
+    "complete": 0,
+    "frontage": 1,
+    "near_roads": 5,
+    "near_transit": 6,
+    "safe_sites": 0,
+    "trade_areas": 0,
+    "transit_access": 3
+   }
+  }
+ ],
+ "comparison": "unordered full typed row multiset, exact scalars and WKB",
+ "donor": {
+  "revision": "df04ce715479c9480714db70a4c06245020653f2",
+  "sha256": {
+   "benchmarks/shootout/_data.py": "e97e459dbd26fd7b2194629712ea17eaa84413cf9fb1f5875e106e7e48546897",
+   "benchmarks/shootout/retail_trade_area_screening.py": "58f040148040aa18443829a6d34444959860875fae68e625fa58fac3d3b509c4"
+  }
+ },
+ "generator": "tools/retail_trade_area_screening_file_fixture.py",
+ "input_sha256": {
+  "tests/fixtures/pilot-workflow-inputs/inputs.json": "2c060ab168c981bd4fd525032d93ad885ee34904246dcc986a8aaa5f48c58313",
+  "tests/fixtures/pilot-workflow-inputs/network.parquet": "94bf8d53fd7e8c75af25321fe85545fd738ce54f4f076bac67168f1511c5a4eb",
+  "tests/fixtures/pilot-workflow-inputs/transit.parquet": "108f068186f6286296dcc4e81f77f0c1e52beee15ca3f80dabb2e78a6d574311"
+ },
+ "parameter_sha256": "bc19bcfeb3d5c2a8ebfc6452624d4862f759c097d4e02060a0cbb4380ac05e08",
+ "parameters": {
+  "buffer_segments_per_quadrant": 8,
+  "competitor_exclusion_distance": 90.0,
+  "competitor_type": 1,
+  "road_frontage_distance": 45.0,
+  "srid": 0,
+  "submarket_width": 250,
+  "transit_access_distance": 120.0,
+  "units": "coordinate units",
+  "zoning_kept": [
+   0,
+   1,
+   2
+  ],
+  "zoning_modulus": 5
+ },
+ "reference": {
+  "build": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\" TOPOLOGY",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "rows_sha256": "56cba3b6835c8cb526a36e38cef78f94edbc712e8e15048b68f13165ab1986e5",
+ "sha256": {
+  "all_excluded-candidates.parquet": "3550b7f50d283e30b5fbe6cf3edf45642442b7676708dc025690bb4ad22802cc",
+  "all_excluded-competitors.parquet": "0e9ffaf4c527792dc97f7d119a5bb2a4539a440122a312cd050f4fd5a2032a1d",
+  "all_excluded-complete.parquet": "501863aa102ccd1a3b9db784be45983642ae3943ab49d512436d64e5db0164bb",
+  "all_excluded-frontage.parquet": "9ec1f1eef2d4b6b8dbc7d350ebe0f8f39a362396908da6b348653bcb1066b4a7",
+  "all_excluded-near_roads.parquet": "7b275824422c7edf5e6a6e9faaeda0ccc68c67907321533a2128f5316a4706b2",
+  "all_excluded-near_transit.parquet": "4e7009d1218be777770bf6a8ce99426ace7125b3350fc50d8e14bd98cf74254e",
+  "all_excluded-safe_sites.parquet": "a858c4f714e36731dfa4b8b2418dee49deb47be931e03af2c416bc44d1836437",
+  "all_excluded-trade_areas.parquet": "501863aa102ccd1a3b9db784be45983642ae3943ab49d512436d64e5db0164bb",
+  "all_excluded-transit_access.parquet": "f25b4aa3395640777ceacff1140889e1b077312387649f832313f877bd41c795",
+  "complete.sql": "6b371d8f40aee99501597f6700604ee2365ce5461a75b0fbd31c96998c1ebe77",
+  "default-candidates.parquet": "3550b7f50d283e30b5fbe6cf3edf45642442b7676708dc025690bb4ad22802cc",
+  "default-competitors.parquet": "80faf4cf554825977ea8c232e5c7f73a6bc7410dfa8610a59fda2d50932162eb",
+  "default-complete.parquet": "8f0594abbd575a605af525eb0f09a713f4411ab006675d35fdabc2229d0d6006",
+  "default-frontage.parquet": "9ec1f1eef2d4b6b8dbc7d350ebe0f8f39a362396908da6b348653bcb1066b4a7",
+  "default-near_roads.parquet": "7b275824422c7edf5e6a6e9faaeda0ccc68c67907321533a2128f5316a4706b2",
+  "default-near_transit.parquet": "4e7009d1218be777770bf6a8ce99426ace7125b3350fc50d8e14bd98cf74254e",
+  "default-safe_sites.parquet": "593de42262a5031eb1ea71deb31ff9463b801e5a41cd54c17637d4df67eeca4e",
+  "default-trade_areas.parquet": "8f0594abbd575a605af525eb0f09a713f4411ab006675d35fdabc2229d0d6006",
+  "default-transit_access.parquet": "f25b4aa3395640777ceacff1140889e1b077312387649f832313f877bd41c795",
+  "default-wrong_antijoin.parquet": "76f018d58d0a6e749a25e53686690a05e39f15766d74931e131c59011004a367",
+  "default-wrong_semijoin.parquet": "8fa5a077a2ebbb02eb924d63d20c449a7d19213ae8ad60e2cbfa2bb825d5a506",
+  "no_competitors-candidates.parquet": "3550b7f50d283e30b5fbe6cf3edf45642442b7676708dc025690bb4ad22802cc",
+  "no_competitors-competitors.parquet": "c57c73ec1a7fd6d69dc02a68c6f3bd59f136c9cafd0ec84cd1842b5f7bd884b7",
+  "no_competitors-complete.parquet": "9712a7e19f44c0d3c76aa0abe7e2a491dbddba0ea233e07a328e438e66e7f3e3",
+  "no_competitors-frontage.parquet": "9ec1f1eef2d4b6b8dbc7d350ebe0f8f39a362396908da6b348653bcb1066b4a7",
+  "no_competitors-near_roads.parquet": "7b275824422c7edf5e6a6e9faaeda0ccc68c67907321533a2128f5316a4706b2",
+  "no_competitors-near_transit.parquet": "4e7009d1218be777770bf6a8ce99426ace7125b3350fc50d8e14bd98cf74254e",
+  "no_competitors-safe_sites.parquet": "7b275824422c7edf5e6a6e9faaeda0ccc68c67907321533a2128f5316a4706b2",
+  "no_competitors-trade_areas.parquet": "9712a7e19f44c0d3c76aa0abe7e2a491dbddba0ea233e07a328e438e66e7f3e3",
+  "no_competitors-transit_access.parquet": "f25b4aa3395640777ceacff1140889e1b077312387649f832313f877bd41c795",
+  "no_competitors-wrong_antijoin.parquet": "501863aa102ccd1a3b9db784be45983642ae3943ab49d512436d64e5db0164bb",
+  "no_competitors-wrong_semijoin.parquet": "1e5d6e54298dfe166f48b092549f108183b36588fa50e22ccaa525291fde08df",
+  "parcels.parquet": "c550d98f9c74f7d9416d4a84211a8f7545011a96802e8d60be5dae89246f09ce",
+  "pois.parquet": "a60f97ee16530ae54385ea2d75f6e29d22e9c2ce964a7f26ff718d0699d29e5a",
+  "pois_all_excluded.parquet": "d7106de2cccca6d4c7f4bb97d0070f612d7ba71551b76b7ef1e2b6d92b2e2f69",
+  "pois_no_competitors.parquet": "f55c76155504c258863edcc0ca135d81b1c00ddfc7fdeab5c8cc3d80dff01156",
+  "staged.sql": "c34113b50e7912cff8a6972b294539b36bc517bb8a660880451b785f1f0bd684",
+  "wrong_antijoin.sql": "3a4d89cb91aec60a66a6802a9e8403af4b62a975f8b7334d30575450ff2d30a7",
+  "wrong_semijoin.sql": "95cd2fc1a3b57f1fe77711aaa3ca0333b81e9f3d9d48d601d294dd59a069c9e2"
+ }
+}

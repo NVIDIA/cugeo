@@ -1,0 +1,256 @@
+[
+    {
+        "Id": "9f270485040482f4f41d2d5b525199bbff74b801177fd846c48078f44a37a2a2",
+        "Created": "2026-11-25T22:43:01.574926462Z",
+        "Path": "docker-entrypoint.sh",
+        "Args": [
+            "postgres",
+            "-c",
+            "listen_addresses="
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 2679258,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-11-25T22:43:01.716622052Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "Image": "sha256:a7698f8665a6a346eb79b199f08cb10b1e990a203d83cb41caa6f4a3c8ec0f0c",
+        "ResolvConfPath": "/var/lib/docker/containers/9f270485040482f4f41d2d5b525199bbff74b801177fd846c48078f44a37a2a2/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/9f270485040482f4f41d2d5b525199bbff74b801177fd846c48078f44a37a2a2/hostname",
+        "HostsPath": "/var/lib/docker/containers/9f270485040482f4f41d2d5b525199bbff74b801177fd846c48078f44a37a2a2/hosts",
+        "LogPath": "/var/lib/docker/containers/9f270485040482f4f41d2d5b525199bbff74b801177fd846c48078f44a37a2a2/9f270485040482f4f41d2d5b525199bbff74b801177fd846c48078f44a37a2a2-json.log",
+        "Name": "/cugeo-1436-hpsrid-fallback-Gv0VwT",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "docker-default",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "/tmp/cugeo-1436-hpsrid-fallback-Gv0VwT/pgdata:/var/lib/postgresql",
+                "/tmp/cugeo-1436-hpsrid-fallback-Gv0VwT/request:/capture/request:ro",
+                "/tmp/cugeo-1436-hpsrid-fallback-Gv0VwT/scripts:/capture/scripts:ro",
+                "/tmp/cugeo-1436-hpsrid-fallback-Gv0VwT/raw:/capture/raw"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "none",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": [],
+            "BlkioDeviceReadBps": [],
+            "BlkioDeviceWriteBps": [],
+            "BlkioDeviceReadIOps": [],
+            "BlkioDeviceWriteIOps": [],
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": [],
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": [],
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [
+            {
+                "Type": "bind",
+                "Source": "/tmp/cugeo-1436-hpsrid-fallback-Gv0VwT/pgdata",
+                "Destination": "/var/lib/postgresql",
+                "Mode": "",
+                "RW": true,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/tmp/cugeo-1436-hpsrid-fallback-Gv0VwT/request",
+                "Destination": "/capture/request",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/tmp/cugeo-1436-hpsrid-fallback-Gv0VwT/scripts",
+                "Destination": "/capture/scripts",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/tmp/cugeo-1436-hpsrid-fallback-Gv0VwT/raw",
+                "Destination": "/capture/raw",
+                "Mode": "",
+                "RW": true,
+                "Propagation": "rprivate"
+            }
+        ],
+        "Config": {
+            "Hostname": "9f2704850404",
+            "Domainname": "",
+            "User": "1135:1135",
+            "AttachStdin": false,
+            "AttachStdout": false,
+            "AttachStderr": false,
+            "ExposedPorts": {
+                "5432/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "POSTGRES_HOST_AUTH_METHOD=trust",
+                "POSTGRES_INITDB_ARGS=--locale=C --encoding=UTF8",
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/18/bin",
+                "GOSU_VERSION=1.19",
+                "LANG=en_US.utf8",
+                "PG_MAJOR=18",
+                "PG_VERSION=18.6-1.pgdg13+2",
+                "PGDATA=/var/lib/postgresql/18/docker",
+                "POSTGIS_MAJOR=3",
+                "POSTGIS_VERSION=3.6.4+dfsg-2.pgdg13+1"
+            ],
+            "Cmd": [
+                "postgres",
+                "-c",
+                "listen_addresses="
+            ],
+            "Image": "sha256:a7698f8665a6a346eb79b199f08cb10b1e990a203d83cb41caa6f4a3c8ec0f0c",
+            "Volumes": {
+                "/var/lib/postgresql": {}
+            },
+            "WorkingDir": "",
+            "Entrypoint": [
+                "docker-entrypoint.sh"
+            ],
+            "Labels": {
+                "org.cugeo.postgis-build": "postgresql-18-postgis-3 and -scripts 3.6.4+dfsg-2.pgdg13+1 rebuilt from the PGDG source package with -ffp-contract=off; GEOS and the other PGDG packages are PGDG binaries, checked free of fused multiply-add instructions",
+                "org.cugeo.reference-recipe": "62b9158a63f885175a6f5239d62e7b777a0d65d86db63a42d53a73c8bcd9ce86",
+                "org.opencontainers.image.description": "PostGIS 3.6.4+dfsg-2.pgdg13+1 spatial database extension with PostgreSQL 18 trixie, rebuilt from docker-postgis 18-3.6",
+                "org.opencontainers.image.source": "https://github.com/postgis/docker-postgis"
+            },
+            "StopSignal": "SIGINT"
+        },
+        "NetworkSettings": {
+            "SandboxID": "120bb82d03c974a267cc6086b2d7731bfd922b9dd4dc676355d9bcb979d89766",
+            "SandboxKey": "/var/run/docker/netns/120bb82d03c9",
+            "Ports": {},
+            "Networks": {
+                "none": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "81a9224de9ad3614a37ad2fcc4b5a79354e07268983f75bd91ac6fe2c0d3cb6b",
+                    "EndpointID": "aeee25fbf0f08fdab2e8f680f1a8d1e681cd3ddd7ba7bd76110056a2a8b93dc3",
+                    "Gateway": "",
+                    "IPAddress": "",
+                    "MacAddress": "",
+                    "IPPrefixLen": 0,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": null
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:621512d465da291210544414cecfe825672089bb60ce279c9d6118fc008fb707",
+            "size": 4280,
+            "platform": {
+                "architecture": "arm64",
+                "os": "linux"
+            }
+        }
+    }
+]

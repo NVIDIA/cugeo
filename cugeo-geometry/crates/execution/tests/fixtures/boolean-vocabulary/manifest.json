@@ -1,0 +1,621 @@
+{
+ "capture_sha256": "5e36ffaf750c6e7e4e5bcb180e8dc660aaa6a8ac200115daab03b2de7bce0a7c",
+ "cases": [
+  {
+   "name": "distinct-on-scalar-key",
+   "ordered": false,
+   "streams": false
+  },
+  {
+   "name": "distinct-on-scalar-aggregate-key",
+   "ordered": false,
+   "streams": false
+  },
+  {
+   "name": "distinct-on-window-alias",
+   "ordered": true,
+   "streams": true
+  },
+  {
+   "name": "distinct-on-window-ordinal",
+   "ordered": true,
+   "streams": true
+  },
+  {
+   "name": "distinct-on-multikey",
+   "ordered": true,
+   "streams": true
+  },
+  {
+   "name": "distinct-on-limit",
+   "ordered": true,
+   "streams": true
+  },
+  {
+   "name": "distinct-on-repeated-key",
+   "ordered": true,
+   "streams": true
+  },
+  {
+   "name": "distinct-from-integers",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "distinct-from-types",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "distinct-from-filter",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "case-boolean",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "case-without-else",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "case-value-types",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "case-filter-and-order",
+   "ordered": true,
+   "streams": true
+  },
+  {
+   "name": "coalesce",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "coalesce-numeric",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "case-numeric-null",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "coalesce-lazy",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "coalesce-derived",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "coalesce-cte-guard",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "coalesce-numeric-grouped",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "numeric-literal-coalesce",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "numeric-literal-case",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "numeric-literal-arithmetic",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "numeric-literal-greatest-least",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "numeric-literal-keyless-empty",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "coalesce-grouped",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "greatest-least",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "greatest-least-clauses",
+   "ordered": true,
+   "streams": true
+  },
+  {
+   "name": "greatest-least-temporal",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "greatest-least-grouped",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "st-isempty",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "st-isempty-region",
+   "ordered": false,
+   "streams": false
+  },
+  {
+   "name": "st-isempty-filter-count",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "bool-aggregates",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "bool-aggregates-empty",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "bool-aggregates-all-null",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "bool-aggregates-grouped",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "group-by-boolean",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "group-by-boolean-expression",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "order-by-boolean",
+   "ordered": true,
+   "streams": true
+  },
+  {
+   "name": "order-by-boolean-desc-nulls-first",
+   "ordered": true,
+   "streams": true
+  },
+  {
+   "name": "select-distinct",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "select-distinct-many",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "select-distinct-ordered",
+   "ordered": true,
+   "streams": true
+  },
+  {
+   "name": "select-distinct-grouped",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "join-composition",
+   "ordered": false,
+   "streams": false
+  },
+  {
+   "name": "left-join-aggregates",
+   "ordered": false,
+   "streams": false
+  },
+  {
+   "name": "left-join-distinct",
+   "ordered": false,
+   "streams": false
+  },
+  {
+   "name": "equi-null-safe",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "equi-null-safe-mixed",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "equi-null-safe-left",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "equi-left-preserves-build",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "equi-left-aggregate",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "equi-null-safe-self",
+   "ordered": false,
+   "streams": false
+  },
+  {
+   "name": "boolean-tests",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "boolean-tests-filter",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "boolean-tests-having",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "boolean-tests-aggregates",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "simple-case",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "simple-case-grouped",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "untyped-null",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "typed-nulls",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "typed-nulls-grouped",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "integer-text",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "integer-text-filter",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "integer-text-grouped",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "integer-text-conditional",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "greatest-least-edge",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "greatest-least-wide",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "greatest-least-decimal",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "greatest-least-wide-float8",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "df-truth",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "df-null",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "df-float",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "df-numeric",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "df-text",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "df-filter-expr",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "df-filter-true",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "df-filter-false",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "df-filter-null",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "coalesce-wide",
+   "ordered": false,
+   "streams": false
+  },
+  {
+   "name": "coalesce-widths",
+   "ordered": false,
+   "streams": false
+  },
+  {
+   "name": "coalesce-width-1000",
+   "ordered": false,
+   "streams": false
+  },
+  {
+   "name": "coalesce-wide-aggregate",
+   "ordered": false,
+   "streams": false
+  }
+ ],
+ "generator": "not in the repository: tools/boolean_vocabulary_file_fixture.py; removed with the live PostGIS reference",
+ "reference": {
+  "build": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\"",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "bool-aggregates-all-null.sql": "94dd93b567a2fe8ed1387217dab4be912f49a79dba412381340264d20874e75b",
+  "bool-aggregates-all-null.tsv": "e1e63166863d92bdb4dd6cc8b752f301714e3fe48f4298349a408cce8a1d1df8",
+  "bool-aggregates-empty.sql": "f0c25cc06c79033cad951d7150ce3c34ad8a5448ed1f42c2b51d966b10750cd5",
+  "bool-aggregates-empty.tsv": "1a4bceab65002b639cf00f1fcce9d62550cbb8c3d715fbc3716b55bbb7415ab8",
+  "bool-aggregates-grouped.sql": "ee90ec9d0ca3ddd7ac8d02e9ca63e33f45efd82ca9a77a7c65a820d9f7244287",
+  "bool-aggregates-grouped.tsv": "2170d6528aed68c879bde9c282c21e3b71145860680a70d2ef8accf2dacef266",
+  "bool-aggregates.sql": "27b198018c0edc4a0ed3ce225b2b8c31da8a5c1373a04469dd45c744598623a3",
+  "bool-aggregates.tsv": "68f2e7c5fc58bbc2a4dbad64931acae3f1e6df170dff5680951703e582a619c2",
+  "boolean-tests-aggregates.sql": "04f8f187c39115ecb8992d6534a2a623f2607acac9909497b49cdb2b89ee9ee8",
+  "boolean-tests-aggregates.tsv": "17f78f5ed476caf4b6acf31f85c02e09e2a59e58f9972bb9843955da79774f75",
+  "boolean-tests-filter.sql": "c708d6369665a088caee2c5951a3640f46912ffe9ba3fc1d67a1ff180857bc1c",
+  "boolean-tests-filter.tsv": "7f42b81515ed3f73c6472a1dceb4646ab244cc55daa77da3091e62c4f7a04f7d",
+  "boolean-tests-having.sql": "b324c22f12544528d51d36a560a6235b9caef25bb16c1a001f36d1586ce747f6",
+  "boolean-tests-having.tsv": "3f77c86ddcfc5772973073d3ac68acc9f6a61a09391989f5bc0c8a1bd139d3df",
+  "boolean-tests.sql": "1f048aa5f14b13d127e6a187bb06a05bbe5a4af7188c51d60962b5323d26dfa3",
+  "boolean-tests.tsv": "cdbd4be652aab499ca839ae01552e20f00d7a813f0f97c098a58f7a8ebf24293",
+  "case-boolean.sql": "b7a77009379c0682fa3444060bd37cde710cbd56cbedb14798e70e5e683a9972",
+  "case-boolean.tsv": "1296142aae4031c89521f4bfa93ac4bc7b6a1beca8ea6a6a26c2788d31990b43",
+  "case-filter-and-order.sql": "62055fcbd6340914055e35691288cf7f55ad3287610bbdeb5d11ab55778fa380",
+  "case-filter-and-order.tsv": "9ba9427761c4a2cc06fb4cf2f0ef409c617c8af90ef657cfee36391dbdf934d3",
+  "case-numeric-null.sql": "54944dde945fbd1b1f066fde5f4ced7f98e7fb0fdded6f1b0643b170688573e1",
+  "case-numeric-null.tsv": "0c9a6d1a95731ba25db8ba8986ee155b37a748b17439d4383cf22cd65e800173",
+  "case-value-types.sql": "70bcc95ba6198386c7b05e218cfe30d0f0147dd0f27169139b3c6796171dd0a1",
+  "case-value-types.tsv": "814945356dde5e9f1382f7226101786901831041f7bea601aa2b1ae0ce4ef13d",
+  "case-without-else.sql": "71dd6a0f84c9e8a54182a6484b8df00659ff368094024c7619193376035ff3f7",
+  "case-without-else.tsv": "272e4496324a34362da035486cc32ae6ea6278cf61a9f2bda5a642a11cbdc325",
+  "coalesce-cte-guard.sql": "d5af697e1916120165c9aab9917c98a0f996180d32e95ca69cbb07a7af3dd656",
+  "coalesce-cte-guard.tsv": "49b3b319f4a5b4e60302871712feeb0848b4ace3fdb5954da4f8b98ca807354c",
+  "coalesce-derived.sql": "140ab6a0b2b321b36434861dd9f9451b0cc823cc3ef2e12ef69f8839c57dbeb7",
+  "coalesce-derived.tsv": "1f0fe1c53e03e3d4e8d184c51b74d08ddb1b9f371e777b08b4feed2844b5f671",
+  "coalesce-grouped.sql": "1008c01096f02e7b0915e63a1a85e3d1502f968d9dce5deeb7cfdf3d0dfeb4e2",
+  "coalesce-grouped.tsv": "ffc45d9d8848f716549fc77383d8118707c420ce9161c472b5d6fe5d12ae6c7d",
+  "coalesce-lazy.sql": "9aed6389177004a1cc4346bdcc580950a54663b3c669b2d471f66030213bbb62",
+  "coalesce-lazy.tsv": "64ba18d3acc5f56c1414f3c9104f006c0f0670a96f8952b9bd131082fb37e6e8",
+  "coalesce-numeric-grouped.sql": "c3ad56f2a31f34699ca5daab6baa49eeb2a0b91b6d1af1254ab74b41531e27f3",
+  "coalesce-numeric-grouped.tsv": "a9bfcfcb2064d8b858bd9f79132b5d2051aa3333cd8f0e44ce8c791d41a67fc8",
+  "coalesce-numeric.sql": "387a6ae4b82df0b6c866ef949689f889af641536b1a9f45e5a0ea8c4469e199a",
+  "coalesce-numeric.tsv": "c4172425e43cd527d1c4a1f121020875f323ba6bc22bf15a8d17d59f4b445855",
+  "coalesce-wide-aggregate.sql": "aefc524e7f78a087cfee2edc4db6e6035f3ea42e20714e09b21dae9822db49b6",
+  "coalesce-wide-aggregate.tsv": "f7d1d62eea2b9a7730d38a2e5087692a5749bb0301de0022d40cdd9d3cd33968",
+  "coalesce-wide.sql": "9ad0ae947f8dc34244ed5a0ee714dbee592bb4530772c2d082b18d526203b0c9",
+  "coalesce-wide.tsv": "11ec37490f7841f1794f4917bc0d0a182ecb9ac5940a96dad2073a0dba992acf",
+  "coalesce-width-1000.sql": "a9ca2e094377c4ebff4bd2eea7bf1383aa2d55f346f7306f67219e5e751b671d",
+  "coalesce-width-1000.tsv": "afab1fa95863f9aba7658d6e8fe318f40741217207cbf268cd33efe3051345ea",
+  "coalesce-widths.sql": "43207b7d75822bc5c27978d037d8728f2dc4ff419eb98be879e280173748a83a",
+  "coalesce-widths.tsv": "625f6a7a61fdb52523a96028b2971dc0b6efad44662724e4a33d2e4461c4268d",
+  "coalesce.sql": "6da6ad61c3f70615776352b051de8c4252133a9f81b20c45f80919208a9ca256",
+  "coalesce.tsv": "07bbe09a883399783babc964e65f7c89cecf1a7291313e5ddc6785f26142def1",
+  "coalesce_wide.parquet": "e3e999ef51b712fdac46d4e948a5b00dbfd3bbfb2407bae5412a64940bdbb208",
+  "dataframe-reference.json": "076e1a7d7bd055934d9829fbffb629639e7ebbd0a7cf9c7f49ef09573f99b48a",
+  "df-filter-expr.sql": "d982def7fe45119da28161a13848d2e30d3b47eaa945a460b72fae0f413e5d43",
+  "df-filter-expr.tsv": "31fd35ce0043fa165e396e0759591b2b3ea022fce0509a7b974a8c59fbce1c38",
+  "df-filter-false.sql": "cf2d3db045cebe4d4283fdb1d508b3e5e8af0a5de0ba74dff3ca984eff612310",
+  "df-filter-false.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "df-filter-null.sql": "1b14c0b184b466f80d7bf266da0c1f2aba68c9aaaed9de33caaf794712c2c407",
+  "df-filter-null.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "df-filter-true.sql": "d6c6e8cbc528a6d866ac8f966ed9acc7c0950ecfcfeff5ad253e29fb9f1b252d",
+  "df-filter-true.tsv": "b10d1611454c5b04289f9329890654df78c8fa4899eb44c0a0eed259e9f784f7",
+  "df-float.sql": "a14f8d8547ed756729e6805acf679cc54659a17af5e2e9ac9a52705d3bb0f96a",
+  "df-float.tsv": "9ca4a27717382768d5e1a2fa3a530f9faf07a061d6b3fff49d978c984ba32613",
+  "df-null.sql": "0b7589c3978d212f9a8fbc623a042078a3156a7c33b737fbf7e6e6a32280ee90",
+  "df-null.tsv": "dc97221faa45b88ef9b440da50c2ce32adaf070678548c4881857d08ace1d35d",
+  "df-numeric.sql": "5b4dbd4e88c4a7047d70e5fe0f33fa9919c1b4570a400fea84684005e0f16f26",
+  "df-numeric.tsv": "300937f0c1f07473a99ca4d8f25c8e0c84c30c9e10d3e84bf4fb737159156120",
+  "df-text.sql": "e0d61c60aecf54596f4c7d1d870dae9e740175526725cd23a99d8e1699cf16b5",
+  "df-text.tsv": "0aa8ec6c84f2d1adf6e1f3c1ad9a670ae5b8938cd3d5c26cbf38df0aa740f837",
+  "df-truth.sql": "0c4567a8d30322fc6a4cfbb4188b980890583ba1090d0fa5797f4c473f47736c",
+  "df-truth.tsv": "0c70b017ea401b3741a544e6f61dd0870771d47598d2903b243867fc4f16c96d",
+  "distinct-from-filter.sql": "66c87e294ebc1355bd19840aa522ddc201ee8b4944fcdc6306b0b2823b487141",
+  "distinct-from-filter.tsv": "df940186ad9be129a1b8a6b50ae2e2bf734879b6f14c3a6fc143035718f714f1",
+  "distinct-from-integers.sql": "4c5c8fd798794fac4e8400be31f555acf2c42a3a1926435eb6fc454bb4a81fb5",
+  "distinct-from-integers.tsv": "267a0111dd5b6b8215d53aebb1654aab982d4385c4e0fcf7e01a2c7aa81616d6",
+  "distinct-from-types.sql": "ee4e7ffb4ac1cbab4898d3cf11149bf4d9ac0443c659098e827ac4990637a148",
+  "distinct-from-types.tsv": "b150b67cc2794cf8a611eb406bf6115e88f9bc3098e32678e341ddc40aa5e9b6",
+  "distinct-on-limit.sql": "35dfd4c77a4dfcfd4bd68381c925a7bd5a6161a5f90c4609b79cef7b4d1a2656",
+  "distinct-on-limit.tsv": "09f9b166d5629713aa7b7a3996013c1fe6bf34085e982f74fc21bdf7a243f346",
+  "distinct-on-multikey.sql": "8875435dbd4ce0c5558b6680445baba522137ba02ecda24c565c6bb606ac5570",
+  "distinct-on-multikey.tsv": "a84a129be0d2e8aa8ac60b37e89450293c470c010f86f30e59703376fe471bd2",
+  "distinct-on-repeated-key.sql": "5aeb3351e7a2a7603aaf9457da027a46baeb249aba19efe47fa8e1c49a4c3042",
+  "distinct-on-repeated-key.tsv": "dd2fc89bee4fc8d39860cb8eb3641034b244aab320fb923cc6c9159980c5f4bc",
+  "distinct-on-scalar-aggregate-key.sql": "b713fd22ce59b77bf85591edd2a525d231f09e515f430f5360b7daf72bdf24ff",
+  "distinct-on-scalar-aggregate-key.tsv": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+  "distinct-on-scalar-key.sql": "70c98819bc6285000ca799a053b1212732b38cd39e70ec0e9e496c2812f5e7ad",
+  "distinct-on-scalar-key.tsv": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+  "distinct-on-window-alias.sql": "5d70782ac342ed4d46ff0a71589b740ba6456db7e41e21a843a985c4ea48079f",
+  "distinct-on-window-alias.tsv": "0de9a446f0baf90f5efeec011468da7865c13e6da1dbff4728e1e27292708908",
+  "distinct-on-window-ordinal.sql": "e49f03d4779e042beca5996882504e7a929646b7d98d21de127fdb540d1635ae",
+  "distinct-on-window-ordinal.tsv": "516e9dec8ed51d1fc616696d738f325eb06fc7e63f81cc5955c70b47556bba02",
+  "edge.parquet": "8dba8cc22e54f533b850bb162ebfdee9217ba70983c4ae1fd7600a511d919a7c",
+  "equi-left-aggregate.sql": "85a627c3db5cca7fff6ff4125f500f41b3806a7eeb7bf81fb24d67f16ddc505d",
+  "equi-left-aggregate.tsv": "36d833eac87415f5114fff83ab3b9888df44c713a8ccdc2c5c7bb8335700d6a5",
+  "equi-left-preserves-build.sql": "ed29fb480c7377356378e8d6f710602aeaa397a60ee2d5d57ff24cc6399e57c2",
+  "equi-left-preserves-build.tsv": "9d3bf89af40934438f2d87526768934004b0315dfddf16c1a321dc147484ae92",
+  "equi-null-safe-left.sql": "14721a773db1d78a694664b4bb6bcd927cc19972adddc79bb00ba73e3d1ad6ab",
+  "equi-null-safe-left.tsv": "d94163d80bec112b8f015d55e3e38d732b0914cbc8234319c9b2ea050bcf658c",
+  "equi-null-safe-mixed.sql": "2278f21ec3c9b11132d083388b19ab373ce75e6487d88b5eb24743e55242a61d",
+  "equi-null-safe-mixed.tsv": "18dab65b0b825c3038efb40a1deca7bdf9fe7ce315d4804b9186c6539045b0f0",
+  "equi-null-safe-self.sql": "500d5a1fe8f0f76a24a13dbf28168381bac00b810f2a5e1074c12d560537cf85",
+  "equi-null-safe-self.tsv": "d9c52e919dbf4e4a45ff4f28f72bde9d3b49536fbd8a19f7690ca30aa548007d",
+  "equi-null-safe.sql": "ea7ba2ee64e9ff4538f3378efc741e2aee5538a16f225064a50b38c693a99c7a",
+  "equi-null-safe.tsv": "d034a15b47bc1f6449d9693489a01c8c9287613b0a950daceea386cf0c21ee09",
+  "greatest-least-clauses.sql": "b887cab6eb0dfdbd2baa87285e0db81b7e3c875c9e9cd73b2ebdb20b4f94cc88",
+  "greatest-least-clauses.tsv": "ee8590964917677d92dba8b1b8d3e4d27a9ac9fd89a22727ea1414806dc548b7",
+  "greatest-least-decimal.sql": "e8dd63b8f86b8bf27f2745bcfee336f1662efcdbccc0636469a5203fbad0b872",
+  "greatest-least-decimal.tsv": "25543e7d1e828173d7af91dac81b4fd2db55c234a252344f37a2d4f5f936f7d8",
+  "greatest-least-edge.sql": "6a7da986f6acca384062f6f3bd6fe7bbc3354db2c22e24fbf47433fd683cecf7",
+  "greatest-least-edge.tsv": "9263bc908fa2e3ad340da00b952d34b633cb4768c675b88275073941175e0caa",
+  "greatest-least-grouped.sql": "6a8a5d56fb7a3bf1bcada7c862891df50d8cad9b9d9f4ba28065316710bd2496",
+  "greatest-least-grouped.tsv": "9e42167d33d4dd7e7adc9006e94147794da6a2073aec9a4a2ff42b8f5fee95f6",
+  "greatest-least-temporal.sql": "8c7d011f18515a992e45504e4cee6727c9f18123ff6119f47d5ae6f467772614",
+  "greatest-least-temporal.tsv": "f3387b011191f0d3e9034d32fef6e6d2eb5317f94027dfb358b0c2f1f623d6fb",
+  "greatest-least-wide-float8.sql": "77815b0f4dd16b522c365c28694b08f8df5e06865e932a1540fa71cd85d5b3fd",
+  "greatest-least-wide-float8.tsv": "a352b992fdf3f060503faa4b04d976e43a7035f00ad8b196d443860835686e99",
+  "greatest-least-wide.sql": "d0c2db9ad5004a695dffc1b94e22d2e50d5b92f7678b17108e6efc9d7fb29cc9",
+  "greatest-least-wide.tsv": "a82fd7e86d41dc25c4aebfa9f0a675cf7b6b55df026ea53078c6b93df8738a69",
+  "greatest-least.sql": "ef6469f30a00b98abdefd31b23eb99f5564e6edaa0061e3006662eafab88b6e3",
+  "greatest-least.tsv": "d2c904b4a956fb7bb5e332eb31c395b797f81f620a61b31795fc0bfa87cbc01b",
+  "group-by-boolean-expression.sql": "795bc660edf3d52f41d240b288829ff2df36f8e44ec3bf7609b8f74f85f1e004",
+  "group-by-boolean-expression.tsv": "25409a93bc1d8ae6356110f92cb6818d284b1f7287fbc902491cffdbdd68d940",
+  "group-by-boolean.sql": "272955e3636cbb94fd4b08cf7348aa8f7e09e53b03c61e40226c0593fe473701",
+  "group-by-boolean.tsv": "1aed3303dd969582ec554950a98ac7f26ae70349ebe8ad1f52c4e9379897b237",
+  "integer-text-conditional.sql": "2ab47d9cb79deedb6b826e0a9c2a85eeb539b11302fd45d6d03e42b391bae3b0",
+  "integer-text-conditional.tsv": "393a371986d7ab14dd947ada06e4ae7a35de0e3e030ba1ea7756b995421051d6",
+  "integer-text-filter.sql": "30461be5c7c836e0f848ff73b6be01905672362f9ce81d7965942519f218af30",
+  "integer-text-filter.tsv": "86306ac522bff94afb3274db46b003b6a312adac951a6555e3b3756999ab9cf4",
+  "integer-text-grouped.sql": "d3f75faf9b8ef76ba7ce4da91d3d06001980fa3ca121fbb10a766ee40d5ab467",
+  "integer-text-grouped.tsv": "ecf93c09c29bec0f24dfe967b7c205ea264c9e72552251e10856bceb7fb68b13",
+  "integer-text.sql": "c11dc8c321384690b4dd704c04b9e89c8da5f3648a5397f629378409439069cd",
+  "integer-text.tsv": "931eaaf5b70186d117f3293f5b3338b1a8169df48798548500b4f1106eb43f1c",
+  "ints.parquet": "3c59d0c6ab4f8cecc89e31028737732ce1938d57e6e253011f0f606c7eecefc6",
+  "join-composition.sql": "b8ad36a632b55dfa6eb1eb1d8d746739d5c945c5828b92d5145f67114a79f14c",
+  "join-composition.tsv": "339d946a2bfb0759693e2a619185e21db58564c7be60aae135425a2c121a7980",
+  "left-join-aggregates.sql": "93a7125b6153251da91012f0f8f3da1e5e23fe33de894c97e44805c7ba981150",
+  "left-join-aggregates.tsv": "007f141918ffbd60d1858f7097123be2090cb69c06434405c48089b2541bd9f5",
+  "left-join-distinct.sql": "767407f72cb52c38f1e686b50ed147b26373f757add93329420b378af38e136d",
+  "left-join-distinct.tsv": "2c085a8fb1d13269008cce1e10d444ba726729393468b92388e4fdc9a0db9422",
+  "numeric-literal-arithmetic.sql": "d0ee585b030b5080561c24b146c4f90388a0eb64f34dc6a3afe9d7aef6135c63",
+  "numeric-literal-arithmetic.tsv": "e8d07f67e1718f3dd4d324cbf8345861e3de31d7272d9ccd64922f66fd314123",
+  "numeric-literal-case.sql": "d58319261573091892908e540d693c6c96ebb2ea81fa708be6e58a64a01060d8",
+  "numeric-literal-case.tsv": "fda7f251535fb91354bfeeb8002d39ca6bcae4e1c251fe9a975f0cff484b7f48",
+  "numeric-literal-coalesce.sql": "d8433f7de9fc4ec186687a887e54e57513e4a0a49c335f2ecbe2b2a3fae3ffe6",
+  "numeric-literal-coalesce.tsv": "dda0356dbac7efe37ebad04cf6b401b84a7472e0dfa740dc85f8290d2dd372a8",
+  "numeric-literal-greatest-least.sql": "73e2e69ab71e82672df450bc7465f31fc35a12bcb83783c3d7019551354da903",
+  "numeric-literal-greatest-least.tsv": "148508ff1b44c0b8660b113aaa5f3d5f96fc448e1e627c4707c23882a3e84f0b",
+  "numeric-literal-keyless-empty.sql": "3494532f10d9fbbde2c6ecc71845264e8e12e1ecf85dd24ab863a301ef88f829",
+  "numeric-literal-keyless-empty.tsv": "22d68a8e2d0f4eeebaf3ddf7ccf9e599f81599ba2a5237e4dbe6db69eeb25e61",
+  "order-by-boolean-desc-nulls-first.sql": "c889e63f398198124198edfa2b8964d90203806b3b37b4cdf962500f8951d651",
+  "order-by-boolean-desc-nulls-first.tsv": "8c5c519028ddd10c6767723e7c39cd04ebb6e664b189ae4f4e99bd966f85aef4",
+  "order-by-boolean.sql": "398ba84d96267be7aa8ece9b0afb087549dee27e440aeeb352ea42d25a0163ae",
+  "order-by-boolean.tsv": "229b5d4eedba2c356c03f12fc1a0005cd666b97c1a5d525834c4eed1e5ae5dd1",
+  "select-distinct-grouped.sql": "7270e98c8d1ddcfa28f09d4d6c3e057bff2c0cdb1b5319b796f92a327c9b3b56",
+  "select-distinct-grouped.tsv": "b8c77a864147a827751b38954756ea3294b6e725092a22825bd82be8cff2ec1c",
+  "select-distinct-many.sql": "ff4ea0eb3bf8daaefd5ee3132c6b81c53d0d98d04ffd48be42618dea3b7b6eee",
+  "select-distinct-many.tsv": "bf370da605e28b5731e8ba652a60ec52f925ab7ceeadaaf0abb67ff3d66cf636",
+  "select-distinct-ordered.sql": "1ac9bb512e1aad40f5010b9ae170ced631bc5a04b5539970ac9703db1cddaff3",
+  "select-distinct-ordered.tsv": "b0a0fdeb2f8dcef63a718908b9269ef6d7852eabacce2b3bb174607c7ce63c9d",
+  "select-distinct.sql": "5d83c1ac79debad9763c4bd1e11c834d1f6f47acd4ed371cb6f7f7ec4c75d9b8",
+  "select-distinct.tsv": "b147e2d6c9b54535ca6c6c517024d3cf99853de90e528b7aab6faf924bc0a048",
+  "simple-case-grouped.sql": "acff85ec3bc617d2deb11bfa61e6bb78f18b11bddb1427e7de869b0cea15db8b",
+  "simple-case-grouped.tsv": "b82020068238df00ebed884e781476d6a2edcee0cd353b06a4ed516c43dbb797",
+  "simple-case.sql": "f7705bee86ca3f74605b0eafb92e828426f2580278530c6928d1fc3ddc842e29",
+  "simple-case.tsv": "fb0a1324f623b7cbbc330088a09afd1a452d1bd5e5e16412b59ae0859272e9fe",
+  "st-isempty-filter-count.sql": "122fac5ef4d2efb5d3db942773fdad503704c68cde3aa7663b85b3802377210d",
+  "st-isempty-filter-count.tsv": "b19abd31461d392e98bd65452ff8bce54923bf402e44dffd4714e67ce8bd3568",
+  "st-isempty-region.sql": "4696a3aab4fe32679691d4928a6f4f028a8c65db8499b020bfe0b565c4ca3464",
+  "st-isempty-region.tsv": "774c5d27bf5c14dde8a6744224f5dbe37a103afcf8283088c7497ea04e87b8cc",
+  "st-isempty.sql": "d328802425b7b85003c34423cd1c518d54b6b8b29394979533435091586d6791",
+  "st-isempty.tsv": "79e8c0507ef313089da1fc52fb1b1a6ceb9dd39a4669194103609ab71ccf5cb9",
+  "typed-nulls-grouped.sql": "42e56d473f3f966067661b3fac9c21ceeb9706885e61c96c256f51c02d250424",
+  "typed-nulls-grouped.tsv": "117d98b53b6c94be485ba21934486d9e82a4d0ae5b0eba92e7fa21dbbc3e366a",
+  "typed-nulls.sql": "5ab84d3c6d1d0c70538c53315a42d67bd9f5791b2253ad51cb51eefa029c3aa5",
+  "typed-nulls.tsv": "4e71d90a49810f6d3d9a7513248cbc10529d646dffa7ccfec9414fdffe73f099",
+  "untyped-null.sql": "cee4df974f966159c2e469f93ca559b442247150c6f148c90a7f8fd6c4920b6a",
+  "untyped-null.tsv": "08443a9a95083e994b381b885c903dfb2140eeffd96f8c83d07dbdf42d1da251",
+  "vals.parquet": "c94b34c4136f7351ccb0575c51680f1c9b0676b14792dd70073d0bca34c776d3",
+  "wide.parquet": "4241fd7e05daf21f2600595fc9bf683cef5b15883486063bb4b8dc83ff211517",
+  "zns.parquet": "c69fd1a3302f779240225e317e4095f345f7361817f26a28f0c05ecd767701b5"
+ }
+}

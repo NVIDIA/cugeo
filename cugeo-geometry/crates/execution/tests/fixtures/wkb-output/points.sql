@@ -1,0 +1,1 @@
+SELECT id, ST_SRID(ST_GeomFromWKB(geom)) AS s, ST_AsBinary(ST_GeomFromWKB(geom)) AS b, ST_AsBinary(ST_GeomFromWKB(geom), 'XDR') AS bx, ST_AsEWKB(ST_GeomFromWKB(geom)) AS e, ST_AsEWKB(ST_GeomFromWKB(geom), 'XDR') AS ex FROM points

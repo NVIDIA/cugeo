@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "kind": "spatialbench-q6-local-files",
+  "sql": "-- Q6: Zone statistics for trips intersecting a bounding box\nSELECT\n   z.z_zonekey, z.z_name,\n   COUNT(t.t_tripkey) AS total_pickups, AVG(t.t_distance) AS avg_distance,\n   AVG(t.t_dropofftime - t.t_pickuptime) AS avg_duration\nFROM trip t, zone z\nWHERE ST_Intersects(ST_GeomFromText('POLYGON((-112.2110 34.4197, -111.3110 34.4197, -111.3110 35.3197, -112.2110 35.3197, -112.2110 34.4197))'), ST_GeomFromWKB(z.z_boundary))\n AND ST_Within(ST_GeomFromWKB(t.t_pickuploc), ST_GeomFromWKB(z.z_boundary))\nGROUP BY z.z_zonekey, z.z_name\nORDER BY total_pickups DESC, z.z_zonekey ASC\n",
+  "tables": {
+    "trip": {
+      "path": "trip.parquet",
+      "format": "parquet",
+      "geometry_encoding": {
+        "t_pickuploc": "WKB"
+      },
+      "projected_columns": [
+        "t_tripkey",
+        "t_pickuploc",
+        "t_pickuptime",
+        "t_dropofftime",
+        "t_distance"
+      ]
+    },
+    "zone": {
+      "path": "zone.parquet",
+      "format": "parquet",
+      "geometry_encoding": {
+        "z_boundary": "WKB"
+      },
+      "projected_columns": [
+        "z_zonekey",
+        "z_name",
+        "z_boundary"
+      ]
+    },
+    "journey": {
+      "path": "journey.parquet",
+      "format": "parquet",
+      "geometry_encoding": {
+        "origin_wkb": "WKB"
+      },
+      "projected_columns": [
+        "journey_id",
+        "origin_wkb",
+        "started_at",
+        "ended_at",
+        "length_exact"
+      ]
+    },
+    "region": {
+      "path": "region.parquet",
+      "format": "parquet",
+      "geometry_encoding": {
+        "area_wkb": "WKB"
+      },
+      "projected_columns": [
+        "region_id",
+        "label",
+        "area_wkb"
+      ]
+    }
+  },
+  "expected": {
+    "path": "q6-expected.json",
+    "row_count": 5,
+    "order_by": [
+      "total_pickups DESC",
+      "z_zonekey ASC NULLS LAST"
+    ],
+    "comparison": "exact PostgreSQL result plus rational normalization"
+  }
+}

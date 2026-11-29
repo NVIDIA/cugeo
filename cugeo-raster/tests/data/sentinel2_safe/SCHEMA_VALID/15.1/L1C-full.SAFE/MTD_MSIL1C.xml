@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+SPDX-License-Identifier: Apache-2.0
+-->
+
+<n1:Level-1C_User_Product xmlns:n1="https://psd-15.sentinel2.eo.esa.int/PSD/User_Product_Level-1C.xsd">
+  <n1:General_Info>
+    <Product_Info>
+      <PRODUCT_START_TIME>2020-01-02T03:04:05.000Z</PRODUCT_START_TIME>
+      <PRODUCT_STOP_TIME>2020-01-02T03:04:05.000Z</PRODUCT_STOP_TIME>
+      <PRODUCT_URI>S2A_MSIL1C_20200102T030405_N0512_R001_T19TCJ_20200102T030405.SAFE</PRODUCT_URI>
+      <PROCESSING_LEVEL>Level-1C</PROCESSING_LEVEL>
+      <PRODUCT_TYPE>S2MSI1C</PRODUCT_TYPE>
+      <PROCESSING_BASELINE>05.12</PROCESSING_BASELINE>
+      <PRODUCT_DOI>10.0000/synthetic</PRODUCT_DOI>
+      <GENERATION_TIME>2020-01-02T03:04:05.000Z</GENERATION_TIME>
+      <PREVIEW_IMAGE_URL>https://example.invalid/preview</PREVIEW_IMAGE_URL>
+      <PREVIEW_GEO_INFO>Not applicable</PREVIEW_GEO_INFO>
+      <Datatake datatakeIdentifier="GS2A_20200102T030405_000001_N05.12">
+        <SPACECRAFT_NAME>Sentinel-2A</SPACECRAFT_NAME>
+        <DATATAKE_TYPE>INS-NOBS</DATATAKE_TYPE>
+        <DATATAKE_SENSING_START>2020-01-02T03:04:05.000Z</DATATAKE_SENSING_START>
+        <SENSING_ORBIT_NUMBER>1</SENSING_ORBIT_NUMBER>
+        <SENSING_ORBIT_DIRECTION>DESCENDING</SENSING_ORBIT_DIRECTION>
+      </Datatake>
+      <Query_Options completeSingleTile="true">
+        <PRODUCT_FORMAT>SAFE_COMPACT</PRODUCT_FORMAT>
+      </Query_Options>
+      <Product_Organisation>
+        <Granule_List>
+          <Granule granuleIdentifier="S2A_OPER_MSI_L1C_TL_TEST_20200102T030405_A000001_T19TCJ_N05.12" imageFormat="JPEG2000">
+            <IMAGE_FILE>GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B02</IMAGE_FILE>
+            <IMAGE_FILE>GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B05</IMAGE_FILE>
+            <IMAGE_FILE>GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B01</IMAGE_FILE>
+          </Granule>
+        </Granule_List>
+      </Product_Organisation>
+    </Product_Info>
+    <Product_Image_Characteristics>
+      <Special_Values>
+        <SPECIAL_VALUE_TEXT>NODATA</SPECIAL_VALUE_TEXT>
+        <SPECIAL_VALUE_INDEX>0</SPECIAL_VALUE_INDEX>
+      </Special_Values>
+      <Special_Values>
+        <SPECIAL_VALUE_TEXT>SATURATED</SPECIAL_VALUE_TEXT>
+        <SPECIAL_VALUE_INDEX>65535</SPECIAL_VALUE_INDEX>
+      </Special_Values>
+      <Image_Display_Order>
+        <RED_CHANNEL>3</RED_CHANNEL>
+        <GREEN_CHANNEL>2</GREEN_CHANNEL>
+        <BLUE_CHANNEL>1</BLUE_CHANNEL>
+      </Image_Display_Order>
+      <QUANTIFICATION_VALUE unit="none">10000</QUANTIFICATION_VALUE>
+      <Radiometric_Offset_List>
+        <RADIO_ADD_OFFSET band_id="0">-1000</RADIO_ADD_OFFSET>
+        <RADIO_ADD_OFFSET band_id="1">-1000</RADIO_ADD_OFFSET>
+        <RADIO_ADD_OFFSET band_id="2">-1000</RADIO_ADD_OFFSET>
+        <RADIO_ADD_OFFSET band_id="3">-1000</RADIO_ADD_OFFSET>
+        <RADIO_ADD_OFFSET band_id="4">-1000</RADIO_ADD_OFFSET>
+        <RADIO_ADD_OFFSET band_id="5">-1000</RADIO_ADD_OFFSET>
+        <RADIO_ADD_OFFSET band_id="6">-1000</RADIO_ADD_OFFSET>
+        <RADIO_ADD_OFFSET band_id="7">-1000</RADIO_ADD_OFFSET>
+        <RADIO_ADD_OFFSET band_id="8">-1000</RADIO_ADD_OFFSET>
+        <RADIO_ADD_OFFSET band_id="9">-1000</RADIO_ADD_OFFSET>
+        <RADIO_ADD_OFFSET band_id="10">-1000</RADIO_ADD_OFFSET>
+        <RADIO_ADD_OFFSET band_id="11">-1000</RADIO_ADD_OFFSET>
+        <RADIO_ADD_OFFSET band_id="12">-1000</RADIO_ADD_OFFSET>
+      </Radiometric_Offset_List>
+      <Reflectance_Conversion>
+        <U>1</U>
+        <Solar_Irradiance_List>
+          <SOLAR_IRRADIANCE bandId="1" unit="W/m²/µm">1000</SOLAR_IRRADIANCE>
+        </Solar_Irradiance_List>
+      </Reflectance_Conversion>
+      <Spectral_Information_List>
+        <Spectral_Information physicalBand="B1" bandId="0">
+          <RESOLUTION>60</RESOLUTION>
+          <Wavelength>
+            <MIN unit="nm">390</MIN>
+            <MAX unit="nm">410</MAX>
+            <CENTRAL unit="nm">400</CENTRAL>
+          </Wavelength>
+          <Spectral_Response>
+            <STEP unit="nm">10</STEP>
+            <VALUES>0 1 0</VALUES>
+          </Spectral_Response>
+        </Spectral_Information>
+        <Spectral_Information physicalBand="B2" bandId="1">
+          <RESOLUTION>10</RESOLUTION>
+          <Wavelength>
+            <MIN unit="nm">510</MIN>
+            <MAX unit="nm">530</MAX>
+            <CENTRAL unit="nm">520</CENTRAL>
+          </Wavelength>
+          <Spectral_Response>
+            <STEP unit="nm">10</STEP>
+            <VALUES>0 1 0</VALUES>
+          </Spectral_Response>
+        </Spectral_Information>
+        <Spectral_Information physicalBand="B3" bandId="2">
+          <RESOLUTION>10</RESOLUTION>
+          <Wavelength>
+            <MIN unit="nm">630</MIN>
+            <MAX unit="nm">650</MAX>
+            <CENTRAL unit="nm">640</CENTRAL>
+          </Wavelength>
+          <Spectral_Response>
+            <STEP unit="nm">10</STEP>
+            <VALUES>0 1 0</VALUES>
+          </Spectral_Response>
+        </Spectral_Information>
+        <Spectral_Information physicalBand="B4" bandId="3">
+          <RESOLUTION>10</RESOLUTION>
+          <Wavelength>
+            <MIN unit="nm">750</MIN>
+            <MAX unit="nm">770</MAX>
+            <CENTRAL unit="nm">760</CENTRAL>
+          </Wavelength>
+          <Spectral_Response>
+            <STEP unit="nm">10</STEP>
+            <VALUES>0 1 0</VALUES>
+          </Spectral_Response>
+        </Spectral_Information>
+        <Spectral_Information physicalBand="B5" bandId="4">
+          <RESOLUTION>20</RESOLUTION>
+          <Wavelength>
+            <MIN unit="nm">870</MIN>
+            <MAX unit="nm">890</MAX>
+            <CENTRAL unit="nm">880</CENTRAL>
+          </Wavelength>
+          <Spectral_Response>
+            <STEP unit="nm">10</STEP>
+            <VALUES>0 1 0</VALUES>
+          </Spectral_Response>
+        </Spectral_Information>
+        <Spectral_Information physicalBand="B6" bandId="5">
+          <RESOLUTION>20</RESOLUTION>
+          <Wavelength>
+            <MIN unit="nm">990</MIN>
+            <MAX unit="nm">1010</MAX>
+            <CENTRAL unit="nm">1000</CENTRAL>
+          </Wavelength>
+          <Spectral_Response>
+            <STEP unit="nm">10</STEP>
+            <VALUES>0 1 0</VALUES>
+          </Spectral_Response>
+        </Spectral_Information>
+        <Spectral_Information physicalBand="B7" bandId="6">
+          <RESOLUTION>20</RESOLUTION>
+          <Wavelength>
+            <MIN unit="nm">1110</MIN>
+            <MAX unit="nm">1130</MAX>
+            <CENTRAL unit="nm">1120</CENTRAL>
+          </Wavelength>
+          <Spectral_Response>
+            <STEP unit="nm">10</STEP>
+            <VALUES>0 1 0</VALUES>
+          </Spectral_Response>
+        </Spectral_Information>
+        <Spectral_Information physicalBand="B8" bandId="7">
+          <RESOLUTION>10</RESOLUTION>
+          <Wavelength>
+            <MIN unit="nm">1230</MIN>
+            <MAX unit="nm">1250</MAX>
+            <CENTRAL unit="nm">1240</CENTRAL>
+          </Wavelength>
+          <Spectral_Response>
+            <STEP unit="nm">10</STEP>
+            <VALUES>0 1 0</VALUES>
+          </Spectral_Response>
+        </Spectral_Information>
+        <Spectral_Information physicalBand="B8A" bandId="8">
+          <RESOLUTION>20</RESOLUTION>
+          <Wavelength>
+            <MIN unit="nm">1350</MIN>
+            <MAX unit="nm">1370</MAX>
+            <CENTRAL unit="nm">1360</CENTRAL>
+          </Wavelength>
+          <Spectral_Response>
+            <STEP unit="nm">10</STEP>
+            <VALUES>0 1 0</VALUES>
+          </Spectral_Response>
+        </Spectral_Information>
+        <Spectral_Information physicalBand="B9" bandId="9">
+          <RESOLUTION>60</RESOLUTION>
+          <Wavelength>
+            <MIN unit="nm">1470</MIN>
+            <MAX unit="nm">1490</MAX>
+            <CENTRAL unit="nm">1480</CENTRAL>
+          </Wavelength>
+          <Spectral_Response>
+            <STEP unit="nm">10</STEP>
+            <VALUES>0 1 0</VALUES>
+          </Spectral_Response>
+        </Spectral_Information>
+        <Spectral_Information physicalBand="B10" bandId="10">
+          <RESOLUTION>60</RESOLUTION>
+          <Wavelength>
+            <MIN unit="nm">1590</MIN>
+            <MAX unit="nm">1610</MAX>
+            <CENTRAL unit="nm">1600</CENTRAL>
+          </Wavelength>
+          <Spectral_Response>
+            <STEP unit="nm">10</STEP>
+            <VALUES>0 1 0</VALUES>
+          </Spectral_Response>
+        </Spectral_Information>
+        <Spectral_Information physicalBand="B11" bandId="11">
+          <RESOLUTION>20</RESOLUTION>
+          <Wavelength>
+            <MIN unit="nm">1710</MIN>
+            <MAX unit="nm">1730</MAX>
+            <CENTRAL unit="nm">1720</CENTRAL>
+          </Wavelength>
+          <Spectral_Response>
+            <STEP unit="nm">10</STEP>
+            <VALUES>0 1 0</VALUES>
+          </Spectral_Response>
+        </Spectral_Information>
+        <Spectral_Information physicalBand="B12" bandId="12">
+          <RESOLUTION>20</RESOLUTION>
+          <Wavelength>
+            <MIN unit="nm">1830</MIN>
+            <MAX unit="nm">1850</MAX>
+            <CENTRAL unit="nm">1840</CENTRAL>
+          </Wavelength>
+          <Spectral_Response>
+            <STEP unit="nm">10</STEP>
+            <VALUES>0 1 0</VALUES>
+          </Spectral_Response>
+        </Spectral_Information>
+      </Spectral_Information_List>
+      <PHYSICAL_GAINS bandId="1">1</PHYSICAL_GAINS>
+    </Product_Image_Characteristics>
+  </n1:General_Info>
+  <n1:Geometric_Info>
+    <Product_Footprint>
+      <Product_Footprint>
+        <Global_Footprint>
+          <EXT_POS_LIST>42 -71 42 -70 41 -70 41 -71 42 -71</EXT_POS_LIST>
+        </Global_Footprint>
+      </Product_Footprint>
+      <RASTER_CS_TYPE>POINT</RASTER_CS_TYPE>
+      <PIXEL_ORIGIN>1</PIXEL_ORIGIN>
+    </Product_Footprint>
+    <Coordinate_Reference_System>
+      <GEO_TABLES version="1.0">EPSG</GEO_TABLES>
+      <HORIZONTAL_CS_TYPE>PROJECTED</HORIZONTAL_CS_TYPE>
+    </Coordinate_Reference_System>
+  </n1:Geometric_Info>
+  <n1:Auxiliary_Data_Info>
+    <GIPP_List>
+      <GIPP_FILENAME type="GIP_TILPAR">S2A_OPER_GIP_TILPAR_TEST_20200102T030405_V20200102T030405_21000101T000000_B00</GIPP_FILENAME>
+    </GIPP_List>
+    <PRODUCTION_DEM_TYPE>None</PRODUCTION_DEM_TYPE>
+    <IERS_BULLETIN_FILENAME>None</IERS_BULLETIN_FILENAME>
+    <GRI_List />
+  </n1:Auxiliary_Data_Info>
+  <n1:Quality_Indicators_Info>
+    <Cloud_Coverage_Assessment>0</Cloud_Coverage_Assessment>
+    <Snow_Coverage_Assessment>0</Snow_Coverage_Assessment>
+    <Technical_Quality_Assessment>
+      <DEGRADED_ANC_DATA_PERCENTAGE>0</DEGRADED_ANC_DATA_PERCENTAGE>
+      <DEGRADED_MSI_DATA_PERCENTAGE>0</DEGRADED_MSI_DATA_PERCENTAGE>
+    </Technical_Quality_Assessment>
+    <Quality_Control_Checks>
+      <Quality_Inspections />
+      <Failed_Inspections />
+    </Quality_Control_Checks>
+  </n1:Quality_Indicators_Info>
+</n1:Level-1C_User_Product>

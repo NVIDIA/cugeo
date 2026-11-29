@@ -1,0 +1,1 @@
+SELECT a.id, b.id AS other FROM rr a JOIN rr b ON a.k = b.k AND a.id < b.id AND ST_DWithin(ST_GeomFromWKB(a.pt), ST_GeomFromWKB(b.pt), 2.0) WHERE ST_DWithin(ST_GeomFromWKB(a.pt), ST_GeomFromText('POINT (2.5 1.5)'), 2.0)

@@ -1,0 +1,20 @@
+[
+ {
+  "sql": "SELECT 1 FROM (SELECT) z WHERE EXISTS (SELECT z.*, count(*) FROM trip)",
+  "names": [
+   "?column?"
+  ]
+ },
+ {
+  "sql": "SELECT 1 FROM zero_columns z WHERE EXISTS (SELECT z.*, count(*) FROM trip)",
+  "names": [
+   "?column?"
+  ]
+ },
+ {
+  "sql": "SELECT t_tripkey FROM trip t WHERE EXISTS (SELECT t.*, count(*) FROM zone)",
+  "names": [
+   "t_tripkey"
+  ]
+ }
+]

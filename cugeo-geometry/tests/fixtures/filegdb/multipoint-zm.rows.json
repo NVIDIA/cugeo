@@ -1,0 +1,142 @@
+[
+  {
+    "columns": null,
+    "name": "Measured",
+    "rows": [
+      {
+        "attributes": {},
+        "coordinates": [
+          [
+            10.0,
+            20.0,
+            30.0,
+            40.0
+          ],
+          [
+            13.0,
+            21.0,
+            32.0,
+            41.0
+          ],
+          [
+            13.0,
+            21.0,
+            32.0,
+            41.0
+          ],
+          [
+            100.0,
+            -20.0,
+            -5.0,
+            100.0
+          ],
+          [
+            -2.0,
+            -18.0,
+            -7.0,
+            -11.0
+          ]
+        ],
+        "dimensions": [
+          true,
+          true
+        ],
+        "fid": 1,
+        "state": "NONEMPTY",
+        "topology": {
+          "family": "MultiPoint",
+          "parts": [
+            {
+              "coordinates": [
+                [
+                  10.0,
+                  20.0,
+                  30.0,
+                  40.0
+                ]
+              ],
+              "family": "Point"
+            },
+            {
+              "coordinates": [
+                [
+                  13.0,
+                  21.0,
+                  32.0,
+                  41.0
+                ]
+              ],
+              "family": "Point"
+            },
+            {
+              "coordinates": [
+                [
+                  13.0,
+                  21.0,
+                  32.0,
+                  41.0
+                ]
+              ],
+              "family": "Point"
+            },
+            {
+              "coordinates": [
+                [
+                  100.0,
+                  -20.0,
+                  -5.0,
+                  100.0
+                ]
+              ],
+              "family": "Point"
+            },
+            {
+              "coordinates": [
+                [
+                  -2.0,
+                  -18.0,
+                  -7.0,
+                  -11.0
+                ]
+              ],
+              "family": "Point"
+            }
+          ]
+        },
+        "wkb": "01bc0b00000500000001b90b0000000000000000244000000000000034400000000000003e40000000000000444001b90b00000000000000002a4000000000000035400000000000004040000000000080444001b90b00000000000000002a4000000000000035400000000000004040000000000080444001b90b0000000000000000594000000000000034c000000000000014c0000000000000594001b90b000000000000000000c000000000000032c00000000000001cc000000000000026c0",
+        "wkt": "MULTIPOINT ZM ((10 20 30 40), (13 21 32 41), (13 21 32 41), (100 -20 -5 100), (-2 -18 -7 -11))"
+      },
+      {
+        "attributes": {},
+        "coordinates": [],
+        "dimensions": [
+          true,
+          true
+        ],
+        "fid": 2,
+        "state": "EMPTY",
+        "topology": {
+          "family": "MultiPoint",
+          "parts": []
+        },
+        "wkb": "01bc0b000000000000",
+        "wkt": "MULTIPOINT EMPTY"
+      },
+      {
+        "attributes": {},
+        "coordinates": [],
+        "dimensions": null,
+        "fid": 3,
+        "state": "NULL",
+        "topology": null,
+        "wkb": null,
+        "wkt": null
+      }
+    ],
+    "schema": {
+      "arrow": "OBJECTID: int64 not null\nSHAPE: binary\n  -- field metadata --\n  ARROW:extension:name: 'geoarrow.wkb'",
+      "crs": null,
+      "geometry_type": "MultiPoint Z"
+    }
+  }
+]

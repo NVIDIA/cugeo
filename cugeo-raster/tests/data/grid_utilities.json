@@ -1,0 +1,640 @@
+{
+  "alignment": [
+    {
+      "expected": [
+        -20.0,
+        10.0,
+        0.0,
+        30.0,
+        0.0,
+        -10.0
+      ],
+      "expected_height": 3,
+      "expected_width": 4,
+      "height": 2,
+      "name": "negative-ties",
+      "resolution": 10,
+      "transform": [
+        -15.0,
+        10.0,
+        0.0,
+        25.0,
+        0.0,
+        -10.0
+      ],
+      "width": 3
+    },
+    {
+      "expected": [
+        -16.0,
+        4.0,
+        0.0,
+        30.0,
+        0.0,
+        -6.0
+      ],
+      "expected_height": 4,
+      "expected_width": 6,
+      "height": 2,
+      "name": "anisotropic",
+      "resolution": [
+        4,
+        6
+      ],
+      "transform": [
+        -15.0,
+        7.0,
+        0.0,
+        25.0,
+        0.0,
+        -9.0
+      ],
+      "width": 3
+    },
+    {
+      "expected": [
+        -20.0,
+        10.0,
+        0.0,
+        30.0,
+        0.0,
+        -10.0
+      ],
+      "expected_height": 2,
+      "expected_width": 3,
+      "height": 2,
+      "name": "exact",
+      "resolution": 10,
+      "transform": [
+        -20.0,
+        10.0,
+        0.0,
+        30.0,
+        0.0,
+        -10.0
+      ],
+      "width": 3
+    },
+    {
+      "expected": [
+        -0.30000000000000004,
+        0.1,
+        0.0,
+        0.30000000000000004,
+        0.0,
+        -0.1
+      ],
+      "expected_height": 4,
+      "expected_width": 4,
+      "height": 2,
+      "name": "decimal",
+      "resolution": 0.1,
+      "transform": [
+        -0.3,
+        0.1,
+        0.0,
+        0.3,
+        0.0,
+        -0.1
+      ],
+      "width": 3
+    },
+    {
+      "expected": [
+        -30.0,
+        10.0,
+        0.0,
+        30.0,
+        0.0,
+        -10.0
+      ],
+      "expected_height": 2,
+      "expected_width": 4,
+      "height": 2,
+      "name": "below-tie",
+      "resolution": 10,
+      "transform": [
+        -20.000000000000004,
+        10.0,
+        0.0,
+        30.0,
+        0.0,
+        -10.0
+      ],
+      "width": 3
+    },
+    {
+      "expected": [
+        -20.0,
+        10.0,
+        0.0,
+        30.0,
+        0.0,
+        -10.0
+      ],
+      "expected_height": 2,
+      "expected_width": 4,
+      "height": 2,
+      "name": "above-tie",
+      "resolution": 10,
+      "transform": [
+        -19.999999999999996,
+        10.0,
+        0.0,
+        30.0,
+        0.0,
+        -10.0
+      ],
+      "width": 3
+    }
+  ],
+  "crs": {
+    "32631": "PROJCRS[\"WGS 84 / UTM zone 31N\",BASEGEOGCRS[\"WGS 84\",ENSEMBLE[\"World Geodetic System 1984 ensemble\",MEMBER[\"World Geodetic System 1984 (Transit)\"],MEMBER[\"World Geodetic System 1984 (G730)\"],MEMBER[\"World Geodetic System 1984 (G873)\"],MEMBER[\"World Geodetic System 1984 (G1150)\"],MEMBER[\"World Geodetic System 1984 (G1674)\"],MEMBER[\"World Geodetic System 1984 (G1762)\"],MEMBER[\"World Geodetic System 1984 (G2139)\"],ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ENSEMBLEACCURACY[2.0]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433]],ID[\"EPSG\",4326]],CONVERSION[\"UTM zone 31N\",METHOD[\"Transverse Mercator\",ID[\"EPSG\",9807]],PARAMETER[\"Latitude of natural origin\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",3,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"Scale factor at natural origin\",0.9996,SCALEUNIT[\"unity\",1],ID[\"EPSG\",8805]],PARAMETER[\"False easting\",500000,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1]],USAGE[SCOPE[\"Navigation and medium accuracy spatial referencing.\"],AREA[\"Between 0\u00b0E and 6\u00b0E, northern hemisphere between equator and 84\u00b0N, onshore and offshore. Algeria. Andorra. Belgium. Benin. Burkina Faso. Denmark - North Sea. France. Germany - North Sea. Ghana. Luxembourg. Mali. Netherlands. Niger. Nigeria. Norway. Spain. Togo. United Kingdom (UK) - North Sea.\"],BBOX[0,0,84,6]],ID[\"EPSG\",32631]]",
+    "32633": "PROJCRS[\"WGS 84 / UTM zone 33N\",BASEGEOGCRS[\"WGS 84\",ENSEMBLE[\"World Geodetic System 1984 ensemble\",MEMBER[\"World Geodetic System 1984 (Transit)\"],MEMBER[\"World Geodetic System 1984 (G730)\"],MEMBER[\"World Geodetic System 1984 (G873)\"],MEMBER[\"World Geodetic System 1984 (G1150)\"],MEMBER[\"World Geodetic System 1984 (G1674)\"],MEMBER[\"World Geodetic System 1984 (G1762)\"],MEMBER[\"World Geodetic System 1984 (G2139)\"],ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ENSEMBLEACCURACY[2.0]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433]],ID[\"EPSG\",4326]],CONVERSION[\"UTM zone 33N\",METHOD[\"Transverse Mercator\",ID[\"EPSG\",9807]],PARAMETER[\"Latitude of natural origin\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",15,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"Scale factor at natural origin\",0.9996,SCALEUNIT[\"unity\",1],ID[\"EPSG\",8805]],PARAMETER[\"False easting\",500000,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1]],USAGE[SCOPE[\"Navigation and medium accuracy spatial referencing.\"],AREA[\"Between 12\u00b0E and 18\u00b0E, northern hemisphere between equator and 84\u00b0N, onshore and offshore. Austria. Bosnia and Herzegovina. Cameroon. Central African Republic. Chad. Congo. Croatia. Czechia. Democratic Republic of the Congo (Zaire). Gabon. Germany. Hungary. Italy. Libya. Malta. Niger. Nigeria. Norway. Poland. San Marino. Slovakia. Slovenia. Svalbard. Sweden. Vatican City State.\"],BBOX[0,12,84,18]],ID[\"EPSG\",32633]]",
+    "3857": "PROJCRS[\"WGS 84 / Pseudo-Mercator\",BASEGEOGCRS[\"WGS 84\",ENSEMBLE[\"World Geodetic System 1984 ensemble\",MEMBER[\"World Geodetic System 1984 (Transit)\"],MEMBER[\"World Geodetic System 1984 (G730)\"],MEMBER[\"World Geodetic System 1984 (G873)\"],MEMBER[\"World Geodetic System 1984 (G1150)\"],MEMBER[\"World Geodetic System 1984 (G1674)\"],MEMBER[\"World Geodetic System 1984 (G1762)\"],MEMBER[\"World Geodetic System 1984 (G2139)\"],ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ENSEMBLEACCURACY[2.0]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433]],ID[\"EPSG\",4326]],CONVERSION[\"Popular Visualisation Pseudo-Mercator\",METHOD[\"Popular Visualisation Pseudo Mercator\",ID[\"EPSG\",1024]],PARAMETER[\"Latitude of natural origin\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"easting (X)\",east,ORDER[1],LENGTHUNIT[\"metre\",1]],AXIS[\"northing (Y)\",north,ORDER[2],LENGTHUNIT[\"metre\",1]],USAGE[SCOPE[\"Web mapping and visualisation.\"],AREA[\"World between 85.06\u00b0S and 85.06\u00b0N.\"],BBOX[-85.06,-180,85.06,180]],ID[\"EPSG\",3857]]",
+    "4326": "GEOGCRS[\"WGS 84\",ENSEMBLE[\"World Geodetic System 1984 ensemble\",MEMBER[\"World Geodetic System 1984 (Transit)\"],MEMBER[\"World Geodetic System 1984 (G730)\"],MEMBER[\"World Geodetic System 1984 (G873)\"],MEMBER[\"World Geodetic System 1984 (G1150)\"],MEMBER[\"World Geodetic System 1984 (G1674)\"],MEMBER[\"World Geodetic System 1984 (G1762)\"],MEMBER[\"World Geodetic System 1984 (G2139)\"],ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ENSEMBLEACCURACY[2.0]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433]],CS[ellipsoidal,2],AXIS[\"geodetic latitude (Lat)\",north,ORDER[1],ANGLEUNIT[\"degree\",0.0174532925199433]],AXIS[\"geodetic longitude (Lon)\",east,ORDER[2],ANGLEUNIT[\"degree\",0.0174532925199433]],USAGE[SCOPE[\"Horizontal component of 3D system.\"],AREA[\"World.\"],BBOX[-90,-180,90,180]],ID[\"EPSG\",4326]]"
+  },
+  "envelopes": [
+    {
+      "atol": 1e-06,
+      "bounds": [
+        -2,
+        35,
+        9,
+        65
+      ],
+      "densify_pts": 0,
+      "expected": [
+        43542.27072603325,
+        3884483.9917153795,
+        1047854.3100259325,
+        7221882.137490856
+      ],
+      "name": "nonlinear",
+      "source": 4326,
+      "target": 32631
+    },
+    {
+      "atol": 1e-06,
+      "bounds": [
+        -2,
+        35,
+        9,
+        65
+      ],
+      "densify_pts": 1,
+      "expected": [
+        43542.27072603325,
+        3873157.254474184,
+        1047854.3100259325,
+        7221882.137490856
+      ],
+      "name": "nonlinear",
+      "source": 4326,
+      "target": 32631
+    },
+    {
+      "atol": 1e-06,
+      "bounds": [
+        -2,
+        35,
+        9,
+        65
+      ],
+      "densify_pts": 21,
+      "expected": [
+        43542.27072603325,
+        3873043.0645342614,
+        1047854.3100259325,
+        7221882.137490856
+      ],
+      "name": "nonlinear",
+      "source": 4326,
+      "target": 32631
+    },
+    {
+      "atol": 1e-06,
+      "bounds": [
+        -2,
+        35,
+        9,
+        65
+      ],
+      "densify_pts": 4097,
+      "expected": [
+        43542.27072603325,
+        3873043.064779042,
+        1047854.3100259325,
+        7221882.137490856
+      ],
+      "name": "nonlinear",
+      "source": 4326,
+      "target": 32631
+    },
+    {
+      "atol": 1e-06,
+      "bounds": [
+        3,
+        50,
+        3,
+        50
+      ],
+      "densify_pts": 0,
+      "expected": [
+        500000.00000000064,
+        5538630.702867474,
+        500000.00000000064,
+        5538630.702867474
+      ],
+      "name": "point",
+      "source": 4326,
+      "target": 32631
+    },
+    {
+      "atol": 1e-06,
+      "bounds": [
+        3,
+        50,
+        3,
+        50
+      ],
+      "densify_pts": 1,
+      "expected": [
+        500000.00000000064,
+        5538630.702867474,
+        500000.00000000064,
+        5538630.702867474
+      ],
+      "name": "point",
+      "source": 4326,
+      "target": 32631
+    },
+    {
+      "atol": 1e-06,
+      "bounds": [
+        3,
+        50,
+        3,
+        50
+      ],
+      "densify_pts": 21,
+      "expected": [
+        500000.00000000064,
+        5538630.702867474,
+        500000.00000000064,
+        5538630.702867474
+      ],
+      "name": "point",
+      "source": 4326,
+      "target": 32631
+    },
+    {
+      "atol": 1e-06,
+      "bounds": [
+        3,
+        35,
+        3,
+        65
+      ],
+      "densify_pts": 0,
+      "expected": [
+        500000.0000000004,
+        3873043.0645342614,
+        500000.0000000008,
+        7208454.581661081
+      ],
+      "name": "vertical",
+      "source": 4326,
+      "target": 32631
+    },
+    {
+      "atol": 1e-06,
+      "bounds": [
+        3,
+        35,
+        3,
+        65
+      ],
+      "densify_pts": 1,
+      "expected": [
+        500000.0000000004,
+        3873043.0645342614,
+        500000.0000000008,
+        7208454.581661081
+      ],
+      "name": "vertical",
+      "source": 4326,
+      "target": 32631
+    },
+    {
+      "atol": 1e-06,
+      "bounds": [
+        3,
+        35,
+        3,
+        65
+      ],
+      "densify_pts": 21,
+      "expected": [
+        500000.0000000004,
+        3873043.0645342614,
+        500000.0000000008,
+        7208454.581661081
+      ],
+      "name": "vertical",
+      "source": 4326,
+      "target": 32631
+    },
+    {
+      "atol": 1e-06,
+      "bounds": [
+        -3,
+        35,
+        9,
+        35
+      ],
+      "densify_pts": 0,
+      "expected": [
+        -47854.31002593099,
+        3889532.061897386,
+        1047854.3100259325,
+        3889532.061897386
+      ],
+      "name": "horizontal",
+      "source": 4326,
+      "target": 32631
+    },
+    {
+      "atol": 1e-06,
+      "bounds": [
+        -3,
+        35,
+        9,
+        35
+      ],
+      "densify_pts": 1,
+      "expected": [
+        -47854.31002593099,
+        3873043.0645342614,
+        1047854.3100259325,
+        3889532.061897386
+      ],
+      "name": "horizontal",
+      "source": 4326,
+      "target": 32631
+    },
+    {
+      "atol": 1e-06,
+      "bounds": [
+        -3,
+        35,
+        9,
+        35
+      ],
+      "densify_pts": 21,
+      "expected": [
+        -47854.31002593099,
+        3873043.0645342614,
+        1047854.3100259325,
+        3889532.061897386
+      ],
+      "name": "horizontal",
+      "source": 4326,
+      "target": 32631
+    },
+    {
+      "atol": 1e-10,
+      "bounds": [
+        500000,
+        0,
+        500000,
+        0
+      ],
+      "densify_pts": 2,
+      "expected": [
+        14.999999999999982,
+        0.0,
+        14.999999999999982,
+        0.0
+      ],
+      "name": "inverse-point",
+      "source": 32633,
+      "target": 4326
+    },
+    {
+      "atol": 1e-10,
+      "bounds": [
+        500000,
+        0,
+        500000,
+        0
+      ],
+      "densify_pts": 21,
+      "expected": [
+        14.999999999999982,
+        0.0,
+        14.999999999999982,
+        0.0
+      ],
+      "name": "inverse-point",
+      "source": 32633,
+      "target": 4326
+    },
+    {
+      "atol": 1e-10,
+      "bounds": [
+        500000,
+        0,
+        500000,
+        10000
+      ],
+      "densify_pts": 2,
+      "expected": [
+        14.999999999999982,
+        0.0,
+        14.999999999999982,
+        0.09047313620474065
+      ],
+      "name": "inverse-line",
+      "source": 32633,
+      "target": 4326
+    },
+    {
+      "atol": 1e-10,
+      "bounds": [
+        500000,
+        0,
+        500000,
+        10000
+      ],
+      "densify_pts": 21,
+      "expected": [
+        14.999999999999982,
+        0.0,
+        14.999999999999982,
+        0.09047313620474065
+      ],
+      "name": "inverse-line",
+      "source": 32633,
+      "target": 4326
+    },
+    {
+      "atol": 1e-06,
+      "bounds": [
+        -30,
+        -20,
+        40,
+        50
+      ],
+      "densify_pts": 0,
+      "expected": [
+        -30.0,
+        -20.0,
+        40.0,
+        50.0
+      ],
+      "name": "identity",
+      "source": 32631,
+      "target": 32631
+    },
+    {
+      "atol": 1e-06,
+      "bounds": [
+        -30,
+        -20,
+        40,
+        50
+      ],
+      "densify_pts": 21,
+      "expected": [
+        -30.0,
+        -20.0,
+        40.0,
+        50.0
+      ],
+      "name": "identity",
+      "source": 32631,
+      "target": 32631
+    },
+    {
+      "atol": 1e-10,
+      "bounds": [
+        -2,
+        35,
+        9,
+        65
+      ],
+      "densify_pts": 2,
+      "expected": [
+        -2.0,
+        35.0,
+        9.0,
+        65.0
+      ],
+      "name": "geographic-identity",
+      "source": 4326,
+      "target": 4326
+    },
+    {
+      "atol": 1e-10,
+      "bounds": [
+        -2,
+        35,
+        9,
+        65
+      ],
+      "densify_pts": 21,
+      "expected": [
+        -2.0,
+        35.0,
+        9.0,
+        65.0
+      ],
+      "name": "geographic-identity",
+      "source": 4326,
+      "target": 4326
+    },
+    {
+      "atol": 1e-06,
+      "bounds": [
+        -10,
+        30,
+        12,
+        60
+      ],
+      "densify_pts": 0,
+      "expected": [
+        -1113194.9079327357,
+        3503549.8435043753,
+        1335833.8895192828,
+        8399737.889818357
+      ],
+      "name": "mercator",
+      "source": 4326,
+      "target": 3857
+    },
+    {
+      "atol": 1e-06,
+      "bounds": [
+        -10,
+        30,
+        12,
+        60
+      ],
+      "densify_pts": 21,
+      "expected": [
+        -1113194.9079327357,
+        3503549.8435043753,
+        1335833.8895192828,
+        8399737.889818357
+      ],
+      "name": "mercator",
+      "source": 4326,
+      "target": 3857
+    },
+    {
+      "atol": 1e-10,
+      "bounds": [
+        -1000000,
+        2000000,
+        500000,
+        4000000
+      ],
+      "densify_pts": 2,
+      "expected": [
+        -8.983152841195214,
+        17.678914238335743,
+        4.491576420597607,
+        33.78523007002313
+      ],
+      "name": "mercator-inverse",
+      "source": 3857,
+      "target": 4326
+    },
+    {
+      "atol": 1e-10,
+      "bounds": [
+        -1000000,
+        2000000,
+        500000,
+        4000000
+      ],
+      "densify_pts": 21,
+      "expected": [
+        -8.983152841195214,
+        17.678914238335743,
+        4.491576420597607,
+        33.78523007002313
+      ],
+      "name": "mercator-inverse",
+      "source": 3857,
+      "target": 4326
+    }
+  ],
+  "reference": {
+    "gdal": "3.8.4",
+    "proj": "9.4.0",
+    "rasterio": "1.4.3",
+    "rasterio_source_sha256": "201f05dbc7c4739dacb2c78a1cf4e09c0b7265b0a4d16ccbd1753ce4f2af350a"
+  }
+}

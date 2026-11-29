@@ -1,0 +1,1 @@
+SELECT a.id,a.payload,b.id AS target,b.payload AS label FROM (SELECT id,payload,ST_Point(x,y) AS p FROM ordinates) a JOIN (SELECT * FROM bounds WHERE id NOT IN (5,6,9)) b ON ST_Contains(ST_MakeEnvelope(b.x1,b.y1,b.x2,b.y2),a.p)

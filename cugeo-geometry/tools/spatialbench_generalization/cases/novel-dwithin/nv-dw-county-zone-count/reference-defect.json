@@ -1,0 +1,200 @@
+{
+ "format": "spatialbench-reference-defect",
+ "scale": "sf1",
+ "engine": "duckdb",
+ "versions": {
+  "duckdb": "1.5.5",
+  "spatial": "eb1e57c"
+ },
+ "sql_sha256": "fa223c203c3037fb533f2423aa4df5ca83c08b089ed18a7a13e344f952c4b411",
+ "ref_sql_sha256": "fa223c203c3037fb533f2423aa4df5ca83c08b089ed18a7a13e344f952c4b411",
+ "source": {
+  "repository": "https://huggingface.co/datasets/apache-sedona/spatialbench",
+  "revision": "b623fb7d7d9d9f5a0f35dd1f25197b51b7864c6b",
+  "dataset": "v0.1.0"
+ },
+ "reference_worker_sha256": "09668c0025df99951008a860ccc1ec3fc55c36e7c19b30dbcc73e4786d98f044",
+ "model": {
+  "name": "zone-dwithin-counts",
+  "radius": 0.001,
+  "sha256": "f139df3838be6b247ef7f290e53c0379ed497cfbc6615f5b9a87537027142cfa"
+ },
+ "inputs": [
+  {
+   "path": "sf1/zone/zone.1.parquet",
+   "sha256": "7755748502c58d8156783437a459743c37c02871cfd6e733eb24c84a9b32196e"
+  },
+  {
+   "path": "sf1/zone/zone.2.parquet",
+   "sha256": "1f8cf8346f414dcf8af5729c872d362094697222fc372d4d20cfee70b7167405"
+  },
+  {
+   "path": "sf1/zone/zone.3.parquet",
+   "sha256": "4e29b6422c0d8913c72aafebf1eef1922386862e16270bf4e2e4ac57083ce932"
+  },
+  {
+   "path": "sf1/zone/zone.4.parquet",
+   "sha256": "89d40de92a8f926960ab9d346436f121584e8c0f0f0da34a3565ceacbb165195"
+  },
+  {
+   "path": "sf1/zone/zone.5.parquet",
+   "sha256": "8630896ae5dc130fc6c93783b154fd0c2ac88a2b0bffd8fb042364cb39038064"
+  },
+  {
+   "path": "sf1/zone/zone.6.parquet",
+   "sha256": "eab2a96b702d62c958de909192b1a2788784b78e3d544de02f911c68b0a02c87"
+  }
+ ],
+ "model_versions": {
+  "shapely": "2.1.1",
+  "geos": "3.13.1"
+ },
+ "affected": [
+  {
+   "key": 8471,
+   "observed": [
+    [
+     "int",
+     8471
+    ],
+    [
+     "int",
+     2
+    ]
+   ],
+   "expected": [
+    [
+     "int",
+     8471
+    ],
+    [
+     "int",
+     1
+    ]
+   ]
+  },
+  {
+   "key": 14925,
+   "observed": [
+    [
+     "int",
+     14925
+    ],
+    [
+     "int",
+     3
+    ]
+   ],
+   "expected": [
+    [
+     "int",
+     14925
+    ],
+    [
+     "int",
+     2
+    ]
+   ]
+  },
+  {
+   "key": 76308,
+   "observed": [
+    [
+     "int",
+     76308
+    ],
+    [
+     "int",
+     6
+    ]
+   ],
+   "expected": [
+    [
+     "int",
+     76308
+    ],
+    [
+     "int",
+     5
+    ]
+   ]
+  },
+  {
+   "key": 89467,
+   "observed": [
+    [
+     "int",
+     89467
+    ],
+    [
+     "int",
+     7
+    ]
+   ],
+   "expected": [
+    [
+     "int",
+     89467
+    ],
+    [
+     "int",
+     6
+    ]
+   ]
+  },
+  {
+   "key": 105120,
+   "observed": [
+    [
+     "int",
+     105120
+    ],
+    [
+     "int",
+     12
+    ]
+   ],
+   "expected": [
+    [
+     "int",
+     105120
+    ],
+    [
+     "int",
+     11
+    ]
+   ]
+  },
+  {
+   "key": 138514,
+   "observed": [
+    [
+     "int",
+     138514
+    ],
+    [
+     "int",
+     4
+    ]
+   ],
+   "expected": [
+    [
+     "int",
+     138514
+    ],
+    [
+     "int",
+     3
+    ]
+   ]
+  }
+ ],
+ "expected": {
+  "path": "cugeo-geometry/tools/spatialbench_generalization/cases/novel-dwithin/nv-dw-county-zone-count/reference-defect.expected.json",
+  "sha256": "4ba5f2038dfa2072848bc2f29f12fb897a2d08880d61dc357b168a57214f0922"
+ },
+ "raw": {
+  "path": "cugeo-geometry/tools/spatialbench_generalization/cases/novel-dwithin/nv-dw-county-zone-count/reference-defect.raw.json",
+  "sha256": "0551b2542ff65d0aea18c6f5667475388324fa8e8fcd4ee5c95a49c8d251c8ff"
+ }
+}

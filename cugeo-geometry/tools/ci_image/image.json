@@ -1,0 +1,44 @@
+{
+ "repository": "ci/cugeo-geometry",
+ "inputs": [
+  "cugeo-geometry/tools/spatialbench_generalization/sedona-env/.python-version",
+  "cugeo-geometry/tools/spatialbench_generalization/sedona-env/pyproject.toml",
+  "cugeo-geometry/tools/spatialbench_generalization/sedona-env/uv.lock",
+  "cugeo-geometry/Cargo.lock",
+  "cugeo-geometry/backends/cuda/bindings/rust/Cargo.lock",
+  "cugeo-geometry/backends/cudf/dependencies/source-archives.lock",
+  "cugeo-geometry/pyproject.toml",
+  "cugeo-geometry/rust-toolchain.toml",
+  "cugeo-geometry/tools/pylibcudf/backend.py",
+  "cugeo-geometry/tools/pylibcudf/build-requirements.txt",
+  "cugeo-geometry/tools/pylibcudf/build.py",
+  "cugeo-geometry/tools/pylibcudf/manifest.json",
+  "cugeo-geometry/tools/pylibcudf/owner-release.patch",
+  "cugeo-geometry/tools/pylibcudf/pyproject.toml",
+  "cugeo-geometry/tools/pylibcudf/wheel_paths.py",
+  "cugeo-geometry/uv.lock",
+  "cugeo-proj/Cargo.lock",
+  "cugeo-proj/config/nightly-grids.json",
+  "cugeo-proj/tools/cugeo_proj_dev/qa/grids.py",
+  "cugeo-proj/pyproject.toml",
+  "cugeo-proj/uv.lock",
+  "cugeo-raster/Cargo.lock",
+  "cugeo-raster/docs/qualification-contract.md",
+  "cugeo-raster/pyproject.toml",
+  "cugeo-raster/uv.lock",
+  "cugeo-raster/scripts/fetch_test_fixture.sh",
+  "cugeo-raster/scripts/generate_jpeg2000_qualification.py"
+ ],
+ "platforms": {
+  "linux/amd64": ["cugeo-geometry/backends/cudf/dependencies/stock-libcudf-linux-64.lock"],
+  "linux/arm64": ["cugeo-geometry/backends/cudf/dependencies/stock-libcudf-linux-aarch64.lock"]
+ },
+ "build_args": {
+  "CUDF_COMMIT": {"file": "cugeo-geometry/backends/velox/patches/manifest.json", "key": ["cudf", "commit"]}
+ },
+ "layout": {
+  "prepare": "/opt/cugeo/bin/prepare-checkout",
+  "sedona": "/opt/cugeo/sedona-spatialbench",
+  "cudf": "/opt/cugeo/cudf"
+ }
+}

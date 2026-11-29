@@ -1,0 +1,1 @@
+SELECT p.p_id, ST_Y(ST_GeomFromWKB(e.geometry)) AS y FROM points p CROSS JOIN (SELECT m.geometry FROM damaged_shp m WHERE m.d_id = 2 LIMIT 1) d CROSS JOIN (SELECT m.geometry FROM damaged_shp m ORDER BY m.d_id LIMIT 1) e ORDER BY p.p_id LIMIT 3

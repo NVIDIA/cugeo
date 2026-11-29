@@ -1,0 +1,131 @@
+{
+ "capture_sha256": "d2d5f4c21a33e0043eef628430043d1931a0e312dc07321ca251c9c0f295d06d",
+ "cases": [
+  {
+   "name": "default",
+   "rows": {
+    "address_zones": 10,
+    "complete": 5,
+    "final": 5,
+    "nearest_address": 5,
+    "nearest_pickup": 7,
+    "pickup_zones": 7,
+    "projected_addresses": 10,
+    "projected_pickups": 7,
+    "zone_counts": 5
+   },
+   "zone": 13
+  },
+  {
+   "name": "variation",
+   "rows": {
+    "address_zones": 10,
+    "complete": 2,
+    "final": 2,
+    "nearest_address": 2,
+    "nearest_pickup": 2,
+    "pickup_zones": 7,
+    "projected_addresses": 10,
+    "projected_pickups": 7,
+    "zone_counts": 5
+   },
+   "zone": 4
+  },
+  {
+   "name": "subset_excluded",
+   "rows": {
+    "address_zones": 10,
+    "complete": 0,
+    "final": 0,
+    "nearest_address": 0,
+    "nearest_pickup": 0,
+    "pickup_zones": 7,
+    "projected_addresses": 10,
+    "projected_pickups": 7,
+    "zone_counts": 5
+   },
+   "zone": 121
+  }
+ ],
+ "comparison": {
+  "distance_km": "|a - b| <= 1e-9 * max(|a|, |b|, 1) km",
+  "fare_amount": "exact",
+  "projected geometry": "Point WKB type and SRID-free encoding exact; each ordinate within 1e-6 m",
+  "rows": "unordered full typed row multiset; exact IDs, text, integers, WKB and occurrences"
+ },
+ "documentation": [
+  "README.md"
+ ],
+ "generator": "tools/taxi_projected_file_fixture.py",
+ "parameter_sha256": "30850bd10a83181ef1292ddf6593121649bf40ca938a0703eb7a85b80b2da2b7",
+ "parameters": {
+  "distance_unit": "km",
+  "pickup_zone_ordinal_limit": 120,
+  "target_srid": 32618,
+  "ties": "none: every nearest row is unique by more than the tolerance",
+  "tolerance": "|a - b| <= 1e-9 * max(|a|, |b|, 1) km; projected ordinates within 1e-6 m",
+  "zones": {
+   "default": 13,
+   "subset_excluded": 121,
+   "variation": 4
+  }
+ },
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\" TOPOLOGY",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "addresses.parquet": "02c6574ada066f74de31ae5f8232a5685a868421943ec7a8c1b12abeaa30ddab",
+  "complete.sql": "8fdc5874298ce5fa8046b70619f21f1de79c9ed9d891f56148be45d68bebcddb",
+  "default-address_zones.parquet": "caa9612a5e523d6baf08e01130f02a4ae388e9c5c1ceb7b8e031e833d3847c6c",
+  "default-complete.parquet": "8fe285241c6b74934f55b8d1fcff0e8f85548c295f59193b07de82f902aaf67f",
+  "default-final.parquet": "8fe285241c6b74934f55b8d1fcff0e8f85548c295f59193b07de82f902aaf67f",
+  "default-nearest_address.parquet": "71189eab385d48997ca5723237b42e236c2c9aa39778f69d9ecf35b026a028af",
+  "default-nearest_pickup.parquet": "040ad89985655e3b79e5b13de5f3fede69257a488e8d30cbba3608662b223879",
+  "default-pickup_zones.parquet": "1dd54b7dc14e821683dfbbd25867a6ec3ef2913f5ceb9e9733a8c9519ed874a9",
+  "default-projected_addresses.parquet": "be414db4d89a25493a5a38c2ee3d3505954579a31790baf6169d0c3cede4afea",
+  "default-projected_pickups.parquet": "eadeb76e16b5e7fe545657c5da9a3c9348a2d16914019d0d904a82dbd5062d30",
+  "default-zone_counts.parquet": "374c79afe54583450dea9543a77eb72925530b02ccc4b376f02b3190e83f2638",
+  "staged.sql": "a7bf504a9a1158ccb5002154ef9fd6fbb38093ac20ac01b5e42046ff9f339c4c",
+  "subset_excluded-address_zones.parquet": "caa9612a5e523d6baf08e01130f02a4ae388e9c5c1ceb7b8e031e833d3847c6c",
+  "subset_excluded-complete.parquet": "21ce77bdf51f61cefd5034aa6c3f76034dcec945fd54a11a98b0c0bcedeb9ff5",
+  "subset_excluded-final.parquet": "21ce77bdf51f61cefd5034aa6c3f76034dcec945fd54a11a98b0c0bcedeb9ff5",
+  "subset_excluded-nearest_address.parquet": "6be0c765e504f820085ba1828795ffa85153e0d9b165ed13b0f6d49d29504ac9",
+  "subset_excluded-nearest_pickup.parquet": "ebaaefa17e8d88b7443be0db759701e908b6aaeb28b6afacc98655a8a54be5a1",
+  "subset_excluded-pickup_zones.parquet": "1dd54b7dc14e821683dfbbd25867a6ec3ef2913f5ceb9e9733a8c9519ed874a9",
+  "subset_excluded-projected_addresses.parquet": "be414db4d89a25493a5a38c2ee3d3505954579a31790baf6169d0c3cede4afea",
+  "subset_excluded-projected_pickups.parquet": "eadeb76e16b5e7fe545657c5da9a3c9348a2d16914019d0d904a82dbd5062d30",
+  "subset_excluded-zone_counts.parquet": "374c79afe54583450dea9543a77eb72925530b02ccc4b376f02b3190e83f2638",
+  "trips.parquet": "f188f111aa3bbc8e8816b81d6608e4b8bcd40bad6e9b3ec92d5732b6b61fd129",
+  "variation-address_zones.parquet": "caa9612a5e523d6baf08e01130f02a4ae388e9c5c1ceb7b8e031e833d3847c6c",
+  "variation-complete.parquet": "7f4852596f0e2caf9f3c2de959e42fd03e0a2c76d1f907d85c33cff70ac94290",
+  "variation-final.parquet": "7f4852596f0e2caf9f3c2de959e42fd03e0a2c76d1f907d85c33cff70ac94290",
+  "variation-nearest_address.parquet": "e1f125b8f03ed49f8f4b0195838fa5d986d371aa39b26a0c15c95d0888040c52",
+  "variation-nearest_pickup.parquet": "320d4fccc5884a83055fa3060afdc3d63dcfb5417a25b46e8b994298b0f90990",
+  "variation-pickup_zones.parquet": "1dd54b7dc14e821683dfbbd25867a6ec3ef2913f5ceb9e9733a8c9519ed874a9",
+  "variation-projected_addresses.parquet": "be414db4d89a25493a5a38c2ee3d3505954579a31790baf6169d0c3cede4afea",
+  "variation-projected_pickups.parquet": "eadeb76e16b5e7fe545657c5da9a3c9348a2d16914019d0d904a82dbd5062d30",
+  "variation-zone_counts.parquet": "374c79afe54583450dea9543a77eb72925530b02ccc4b376f02b3190e83f2638",
+  "zones.parquet": "c510218c9981caa7c1158377aa79280df572658142f10a65cb27b849e9e8f702"
+ },
+ "source": {
+  "derived_from": "tools/taxi_reverse_geocoding_file_fixture.py",
+  "moved": {
+   "addresses:24": [
+    -74.0036,
+    40.7036
+   ],
+   "trips:103": [
+    -74.0068,
+    40.7135
+   ]
+  }
+ }
+}

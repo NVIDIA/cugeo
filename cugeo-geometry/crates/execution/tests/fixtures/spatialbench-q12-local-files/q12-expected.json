@@ -1,0 +1,1207 @@
+{
+  "schema": 1,
+  "k": 5,
+  "input_rows": {
+    "trip": 108,
+    "building": 10
+  },
+  "counts": {
+    "valid_trip_rows": 106,
+    "valid_target_rows": 8,
+    "groups_before_limit": 105,
+    "final_rows": 100
+  },
+  "result_schema": {
+    "canonical": [
+      {
+        "name": "t_tripkey",
+        "type": "int64",
+        "nullable": false
+      },
+      {
+        "name": "avg_distance_to_5_nearest",
+        "type": "float64",
+        "nullable": true
+      }
+    ],
+    "renamed": [
+      {
+        "name": "isolation_score",
+        "type": "float64",
+        "nullable": true
+      },
+      {
+        "name": "journey_identifier",
+        "type": "int64",
+        "nullable": true
+      }
+    ]
+  },
+  "order_by": [
+    "avg_distance_to_5_nearest DESC",
+    "t_tripkey ASC"
+  ],
+  "limit": 100,
+  "limit_truncated": true,
+  "observable_cases": {
+    "null_query_rows": 1,
+    "empty_query_rows": 1,
+    "null_target_rows": 1,
+    "empty_target_rows": 1,
+    "duplicate_target_source_rows": [
+      [
+        0,
+        5
+      ],
+      [
+        3,
+        7
+      ]
+    ],
+    "fifth_neighbor_tie_candidate_rows": [
+      3,
+      6,
+      7
+    ],
+    "fifth_neighbor_tie_selected_count": 2,
+    "duplicate_trip_group": {
+      "t_tripkey": 10050,
+      "left_source_rows": [
+        51,
+        86
+      ],
+      "knn_pair_count": 10
+    },
+    "cutoff_tie": {
+      "average": {
+        "text": "1.3675909816656702",
+        "ieee754_bits": "3ff5e1a714c8effb"
+      },
+      "member_tripkeys": [
+        100,
+        200,
+        300,
+        400,
+        500,
+        600
+      ],
+      "included_tripkeys": [
+        100
+      ],
+      "excluded_tripkeys": [
+        200,
+        300,
+        400,
+        500,
+        600
+      ]
+    }
+  },
+  "comparison": {
+    "keys_and_order": "exact",
+    "float64": "finite values with abs_tol=1e-12 and rel_tol=1e-12"
+  },
+  "rows": [
+    {
+      "t_tripkey": 10050,
+      "avg_distance_to_5_nearest": {
+        "text": "6.337830856498566",
+        "ieee754_bits": "401959f05500f6cb"
+      },
+      "left_source_rows": [
+        51,
+        86
+      ],
+      "knn_pair_count": 10
+    },
+    {
+      "t_tripkey": 10098,
+      "avg_distance_to_5_nearest": {
+        "text": "5.962958464945747",
+        "ieee754_bits": "4017da11c8a964b5"
+      },
+      "left_source_rows": [
+        99
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10097,
+      "avg_distance_to_5_nearest": {
+        "text": "5.914318098909914",
+        "ieee754_bits": "4017a84300f3d5fd"
+      },
+      "left_source_rows": [
+        26
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10096,
+      "avg_distance_to_5_nearest": {
+        "text": "5.86570015282881",
+        "ieee754_bits": "4017767a19d22af3"
+      },
+      "left_source_rows": [
+        61
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10095,
+      "avg_distance_to_5_nearest": {
+        "text": "5.817105174590239",
+        "ieee754_bits": "401744b7380907a0"
+      },
+      "left_source_rows": [
+        96
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10094,
+      "avg_distance_to_5_nearest": {
+        "text": "5.76853372971254",
+        "ieee754_bits": "401712fa818bf3fb"
+      },
+      "left_source_rows": [
+        23
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10093,
+      "avg_distance_to_5_nearest": {
+        "text": "5.719986402044551",
+        "ieee754_bits": "4016e1441d89625c"
+      },
+      "left_source_rows": [
+        58
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10092,
+      "avg_distance_to_5_nearest": {
+        "text": "5.671463794498452",
+        "ieee754_bits": "4016af9434774692"
+      },
+      "left_source_rows": [
+        93
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10091,
+      "avg_distance_to_5_nearest": {
+        "text": "5.622966529817262",
+        "ieee754_bits": "40167deaf0204560"
+      },
+      "left_source_rows": [
+        20
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10090,
+      "avg_distance_to_5_nearest": {
+        "text": "5.574495251378913",
+        "ieee754_bits": "40164c487bb184d8"
+      },
+      "left_source_rows": [
+        55
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10089,
+      "avg_distance_to_5_nearest": {
+        "text": "5.526050624038829",
+        "ieee754_bits": "40161aad03c9260e"
+      },
+      "left_source_rows": [
+        90
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10088,
+      "avg_distance_to_5_nearest": {
+        "text": "5.477633335013226",
+        "ieee754_bits": "4015e918b68571e3"
+      },
+      "left_source_rows": [
+        17
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10087,
+      "avg_distance_to_5_nearest": {
+        "text": "5.429244094805297",
+        "ieee754_bits": "4015b78bc394c26e"
+      },
+      "left_source_rows": [
+        52
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10086,
+      "avg_distance_to_5_nearest": {
+        "text": "5.380883638176728",
+        "ieee754_bits": "401586065c4633c2"
+      },
+      "left_source_rows": [
+        87
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10085,
+      "avg_distance_to_5_nearest": {
+        "text": "5.332552725167099",
+        "ieee754_bits": "40155488b39b274a"
+      },
+      "left_source_rows": [
+        14
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10084,
+      "avg_distance_to_5_nearest": {
+        "text": "5.284252142163817",
+        "ieee754_bits": "40152312fe59a56a"
+      },
+      "left_source_rows": [
+        49
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10083,
+      "avg_distance_to_5_nearest": {
+        "text": "5.2359827030255115",
+        "ieee754_bits": "4014f1a5731faa3e"
+      },
+      "left_source_rows": [
+        84
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10082,
+      "avg_distance_to_5_nearest": {
+        "text": "5.187745250261943",
+        "ieee754_bits": "4014c0404a776ae3"
+      },
+      "left_source_rows": [
+        11
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10081,
+      "avg_distance_to_5_nearest": {
+        "text": "5.139540656273645",
+        "ieee754_bits": "40148ee3beeca178"
+      },
+      "left_source_rows": [
+        46
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10080,
+      "avg_distance_to_5_nearest": {
+        "text": "5.091369824654823",
+        "ieee754_bits": "40145d900d22ef54"
+      },
+      "left_source_rows": [
+        81
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10079,
+      "avg_distance_to_5_nearest": {
+        "text": "5.0432336915631435",
+        "ieee754_bits": "40142c4573ed656e"
+      },
+      "left_source_rows": [
+        8
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10078,
+      "avg_distance_to_5_nearest": {
+        "text": "4.995133227160396",
+        "ieee754_bits": "4013fb0434674472"
+      },
+      "left_source_rows": [
+        43
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10077,
+      "avg_distance_to_5_nearest": {
+        "text": "4.947069437128186",
+        "ieee754_bits": "4013c9cc920e06d9"
+      },
+      "left_source_rows": [
+        78
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10076,
+      "avg_distance_to_5_nearest": {
+        "text": "4.899043364263148",
+        "ieee754_bits": "4013989ed2dcc8be"
+      },
+      "left_source_rows": [
+        5
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10075,
+      "avg_distance_to_5_nearest": {
+        "text": "4.851056090156439",
+        "ieee754_bits": "4013677b3f692256"
+      },
+      "left_source_rows": [
+        40
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10074,
+      "avg_distance_to_5_nearest": {
+        "text": "4.803108736962601",
+        "ieee754_bits": "4013366223018b82"
+      },
+      "left_source_rows": [
+        75
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10073,
+      "avg_distance_to_5_nearest": {
+        "text": "4.755202469263238",
+        "ieee754_bits": "40130553cbcd604f"
+      },
+      "left_source_rows": [
+        2
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10072,
+      "avg_distance_to_5_nearest": {
+        "text": "4.707338496031274",
+        "ieee754_bits": "4012d4508aee9fe5"
+      },
+      "left_source_rows": [
+        37
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10071,
+      "avg_distance_to_5_nearest": {
+        "text": "4.65951807270204",
+        "ieee754_bits": "4012a358b4a5813e"
+      },
+      "left_source_rows": [
+        72
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10070,
+      "avg_distance_to_5_nearest": {
+        "text": "4.611742503357756",
+        "ieee754_bits": "4012726ca075fa9b"
+      },
+      "left_source_rows": [
+        107
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10069,
+      "avg_distance_to_5_nearest": {
+        "text": "4.564013143032554",
+        "ieee754_bits": "4012418ca94f5b20"
+      },
+      "left_source_rows": [
+        34
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10068,
+      "avg_distance_to_5_nearest": {
+        "text": "4.516331400145562",
+        "ieee754_bits": "401210b92db617a2"
+      },
+      "left_source_rows": [
+        69
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10067,
+      "avg_distance_to_5_nearest": {
+        "text": "4.468698739070192",
+        "ieee754_bits": "4011dff28fefee81"
+      },
+      "left_source_rows": [
+        104
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10066,
+      "avg_distance_to_5_nearest": {
+        "text": "4.421116682848322",
+        "ieee754_bits": "4011af39363288c1"
+      },
+      "left_source_rows": [
+        31
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10065,
+      "avg_distance_to_5_nearest": {
+        "text": "4.3735868160586175",
+        "ieee754_bits": "40117e8d8ad4c10e"
+      },
+      "left_source_rows": [
+        66
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10064,
+      "avg_distance_to_5_nearest": {
+        "text": "4.326110787849045",
+        "ieee754_bits": "40114deffc82bcde"
+      },
+      "left_source_rows": [
+        101
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10063,
+      "avg_distance_to_5_nearest": {
+        "text": "4.278690315144166",
+        "ieee754_bits": "40111d60fe750646"
+      },
+      "left_source_rows": [
+        28
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10062,
+      "avg_distance_to_5_nearest": {
+        "text": "4.2313271860387625",
+        "ieee754_bits": "4010ece108aad949"
+      },
+      "left_source_rows": [
+        63
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10061,
+      "avg_distance_to_5_nearest": {
+        "text": "4.184023263390008",
+        "ieee754_bits": "4010bc709827da66"
+      },
+      "left_source_rows": [
+        98
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10060,
+      "avg_distance_to_5_nearest": {
+        "text": "4.136780488621449",
+        "ieee754_bits": "40108c102f3570aa"
+      },
+      "left_source_rows": [
+        25
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10059,
+      "avg_distance_to_5_nearest": {
+        "text": "4.089600885752951",
+        "ieee754_bits": "40105bc055a80198"
+      },
+      "left_source_rows": [
+        60
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10058,
+      "avg_distance_to_5_nearest": {
+        "text": "4.042486565671837",
+        "ieee754_bits": "40102b81992851d0"
+      },
+      "left_source_rows": [
+        95
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10057,
+      "avg_distance_to_5_nearest": {
+        "text": "3.9954397306616314",
+        "ieee754_bits": "400ff6a91b02a563"
+      },
+      "left_source_rows": [
+        22
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10056,
+      "avg_distance_to_5_nearest": {
+        "text": "3.9484626792060062",
+        "ieee754_bits": "400f967399e554a8"
+      },
+      "left_source_rows": [
+        57
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10055,
+      "avg_distance_to_5_nearest": {
+        "text": "3.9015578110869185",
+        "ieee754_bits": "400f3663f11092c3"
+      },
+      "left_source_rows": [
+        92
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10054,
+      "avg_distance_to_5_nearest": {
+        "text": "3.8547276327973465",
+        "ieee754_bits": "400ed67b70eed11a"
+      },
+      "left_source_rows": [
+        19
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10053,
+      "avg_distance_to_5_nearest": {
+        "text": "3.807974763290658",
+        "ieee754_bits": "400e76bb79029d1e"
+      },
+      "left_source_rows": [
+        54
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10052,
+      "avg_distance_to_5_nearest": {
+        "text": "3.7613019400903083",
+        "ieee754_bits": "400e172578b88dc6"
+      },
+      "left_source_rows": [
+        89
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10051,
+      "avg_distance_to_5_nearest": {
+        "text": "3.7147120257854866",
+        "ieee754_bits": "400db7baf04673dd"
+      },
+      "left_source_rows": [
+        16
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10049,
+      "avg_distance_to_5_nearest": {
+        "text": "3.6217930414464305",
+        "ieee754_bits": "400cf96ea14f2470"
+      },
+      "left_source_rows": [
+        13
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10048,
+      "avg_distance_to_5_nearest": {
+        "text": "3.5754703863512303",
+        "ieee754_bits": "400c9a9037c98f66"
+      },
+      "left_source_rows": [
+        48
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10047,
+      "avg_distance_to_5_nearest": {
+        "text": "3.529243486196555",
+        "ieee754_bits": "400c3be40246ae8e"
+      },
+      "left_source_rows": [
+        83
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10046,
+      "avg_distance_to_5_nearest": {
+        "text": "3.4831159419056315",
+        "ieee754_bits": "400bdd6be4154992"
+      },
+      "left_source_rows": [
+        10
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10045,
+      "avg_distance_to_5_nearest": {
+        "text": "3.437091528259053",
+        "ieee754_bits": "400b7f29d7d9d9b0"
+      },
+      "left_source_rows": [
+        45
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10044,
+      "avg_distance_to_5_nearest": {
+        "text": "3.3911742040041046",
+        "ieee754_bits": "400b211ff0e9e446"
+      },
+      "left_source_rows": [
+        80
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10043,
+      "avg_distance_to_5_nearest": {
+        "text": "3.345368122645417",
+        "ieee754_bits": "400ac3505cbebe6e"
+      },
+      "left_source_rows": [
+        7
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10042,
+      "avg_distance_to_5_nearest": {
+        "text": "3.2996776439690754",
+        "ieee754_bits": "400a65bd6481841e"
+      },
+      "left_source_rows": [
+        42
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10041,
+      "avg_distance_to_5_nearest": {
+        "text": "3.2541073463567565",
+        "ieee754_bits": "400a08696eb23475"
+      },
+      "left_source_rows": [
+        77
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10040,
+      "avg_distance_to_5_nearest": {
+        "text": "3.2086620399514545",
+        "ieee754_bits": "4009ab5700ec10ad"
+      },
+      "left_source_rows": [
+        4
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10039,
+      "avg_distance_to_5_nearest": {
+        "text": "3.1633467807417306",
+        "ieee754_bits": "40094e88c1c98a7a"
+      },
+      "left_source_rows": [
+        39
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10038,
+      "avg_distance_to_5_nearest": {
+        "text": "3.1181668856374203",
+        "ieee754_bits": "4008f2017aea435d"
+      },
+      "left_source_rows": [
+        74
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10037,
+      "avg_distance_to_5_nearest": {
+        "text": "3.073127948616296",
+        "ieee754_bits": "400895c41b1dd830"
+      },
+      "left_source_rows": [
+        1
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10036,
+      "avg_distance_to_5_nearest": {
+        "text": "3.0282358580284585",
+        "ieee754_bits": "400839d3b8b6742e"
+      },
+      "left_source_rows": [
+        36
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10035,
+      "avg_distance_to_5_nearest": {
+        "text": "2.983496815153213",
+        "ieee754_bits": "4007de3394066cf8"
+      },
+      "left_source_rows": [
+        71
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10034,
+      "avg_distance_to_5_nearest": {
+        "text": "2.9389173541120823",
+        "ieee754_bits": "400782e71a0c7749"
+      },
+      "left_source_rows": [
+        106
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10033,
+      "avg_distance_to_5_nearest": {
+        "text": "2.894504363251423",
+        "ieee754_bits": "400727f1e7525a74"
+      },
+      "left_source_rows": [
+        33
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10032,
+      "avg_distance_to_5_nearest": {
+        "text": "2.8502651081189776",
+        "ieee754_bits": "4006cd57cb026845"
+      },
+      "left_source_rows": [
+        68
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10031,
+      "avg_distance_to_5_nearest": {
+        "text": "2.806207256170782",
+        "ieee754_bits": "4006731cca386946"
+      },
+      "left_source_rows": [
+        103
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10030,
+      "avg_distance_to_5_nearest": {
+        "text": "2.762338903358273",
+        "ieee754_bits": "4006194523932367"
+      },
+      "left_source_rows": [
+        30
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10029,
+      "avg_distance_to_5_nearest": {
+        "text": "2.71866860276032",
+        "ieee754_bits": "4005bfd5530c2406"
+      },
+      "left_source_rows": [
+        65
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10028,
+      "avg_distance_to_5_nearest": {
+        "text": "2.6752053954415205",
+        "ieee754_bits": "400566d2161c085a"
+      },
+      "left_source_rows": [
+        100
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10027,
+      "avg_distance_to_5_nearest": {
+        "text": "2.6319588437364936",
+        "ieee754_bits": "40050e4070322135"
+      },
+      "left_source_rows": [
+        27
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10026,
+      "avg_distance_to_5_nearest": {
+        "text": "2.5889390671804557",
+        "ieee754_bits": "4004b625af8703b2"
+      },
+      "left_source_rows": [
+        62
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10025,
+      "avg_distance_to_5_nearest": {
+        "text": "2.5461567813290853",
+        "ieee754_bits": "40045e8772526059"
+      },
+      "left_source_rows": [
+        97
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10024,
+      "avg_distance_to_5_nearest": {
+        "text": "2.503623339736007",
+        "ieee754_bits": "4004076bac6d58fb"
+      },
+      "left_source_rows": [
+        24
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10023,
+      "avg_distance_to_5_nearest": {
+        "text": "2.461350779384181",
+        "ieee754_bits": "4003b0d8ad6b836b"
+      },
+      "left_source_rows": [
+        59
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10022,
+      "avg_distance_to_5_nearest": {
+        "text": "2.4193518698983763",
+        "ieee754_bits": "40035ad52735d6fc"
+      },
+      "left_source_rows": [
+        94
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10021,
+      "avg_distance_to_5_nearest": {
+        "text": "2.3776401668998304",
+        "ieee754_bits": "400305683533ed10"
+      },
+      "left_source_rows": [
+        21
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10020,
+      "avg_distance_to_5_nearest": {
+        "text": "2.33623006990127",
+        "ieee754_bits": "4002b09964114312"
+      },
+      "left_source_rows": [
+        56
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10019,
+      "avg_distance_to_5_nearest": {
+        "text": "2.2951368851805487",
+        "ieee754_bits": "40025c70ba2d8cd4"
+      },
+      "left_source_rows": [
+        91
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10018,
+      "avg_distance_to_5_nearest": {
+        "text": "2.2543768941140785",
+        "ieee754_bits": "400208f6c0c89fca"
+      },
+      "left_source_rows": [
+        18
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10017,
+      "avg_distance_to_5_nearest": {
+        "text": "2.213967427496425",
+        "ieee754_bits": "4001b6348dfc0d1a"
+      },
+      "left_source_rows": [
+        53
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10016,
+      "avg_distance_to_5_nearest": {
+        "text": "2.1739269464188373",
+        "ieee754_bits": "40016433cf9618ae"
+      },
+      "left_source_rows": [
+        88
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10015,
+      "avg_distance_to_5_nearest": {
+        "text": "2.1342751303256797",
+        "ieee754_bits": "400112fed6eb51c8"
+      },
+      "left_source_rows": [
+        15
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10014,
+      "avg_distance_to_5_nearest": {
+        "text": "2.095032972911087",
+        "ieee754_bits": "4000c2a0a5b58ee5"
+      },
+      "left_source_rows": [
+        50
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10013,
+      "avg_distance_to_5_nearest": {
+        "text": "2.0562228865552337",
+        "ieee754_bits": "40007324fc1854e2"
+      },
+      "left_source_rows": [
+        85
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10012,
+      "avg_distance_to_5_nearest": {
+        "text": "2.0178688160249707",
+        "ieee754_bits": "4000249867e3905d"
+      },
+      "left_source_rows": [
+        12
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10011,
+      "avg_distance_to_5_nearest": {
+        "text": "1.9799963621699306",
+        "ieee754_bits": "3fffae10aa5b804d"
+      },
+      "left_source_rows": [
+        47
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10010,
+      "avg_distance_to_5_nearest": {
+        "text": "1.94263291632207",
+        "ieee754_bits": "3fff150640bbc846"
+      },
+      "left_source_rows": [
+        82
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10009,
+      "avg_distance_to_5_nearest": {
+        "text": "1.9058078060398103",
+        "ieee754_bits": "3ffe7e30537670a0"
+      },
+      "left_source_rows": [
+        9
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10008,
+      "avg_distance_to_5_nearest": {
+        "text": "1.869552452708221",
+        "ieee754_bits": "3ffde9afd5289d45"
+      },
+      "left_source_rows": [
+        44
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10007,
+      "avg_distance_to_5_nearest": {
+        "text": "1.8339005412884943",
+        "ieee754_bits": "3ffd57a8180f3666"
+      },
+      "left_source_rows": [
+        79
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10006,
+      "avg_distance_to_5_nearest": {
+        "text": "1.7988882021697692",
+        "ieee754_bits": "3ffcc83efed7ab9a"
+      },
+      "left_source_rows": [
+        6
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10005,
+      "avg_distance_to_5_nearest": {
+        "text": "1.7645542045711262",
+        "ieee754_bits": "3ffc3b9d308a6fbe"
+      },
+      "left_source_rows": [
+        41
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10004,
+      "avg_distance_to_5_nearest": {
+        "text": "1.7309401602171195",
+        "ieee754_bits": "3ffbb1ee4f3772ce"
+      },
+      "left_source_rows": [
+        76
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10003,
+      "avg_distance_to_5_nearest": {
+        "text": "1.698090735000056",
+        "ieee754_bits": "3ffb2b6130c77418"
+      },
+      "left_source_rows": [
+        3
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10002,
+      "avg_distance_to_5_nearest": {
+        "text": "1.6660538649677783",
+        "ieee754_bits": "3ffaa82818f6937d"
+      },
+      "left_source_rows": [
+        38
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10001,
+      "avg_distance_to_5_nearest": {
+        "text": "1.634880971148064",
+        "ieee754_bits": "3ffa2878f2fef040"
+      },
+      "left_source_rows": [
+        73
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 10000,
+      "avg_distance_to_5_nearest": {
+        "text": "1.6046271653466166",
+        "ieee754_bits": "3ff9ac8d88d6fd8e"
+      },
+      "left_source_rows": [
+        0
+      ],
+      "knn_pair_count": 5
+    },
+    {
+      "t_tripkey": 100,
+      "avg_distance_to_5_nearest": {
+        "text": "1.3675909816656702",
+        "ieee754_bits": "3ff5e1a714c8effb"
+      },
+      "left_source_rows": [
+        29
+      ],
+      "knn_pair_count": 5
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+SELECT id, name, ST_GeometryType(ST_GeomFromWKB(geom)) AS t, ST_XMin(ST_GeomFromWKB(geom)) AS x0, ST_YMin(ST_GeomFromWKB(geom)) AS y0, ST_XMax(ST_GeomFromWKB(geom)) AS x1, ST_YMax(ST_GeomFromWKB(geom)) AS y1 FROM parts

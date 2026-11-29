@@ -1,0 +1,1 @@
+SELECT id, ST_Area(ST_Buffer(ST_GeomFromText('POINT (1 2)'), 0.5)) AS a, ST_X(ST_Centroid(ST_GeomFromText('POLYGON ((0 0, 4 0, 4 2, 0 0))'))) AS x, ST_XMax(ST_Envelope(ST_GeomFromText('POLYGON ((0 0, 3 0, 3 1, 0 0))'))) AS x1 FROM knots ORDER BY id

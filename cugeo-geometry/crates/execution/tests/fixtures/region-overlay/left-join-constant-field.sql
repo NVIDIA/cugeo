@@ -1,0 +1,1 @@
+SELECT p.id, ST_Intersection(o.c, o.c) AS i, ST_Area(ST_Intersection(o.c, o.c)) AS a, ST_IsEmpty(ST_Intersection(o.c, o.c)) AS e FROM ra p LEFT JOIN (SELECT k, ST_GeomFromText('POLYGON((1 1, 9 1, 9 2.5, 1 2.5, 1 1))') AS c FROM rb WHERE k IN (1, 3)) o ON p.k = o.k

@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+parent = "none"
+class = "novel"
+expect = "reference"
+family = "window"
+nearest = "Q1"
+why = "RANGE frame with an interval offset: a trailing seven-day total over daily counts"
+
+[admission]
+# Admitted on the default stage route: the WINDOW stage bounds RANGE interval offsets by a per-partition search of the ordering key.
+outcome = "admit"
+tier0 = true
+
+[compare]
+oracle = "sedonadb,duckdb"
+order = "ordered"
+ties = "none"
+values = "float"

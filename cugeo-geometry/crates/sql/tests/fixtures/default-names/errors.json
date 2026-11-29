@@ -1,0 +1,38 @@
+[
+ {
+  "sql": "SELECT *",
+  "sqlstate": "42601"
+ },
+ {
+  "sql": "SELECT q.*",
+  "sqlstate": "42P01"
+ },
+ {
+  "sql": "SELECT q.* FROM trip",
+  "sqlstate": "42P01"
+ },
+ {
+  "sql": "SELECT q.* FROM (SELECT) z",
+  "sqlstate": "42P01"
+ },
+ {
+  "sql": "SELECT DISTINCT * FROM (SELECT) z",
+  "sqlstate": "42601"
+ },
+ {
+  "sql": "SELECT DISTINCT * FROM (SELECT FROM trip) z",
+  "sqlstate": "42601"
+ },
+ {
+  "sql": "SELECT * FROM (SELECT) z ORDER BY 1",
+  "sqlstate": "42P10"
+ },
+ {
+  "sql": "SELECT z.* FROM ((SELECT) z JOIN trip ON true) j",
+  "sqlstate": "42P01"
+ },
+ {
+  "sql": "SELECT zero_columns.* FROM zero_columns z",
+  "sqlstate": "42P01"
+ }
+]

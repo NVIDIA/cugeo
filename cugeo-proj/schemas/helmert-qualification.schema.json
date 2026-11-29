@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cugeo-proj.invalid/schemas/helmert-qualification.v1.json",
+  "type": "object",
+  "required": ["schema_version", "case", "semantics", "implementation", "source_identity", "environment", "lane", "numerics", "outcomes", "performance", "provenance"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "case": {
+      "type": "object",
+      "required": ["id", "generator", "categories", "cases"],
+      "properties": {
+        "id": {"const": "public-helmert-frame-v1"},
+        "generator": {"const": "tools/qualify_helmert.py"},
+        "categories": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "cases": {
+          "type": "array",
+          "minItems": 14,
+          "items": {
+            "type": "object",
+            "required": ["operation_id", "profile", "variant", "direction", "implementation", "cuda_artifacts", "argument_layout_version", "rows", "rows_by_status", "result"],
+            "properties": {
+              "operation_id": {"pattern": "^(helmert|frame):"},
+              "profile": {"type": "string", "minLength": 1},
+              "variant": {"enum": ["static", "fixed", "per-row", "default"]},
+              "direction": {"enum": ["forward", "inverse"]},
+              "implementation": {"const": "native-fp64"},
+              "cuda_artifacts": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+              "argument_layout_version": {"const": 1},
+              "rows": {"type": "integer", "minimum": 1},
+              "rows_by_status": {"type": "object", "required": ["0", "1", "2", "3", "4"]},
+              "result": {"enum": ["pass", "fail"]}
+            },
+            "allOf": [
+              {"if": {"properties": {"operation_id": {"pattern": "^helmert:"}}}, "then": {"properties": {"cuda_artifacts": {"const": ["cuda-c-helmert-fp64-v1"]}}}},
+              {"if": {"properties": {"operation_id": {"pattern": "^frame:"}}}, "then": {"properties": {"cuda_artifacts": {"const": ["cuda-c-tmerc-general-fp64-v1", "cuda-c-helmert-fp64-v1", "cuda-c-poder-engsager6-v2"]}, "variant": {"const": "default"}}}}
+            ]
+          }
+        }
+      }
+    },
+    "source_identity": {
+      "type": "object",
+      "required": ["git_head", "git_status", "registry_sha256", "cuda_source_sha256", "embedded_registry_sha256", "generator_sha256", "source_bundle", "library"],
+      "properties": {
+        "git_head": {"pattern": "^[0-9a-f]{40}$"},
+        "git_status": {"const": ""},
+        "registry_sha256": {"pattern": "^[0-9a-f]{64}$"},
+        "cuda_source_sha256": {"pattern": "^[0-9a-f]{64}$"},
+        "embedded_registry_sha256": {"pattern": "^[0-9a-f]{64}$"},
+        "generator_sha256": {"pattern": "^[0-9a-f]{64}$"},
+        "source_bundle": {"type": "object", "required": ["sha256", "members"]},
+        "library": {"type": "object", "required": ["path", "sha256"], "properties": {"sha256": {"pattern": "^[0-9a-f]{64}$"}}}
+      }
+    },
+    "environment": {
+      "type": "object",
+      "required": ["cuda", "proj", "proj_database", "cugeo_proj"],
+      "properties": {
+        "cuda": {
+          "type": "object",
+          "required": ["device_ordinal", "device_uuid", "name", "compute_capability", "multiprocessors", "total_global_memory_bytes", "driver_version", "runtime_version"],
+          "properties": {
+            "device_uuid": {"type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"}
+          }
+        }
+      }
+    },
+    "lane": {
+      "type": "object",
+      "required": ["backend", "device_ordinal", "device_uuid", "compute_capability", "driver_version", "runtime_version", "library_sha256", "source_bundle_sha256"],
+      "properties": {
+        "device_uuid": {"type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"}
+      }
+    },
+    "numerics": {"type": "object", "required": ["storage", "calculation", "horizontal_tolerance_metres", "vertical_tolerance_metres", "geographic_metric", "oracle"]},
+    "outcomes": {"type": "object", "required": ["result", "rows", "rows_by_status"], "properties": {"result": {"enum": ["pass", "fail"]}}},
+    "performance": {"type": "object", "required": ["measured"]},
+    "provenance": {"type": "object", "required": ["implementation_source", "fixture_source", "references"]}
+  },
+  "additionalProperties": true
+}

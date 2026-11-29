@@ -1,0 +1,1 @@
+SELECT a.k % 3 AS m, count(*) AS c, sum(ST_Area(ST_Union(ST_GeomFromWKB(a.g), ST_GeomFromWKB(b.g)))) AS s, max(ST_NPoints(ST_SymDifference(ST_GeomFromWKB(a.g), ST_GeomFromWKB(b.g)))) AS n FROM ra a JOIN rb b ON a.k = b.k GROUP BY 1

@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+parent = "Q12"
+class = "structural"
+expect = "reference"
+why = "zones as the KNN target table"
+
+[admission]
+outcome = "admit"
+
+[compare]
+oracle = "sedonadb,duckdb"
+order = "ordered"
+ties = "final-row"
+values = "float"
+
+
+[run]
+# The forced-generic KNN_JOIN, AGGREGATE and TOP_K perform candidate work
+# without fused certificates, so the route needs the nightly allowance.
+generic_tier = "nightly"
+generic_timeout = 1800

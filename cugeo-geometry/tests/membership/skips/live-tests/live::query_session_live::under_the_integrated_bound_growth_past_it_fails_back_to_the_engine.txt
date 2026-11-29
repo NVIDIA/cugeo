@@ -1,0 +1,1 @@
+prints SKIP when the GPU has less free memory than the host reserve of its total (max(total / 8, 2 GiB)) plus 3 GiB, which the capped free reading and the query take; a query whose upstream grows past a 1 GiB integrated bound failing as a resource limit is then unchecked in the session suite (device_reserve_lending_test keeps the refusal)

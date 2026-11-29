@@ -1,0 +1,1 @@
+SELECT o_id, (1.0::double precision / (o_id::double precision - 3.0::double precision) < 0 OR 1.0::double precision / (o_id::double precision - 2.0::double precision) > 0) AS p FROM outer_rows WHERE o_id IN (2, 3) ORDER BY o_id

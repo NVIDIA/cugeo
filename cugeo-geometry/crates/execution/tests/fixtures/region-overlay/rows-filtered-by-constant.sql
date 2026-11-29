@@ -1,0 +1,1 @@
+SELECT a.id, ST_Area(ST_Intersection(ST_GeomFromWKB(a.g), ST_GeomFromText('POLYGON((1 1, 9 1, 9 2.5, 1 2.5, 1 1))'))) AS i FROM ra a WHERE ST_Intersects(ST_GeomFromWKB(a.g), ST_GeomFromText('POLYGON((1 1, 9 1, 9 2.5, 1 2.5, 1 1))'))

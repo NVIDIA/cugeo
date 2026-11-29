@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "sql": "SELECT z.key AS key, count(*) AS count FROM points p JOIN zones z ON ST_Intersects(p.geom,z.geom) GROUP BY z.key",
+  "point_xy": [
+    [1.0, 1.0],
+    [0.0, 0.0],
+    [9.0, 9.0],
+    [0.0, 0.0],
+    [0.0, 0.0],
+    [2.5, 2.5],
+    [1.0, 1.0]
+  ],
+  "zone_rings": [
+    [[0.0, 0.0], [2.0, 0.0], [2.0, 2.0], [0.0, 2.0], [0.0, 0.0]],
+    [[1.0, 1.0], [3.0, 1.0], [3.0, 3.0], [1.0, 3.0], [1.0, 1.0]]
+  ],
+  "point_state_meaning": {
+    "0": "NULL",
+    "1": "POINT EMPTY",
+    "2": "point_xy row"
+  },
+  "cases": [
+    {
+      "name": "baseline nullable-key overlap",
+      "point_states": [2, 2, 2, 0, 1, 2, 2],
+      "zone_keys": [7, null],
+      "expected": [{"key": null, "count": 3}, {"key": 7, "count": 3}]
+    },
+    {
+      "name": "one shared-boundary point and distinct extreme keys",
+      "point_states": [2, 0, 0, 0, 0, 0, 0],
+      "zone_keys": [-9223372036854775808, 9223372036854775807],
+      "expected": [
+        {"key": -9223372036854775808, "count": 1},
+        {"key": 9223372036854775807, "count": 1}
+      ]
+    },
+    {
+      "name": "duplicate keys merge spatial matches",
+      "point_states": [2, 2, 2, 0, 1, 2, 2],
+      "zone_keys": [42, 42],
+      "expected": [{"key": 42, "count": 6}]
+    },
+    {
+      "name": "two NULL keys merge spatial matches",
+      "point_states": [2, 2, 2, 0, 1, 2, 2],
+      "zone_keys": [null, null],
+      "expected": [{"key": null, "count": 6}]
+    },
+    {
+      "name": "empty match stream",
+      "point_states": [1, 1, 1, 1, 1, 1, 1],
+      "zone_keys": [7, null],
+      "expected": []
+    }
+  ]
+}

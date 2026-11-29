@@ -1,0 +1,639 @@
+{
+  "setup": [
+    "CREATE TABLE public.numbers (i4 int4, i8 int8, f8 float8, name text)",
+    "INSERT INTO public.numbers VALUES (1, 10, 1.5, 'a'), (2, 10, NULL, 'b'), (NULL, 20, -0.5, NULL), (-3, NULL, 2.25, ''), (2, 20, 0, 'b'), (NULL, NULL, NULL, NULL)",
+    "CREATE SCHEMA sql_v1",
+    "CREATE TABLE sql_v1.points(id bigint, n integer, flag boolean, label text, geom public.geometry)",
+    "CREATE TABLE sql_v1.zones(LIKE sql_v1.points)",
+    "SET search_path = pg_catalog, sql_v1, public",
+    "INSERT INTO sql_v1.points VALUES (1, 1, true, 'a', public.ST_GeomFromText('POINT(0 0)')), (1, 1, true, 'a', public.ST_GeomFromText('POINT(0 0)')), (2, NULL, false, NULL, NULL), (NULL, 0, NULL, '', public.ST_GeomFromText('POINT EMPTY')), (3, -1, true, 'b', public.ST_GeomFromText('POINT(1 1)'))",
+    "INSERT INTO sql_v1.zones VALUES (1, 1, true, 'z', public.ST_GeomFromText('POLYGON((0 0,2 0,2 2,0 2,0 0))')), (NULL, NULL, NULL, NULL, NULL)"
+  ],
+  "queries": [
+    {
+      "id": "A1",
+      "sql": "SELECT i4, max(nope) FROM numbers",
+      "values": null
+    },
+    {
+      "id": "A2",
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0 ORDER BY max(nope)",
+      "values": null
+    },
+    {
+      "id": "B1",
+      "sql": "SELECT max(nope), i4 FROM numbers",
+      "values": null
+    },
+    {
+      "id": "B2",
+      "sql": "SELECT i4, nope FROM numbers GROUP BY i8",
+      "values": null
+    },
+    {
+      "id": "B3",
+      "sql": "SELECT nope, i4 FROM numbers GROUP BY i8",
+      "values": null
+    },
+    {
+      "id": "B4",
+      "sql": "SELECT i4 + nope FROM numbers GROUP BY i8",
+      "values": null
+    },
+    {
+      "id": "B5",
+      "sql": "SELECT nope + i4 FROM numbers GROUP BY i8",
+      "values": null
+    },
+    {
+      "id": "B6",
+      "sql": "SELECT i4, count(*) FROM numbers WHERE nope > 0",
+      "values": null
+    },
+    {
+      "id": "B7",
+      "sql": "SELECT i4, count(*) FROM numbers GROUP BY nope",
+      "values": null
+    },
+    {
+      "id": "B8",
+      "sql": "SELECT i4, count(*) FROM numbers ORDER BY nope",
+      "values": null
+    },
+    {
+      "id": "B9",
+      "sql": "SELECT i4, count(*) FROM numbers GROUP BY i8 ORDER BY nope",
+      "values": null
+    },
+    {
+      "id": "B10",
+      "sql": "SELECT i4, max(x.i4) FROM numbers",
+      "values": null
+    },
+    {
+      "id": "B11",
+      "sql": "SELECT i4, max(numbers.nope) FROM numbers",
+      "values": null
+    },
+    {
+      "id": "B12",
+      "sql": "SELECT nope, max(alsonope) FROM numbers",
+      "values": null
+    },
+    {
+      "id": "B13",
+      "sql": "SELECT max(alsonope), nope FROM numbers",
+      "values": null
+    },
+    {
+      "id": "C1",
+      "sql": "SELECT i4, max(name) + 1 FROM numbers",
+      "values": null
+    },
+    {
+      "id": "C2",
+      "sql": "SELECT max(name) + 1, i4 FROM numbers",
+      "values": null
+    },
+    {
+      "id": "C3",
+      "sql": "SELECT i4, sum(name) FROM numbers",
+      "values": null
+    },
+    {
+      "id": "C4",
+      "sql": "SELECT i4 + name FROM numbers GROUP BY i8",
+      "values": null
+    },
+    {
+      "id": "C5",
+      "sql": "SELECT name + i4 FROM numbers GROUP BY i8",
+      "values": null
+    },
+    {
+      "id": "C6",
+      "sql": "SELECT i4, count(*) FROM numbers WHERE name > 0",
+      "values": null
+    },
+    {
+      "id": "C7",
+      "sql": "SELECT i4, count(*) FROM numbers WHERE i8",
+      "values": null,
+      "excluded": "WHERE Boolean coercion is outside aggregate target and HAVING analysis"
+    },
+    {
+      "id": "C8",
+      "sql": "SELECT i4, max(i4) FILTER (WHERE name) FROM numbers",
+      "values": null
+    },
+    {
+      "id": "C9",
+      "sql": "SELECT i4, max(CASE WHEN f8 > 0 THEN name ELSE i8 END) FROM numbers",
+      "values": null
+    },
+    {
+      "id": "C10",
+      "sql": "SELECT max(name) + 1, nope FROM numbers",
+      "values": null
+    },
+    {
+      "id": "C11",
+      "sql": "SELECT nope, max(name) + 1 FROM numbers",
+      "values": null
+    },
+    {
+      "id": "D1",
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0",
+      "values": null
+    },
+    {
+      "id": "D2",
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0 AND max(nope) > 0",
+      "values": null
+    },
+    {
+      "id": "D3",
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING max(nope) > 0 AND i4 > 0",
+      "values": null
+    },
+    {
+      "id": "D4",
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > nope",
+      "values": null
+    },
+    {
+      "id": "D5",
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING nope > i4",
+      "values": null
+    },
+    {
+      "id": "D6",
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0 AND max(name) + 1 > 0",
+      "values": null
+    },
+    {
+      "id": "D7",
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING max(name) + 1 > 0 AND i4 > 0",
+      "values": null
+    },
+    {
+      "id": "D8",
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4",
+      "values": null
+    },
+    {
+      "id": "D9",
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING max(i8)",
+      "values": null
+    },
+    {
+      "id": "D10",
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING max(count(*)) > 0",
+      "values": null
+    },
+    {
+      "id": "D11",
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0 AND max(count(*)) > 0",
+      "values": null
+    },
+    {
+      "id": "D12",
+      "sql": "SELECT i4, count(*) FROM numbers GROUP BY i8 HAVING max(nope) > 0",
+      "values": null
+    },
+    {
+      "id": "D13",
+      "sql": "SELECT nope, count(*) FROM numbers GROUP BY i8 HAVING max(alsonope) > 0",
+      "values": null
+    },
+    {
+      "id": "D14",
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING nope > 0 ORDER BY alsonope",
+      "values": null
+    },
+    {
+      "id": "D15",
+      "sql": "SELECT count(*) FROM numbers GROUP BY nope ORDER BY alsonope",
+      "values": null
+    },
+    {
+      "id": "D16",
+      "sql": "SELECT count(*) AS n FROM numbers WHERE nope GROUP BY i8 HAVING alsonope",
+      "values": null
+    },
+    {
+      "id": "D17",
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0 ORDER BY max(name) + 1",
+      "values": null
+    },
+    {
+      "id": "D18",
+      "sql": "SELECT i4, count(*) FROM numbers GROUP BY i8 HAVING max(name) + 1 > 0",
+      "values": null
+    },
+    {
+      "id": "D19",
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0 ORDER BY i4",
+      "values": null
+    },
+    {
+      "id": "D20",
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > 0 ORDER BY max(count(*))",
+      "values": null
+    },
+    {
+      "id": "E1",
+      "sql": "SELECT i4, max(count(*)) FROM numbers",
+      "values": null
+    },
+    {
+      "id": "E2",
+      "sql": "SELECT max(count(*)), nope FROM numbers",
+      "values": null
+    },
+    {
+      "id": "E3",
+      "sql": "SELECT nope, max(count(*)) FROM numbers",
+      "values": null
+    },
+    {
+      "id": "E4",
+      "sql": "SELECT i4, max(count(nope)) FROM numbers",
+      "values": null
+    },
+    {
+      "id": "E5",
+      "sql": "SELECT i4, count(*) FROM numbers WHERE max(i8) > 0",
+      "values": null
+    },
+    {
+      "id": "E6",
+      "sql": "SELECT i4, count(*) FROM numbers GROUP BY count(*)",
+      "values": null
+    },
+    {
+      "id": "E7",
+      "sql": "SELECT max(count(*)), max(name) + 1 FROM numbers",
+      "values": null
+    },
+    {
+      "id": "E8",
+      "sql": "SELECT max(name) + 1, max(count(*)) FROM numbers",
+      "values": null
+    },
+    {
+      "id": "F1",
+      "sql": "SELECT i4, count(*) FROM numbers",
+      "values": null
+    },
+    {
+      "id": "F2",
+      "sql": "SELECT count(*) AS n FROM numbers ORDER BY i4",
+      "values": null
+    },
+    {
+      "id": "F3",
+      "sql": "SELECT i8, count(*) AS n FROM numbers GROUP BY i8 ORDER BY i8 NULLS FIRST",
+      "values": null
+    },
+    {
+      "id": "F4",
+      "sql": "SELECT i8, count(*) AS n FROM numbers GROUP BY i8 HAVING max(i4) > 0 ORDER BY i8 NULLS FIRST",
+      "values": null
+    },
+    {
+      "id": "F5",
+      "sql": "SELECT i8 AS k, max(i4) AS m FROM numbers GROUP BY k ORDER BY k NULLS FIRST",
+      "values": null
+    },
+    {
+      "id": "F6",
+      "sql": "SELECT count(*) AS n FROM numbers ORDER BY max(i8)",
+      "values": null
+    },
+    {
+      "id": "F7",
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING count(*) > 0 ORDER BY max(i4) NULLS FIRST, n",
+      "values": null
+    },
+    {
+      "id": "F8",
+      "sql": "SELECT count(*) AS n FROM numbers ORDER BY n, 1 DESC",
+      "values": null
+    },
+    {
+      "id": "F9",
+      "sql": "SELECT i8 + 1 AS k, count(*) AS n FROM numbers GROUP BY i8 + 1 ORDER BY k NULLS FIRST",
+      "values": null
+    },
+    {
+      "id": "F10",
+      "sql": "SELECT i8, max(name) AS m FROM numbers GROUP BY i8 ORDER BY i8 NULLS FIRST",
+      "values": null
+    },
+    {
+      "id": "F11",
+      "sql": "SELECT count(*) AS n, max(i4) AS m FROM numbers",
+      "values": null
+    },
+    {
+      "id": "G1",
+      "sql": "SELECT i4, max($1) FROM numbers",
+      "values": [
+        null
+      ],
+      "excluded": "the frontend requires a declaration for this untyped parameter use"
+    },
+    {
+      "id": "G2",
+      "sql": "SELECT max($1), i4 FROM numbers",
+      "values": [
+        null
+      ],
+      "excluded": "the frontend requires a declaration for this untyped parameter use"
+    },
+    {
+      "id": "G3",
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > $1",
+      "values": [
+        null
+      ]
+    },
+    {
+      "id": "G4",
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING max($1) > 0",
+      "values": [
+        null
+      ],
+      "excluded": "the frontend requires a declaration for this untyped parameter use"
+    },
+    {
+      "id": "G5",
+      "sql": "SELECT i4, count(*) FROM numbers WHERE $1 IS NULL",
+      "values": [
+        null
+      ],
+      "excluded": "the frontend requires a declaration for this untyped parameter use"
+    },
+    {
+      "id": "G6",
+      "sql": "SELECT i8, count(*) FROM numbers WHERE $1 IS NULL GROUP BY i8",
+      "values": [
+        null
+      ],
+      "excluded": "the frontend requires a declaration for this untyped parameter use"
+    },
+    {
+      "id": "G7",
+      "sql": "SELECT i8, max(i4) + $1 AS m FROM numbers GROUP BY i8 ORDER BY i8 NULLS FIRST",
+      "values": [
+        "1"
+      ]
+    },
+    {
+      "id": "G8",
+      "sql": "SELECT i8, count(*) AS n FROM numbers GROUP BY i8 HAVING max(i4) > $1 ORDER BY i8 NULLS FIRST",
+      "values": [
+        "0"
+      ]
+    },
+    {
+      "id": "G9",
+      "sql": "SELECT i4, max(nope) + $1 FROM numbers",
+      "values": [
+        null
+      ],
+      "excluded": "the frontend requires a declaration for this untyped parameter use"
+    },
+    {
+      "id": "G10",
+      "sql": "SELECT count(*) AS n FROM numbers ORDER BY max($1)",
+      "values": [
+        null
+      ],
+      "excluded": "the frontend requires a declaration for this untyped parameter use"
+    },
+    {
+      "id": "G11",
+      "sql": "SELECT count(*) AS n FROM numbers ORDER BY i4, max($1::int8)",
+      "values": [
+        null
+      ]
+    },
+    {
+      "id": "G12",
+      "sql": "SELECT count(*) AS n FROM numbers ORDER BY max($1::int8)",
+      "values": [
+        null
+      ]
+    },
+    {
+      "id": "G13",
+      "sql": "SELECT $1, i4, max(nope) FROM numbers",
+      "values": [
+        null
+      ],
+      "excluded": "the frontend requires a declaration for this untyped parameter use"
+    },
+    {
+      "id": "G14",
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 HAVING i4 > $1 AND max(nope) > 0",
+      "values": [
+        null
+      ]
+    },
+    {
+      "id": "G15",
+      "sql": "SELECT i4, max($1) + 1 FROM numbers",
+      "values": [
+        null
+      ],
+      "excluded": "the frontend requires a declaration for this untyped parameter use"
+    },
+    {
+      "id": "H1",
+      "sql": "SELECT numbers.*, max(nope) FROM numbers",
+      "values": null
+    },
+    {
+      "id": "H2",
+      "sql": "SELECT numbers.*, count(*) FROM numbers",
+      "values": null
+    },
+    {
+      "id": "H3",
+      "sql": "SELECT numbers.* FROM numbers",
+      "values": null
+    },
+    {
+      "id": "H4",
+      "sql": "SELECT *, max(nope) FROM numbers",
+      "values": null
+    },
+    {
+      "id": "H5",
+      "sql": "SELECT *, count(*) FROM numbers",
+      "values": null
+    },
+    {
+      "id": "H6",
+      "sql": "SELECT numbers.*, max(nope) FROM numbers HAVING count(*) > 0",
+      "values": null
+    },
+    {
+      "id": "I1",
+      "sql": "SELECT bool_and(bool_or(nope)) FROM numbers",
+      "values": null
+    },
+    {
+      "id": "I2",
+      "sql": "SELECT bool_or(bool_and(nope)) FROM numbers",
+      "values": null
+    },
+    {
+      "id": "I3",
+      "sql": "SELECT bool_and(bool_or(i4 > 0)) FROM numbers",
+      "values": null
+    },
+    {
+      "id": "I4",
+      "sql": "SELECT bool_or(bool_and(i4 > 0)) FROM numbers",
+      "values": null
+    },
+    {
+      "id": "I5",
+      "sql": "SELECT count(*) AS n FROM numbers ORDER BY row_number() OVER ()",
+      "values": null
+    },
+    {
+      "id": "I6",
+      "sql": "SELECT count(*) AS n FROM numbers GROUP BY i8 ORDER BY sum(count(*)) OVER ()",
+      "values": null
+    },
+    {
+      "id": "I7",
+      "sql": "SELECT i4, count(*) FROM numbers ORDER BY row_number() OVER ()",
+      "values": null
+    },
+    {
+      "id": "I8",
+      "sql": "SELECT i4, count(*) FROM numbers GROUP BY i8 ORDER BY sum(count(*)) OVER ()",
+      "values": null
+    },
+    {
+      "id": "I9",
+      "sql": "SELECT max(name) + 1 FROM numbers GROUP BY i8 HAVING nope > 0",
+      "values": null
+    },
+    {
+      "id": "I10",
+      "sql": "SELECT i4 + name, count(*) FROM numbers GROUP BY i8 HAVING max(alsonope) > 0",
+      "values": null
+    },
+    {
+      "id": "I11",
+      "sql": "SELECT i4 + name, count(*) FROM numbers GROUP BY i8 HAVING i4 > nope",
+      "values": null
+    },
+    {
+      "id": "J1",
+      "sql": "SELECT count(*) FROM numbers ORDER BY max(count(*)), nope",
+      "values": null
+    },
+    {
+      "id": "J2",
+      "sql": "SELECT count(*) FROM numbers ORDER BY nope, max(count(*))",
+      "values": null
+    },
+    {
+      "id": "J3",
+      "sql": "SELECT count(*) FROM numbers ORDER BY max(name) + 1, nope",
+      "values": null
+    },
+    {
+      "id": "J4",
+      "sql": "SELECT count(*) FROM numbers ORDER BY nope, max(name) + 1",
+      "values": null
+    },
+    {
+      "id": "J5",
+      "sql": "SELECT count(*) FROM numbers GROUP BY nope ORDER BY max(count(*)), alsnope",
+      "values": null
+    },
+    {
+      "id": "J6",
+      "sql": "SELECT count(*) FROM numbers GROUP BY nope ORDER BY max(name) + 1, alsnope",
+      "values": null
+    },
+    {
+      "id": "K1",
+      "sql": "SELECT count(*) FROM points ORDER BY max(nope) OVER ()",
+      "values": null
+    },
+    {
+      "id": "K2",
+      "sql": "SELECT count(*) FROM points ORDER BY max(id) OVER ()",
+      "values": null
+    },
+    {
+      "id": "K3",
+      "sql": "SELECT count(*) FROM points p ORDER BY max(p.nope) OVER ()",
+      "values": null
+    },
+    {
+      "id": "K4",
+      "sql": "SELECT DISTINCT count(*) FROM points p, points q ORDER BY max(id)",
+      "values": null
+    },
+    {
+      "id": "K5",
+      "sql": "SELECT DISTINCT count(*) FROM points p, points q ORDER BY max(p.id)",
+      "values": null
+    },
+    {
+      "id": "K6",
+      "sql": "SELECT DISTINCT count(*) AS c FROM points p, points q ORDER BY c",
+      "values": null
+    },
+    {
+      "id": "K7",
+      "sql": "SELECT count(*) FROM points p, points q ORDER BY max(id)",
+      "values": null
+    },
+    {
+      "id": "K8",
+      "sql": "SELECT DISTINCT count(*) FROM points ORDER BY nope",
+      "values": null
+    },
+    {
+      "id": "L1",
+      "sql": "SELECT count(*) FROM points ORDER BY row_number() OVER (ORDER BY nope), max(label) + 1",
+      "values": null
+    },
+    {
+      "id": "L2",
+      "sql": "SELECT count(*) FROM points ORDER BY max(label) + 1, row_number() OVER (ORDER BY nope)",
+      "values": null
+    },
+    {
+      "id": "L3",
+      "sql": "SELECT count(*) FROM points ORDER BY row_number() OVER (ORDER BY nope), max(id) + 1",
+      "values": null
+    },
+    {
+      "id": "L4",
+      "sql": "SELECT DISTINCT count(*) FROM points ORDER BY id",
+      "values": null
+    },
+    {
+      "id": "L5",
+      "sql": "SELECT count(*) FROM points ORDER BY id",
+      "values": null
+    },
+    {
+      "id": "L7",
+      "sql": "SELECT DISTINCT count(*) FROM points ORDER BY max(id)",
+      "values": null
+    }
+  ]
+}

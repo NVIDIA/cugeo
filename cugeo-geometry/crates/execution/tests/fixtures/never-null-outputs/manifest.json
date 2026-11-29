@@ -1,0 +1,135 @@
+{
+ "capture_sha256": "a7b82a34ab937a4747045d90a3e453a7720fd8f08212ebb212f29cde9e1c3153",
+ "cases": [
+  {
+   "name": "isnull-key",
+   "streams": true
+  },
+  {
+   "name": "isnull-only",
+   "streams": true
+  },
+  {
+   "name": "isnotnull-columns",
+   "streams": true
+  },
+  {
+   "name": "comparisons",
+   "streams": true
+  },
+  {
+   "name": "logic",
+   "streams": true
+  },
+  {
+   "name": "constants",
+   "streams": true
+  },
+  {
+   "name": "spatial-predicate",
+   "streams": true
+  },
+  {
+   "name": "filtered-top",
+   "streams": true
+  },
+  {
+   "name": "counts",
+   "streams": true
+  },
+  {
+   "name": "grouped-counts",
+   "streams": true
+  },
+  {
+   "name": "filtered-count-text",
+   "streams": true
+  },
+  {
+   "name": "filtered-count-geometry",
+   "streams": true
+  },
+  {
+   "name": "filtered-count-binary",
+   "streams": true
+  },
+  {
+   "name": "join-projection",
+   "streams": false
+  },
+  {
+   "name": "left-join-projection",
+   "streams": false
+  },
+  {
+   "name": "left-join-counts",
+   "streams": false
+  },
+  {
+   "name": "join-counts-per-point",
+   "streams": false
+  },
+  {
+   "name": "join-scalar-count",
+   "streams": false
+  },
+  {
+   "name": "zone-counts",
+   "streams": false
+  }
+ ],
+ "generator": "not in the repository: tools/never_null_outputs_file_fixture.py; removed with the live PostGIS reference",
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\"",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "comparisons.sql": "d6dcab4b3c868cfd1937bc949ebd8b75dbc300f3c1f3ed95e4b5234998e7e4cf",
+  "comparisons.tsv": "1dfe2d43ad17e4c214e0db7687c48501326cec6cab77fd8aa9caed04a2c023d0",
+  "constants.sql": "76305cb9a6c7e7cb507df623ae119c14e4b010b31d6eb2c308aeb23eed463382",
+  "constants.tsv": "3c9a5bf08fd72bf46c9c1f50f01a085fa17d716675d1971bdbeb2f23f23cfd1e",
+  "counts.sql": "8df2c0f0428f60c6d86488984c06cbaa74248b07d47c292408b2344a5c9ab77f",
+  "counts.tsv": "6e3c0a7f471d6eaf410183c5dd312eaba24b5909f7de541c0ce5379cf402cc69",
+  "filtered-count-binary.sql": "ed0a9fd592340573d67d04ae9f97581b418b494dcdf5195fa2d09aca41db91e2",
+  "filtered-count-binary.tsv": "b152af58bb1615760698d27420fe830d6cc88ea9bffe38923c2224a124c5ede4",
+  "filtered-count-geometry.sql": "b3d74d2eeb0ffe9df9236b05959c2c6da0f493f3c7501915b1e46e80711a7de7",
+  "filtered-count-geometry.tsv": "25d4f2a86deb5e2574bb3210b67bb24fcc4afb19f93a7b65a057daa874a9d18e",
+  "filtered-count-text.sql": "79d5feada0383776441d151c30b290bba713cfa5c0eea12b14c9894f1340e545",
+  "filtered-count-text.tsv": "aa67a169b0bba217aa0aa88a65346920c84c42447c36ba5f7ea65f422c1fe5d8",
+  "filtered-top.sql": "08cb4fa9ca79f2332254cf2f92aa63d19511375701f37bead2d1ad798f78adec",
+  "filtered-top.tsv": "6422fd981bdf496da3d3602238f673babf85fbec1bd1dff0cedd81561c0f15cf",
+  "grouped-counts.sql": "fff359fedacb4f26da9faf01f236c6272930f01ce09c364aa20bcce40dea46b7",
+  "grouped-counts.tsv": "11320c9c3057befcd33ab0b4f7fa020749bf7de05a4e13f72a0d122f6f56d6da",
+  "isnotnull-columns.sql": "b8593fdb650efa19b734a07b9f6b23a761c0319a842b31e804453d9fe3938069",
+  "isnotnull-columns.tsv": "a4f83679e139bf9a825393c8d400603820dfcc858d23ef324040232de65b7711",
+  "isnull-key.sql": "0fc8692a86173488df48448a0e1f9832cc5d3169cc6ebc1d0def20eff96395de",
+  "isnull-key.tsv": "b5265194f9848acf0110db11bcd5b63557d91b3f87fada1cfe45bdd23cd3af91",
+  "isnull-only.sql": "c434e098f583aee4c5735c9b7d0e04b0aaa6071a1e5fa2112dbab88f61b1b4c8",
+  "isnull-only.tsv": "bbc1aa3c7192714e6a77333a34418ed1fbcd49e3d281eb73d9078947b9015b56",
+  "join-counts-per-point.sql": "dfdd34db4afcf42adf62dbbfe46b5619869d029bdbe96350a3d59a917951725c",
+  "join-counts-per-point.tsv": "eb9285c3f77662ed31144c33c2814c4724c37f9ed2861a060ef291960d19bb65",
+  "join-projection.sql": "959a62b84acf3fcc3a5c92580b221d1f90737574202f29f5d02390a5c3f18101",
+  "join-projection.tsv": "7f1d45a92530a67a490e475ed25f8334125911fd48b007da07510b15440ee422",
+  "join-scalar-count.sql": "f8cdf1e7ba8e230293f4f5edaa6094fca7e993715e4e65ba4c91e287f7996a4e",
+  "join-scalar-count.tsv": "81feda53b8c4f1d7fc9ba84e4f01b493b3e6729cc77585cbf49b63b059983355",
+  "left-join-counts.sql": "fd76b7c88d19e641e61dcf19ceebbed12967658791f5e4b4ca37abb4c1f1ab2e",
+  "left-join-counts.tsv": "4624b78ab9ffc0fdcec9a7c197b54f6502a01671aba464a6d680496b8ba72cbb",
+  "left-join-projection.sql": "edc629aad9c333be5bcd4eb7e26434c85df84486bc8c6d1863e0cffa42ffdfc5",
+  "left-join-projection.tsv": "4e271bedf71b269cd6474b7b5d256be5a4488f65a0443a4b59cb92d5f0fe9008",
+  "logic.sql": "7f5dde69a1b0159b8b10ee36e61984744add101cd4266d71088c57e351b80e3b",
+  "logic.tsv": "ce7132985495dc101cc88f42ff75d4519f875f9401b5801923dffa030651e9c4",
+  "pts.parquet": "01a3942847791fd9d161edfa828f3d4d9cefaf48099d020f88441698e46aafef",
+  "spatial-predicate.sql": "d279bc445016e513f56ad277d19bd191310b26c6f922af57b0d5f2587dfd53c7",
+  "spatial-predicate.tsv": "8fa969733a3ffd29240eeab7b81eb7fdf7fa7c81b1c19dfb02b431ad11c5815e",
+  "zns.parquet": "11bf438ee8a63499852064ca1754a7509c43ed3dab1c037d1053353073095621",
+  "zone-counts.sql": "ca3a0bf928f69280b48a16608e81b3c9a9101a424398fed95fe7e81181b8e898",
+  "zone-counts.tsv": "3bfa579fb2bbe5a1205d17124371ced649f30fed6b911c63dc73b2f158c32408"
+ }
+}

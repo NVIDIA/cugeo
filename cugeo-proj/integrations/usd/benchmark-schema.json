@@ -1,0 +1,402 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cugeo-proj.invalid/schemas/usd-point-pipeline-benchmark-v1.schema.json",
+  "title": "cugeo.proj.usd.point-pipeline-benchmark.v1",
+  "oneOf": [
+    { "$ref": "#/$defs/identity" },
+    { "$ref": "#/$defs/pairedSample" },
+    { "$ref": "#/$defs/summary" },
+    { "$ref": "#/$defs/unavailable" }
+  ],
+  "$defs": {
+    "nonNegativeNumber": {
+      "type": "number",
+      "minimum": 0
+    },
+    "positiveNumber": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "measurement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "wall_ms",
+        "first_submitted_tile_ms",
+        "device_setup_ms_sum",
+        "projection_ms_sum",
+        "representation_ms_sum",
+        "device_to_host_ms_sum",
+        "authoring_queue_wait_ms_sum",
+        "usd_authoring_ms_sum",
+        "usdc_save_ms_sum",
+        "publication_ms_sum",
+        "durability_ms_sum",
+        "validation_ms_sum",
+        "output_bytes"
+      ],
+      "properties": {
+        "wall_ms": { "$ref": "#/$defs/positiveNumber" },
+        "first_submitted_tile_ms": { "$ref": "#/$defs/positiveNumber" },
+        "device_setup_ms_sum": { "$ref": "#/$defs/nonNegativeNumber" },
+        "projection_ms_sum": { "$ref": "#/$defs/nonNegativeNumber" },
+        "representation_ms_sum": { "$ref": "#/$defs/nonNegativeNumber" },
+        "device_to_host_ms_sum": { "$ref": "#/$defs/nonNegativeNumber" },
+        "authoring_queue_wait_ms_sum": { "$ref": "#/$defs/nonNegativeNumber" },
+        "usd_authoring_ms_sum": { "$ref": "#/$defs/nonNegativeNumber" },
+        "usdc_save_ms_sum": { "$ref": "#/$defs/nonNegativeNumber" },
+        "publication_ms_sum": { "$ref": "#/$defs/nonNegativeNumber" },
+        "durability_ms_sum": { "$ref": "#/$defs/nonNegativeNumber" },
+        "validation_ms_sum": { "$ref": "#/$defs/nonNegativeNumber" },
+        "output_bytes": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "kind",
+        "release_sampling_floor_met",
+        "cugeo_proj_version",
+        "adapter_version",
+        "adapter_cuda_artifact_id",
+        "adapter_cuda_architectures",
+        "adapter_cuda_source_sha256",
+        "adapter_cuda_header_sha256",
+        "adapter_cuda_manifest_sha256",
+        "benchmark_source_sha256",
+        "adapter_manifest_matches_architectures",
+        "usd_exchange_version",
+        "openusd_pxr_version",
+        "plan_explain",
+        "prepared_explain",
+        "gpu",
+        "compute_capability",
+        "driver_version",
+        "runtime_version",
+        "cuda_toolkit_macro",
+        "host_compiler",
+        "host",
+        "power_clock_controls",
+        "rows_per_tile",
+        "tiles_per_batch",
+        "warmups",
+        "paired_samples",
+        "dtype",
+        "validity",
+        "corpus",
+        "corpus_digest_algorithm",
+        "corpus_fnv1a64",
+        "timed_boundary",
+        "first_submitted_tile_boundary",
+        "planning_allocation_input_transfer_included",
+        "output_materialization_included",
+        "validation_enabled",
+        "validation_policy",
+        "validation_rule_count",
+        "validation_rules_digest_algorithm",
+        "validation_rules_fnv1a64",
+        "validation_timing_included",
+        "stream_count",
+        "output_encoding",
+        "storage_sync_policy",
+        "durability_timing_included",
+        "pinned_allocation_policy",
+        "writer_concurrency",
+        "host_peak_memory_measured",
+        "device_process_peak_memory_measured",
+        "device_process_peak_memory_method",
+        "device_memory_observation_scope",
+        "memory_measurement_method",
+        "host_peak_rss_baseline_bytes",
+        "device_free_baseline_bytes",
+        "device_total_memory_bytes",
+        "serial_strategy",
+        "pipeline_strategy",
+        "output_root",
+        "output_filesystem_type",
+        "output_device",
+        "preparation_ms"
+      ],
+      "properties": {
+        "schema": { "const": "cugeo.proj.usd.point-pipeline-benchmark.v1" },
+        "kind": { "const": "identity" },
+        "release_sampling_floor_met": { "type": "boolean" },
+        "cugeo_proj_version": { "type": "string", "minLength": 1 },
+        "adapter_version": { "type": "string", "minLength": 1 },
+        "adapter_cuda_artifact_id": {
+          "const": "cugeo-proj-usd-pack-kernels-source-v2"
+        },
+        "adapter_cuda_architectures": { "type": "string", "minLength": 1 },
+        "adapter_cuda_source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "adapter_cuda_header_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "adapter_cuda_manifest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "benchmark_source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "adapter_manifest_matches_architectures": { "type": "boolean" },
+        "usd_exchange_version": { "type": "string", "minLength": 1 },
+        "openusd_pxr_version": { "type": "integer", "minimum": 1 },
+        "plan_explain": { "type": "string", "minLength": 1 },
+        "prepared_explain": { "type": "string", "minLength": 1 },
+        "gpu": { "type": "string", "minLength": 1 },
+        "compute_capability": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+$" },
+        "driver_version": { "type": "integer", "minimum": 1 },
+        "runtime_version": { "type": "integer", "minimum": 1 },
+        "cuda_toolkit_macro": { "type": "integer", "minimum": 1 },
+        "host_compiler": { "type": "string", "minLength": 1 },
+        "host": { "type": "string", "minLength": 1 },
+        "power_clock_controls": { "type": "string", "minLength": 1 },
+        "rows_per_tile": { "type": "integer", "minimum": 1 },
+        "tiles_per_batch": { "type": "integer", "minimum": 1 },
+        "warmups": { "type": "integer", "minimum": 1 },
+        "paired_samples": { "type": "integer", "minimum": 2, "multipleOf": 2 },
+        "dtype": { "const": "float64-soa" },
+        "validity": { "const": "all-valid" },
+        "corpus": { "const": "deterministic-zone31-grid-v1" },
+        "corpus_digest_algorithm": { "const": "fnv1a64" },
+        "corpus_fnv1a64": { "type": "string", "pattern": "^[0-9a-f]{16}$" },
+        "timed_boundary": {
+          "enum": [
+            "device-resident-export-through-reopen",
+            "device-resident-export-through-strict-validation"
+          ]
+        },
+        "first_submitted_tile_boundary": {
+          "const": "device-resident-export-through-reopen"
+        },
+        "planning_allocation_input_transfer_included": { "const": false },
+        "output_materialization_included": { "const": true },
+        "validation_enabled": { "type": "boolean" },
+        "validation_policy": {
+          "enum": ["disabled", "all-openusd-validators-strict"]
+        },
+        "validation_rule_count": { "type": "integer", "minimum": 0 },
+        "validation_rules_digest_algorithm": { "enum": ["none", "fnv1a64"] },
+        "validation_rules_fnv1a64": {
+          "anyOf": [
+            { "const": "none" },
+            { "type": "string", "pattern": "^[0-9a-f]{16}$" }
+          ]
+        },
+        "validation_timing_included": { "type": "boolean" },
+        "stream_count": { "const": 2 },
+        "output_encoding": { "const": "usdc" },
+        "storage_sync_policy": {
+          "enum": ["save-and-reopen-no-fsync", "fsync-data-and-directory"]
+        },
+        "durability_timing_included": { "type": "boolean" },
+        "pinned_allocation_policy": {
+          "const": "cudaHostAllocPortable-foreign-vtarray"
+        },
+        "writer_concurrency": { "const": 1 },
+        "host_peak_memory_measured": { "const": true },
+        "device_process_peak_memory_measured": { "type": "boolean" },
+        "device_process_peak_memory_method": { "type": "string", "minLength": 1 },
+        "device_memory_observation_scope": { "const": "lane-global-free-memory" },
+        "memory_measurement_method": {
+          "const": "linux-getrusage-maxrss-and-cuda-meminfo-boundary-minimum"
+        },
+        "host_peak_rss_baseline_bytes": { "type": "integer", "minimum": 0 },
+        "device_free_baseline_bytes": { "type": "integer", "minimum": 1 },
+        "device_total_memory_bytes": { "type": "integer", "minimum": 1 },
+        "serial_strategy": { "const": "single-pinned-foreign-vtarray-slot" },
+        "pipeline_strategy": { "const": "two-pinned-foreign-vtarray-slots-serialized-writer" },
+        "output_root": { "type": "string", "minLength": 1 },
+        "output_filesystem_type": { "type": "string", "minLength": 1 },
+        "output_device": { "type": "string", "minLength": 1 },
+        "preparation_ms": { "$ref": "#/$defs/nonNegativeNumber" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "validation_enabled": { "const": true } },
+            "required": ["validation_enabled"]
+          },
+          "then": {
+            "properties": {
+              "timed_boundary": {
+                "const": "device-resident-export-through-strict-validation"
+              },
+              "validation_policy": { "const": "all-openusd-validators-strict" },
+              "validation_rule_count": { "minimum": 1 },
+              "validation_rules_digest_algorithm": { "const": "fnv1a64" },
+              "validation_rules_fnv1a64": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{16}$"
+              },
+              "validation_timing_included": { "const": true }
+            }
+          },
+          "else": {
+            "properties": {
+              "timed_boundary": { "const": "device-resident-export-through-reopen" },
+              "validation_policy": { "const": "disabled" },
+              "validation_rule_count": { "const": 0 },
+              "validation_rules_digest_algorithm": { "const": "none" },
+              "validation_rules_fnv1a64": { "const": "none" },
+              "validation_timing_included": { "const": false }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "storage_sync_policy": { "const": "fsync-data-and-directory" }
+            },
+            "required": ["storage_sync_policy"]
+          },
+          "then": {
+            "properties": { "durability_timing_included": { "const": true } }
+          },
+          "else": {
+            "properties": { "durability_timing_included": { "const": false } }
+          }
+        },
+        {
+          "if": {
+            "properties": { "release_sampling_floor_met": { "const": true } },
+            "required": ["release_sampling_floor_met"]
+          },
+          "then": {
+            "properties": {
+              "warmups": { "minimum": 20 },
+              "paired_samples": { "minimum": 102 },
+              "adapter_manifest_matches_architectures": { "const": true }
+            }
+          },
+          "else": {
+            "anyOf": [
+              { "properties": { "warmups": { "maximum": 19 } } },
+              { "properties": { "paired_samples": { "maximum": 100 } } }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "device_process_peak_memory_measured": { "const": true }
+            },
+            "required": ["device_process_peak_memory_measured"]
+          },
+          "then": {
+            "properties": {
+              "device_process_peak_memory_method": { "not": { "const": "unavailable" } }
+            }
+          },
+          "else": {
+            "properties": {
+              "device_process_peak_memory_method": { "const": "unavailable" }
+            }
+          }
+        }
+      ]
+    },
+    "pairedSample": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "kind",
+        "index",
+        "first",
+        "serial",
+        "pipeline",
+        "ratio_pipeline_over_serial",
+        "outputs_byte_identical"
+      ],
+      "properties": {
+        "schema": { "const": "cugeo.proj.usd.point-pipeline-benchmark.v1" },
+        "kind": { "const": "paired-sample" },
+        "index": { "type": "integer", "minimum": 0 },
+        "first": { "enum": ["serial", "pipeline"] },
+        "serial": { "$ref": "#/$defs/measurement" },
+        "pipeline": { "$ref": "#/$defs/measurement" },
+        "ratio_pipeline_over_serial": { "$ref": "#/$defs/positiveNumber" },
+        "outputs_byte_identical": { "const": true }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "kind",
+        "serial_median_ms",
+        "pipeline_median_ms",
+        "median_ratio_pipeline_over_serial",
+        "serial_p97_5_ms",
+        "pipeline_p97_5_ms",
+        "marginal_p97_5_ratio_pipeline_over_serial",
+        "serial_median_points_per_second",
+        "pipeline_median_points_per_second",
+        "serial_median_output_bytes_per_second",
+        "pipeline_median_output_bytes_per_second",
+        "serial_median_first_submitted_tile_ms",
+        "pipeline_median_first_submitted_tile_ms",
+        "output_bytes_per_batch",
+        "output_bytes_per_point",
+        "host_peak_rss_bytes",
+        "host_peak_rss_delta_bytes",
+        "device_lane_min_free_bytes",
+        "device_lane_free_delta_bytes"
+      ],
+      "properties": {
+        "schema": { "const": "cugeo.proj.usd.point-pipeline-benchmark.v1" },
+        "kind": { "const": "summary" },
+        "serial_median_ms": { "$ref": "#/$defs/positiveNumber" },
+        "pipeline_median_ms": { "$ref": "#/$defs/positiveNumber" },
+        "median_ratio_pipeline_over_serial": { "$ref": "#/$defs/positiveNumber" },
+        "serial_p97_5_ms": { "$ref": "#/$defs/positiveNumber" },
+        "pipeline_p97_5_ms": { "$ref": "#/$defs/positiveNumber" },
+        "marginal_p97_5_ratio_pipeline_over_serial": { "$ref": "#/$defs/positiveNumber" },
+        "serial_median_points_per_second": { "$ref": "#/$defs/positiveNumber" },
+        "pipeline_median_points_per_second": { "$ref": "#/$defs/positiveNumber" },
+        "serial_median_output_bytes_per_second": { "$ref": "#/$defs/positiveNumber" },
+        "pipeline_median_output_bytes_per_second": { "$ref": "#/$defs/positiveNumber" },
+        "serial_median_first_submitted_tile_ms": { "$ref": "#/$defs/positiveNumber" },
+        "pipeline_median_first_submitted_tile_ms": { "$ref": "#/$defs/positiveNumber" },
+        "output_bytes_per_batch": { "type": "integer", "minimum": 1 },
+        "output_bytes_per_point": { "$ref": "#/$defs/positiveNumber" },
+        "host_peak_rss_bytes": { "type": "integer", "minimum": 0 },
+        "host_peak_rss_delta_bytes": { "type": "integer", "minimum": 0 },
+        "device_lane_min_free_bytes": { "type": "integer", "minimum": 1 },
+        "device_lane_free_delta_bytes": { "type": "integer", "minimum": 0 },
+        "device_process_peak_bytes": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "unavailable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "kind",
+        "reason",
+        "storage_sync_policy",
+        "validation_policy"
+      ],
+      "properties": {
+        "schema": { "const": "cugeo.proj.usd.point-pipeline-benchmark.v1" },
+        "kind": { "const": "unavailable" },
+        "reason": { "type": "string", "minLength": 1 },
+        "storage_sync_policy": {
+          "enum": ["save-and-reopen-no-fsync", "fsync-data-and-directory"]
+        },
+        "validation_policy": {
+          "enum": ["disabled", "all-openusd-validators-strict"]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+SELECT id, GREATEST(f, 1.0) AS a, LEAST(f, 1.0) AS b, GREATEST(f, 'NaN'::float8) AS c, LEAST(f, 'NaN'::float8) AS d, GREATEST(f, 0.0) AS e, GREATEST(0.0, f) AS g, LEAST(f, 0.0, f) AS h, LEAST(0.0, f) AS j, GREATEST(i8, 9007199254740993) AS k, LEAST(i8, -1, 1) AS l, GREATEST(i8, f) AS m, LEAST(f, i8) AS n, GREATEST(i8, NULL, f) AS o FROM edge

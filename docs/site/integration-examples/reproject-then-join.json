@@ -1,0 +1,85 @@
+{
+  "input_sha256": "7878fc4bbfbda45d958f2170543ca5de1923449cb0bdb7d513eacd298ecf11e7",
+  "pyproj_version": "3.8.0",
+  "proj_version": "9.8.1",
+  "pipeline": "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad step proj=utm zone=31 ellps=WGS84",
+  "postgis_environment": {
+    "server_version": "18.6 (Debian 18.6-1.pgdg13+2)",
+    "data_directory": "/var/lib/postgresql/18/docker",
+    "postgis": "3.6.4 94d984b",
+    "geos": "3.14.1-CAPI-1.20.5",
+    "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+    "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\" TOPOLOGY",
+    "image": "sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+    "pinned_image": "sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677"
+  },
+  "reference_sql": "\nCREATE TEMP TABLE points AS\nSELECT id::bigint, label::text,\n       ST_AsBinary(ST_Transform(ST_SetSRID(ST_MakePoint(lon, lat),4326),32631)) AS geom\nFROM (VALUES (1,'Library',3.0,45.0),(2,'Station',3.001,45.0),(3,NULL,3.0,45.0),(4,'Outside',3.01,45.0)) AS v(id,label,lon,lat);\nCREATE TEMP TABLE regions AS\nSELECT region_id::bigint, region_name::text,\n       ST_AsBinary(ST_MakeEnvelope(west,south,east,north,32631)) AS geom\nFROM (VALUES (10,'Depot',499950.0,4982900.0,500050.0,4983000.0),(20,'Corridor',499990.0,4982900.0,500150.0,4983000.0))\n     AS v(region_id,region_name,west,south,east,north);\nSELECT json_build_object(\n  'rows', (SELECT json_agg(row_to_json(j)) FROM (\nSELECT p.id, p.label, r.region_id, r.region_name\nFROM points p JOIN regions r\n  ON ST_Intersects(ST_GeomFromWKB(p.geom), ST_GeomFromWKB(r.geom))\nORDER BY p.id, r.region_id\n) j),\n  'xy', (SELECT json_agg(ARRAY[ST_X(ST_GeomFromWKB(geom)),ST_Y(ST_GeomFromWKB(geom))]\n                       ORDER BY id) FROM points));\n",
+  "pyproj_xy": [
+    [
+      500000.0000000007,
+      4982950.400226552
+    ],
+    [
+      500078.81529636064,
+      4982950.400712895
+    ],
+    [
+      500000.0000000007,
+      4982950.400226552
+    ],
+    [
+      500788.1529636068,
+      4982950.448860876
+    ]
+  ],
+  "postgis_xy": [
+    [
+      500000.0000000007,
+      4982950.400226552
+    ],
+    [
+      500078.81529636064,
+      4982950.400712895
+    ],
+    [
+      500000.0000000007,
+      4982950.400226552
+    ],
+    [
+      500788.1529636068,
+      4982950.448860876
+    ]
+  ],
+  "rows": [
+    [
+      1,
+      "Library",
+      10,
+      "Depot"
+    ],
+    [
+      1,
+      "Library",
+      20,
+      "Corridor"
+    ],
+    [
+      2,
+      "Station",
+      20,
+      "Corridor"
+    ],
+    [
+      3,
+      null,
+      10,
+      "Depot"
+    ],
+    [
+      3,
+      null,
+      20,
+      "Corridor"
+    ]
+  ]
+}

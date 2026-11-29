@@ -1,0 +1,396 @@
+{
+ "capture_sha256": "aad9fb333dca4e99a9d07940cbfe7cdc8adebe9163aff8a32427dc4d1cb17d7c",
+ "cases": [
+  "projection-duplicates",
+  "projection-payload",
+  "projection-empty",
+  "projection-asymmetric",
+  "count-size",
+  "count-valid",
+  "count-duplicate-keys",
+  "count-composite",
+  "count-empty",
+  "size-empty",
+  "project",
+  "df-precision18",
+  "df-int8-decimal",
+  "df-int8-decimal-reverse",
+  "filter-literal",
+  "filter-negative",
+  "filter-integer-literal",
+  "filter-scales",
+  "filter-past-38-digits",
+  "filter-narrow-wide",
+  "filter-in",
+  "filter-null",
+  "filter-not-null",
+  "filter-not-distinct",
+  "arithmetic-past-38-digits",
+  "sum-past-38-digits",
+  "order-limit",
+  "group",
+  "join",
+  "integer-project",
+  "integer-filter",
+  "bytes-project",
+  "bytes-filter",
+  "bytes-empty",
+  "range-project"
+ ],
+ "errors": [
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_NUMERIC_VALUE_OUT_OF_RANGE",
+   "divergence": null,
+   "name": "i9_2-10p",
+   "postgresql": {
+    "message": "numeric field overflow",
+    "sqlstate": "22003"
+   },
+   "sqlstate": "22003"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_NUMERIC_VALUE_OUT_OF_RANGE",
+   "divergence": null,
+   "name": "l9_2-10p",
+   "postgresql": {
+    "message": "numeric field overflow",
+    "sqlstate": "22003"
+   },
+   "sqlstate": "22003"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_NUMERIC_VALUE_OUT_OF_RANGE",
+   "divergence": null,
+   "name": "f9_2-10p",
+   "postgresql": {
+    "message": "numeric field overflow",
+    "sqlstate": "22003"
+   },
+   "sqlstate": "22003"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_NUMERIC_VALUE_OUT_OF_RANGE",
+   "divergence": null,
+   "name": "g9_2-10p",
+   "postgresql": {
+    "message": "numeric field overflow",
+    "sqlstate": "22003"
+   },
+   "sqlstate": "22003"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_NUMERIC_VALUE_OUT_OF_RANGE",
+   "divergence": null,
+   "name": "l18_0-10p",
+   "postgresql": {
+    "message": "numeric field overflow",
+    "sqlstate": "22003"
+   },
+   "sqlstate": "22003"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_NUMERIC_VALUE_OUT_OF_RANGE",
+   "divergence": null,
+   "name": "f18_0-10p",
+   "postgresql": {
+    "message": "numeric field overflow",
+    "sqlstate": "22003"
+   },
+   "sqlstate": "22003"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_NUMERIC_VALUE_OUT_OF_RANGE",
+   "divergence": null,
+   "name": "g18_0-10p",
+   "postgresql": {
+    "message": "numeric field overflow",
+    "sqlstate": "22003"
+   },
+   "sqlstate": "22003"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_NUMERIC_VALUE_OUT_OF_RANGE",
+   "divergence": null,
+   "name": "f19_0-10p",
+   "postgresql": {
+    "message": "numeric field overflow",
+    "sqlstate": "22003"
+   },
+   "sqlstate": "22003"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_NUMERIC_VALUE_OUT_OF_RANGE",
+   "divergence": null,
+   "name": "f38_0-10p",
+   "postgresql": {
+    "message": "numeric field overflow",
+    "sqlstate": "22003"
+   },
+   "sqlstate": "22003"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_NUMERIC_VALUE_OUT_OF_RANGE",
+   "divergence": null,
+   "name": "b9_2-10p",
+   "postgresql": {
+    "message": "numeric field overflow",
+    "sqlstate": "22003"
+   },
+   "sqlstate": "22003"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_NUMERIC_VALUE_OUT_OF_RANGE",
+   "divergence": null,
+   "name": "b18_0-10p",
+   "postgresql": {
+    "message": "numeric field overflow",
+    "sqlstate": "22003"
+   },
+   "sqlstate": "22003"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_NUMERIC_VALUE_OUT_OF_RANGE",
+   "divergence": null,
+   "name": "b19_0-10p",
+   "postgresql": {
+    "message": "numeric field overflow",
+    "sqlstate": "22003"
+   },
+   "sqlstate": "22003"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_NUMERIC_VALUE_OUT_OF_RANGE",
+   "divergence": null,
+   "name": "b38_0-10p",
+   "postgresql": {
+    "message": "numeric field overflow",
+    "sqlstate": "22003"
+   },
+   "sqlstate": "22003"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_NUMERIC_VALUE_OUT_OF_RANGE",
+   "divergence": null,
+   "name": "f38_0-min",
+   "postgresql": {
+    "message": "numeric field overflow",
+    "sqlstate": "22003"
+   },
+   "sqlstate": "22003"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_NUMERIC_VALUE_OUT_OF_RANGE",
+   "divergence": null,
+   "name": "g9_2-wrap",
+   "postgresql": {
+    "message": "numeric field overflow",
+    "sqlstate": "22003"
+   },
+   "sqlstate": "22003"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_NUMERIC_VALUE_OUT_OF_RANGE",
+   "divergence": null,
+   "name": "g18_0-wrap",
+   "postgresql": {
+    "message": "numeric field overflow",
+    "sqlstate": "22003"
+   },
+   "sqlstate": "22003"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_NUMERIC_VALUE_OUT_OF_RANGE",
+   "divergence": null,
+   "name": "g18_0-neg",
+   "postgresql": {
+    "message": "numeric field overflow",
+    "sqlstate": "22003"
+   },
+   "sqlstate": "22003"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_NUMERIC_VALUE_OUT_OF_RANGE",
+   "divergence": null,
+   "name": "b9_2-wrap",
+   "postgresql": {
+    "message": "numeric field overflow",
+    "sqlstate": "22003"
+   },
+   "sqlstate": "22003"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_NUMERIC_VALUE_OUT_OF_RANGE",
+   "divergence": null,
+   "name": "b38_0-wide",
+   "postgresql": {
+    "message": "numeric field overflow",
+    "sqlstate": "22003"
+   },
+   "sqlstate": "22003"
+  }
+ ],
+ "generator": "not in the repository: tools/wide_decimal_file_fixture.py; removed with the live PostGIS reference",
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\"",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "refused": [
+  "dictionary-9",
+  "dictionary-18",
+  "dictionary-38",
+  "dictionary-fallback-19",
+  "delta-byte-array-9",
+  "delta-byte-array-19",
+  "delta-byte-array-38",
+  "delta-length-byte-array-9",
+  "delta-length-byte-array-19",
+  "delta-length-byte-array-38"
+ ],
+ "sha256": {
+  "arithmetic-past-38-digits.sql": "1b4616e219abf5d65b91ed7eceaba4e24b489b3f86e69f50db40e5efb824ce13",
+  "arithmetic-past-38-digits.tsv": "6e460b46bc6185882de600ed76972ff59d657a16060a5b71c44ef6229f6e359c",
+  "bytes-empty.sql": "657a7aef606373faa2af401be9b342e57bb1a1d1b9bf6bbfc184d987aec9978d",
+  "bytes-empty.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "bytes-filter.sql": "d0bb6f2aeb11afef4a415836540c7aa036fd24261f8653b192d26c89636665d2",
+  "bytes-filter.tsv": "60e789a14a4809abbd752b9d290ed72152e765fb1d2613ce802324be09c9a1ef",
+  "bytes-project.sql": "c003687217b2e283311bf987eae2313e47bdd20f339a1e0d12bdb63f95bcd6b1",
+  "bytes-project.tsv": "6a937212658ffbefece9bd1a58f2858dd1830caa9f8d12b353d2c62b1aa4d8f8",
+  "count-composite.sql": "fc45ea4707d2d89895dc1ce9172f2f0deeac26720b3e5a7634cf8a4b05174db1",
+  "count-composite.tsv": "d03dd7a6420a3921d3fb8735adde5f3a9dc2ee2bf5ded6721f7bdb72336b1fd3",
+  "count-duplicate-keys.sql": "1872c815b6a93e089631497c968c1a9b691e7cf129e6d5510fd90b55632d08c2",
+  "count-duplicate-keys.tsv": "6e9bb90622cf85dc4670848ada9b1f3b20e28dfe4cec2011db547389c1ff20d9",
+  "count-empty.sql": "5d25f47983fac08824a7c9ce8f55b252de318c3c41d4a289ce602f3d8133531b",
+  "count-empty.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "count-size.sql": "26fbe5c35c97e1ec6ab9ab81054addecdd5d8cb8a0b2e2dc775c06d5754fbe3e",
+  "count-size.tsv": "09f147587cbcd15730c97ec5a21fac4823ef26145059cc6d05ecb3808c17b642",
+  "count-valid.sql": "35beedf6729bc0f414d5284cc13f573f8e8e6e01910ecab95db975615aad1879",
+  "count-valid.tsv": "89c9d2c851a199dcd86cc32d61bba55627908667c568da6eade7bf9e74ac3d9a",
+  "d.parquet": "00ff186ac9efc02df13877f8b914f721cbb4a35abeb122019531592ecdd3e210",
+  "dataframe-schema.json": "352610dc8180899420c4419e33e0bfd59f13f2a44be05ee101406421b7f117c4",
+  "df-int8-decimal-reverse.sql": "d48175b34805aaaa2180b1d1384974c697884b77ade14ad2e382408bbb0ead7a",
+  "df-int8-decimal-reverse.tsv": "e8201449c17a184021969af165c230f99f1a74fb09e260ff2cca813fa805cc2f",
+  "df-int8-decimal.sql": "0f68a81f00f6898f76418c335953ca30fcd20629a4eb6134566173238275be26",
+  "df-int8-decimal.tsv": "e8201449c17a184021969af165c230f99f1a74fb09e260ff2cca813fa805cc2f",
+  "df-precision18.sql": "bdb11d73ee8033e61f37f4d90ae6f075b84a8feaf6a913521d770e9a9b4f4375",
+  "df-precision18.tsv": "a3ef1a0557cde5fecb682fd52694de834dbb115350a9147b7788933c9e28aa95",
+  "error-b18_0-10p.parquet": "06d6064df227eff6f12f8f15738e1322f727c705a638f936cb5169f191418627",
+  "error-b19_0-10p.parquet": "5587e70c292396025ae8760e6d6056b02bdd39ce1fe6b0f1831fc71c6828cac4",
+  "error-b38_0-10p.parquet": "7080846bfb1afef09daee59b2f06d9f12079d71265774137f473741e0ac2df31",
+  "error-b38_0-wide.parquet": "3e7f198d5789bcf1c2a73ffea866f380675c0f431b1149a32345635103ee4936",
+  "error-b9_2-10p.parquet": "882c9eb2f291d94cb63080de495564e5a0bda040f76d40b38027b5483de5ccd8",
+  "error-b9_2-wrap.parquet": "f2a0c0ae64089e25315396057bae007ad74ee386151b6093d041eb58e871a239",
+  "error-f18_0-10p.parquet": "132dea35111dd161575301e3dee1242e47ca0f939e6e6ac634f0aae492e5e62d",
+  "error-f19_0-10p.parquet": "c780c5df64a58dbf3c1e214b3794749f059d908703e1ff8c22edbc993112303c",
+  "error-f38_0-10p.parquet": "2ba6b8bb4287cb8fff5f6032bc8e13be0437a6d48b56e41700618bab4fb69079",
+  "error-f38_0-min.parquet": "9b2684c3b8ed8071d3c53e1287e4b7b8b7903bc503442d45fa6b377e3984d647",
+  "error-f9_2-10p.parquet": "c893473612ebc183ea77c0a49c4d3ebcb615c4d3f67c9239e13fd0a856dd2f43",
+  "error-g18_0-10p.parquet": "6c4e148a1f6c27adec3814ddc07ceb0eb9b3192ed2a04f8fa8ba503b26a0798f",
+  "error-g18_0-neg.parquet": "ef328f5c53a513f92e2829afd94e7035ca69ce9a04ffb37a5ebdb1c573233f7d",
+  "error-g18_0-wrap.parquet": "5631692d25998e99726202e026c50b05e3009f7fd59e2e25327e9f0e58ab90fa",
+  "error-g9_2-10p.parquet": "33dc2663f8cbc525639b8996b6712679b83990da9b1e9336d978e8882b648358",
+  "error-g9_2-wrap.parquet": "31d54ea26ffe3852d1b9d68146f52d5cb355d74dcbd6d4779c899d1f5d7bba96",
+  "error-i9_2-10p.parquet": "a88baa1c793b72405a259e9ce937554821f1d9cc841b13c87f14d7601651033e",
+  "error-l18_0-10p.parquet": "bebb04ec7af004f21c640b4945b9c40f65c81e5533ef00125f16babd5336b208",
+  "error-l9_2-10p.parquet": "e4b012182ac49c5e85a95ff72884d4d6b84d5fe6d1bd92a12d8b9dbf5b0b60f6",
+  "filter-in.sql": "e0f50c0153cc667da995bce1c108a9a7ab181ec88e15cbe7ad9fa2fc3072195c",
+  "filter-in.tsv": "6a2109d5312639f4d39f64e240a9d967ee311d25bb14b0b6787db632c0166914",
+  "filter-integer-literal.sql": "b6eb11930011ef23075c01e5cdb13a52af6b59c7ae980e9089bd40a9a91a5327",
+  "filter-integer-literal.tsv": "6f49fffbe9bf64abf4740022c159c13afd1f327e5bbda09c9a1f8ee0350a6f0e",
+  "filter-literal.sql": "b9c6674510141cae958ea7c87942deeb197acf28fa51864343994326a75bea62",
+  "filter-literal.tsv": "4593fc810bce37b8df9c172c4cbfb80fd27e2776e62fb4deeea5ca171e389093",
+  "filter-narrow-wide.sql": "065723c1d3ca1330f775c9a8dd6d23aa2132380bbc71e022f24817e663af5b6e",
+  "filter-narrow-wide.tsv": "43bf9ef3b7f9d922088e2f9da71b185ab07eabe497002383075508e8586bf314",
+  "filter-negative.sql": "75a610b70a048f71de50999d0e84eeba9dc92af666a65ed3991f077bb00fdc10",
+  "filter-negative.tsv": "fe25fa2315dec729f6853aa0e462af229bdd0b4060fd2f84e8bdaf9d2fc65a06",
+  "filter-not-distinct.sql": "4cda7b22d0973e567cf503df62d92ab0115b99ab4ba14c03c1d2e0d441748a61",
+  "filter-not-distinct.tsv": "1852c8a7f9ba8c27c660c887ff24e1e60b3684f0b8fb6ea8da003f3dd5a72383",
+  "filter-not-null.sql": "76fbf2c1b2bfd827a9b23e312d7e1efb4c53b29b1d44df6d8910be834d139124",
+  "filter-not-null.tsv": "259f2ddf74b5762bd25a83d5b5a19eb764a0b8083ebd3dd64801b3acc81bf368",
+  "filter-null.sql": "b0cbe5bd210596d7013803a8977997a7ab1cf0f2daa4bc23a5fb7db7feb52d69",
+  "filter-null.tsv": "0481f2377b3b2de594b2ba86c2461adfccc5c738855c5d432671b5410908d1b7",
+  "filter-past-38-digits.sql": "9236632eee3c4f8fca007ddee329d3a5f7c6cf7286160d40e83a714a3a834e5c",
+  "filter-past-38-digits.tsv": "c27996ff6873f566977713ad7ac0cee863d7df7d1c1fdb47131e6261f5484ee4",
+  "filter-scales.sql": "d4763e33ce6d59b83e0c53a3a00db10ee04701ab6b4126b12a39a0bb25edcc71",
+  "filter-scales.tsv": "cd23ab2748cd0f1bb998f3b7c994c73040a8c986ebf1e269748fffd60c852b3e",
+  "group.sql": "4bcbc2f0eb5a98c938867e79d72f9f2e24f123ea07625dabbb84e776fa0e29f3",
+  "group.tsv": "b55d801360ecc86b666f40a21870d6cd6bb0b3e9370997afe821a1b159139bca",
+  "grouped-sums.sql": "48a4dea63853ad2a9713b46248f55ba1c9a4e42c5621664cdc09ed7a47e47511",
+  "grouped-sums.tsv": "af8fcf72ed2a2db5390ce21acbba94ed1f3c4e0d1dcd2a965eccdc246183e55f",
+  "grouping-schema.json": "463c36bd0e0b5244258af7985d350c41f7389e43d4f7aec31c17fbf15e948bf6",
+  "integer-filter.sql": "7cb37b914c5a967827c51c51748942b1707660d61745c0efa77ba060ffca9d91",
+  "integer-filter.tsv": "fc6ebc21465eaae1e6158c9dd95d2c33bd1ae13e5185f697ae62180ef02cf067",
+  "integer-project.sql": "d4c574422c87de34477d072765b0525429a6d135dc96134a2e50b8dfb0ca9d84",
+  "integer-project.tsv": "da38fe49872d0b03ca55a381bacb2d45d8d20dda85ee4f9af6be0b97303c3ed2",
+  "join.sql": "43b78ac7f2edec1d1bdea302e6aebe5719798a00ce9793a16d80173a6488eae3",
+  "join.tsv": "02291fd96c81f4d453d6ce934eb12efa25638e0024a8d0ee0659e05f775210f1",
+  "order-limit.sql": "561a805db3dd0b31509a2f43a589109e4fd18b794ef157501f7d60a0c1fd0fbf",
+  "order-limit.tsv": "410e6b03d844db9a88eda58f01232c67f077c9e71f00b9087ea0bc505dbe57d5",
+  "precision-edges.sql": "bb0a1e3f659c1ef12c31cec73d50995ed2e5857cc428f6b18870035de3117d4b",
+  "precision-edges.tsv": "bf1087a5b699d327e4a96d9395135f4d3ff3b3553ad307d2b664e2e2aef9794f",
+  "project.sql": "d37b6953b449e5febe04e8e005624649b279567032e5e228fe11c1fea299d86e",
+  "project.tsv": "97c74744404b0ced27a7455eee5c6d300f19e976323a2f15a83e5ef2e3242fed",
+  "projection-asymmetric.sql": "35f1d0b388db6c3ca4f5b86fcc1a722a31ff2694b7969b492e22128767b2ac82",
+  "projection-asymmetric.tsv": "71c7b61fecb23317701b9b7cc1af3a8d4b232a2a34e4fc0eedef7cda2e2e4d1e",
+  "projection-duplicates.sql": "8236dd18ff1c0692426369b21d20c565dae3ea6f35aa4b1306452030cdae2344",
+  "projection-duplicates.tsv": "070db3b836343d1ac9ee2d42dfd32c314390e2977724225a208e6661bb7a2ff4",
+  "projection-empty.sql": "0f624823e3cb7d966b3bc99ba42a41dd9789fcaca00ada072a690a9059dc93df",
+  "projection-empty.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "projection-payload.sql": "d746a39dedec8637ffdf1f52a8c9eb50fd93d8463e8e968d45c4e5412724e273",
+  "projection-payload.tsv": "9ac83ab72a0d7c85938286696821312365c83871ce547bad5eaf9c8c3a2a92ce",
+  "projection-schema.json": "9de82688397dfeda23f8fad56dde3dee039257917abfee4791c9673f6fc123f9",
+  "range-project.sql": "0c7212aa629a5261ea8a252233d2ecc917e25b6059ed41b3ae50342762cfe6f5",
+  "range-project.tsv": "711de37f30020946abfe18b949deea6cde23523f33b1c7e9f55d1c1b493295fc",
+  "refused-delta-byte-array-19.parquet": "cdf030ce28981a5f223afe5d405038b259d5e08d4e31b5d22001ab59fbab9281",
+  "refused-delta-byte-array-38.parquet": "d58ad3f83ddc80e69bb420d63b9b98af7cd592991bdb87dee14b1e7a95084e77",
+  "refused-delta-byte-array-9.parquet": "58fe14bb809969d5afaffe1f1628c8f16eca9ea8e657409990a89c028419b3af",
+  "refused-delta-length-byte-array-19.parquet": "c7c6679976310686dec99443c48ab309dc24212b30368368b3e8ccb269dd1095",
+  "refused-delta-length-byte-array-38.parquet": "52f6f96222408aa7d2f2f02e21decb921b980dad37f19ad62bf9cf8450be5cca",
+  "refused-delta-length-byte-array-9.parquet": "118e19e2be711ab9ec3c6814b3b04143de0b5c962f5f3fde35d1d49d9062172b",
+  "refused-dictionary-18.parquet": "c90ab123081529839bcfc697a14797bdfcbfedf475e04a548a7b4984e1321761",
+  "refused-dictionary-38.parquet": "88c6758f6f4885a75a58741ca0a71f907199531a8302bd7d721c99359f58a324",
+  "refused-dictionary-9.parquet": "4dcd5b7ed9b30018a8b0cafebaeab100a9adb278605e6cd34021d8554c20ecd6",
+  "refused-dictionary-fallback-19.parquet": "81f4b583db1b3cad4b877702b05125f3e677e52b1f39fad312912bbe76814b7c",
+  "rv.parquet": "460d71b73dcb39bfd8df980fbe8524153ee61abfdeed7e8e5df099330eea8cd1",
+  "size-empty.sql": "039f4b62dac1044ce977a0200ddc6cb529b657c5f520bdb319a4b34f36ec6de0",
+  "size-empty.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "streamed-join.sql": "a8c5aa60a906a8a09f2deb69b13c1a3158d66ee5d56ec377f9635dae5f5d0724",
+  "streamed-join.tsv": "d7f64deaa6d423eefee70fff95f9502609693a2f75946898c7eb6beef31b17b4",
+  "sum-past-38-digits.sql": "c70cc745d5e8235101732c4cd8adddc98c1d918cbd73bd0bc33afe7f8468a0be",
+  "sum-past-38-digits.tsv": "55cb467985ffe8ad94e57fca215297d8a4ff04a7f945460031f12a6db0f3d6b7",
+  "total-sums.sql": "c2420ebf27f65a3d13c4516b2bbf077c8f34685da8b2f611aded43e882cd96da",
+  "total-sums.tsv": "e1d92dd33551ab8451dd98c7987c063f3d801fda7ea95f3f8047b4726a7c613c",
+  "wb.parquet": "145feca30db53ca56de6fc3362cb3e6221df78b6f9c474231f6172bf4c3953f4",
+  "wd.parquet": "01510ac57a290fbcbf1b869e2554cde198b1e3be15e9d946afd1623cef369d9f",
+  "we.parquet": "1b1a4a3d62390c33ce2f2eaca671e9ee13295a1f1ad234393d20003de370235b",
+  "wi.parquet": "c23c1ae485fa3b2b9dd69a6e3ce7d7cd44cb26a9107ace944a5e5c4cae951603",
+  "zero-row-edges.sql": "4d4865dd4263486319fdae81e95428f549fd268a633e4d30d7d16ec5b35f89b9",
+  "zero-row-edges.tsv": "e9e7fd2d39d51869ec853cd0b9bd33550d5e57c378eaafdb9bdd73099303ff6b",
+  "zero-row-sums.sql": "b7fc20d55e6b33b488a42800adb636b68b83a6aac017b79fe4f1a3ac01c8bd22",
+  "zero-row-sums.tsv": "722408f62c6106b9b5617b3a54448a3bf53c746f8a86c545506c8f93a2650dd6"
+ },
+ "streamed": [
+  "streamed-join"
+ ],
+ "tables": [
+  "wd",
+  "wi",
+  "wb",
+  "we",
+  "rv"
+ ],
+ "width_cases": [
+  "precision-edges",
+  "grouped-sums",
+  "total-sums",
+  "zero-row-edges",
+  "zero-row-sums",
+  "streamed-join"
+ ]
+}

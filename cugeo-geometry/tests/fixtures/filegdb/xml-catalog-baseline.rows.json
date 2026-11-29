@@ -1,0 +1,179 @@
+[
+  {
+    "columns": [
+      "UUID",
+      "Name",
+      "Definition",
+      "Documentation",
+      "ItemInfo"
+    ],
+    "name": "GDB_Items",
+    "rows": [
+      {
+        "attributes": {
+          "Definition": null,
+          "Documentation": null,
+          "ItemInfo": null,
+          "Name": "",
+          "UUID": "{E276DC2E-8ECD-477A-979D-E97911304156}"
+        },
+        "coordinates": [],
+        "dimensions": null,
+        "fid": 1,
+        "state": "NULL",
+        "topology": null,
+        "wkb": null,
+        "wkt": null
+      },
+      {
+        "attributes": {
+          "Definition": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<DEWorkspace xmlns:typens=\"http://www.esri.com/schemas/ArcGIS/10.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xsi:type=\"typens:DEWorkspace\">\n  <CatalogPath>\\</CatalogPath>\n  <Name/>\n  <ChildrenExpanded>false</ChildrenExpanded>\n  <WorkspaceType>esriLocalDatabaseWorkspace</WorkspaceType>\n  <WorkspaceFactoryProgID/>\n  <ConnectionString/>\n  <ConnectionInfo xsi:nil=\"true\"/>\n  <Domains xsi:type=\"typens:ArrayOfDomain\"/>\n  <MajorVersion>3</MajorVersion>\n  <MinorVersion>0</MinorVersion>\n  <BugfixVersion>0</BugfixVersion>\n</DEWorkspace>",
+          "Documentation": null,
+          "ItemInfo": null,
+          "Name": "Workspace",
+          "UUID": "{5C8656F2-82B7-4ACF-BAD5-41B28D8F1EDD}"
+        },
+        "coordinates": [],
+        "dimensions": null,
+        "fid": 2,
+        "state": "NULL",
+        "topology": null,
+        "wkb": null,
+        "wkt": null
+      },
+      {
+        "attributes": {
+          "Definition": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<typens:DEFeatureDataset xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:typens=\"http://www.esri.com/schemas/ArcGIS/10.1\" xsi:type=\"typens:DEFeatureDataset\">\n  <CatalogPath>\\Survey</CatalogPath>\n  <Name>Survey</Name>\n  <ChildrenExpanded>false</ChildrenExpanded>\n  <DatasetType>esriDTFeatureDataset</DatasetType>\n  <DSID>3</DSID>\n  <Versioned>false</Versioned>\n  <CanVersion>false</CanVersion>\n  <Extent xsi:nil=\"true\"></Extent>\n  <SpatialReference xsi:type=\"typens:GeographicCoordinateSystem\">\n    <WKT>GEOGCS[\"GCS_WGS_1984\",DATUM[\"D_WGS_1984\",SPHEROID[\"WGS_1984\",6378137.0,298.257223563]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]]</WKT>\n    <XOrigin>-1000</XOrigin>\n    <YOrigin>-1000</YOrigin>\n    <XYScale>1000</XYScale>\n    <ZOrigin>-1000</ZOrigin>\n    <ZScale>1000</ZScale>\n    <MOrigin>-1000</MOrigin>\n    <MScale>1000</MScale>\n    <XYTolerance>8.9831529999999992e-09</XYTolerance>\n    <ZTolerance>0.001</ZTolerance>\n    <MTolerance>0.001</MTolerance>\n    <HighPrecision>true</HighPrecision>\n    <WKID>4326</WKID>\n    <LatestWKID>4326</LatestWKID>\n  </SpatialReference>\n</typens:DEFeatureDataset>\n",
+          "Documentation": null,
+          "ItemInfo": null,
+          "Name": "Survey",
+          "UUID": "{C892E934-E4C8-49B4-89D2-301F420CA5B8}"
+        },
+        "coordinates": [],
+        "dimensions": null,
+        "fid": 3,
+        "state": "NULL",
+        "topology": null,
+        "wkb": null,
+        "wkt": null
+      },
+      {
+        "attributes": {
+          "Definition": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<typens:DEFeatureClassInfo xmlns:typens=\"http://www.esri.com/schemas/ArcGIS/10.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xsi:type=\"typens:DEFeatureClassInfo\">\n  <CatalogPath>\\Survey\\Points</CatalogPath>\n  <Name>Points</Name>\n  <ChildrenExpanded>false</ChildrenExpanded>\n  <DatasetType>esriDTFeatureClass</DatasetType>\n  <DSID>4</DSID>\n  <Versioned>false</Versioned>\n  <CanVersion>false</CanVersion>\n  <HasOID>true</HasOID>\n  <OIDFieldName>OBJECTID</OIDFieldName>\n  <GPFieldInfoExs xsi:type=\"typens:ArrayOfGPFieldInfoEx\">\n    <GPFieldInfoEx xsi:type=\"typens:GPFieldInfoEx\">\n      <Name>SHAPE</Name>\n      <FieldType>esriFieldTypeGeometry</FieldType>\n      <IsNullable>true</IsNullable>\n      <Length>0</Length>\n      <Precision>0</Precision>\n      <Scale>0</Scale>\n      <Required>true</Required>\n    </GPFieldInfoEx>\n    <GPFieldInfoEx xsi:type=\"typens:GPFieldInfoEx\">\n      <Name>OBJECTID</Name>\n      <FieldType>esriFieldTypeOID</FieldType>\n      <IsNullable>false</IsNullable>\n      <Length>4</Length>\n      <Precision>0</Precision>\n      <Scale>0</Scale>\n      <Required>true</Required>\n    </GPFieldInfoEx>\n    <GPFieldInfoEx xsi:type=\"typens:GPFieldInfoEx\">\n      <Name>label</Name>\n      <FieldType xmlns:typens=\"http://www.esri.com/schemas/ArcGIS/10.3\">esriFieldTypeString</FieldType>\n      <IsNullable>true</IsNullable>\n      <Length>65536</Length>\n      <Precision>0</Precision>\n      <Scale>0</Scale>\n    </GPFieldInfoEx>\n    <GPFieldInfoEx xsi:type=\"typens:GPFieldInfoEx\">\n      <Name>value</Name>\n      <FieldType xmlns:typens=\"http://www.esri.com/schemas/ArcGIS/10.3\">esriFieldTypeInteger</FieldType>\n      <IsNullable>true</IsNullable>\n      <Length>4</Length>\n      <Precision>0</Precision>\n      <Scale>0</Scale>\n    </GPFieldInfoEx>\n  </GPFieldInfoExs>\n  <CLSID>{52353152-891A-11D0-BEC6-00805F7C4268}</CLSID>\n  <EXTCLSID></EXTCLSID>\n  <AliasName>display alias</AliasName>\n  <IsTimeInUTC>true</IsTimeInUTC>\n  <FeatureType>esriFTSimple</FeatureType>\n  <ShapeType>esriGeometryPoint</ShapeType>\n  <ShapeFieldName>SHAPE</ShapeFieldName>\n  <HasM>false</HasM>\n  <HasZ>false</HasZ>\n  <HasSpatialIndex>false</HasSpatialIndex>\n  <AreaFieldName></AreaFieldName>\n  <LengthFieldName></LengthFieldName>\n  <Extent xsi:nil=\"true\"></Extent>\n  <SpatialReference xsi:type=\"typens:GeographicCoordinateSystem\">\n    <WKT>GEOGCS[\"GCS_WGS_1984\",DATUM[\"D_WGS_1984\",SPHEROID[\"WGS_1984\",6378137.0,298.257223563]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]]</WKT>\n    <XOrigin>-1000</XOrigin>\n    <YOrigin>-1000</YOrigin>\n    <XYScale>1000</XYScale>\n    <ZOrigin>-1000</ZOrigin>\n    <ZScale>1000</ZScale>\n    <MOrigin>-1000</MOrigin>\n    <MScale>1000</MScale>\n    <XYTolerance>8.9831529999999992e-09</XYTolerance>\n    <ZTolerance>0.001</ZTolerance>\n    <MTolerance>0.001</MTolerance>\n    <HighPrecision>true</HighPrecision>\n    <WKID>4326</WKID>\n    <LatestWKID>4326</LatestWKID>\n  </SpatialReference>\n</typens:DEFeatureClassInfo>\n",
+          "Documentation": null,
+          "ItemInfo": null,
+          "Name": "Points",
+          "UUID": "{7C25B05A-CBA8-49FB-91DF-E141C6D9C065}"
+        },
+        "coordinates": [],
+        "dimensions": null,
+        "fid": 4,
+        "state": "NULL",
+        "topology": null,
+        "wkb": null,
+        "wkt": null
+      },
+      {
+        "attributes": {
+          "Definition": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<typens:DEFeatureClassInfo xmlns:typens=\"http://www.esri.com/schemas/ArcGIS/10.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xsi:type=\"typens:DEFeatureClassInfo\">\n  <CatalogPath>\\Multipoints</CatalogPath>\n  <Name>Multipoints</Name>\n  <ChildrenExpanded>false</ChildrenExpanded>\n  <DatasetType>esriDTFeatureClass</DatasetType>\n  <DSID>5</DSID>\n  <Versioned>false</Versioned>\n  <CanVersion>false</CanVersion>\n  <HasOID>true</HasOID>\n  <OIDFieldName>OBJECTID</OIDFieldName>\n  <GPFieldInfoExs xsi:type=\"typens:ArrayOfGPFieldInfoEx\">\n    <GPFieldInfoEx xsi:type=\"typens:GPFieldInfoEx\">\n      <Name>SHAPE</Name>\n      <FieldType>esriFieldTypeGeometry</FieldType>\n      <IsNullable>true</IsNullable>\n      <Length>0</Length>\n      <Precision>0</Precision>\n      <Scale>0</Scale>\n      <Required>true</Required>\n    </GPFieldInfoEx>\n    <GPFieldInfoEx xsi:type=\"typens:GPFieldInfoEx\">\n      <Name>OBJECTID</Name>\n      <FieldType>esriFieldTypeOID</FieldType>\n      <IsNullable>false</IsNullable>\n      <Length>4</Length>\n      <Precision>0</Precision>\n      <Scale>0</Scale>\n      <Required>true</Required>\n    </GPFieldInfoEx>\n    <GPFieldInfoEx xsi:type=\"typens:GPFieldInfoEx\">\n      <Name>label</Name>\n      <FieldType xmlns:typens=\"http://www.esri.com/schemas/ArcGIS/10.3\">esriFieldTypeString</FieldType>\n      <IsNullable>true</IsNullable>\n      <Length>65536</Length>\n      <Precision>0</Precision>\n      <Scale>0</Scale>\n    </GPFieldInfoEx>\n  </GPFieldInfoExs>\n  <CLSID>{52353152-891A-11D0-BEC6-00805F7C4268}</CLSID>\n  <EXTCLSID></EXTCLSID>\n  <AliasName>display alias</AliasName>\n  <IsTimeInUTC>true</IsTimeInUTC>\n  <FeatureType>esriFTSimple</FeatureType>\n  <ShapeType>esriGeometryMultipoint</ShapeType>\n  <ShapeFieldName>SHAPE</ShapeFieldName>\n  <HasM>false</HasM>\n  <HasZ>false</HasZ>\n  <HasSpatialIndex>false</HasSpatialIndex>\n  <AreaFieldName></AreaFieldName>\n  <LengthFieldName></LengthFieldName>\n  <Extent xsi:nil=\"true\"></Extent>\n  <SpatialReference xsi:type=\"typens:UnknownCoordinateSystem\">\n    <XOrigin>-1000</XOrigin>\n    <YOrigin>-1000</YOrigin>\n    <XYScale>1000</XYScale>\n    <ZOrigin>-1000</ZOrigin>\n    <ZScale>1000</ZScale>\n    <MOrigin>-1000</MOrigin>\n    <MScale>1000</MScale>\n    <XYTolerance>0.001</XYTolerance>\n    <ZTolerance>0.001</ZTolerance>\n    <MTolerance>0.001</MTolerance>\n    <HighPrecision>true</HighPrecision>\n  </SpatialReference>\n</typens:DEFeatureClassInfo>\n",
+          "Documentation": null,
+          "ItemInfo": null,
+          "Name": "Multipoints",
+          "UUID": "{879E2E18-830D-482D-B4AC-9F5CE4CCC75C}"
+        },
+        "coordinates": [],
+        "dimensions": null,
+        "fid": 5,
+        "state": "NULL",
+        "topology": null,
+        "wkb": null,
+        "wkt": null
+      },
+      {
+        "attributes": {
+          "Definition": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<typens:DEFeatureClassInfo xmlns:typens=\"http://www.esri.com/schemas/ArcGIS/10.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xsi:type=\"typens:DEFeatureClassInfo\">\n  <CatalogPath>\\Lines</CatalogPath>\n  <Name>Lines</Name>\n  <ChildrenExpanded>false</ChildrenExpanded>\n  <DatasetType>esriDTFeatureClass</DatasetType>\n  <DSID>6</DSID>\n  <Versioned>false</Versioned>\n  <CanVersion>false</CanVersion>\n  <HasOID>true</HasOID>\n  <OIDFieldName>OBJECTID</OIDFieldName>\n  <GPFieldInfoExs xsi:type=\"typens:ArrayOfGPFieldInfoEx\">\n    <GPFieldInfoEx xsi:type=\"typens:GPFieldInfoEx\">\n      <Name>SHAPE</Name>\n      <FieldType>esriFieldTypeGeometry</FieldType>\n      <IsNullable>true</IsNullable>\n      <Length>0</Length>\n      <Precision>0</Precision>\n      <Scale>0</Scale>\n      <Required>true</Required>\n    </GPFieldInfoEx>\n    <GPFieldInfoEx xsi:type=\"typens:GPFieldInfoEx\">\n      <Name>OBJECTID</Name>\n      <FieldType>esriFieldTypeOID</FieldType>\n      <IsNullable>false</IsNullable>\n      <Length>4</Length>\n      <Precision>0</Precision>\n      <Scale>0</Scale>\n      <Required>true</Required>\n    </GPFieldInfoEx>\n    <GPFieldInfoEx xsi:type=\"typens:GPFieldInfoEx\">\n      <Name>label</Name>\n      <FieldType xmlns:typens=\"http://www.esri.com/schemas/ArcGIS/10.3\">esriFieldTypeString</FieldType>\n      <IsNullable>true</IsNullable>\n      <Length>65536</Length>\n      <Precision>0</Precision>\n      <Scale>0</Scale>\n    </GPFieldInfoEx>\n  </GPFieldInfoExs>\n  <CLSID>{52353152-891A-11D0-BEC6-00805F7C4268}</CLSID>\n  <EXTCLSID></EXTCLSID>\n  <AliasName>display alias</AliasName>\n  <IsTimeInUTC>true</IsTimeInUTC>\n  <FeatureType>esriFTSimple</FeatureType>\n  <ShapeType>esriGeometryPolyline</ShapeType>\n  <ShapeFieldName>SHAPE</ShapeFieldName>\n  <HasM>false</HasM>\n  <HasZ>false</HasZ>\n  <HasSpatialIndex>false</HasSpatialIndex>\n  <AreaFieldName></AreaFieldName>\n  <LengthFieldName></LengthFieldName>\n  <Extent xsi:nil=\"true\"></Extent>\n  <SpatialReference xsi:type=\"typens:ProjectedCoordinateSystem\">\n    <WKT>PROJCS[\"WGS_1984_Web_Mercator_Auxiliary_Sphere\",GEOGCS[\"GCS_WGS_1984\",DATUM[\"D_WGS_1984\",SPHEROID[\"WGS_1984\",6378137.0,298.257223563]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Mercator_Auxiliary_Sphere\"],PARAMETER[\"False_Easting\",0.0],PARAMETER[\"False_Northing\",0.0],PARAMETER[\"Central_Meridian\",0.0],PARAMETER[\"Standard_Parallel_1\",0.0],PARAMETER[\"Auxiliary_Sphere_Type\",0.0],UNIT[\"Meter\",1.0]]</WKT>\n    <XOrigin>-1000</XOrigin>\n    <YOrigin>-1000</YOrigin>\n    <XYScale>1000</XYScale>\n    <ZOrigin>-1000</ZOrigin>\n    <ZScale>1000</ZScale>\n    <MOrigin>-1000</MOrigin>\n    <MScale>1000</MScale>\n    <XYTolerance>0.001</XYTolerance>\n    <ZTolerance>0.001</ZTolerance>\n    <MTolerance>0.001</MTolerance>\n    <HighPrecision>true</HighPrecision>\n    <WKID>3857</WKID>\n    <LatestWKID>3857</LatestWKID>\n  </SpatialReference>\n</typens:DEFeatureClassInfo>\n",
+          "Documentation": null,
+          "ItemInfo": null,
+          "Name": "Lines",
+          "UUID": "{D75AE209-D479-409A-8000-65CE12231C12}"
+        },
+        "coordinates": [],
+        "dimensions": null,
+        "fid": 6,
+        "state": "NULL",
+        "topology": null,
+        "wkb": null,
+        "wkt": null
+      },
+      {
+        "attributes": {
+          "Definition": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<typens:DEFeatureClassInfo xmlns:typens=\"http://www.esri.com/schemas/ArcGIS/10.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xsi:type=\"typens:DEFeatureClassInfo\">\n  <CatalogPath>\\Polygons</CatalogPath>\n  <Name>Polygons</Name>\n  <ChildrenExpanded>false</ChildrenExpanded>\n  <DatasetType>esriDTFeatureClass</DatasetType>\n  <DSID>7</DSID>\n  <Versioned>false</Versioned>\n  <CanVersion>false</CanVersion>\n  <HasOID>true</HasOID>\n  <OIDFieldName>OBJECTID</OIDFieldName>\n  <GPFieldInfoExs xsi:type=\"typens:ArrayOfGPFieldInfoEx\">\n    <GPFieldInfoEx xsi:type=\"typens:GPFieldInfoEx\">\n      <Name>SHAPE</Name>\n      <FieldType>esriFieldTypeGeometry</FieldType>\n      <IsNullable>true</IsNullable>\n      <Length>0</Length>\n      <Precision>0</Precision>\n      <Scale>0</Scale>\n      <Required>true</Required>\n    </GPFieldInfoEx>\n    <GPFieldInfoEx xsi:type=\"typens:GPFieldInfoEx\">\n      <Name>OBJECTID</Name>\n      <FieldType>esriFieldTypeOID</FieldType>\n      <IsNullable>false</IsNullable>\n      <Length>4</Length>\n      <Precision>0</Precision>\n      <Scale>0</Scale>\n      <Required>true</Required>\n    </GPFieldInfoEx>\n    <GPFieldInfoEx xsi:type=\"typens:GPFieldInfoEx\">\n      <Name>label</Name>\n      <FieldType xmlns:typens=\"http://www.esri.com/schemas/ArcGIS/10.3\">esriFieldTypeString</FieldType>\n      <IsNullable>true</IsNullable>\n      <Length>65536</Length>\n      <Precision>0</Precision>\n      <Scale>0</Scale>\n    </GPFieldInfoEx>\n  </GPFieldInfoExs>\n  <CLSID>{52353152-891A-11D0-BEC6-00805F7C4268}</CLSID>\n  <EXTCLSID></EXTCLSID>\n  <AliasName>display alias</AliasName>\n  <IsTimeInUTC>true</IsTimeInUTC>\n  <FeatureType>esriFTSimple</FeatureType>\n  <ShapeType>esriGeometryPolygon</ShapeType>\n  <ShapeFieldName>SHAPE</ShapeFieldName>\n  <HasM>false</HasM>\n  <HasZ>false</HasZ>\n  <HasSpatialIndex>false</HasSpatialIndex>\n  <AreaFieldName></AreaFieldName>\n  <LengthFieldName></LengthFieldName>\n  <Extent xsi:nil=\"true\"></Extent>\n  <SpatialReference xsi:type=\"typens:ProjectedCoordinateSystem\">\n    <WKT>PROJCS[\"WGS_1984_Web_Mercator_Auxiliary_Sphere\",GEOGCS[\"GCS_WGS_1984\",DATUM[\"D_WGS_1984\",SPHEROID[\"WGS_1984\",6378137.0,298.257223563]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Mercator_Auxiliary_Sphere\"],PARAMETER[\"False_Easting\",0.0],PARAMETER[\"False_Northing\",0.0],PARAMETER[\"Central_Meridian\",0.0],PARAMETER[\"Standard_Parallel_1\",0.0],PARAMETER[\"Auxiliary_Sphere_Type\",0.0],UNIT[\"Meter\",1.0]]</WKT>\n    <XOrigin>-1000</XOrigin>\n    <YOrigin>-1000</YOrigin>\n    <XYScale>1000</XYScale>\n    <ZOrigin>-1000</ZOrigin>\n    <ZScale>1000</ZScale>\n    <MOrigin>-1000</MOrigin>\n    <MScale>1000</MScale>\n    <XYTolerance>0.001</XYTolerance>\n    <ZTolerance>0.001</ZTolerance>\n    <MTolerance>0.001</MTolerance>\n    <HighPrecision>true</HighPrecision>\n    <WKID>3857</WKID>\n    <LatestWKID>3857</LatestWKID>\n  </SpatialReference>\n</typens:DEFeatureClassInfo>\n",
+          "Documentation": null,
+          "ItemInfo": null,
+          "Name": "Polygons",
+          "UUID": "{FDD80ADF-DB98-45BA-9483-883016097386}"
+        },
+        "coordinates": [],
+        "dimensions": null,
+        "fid": 7,
+        "state": "NULL",
+        "topology": null,
+        "wkb": null,
+        "wkt": null
+      },
+      {
+        "attributes": {
+          "Definition": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<typens:DEFeatureClassInfo xmlns:typens=\"http://www.esri.com/schemas/ArcGIS/10.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xsi:type=\"typens:DEFeatureClassInfo\">\n  <CatalogPath>\\Elevation</CatalogPath>\n  <Name>Elevation</Name>\n  <ChildrenExpanded>false</ChildrenExpanded>\n  <DatasetType>esriDTFeatureClass</DatasetType>\n  <DSID>8</DSID>\n  <Versioned>false</Versioned>\n  <CanVersion>false</CanVersion>\n  <HasOID>true</HasOID>\n  <OIDFieldName>OBJECTID</OIDFieldName>\n  <GPFieldInfoExs xsi:type=\"typens:ArrayOfGPFieldInfoEx\">\n    <GPFieldInfoEx xsi:type=\"typens:GPFieldInfoEx\">\n      <Name>SHAPE</Name>\n      <FieldType>esriFieldTypeGeometry</FieldType>\n      <IsNullable>true</IsNullable>\n      <Length>0</Length>\n      <Precision>0</Precision>\n      <Scale>0</Scale>\n      <Required>true</Required>\n    </GPFieldInfoEx>\n    <GPFieldInfoEx xsi:type=\"typens:GPFieldInfoEx\">\n      <Name>OBJECTID</Name>\n      <FieldType>esriFieldTypeOID</FieldType>\n      <IsNullable>false</IsNullable>\n      <Length>4</Length>\n      <Precision>0</Precision>\n      <Scale>0</Scale>\n      <Required>true</Required>\n    </GPFieldInfoEx>\n    <GPFieldInfoEx xsi:type=\"typens:GPFieldInfoEx\">\n      <Name>label</Name>\n      <FieldType xmlns:typens=\"http://www.esri.com/schemas/ArcGIS/10.3\">esriFieldTypeString</FieldType>\n      <IsNullable>true</IsNullable>\n      <Length>65536</Length>\n      <Precision>0</Precision>\n      <Scale>0</Scale>\n    </GPFieldInfoEx>\n  </GPFieldInfoExs>\n  <CLSID>{52353152-891A-11D0-BEC6-00805F7C4268}</CLSID>\n  <EXTCLSID></EXTCLSID>\n  <AliasName>display alias</AliasName>\n  <IsTimeInUTC>true</IsTimeInUTC>\n  <FeatureType>esriFTSimple</FeatureType>\n  <ShapeType>esriGeometryPoint</ShapeType>\n  <ShapeFieldName>SHAPE</ShapeFieldName>\n  <HasM>false</HasM>\n  <HasZ>true</HasZ>\n  <HasSpatialIndex>false</HasSpatialIndex>\n  <AreaFieldName></AreaFieldName>\n  <LengthFieldName></LengthFieldName>\n  <Extent xsi:nil=\"true\"></Extent>\n  <SpatialReference xsi:type=\"typens:GeographicCoordinateSystem\">\n    <WKT>GEOGCS[\"WGS_1984_3D\",DATUM[\"D_WGS_1984\",SPHEROID[\"WGS_1984\",6378137.0,298.257223563]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433],LINUNIT[\"Meter\",1.0]]</WKT>\n    <XOrigin>-1000</XOrigin>\n    <YOrigin>-1000</YOrigin>\n    <XYScale>1000</XYScale>\n    <ZOrigin>-1000</ZOrigin>\n    <ZScale>1000</ZScale>\n    <MOrigin>-1000</MOrigin>\n    <MScale>1000</MScale>\n    <XYTolerance>8.9831529999999992e-09</XYTolerance>\n    <ZTolerance>0.001</ZTolerance>\n    <MTolerance>0.001</MTolerance>\n    <HighPrecision>true</HighPrecision>\n    <WKID>4979</WKID>\n    <LatestWKID>4979</LatestWKID>\n  </SpatialReference>\n</typens:DEFeatureClassInfo>\n",
+          "Documentation": null,
+          "ItemInfo": null,
+          "Name": "Elevation",
+          "UUID": "{55206F4A-58B7-490E-A722-EF943CC67550}"
+        },
+        "coordinates": [],
+        "dimensions": null,
+        "fid": 8,
+        "state": "NULL",
+        "topology": null,
+        "wkb": null,
+        "wkt": null
+      },
+      {
+        "attributes": {
+          "Definition": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<typens:DEFeatureClassInfo xmlns:typens=\"http://www.esri.com/schemas/ArcGIS/10.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xsi:type=\"typens:DEFeatureClassInfo\">\n  <CatalogPath>\\Measures</CatalogPath>\n  <Name>Measures</Name>\n  <ChildrenExpanded>false</ChildrenExpanded>\n  <DatasetType>esriDTFeatureClass</DatasetType>\n  <DSID>9</DSID>\n  <Versioned>false</Versioned>\n  <CanVersion>false</CanVersion>\n  <HasOID>true</HasOID>\n  <OIDFieldName>OBJECTID</OIDFieldName>\n  <GPFieldInfoExs xsi:type=\"typens:ArrayOfGPFieldInfoEx\">\n    <GPFieldInfoEx xsi:type=\"typens:GPFieldInfoEx\">\n      <Name>SHAPE</Name>\n      <FieldType>esriFieldTypeGeometry</FieldType>\n      <IsNullable>true</IsNullable>\n      <Length>0</Length>\n      <Precision>0</Precision>\n      <Scale>0</Scale>\n      <Required>true</Required>\n    </GPFieldInfoEx>\n    <GPFieldInfoEx xsi:type=\"typens:GPFieldInfoEx\">\n      <Name>OBJECTID</Name>\n      <FieldType>esriFieldTypeOID</FieldType>\n      <IsNullable>false</IsNullable>\n      <Length>4</Length>\n      <Precision>0</Precision>\n      <Scale>0</Scale>\n      <Required>true</Required>\n    </GPFieldInfoEx>\n    <GPFieldInfoEx xsi:type=\"typens:GPFieldInfoEx\">\n      <Name>label</Name>\n      <FieldType xmlns:typens=\"http://www.esri.com/schemas/ArcGIS/10.3\">esriFieldTypeString</FieldType>\n      <IsNullable>true</IsNullable>\n      <Length>65536</Length>\n      <Precision>0</Precision>\n      <Scale>0</Scale>\n    </GPFieldInfoEx>\n  </GPFieldInfoExs>\n  <CLSID>{52353152-891A-11D0-BEC6-00805F7C4268}</CLSID>\n  <EXTCLSID></EXTCLSID>\n  <AliasName>display alias</AliasName>\n  <IsTimeInUTC>true</IsTimeInUTC>\n  <FeatureType>esriFTSimple</FeatureType>\n  <ShapeType>esriGeometryPoint</ShapeType>\n  <ShapeFieldName>SHAPE</ShapeFieldName>\n  <HasM>false</HasM>\n  <HasZ>false</HasZ>\n  <HasSpatialIndex>false</HasSpatialIndex>\n  <AreaFieldName></AreaFieldName>\n  <LengthFieldName></LengthFieldName>\n  <Extent xsi:nil=\"true\"></Extent>\n  <SpatialReference xsi:type=\"typens:ProjectedCoordinateSystem\">\n    <WKT>PROJCS[\"WGS_1984_Web_Mercator_Auxiliary_Sphere\",GEOGCS[\"GCS_WGS_1984\",DATUM[\"D_WGS_1984\",SPHEROID[\"WGS_1984\",6378137.0,298.257223563]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Mercator_Auxiliary_Sphere\"],PARAMETER[\"False_Easting\",0.0],PARAMETER[\"False_Northing\",0.0],PARAMETER[\"Central_Meridian\",0.0],PARAMETER[\"Standard_Parallel_1\",0.0],PARAMETER[\"Auxiliary_Sphere_Type\",0.0],UNIT[\"Meter\",1.0]]</WKT>\n    <XOrigin>-1000</XOrigin>\n    <YOrigin>-1000</YOrigin>\n    <XYScale>1000</XYScale>\n    <ZOrigin>-1000</ZOrigin>\n    <ZScale>1000</ZScale>\n    <MOrigin>-1000</MOrigin>\n    <MScale>1000</MScale>\n    <XYTolerance>0.001</XYTolerance>\n    <ZTolerance>0.001</ZTolerance>\n    <MTolerance>0.001</MTolerance>\n    <HighPrecision>true</HighPrecision>\n    <WKID>3857</WKID>\n    <LatestWKID>3857</LatestWKID>\n  </SpatialReference>\n</typens:DEFeatureClassInfo>\n",
+          "Documentation": null,
+          "ItemInfo": null,
+          "Name": "Measures",
+          "UUID": "{D80E9937-FC55-482F-B495-DEAE1570FC50}"
+        },
+        "coordinates": [],
+        "dimensions": null,
+        "fid": 9,
+        "state": "NULL",
+        "topology": null,
+        "wkb": null,
+        "wkt": null
+      },
+      {
+        "attributes": {
+          "Definition": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<typens:DETableInfo xmlns:typens=\"http://www.esri.com/schemas/ArcGIS/10.3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xsi:type=\"typens:DETableInfo\">\n  <CatalogPath>\\Attributes</CatalogPath>\n  <Name>Attributes</Name>\n  <ChildrenExpanded>false</ChildrenExpanded>\n  <DatasetType>esriDTTable</DatasetType>\n  <DSID>10</DSID>\n  <Versioned>false</Versioned>\n  <CanVersion>false</CanVersion>\n  <HasOID>true</HasOID>\n  <OIDFieldName>OBJECTID</OIDFieldName>\n  <GPFieldInfoExs xsi:type=\"typens:ArrayOfGPFieldInfoEx\">\n    <GPFieldInfoEx xsi:type=\"typens:GPFieldInfoEx\">\n      <Name>OBJECTID</Name>\n      <FieldType>esriFieldTypeOID</FieldType>\n      <IsNullable>false</IsNullable>\n      <Length>4</Length>\n      <Precision>0</Precision>\n      <Scale>0</Scale>\n      <Required>true</Required>\n    </GPFieldInfoEx>\n    <GPFieldInfoEx xsi:type=\"typens:GPFieldInfoEx\">\n      <Name>text</Name>\n      <FieldType xmlns:typens=\"http://www.esri.com/schemas/ArcGIS/10.3\">esriFieldTypeString</FieldType>\n      <IsNullable>true</IsNullable>\n      <Length>65536</Length>\n      <Precision>0</Precision>\n      <Scale>0</Scale>\n    </GPFieldInfoEx>\n    <GPFieldInfoEx xsi:type=\"typens:GPFieldInfoEx\">\n      <Name>small</Name>\n      <FieldType xmlns:typens=\"http://www.esri.com/schemas/ArcGIS/10.3\">esriFieldTypeSmallInteger</FieldType>\n      <IsNullable>true</IsNullable>\n      <Length>2</Length>\n      <Precision>0</Precision>\n      <Scale>0</Scale>\n    </GPFieldInfoEx>\n    <GPFieldInfoEx xsi:type=\"typens:GPFieldInfoEx\">\n      <Name>integer</Name>\n      <FieldType xmlns:typens=\"http://www.esri.com/schemas/ArcGIS/10.3\">esriFieldTypeInteger</FieldType>\n      <IsNullable>true</IsNullable>\n      <Length>4</Length>\n      <Precision>0</Precision>\n      <Scale>0</Scale>\n    </GPFieldInfoEx>\n    <GPFieldInfoEx xsi:type=\"typens:GPFieldInfoEx\">\n      <Name>single</Name>\n      <FieldType xmlns:typens=\"http://www.esri.com/schemas/ArcGIS/10.3\">esriFieldTypeSingle</FieldType>\n      <IsNullable>true</IsNullable>\n      <Length>4</Length>\n      <Precision>0</Precision>\n      <Scale>0</Scale>\n    </GPFieldInfoEx>\n    <GPFieldInfoEx xsi:type=\"typens:GPFieldInfoEx\">\n      <Name>double</Name>\n      <FieldType xmlns:typens=\"http://www.esri.com/schemas/ArcGIS/10.3\">esriFieldTypeDouble</FieldType>\n      <IsNullable>true</IsNullable>\n      <Length>8</Length>\n      <Precision>0</Precision>\n      <Scale>0</Scale>\n    </GPFieldInfoEx>\n    <GPFieldInfoEx xsi:type=\"typens:GPFieldInfoEx\">\n      <Name>payload</Name>\n      <FieldType xmlns:typens=\"http://www.esri.com/schemas/ArcGIS/10.3\">esriFieldTypeBlob</FieldType>\n      <IsNullable>true</IsNullable>\n      <Length>0</Length>\n      <Precision>0</Precision>\n      <Scale>0</Scale>\n    </GPFieldInfoEx>\n    <GPFieldInfoEx xsi:type=\"typens:GPFieldInfoEx\">\n      <Name>observed</Name>\n      <FieldType xmlns:typens=\"http://www.esri.com/schemas/ArcGIS/10.3\">esriFieldTypeDate</FieldType>\n      <IsNullable>true</IsNullable>\n      <Length>8</Length>\n      <Precision>0</Precision>\n      <Scale>0</Scale>\n    </GPFieldInfoEx>\n    <GPFieldInfoEx xsi:type=\"typens:GPFieldInfoEx\">\n      <Name>guid</Name>\n      <FieldType xmlns:typens=\"http://www.esri.com/schemas/ArcGIS/10.3\">esriFieldTypeGUID</FieldType>\n      <IsNullable>true</IsNullable>\n      <Length>0</Length>\n      <Precision>0</Precision>\n      <Scale>0</Scale>\n    </GPFieldInfoEx>\n  </GPFieldInfoExs>\n  <CLSID>{7A566981-C114-11D2-8A28-006097AFF44E}</CLSID>\n  <EXTCLSID></EXTCLSID>\n  <AliasName>display alias</AliasName>\n  <IsTimeInUTC>true</IsTimeInUTC>\n</typens:DETableInfo>\n",
+          "Documentation": null,
+          "ItemInfo": null,
+          "Name": "Attributes",
+          "UUID": "{10443F99-D520-4CB5-9E83-F92DB4F37EAE}"
+        },
+        "coordinates": [],
+        "dimensions": null,
+        "fid": 10,
+        "state": "NULL",
+        "topology": null,
+        "wkb": null,
+        "wkt": null
+      }
+    ],
+    "schema": {
+      "arrow": "ObjectID: int64 not null\nUUID: string not null\nName: string\n  -- field metadata --\n  GDAL:OGR:width: '160'\nDefinition: string\nDocumentation: string\nItemInfo: string",
+      "crs": null,
+      "geometry_type": null
+    }
+  }
+]

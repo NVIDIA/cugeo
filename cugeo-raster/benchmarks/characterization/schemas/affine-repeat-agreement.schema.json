@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cugeo-raster.local/schemas/affine-repeat-agreement-v1.json",
+  "title": "cugeo-raster AF1 repeat agreement receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "status", "threshold", "packets", "identity", "maximum_median_relative_delta", "lanes"],
+  "properties": {
+    "schema": {"const": "cugeo.raster.affine-repeat-agreement/v1"},
+    "status": {"const": "passed"},
+    "threshold": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["maximum_median_relative_delta"],
+      "properties": {
+        "maximum_median_relative_delta": {"const": 0.1}
+      }
+    },
+    "packets": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {"$ref": "#/$defs/artifact"}
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["revision", "dirty_source_sha256", "benchmark_source_sha256", "benchmark_executable_sha256", "environment_comparison_sha256", "agreement_schema_sha256", "agreement_source_sha256", "runtime"],
+      "properties": {
+        "revision": {"$ref": "#/$defs/revision"},
+        "dirty_source_sha256": {"$ref": "#/$defs/sha256"},
+        "benchmark_source_sha256": {"$ref": "#/$defs/sha256"},
+        "benchmark_executable_sha256": {"$ref": "#/$defs/sha256"},
+        "environment_comparison_sha256": {"$ref": "#/$defs/sha256"},
+        "agreement_schema_sha256": {"$ref": "#/$defs/sha256"},
+        "agreement_source_sha256": {"$ref": "#/$defs/sha256"},
+        "runtime": {"$ref": "#/$defs/runtime"}
+      }
+    },
+    "maximum_median_relative_delta": {"$ref": "#/$defs/deltas"},
+    "lanes": {
+      "type": "array",
+      "minItems": 25,
+      "maxItems": 25,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "median_relative_delta"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "median_relative_delta": {"$ref": "#/$defs/deltas"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "revision": {"type": "string", "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"},
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": ["string", "null"], "minLength": 1},
+        "sha256": {"anyOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]}
+      },
+      "oneOf": [
+        {"properties": {"path": {"type": "string"}, "sha256": {"$ref": "#/$defs/sha256"}}},
+        {"properties": {"path": {"const": null}, "sha256": {"const": null}}}
+      ]
+    },
+    "deltas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sampling_status_validity", "caller_wall"],
+      "properties": {
+        "sampling_status_validity": {"type": "number", "minimum": 0, "maximum": 0.1},
+        "caller_wall": {"type": "number", "minimum": 0, "maximum": 0.1}
+      }
+    },
+    "device": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ordinal", "uuid", "model", "driver_version", "runtime_version"],
+      "properties": {
+        "ordinal": {"type": "integer", "minimum": 0},
+        "uuid": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
+        "model": {"type": "string", "minLength": 1},
+        "driver_version": {"type": "integer", "minimum": 1},
+        "runtime_version": {"type": "integer", "minimum": 1}
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "reason", "selected_device"],
+      "properties": {
+        "status": {"const": "selected"},
+        "reason": {"const": null},
+        "selected_device": {"$ref": "#/$defs/device"}
+      }
+    }
+  }
+}

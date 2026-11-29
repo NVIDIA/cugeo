@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+[package]
+name = "cugeo-raster-qualification"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[features]
+default = ["host"]
+host = ["cugeo-raster/orthorect"]
+gpu = ["host", "cugeo-raster/cuda"]
+
+[dependencies]
+cugeo-raster = { path = "../..", default-features = false }

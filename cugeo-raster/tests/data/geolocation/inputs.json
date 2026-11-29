@@ -1,0 +1,4348 @@
+[
+  {
+    "expected": {
+      "continua": [],
+      "kind": "finite",
+      "outside_points": [],
+      "points": [
+        [
+          {
+            "fraction": "1/4"
+          },
+          {
+            "fraction": "3/4"
+          }
+        ]
+      ]
+    },
+    "gdal": false,
+    "id": "affine_identity",
+    "input": {
+      "domain": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "nodes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "target": [
+        {
+          "fraction": "1/4"
+        },
+        {
+          "fraction": "3/4"
+        }
+      ]
+    },
+    "populations": [
+      "affine"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "finite",
+      "outside_points": [],
+      "points": [
+        [
+          {
+            "fraction": "1/2"
+          },
+          {
+            "fraction": "3/4"
+          }
+        ]
+      ]
+    },
+    "gdal": false,
+    "id": "affine_reflection",
+    "input": {
+      "domain": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "nodes": [
+        [
+          8,
+          4
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          7,
+          1
+        ]
+      ],
+      "target": [
+        {
+          "fraction": "31/4"
+        },
+        {
+          "fraction": "7/4"
+        }
+      ]
+    },
+    "populations": [
+      "affine"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "finite",
+      "outside_points": [],
+      "points": [
+        [
+          {
+            "fraction": "1/4"
+          },
+          {
+            "fraction": "3/4"
+          }
+        ],
+        [
+          {
+            "fraction": "3/4"
+          },
+          {
+            "fraction": "1/4"
+          }
+        ]
+      ]
+    },
+    "gdal": false,
+    "id": "two_roots",
+    "input": {
+      "domain": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "nodes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "target": [
+        1,
+        {
+          "fraction": "3/16"
+        }
+      ]
+    },
+    "populations": [
+      "fold"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "finite",
+      "outside_points": [],
+      "points": [
+        [
+          {
+            "fraction": "1/2"
+          },
+          {
+            "fraction": "1/2"
+          }
+        ]
+      ]
+    },
+    "gdal": false,
+    "id": "double_root",
+    "input": {
+      "domain": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "nodes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "target": [
+        1,
+        {
+          "fraction": "1/4"
+        }
+      ]
+    },
+    "populations": [
+      "fold"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "finite",
+      "outside_points": [],
+      "points": [
+        [
+          {
+            "a": "1/2",
+            "b": "-1/2",
+            "sqrt": "1/2"
+          },
+          {
+            "a": "1/2",
+            "b": "1/2",
+            "sqrt": "1/2"
+          }
+        ],
+        [
+          {
+            "a": "1/2",
+            "b": "1/2",
+            "sqrt": "1/2"
+          },
+          {
+            "a": "1/2",
+            "b": "-1/2",
+            "sqrt": "1/2"
+          }
+        ]
+      ]
+    },
+    "gdal": false,
+    "id": "irrational_eighth",
+    "input": {
+      "domain": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "nodes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "target": [
+        1,
+        {
+          "fraction": "1/8"
+        }
+      ]
+    },
+    "populations": [
+      "irrational",
+      "fold"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "finite",
+      "outside_points": [],
+      "points": [
+        [
+          {
+            "a": "1/2",
+            "b": "-1/2",
+            "sqrt": "1/9007199254740992"
+          },
+          {
+            "a": "1/2",
+            "b": "1/2",
+            "sqrt": "1/9007199254740992"
+          }
+        ],
+        [
+          {
+            "a": "1/2",
+            "b": "1/2",
+            "sqrt": "1/9007199254740992"
+          },
+          {
+            "a": "1/2",
+            "b": "-1/2",
+            "sqrt": "1/9007199254740992"
+          }
+        ]
+      ]
+    },
+    "gdal": false,
+    "id": "irrational_near_fold",
+    "input": {
+      "domain": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "nodes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "target": [
+        1,
+        {
+          "fraction": "9007199254740991/36028797018963968"
+        }
+      ]
+    },
+    "populations": [
+      "irrational",
+      "fold"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "finite",
+      "outside_points": [],
+      "points": [
+        [
+          {
+            "a": "1/2",
+            "b": "-1/2",
+            "sqrt": "5/8"
+          },
+          {
+            "a": "1/2",
+            "b": "1/2",
+            "sqrt": "5/8"
+          }
+        ],
+        [
+          {
+            "a": "1/2",
+            "b": "1/2",
+            "sqrt": "5/8"
+          },
+          {
+            "a": "1/2",
+            "b": "-1/2",
+            "sqrt": "5/8"
+          }
+        ]
+      ]
+    },
+    "gdal": false,
+    "id": "irrational_three_32",
+    "input": {
+      "domain": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "nodes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "target": [
+        1,
+        {
+          "fraction": "3/32"
+        }
+      ]
+    },
+    "populations": [
+      "irrational",
+      "fold"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "absent",
+      "outside_points": [],
+      "points": []
+    },
+    "gdal": false,
+    "id": "negative_discriminant",
+    "input": {
+      "domain": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "nodes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "target": [
+        1,
+        {
+          "fraction": "4503599627370497/18014398509481984"
+        }
+      ]
+    },
+    "populations": [
+      "absence",
+      "fold"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "absent",
+      "outside_points": [],
+      "points": []
+    },
+    "gdal": false,
+    "id": "bbox_false_positive",
+    "input": {
+      "domain": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "nodes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          {
+            "fraction": "1/5"
+          },
+          {
+            "fraction": "1/5"
+          }
+        ]
+      ],
+      "target": [
+        {
+          "fraction": "9/10"
+        },
+        {
+          "fraction": "9/10"
+        }
+      ]
+    },
+    "populations": [
+      "absence"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "absent",
+      "outside_points": [],
+      "points": []
+    },
+    "gdal": false,
+    "id": "out_of_domain",
+    "input": {
+      "domain": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "nodes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "target": [
+        {
+          "fraction": "3/2"
+        },
+        {
+          "fraction": "1/2"
+        }
+      ]
+    },
+    "populations": [
+      "absence",
+      "clipped_domain"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "finite",
+      "outside_points": [],
+      "points": [
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "gdal": false,
+    "id": "point_domain",
+    "input": {
+      "domain": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "nodes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "target": [
+        1,
+        1
+      ]
+    },
+    "populations": [
+      "clipped_domain"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [
+        {
+          "domain": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "type": "rectangle"
+        }
+      ],
+      "kind": "continuum",
+      "outside_points": [],
+      "points": []
+    },
+    "gdal": false,
+    "id": "line_domain",
+    "input": {
+      "domain": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "nodes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "target": [
+        1,
+        0
+      ]
+    },
+    "populations": [
+      "clipped_domain",
+      "rank_one"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "absent",
+      "outside_points": [],
+      "points": []
+    },
+    "gdal": false,
+    "id": "line_absent",
+    "input": {
+      "domain": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "nodes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "target": [
+        1,
+        {
+          "fraction": "3/2"
+        }
+      ]
+    },
+    "populations": [
+      "clipped_domain",
+      "absence"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "finite",
+      "outside_points": [],
+      "points": [
+        [
+          {
+            "fraction": "1/2"
+          },
+          1
+        ]
+      ]
+    },
+    "gdal": false,
+    "id": "horizontal_domain",
+    "input": {
+      "domain": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "nodes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "target": [
+        {
+          "fraction": "1/2"
+        },
+        1
+      ]
+    },
+    "populations": [
+      "clipped_domain"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "absent",
+      "outside_points": [],
+      "points": []
+    },
+    "gdal": false,
+    "id": "empty_domain",
+    "input": {
+      "domain": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "nodes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "target": [
+        0,
+        0
+      ]
+    },
+    "populations": [
+      "clipped_domain",
+      "absence"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [
+        {
+          "domain": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "type": "rectangle"
+        }
+      ],
+      "kind": "continuum",
+      "outside_points": [],
+      "points": []
+    },
+    "gdal": false,
+    "id": "constant",
+    "input": {
+      "domain": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "nodes": [
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "target": [
+        2,
+        3
+      ]
+    },
+    "populations": [
+      "constant"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "absent",
+      "outside_points": [],
+      "points": []
+    },
+    "gdal": false,
+    "id": "constant_absent",
+    "input": {
+      "domain": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "nodes": [
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "target": [
+        2,
+        4
+      ]
+    },
+    "populations": [
+      "constant",
+      "absence"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [
+        {
+          "coefficients": [
+            1,
+            -1,
+            -1,
+            0
+          ],
+          "domain": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "type": "scalar_curve"
+        }
+      ],
+      "kind": "continuum",
+      "outside_points": [],
+      "points": []
+    },
+    "gdal": false,
+    "id": "diagonal",
+    "input": {
+      "domain": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "nodes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "target": [
+        1,
+        0
+      ]
+    },
+    "populations": [
+      "rank_one"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "absent",
+      "outside_points": [],
+      "points": []
+    },
+    "gdal": false,
+    "id": "rank_one_absent",
+    "input": {
+      "domain": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "nodes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "target": [
+        3,
+        0
+      ]
+    },
+    "populations": [
+      "rank_one",
+      "absence"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "finite",
+      "outside_points": [],
+      "points": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "gdal": false,
+    "id": "isolated_corner",
+    "input": {
+      "domain": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "nodes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "target": [
+        0,
+        0
+      ]
+    },
+    "populations": [
+      "rank_one"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "finite",
+      "outside_points": [],
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "gdal": false,
+    "id": "two_corners",
+    "input": {
+      "domain": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "nodes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "target": [
+        0,
+        0
+      ]
+    },
+    "populations": [
+      "rank_one"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [
+        {
+          "coefficients": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "domain": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "type": "scalar_curve"
+        }
+      ],
+      "kind": "continuum",
+      "outside_points": [],
+      "points": []
+    },
+    "gdal": false,
+    "id": "product_axes",
+    "input": {
+      "domain": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "nodes": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "target": [
+        0,
+        0
+      ]
+    },
+    "populations": [
+      "rank_one"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [
+        {
+          "coefficients": [
+            0,
+            1,
+            1,
+            -3
+          ],
+          "domain": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "excluded_points": [
+            [
+              0,
+              0
+            ]
+          ],
+          "type": "scalar_curve"
+        }
+      ],
+      "kind": "continuum",
+      "outside_points": [],
+      "points": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "gdal": false,
+    "id": "isolated_and_curve",
+    "input": {
+      "domain": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "nodes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "target": [
+        0,
+        0
+      ]
+    },
+    "populations": [
+      "rank_one"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [
+        {
+          "coefficients": [
+            1,
+            0,
+            0,
+            -4
+          ],
+          "domain": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "type": "scalar_curve"
+        }
+      ],
+      "kind": "continuum",
+      "outside_points": [],
+      "points": []
+    },
+    "gdal": false,
+    "id": "hyperbola",
+    "input": {
+      "domain": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "nodes": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "target": [
+        {
+          "fraction": "1/4"
+        },
+        0
+      ]
+    },
+    "populations": [
+      "rank_one"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [
+        {
+          "domain": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "type": "rectangle"
+        }
+      ],
+      "kind": "continuum",
+      "outside_points": [],
+      "points": []
+    },
+    "gdal": false,
+    "id": "zero_recovery",
+    "input": {
+      "domain": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "nodes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "target": [
+        0,
+        0
+      ]
+    },
+    "populations": [
+      "rank_one"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "absent",
+      "outside_points": [],
+      "points": []
+    },
+    "gdal": false,
+    "id": "extraneous_resultant",
+    "input": {
+      "domain": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "nodes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "target": [
+        0,
+        1
+      ]
+    },
+    "populations": [
+      "absence"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [
+        {
+          "domain": [
+            0,
+            1,
+            {
+              "fraction": "1/2"
+            },
+            {
+              "fraction": "1/2"
+            }
+          ],
+          "type": "rectangle"
+        }
+      ],
+      "kind": "continuum",
+      "outside_points": [],
+      "points": []
+    },
+    "gdal": false,
+    "id": "flat_x",
+    "input": {
+      "options": {
+        "band": false,
+        "shape": [
+          1,
+          1
+        ]
+      },
+      "target": [
+        5,
+        {
+          "fraction": "1/2"
+        }
+      ],
+      "xaxis": [
+        5,
+        5
+      ],
+      "yaxis": [
+        0,
+        1
+      ]
+    },
+    "populations": [
+      "flat_axis"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [
+        {
+          "domain": [
+            {
+              "fraction": "1/2"
+            },
+            {
+              "fraction": "1/2"
+            },
+            0,
+            1
+          ],
+          "type": "rectangle"
+        }
+      ],
+      "kind": "continuum",
+      "outside_points": [],
+      "points": []
+    },
+    "gdal": false,
+    "id": "flat_y",
+    "input": {
+      "options": {
+        "band": false,
+        "shape": [
+          1,
+          1
+        ]
+      },
+      "target": [
+        {
+          "fraction": "1/2"
+        },
+        5
+      ],
+      "xaxis": [
+        0,
+        1
+      ],
+      "yaxis": [
+        5,
+        5
+      ]
+    },
+    "populations": [
+      "flat_axis"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [
+        {
+          "domain": [
+            1,
+            2,
+            {
+              "fraction": "1/2"
+            },
+            {
+              "fraction": "1/2"
+            }
+          ],
+          "type": "rectangle"
+        }
+      ],
+      "kind": "continuum",
+      "outside_points": [],
+      "points": []
+    },
+    "gdal": false,
+    "id": "plateau",
+    "input": {
+      "options": {
+        "band": false,
+        "shape": [
+          3,
+          1
+        ]
+      },
+      "target": [
+        1,
+        {
+          "fraction": "1/2"
+        }
+      ],
+      "xaxis": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "yaxis": [
+        0,
+        1
+      ]
+    },
+    "populations": [
+      "flat_axis"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [
+        {
+          "domain": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "type": "rectangle"
+        }
+      ],
+      "kind": "continuum",
+      "outside_points": [],
+      "points": []
+    },
+    "gdal": false,
+    "id": "both_flat",
+    "input": {
+      "options": {
+        "band": false,
+        "shape": [
+          1,
+          1
+        ]
+      },
+      "target": [
+        5,
+        7
+      ],
+      "xaxis": [
+        5,
+        5
+      ],
+      "yaxis": [
+        7,
+        7
+      ]
+    },
+    "populations": [
+      "flat_axis"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [
+        {
+          "domain": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "type": "rectangle"
+        }
+      ],
+      "kind": "continuum",
+      "outside_points": [],
+      "points": []
+    },
+    "gdal": false,
+    "id": "flat_at_node",
+    "input": {
+      "options": {
+        "band": false,
+        "shape": [
+          1,
+          2
+        ]
+      },
+      "target": [
+        5,
+        1
+      ],
+      "xaxis": [
+        5,
+        5
+      ],
+      "yaxis": [
+        0,
+        1,
+        2
+      ]
+    },
+    "populations": [
+      "flat_axis"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [
+        {
+          "domain": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "type": "rectangle"
+        }
+      ],
+      "kind": "continuum",
+      "outside_points": [],
+      "points": []
+    },
+    "gdal": false,
+    "id": "flat_at_x_node",
+    "input": {
+      "options": {
+        "band": false,
+        "shape": [
+          2,
+          1
+        ]
+      },
+      "target": [
+        1,
+        5
+      ],
+      "xaxis": [
+        0,
+        1,
+        2
+      ],
+      "yaxis": [
+        5,
+        5
+      ]
+    },
+    "populations": [
+      "flat_axis"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "absent",
+      "outside_points": [],
+      "points": []
+    },
+    "gdal": false,
+    "id": "flat_absent",
+    "input": {
+      "options": {
+        "band": false,
+        "shape": [
+          1,
+          1
+        ]
+      },
+      "target": [
+        6,
+        {
+          "fraction": "1/2"
+        }
+      ],
+      "xaxis": [
+        5,
+        5
+      ],
+      "yaxis": [
+        0,
+        1
+      ]
+    },
+    "populations": [
+      "flat_axis",
+      "absence"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "finite",
+      "outside_points": [],
+      "points": [
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "gdal": false,
+    "id": "shared_edge",
+    "input": {
+      "options": {
+        "band": false,
+        "shape": [
+          2,
+          2
+        ]
+      },
+      "target": [
+        1,
+        1
+      ],
+      "xaxis": [
+        0,
+        1,
+        2
+      ],
+      "yaxis": [
+        0,
+        1,
+        2
+      ]
+    },
+    "populations": [
+      "shared_edge"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "finite",
+      "outside_points": [],
+      "points": [
+        [
+          {
+            "fraction": "1/2"
+          },
+          {
+            "fraction": "1/2"
+          }
+        ],
+        [
+          {
+            "fraction": "23/6"
+          },
+          {
+            "fraction": "1/2"
+          }
+        ],
+        [
+          {
+            "fraction": "9/2"
+          },
+          {
+            "fraction": "1/2"
+          }
+        ]
+      ]
+    },
+    "gdal": false,
+    "id": "remote_overlap",
+    "input": {
+      "options": {
+        "band": false,
+        "shape": [
+          5,
+          1
+        ]
+      },
+      "target": [
+        {
+          "fraction": "1/2"
+        },
+        {
+          "fraction": "1/2"
+        }
+      ],
+      "xaxis": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1
+      ],
+      "yaxis": [
+        0,
+        1
+      ]
+    },
+    "populations": [
+      "remote_overlap"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "absent",
+      "outside_points": [],
+      "points": []
+    },
+    "gdal": false,
+    "id": "hole",
+    "input": {
+      "options": {
+        "band": false,
+        "invalid": [
+          [
+            1,
+            1
+          ]
+        ],
+        "shape": [
+          3,
+          3
+        ]
+      },
+      "target": [
+        {
+          "fraction": "3/2"
+        },
+        {
+          "fraction": "3/2"
+        }
+      ],
+      "xaxis": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "yaxis": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "populations": [
+      "hole",
+      "absence"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "finite",
+      "outside_points": [],
+      "points": [
+        [
+          1,
+          {
+            "fraction": "1/2"
+          }
+        ]
+      ]
+    },
+    "gdal": false,
+    "id": "hole_shared_edge",
+    "input": {
+      "options": {
+        "band": false,
+        "invalid": [
+          [
+            0,
+            0
+          ]
+        ],
+        "shape": [
+          2,
+          1
+        ]
+      },
+      "target": [
+        1,
+        {
+          "fraction": "1/2"
+        }
+      ],
+      "xaxis": [
+        0,
+        1,
+        2
+      ],
+      "yaxis": [
+        0,
+        1
+      ]
+    },
+    "populations": [
+      "hole",
+      "shared_edge"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "finite",
+      "outside_points": [
+        [
+          3,
+          {
+            "fraction": "1/2"
+          }
+        ]
+      ],
+      "points": [
+        [
+          3,
+          {
+            "fraction": "1/2"
+          }
+        ]
+      ]
+    },
+    "gdal": false,
+    "id": "at_W",
+    "input": {
+      "options": {
+        "band": true,
+        "shape": [
+          3,
+          3
+        ]
+      },
+      "target": [
+        3,
+        {
+          "fraction": "1/2"
+        }
+      ],
+      "xaxis": [
+        0,
+        1,
+        2
+      ],
+      "yaxis": [
+        0,
+        1,
+        2
+      ]
+    },
+    "populations": [
+      "outer_band"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "absent",
+      "outside_points": [],
+      "points": []
+    },
+    "gdal": false,
+    "id": "beyond_W",
+    "input": {
+      "options": {
+        "band": true,
+        "shape": [
+          3,
+          3
+        ]
+      },
+      "target": [
+        {
+          "fraction": "6755399441055745/2251799813685248"
+        },
+        {
+          "fraction": "1/2"
+        }
+      ],
+      "xaxis": [
+        0,
+        1,
+        2
+      ],
+      "yaxis": [
+        0,
+        1,
+        2
+      ]
+    },
+    "populations": [
+      "outer_band"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "finite",
+      "outside_points": [],
+      "points": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "gdal": false,
+    "id": "center_lower",
+    "input": {
+      "options": {
+        "band": true,
+        "center": true,
+        "shape": [
+          3,
+          3
+        ]
+      },
+      "target": [
+        {
+          "fraction": "-1/2"
+        },
+        {
+          "fraction": "1/2"
+        }
+      ],
+      "xaxis": [
+        0,
+        1,
+        2
+      ],
+      "yaxis": [
+        0,
+        1,
+        2
+      ]
+    },
+    "populations": [
+      "outer_band"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "absent",
+      "outside_points": [],
+      "points": []
+    },
+    "gdal": false,
+    "id": "center_below",
+    "input": {
+      "options": {
+        "band": true,
+        "center": true,
+        "shape": [
+          3,
+          3
+        ]
+      },
+      "target": [
+        {
+          "fraction": "-4503599627370497/9007199254740992"
+        },
+        {
+          "fraction": "1/2"
+        }
+      ],
+      "xaxis": [
+        0,
+        1,
+        2
+      ],
+      "yaxis": [
+        0,
+        1,
+        2
+      ]
+    },
+    "populations": [
+      "outer_band"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "absent",
+      "outside_points": [],
+      "points": []
+    },
+    "gdal": false,
+    "id": "incomplete_edge",
+    "input": {
+      "options": {
+        "band": true,
+        "invalid": [
+          [
+            2,
+            0
+          ]
+        ],
+        "shape": [
+          3,
+          3
+        ]
+      },
+      "target": [
+        {
+          "fraction": "5/2"
+        },
+        {
+          "fraction": "1/2"
+        }
+      ],
+      "xaxis": [
+        0,
+        1,
+        2
+      ],
+      "yaxis": [
+        0,
+        1,
+        2
+      ]
+    },
+    "populations": [
+      "outer_band"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "finite",
+      "outside_points": [],
+      "points": [
+        [
+          {
+            "fraction": "11/4"
+          },
+          {
+            "fraction": "11/4"
+          }
+        ]
+      ]
+    },
+    "gdal": false,
+    "id": "corner",
+    "input": {
+      "options": {
+        "band": true,
+        "shape": [
+          3,
+          3
+        ]
+      },
+      "target": [
+        {
+          "fraction": "11/4"
+        },
+        {
+          "fraction": "11/4"
+        }
+      ],
+      "xaxis": [
+        0,
+        1,
+        2
+      ],
+      "yaxis": [
+        0,
+        1,
+        2
+      ]
+    },
+    "populations": [
+      "outer_band"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "finite",
+      "outside_points": [
+        [
+          3,
+          3
+        ]
+      ],
+      "points": [
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    "gdal": false,
+    "id": "at_WH",
+    "input": {
+      "options": {
+        "band": true,
+        "shape": [
+          3,
+          3
+        ]
+      },
+      "target": [
+        3,
+        3
+      ],
+      "xaxis": [
+        0,
+        1,
+        2
+      ],
+      "yaxis": [
+        0,
+        1,
+        2
+      ]
+    },
+    "populations": [
+      "outer_band"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "finite",
+      "outside_points": [
+        [
+          2,
+          2
+        ]
+      ],
+      "points": [
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    "gdal": false,
+    "id": "one_corner",
+    "input": {
+      "options": {
+        "band": true,
+        "shape": [
+          2,
+          2
+        ]
+      },
+      "target": [
+        2,
+        2
+      ],
+      "xaxis": [
+        0,
+        1
+      ],
+      "yaxis": [
+        0,
+        1
+      ]
+    },
+    "populations": [
+      "outer_band",
+      "clipped_domain"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "finite",
+      "outside_points": [],
+      "points": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "gdal": false,
+    "id": "one_center_lower",
+    "input": {
+      "options": {
+        "band": true,
+        "center": true,
+        "shape": [
+          2,
+          2
+        ]
+      },
+      "target": [
+        {
+          "fraction": "-1/2"
+        },
+        {
+          "fraction": "-1/2"
+        }
+      ],
+      "xaxis": [
+        0,
+        1
+      ],
+      "yaxis": [
+        0,
+        1
+      ]
+    },
+    "populations": [
+      "outer_band",
+      "clipped_domain"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "finite",
+      "outside_points": [
+        [
+          2,
+          2
+        ]
+      ],
+      "points": [
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    "gdal": false,
+    "id": "one_center_upper",
+    "input": {
+      "options": {
+        "band": true,
+        "center": true,
+        "shape": [
+          2,
+          2
+        ]
+      },
+      "target": [
+        {
+          "fraction": "3/2"
+        },
+        {
+          "fraction": "3/2"
+        }
+      ],
+      "xaxis": [
+        0,
+        1
+      ],
+      "yaxis": [
+        0,
+        1
+      ]
+    },
+    "populations": [
+      "outer_band",
+      "clipped_domain"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "absent",
+      "outside_points": [],
+      "points": []
+    },
+    "gdal": false,
+    "id": "one_center_beyond",
+    "input": {
+      "options": {
+        "band": true,
+        "center": true,
+        "shape": [
+          2,
+          2
+        ]
+      },
+      "target": [
+        {
+          "fraction": "6755399441055745/4503599627370496"
+        },
+        0
+      ],
+      "xaxis": [
+        0,
+        1
+      ],
+      "yaxis": [
+        0,
+        1
+      ]
+    },
+    "populations": [
+      "outer_band",
+      "clipped_domain"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "finite",
+      "outside_points": [],
+      "points": [
+        [
+          0,
+          {
+            "fraction": "1/2"
+          }
+        ]
+      ]
+    },
+    "gdal": false,
+    "id": "signed_edge",
+    "input": {
+      "options": {
+        "band": true,
+        "offset": [
+          2,
+          0
+        ],
+        "shape": [
+          2,
+          2
+        ],
+        "step": [
+          -1,
+          1
+        ]
+      },
+      "target": [
+        2,
+        {
+          "fraction": "1/2"
+        }
+      ],
+      "xaxis": [
+        0,
+        1
+      ],
+      "yaxis": [
+        0,
+        1
+      ]
+    },
+    "populations": [
+      "outer_band",
+      "clipped_domain"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "finite",
+      "outside_points": [],
+      "points": [
+        [
+          {
+            "fraction": "2"
+          },
+          {
+            "fraction": "7/2"
+          }
+        ]
+      ]
+    },
+    "gdal": false,
+    "id": "band_corner_lower_x_edge",
+    "input": {
+      "options": {
+        "band": true,
+        "center": false,
+        "offset": [
+          2,
+          3
+        ],
+        "shape": [
+          8,
+          8
+        ]
+      },
+      "target": [
+        {
+          "fraction": "0"
+        },
+        {
+          "fraction": "1/2"
+        }
+      ],
+      "xaxis": [
+        0,
+        1
+      ],
+      "yaxis": [
+        0,
+        1
+      ]
+    },
+    "populations": [
+      "outer_band",
+      "clipped_domain",
+      "band_limits",
+      "corner_lower_band"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "absent",
+      "outside_points": [],
+      "points": []
+    },
+    "gdal": false,
+    "id": "band_corner_lower_x_beyond",
+    "input": {
+      "options": {
+        "band": true,
+        "center": false,
+        "offset": [
+          2,
+          3
+        ],
+        "shape": [
+          8,
+          8
+        ]
+      },
+      "target": [
+        {
+          "fraction": "-1/202402253307310618352495346718917307049556649764142118356901358027430339567995346891960383701437124495187077864316811911389808737385793476867013399940738509921517424276566361364466907742093216341239767678472745068562007483424692698618103355649159556340810056512358769552333414615230502532186327508646006263307707741093494784"
+        },
+        {
+          "fraction": "1/2"
+        }
+      ],
+      "xaxis": [
+        0,
+        1
+      ],
+      "yaxis": [
+        0,
+        1
+      ]
+    },
+    "populations": [
+      "outer_band",
+      "clipped_domain",
+      "band_limits",
+      "corner_lower_band"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "finite",
+      "outside_points": [],
+      "points": [
+        [
+          {
+            "fraction": "4"
+          },
+          {
+            "fraction": "7/2"
+          }
+        ]
+      ]
+    },
+    "gdal": false,
+    "id": "band_corner_upper_x_edge",
+    "input": {
+      "options": {
+        "band": true,
+        "center": false,
+        "offset": [
+          2,
+          3
+        ],
+        "shape": [
+          8,
+          8
+        ]
+      },
+      "target": [
+        {
+          "fraction": "2"
+        },
+        {
+          "fraction": "1/2"
+        }
+      ],
+      "xaxis": [
+        0,
+        1
+      ],
+      "yaxis": [
+        0,
+        1
+      ]
+    },
+    "populations": [
+      "outer_band",
+      "clipped_domain",
+      "band_limits",
+      "corner_upper_band"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "absent",
+      "outside_points": [],
+      "points": []
+    },
+    "gdal": false,
+    "id": "band_corner_upper_x_beyond",
+    "input": {
+      "options": {
+        "band": true,
+        "center": false,
+        "offset": [
+          2,
+          3
+        ],
+        "shape": [
+          8,
+          8
+        ]
+      },
+      "target": [
+        {
+          "fraction": "4503599627370497/2251799813685248"
+        },
+        {
+          "fraction": "1/2"
+        }
+      ],
+      "xaxis": [
+        0,
+        1
+      ],
+      "yaxis": [
+        0,
+        1
+      ]
+    },
+    "populations": [
+      "outer_band",
+      "clipped_domain",
+      "band_limits",
+      "corner_upper_band"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "finite",
+      "outside_points": [],
+      "points": [
+        [
+          {
+            "fraction": "5/2"
+          },
+          {
+            "fraction": "3"
+          }
+        ]
+      ]
+    },
+    "gdal": false,
+    "id": "band_corner_lower_y_edge",
+    "input": {
+      "options": {
+        "band": true,
+        "center": false,
+        "offset": [
+          2,
+          3
+        ],
+        "shape": [
+          8,
+          8
+        ]
+      },
+      "target": [
+        {
+          "fraction": "1/2"
+        },
+        {
+          "fraction": "0"
+        }
+      ],
+      "xaxis": [
+        0,
+        1
+      ],
+      "yaxis": [
+        0,
+        1
+      ]
+    },
+    "populations": [
+      "outer_band",
+      "clipped_domain",
+      "band_limits",
+      "corner_lower_band"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "absent",
+      "outside_points": [],
+      "points": []
+    },
+    "gdal": false,
+    "id": "band_corner_lower_y_beyond",
+    "input": {
+      "options": {
+        "band": true,
+        "center": false,
+        "offset": [
+          2,
+          3
+        ],
+        "shape": [
+          8,
+          8
+        ]
+      },
+      "target": [
+        {
+          "fraction": "1/2"
+        },
+        {
+          "fraction": "-1/202402253307310618352495346718917307049556649764142118356901358027430339567995346891960383701437124495187077864316811911389808737385793476867013399940738509921517424276566361364466907742093216341239767678472745068562007483424692698618103355649159556340810056512358769552333414615230502532186327508646006263307707741093494784"
+        }
+      ],
+      "xaxis": [
+        0,
+        1
+      ],
+      "yaxis": [
+        0,
+        1
+      ]
+    },
+    "populations": [
+      "outer_band",
+      "clipped_domain",
+      "band_limits",
+      "corner_lower_band"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "finite",
+      "outside_points": [],
+      "points": [
+        [
+          {
+            "fraction": "5/2"
+          },
+          {
+            "fraction": "5"
+          }
+        ]
+      ]
+    },
+    "gdal": false,
+    "id": "band_corner_upper_y_edge",
+    "input": {
+      "options": {
+        "band": true,
+        "center": false,
+        "offset": [
+          2,
+          3
+        ],
+        "shape": [
+          8,
+          8
+        ]
+      },
+      "target": [
+        {
+          "fraction": "1/2"
+        },
+        {
+          "fraction": "2"
+        }
+      ],
+      "xaxis": [
+        0,
+        1
+      ],
+      "yaxis": [
+        0,
+        1
+      ]
+    },
+    "populations": [
+      "outer_band",
+      "clipped_domain",
+      "band_limits",
+      "corner_upper_band"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "absent",
+      "outside_points": [],
+      "points": []
+    },
+    "gdal": false,
+    "id": "band_corner_upper_y_beyond",
+    "input": {
+      "options": {
+        "band": true,
+        "center": false,
+        "offset": [
+          2,
+          3
+        ],
+        "shape": [
+          8,
+          8
+        ]
+      },
+      "target": [
+        {
+          "fraction": "1/2"
+        },
+        {
+          "fraction": "4503599627370497/2251799813685248"
+        }
+      ],
+      "xaxis": [
+        0,
+        1
+      ],
+      "yaxis": [
+        0,
+        1
+      ]
+    },
+    "populations": [
+      "outer_band",
+      "clipped_domain",
+      "band_limits",
+      "corner_upper_band"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "finite",
+      "outside_points": [],
+      "points": [
+        [
+          {
+            "fraction": "2"
+          },
+          {
+            "fraction": "4"
+          }
+        ]
+      ]
+    },
+    "gdal": false,
+    "id": "band_center_lower_x_edge",
+    "input": {
+      "options": {
+        "band": true,
+        "center": true,
+        "offset": [
+          2,
+          3
+        ],
+        "shape": [
+          8,
+          8
+        ]
+      },
+      "target": [
+        {
+          "fraction": "-1/2"
+        },
+        {
+          "fraction": "1/2"
+        }
+      ],
+      "xaxis": [
+        0,
+        1
+      ],
+      "yaxis": [
+        0,
+        1
+      ]
+    },
+    "populations": [
+      "outer_band",
+      "clipped_domain",
+      "band_limits",
+      "center_lower_band"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "absent",
+      "outside_points": [],
+      "points": []
+    },
+    "gdal": false,
+    "id": "band_center_lower_x_beyond",
+    "input": {
+      "options": {
+        "band": true,
+        "center": true,
+        "offset": [
+          2,
+          3
+        ],
+        "shape": [
+          8,
+          8
+        ]
+      },
+      "target": [
+        {
+          "fraction": "-4503599627370497/9007199254740992"
+        },
+        {
+          "fraction": "1/2"
+        }
+      ],
+      "xaxis": [
+        0,
+        1
+      ],
+      "yaxis": [
+        0,
+        1
+      ]
+    },
+    "populations": [
+      "outer_band",
+      "clipped_domain",
+      "band_limits",
+      "center_lower_band"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "finite",
+      "outside_points": [],
+      "points": [
+        [
+          {
+            "fraction": "4"
+          },
+          {
+            "fraction": "4"
+          }
+        ]
+      ]
+    },
+    "gdal": false,
+    "id": "band_center_upper_x_edge",
+    "input": {
+      "options": {
+        "band": true,
+        "center": true,
+        "offset": [
+          2,
+          3
+        ],
+        "shape": [
+          8,
+          8
+        ]
+      },
+      "target": [
+        {
+          "fraction": "3/2"
+        },
+        {
+          "fraction": "1/2"
+        }
+      ],
+      "xaxis": [
+        0,
+        1
+      ],
+      "yaxis": [
+        0,
+        1
+      ]
+    },
+    "populations": [
+      "outer_band",
+      "clipped_domain",
+      "band_limits",
+      "center_upper_band"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "absent",
+      "outside_points": [],
+      "points": []
+    },
+    "gdal": false,
+    "id": "band_center_upper_x_beyond",
+    "input": {
+      "options": {
+        "band": true,
+        "center": true,
+        "offset": [
+          2,
+          3
+        ],
+        "shape": [
+          8,
+          8
+        ]
+      },
+      "target": [
+        {
+          "fraction": "6755399441055745/4503599627370496"
+        },
+        {
+          "fraction": "1/2"
+        }
+      ],
+      "xaxis": [
+        0,
+        1
+      ],
+      "yaxis": [
+        0,
+        1
+      ]
+    },
+    "populations": [
+      "outer_band",
+      "clipped_domain",
+      "band_limits",
+      "center_upper_band"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "finite",
+      "outside_points": [],
+      "points": [
+        [
+          {
+            "fraction": "3"
+          },
+          {
+            "fraction": "3"
+          }
+        ]
+      ]
+    },
+    "gdal": false,
+    "id": "band_center_lower_y_edge",
+    "input": {
+      "options": {
+        "band": true,
+        "center": true,
+        "offset": [
+          2,
+          3
+        ],
+        "shape": [
+          8,
+          8
+        ]
+      },
+      "target": [
+        {
+          "fraction": "1/2"
+        },
+        {
+          "fraction": "-1/2"
+        }
+      ],
+      "xaxis": [
+        0,
+        1
+      ],
+      "yaxis": [
+        0,
+        1
+      ]
+    },
+    "populations": [
+      "outer_band",
+      "clipped_domain",
+      "band_limits",
+      "center_lower_band"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "absent",
+      "outside_points": [],
+      "points": []
+    },
+    "gdal": false,
+    "id": "band_center_lower_y_beyond",
+    "input": {
+      "options": {
+        "band": true,
+        "center": true,
+        "offset": [
+          2,
+          3
+        ],
+        "shape": [
+          8,
+          8
+        ]
+      },
+      "target": [
+        {
+          "fraction": "1/2"
+        },
+        {
+          "fraction": "-4503599627370497/9007199254740992"
+        }
+      ],
+      "xaxis": [
+        0,
+        1
+      ],
+      "yaxis": [
+        0,
+        1
+      ]
+    },
+    "populations": [
+      "outer_band",
+      "clipped_domain",
+      "band_limits",
+      "center_lower_band"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "finite",
+      "outside_points": [],
+      "points": [
+        [
+          {
+            "fraction": "3"
+          },
+          {
+            "fraction": "5"
+          }
+        ]
+      ]
+    },
+    "gdal": false,
+    "id": "band_center_upper_y_edge",
+    "input": {
+      "options": {
+        "band": true,
+        "center": true,
+        "offset": [
+          2,
+          3
+        ],
+        "shape": [
+          8,
+          8
+        ]
+      },
+      "target": [
+        {
+          "fraction": "1/2"
+        },
+        {
+          "fraction": "3/2"
+        }
+      ],
+      "xaxis": [
+        0,
+        1
+      ],
+      "yaxis": [
+        0,
+        1
+      ]
+    },
+    "populations": [
+      "outer_band",
+      "clipped_domain",
+      "band_limits",
+      "center_upper_band"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "absent",
+      "outside_points": [],
+      "points": []
+    },
+    "gdal": false,
+    "id": "band_center_upper_y_beyond",
+    "input": {
+      "options": {
+        "band": true,
+        "center": true,
+        "offset": [
+          2,
+          3
+        ],
+        "shape": [
+          8,
+          8
+        ]
+      },
+      "target": [
+        {
+          "fraction": "1/2"
+        },
+        {
+          "fraction": "6755399441055745/4503599627370496"
+        }
+      ],
+      "xaxis": [
+        0,
+        1
+      ],
+      "yaxis": [
+        0,
+        1
+      ]
+    },
+    "populations": [
+      "outer_band",
+      "clipped_domain",
+      "band_limits",
+      "center_upper_band"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "finite",
+      "outside_points": [],
+      "points": [
+        [
+          {
+            "fraction": "7/3"
+          },
+          {
+            "fraction": "1/2"
+          }
+        ]
+      ]
+    },
+    "gdal": false,
+    "id": "band_interior_upper_x",
+    "input": {
+      "options": {
+        "band": true,
+        "center": false,
+        "shape": [
+          3,
+          1
+        ]
+      },
+      "target": [
+        {
+          "fraction": "4"
+        },
+        {
+          "fraction": "1/2"
+        }
+      ],
+      "xaxis": [
+        0,
+        1,
+        3,
+        6
+      ],
+      "yaxis": [
+        0,
+        1
+      ]
+    },
+    "populations": [
+      "outer_band",
+      "clipped_domain",
+      "band_limits",
+      "interior_upper_band"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "finite",
+      "outside_points": [],
+      "points": [
+        [
+          {
+            "fraction": "1"
+          },
+          {
+            "fraction": "1"
+          }
+        ]
+      ]
+    },
+    "gdal": false,
+    "id": "band_interior_lower_x",
+    "input": {
+      "options": {
+        "band": true,
+        "center": true,
+        "shape": [
+          4,
+          2
+        ]
+      },
+      "target": [
+        {
+          "fraction": "1/2"
+        },
+        {
+          "fraction": "1/2"
+        }
+      ],
+      "xaxis": [
+        0,
+        1,
+        3,
+        6
+      ],
+      "yaxis": [
+        0,
+        1
+      ]
+    },
+    "populations": [
+      "outer_band",
+      "clipped_domain",
+      "band_limits",
+      "interior_lower_band"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "finite",
+      "outside_points": [],
+      "points": [
+        [
+          {
+            "fraction": "1/2"
+          },
+          {
+            "fraction": "7/3"
+          }
+        ]
+      ]
+    },
+    "gdal": false,
+    "id": "band_interior_upper_y",
+    "input": {
+      "options": {
+        "band": true,
+        "center": false,
+        "shape": [
+          1,
+          3
+        ]
+      },
+      "target": [
+        {
+          "fraction": "1/2"
+        },
+        {
+          "fraction": "4"
+        }
+      ],
+      "xaxis": [
+        0,
+        1
+      ],
+      "yaxis": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    "populations": [
+      "outer_band",
+      "clipped_domain",
+      "band_limits",
+      "interior_upper_band"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "finite",
+      "outside_points": [],
+      "points": [
+        [
+          {
+            "fraction": "1"
+          },
+          {
+            "fraction": "1"
+          }
+        ]
+      ]
+    },
+    "gdal": false,
+    "id": "band_interior_lower_y",
+    "input": {
+      "options": {
+        "band": true,
+        "center": true,
+        "shape": [
+          2,
+          4
+        ]
+      },
+      "target": [
+        {
+          "fraction": "1/2"
+        },
+        {
+          "fraction": "1/2"
+        }
+      ],
+      "xaxis": [
+        0,
+        1
+      ],
+      "yaxis": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    "populations": [
+      "outer_band",
+      "clipped_domain",
+      "band_limits",
+      "interior_lower_band"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [
+        {
+          "coefficients": [
+            1,
+            0,
+            0,
+            -4
+          ],
+          "domain": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "type": "scalar_curve"
+        }
+      ],
+      "kind": "continuum",
+      "outside_points": [],
+      "points": []
+    },
+    "gdal": false,
+    "id": "dense_curve",
+    "input": {
+      "options": {
+        "band": false,
+        "offset": [
+          0,
+          0
+        ],
+        "shape": [
+          2,
+          1
+        ],
+        "step": [
+          1,
+          1
+        ]
+      },
+      "target": [
+        {
+          "fraction": "1/4"
+        },
+        0
+      ],
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "populations": [
+      "dense_curve"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [
+        {
+          "coefficients": [
+            1,
+            0,
+            -8,
+            4
+          ],
+          "domain": [
+            1,
+            2,
+            0,
+            1
+          ],
+          "type": "scalar_curve"
+        }
+      ],
+      "kind": "continuum",
+      "outside_points": [],
+      "points": []
+    },
+    "gdal": false,
+    "id": "signed_curve",
+    "input": {
+      "options": {
+        "band": false,
+        "offset": [
+          2,
+          0
+        ],
+        "shape": [
+          2,
+          1
+        ],
+        "step": [
+          -1,
+          1
+        ]
+      },
+      "target": [
+        {
+          "fraction": "1/4"
+        },
+        0
+      ],
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "populations": [
+      "dense_curve"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [
+        {
+          "coefficients": [
+            -34,
+            14,
+            10,
+            -4
+          ],
+          "domain": [
+            {
+              "fraction": "5/2"
+            },
+            {
+              "fraction": "7/2"
+            },
+            {
+              "fraction": "7/2"
+            },
+            {
+              "fraction": "9/2"
+            }
+          ],
+          "type": "scalar_curve"
+        }
+      ],
+      "kind": "continuum",
+      "outside_points": [],
+      "points": []
+    },
+    "gdal": false,
+    "id": "source_hyperbola",
+    "input": {
+      "options": {
+        "band": false,
+        "center": true,
+        "invalid": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "offset": [
+          1,
+          2
+        ],
+        "shape": [
+          5,
+          6
+        ]
+      },
+      "target": [
+        {
+          "fraction": "1/4"
+        },
+        0
+      ],
+      "x": [
+        [
+          9,
+          9,
+          9
+        ],
+        [
+          9,
+          0,
+          0
+        ],
+        [
+          9,
+          0,
+          1
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "populations": [
+      "dense_curve"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [
+        {
+          "coefficients": [
+            {
+              "fraction": "-129/4"
+            },
+            {
+              "fraction": "23/2"
+            },
+            {
+              "fraction": "17/2"
+            },
+            -3
+          ],
+          "domain": [
+            {
+              "fraction": "5/2"
+            },
+            {
+              "fraction": "7/2"
+            },
+            {
+              "fraction": "7/2"
+            },
+            {
+              "fraction": "9/2"
+            }
+          ],
+          "excluded_points": [
+            [
+              {
+                "fraction": "5/2"
+              },
+              {
+                "fraction": "7/2"
+              }
+            ]
+          ],
+          "type": "scalar_curve"
+        }
+      ],
+      "kind": "continuum",
+      "outside_points": [],
+      "points": [
+        [
+          {
+            "fraction": "5/2"
+          },
+          {
+            "fraction": "7/2"
+          }
+        ]
+      ]
+    },
+    "gdal": false,
+    "id": "source_isolated_curve",
+    "input": {
+      "options": {
+        "band": false,
+        "center": true,
+        "invalid": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "offset": [
+          1,
+          2
+        ],
+        "shape": [
+          5,
+          6
+        ]
+      },
+      "target": [
+        0,
+        0
+      ],
+      "x": [
+        [
+          9,
+          9,
+          9
+        ],
+        [
+          9,
+          0,
+          1
+        ],
+        [
+          9,
+          1,
+          -1
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "populations": [
+      "dense_curve"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "finite",
+      "outside_points": [],
+      "points": [
+        [
+          {
+            "fraction": "3/2"
+          },
+          {
+            "fraction": "5/8"
+          }
+        ]
+      ]
+    },
+    "gdal": false,
+    "id": "signed_center_step",
+    "input": {
+      "options": {
+        "band": true,
+        "center": true,
+        "offset": [
+          3,
+          0
+        ],
+        "shape": [
+          4,
+          2
+        ],
+        "step": [
+          -2,
+          {
+            "fraction": "1/2"
+          }
+        ]
+      },
+      "target": [
+        {
+          "fraction": "1/4"
+        },
+        {
+          "fraction": "3/4"
+        }
+      ],
+      "xaxis": [
+        0,
+        1
+      ],
+      "yaxis": [
+        0,
+        1
+      ]
+    },
+    "populations": [
+      "outer_band",
+      "clipped_domain"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "absent",
+      "outside_points": [],
+      "points": []
+    },
+    "gdal": false,
+    "id": "physical_clip",
+    "input": {
+      "options": {
+        "band": true,
+        "shape": [
+          3,
+          2
+        ],
+        "step": [
+          2,
+          1
+        ]
+      },
+      "target": [
+        {
+          "fraction": "7/4"
+        },
+        {
+          "fraction": "1/2"
+        }
+      ],
+      "xaxis": [
+        0,
+        1
+      ],
+      "yaxis": [
+        0,
+        1
+      ]
+    },
+    "populations": [
+      "outer_band",
+      "clipped_domain",
+      "absence"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "finite",
+      "outside_points": [],
+      "points": [
+        [
+          {
+            "fraction": "3/2"
+          },
+          {
+            "fraction": "5/2"
+          }
+        ]
+      ]
+    },
+    "gdal": true,
+    "id": "gdal_corner",
+    "input": {
+      "options": {
+        "band": true,
+        "shape": [
+          4,
+          4
+        ]
+      },
+      "target": [
+        {
+          "fraction": "3/2"
+        },
+        {
+          "fraction": "5/2"
+        }
+      ],
+      "xaxis": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "yaxis": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "populations": [
+      "affine"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "finite",
+      "outside_points": [],
+      "points": [
+        [
+          {
+            "fraction": "3/4"
+          },
+          {
+            "fraction": "7/4"
+          }
+        ]
+      ]
+    },
+    "gdal": true,
+    "id": "gdal_center",
+    "input": {
+      "options": {
+        "band": true,
+        "center": true,
+        "shape": [
+          4,
+          4
+        ]
+      },
+      "target": [
+        {
+          "fraction": "1/4"
+        },
+        {
+          "fraction": "5/4"
+        }
+      ],
+      "xaxis": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "yaxis": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "populations": [
+      "affine"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "finite",
+      "outside_points": [],
+      "points": [
+        [
+          {
+            "fraction": "7/2"
+          },
+          {
+            "fraction": "5/2"
+          }
+        ]
+      ]
+    },
+    "gdal": true,
+    "id": "gdal_outer_7/2",
+    "input": {
+      "options": {
+        "band": true,
+        "shape": [
+          4,
+          4
+        ]
+      },
+      "target": [
+        {
+          "fraction": "147/32"
+        },
+        {
+          "fraction": "5/2"
+        }
+      ],
+      "x": [
+        [
+          {
+            "fraction": "0"
+          },
+          {
+            "fraction": "1"
+          },
+          {
+            "fraction": "2"
+          },
+          {
+            "fraction": "3"
+          }
+        ],
+        [
+          {
+            "fraction": "0"
+          },
+          {
+            "fraction": "9/8"
+          },
+          {
+            "fraction": "9/4"
+          },
+          {
+            "fraction": "27/8"
+          }
+        ],
+        [
+          {
+            "fraction": "0"
+          },
+          {
+            "fraction": "5/4"
+          },
+          {
+            "fraction": "5/2"
+          },
+          {
+            "fraction": "15/4"
+          }
+        ],
+        [
+          {
+            "fraction": "0"
+          },
+          {
+            "fraction": "11/8"
+          },
+          {
+            "fraction": "11/4"
+          },
+          {
+            "fraction": "33/8"
+          }
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          3,
+          3,
+          3,
+          3
+        ]
+      ]
+    },
+    "populations": [
+      "outer_band"
+    ]
+  },
+  {
+    "expected": {
+      "continua": [],
+      "kind": "finite",
+      "outside_points": [],
+      "points": [
+        [
+          {
+            "fraction": "15/4"
+          },
+          {
+            "fraction": "15/4"
+          }
+        ]
+      ]
+    },
+    "gdal": true,
+    "id": "gdal_outer_15/4",
+    "input": {
+      "options": {
+        "band": true,
+        "shape": [
+          4,
+          4
+        ]
+      },
+      "target": [
+        {
+          "fraction": "705/128"
+        },
+        {
+          "fraction": "15/4"
+        }
+      ],
+      "x": [
+        [
+          {
+            "fraction": "0"
+          },
+          {
+            "fraction": "1"
+          },
+          {
+            "fraction": "2"
+          },
+          {
+            "fraction": "3"
+          }
+        ],
+        [
+          {
+            "fraction": "0"
+          },
+          {
+            "fraction": "9/8"
+          },
+          {
+            "fraction": "9/4"
+          },
+          {
+            "fraction": "27/8"
+          }
+        ],
+        [
+          {
+            "fraction": "0"
+          },
+          {
+            "fraction": "5/4"
+          },
+          {
+            "fraction": "5/2"
+          },
+          {
+            "fraction": "15/4"
+          }
+        ],
+        [
+          {
+            "fraction": "0"
+          },
+          {
+            "fraction": "11/8"
+          },
+          {
+            "fraction": "11/4"
+          },
+          {
+            "fraction": "33/8"
+          }
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          3,
+          3,
+          3,
+          3
+        ]
+      ]
+    },
+    "populations": [
+      "outer_band"
+    ]
+  }
+]

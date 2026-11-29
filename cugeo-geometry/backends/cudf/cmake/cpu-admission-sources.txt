@@ -1,0 +1,48 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+# cugeo-geometry-cudf's CPU-only program admission: PV, the Read binding schema,
+# StagePlan and the stream contract (src/stage_plan/stage_roles.cpp), and the
+# table descriptor preflight (src/table_validation.cpp). These
+# sources compile with a host C++20 compiler alone (no CUDA, libcudf or RMM).
+#
+# One path under src/ per line, relative to backends/cudf; lines
+# starting with '#' are comments.
+# Read by CMakeLists.txt (the src/stage_plan/ entries join the native runtime
+# and cugeo_geometry_cudf_stage_program_builder_test; the others join
+# cugeo_geometry_cudf_record_core) and by crates/cases/build.rs (the
+# tier-0 native admission and table preflight oracle). A source added here
+# must stay CPU-only.
+src/context_core.cpp
+src/date_trunc.cpp
+src/identity.cpp
+src/program_copy.cpp
+src/program_execution_schema.cpp
+src/program_validation.cpp
+src/program_validation_calls.cpp
+src/program_validation_demands.cpp
+src/program_validation_functions.cpp
+src/program_validation_records.cpp
+src/program_validation_support.cpp
+src/program_validation_window.cpp
+src/read_binding_validation.cpp
+src/sha256.cpp
+src/stage_plan/stage_hull_members_rule.cpp
+src/stage_plan/stage_knn_group_bound_rule.cpp
+src/stage_plan/stage_plan.cpp
+src/stage_plan/stage_plan_expressions.cpp
+src/stage_plan/stage_plan_functions.cpp
+src/stage_plan/stage_plan_pairs.cpp
+src/stage_plan/stage_plan_regions.cpp
+src/stage_plan/stage_plan_relations.cpp
+src/stage_plan/stage_plan_windows.cpp
+src/stage_plan/stage_qual_order.cpp
+src/stage_plan/stage_region_point_count_rule.cpp
+src/stage_plan/stage_region_reduction_rule.cpp
+src/stage_plan/stage_region_shape.cpp
+src/stage_plan/stage_roles.cpp
+src/stage_plan/stage_segments.cpp
+src/stage_plan/stage_runtime_plan.cpp
+src/stage_plan/stage_strategy.cpp
+
+src/table_validation.cpp

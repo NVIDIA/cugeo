@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+parent = "none"
+class = "novel"
+expect = "reference"
+family = "input"
+nearest = "Q3"
+why = "SELECT * over zone: text and raw nullable WKB Binary polygon columns"
+
+[admission]
+outcome = "admit"
+tier0 = true
+
+[compare]
+oracle = "duckdb,sedonadb"
+order = "ordered"
+ties = "none"
+values = "exact"

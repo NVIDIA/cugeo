@@ -1,0 +1,9 @@
+{"left_srid":4326,"name":"nan_equal_4326","radius":"NaN","result":false,"right_srid":4326,"sqlstate":null}
+{"left_srid":0,"name":"nan_equal_zero","radius":"NaN","result":false,"right_srid":0,"sqlstate":null}
+{"left_srid":0,"name":"nan_mixed_left_zero","radius":"NaN","result":null,"right_srid":4326,"sqlstate":"XX000"}
+{"left_srid":4326,"name":"nan_mixed_right_zero","radius":"NaN","result":null,"right_srid":0,"sqlstate":"XX000"}
+{"left_srid":3857,"name":"nan_mixed_nonzero","radius":"NaN","result":null,"right_srid":4326,"sqlstate":"XX000"}
+{"left_srid":0,"name":"negative_before_mixed","radius":"-1","result":null,"right_srid":4326,"sqlstate":"XX000"}
+{"left_srids":[4326,4326],"name":"nan_join_equal_4326","radius":"NaN","right_srids":[4326,4326],"rows":0,"sqlstate":null}
+{"left_srids":[0,4326],"name":"nan_join_left_mixed","radius":"NaN","right_srids":[0],"rows":null,"sqlstate":"XX000"}
+{"left_srids":[0],"name":"nan_join_right_mixed","radius":"NaN","right_srids":[0,4326],"rows":null,"sqlstate":"XX000"}

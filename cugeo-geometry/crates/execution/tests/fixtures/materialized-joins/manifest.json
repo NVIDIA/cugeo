@@ -1,0 +1,1647 @@
+{
+ "capture_sha256": "c5988ced7b94464a7b32f7dee8f0fcf7803254fe24c6a8b54605a3b2ee56bbb4",
+ "cases": [
+  {
+   "building": "building-undeclared.parquet",
+   "distances": [],
+   "expected": "chain-dwithin.tsv",
+   "name": "undeclared-chain-dwithin",
+   "ordered": true,
+   "sql": "chain-dwithin.sql",
+   "trip": "trip-undeclared.parquet",
+   "types": "ii",
+   "zone": "zone-undeclared.parquet"
+  },
+  {
+   "building": "building-undeclared.parquet",
+   "distances": [],
+   "expected": "chain-swapped.tsv",
+   "name": "undeclared-chain-swapped",
+   "ordered": true,
+   "sql": "chain-swapped.sql",
+   "trip": "trip-undeclared.parquet",
+   "types": "ii",
+   "zone": "zone-undeclared.parquet"
+  },
+  {
+   "building": "building-undeclared.parquet",
+   "distances": [],
+   "expected": "chain-intersects.tsv",
+   "name": "undeclared-chain-intersects",
+   "ordered": true,
+   "sql": "chain-intersects.sql",
+   "trip": "trip-undeclared.parquet",
+   "types": "ii",
+   "zone": "zone-undeclared.parquet"
+  },
+  {
+   "building": "building-undeclared.parquet",
+   "distances": [],
+   "expected": "chain-within.tsv",
+   "name": "undeclared-chain-within",
+   "ordered": true,
+   "sql": "chain-within.sql",
+   "trip": "trip-undeclared.parquet",
+   "types": "ii",
+   "zone": "zone-undeclared.parquet"
+  },
+  {
+   "building": "building-undeclared.parquet",
+   "distances": [],
+   "expected": "cte-renamed.tsv",
+   "name": "undeclared-cte-renamed",
+   "ordered": true,
+   "sql": "cte-renamed.sql",
+   "trip": "trip-undeclared.parquet",
+   "types": "ii",
+   "zone": "zone-undeclared.parquet"
+  },
+  {
+   "building": "building-undeclared.parquet",
+   "distances": [],
+   "expected": "cte-left.tsv",
+   "name": "undeclared-cte-left",
+   "ordered": true,
+   "sql": "cte-left.sql",
+   "trip": "trip-undeclared.parquet",
+   "types": "ii",
+   "zone": "zone-undeclared.parquet"
+  },
+  {
+   "building": "building-undeclared.parquet",
+   "distances": [],
+   "expected": "equi-pairs.tsv",
+   "name": "undeclared-equi-pairs",
+   "ordered": true,
+   "sql": "equi-pairs.sql",
+   "trip": "trip-undeclared.parquet",
+   "types": "ii",
+   "zone": "zone-undeclared.parquet"
+  },
+  {
+   "building": "building-undeclared.parquet",
+   "distances": [],
+   "expected": "point-side-moves.tsv",
+   "name": "undeclared-point-side-moves",
+   "ordered": true,
+   "sql": "point-side-moves.sql",
+   "trip": "trip-undeclared.parquet",
+   "types": "ii",
+   "zone": "zone-undeclared.parquet"
+  },
+  {
+   "building": "building-undeclared.parquet",
+   "distances": [
+    1
+   ],
+   "expected": "knn-target-pairs.tsv",
+   "name": "undeclared-knn-target-pairs",
+   "ordered": false,
+   "sql": "knn-target-pairs.sql",
+   "trip": "trip-undeclared.parquet",
+   "types": "if",
+   "zone": "zone-undeclared.parquet"
+  },
+  {
+   "building": "building-declared.parquet",
+   "distances": [],
+   "expected": "chain-dwithin.tsv",
+   "name": "declared-chain-dwithin",
+   "ordered": true,
+   "sql": "chain-dwithin.sql",
+   "trip": "trip-declared.parquet",
+   "types": "ii",
+   "zone": "zone-declared.parquet"
+  },
+  {
+   "building": "building-declared.parquet",
+   "distances": [],
+   "expected": "chain-swapped.tsv",
+   "name": "declared-chain-swapped",
+   "ordered": true,
+   "sql": "chain-swapped.sql",
+   "trip": "trip-declared.parquet",
+   "types": "ii",
+   "zone": "zone-declared.parquet"
+  },
+  {
+   "building": "building-declared.parquet",
+   "distances": [],
+   "expected": "chain-intersects.tsv",
+   "name": "declared-chain-intersects",
+   "ordered": true,
+   "sql": "chain-intersects.sql",
+   "trip": "trip-declared.parquet",
+   "types": "ii",
+   "zone": "zone-declared.parquet"
+  },
+  {
+   "building": "building-declared.parquet",
+   "distances": [],
+   "expected": "chain-within.tsv",
+   "name": "declared-chain-within",
+   "ordered": true,
+   "sql": "chain-within.sql",
+   "trip": "trip-declared.parquet",
+   "types": "ii",
+   "zone": "zone-declared.parquet"
+  },
+  {
+   "building": "building-declared.parquet",
+   "distances": [],
+   "expected": "cte-renamed.tsv",
+   "name": "declared-cte-renamed",
+   "ordered": true,
+   "sql": "cte-renamed.sql",
+   "trip": "trip-declared.parquet",
+   "types": "ii",
+   "zone": "zone-declared.parquet"
+  },
+  {
+   "building": "building-declared.parquet",
+   "distances": [],
+   "expected": "cte-left.tsv",
+   "name": "declared-cte-left",
+   "ordered": true,
+   "sql": "cte-left.sql",
+   "trip": "trip-declared.parquet",
+   "types": "ii",
+   "zone": "zone-declared.parquet"
+  },
+  {
+   "building": "building-declared.parquet",
+   "distances": [],
+   "expected": "equi-pairs.tsv",
+   "name": "declared-equi-pairs",
+   "ordered": true,
+   "sql": "equi-pairs.sql",
+   "trip": "trip-declared.parquet",
+   "types": "ii",
+   "zone": "zone-declared.parquet"
+  },
+  {
+   "building": "building-declared.parquet",
+   "distances": [],
+   "expected": "point-side-moves.tsv",
+   "name": "declared-point-side-moves",
+   "ordered": true,
+   "sql": "point-side-moves.sql",
+   "trip": "trip-declared.parquet",
+   "types": "ii",
+   "zone": "zone-declared.parquet"
+  },
+  {
+   "building": "building-declared.parquet",
+   "distances": [
+    1
+   ],
+   "expected": "knn-target-pairs.tsv",
+   "name": "declared-knn-target-pairs",
+   "ordered": false,
+   "sql": "knn-target-pairs.sql",
+   "trip": "trip-declared.parquet",
+   "types": "if",
+   "zone": "zone-declared.parquet"
+  }
+ ],
+ "distance_scale": 45.0,
+ "eager_joins": [
+  {
+   "expected": "eager-point-point-inner.tsv",
+   "how": "inner",
+   "left": "point",
+   "name": "eager-point-point-inner",
+   "right": "point",
+   "sql": "eager-point-point-inner.sql"
+  },
+  {
+   "expected": "eager-point-point-left.tsv",
+   "how": "left",
+   "left": "point",
+   "name": "eager-point-point-left",
+   "right": "point",
+   "sql": "eager-point-point-left.sql"
+  },
+  {
+   "expected": "eager-point-polygon-inner.tsv",
+   "how": "inner",
+   "left": "point",
+   "name": "eager-point-polygon-inner",
+   "right": "polygon",
+   "sql": "eager-point-polygon-inner.sql"
+  },
+  {
+   "expected": "eager-point-polygon-left.tsv",
+   "how": "left",
+   "left": "point",
+   "name": "eager-point-polygon-left",
+   "right": "polygon",
+   "sql": "eager-point-polygon-left.sql"
+  },
+  {
+   "expected": "eager-point-multipolygon-inner.tsv",
+   "how": "inner",
+   "left": "point",
+   "name": "eager-point-multipolygon-inner",
+   "right": "multipolygon",
+   "sql": "eager-point-multipolygon-inner.sql"
+  },
+  {
+   "expected": "eager-point-multipolygon-left.tsv",
+   "how": "left",
+   "left": "point",
+   "name": "eager-point-multipolygon-left",
+   "right": "multipolygon",
+   "sql": "eager-point-multipolygon-left.sql"
+  },
+  {
+   "expected": "eager-point-mixed-inner.tsv",
+   "how": "inner",
+   "left": "point",
+   "name": "eager-point-mixed-inner",
+   "right": "mixed",
+   "sql": "eager-point-mixed-inner.sql"
+  },
+  {
+   "expected": "eager-point-mixed-left.tsv",
+   "how": "left",
+   "left": "point",
+   "name": "eager-point-mixed-left",
+   "right": "mixed",
+   "sql": "eager-point-mixed-left.sql"
+  },
+  {
+   "expected": "eager-polygon-point-inner.tsv",
+   "how": "inner",
+   "left": "polygon",
+   "name": "eager-polygon-point-inner",
+   "right": "point",
+   "sql": "eager-polygon-point-inner.sql"
+  },
+  {
+   "expected": "eager-polygon-point-left.tsv",
+   "how": "left",
+   "left": "polygon",
+   "name": "eager-polygon-point-left",
+   "right": "point",
+   "sql": "eager-polygon-point-left.sql"
+  },
+  {
+   "expected": "eager-polygon-polygon-inner.tsv",
+   "how": "inner",
+   "left": "polygon",
+   "name": "eager-polygon-polygon-inner",
+   "right": "polygon",
+   "sql": "eager-polygon-polygon-inner.sql"
+  },
+  {
+   "expected": "eager-polygon-polygon-left.tsv",
+   "how": "left",
+   "left": "polygon",
+   "name": "eager-polygon-polygon-left",
+   "right": "polygon",
+   "sql": "eager-polygon-polygon-left.sql"
+  },
+  {
+   "expected": "eager-polygon-multipolygon-inner.tsv",
+   "how": "inner",
+   "left": "polygon",
+   "name": "eager-polygon-multipolygon-inner",
+   "right": "multipolygon",
+   "sql": "eager-polygon-multipolygon-inner.sql"
+  },
+  {
+   "expected": "eager-polygon-multipolygon-left.tsv",
+   "how": "left",
+   "left": "polygon",
+   "name": "eager-polygon-multipolygon-left",
+   "right": "multipolygon",
+   "sql": "eager-polygon-multipolygon-left.sql"
+  },
+  {
+   "expected": "eager-polygon-mixed-inner.tsv",
+   "how": "inner",
+   "left": "polygon",
+   "name": "eager-polygon-mixed-inner",
+   "right": "mixed",
+   "sql": "eager-polygon-mixed-inner.sql"
+  },
+  {
+   "expected": "eager-polygon-mixed-left.tsv",
+   "how": "left",
+   "left": "polygon",
+   "name": "eager-polygon-mixed-left",
+   "right": "mixed",
+   "sql": "eager-polygon-mixed-left.sql"
+  },
+  {
+   "expected": "eager-multipolygon-point-inner.tsv",
+   "how": "inner",
+   "left": "multipolygon",
+   "name": "eager-multipolygon-point-inner",
+   "right": "point",
+   "sql": "eager-multipolygon-point-inner.sql"
+  },
+  {
+   "expected": "eager-multipolygon-point-left.tsv",
+   "how": "left",
+   "left": "multipolygon",
+   "name": "eager-multipolygon-point-left",
+   "right": "point",
+   "sql": "eager-multipolygon-point-left.sql"
+  },
+  {
+   "expected": "eager-multipolygon-polygon-inner.tsv",
+   "how": "inner",
+   "left": "multipolygon",
+   "name": "eager-multipolygon-polygon-inner",
+   "right": "polygon",
+   "sql": "eager-multipolygon-polygon-inner.sql"
+  },
+  {
+   "expected": "eager-multipolygon-polygon-left.tsv",
+   "how": "left",
+   "left": "multipolygon",
+   "name": "eager-multipolygon-polygon-left",
+   "right": "polygon",
+   "sql": "eager-multipolygon-polygon-left.sql"
+  },
+  {
+   "expected": "eager-multipolygon-multipolygon-inner.tsv",
+   "how": "inner",
+   "left": "multipolygon",
+   "name": "eager-multipolygon-multipolygon-inner",
+   "right": "multipolygon",
+   "sql": "eager-multipolygon-multipolygon-inner.sql"
+  },
+  {
+   "expected": "eager-multipolygon-multipolygon-left.tsv",
+   "how": "left",
+   "left": "multipolygon",
+   "name": "eager-multipolygon-multipolygon-left",
+   "right": "multipolygon",
+   "sql": "eager-multipolygon-multipolygon-left.sql"
+  },
+  {
+   "expected": "eager-multipolygon-mixed-inner.tsv",
+   "how": "inner",
+   "left": "multipolygon",
+   "name": "eager-multipolygon-mixed-inner",
+   "right": "mixed",
+   "sql": "eager-multipolygon-mixed-inner.sql"
+  },
+  {
+   "expected": "eager-multipolygon-mixed-left.tsv",
+   "how": "left",
+   "left": "multipolygon",
+   "name": "eager-multipolygon-mixed-left",
+   "right": "mixed",
+   "sql": "eager-multipolygon-mixed-left.sql"
+  },
+  {
+   "expected": "eager-mixed-point-inner.tsv",
+   "how": "inner",
+   "left": "mixed",
+   "name": "eager-mixed-point-inner",
+   "right": "point",
+   "sql": "eager-mixed-point-inner.sql"
+  },
+  {
+   "expected": "eager-mixed-point-left.tsv",
+   "how": "left",
+   "left": "mixed",
+   "name": "eager-mixed-point-left",
+   "right": "point",
+   "sql": "eager-mixed-point-left.sql"
+  },
+  {
+   "expected": "eager-mixed-polygon-inner.tsv",
+   "how": "inner",
+   "left": "mixed",
+   "name": "eager-mixed-polygon-inner",
+   "right": "polygon",
+   "sql": "eager-mixed-polygon-inner.sql"
+  },
+  {
+   "expected": "eager-mixed-polygon-left.tsv",
+   "how": "left",
+   "left": "mixed",
+   "name": "eager-mixed-polygon-left",
+   "right": "polygon",
+   "sql": "eager-mixed-polygon-left.sql"
+  },
+  {
+   "expected": "eager-mixed-multipolygon-inner.tsv",
+   "how": "inner",
+   "left": "mixed",
+   "name": "eager-mixed-multipolygon-inner",
+   "right": "multipolygon",
+   "sql": "eager-mixed-multipolygon-inner.sql"
+  },
+  {
+   "expected": "eager-mixed-multipolygon-left.tsv",
+   "how": "left",
+   "left": "mixed",
+   "name": "eager-mixed-multipolygon-left",
+   "right": "multipolygon",
+   "sql": "eager-mixed-multipolygon-left.sql"
+  },
+  {
+   "expected": "eager-mixed-mixed-inner.tsv",
+   "how": "inner",
+   "left": "mixed",
+   "name": "eager-mixed-mixed-inner",
+   "right": "mixed",
+   "sql": "eager-mixed-mixed-inner.sql"
+  },
+  {
+   "expected": "eager-mixed-mixed-left.tsv",
+   "how": "left",
+   "left": "mixed",
+   "name": "eager-mixed-mixed-left",
+   "right": "mixed",
+   "sql": "eager-mixed-mixed-left.sql"
+  }
+ ],
+ "generator": "not in the repository: tools/materialized_joins_file_fixture.py; removed with the live PostGIS reference",
+ "joins": [
+  {
+   "columns": [
+    [
+     "id",
+     "bigint"
+    ],
+    [
+     "payload_left",
+     "text"
+    ],
+    [
+     "bin_left",
+     "bytea"
+    ],
+    [
+     "geom",
+     "geometry"
+    ],
+    [
+     "zone_id",
+     "bigint"
+    ],
+    [
+     "payload_right",
+     "text"
+    ],
+    [
+     "bin_right",
+     "bytea"
+    ]
+   ],
+   "expected": "join-points-inner-intersects.tsv",
+   "how": "inner",
+   "left": "points",
+   "name": "join-points-inner-intersects",
+   "predicate": "intersects",
+   "right": "regions",
+   "sql": "join-points-inner-intersects.sql"
+  },
+  {
+   "columns": [
+    [
+     "id",
+     "bigint"
+    ],
+    [
+     "payload_left",
+     "text"
+    ],
+    [
+     "bin_left",
+     "bytea"
+    ],
+    [
+     "geom",
+     "geometry"
+    ],
+    [
+     "zone_id",
+     "bigint"
+    ],
+    [
+     "payload_right",
+     "text"
+    ],
+    [
+     "bin_right",
+     "bytea"
+    ]
+   ],
+   "expected": "join-points-left-intersects.tsv",
+   "how": "left",
+   "left": "points",
+   "name": "join-points-left-intersects",
+   "predicate": "intersects",
+   "right": "regions",
+   "sql": "join-points-left-intersects.sql"
+  },
+  {
+   "columns": [
+    [
+     "zone_id",
+     "bigint"
+    ],
+    [
+     "payload_left",
+     "text"
+    ],
+    [
+     "bin_left",
+     "bytea"
+    ],
+    [
+     "geom",
+     "geometry"
+    ],
+    [
+     "id",
+     "bigint"
+    ],
+    [
+     "payload_right",
+     "text"
+    ],
+    [
+     "bin_right",
+     "bytea"
+    ]
+   ],
+   "expected": "join-regions-inner-intersects.tsv",
+   "how": "inner",
+   "left": "regions",
+   "name": "join-regions-inner-intersects",
+   "predicate": "intersects",
+   "right": "points",
+   "sql": "join-regions-inner-intersects.sql"
+  },
+  {
+   "columns": [
+    [
+     "zone_id",
+     "bigint"
+    ],
+    [
+     "payload_left",
+     "text"
+    ],
+    [
+     "bin_left",
+     "bytea"
+    ],
+    [
+     "geom",
+     "geometry"
+    ],
+    [
+     "id",
+     "bigint"
+    ],
+    [
+     "payload_right",
+     "text"
+    ],
+    [
+     "bin_right",
+     "bytea"
+    ]
+   ],
+   "expected": "join-regions-left-intersects.tsv",
+   "how": "left",
+   "left": "regions",
+   "name": "join-regions-left-intersects",
+   "predicate": "intersects",
+   "right": "points",
+   "sql": "join-regions-left-intersects.sql"
+  },
+  {
+   "columns": [
+    [
+     "id",
+     "bigint"
+    ],
+    [
+     "payload_left",
+     "text"
+    ],
+    [
+     "bin_left",
+     "bytea"
+    ],
+    [
+     "geom",
+     "geometry"
+    ],
+    [
+     "zone_id",
+     "bigint"
+    ],
+    [
+     "payload_right",
+     "text"
+    ],
+    [
+     "bin_right",
+     "bytea"
+    ]
+   ],
+   "expected": "join-points-inner-contains.tsv",
+   "how": "inner",
+   "left": "points",
+   "name": "join-points-inner-contains",
+   "predicate": "contains",
+   "right": "regions",
+   "sql": "join-points-inner-contains.sql"
+  },
+  {
+   "columns": [
+    [
+     "id",
+     "bigint"
+    ],
+    [
+     "payload_left",
+     "text"
+    ],
+    [
+     "bin_left",
+     "bytea"
+    ],
+    [
+     "geom",
+     "geometry"
+    ],
+    [
+     "zone_id",
+     "bigint"
+    ],
+    [
+     "payload_right",
+     "text"
+    ],
+    [
+     "bin_right",
+     "bytea"
+    ]
+   ],
+   "expected": "join-points-left-contains.tsv",
+   "how": "left",
+   "left": "points",
+   "name": "join-points-left-contains",
+   "predicate": "contains",
+   "right": "regions",
+   "sql": "join-points-left-contains.sql"
+  },
+  {
+   "columns": [
+    [
+     "zone_id",
+     "bigint"
+    ],
+    [
+     "payload_left",
+     "text"
+    ],
+    [
+     "bin_left",
+     "bytea"
+    ],
+    [
+     "geom",
+     "geometry"
+    ],
+    [
+     "id",
+     "bigint"
+    ],
+    [
+     "payload_right",
+     "text"
+    ],
+    [
+     "bin_right",
+     "bytea"
+    ]
+   ],
+   "expected": "join-regions-inner-contains.tsv",
+   "how": "inner",
+   "left": "regions",
+   "name": "join-regions-inner-contains",
+   "predicate": "contains",
+   "right": "points",
+   "sql": "join-regions-inner-contains.sql"
+  },
+  {
+   "columns": [
+    [
+     "zone_id",
+     "bigint"
+    ],
+    [
+     "payload_left",
+     "text"
+    ],
+    [
+     "bin_left",
+     "bytea"
+    ],
+    [
+     "geom",
+     "geometry"
+    ],
+    [
+     "id",
+     "bigint"
+    ],
+    [
+     "payload_right",
+     "text"
+    ],
+    [
+     "bin_right",
+     "bytea"
+    ]
+   ],
+   "expected": "join-regions-left-contains.tsv",
+   "how": "left",
+   "left": "regions",
+   "name": "join-regions-left-contains",
+   "predicate": "contains",
+   "right": "points",
+   "sql": "join-regions-left-contains.sql"
+  },
+  {
+   "columns": [
+    [
+     "id",
+     "bigint"
+    ],
+    [
+     "payload_left",
+     "text"
+    ],
+    [
+     "bin_left",
+     "bytea"
+    ],
+    [
+     "geom",
+     "geometry"
+    ],
+    [
+     "zone_id",
+     "bigint"
+    ],
+    [
+     "payload_right",
+     "text"
+    ],
+    [
+     "bin_right",
+     "bytea"
+    ]
+   ],
+   "expected": "join-points-inner-within.tsv",
+   "how": "inner",
+   "left": "points",
+   "name": "join-points-inner-within",
+   "predicate": "within",
+   "right": "regions",
+   "sql": "join-points-inner-within.sql"
+  },
+  {
+   "columns": [
+    [
+     "id",
+     "bigint"
+    ],
+    [
+     "payload_left",
+     "text"
+    ],
+    [
+     "bin_left",
+     "bytea"
+    ],
+    [
+     "geom",
+     "geometry"
+    ],
+    [
+     "zone_id",
+     "bigint"
+    ],
+    [
+     "payload_right",
+     "text"
+    ],
+    [
+     "bin_right",
+     "bytea"
+    ]
+   ],
+   "expected": "join-points-left-within.tsv",
+   "how": "left",
+   "left": "points",
+   "name": "join-points-left-within",
+   "predicate": "within",
+   "right": "regions",
+   "sql": "join-points-left-within.sql"
+  },
+  {
+   "columns": [
+    [
+     "zone_id",
+     "bigint"
+    ],
+    [
+     "payload_left",
+     "text"
+    ],
+    [
+     "bin_left",
+     "bytea"
+    ],
+    [
+     "geom",
+     "geometry"
+    ],
+    [
+     "id",
+     "bigint"
+    ],
+    [
+     "payload_right",
+     "text"
+    ],
+    [
+     "bin_right",
+     "bytea"
+    ]
+   ],
+   "expected": "join-regions-inner-within.tsv",
+   "how": "inner",
+   "left": "regions",
+   "name": "join-regions-inner-within",
+   "predicate": "within",
+   "right": "points",
+   "sql": "join-regions-inner-within.sql"
+  },
+  {
+   "columns": [
+    [
+     "zone_id",
+     "bigint"
+    ],
+    [
+     "payload_left",
+     "text"
+    ],
+    [
+     "bin_left",
+     "bytea"
+    ],
+    [
+     "geom",
+     "geometry"
+    ],
+    [
+     "id",
+     "bigint"
+    ],
+    [
+     "payload_right",
+     "text"
+    ],
+    [
+     "bin_right",
+     "bytea"
+    ]
+   ],
+   "expected": "join-regions-left-within.tsv",
+   "how": "left",
+   "left": "regions",
+   "name": "join-regions-left-within",
+   "predicate": "within",
+   "right": "points",
+   "sql": "join-regions-left-within.sql"
+  },
+  {
+   "columns": [
+    [
+     "id",
+     "bigint"
+    ],
+    [
+     "payload_left",
+     "text"
+    ],
+    [
+     "bin_left",
+     "bytea"
+    ],
+    [
+     "geom",
+     "geometry"
+    ],
+    [
+     "zone_id",
+     "bigint"
+    ],
+    [
+     "payload_right",
+     "text"
+    ],
+    [
+     "bin_right",
+     "bytea"
+    ]
+   ],
+   "expected": "join-points-inner-covers.tsv",
+   "how": "inner",
+   "left": "points",
+   "name": "join-points-inner-covers",
+   "predicate": "covers",
+   "right": "regions",
+   "sql": "join-points-inner-covers.sql"
+  },
+  {
+   "columns": [
+    [
+     "id",
+     "bigint"
+    ],
+    [
+     "payload_left",
+     "text"
+    ],
+    [
+     "bin_left",
+     "bytea"
+    ],
+    [
+     "geom",
+     "geometry"
+    ],
+    [
+     "zone_id",
+     "bigint"
+    ],
+    [
+     "payload_right",
+     "text"
+    ],
+    [
+     "bin_right",
+     "bytea"
+    ]
+   ],
+   "expected": "join-points-left-covers.tsv",
+   "how": "left",
+   "left": "points",
+   "name": "join-points-left-covers",
+   "predicate": "covers",
+   "right": "regions",
+   "sql": "join-points-left-covers.sql"
+  },
+  {
+   "columns": [
+    [
+     "zone_id",
+     "bigint"
+    ],
+    [
+     "payload_left",
+     "text"
+    ],
+    [
+     "bin_left",
+     "bytea"
+    ],
+    [
+     "geom",
+     "geometry"
+    ],
+    [
+     "id",
+     "bigint"
+    ],
+    [
+     "payload_right",
+     "text"
+    ],
+    [
+     "bin_right",
+     "bytea"
+    ]
+   ],
+   "expected": "join-regions-inner-covers.tsv",
+   "how": "inner",
+   "left": "regions",
+   "name": "join-regions-inner-covers",
+   "predicate": "covers",
+   "right": "points",
+   "sql": "join-regions-inner-covers.sql"
+  },
+  {
+   "columns": [
+    [
+     "zone_id",
+     "bigint"
+    ],
+    [
+     "payload_left",
+     "text"
+    ],
+    [
+     "bin_left",
+     "bytea"
+    ],
+    [
+     "geom",
+     "geometry"
+    ],
+    [
+     "id",
+     "bigint"
+    ],
+    [
+     "payload_right",
+     "text"
+    ],
+    [
+     "bin_right",
+     "bytea"
+    ]
+   ],
+   "expected": "join-regions-left-covers.tsv",
+   "how": "left",
+   "left": "regions",
+   "name": "join-regions-left-covers",
+   "predicate": "covers",
+   "right": "points",
+   "sql": "join-regions-left-covers.sql"
+  },
+  {
+   "columns": [
+    [
+     "id",
+     "bigint"
+    ],
+    [
+     "payload_left",
+     "text"
+    ],
+    [
+     "bin_left",
+     "bytea"
+    ],
+    [
+     "geom",
+     "geometry"
+    ],
+    [
+     "zone_id",
+     "bigint"
+    ],
+    [
+     "payload_right",
+     "text"
+    ],
+    [
+     "bin_right",
+     "bytea"
+    ]
+   ],
+   "expected": "join-points-inner-covered_by.tsv",
+   "how": "inner",
+   "left": "points",
+   "name": "join-points-inner-covered_by",
+   "predicate": "covered_by",
+   "right": "regions",
+   "sql": "join-points-inner-covered_by.sql"
+  },
+  {
+   "columns": [
+    [
+     "id",
+     "bigint"
+    ],
+    [
+     "payload_left",
+     "text"
+    ],
+    [
+     "bin_left",
+     "bytea"
+    ],
+    [
+     "geom",
+     "geometry"
+    ],
+    [
+     "zone_id",
+     "bigint"
+    ],
+    [
+     "payload_right",
+     "text"
+    ],
+    [
+     "bin_right",
+     "bytea"
+    ]
+   ],
+   "expected": "join-points-left-covered_by.tsv",
+   "how": "left",
+   "left": "points",
+   "name": "join-points-left-covered_by",
+   "predicate": "covered_by",
+   "right": "regions",
+   "sql": "join-points-left-covered_by.sql"
+  },
+  {
+   "columns": [
+    [
+     "zone_id",
+     "bigint"
+    ],
+    [
+     "payload_left",
+     "text"
+    ],
+    [
+     "bin_left",
+     "bytea"
+    ],
+    [
+     "geom",
+     "geometry"
+    ],
+    [
+     "id",
+     "bigint"
+    ],
+    [
+     "payload_right",
+     "text"
+    ],
+    [
+     "bin_right",
+     "bytea"
+    ]
+   ],
+   "expected": "join-regions-inner-covered_by.tsv",
+   "how": "inner",
+   "left": "regions",
+   "name": "join-regions-inner-covered_by",
+   "predicate": "covered_by",
+   "right": "points",
+   "sql": "join-regions-inner-covered_by.sql"
+  },
+  {
+   "columns": [
+    [
+     "zone_id",
+     "bigint"
+    ],
+    [
+     "payload_left",
+     "text"
+    ],
+    [
+     "bin_left",
+     "bytea"
+    ],
+    [
+     "geom",
+     "geometry"
+    ],
+    [
+     "id",
+     "bigint"
+    ],
+    [
+     "payload_right",
+     "text"
+    ],
+    [
+     "bin_right",
+     "bytea"
+    ]
+   ],
+   "expected": "join-regions-left-covered_by.tsv",
+   "how": "left",
+   "left": "regions",
+   "name": "join-regions-left-covered_by",
+   "predicate": "covered_by",
+   "right": "points",
+   "sql": "join-regions-left-covered_by.sql"
+  },
+  {
+   "columns": [
+    [
+     "id",
+     "bigint"
+    ],
+    [
+     "payload_left",
+     "text"
+    ],
+    [
+     "bin_left",
+     "bytea"
+    ],
+    [
+     "geom",
+     "geometry"
+    ],
+    [
+     "zone_id",
+     "bigint"
+    ],
+    [
+     "payload_right",
+     "text"
+    ],
+    [
+     "bin_right",
+     "bytea"
+    ]
+   ],
+   "expected": "join-points-inner-touches.tsv",
+   "how": "inner",
+   "left": "points",
+   "name": "join-points-inner-touches",
+   "predicate": "touches",
+   "right": "regions",
+   "sql": "join-points-inner-touches.sql"
+  },
+  {
+   "columns": [
+    [
+     "id",
+     "bigint"
+    ],
+    [
+     "payload_left",
+     "text"
+    ],
+    [
+     "bin_left",
+     "bytea"
+    ],
+    [
+     "geom",
+     "geometry"
+    ],
+    [
+     "zone_id",
+     "bigint"
+    ],
+    [
+     "payload_right",
+     "text"
+    ],
+    [
+     "bin_right",
+     "bytea"
+    ]
+   ],
+   "expected": "join-points-left-touches.tsv",
+   "how": "left",
+   "left": "points",
+   "name": "join-points-left-touches",
+   "predicate": "touches",
+   "right": "regions",
+   "sql": "join-points-left-touches.sql"
+  },
+  {
+   "columns": [
+    [
+     "zone_id",
+     "bigint"
+    ],
+    [
+     "payload_left",
+     "text"
+    ],
+    [
+     "bin_left",
+     "bytea"
+    ],
+    [
+     "geom",
+     "geometry"
+    ],
+    [
+     "id",
+     "bigint"
+    ],
+    [
+     "payload_right",
+     "text"
+    ],
+    [
+     "bin_right",
+     "bytea"
+    ]
+   ],
+   "expected": "join-regions-inner-touches.tsv",
+   "how": "inner",
+   "left": "regions",
+   "name": "join-regions-inner-touches",
+   "predicate": "touches",
+   "right": "points",
+   "sql": "join-regions-inner-touches.sql"
+  },
+  {
+   "columns": [
+    [
+     "zone_id",
+     "bigint"
+    ],
+    [
+     "payload_left",
+     "text"
+    ],
+    [
+     "bin_left",
+     "bytea"
+    ],
+    [
+     "geom",
+     "geometry"
+    ],
+    [
+     "id",
+     "bigint"
+    ],
+    [
+     "payload_right",
+     "text"
+    ],
+    [
+     "bin_right",
+     "bytea"
+    ]
+   ],
+   "expected": "join-regions-left-touches.tsv",
+   "how": "left",
+   "left": "regions",
+   "name": "join-regions-left-touches",
+   "predicate": "touches",
+   "right": "points",
+   "sql": "join-regions-left-touches.sql"
+  },
+  {
+   "columns": [
+    [
+     "zone_id_left",
+     "bigint"
+    ],
+    [
+     "payload_left",
+     "text"
+    ],
+    [
+     "bin_left",
+     "bytea"
+    ],
+    [
+     "geom",
+     "geometry"
+    ],
+    [
+     "zone_id_right",
+     "bigint"
+    ],
+    [
+     "payload_right",
+     "text"
+    ],
+    [
+     "bin_right",
+     "bytea"
+    ]
+   ],
+   "expected": "join-self.tsv",
+   "how": "left",
+   "left": "regions",
+   "name": "join-self",
+   "predicate": "intersects",
+   "right": "regions",
+   "sql": "join-self.sql"
+  },
+  {
+   "columns": [
+    [
+     "zone_id_left",
+     "bigint"
+    ],
+    [
+     "payload_left",
+     "text"
+    ],
+    [
+     "bin_left",
+     "bytea"
+    ],
+    [
+     "geom",
+     "geometry"
+    ],
+    [
+     "zone_id_right",
+     "bigint"
+    ],
+    [
+     "payload_right",
+     "text"
+    ],
+    [
+     "bin_right",
+     "bytea"
+    ]
+   ],
+   "expected": "join-branch.tsv",
+   "how": "left",
+   "left": "regions",
+   "name": "join-branch",
+   "predicate": "intersects",
+   "right": "regions",
+   "sql": "join-branch.sql"
+  }
+ ],
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\"",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "building-declared.parquet": "f3401dc47c87caf2ab410890c55fec568f935482af993168dc6bed2cd67735f2",
+  "building-undeclared.parquet": "b451ba543e5271656a16e3f042d4b346d3d30741e8381afa2d9caa912bac7530",
+  "chain-dwithin.sql": "d34ef83befd46fa9e522c755f2e51340dc3f63749455b655db1b080b6f1bb3cf",
+  "chain-dwithin.tsv": "0d7da17386196bfad83f7b522e316485524906d902d2caeaac50a78d5626ec52",
+  "chain-intersects.sql": "833cc0c5c8e7c94618cad873dc76843c1491eb2d884a72565d1d33beaf4f2751",
+  "chain-intersects.tsv": "376174af191e3e69f3d2444ac68707887227933677e24d5e3f41fb2e4e2f00cc",
+  "chain-swapped.sql": "6eafc1d09a5d4bd251d1a4c05729e5dd620f0123e83b60d8f0a5e40a87aa2d1b",
+  "chain-swapped.tsv": "0d7da17386196bfad83f7b522e316485524906d902d2caeaac50a78d5626ec52",
+  "chain-within.sql": "d33d660a8e15b4d61087ed93ed34b72b824b83b99d131ef984bb4e078a7088ab",
+  "chain-within.tsv": "329de2913460acf83584925cc0883075f31d261893c4f58ea30e4137835d0387",
+  "cte-left.sql": "3e3ffdaec5afcf8a2840375da9bb86c7cde6f91e49ebb245cf429ea9ca063a2c",
+  "cte-left.tsv": "0d4a2206b0a59c95b93510262848780bae327ceb6b2cdef0746e3ccdaf777b39",
+  "cte-renamed.sql": "fb8e09b85465deb06ce4ff42e1cb49a7be789e4cd4c4f53e17a5497e1e734592",
+  "cte-renamed.tsv": "c155e01a4e71a523ad05f605daee1e65685ea3b52c490c43574201d397dee3c0",
+  "eager-measures.sql": "58328994cf97770668129a1f78f4915bc424ab32d96013ff6edd34ee91dc6dcf",
+  "eager-measures.tsv": "a92505b5559f47bab9549ffeb7406993e2202648df6d6b7c7209c846150b5262",
+  "eager-mixed-mixed-inner.sql": "bdf10b2a943327b4a6f83d1da4379ffe0ee42e256d2b672d68d889cad71a8aa6",
+  "eager-mixed-mixed-inner.tsv": "c07b7e24733049fe83636427cf620e5ab1c8d95159b5975c228a17d06c2d4053",
+  "eager-mixed-mixed-left.sql": "a0d1a817eb8c63e56680e6f7062c61d97fbb2304bc8772ec326e773a0b97d866",
+  "eager-mixed-mixed-left.tsv": "0d1dd6af547b3d71c51ad23592f22366225ad652247125ce74d068d5a5df472b",
+  "eager-mixed-multipolygon-inner.sql": "acb294f5e31259586b250e4cdd47d806717b64e0249d141647ca4734993e7e12",
+  "eager-mixed-multipolygon-inner.tsv": "d99e89456aa1a7d9739cdd54a9b301a0d0e821c881134388ae7b0f3b05223a3c",
+  "eager-mixed-multipolygon-left.sql": "07b2add55ec89740f061580770d784361b2a9b37b6b7e97cd0e0b78e2e51bce0",
+  "eager-mixed-multipolygon-left.tsv": "a1135dc0e1b951502c91e1230b86296e61590b3aef6b6eff6161e85ff9f55977",
+  "eager-mixed-point-inner.sql": "adbca4e3e00adbcec90187f1066d47f9030ef7844c57ec36167aa1946bc9d957",
+  "eager-mixed-point-inner.tsv": "1135c8e27dd24616762e0c825620de61bc08855f87f8638d665b32727bc82e01",
+  "eager-mixed-point-left.sql": "07426131b71c8635e4ca2167c094c3f2d6440d72105d71ee98476209552aa028",
+  "eager-mixed-point-left.tsv": "4bcc99a2a1b39d2d434ae8497b81aea6681019590e68a11c61c77cd08298418c",
+  "eager-mixed-polygon-inner.sql": "33216390d3d94d793daef6c78796a885955340523685b5969767766b12575fb7",
+  "eager-mixed-polygon-inner.tsv": "f8208f49f4d8ae2285f76b24eef6688b3218581b44fac50285ffedb8b87245c4",
+  "eager-mixed-polygon-left.sql": "bec384519f5601f75f0c7754476c1e059be3260e251b91ea396388dbb102bc24",
+  "eager-mixed-polygon-left.tsv": "40dc41ce468c454f67a77ebc6070a2243fd2d20ae621ad707189cdcdb3328c8b",
+  "eager-mixed.parquet": "93a83ff02291d8998f906aad4e2f95d0780f056b0c0664125be110cc2ab0dc45",
+  "eager-multipolygon-mixed-inner.sql": "0652ca2da42e95adb8c6a02088d12b4cda4dd3a4422abe335a5de01d0a5e982c",
+  "eager-multipolygon-mixed-inner.tsv": "ca72d7c22250c9865940952688df518dcfce7b967302673a998a2526fbe4ea0e",
+  "eager-multipolygon-mixed-left.sql": "48c6157de0e923753efb3d0628377196626935e3afd8651caccd88bd5652747f",
+  "eager-multipolygon-mixed-left.tsv": "e78013e15061c28afcd728e613ccae8c9a21d4befe1fbd7d5f1f0ab440bc0dea",
+  "eager-multipolygon-multipolygon-inner.sql": "f27dc3f3554980bbc8edda4b40017397e83a09d4469da2cec93ad5cd608d1fbc",
+  "eager-multipolygon-multipolygon-inner.tsv": "00d8067d3c1d118b97720f0c4ce9da46c473d7e34802cbd549a255bf2590a5e3",
+  "eager-multipolygon-multipolygon-left.sql": "f94ac5099bb5096aef14f1fc025e0abe866ef79a8fe4fa1aa33105fe59869770",
+  "eager-multipolygon-multipolygon-left.tsv": "36e0c4b9a44552b5b84a286a8ef7f8ddc058dbc3b34eff4a1974e5bc27f5d059",
+  "eager-multipolygon-point-inner.sql": "6efe1de9ccd95648a9ba6726a8229b660492568de24b9f257391ecf0323562c0",
+  "eager-multipolygon-point-inner.tsv": "60591826ee77aea06e7604c90c9fcb421dec6700cc44e826682489b7f498f233",
+  "eager-multipolygon-point-left.sql": "eb96d3ac0564315f53bfb93ef8e01339a3447d49b78cc76bbe685a8d425ccccc",
+  "eager-multipolygon-point-left.tsv": "3bbf0b3afab744572208313ce039da0932e3de988535affedf8f1cdc1ca751c0",
+  "eager-multipolygon-polygon-inner.sql": "874c968ff0a8f5a5ffec34d194adbca985422ba32c4fda571cd1e5c446c9c02f",
+  "eager-multipolygon-polygon-inner.tsv": "a21ae33da36eb7108d959a1e88a449e2c483b3f1c8544da421abb9262120d43c",
+  "eager-multipolygon-polygon-left.sql": "dbcaf5d4a5f6d0ced2190d8b02f0d1fcb7ed63a181d2c48c5eb9b12772a7dd26",
+  "eager-multipolygon-polygon-left.tsv": "cda0828ba80fa26611afb65872cd3ce313c5af9c5bffe14822635f8feda67532",
+  "eager-multipolygon.parquet": "8ea33788ccea1135d41c7fda606d42b675e3007022d49c3e794770561f1e3c1e",
+  "eager-point-mixed-inner.sql": "b298d0eb63b443823814d57d516924a7685e15c6bcac81405ebca5fea74a9fc2",
+  "eager-point-mixed-inner.tsv": "d6c296babfede942044c861c73d2d40765d95138376fdd428e6b757c1a40f011",
+  "eager-point-mixed-left.sql": "5b310cca6659a2039903351bea0cc13d222cf29601c7ef50944b2a57ca81adaf",
+  "eager-point-mixed-left.tsv": "0656436b842412459ac7c96250da08f77775365d0fb8c38152285eb8e1709f67",
+  "eager-point-multipolygon-inner.sql": "aeb4a3db3f170d5656453be1378f1f26cab19195a76e9735962f5cc8c5513e07",
+  "eager-point-multipolygon-inner.tsv": "e22a62a7426642e5e9e0d8ef2a69846e97712e56f5395e85db81e2a95a6e384b",
+  "eager-point-multipolygon-left.sql": "e82d2d46aeac070b41a94745ae9a219d2153d43fb789bd5addba19fd1592a175",
+  "eager-point-multipolygon-left.tsv": "67ac9a9eb28da0aed096e28c5f65135bfe2b9c253c19718fad100011cfb441bc",
+  "eager-point-point-inner.sql": "16c29159399d164bedb86c511e30774704ae8f35801b6a535bb744359f73ad15",
+  "eager-point-point-inner.tsv": "514a8bc98f762500f86e835084025c49d77d279d04a5fd6b502d03378a4dc87b",
+  "eager-point-point-left.sql": "7bc4f40e2a97d139b02ada3ceca39c05d4ebda701549d229392b5dc8fa093f0b",
+  "eager-point-point-left.tsv": "7e271d0e6cca2a2f6d0fb9571944734c53d5a5b8a705a2b743c426e2b0991c9e",
+  "eager-point-polygon-inner.sql": "22481d85f620199302865decabb508ebd8b65c3c8cc852262c6dd004a7297eb7",
+  "eager-point-polygon-inner.tsv": "96317a67105faff7bbf43902400dd7bd1fc2e89a3166324fd108b7fc6329259d",
+  "eager-point-polygon-left.sql": "058eb54c25c2f742f0d1e630886e612e80b36e967e6117139c976106e2ad021d",
+  "eager-point-polygon-left.tsv": "79ffdb649d57a1fd1f4e628174dc970e41f60997427567ca6879355c31c0ba32",
+  "eager-point.parquet": "e1538f03b081a2eebce0b82956cc868f5f2a1f8516d357132736995232dda7d6",
+  "eager-polygon-mixed-inner.sql": "640fd0b0238a32a9d88f7402efa61a2687b5c38529b1047526c4f645b6159472",
+  "eager-polygon-mixed-inner.tsv": "48fdc892a0b6987ae0cbd2368b475b417511eb7d5c92278a966c0ed31ff62d54",
+  "eager-polygon-mixed-left.sql": "3e9dac05f736ad3b411fc1537869801063ba7820abc1d4ee3e47c9087ffe0868",
+  "eager-polygon-mixed-left.tsv": "1845e2a4dddd1bf12b139e16f1cd1412aed08829623adc7028191581c5275a5d",
+  "eager-polygon-multipolygon-inner.sql": "8640518f6ae854664536b50dbdad9f57471b23a4973c2de5e6dadce7b4ff0e35",
+  "eager-polygon-multipolygon-inner.tsv": "7f27cc00573bb21b15d955a7b5b6a6419d4cc290c8356ee6d88a53ad014d7391",
+  "eager-polygon-multipolygon-left.sql": "95131c8ea23e3f5ebc2848523d31904146568296ee6733056d49abaff454b145",
+  "eager-polygon-multipolygon-left.tsv": "0d10fd25aedd87c343c06f7d72494ce5f65dd53f273942a05873aa9e1f00226d",
+  "eager-polygon-point-inner.sql": "729bf402109147b2387b9e291644c9e0c0378f63b646e2ea4c9675e9fa09f6a7",
+  "eager-polygon-point-inner.tsv": "3f01ad5389215144e6405a2f478899f8fdaa5208d720785d92bb4b73826e6114",
+  "eager-polygon-point-left.sql": "57911a97aa901cb508372fce1b3b78570526cd2418fcf1888404364705e9ae67",
+  "eager-polygon-point-left.tsv": "dc77d34aad85d251c731e1e1cd6ad529543d35a612de1c467e69403208b7e7e4",
+  "eager-polygon-polygon-inner.sql": "0220c830ca51ca8ef2d48fb02b1a9c226a522618960060603d87377c1bdbecbd",
+  "eager-polygon-polygon-inner.tsv": "7230aac9241002d724b19339c9f6a6641da38009183e7b8d641fd09886075622",
+  "eager-polygon-polygon-left.sql": "605792c28d9b66c9e7ff63d5d2034a18e5e8359a92416c1bac550719fefaab7a",
+  "eager-polygon-polygon-left.tsv": "9b4cf6541b1cb83284685d6fa9ff578d09c943f2e1f07d2552591dad58bcabb8",
+  "eager-polygon.parquet": "6f9790092c2a996927d054698429d79666a04bbd0667d0f5851378296cd84538",
+  "equi-pairs.sql": "10fadcaae5f52d399358c6972758c4079b01e6ac4068ddb3241327ab7d1805bb",
+  "equi-pairs.tsv": "c057a5fd0ba0f8ae0b42eb7a703b74146e774a337d22f0336bf22fee596cb99e",
+  "join-branch.sql": "8fe7842f3e6716f3a5865e4d7de65d527cffb085eb7aa6b49f32ffd97ecaccd7",
+  "join-branch.tsv": "a0955b319ab35065738cc7a728a9d48ad2387afebb03458879652430f7bd0489",
+  "join-count-schema.json": "118d9f25d0f165a9a3d2c1986a1a67017da24b90e2d0551217de4d651c7ebba5",
+  "join-count.sql": "37ec7bd3fb198c276400d3f0d6aa2752f1d88ae9c334887f27954ef8c035a0bb",
+  "join-count.tsv": "14436ecc6f6bc27c095ead48fb0d864aedb37f4f09a29782c69d04fa13b137d8",
+  "join-points-inner-contains.sql": "6edc7c409cad426e25d9c11e77d2b35c659eb5319b97ff1dcb03068d729940d7",
+  "join-points-inner-contains.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "join-points-inner-covered_by.sql": "f011c5e4315ab2d9cd2941d4d4f69a65a7cdb1f3e710bc189a2d40c045c6f19e",
+  "join-points-inner-covered_by.tsv": "d5ffa908bd61cf67fa0e6e9230a0898ea381823d01c29b71aad6bff71313b742",
+  "join-points-inner-covers.sql": "d4962ee1a8b6714000edae163a96d3a92a8551eb48fed0c3fe0e54a94acc3ae3",
+  "join-points-inner-covers.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "join-points-inner-intersects.sql": "cedb7f7367ec5c647cb79d5d352a0d4d3d7b09be8aa2cef51246cc0014b936f2",
+  "join-points-inner-intersects.tsv": "d5ffa908bd61cf67fa0e6e9230a0898ea381823d01c29b71aad6bff71313b742",
+  "join-points-inner-touches.sql": "2e5005731caaf092fa6a0dd8f9e87ec38a8e0f5de70988b54e67d0cc8fbdea69",
+  "join-points-inner-touches.tsv": "c719b9c77d83aeea12d143a44989a0681cccf25937ad706ced77056b94075e27",
+  "join-points-inner-within.sql": "8171827ca0daa2f5e0e23686ff53dd7f18bd097e2c529e4cbc11c2b758c92ebd",
+  "join-points-inner-within.tsv": "98fa02c4ebf4009134b2b85d4fc891e35ec8dbe73faec1673c3b2b7bb6a5b664",
+  "join-points-left-contains.sql": "d236af3e6172d4bea77aabef4a15efb9c8faa99f5aa3543e15bc36bba89eda07",
+  "join-points-left-contains.tsv": "3f5e4cd1710cc1d819c74f22acb8944f1b3b1f15eeabefa600dd44086cc88b20",
+  "join-points-left-covered_by.sql": "5e987d514bd1980f55691aa560f3798892db13a22708ede7559ee68e36cf0297",
+  "join-points-left-covered_by.tsv": "a0f8b045975b6140016e1024253daeed82e87753dffc91b7d451f3ea9a5c1db9",
+  "join-points-left-covers.sql": "039173066b777bbc684a3fb3a15c915cdf9991e0654ac5ccdcd147b31d67a607",
+  "join-points-left-covers.tsv": "3f5e4cd1710cc1d819c74f22acb8944f1b3b1f15eeabefa600dd44086cc88b20",
+  "join-points-left-intersects.sql": "2acb1e91b11bbec02d0b3ca4e07d6ecfae734336fb473ef9db0bc8fdb1fbebde",
+  "join-points-left-intersects.tsv": "a0f8b045975b6140016e1024253daeed82e87753dffc91b7d451f3ea9a5c1db9",
+  "join-points-left-touches.sql": "902cb0d854631f00d78d8db96e959887560f1ebcca13a4aca811687b0ac5e74d",
+  "join-points-left-touches.tsv": "a067a113a6ba3fe124c66525dbab8d7e741838402be225079a6f341ddae367c3",
+  "join-points-left-within.sql": "76d55791e408a6ff59b76e5f341f62b52d96061923060673c22e39d115bccce4",
+  "join-points-left-within.tsv": "5e1cde23710aa082850d29145173ef405509ef8f5263f5964aa43f410a9af744",
+  "join-points.parquet": "eb95d2ae46fada0cec5fdcf80f9b8349b3fb6058ce59c7098f3d78f77c052642",
+  "join-regions-inner-contains.sql": "32dc16ce6dd6e1668a2496e2ceb6db3d95d3cbe7e7cbafcc8b8a0d4b4d66fa23",
+  "join-regions-inner-contains.tsv": "6765b6745f69e7122916eae72db4421be07b62531d09ef9f441603ebeecb05e7",
+  "join-regions-inner-covered_by.sql": "e2b37534f49aa887495a2448bf1cc633dac08d68871e25102ea7891d8c49fc29",
+  "join-regions-inner-covered_by.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "join-regions-inner-covers.sql": "9574988ae8279a3f1d7c2eb48e49b7ad371087df48e2cc9a6cf51f71a1820488",
+  "join-regions-inner-covers.tsv": "58799bf74dfb90250890855643ab13cb7ec5b7855097c90b0c04c14a7e7b4f2f",
+  "join-regions-inner-intersects.sql": "f18d6c48e0909f97950e4e0b695e4232b0db33d01f32db91632248582a77b0d7",
+  "join-regions-inner-intersects.tsv": "58799bf74dfb90250890855643ab13cb7ec5b7855097c90b0c04c14a7e7b4f2f",
+  "join-regions-inner-touches.sql": "69166fb8977172b1d1efaa55a421bb549acf897779b66549adfba32c99c2dc19",
+  "join-regions-inner-touches.tsv": "9ae2bd704f41736a562013dc492026c9193d6f4ab521dec8faf18a13aa10665c",
+  "join-regions-inner-within.sql": "df80cfb3d2739205ec647a1248da5028326da0cfadc17e449d21496f9c4e20e7",
+  "join-regions-inner-within.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "join-regions-left-contains.sql": "1584363bad0d6f2cad3a34d2c9679fd62c90f494812497def3c6e17a6bf196d4",
+  "join-regions-left-contains.tsv": "017cdba447202d6c433f89ebeadb63b4716f35a3e5d5eed589a797d8149939e4",
+  "join-regions-left-covered_by.sql": "d5b6bc11ee2c61b8da453026ae2fd0719eea60ee747e925d241625c0c79157dc",
+  "join-regions-left-covered_by.tsv": "217861f8b63955dcda9599b0a75eaf6e413aff58447495c4f5c1df5bc7aa7bac",
+  "join-regions-left-covers.sql": "6dfc0f6e501b8566fdcb3055256ce3253e7fec4d0fad9e5c1b1bd328e6b32074",
+  "join-regions-left-covers.tsv": "4ea9e33c3916001b43fe74a70a2b514573939773793aaa9c8d2df94e2914a6e4",
+  "join-regions-left-intersects.sql": "4165019c854ab7483efffaede90094af73cbfb6318e7a098d219c8143eb3b997",
+  "join-regions-left-intersects.tsv": "4ea9e33c3916001b43fe74a70a2b514573939773793aaa9c8d2df94e2914a6e4",
+  "join-regions-left-touches.sql": "5739c375013e05cf72afef4278323e188dfef6181ba7444eb8520c141700d446",
+  "join-regions-left-touches.tsv": "531f89dd1e3fce7eee426b11e4e74e5bf049315c9cb323e1c6859740aaa60e1a",
+  "join-regions-left-within.sql": "6f5e095bf63dc72fd5925e0bb8c947078e600a020614039bdc3fe2832bb3f6ea",
+  "join-regions-left-within.tsv": "217861f8b63955dcda9599b0a75eaf6e413aff58447495c4f5c1df5bc7aa7bac",
+  "join-regions.parquet": "a0f7c255d0cf9825acf2e6b71392c4e242eba9e52e10f9344e7cb9b7a63d40b2",
+  "join-self.sql": "8fe7842f3e6716f3a5865e4d7de65d527cffb085eb7aa6b49f32ffd97ecaccd7",
+  "join-self.tsv": "a0955b319ab35065738cc7a728a9d48ad2387afebb03458879652430f7bd0489",
+  "knn-target-pairs.sql": "0392c0b513802fddc0ea1053480f8b2f726240fcbdbf8c3aa8ccb72af7279116",
+  "knn-target-pairs.tsv": "d12b3182321bd88b085aabc9008e155c1d4a07a1473884b7e511b5c6e98a7e96",
+  "point-side-moves.sql": "3299c791fcb22dc611b059da2185822c96f8c3edd65b29922623c4a3f3941aa5",
+  "point-side-moves.tsv": "611c85873131038e8577a2b4b2fb23ea11f8ca68990bdd149fd12d6bb34123e6",
+  "trip-declared.parquet": "60e91c05ec07999be751942a838867ae40ac5fa6ec25f7438063d6d9b0bb585a",
+  "trip-undeclared.parquet": "cfc37a7a48a0a5d598a7b50c54115e6cfd657f04731cbece6f6ddc2bb661dd6b",
+  "zone-declared.parquet": "a8904311645c36aadd47bc5c1e81287da9f99633d68d8f9905be1a1eb30eabe8",
+  "zone-undeclared.parquet": "d637c50494d1816bb4e302badb9726b839491250c23a4fe1d843cffb17eafdd9"
+ }
+}

@@ -1,0 +1,236 @@
+Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+Original project code and documentation are licensed under the Apache License,
+Version 2.0, reproduced in LICENSE. Separately attributed third-party material
+retains its own notices and license; this notice does not relicense it.
+
+A native build of backends/cudf compiles Apache Arrow nanoarrow 0.8.0
+(Copyright 2023 The Apache Software Foundation; Apache License, Version 2.0)
+and the flatcc runtime it vendors (Copyright 2015-2023 Mikkel F. Jørgensen,
+dvide.com; Apache License, Version 2.0) from the source archive that
+backends/cudf/dependencies/source-archives.lock pins, and links them
+into libcugeo_geometry_cudf. Their license and notice files are retained in
+third_party/nanoarrow/ and third_party/flatcc/.
+
+backends/cuda/src/io/shortest_decimal.cuh ports to device code the
+shortest round-trip decimal digit search and tables of Ryu (Copyright 2018 Ulf
+Adams; Apache License, Version 2.0, or Boost Software License, Version 1.0,
+used under the Apache License) at 4c0618b0e44f7ef027ebae05d2cc7812048f7c8f.
+Its license files and source identity are retained in
+backends/cuda/third_party/ryu/ and install with the SDK. The WKT
+number text that uses it reimplements PostGIS's output format from its
+documented behavior and reference results; no PostGIS code is included.
+backends/cuda/include/cugeo/geometry/cuda/arrow_c_device.h and
+backends/cudf/include/cugeo/geometry/cudf/arrow_c_abi.h contain the Apache
+Arrow C Data and C Device interface declarations (Copyright The Apache Software
+Foundation; Apache License, Version 2.0).
+
+Query text and answers of Apache Sedona SpatialBench
+(https://github.com/apache/sedona-spatialbench; Copyright 2025-2026 The Apache
+Software Foundation; Apache License, Version 2.0) are copied into the
+SpatialBench test fixtures and admission probes, and copied or adapted in the
+SQL cases under tools/spatialbench_generalization/cases/. Its license and
+notice files, the upstream revisions and the files that hold its material are
+retained in third_party/sedona-spatialbench/;
+tools/spatialbench_generalization/NOTICE attributes the SQL cases.
+
+backends/cuda/src/io/text/decimal.cuh adapts the Eisel-Lemire conversion of
+fast_float (https://github.com/fastfloat/fast_float; Copyright (c) 2021 The
+fast_float authors). backends/cuda/src/io/text/generate_pow5_128.py
+follows fast_float's table generator (script/table_generation.py) and generates
+backends/cuda/src/io/text/pow5_128.cuh. fast_float is available under the Apache
+License, Version 2.0, the MIT license or the Boost Software License, Version
+1.0; the adapted code is used under the MIT license, reproduced here:
+
+MIT License
+
+Copyright (c) 2021 The fast_float authors
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+backends/cudf/src/postgres_float8_accum.cuh,
+backends/cudf/src/interval_average_core.hpp,
+backends/cudf/src/stage_plan/stage_extract.cu and
+backends/cudf/src/date_trunc_calendar.hpp adapt functions of PostgreSQL
+18.1 (float8_accum and float8_avg of float.c; interval_div, date2isoweek,
+date2isoyear and the decade, century and millennium rules of timestamp.c),
+used under the PostgreSQL License, whose notice from PostgreSQL's COPYRIGHT file
+follows:
+
+Portions Copyright (c) 1996-2025, PostgreSQL Global Development Group
+
+Portions Copyright (c) 1994, The Regents of the University of California
+
+Permission to use, copy, modify, and distribute this software and its
+documentation for any purpose, without fee, and without a written agreement
+is hereby granted, provided that the above copyright notice and this
+paragraph and the following two paragraphs appear in all copies.
+
+IN NO EVENT SHALL THE UNIVERSITY OF CALIFORNIA BE LIABLE TO ANY PARTY FOR
+DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, INCLUDING
+LOST PROFITS, ARISING OUT OF THE USE OF THIS SOFTWARE AND ITS
+DOCUMENTATION, EVEN IF THE UNIVERSITY OF CALIFORNIA HAS BEEN ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGE.
+
+THE UNIVERSITY OF CALIFORNIA SPECIFICALLY DISCLAIMS ANY WARRANTIES,
+INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY
+AND FITNESS FOR A PARTICULAR PURPOSE.  THE SOFTWARE PROVIDED HEREUNDER IS
+ON AN "AS IS" BASIS, AND THE UNIVERSITY OF CALIFORNIA HAS NO OBLIGATIONS TO
+PROVIDE MAINTENANCE, SUPPORT, UPDATES, ENHANCEMENTS, OR MODIFICATIONS.
+
+backends/cudf/src/osm_pbf_inflate.cuh is an altered, device-code port of
+puff.c of zlib 1.3.1 (contrib/puff, version 2.3; Copyright (C) 2002-2013 Mark
+Adler), used under the zlib license, whose notice from puff.h follows:
+
+This software is provided 'as-is', without any express or implied
+warranty.  In no event will the author be held liable for any damages
+arising from the use of this software.
+
+Permission is granted to anyone to use this software for any purpose,
+including commercial applications, and to alter it and redistribute it
+freely, subject to the following restrictions:
+
+1. The origin of this software must not be misrepresented; you must not
+   claim that you wrote the original software. If you use this software
+   in a product, an acknowledgment in the product documentation would be
+   appreciated but is not required.
+2. Altered source versions must be plainly marked as such, and must not be
+   misrepresented as being the original software.
+3. This notice may not be removed or altered from any source distribution.
+
+Mark Adler    madler@alumni.caltech.edu
+
+backends/cuda/include/cugeo/geometry/cuda/device/ring_classification.cuh and
+backends/cuda/src/device/filegdb_polygons.cu adapt functions of GDAL
+3.12.4 (OGRLinearRing::isPointOnRingBoundary and isPointInRing of
+ogr/ogrlinearring.cpp; OGRSimpleCurve::get_LinearArea of ogr/ogrlinestring.cpp;
+OGRGeometryFactory::organizePolygons of ogr/ogrgeometryfactory.cpp; Copyright
+(c) 1999, Frank Warmerdam; Copyright (c) 2008-2014, Even Rouault), used under
+GDAL's MIT license, reproduced here:
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of this software and associated documentation files (the "Software"),
+to deal in the Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included
+in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+backends/cudf/src/fgb_format.cpp adapts PackedRTree::generateLevelBounds
+of FlatGeobuf (src/cpp/packedrtree.cpp), used under the MIT license of that
+file:
+
+Copyright (c) 2018-2020, Björn Harrtell <bjorn at wololo dot org>
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of this software and associated documentation files (the "Software"),
+to deal in the Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included
+in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+backends/cudf/tests/live_exact_sum.hpp adapts math_fsum_impl of CPython
+3.13 (Modules/mathmodule.c), used under the Python Software Foundation License
+Version 2, reproduced here:
+
+PYTHON SOFTWARE FOUNDATION LICENSE VERSION 2
+--------------------------------------------
+
+1. This LICENSE AGREEMENT is between the Python Software Foundation
+("PSF"), and the Individual or Organization ("Licensee") accessing and
+otherwise using this software ("Python") in source or binary form and
+its associated documentation.
+
+2. Subject to the terms and conditions of this License Agreement, PSF hereby
+grants Licensee a nonexclusive, royalty-free, world-wide license to reproduce,
+analyze, test, perform and/or display publicly, prepare derivative works,
+distribute, and otherwise use Python alone or in any derivative version,
+provided, however, that PSF's License Agreement and PSF's notice of copyright,
+i.e., "Copyright (c) 2001-2024 Python Software Foundation; All Rights Reserved"
+are retained in Python alone or in any derivative version prepared by Licensee.
+
+3. In the event Licensee prepares a derivative work that is based on
+or incorporates Python or any part thereof, and wants to make
+the derivative work available to others as provided herein, then
+Licensee hereby agrees to include in any such work a brief summary of
+the changes made to Python.
+
+4. PSF is making Python available to Licensee on an "AS IS"
+basis.  PSF MAKES NO REPRESENTATIONS OR WARRANTIES, EXPRESS OR
+IMPLIED.  BY WAY OF EXAMPLE, BUT NOT LIMITATION, PSF MAKES NO AND
+DISCLAIMS ANY REPRESENTATION OR WARRANTY OF MERCHANTABILITY OR FITNESS
+FOR ANY PARTICULAR PURPOSE OR THAT THE USE OF PYTHON WILL NOT
+INFRINGE ANY THIRD PARTY RIGHTS.
+
+5. PSF SHALL NOT BE LIABLE TO LICENSEE OR ANY OTHER USERS OF PYTHON
+FOR ANY INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES OR LOSS AS
+A RESULT OF MODIFYING, DISTRIBUTING, OR OTHERWISE USING PYTHON,
+OR ANY DERIVATIVE THEREOF, EVEN IF ADVISED OF THE POSSIBILITY THEREOF.
+
+6. This License Agreement will automatically terminate upon a material
+breach of its terms and conditions.
+
+7. Nothing in this License Agreement shall be deemed to create any
+relationship of agency, partnership, or joint venture between PSF and
+Licensee.  This License Agreement does not grant permission to use PSF
+trademarks or trade name in a trademark sense to endorse or promote
+products or services of Licensee, or any third party.
+
+8. By copying, installing or otherwise using Python, Licensee
+agrees to be bound by the terms and conditions of this License
+Agreement.
+
+The Velox patches in backends/velox/patches/velox-*.patch modify files of
+Velox (https://github.com/facebookincubator/velox, commit
+a4bb8f6ee881edf3e4dc26470e5e8d07f8d0d236, Apache License, Version 2.0),
+including CMake/Findre2.cmake, which Velox's NOTICE.txt attributes to gRPC. The
+opening of that NOTICE.txt reads:
+
+The Velox Project
+Copyright © 2024 Meta Platforms, Inc.
+
+This product includes software from the The gRPC project (Apache 2.0).
+* https://github.com/grpc/grpc/blob/v1.64.2/cmake/re2.cmake

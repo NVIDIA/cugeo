@@ -1,0 +1,12 @@
+# Source archives a native cugeo-geometry-cudf build compiles, one per line:
+#   <name> <version> <url> <sha256>
+# cmake/SourceArchives.cmake reads this file; a native configure refuses an
+# archive whose SHA-256 differs.
+#
+# nanoarrow 0.8.0 is the release libcudf 26.10.02 vendors
+# (cpp/cmake/thirdparty/get_nanoarrow.cmake). Its thirdparty/flatcc is the
+# flatcc runtime of dvidelabs/flatcc commit
+# bf4f67a16d85541e474f1d67b8fb64913ba72bc7 (dev/update_vendored_flatcc.sh in
+# the archive) with nanoarrow's whitespace, lint-comment and C23 alignas
+# edits; the archive's SHA-256 pins it with nanoarrow.
+nanoarrow 0.8.0 https://github.com/apache/arrow-nanoarrow/releases/download/apache-arrow-nanoarrow-0.8.0/apache-arrow-nanoarrow-0.8.0.tar.gz 6e61e2819c9138e9092ba32b568ed6f4594928b306171937251eaaafa7dc2b8c

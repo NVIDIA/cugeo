@@ -1,0 +1,1 @@
+SELECT id, ST_AsBinary(ST_Intersection(ST_GeomFromWKB(geom), ST_MakeEnvelope(0, 0, 3, 3))) AS b, ST_AsBinary(ST_Intersection(ST_GeomFromWKB(geom), ST_MakeEnvelope(0, 0, 3, 3)), 'XDR') AS bx, ST_AsEWKB(ST_Intersection(ST_GeomFromWKB(geom), ST_MakeEnvelope(0, 0, 3, 3))) AS e FROM areas ORDER BY id

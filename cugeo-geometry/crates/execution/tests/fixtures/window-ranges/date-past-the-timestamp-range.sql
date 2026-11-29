@@ -1,0 +1,1 @@
+SELECT id, COUNT(*) OVER (ORDER BY d RANGE '1 day' PRECEDING) FROM we WHERE g = 'dhi'

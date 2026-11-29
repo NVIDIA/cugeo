@@ -1,0 +1,358 @@
+[
+ {
+  "sql": "SELECT EXISTS (SELECT 1 FROM zone) FROM trip",
+  "names": [
+   "exists"
+  ]
+ },
+ {
+  "sql": "SELECT NOT EXISTS (SELECT 1 FROM zone), EXISTS (SELECT 1 FROM zone) AS e FROM trip",
+  "names": [
+   "?column?",
+   "e"
+  ]
+ },
+ {
+  "sql": "SELECT (SELECT max(z_zonekey) FROM zone) FROM trip",
+  "names": [
+   "max"
+  ]
+ },
+ {
+  "sql": "SELECT (SELECT max(z_zonekey) AS top FROM zone)::int8 FROM trip",
+  "names": [
+   "top"
+  ]
+ },
+ {
+  "sql": "SELECT (SELECT 1) FROM trip",
+  "names": [
+   "?column?"
+  ]
+ },
+ {
+  "sql": "SELECT (SELECT 1::int8)::int8 FROM trip",
+  "names": [
+   "int8"
+  ]
+ },
+ {
+  "sql": "SELECT (SELECT 1 + 1)::int4 FROM trip",
+  "names": [
+   "?column?"
+  ]
+ },
+ {
+  "sql": "SELECT (SELECT (SELECT 1 AS k)) FROM trip",
+  "names": [
+   "k"
+  ]
+ },
+ {
+  "sql": "SELECT (SELECT z_name FROM zone LIMIT 1) FROM trip",
+  "names": [
+   "z_name"
+  ]
+ },
+ {
+  "sql": "SELECT CASE WHEN t_tripkey > 0 THEN 1::int8 ELSE (SELECT max(z_zonekey) FROM zone) END FROM trip",
+  "names": [
+   "max"
+  ]
+ },
+ {
+  "sql": "SELECT (SELECT * FROM (SELECT z_zonekey AS k FROM zone LIMIT 1) q) FROM trip",
+  "names": [
+   "k"
+  ]
+ },
+ {
+  "sql": "SELECT (SELECT * FROM (SELECT 1 AS k) q) FROM trip",
+  "names": [
+   "k"
+  ]
+ },
+ {
+  "sql": "SELECT (SELECT q.* FROM (SELECT z_zonekey FROM zone LIMIT 1) q) FROM trip",
+  "names": [
+   "z_zonekey"
+  ]
+ },
+ {
+  "sql": "SELECT (SELECT * FROM (SELECT z_zonekey FROM zone LIMIT 1) q)::int8 FROM trip",
+  "names": [
+   "z_zonekey"
+  ]
+ },
+ {
+  "sql": "SELECT (SELECT (SELECT * FROM (SELECT 7 AS inner_k) q)) FROM trip",
+  "names": [
+   "inner_k"
+  ]
+ },
+ {
+  "sql": "SELECT (SELECT * FROM (SELECT 1) q) FROM trip",
+  "names": [
+   "?column?"
+  ]
+ },
+ {
+  "sql": "SELECT CASE WHEN t_tripkey > 0 THEN 1::int8 ELSE (SELECT * FROM (SELECT max(z_zonekey) FROM zone) q) END FROM trip",
+  "names": [
+   "max"
+  ]
+ },
+ {
+  "sql": "SELECT t_tripkey, (SELECT * FROM (SELECT z_zonekey FROM zone LIMIT 1) q) FROM trip",
+  "names": [
+   "t_tripkey",
+   "z_zonekey"
+  ]
+ },
+ {
+  "sql": "SELECT * FROM trip JOIN zone ON t_custkey = z_zonekey",
+  "names": [
+   "t_tripkey",
+   "t_custkey",
+   "t_driverkey",
+   "t_vehiclekey",
+   "t_pickuptime",
+   "t_dropofftime",
+   "t_fare",
+   "t_tip",
+   "t_totalamount",
+   "t_distance",
+   "t_pickuploc",
+   "t_dropoffloc",
+   "z_zonekey",
+   "z_gersid",
+   "z_country",
+   "z_region",
+   "z_name",
+   "z_subtype",
+   "z_boundary"
+  ]
+ },
+ {
+  "sql": "SELECT trip.*, z_name FROM trip JOIN zone ON t_custkey = z_zonekey",
+  "names": [
+   "t_tripkey",
+   "t_custkey",
+   "t_driverkey",
+   "t_vehiclekey",
+   "t_pickuptime",
+   "t_dropofftime",
+   "t_fare",
+   "t_tip",
+   "t_totalamount",
+   "t_distance",
+   "t_pickuploc",
+   "t_dropoffloc",
+   "z_name"
+  ]
+ },
+ {
+  "sql": "SELECT zone.* FROM trip JOIN zone ON t_custkey = z_zonekey",
+  "names": [
+   "z_zonekey",
+   "z_gersid",
+   "z_country",
+   "z_region",
+   "z_name",
+   "z_subtype",
+   "z_boundary"
+  ]
+ },
+ {
+  "sql": "SELECT * FROM (SELECT t_tripkey, z_zonekey FROM trip JOIN zone ON t_custkey = z_zonekey) q",
+  "names": [
+   "t_tripkey",
+   "z_zonekey"
+  ]
+ },
+ {
+  "sql": "SELECT * FROM (SELECT t_tripkey AS a, t_custkey AS a FROM trip) q",
+  "names": [
+   "a",
+   "a"
+  ]
+ },
+ {
+  "sql": "SELECT *, t_tripkey FROM trip",
+  "names": [
+   "t_tripkey",
+   "t_custkey",
+   "t_driverkey",
+   "t_vehiclekey",
+   "t_pickuptime",
+   "t_dropofftime",
+   "t_fare",
+   "t_tip",
+   "t_totalamount",
+   "t_distance",
+   "t_pickuploc",
+   "t_dropoffloc",
+   "t_tripkey"
+  ]
+ },
+ {
+  "sql": "SELECT 1 AS one, z.* FROM zone z",
+  "names": [
+   "one",
+   "z_zonekey",
+   "z_gersid",
+   "z_country",
+   "z_region",
+   "z_name",
+   "z_subtype",
+   "z_boundary"
+  ]
+ },
+ {
+  "sql": "SELECT * FROM (SELECT) z",
+  "names": []
+ },
+ {
+  "sql": "SELECT z.* FROM (SELECT) z",
+  "names": []
+ },
+ {
+  "sql": "SELECT * FROM (SELECT)",
+  "names": []
+ },
+ {
+  "sql": "SELECT * FROM (SELECT FROM trip) z",
+  "names": []
+ },
+ {
+  "sql": "SELECT * FROM (SELECT FROM trip WHERE t_custkey > 1 LIMIT 2) z",
+  "names": []
+ },
+ {
+  "sql": "SELECT z.*, 1 AS one FROM (SELECT) z",
+  "names": [
+   "one"
+  ]
+ },
+ {
+  "sql": "SELECT *, 1 AS one FROM (SELECT FROM trip) z",
+  "names": [
+   "one"
+  ]
+ },
+ {
+  "sql": "SELECT * FROM (SELECT) z, zone",
+  "names": [
+   "z_zonekey",
+   "z_gersid",
+   "z_country",
+   "z_region",
+   "z_name",
+   "z_subtype",
+   "z_boundary"
+  ]
+ },
+ {
+  "sql": "SELECT * FROM (SELECT) z JOIN zone ON true",
+  "names": [
+   "z_zonekey",
+   "z_gersid",
+   "z_country",
+   "z_region",
+   "z_name",
+   "z_subtype",
+   "z_boundary"
+  ]
+ },
+ {
+  "sql": "SELECT z.* FROM (SELECT) z JOIN zone ON true",
+  "names": []
+ },
+ {
+  "sql": "SELECT zone.* FROM (SELECT) z JOIN zone ON true",
+  "names": [
+   "z_zonekey",
+   "z_gersid",
+   "z_country",
+   "z_region",
+   "z_name",
+   "z_subtype",
+   "z_boundary"
+  ]
+ },
+ {
+  "sql": "SELECT * FROM (SELECT) z CROSS JOIN (SELECT FROM trip) y",
+  "names": []
+ },
+ {
+  "sql": "SELECT y.*, z.* FROM (SELECT) z CROSS JOIN (SELECT FROM trip) y",
+  "names": []
+ },
+ {
+  "sql": "SELECT * FROM (SELECT * FROM (SELECT) z) y",
+  "names": []
+ },
+ {
+  "sql": "WITH c AS (SELECT FROM trip) SELECT * FROM c",
+  "names": []
+ },
+ {
+  "sql": "WITH c AS (SELECT FROM trip) SELECT c.*, t_tripkey FROM c, trip",
+  "names": [
+   "t_tripkey"
+  ]
+ },
+ {
+  "sql": "SELECT * FROM zero_columns",
+  "names": []
+ },
+ {
+  "sql": "SELECT zero_columns.* FROM zero_columns",
+  "names": []
+ },
+ {
+  "sql": "SELECT default_names.zero_columns.* FROM zero_columns",
+  "names": []
+ },
+ {
+  "sql": "SELECT z.* FROM zero_columns z",
+  "names": []
+ },
+ {
+  "sql": "SELECT * FROM zero_columns z, trip",
+  "names": [
+   "t_tripkey",
+   "t_custkey",
+   "t_driverkey",
+   "t_vehiclekey",
+   "t_pickuptime",
+   "t_dropofftime",
+   "t_fare",
+   "t_tip",
+   "t_totalamount",
+   "t_distance",
+   "t_pickuploc",
+   "t_dropoffloc"
+  ]
+ },
+ {
+  "sql": "SELECT count(*) FROM (SELECT * FROM (SELECT FROM trip) z) y",
+  "names": [
+   "count"
+  ]
+ },
+ {
+  "sql": "SELECT y.t_tripkey, n.z_zonekey FROM trip x, trip y, LATERAL (SELECT x.*, z.z_zonekey FROM zone z, (SELECT) x ORDER BY ST_GeomFromWKB(y.t_pickuploc) <-> ST_GeomFromWKB(z.z_boundary) LIMIT 2) n",
+  "names": [
+   "t_tripkey",
+   "z_zonekey"
+  ]
+ },
+ {
+  "sql": "SELECT y.t_tripkey, n.z_zonekey FROM trip x, trip y, LATERAL (SELECT x.*, z.z_zonekey FROM zone z, zero_columns x ORDER BY ST_GeomFromWKB(y.t_pickuploc) <-> ST_GeomFromWKB(z.z_boundary) LIMIT 2) n",
+  "names": [
+   "t_tripkey",
+   "z_zonekey"
+  ]
+ }
+]

@@ -1,0 +1,1 @@
+SELECT a.id AS a, b.id AS b FROM (SELECT id, ST_GeomFromWKB(geom) AS g FROM join_point_nullable) a JOIN (SELECT id, ST_GeomFromWKB(geom) AS g FROM covers) b ON ST_Intersects(ST_SetSRID(a.g, 4326), ST_SetSRID(b.g, 4326))

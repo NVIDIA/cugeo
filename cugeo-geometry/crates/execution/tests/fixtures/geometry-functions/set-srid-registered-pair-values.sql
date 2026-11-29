@@ -1,0 +1,1 @@
+SELECT id, ST_DWithin(ST_SetSRID(g, 3857), ST_SetSRID(r, 3857), 1) AS w, ST_Distance(ST_SetSRID(g, 0), ST_SetSRID(r, 0)) AS d, ST_SRID(g) AS original, ST_SRID(ST_SetSRID(g, 3857)) AS labeled, ST_SRID(ST_SetSRID(g, 0)) AS zero FROM labeled ORDER BY id

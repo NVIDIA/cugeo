@@ -1,0 +1,312 @@
+{
+ "capture_sha256": "5050e8b6bf4b7a723eff6868a0ea5981cdf6d9377030d0c6cafa3f3d34fe5b62",
+ "cases": [
+  {
+   "name": "multiple-specifications",
+   "ordered": false
+  },
+  {
+   "name": "window-below-hidden-sort",
+   "ordered": true
+  },
+  {
+   "name": "window-below-hidden-sort-limit",
+   "ordered": true
+  },
+  {
+   "name": "window-over-window",
+   "ordered": false
+  },
+  {
+   "name": "top-n-of-two-specifications",
+   "ordered": false
+  },
+  {
+   "name": "lag-lead-defaults",
+   "ordered": false
+  },
+  {
+   "name": "date-values",
+   "ordered": false
+  },
+  {
+   "name": "peers-and-frames",
+   "ordered": false
+  },
+  {
+   "name": "null-ordering-keys",
+   "ordered": false
+  },
+  {
+   "name": "ntile-and-ranks",
+   "ordered": false
+  },
+  {
+   "name": "window-over-group-by",
+   "ordered": true
+  },
+  {
+   "name": "window-over-spatial-join",
+   "ordered": false
+  },
+  {
+   "name": "window-over-left-spatial-join",
+   "ordered": false
+  },
+  {
+   "name": "top-n-with-ties",
+   "ordered": false
+  },
+  {
+   "name": "order-by-window-output-limit",
+   "ordered": true
+  },
+  {
+   "name": "distinct-over-window",
+   "ordered": false
+  },
+  {
+   "name": "windowed-cte-read-twice",
+   "ordered": false
+  },
+  {
+   "name": "hidden-sort-keys",
+   "ordered": true
+  },
+  {
+   "name": "hidden-sort-keys-of-a-derived-table",
+   "ordered": true
+  },
+  {
+   "name": "filter-over-float8",
+   "ordered": false
+  },
+  {
+   "name": "filter-with-null-predicates",
+   "ordered": false
+  },
+  {
+   "name": "count-distinct-float8",
+   "ordered": false
+  },
+  {
+   "name": "count-distinct-filter",
+   "ordered": false
+  },
+  {
+   "name": "groups-frames",
+   "ordered": false
+  },
+  {
+   "name": "bigint-frame-offsets",
+   "ordered": false
+  },
+  {
+   "name": "named-windows",
+   "ordered": false
+  },
+  {
+   "name": "lag-lead-null-offsets",
+   "ordered": false
+  },
+  {
+   "name": "numeric-frames",
+   "ordered": false
+  },
+  {
+   "name": "numeric-extremes",
+   "ordered": false
+  },
+  {
+   "name": "sum-of-average",
+   "ordered": true
+  },
+  {
+   "name": "frame-offset-inputs",
+   "ordered": false
+  },
+  {
+   "name": "empty-relation-windows",
+   "ordered": false
+  }
+ ],
+ "errors": [
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_INVALID_NTILE_ARGUMENT",
+   "divergence": null,
+   "name": "ntile-of-zero",
+   "postgresql": {
+    "message": "argument of ntile must be greater than zero",
+    "sqlstate": "22014"
+   },
+   "sqlstate": "22014"
+  },
+  {
+   "code": "UndefinedFunction",
+   "divergence": null,
+   "name": "lag-int8-offset",
+   "postgresql": {
+    "message": "function lag(integer, bigint) does not exist",
+    "sqlstate": "42883"
+   },
+   "sqlstate": "42883"
+  },
+  {
+   "code": "InvalidAggregate",
+   "divergence": {
+    "cugeo_message": null,
+    "reason": "the SQL frontend's diagnostic carries no SQLSTATE",
+    "wording": false
+   },
+   "name": "null-frame-offset",
+   "postgresql": {
+    "message": "frame starting offset must not be null",
+    "sqlstate": "22004"
+   },
+   "sqlstate": null
+  },
+  {
+   "code": "InvalidAggregate",
+   "divergence": {
+    "cugeo_message": null,
+    "reason": "the SQL frontend's diagnostic carries no SQLSTATE",
+    "wording": false
+   },
+   "name": "negative-groups-offset",
+   "postgresql": {
+    "message": "frame ending offset must not be negative",
+    "sqlstate": "22013"
+   },
+   "sqlstate": null
+  },
+  {
+   "code": "InvalidAggregate",
+   "divergence": {
+    "cugeo_message": null,
+    "reason": "the SQL frontend's diagnostic carries no SQLSTATE",
+    "wording": false
+   },
+   "name": "groups-without-order",
+   "postgresql": {
+    "message": "GROUPS mode requires an ORDER BY clause",
+    "sqlstate": "42P20"
+   },
+   "sqlstate": null
+  },
+  {
+   "code": "LimitExceeded",
+   "divergence": {
+    "cugeo_message": null,
+    "reason": "cuGeo refuses the out-of-range frame offset as a resource limit where PostgreSQL raises a value error",
+    "wording": false
+   },
+   "name": "text-frame-offset-out-of-range",
+   "postgresql": {
+    "message": "value \"9223372036854775808\" is out of range for type bigint",
+    "sqlstate": "22003"
+   },
+   "sqlstate": "54000"
+  },
+  {
+   "code": "InvalidAggregate",
+   "divergence": {
+    "cugeo_message": null,
+    "reason": "the SQL frontend's diagnostic carries no SQLSTATE",
+    "wording": false
+   },
+   "name": "copy-framed-window",
+   "postgresql": {
+    "message": "cannot copy window \"w\" because it has a frame clause",
+    "sqlstate": "42P20"
+   },
+   "sqlstate": null
+  }
+ ],
+ "generator": "not in the repository: tools/window_functions_file_fixture.py; removed with the live PostGIS reference",
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\"",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "bigint-frame-offsets.sql": "f26aa59cc7fda9b46443c89d89f64ab2bfef6b5458f11a94a26ec1cfb1b65a3d",
+  "bigint-frame-offsets.tsv": "fc6e59fd9ee67319bd6ba4cf1e20d4de9b5ae9fcc48b7d9b78b3224f15879b4b",
+  "copy-framed-window.sql": "20363d9122fa792b395a99443f0b0bab26f15ca5b3b3aa5f7b4c2221dcaaf975",
+  "count-distinct-filter.sql": "7a2063a65be1640362012f9585fdd5a4a788b15381567d137362999d7256d304",
+  "count-distinct-filter.tsv": "ce375ff79e1e71ff18a0d94201243712e5b9a8cffeb2ba5c42cc5b8294020561",
+  "count-distinct-float8.sql": "6b375e833280d686015a7f8ee847f3b7c9e0bc9eec5b7e0ea2c08d7b6da53fc1",
+  "count-distinct-float8.tsv": "31f7fd6c1f44c350fa78e35e01685a62919e64fb999e8d81678e7a6b855f5a04",
+  "date-values.sql": "b9b3778fa09d5eec86ca5639cd02f3f3ae12dac8ed94d14571f04502e8d9b3c9",
+  "date-values.tsv": "3f99aa0c7ff38db247de1c83aaef219244fdadd69b439ad5cbbf9fdc7014c603",
+  "distinct-over-window.sql": "abba00cd6285a43f771a89974a8e835e30f5aeae8259bbdfeeee91047870abe3",
+  "distinct-over-window.tsv": "e6d787d17b72578987cd4680108f1c5f38bc8e5bd035bc533030b8fa8c8e270e",
+  "empty-relation-windows.sql": "c2219c207f775b2c17aa1d2de0a462b522242f4a86c51b7601a3d51924618f1e",
+  "empty-relation-windows.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "filter-over-float8.sql": "ad2c981d4f34323f3799768b4f775ce86f40aa2b95dc14136b7cf10e2b4fc896",
+  "filter-over-float8.tsv": "263c20a584834d935f1ba833b007104efed14a5ead6dd86151f9b2f3838a3e38",
+  "filter-with-null-predicates.sql": "00e935eedeb1ec9153ea9be1a5669426668d9837dbd2685a4721b9d05d98935d",
+  "filter-with-null-predicates.tsv": "4939f3205a5e1bf5c79f996442587499f17c3b4b6fce996fdd350b90783d40ee",
+  "frame-offset-inputs.sql": "ac0c633f9d47d9ccc5fc69eab3b5176b4da452624c1f3fdf1ed25bf285b03bcc",
+  "frame-offset-inputs.tsv": "39a3ae8474dc434ce62d6ec7d5e887e949cf7439c81ea39c0ef215903ff3ace3",
+  "groups-frames.sql": "665ce7b2f5667ff2403b28bbaa02375fbfcc266fdb153986d5d07207416a48a3",
+  "groups-frames.tsv": "7e756c77f7f716a70aa3ca0da80418c8987a8fa1d56ec71e45f1016743d9248f",
+  "groups-without-order.sql": "b40f344343b3c3aad453c0aa11679d5f97078b81557718207168e385f3fa5486",
+  "hidden-sort-keys-of-a-derived-table.sql": "d507ca01427e5fbce7b190ce459f140e27f97416b40c41cbd7264fcf0a05167d",
+  "hidden-sort-keys-of-a-derived-table.tsv": "d79c499ef92591d90eca6a1dc4c28ed78e34efed880a97ddf8d056a5defbf6df",
+  "hidden-sort-keys.sql": "c3434d19c7d1a85fbb9cb829e7ef8187d1869c6c8caebf7a927fb3b23276881c",
+  "hidden-sort-keys.tsv": "9143d17a8f41232825a45c1a2da6f3808adfe10ceddbfc870fdd1ba63948d85b",
+  "lag-int8-offset.sql": "2ab8d9e25447bd3ce046b7499efa5379b483ef4794037f51dc01a18b888e1b5c",
+  "lag-lead-defaults.sql": "66fe1e3be5e909f92d032ceb9f43d32fa9e1b7f7282ab39ddf99f14a25f8efda",
+  "lag-lead-defaults.tsv": "09298ef09482307e6f5fadf2c696b865f5090d14d150e2043c2aae11635d209b",
+  "lag-lead-null-offsets.sql": "acef5abe7c2c322d5ac3b95d71b0b2c71b8b8a5cd584e27fdb214a16cd40e18e",
+  "lag-lead-null-offsets.tsv": "d62124c1762df66e1a431ff4932d73469c2fc5ba8c9b1525e1dc64ae42b3afc9",
+  "multiple-specifications.sql": "dd931d27a3e0281d62f05765c688f9550d9311a98fc4f7d8f246e45158312154",
+  "multiple-specifications.tsv": "8bdc3a9ccf2361cb2f8f5a6e95c47b2a81859a1e975a9d1a7272f67a409786a2",
+  "named-windows.sql": "5ffa91d59e910d029a75e9bbd9235e7e230041f14341379b283520f5a06d01e9",
+  "named-windows.tsv": "743b83f45e49231559987b9acd31ba128b55f34dffd3ad41f851281a7bf4c930",
+  "negative-groups-offset.sql": "a07a02b4f51ab0507539dc2c625b8f6947d8736baf2b5f6309f56ab9a2d03d98",
+  "ntile-and-ranks.sql": "32ee914a75c0e6332468c3a496d28ff8754aab7f5bdddeb8f4e5506fb309fda2",
+  "ntile-and-ranks.tsv": "45fa35a6450a3ef7a77953f91213873b0363980813fcfb84d5edc5f51283e004",
+  "ntile-of-zero.sql": "b943a33f91e1a6ab15cb06489314989d156800f1778b3c650f76e7eb5c7e211c",
+  "null-frame-offset.sql": "47ba2fe29b5696690ab5f1e7a240a96e83ac19ad2f6fa9a783595ea9af6932a3",
+  "null-ordering-keys.sql": "b5982d4ee3f7ed69664ea1dba8a7a9aca6a87e2fe7f1643491a4a14b0fecc2e6",
+  "null-ordering-keys.tsv": "5c0790083f3e13618b1163389bf6d6f721264cc4a6f1027574214b58fe285600",
+  "numeric-extremes.sql": "f4c295db274a69861e262a1988d1d4aa99cd5039b0d04ce6c5186480f98db1af",
+  "numeric-extremes.tsv": "9a7f1c26e64c49fb3222d7323dcc926d30d0701686123a14a6b92f9e82b306e0",
+  "numeric-frames.sql": "7a83d843142d23f1bbc3698b7425ba13e55d38e6191ab5a4a4f95afcc00b8c75",
+  "numeric-frames.tsv": "1d1be0e951e5d885c4448439a41f923a5e607160288f3d7e1707f48c1ab98a55",
+  "order-by-window-output-limit.sql": "661cabbe2ab28cc43a75ebeb38131f412fa71c8af6106ef655220bd852380be6",
+  "order-by-window-output-limit.tsv": "907a08f3412c45a7717e4fc2efd8cc488629682a4a993a95d9f61d59a06ca34d",
+  "peers-and-frames.sql": "728029dd3a73d9c8aa1d5a9f549e2590bcfbe41764d0f365ea64a13e74b34e94",
+  "peers-and-frames.tsv": "4020e0d6da4f129eb666fcd54bc350ac88c0634cf5a2322a75aefde89275a4ef",
+  "sum-of-average.sql": "ba5a6bc4abb81ca9bc2c766f25c1797b1a99726a3b69acdc3b1047850240dfd1",
+  "sum-of-average.tsv": "47cf7f4f5cebfc3c5d7acd23c5c6433beb835da9a325480a4daeb0e071ed94d1",
+  "text-frame-offset-out-of-range.sql": "50fde76a3b703e9a1da954f1b34bd52f215ea82d3e158b96722c7081c1b37159",
+  "top-n-of-two-specifications.sql": "8b57bc95897e2452e4ea4b23466e5a29b6f5252837632fdeb3de0c9cf4250d47",
+  "top-n-of-two-specifications.tsv": "5319844f09ed3545aad9d2649e9684d7dc8008e1fb3a1dd58f919a43424dec1a",
+  "top-n-with-ties.sql": "ce1a2c0221171be1fc8108ad25b3fe48c4b5cd4e0950a78dee800f2838706a4f",
+  "top-n-with-ties.tsv": "b49c1059fd16e7922c31857a2564e15d8fc97ee2299a19bb9b8e89a14b2d8518",
+  "window-below-hidden-sort-limit.sql": "0c761afd8ec5f03bbee9c1b180b13876bc3b0a512b6b9ae35e13e9a033733378",
+  "window-below-hidden-sort-limit.tsv": "04bd3dc58ff0ee558c9fa6031ab83c2f185b089652470f10853c3bbf8c58c929",
+  "window-below-hidden-sort.sql": "fbbe287bc3f91b6c33dc0f9a6ee89b0d6bd002e05243f09fc593534dc1431ec6",
+  "window-below-hidden-sort.tsv": "3c586dbeb03ec42702c1654a27348eeb6379edc1361368d3840e2704f8d34bf3",
+  "window-over-group-by.sql": "aa7ef7ebcd0f5755a9f79978c8be580cbee41727094bf0a04258e846bea18938",
+  "window-over-group-by.tsv": "3a15252049ee7cd817dac627a3c77ecaee81668ce438bc295f77e201fd6403ab",
+  "window-over-left-spatial-join.sql": "6ab2397d596d9607a0d4d5e9f32c372be11ed9d975aff427f2b512ee5126ffc1",
+  "window-over-left-spatial-join.tsv": "456418dee138551e0454aeaadad37f84eb524a5bcd01432b68703d6ce0e1c0dd",
+  "window-over-spatial-join.sql": "677bc82e736a1548ea7d9eda683e77ad666446a1a80c144babe447a05e4a2c93",
+  "window-over-spatial-join.tsv": "f8caee56878a3e63206b561c7aa262a909c7f5610fde18f28ed578853fab9baf",
+  "window-over-window.sql": "717895187c26baca75616ac62e254179bc33adbbd9c4b3380ccdcbb69098d551",
+  "window-over-window.tsv": "9b10744ed74b5d4dfb8f3d1f1ba3d496f0780ee7cd9cb0db2afd61c70da2f33b",
+  "windowed-cte-read-twice.sql": "3f6a7cb3a2452378d83ff7c074eaa146a4ec7da441c38596fd2e3967f2550e18",
+  "windowed-cte-read-twice.tsv": "0866647ed8f3aee147d9687159e8ed913b6c4abb25a7cc413c3e4a302881ae13",
+  "wt.parquet": "ab6e9ec535529433f73ee3b23ab45c85fb9d031c9b3ee3c7ee286f511ea050ae",
+  "wz.parquet": "47163d99c1fe063605a4bfa1e5f743b8a420075c0504a1386513dff2df7dfad7"
+ }
+}

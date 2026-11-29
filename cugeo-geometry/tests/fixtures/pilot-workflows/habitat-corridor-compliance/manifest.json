@@ -1,0 +1,168 @@
+{
+ "capture_sha256": "36aa933efa6afe6d037ecc0f580ba99637c1951b63a5d3a0774477a7bd108817",
+ "cases": [
+  {
+   "controls": [
+    "wrong_join",
+    "wrong_area"
+   ],
+   "declared_empty": false,
+   "habitat": "habitat",
+   "name": "default",
+   "parcels": "parcels",
+   "rows": {
+    "admin_clip": 4,
+    "admin_parcels": 4,
+    "admin_union": 1,
+    "complete": 1,
+    "corridor_clip": 4,
+    "corridor_parcels": 3,
+    "habitat_parcels": 3,
+    "impacted": 1,
+    "riparian": 1,
+    "summary": 1,
+    "waterway_buffers": 5,
+    "wrong_area": 1,
+    "wrong_join": 1
+   }
+  },
+  {
+   "controls": [
+    "wrong_join",
+    "wrong_area",
+    "wrong_ungrouped"
+   ],
+   "declared_empty": false,
+   "habitat": "habitat",
+   "name": "grouped",
+   "parcels": "parcels_grouped",
+   "rows": {
+    "admin_clip": 6,
+    "admin_parcels": 6,
+    "admin_union": 1,
+    "complete": 2,
+    "corridor_clip": 6,
+    "corridor_parcels": 5,
+    "habitat_parcels": 5,
+    "impacted": 3,
+    "riparian": 1,
+    "summary": 2,
+    "waterway_buffers": 5,
+    "wrong_area": 2,
+    "wrong_join": 2,
+    "wrong_ungrouped": 1
+   }
+  },
+  {
+   "controls": [],
+   "declared_empty": true,
+   "habitat": "habitat_far",
+   "name": "no_habitat",
+   "parcels": "parcels",
+   "rows": {
+    "admin_clip": 4,
+    "admin_parcels": 4,
+    "admin_union": 1,
+    "complete": 0,
+    "corridor_clip": 4,
+    "corridor_parcels": 3,
+    "habitat_parcels": 0,
+    "impacted": 0,
+    "riparian": 1,
+    "summary": 0,
+    "waterway_buffers": 5
+   }
+  }
+ ],
+ "comparison": {
+  "controls": "each case control is a bag of full rows, geometry by WKB bytes, that differs from the summary answer",
+  "impacted_area": "float64 bits of the reference, compared exactly",
+  "rows": "unordered full typed row multiset; exact Int64, text and WKB between SQL forms"
+ },
+ "donor": {
+  "_data.py": "e97e459dbd26fd7b2194629712ea17eaa84413cf9fb1f5875e106e7e48546897",
+  "habitat_corridor_compliance.py": "7583b2c436383cc62c1112f5d2467350d5602be65bed5393f6c4af9211ee5b43",
+  "revision": "df04ce715479c9480714db70a4c06245020653f2"
+ },
+ "generator": "tools/habitat_corridor_compliance_file_fixture.py",
+ "input_sha256": {
+  "tests/fixtures/pilot-workflow-inputs/admin_boundary.parquet": "352deaf57f937925fb55a391ab41e01349e61a85770c6bbec2b9b158a3e659c8",
+  "tests/fixtures/pilot-workflow-inputs/exclusion_zones.parquet": "e34dcc52849852a66fbc7828a7bab78e86a54b08c79b1828a43f0779462ed7fa",
+  "tests/fixtures/pilot-workflow-inputs/inputs.json": "2c060ab168c981bd4fd525032d93ad885ee34904246dcc986a8aaa5f48c58313",
+  "tests/fixtures/pilot-workflow-inputs/parcels.parquet": "5f49b565000fef4f2842ff6e865d91b70be3b30be9ff7b4080f8a6670a1520e4"
+ },
+ "parameters": {
+  "buffer_segments_per_quadrant": 8,
+  "reporting_region_modulus": 7,
+  "riparian_setback": 35.0,
+  "srid": 0,
+  "units": "coordinate units"
+ },
+ "reference": {
+  "build": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\" TOPOLOGY",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "rows_sha256": "bf9f4db1117b7843891380a9faf35f250c3d1e0c52de7d0e355df1efe4a2974c",
+ "sha256": {
+  "complete.sql": "6561ed89bf9887475aa610dc7e743bcfe54775b767376d857c6b54faaf874fbc",
+  "controls.sql": "d589cb632d1ff25add36150b2e18a373f80f61969cb2cc547016cdf583d66b12",
+  "default-admin_clip.parquet": "cdf5190e3eb3d978f01a052b789708e8ef5151b289ccad60c2e7920935c8bcf1",
+  "default-admin_parcels.parquet": "7c28ddaedf639b142361e94ac766b29640f2999462ebbcb2fef8083a723bab12",
+  "default-admin_union.parquet": "0f6eeccd7bf50d7dcb65c4542693e1c5dc374ff63d36c3d9e44956407073d127",
+  "default-complete.parquet": "fb39356331a92d2a1f9d4bebce2bca9965c89aa44ceb03b1a3fd0f7a3c3a637f",
+  "default-corridor_clip.parquet": "8e8de06ea2b4effd8d9ca6ff3c5e706b6683cb46f8835add31a8e2861eb23914",
+  "default-corridor_parcels.parquet": "1005ee18a28a08f5e194acb8fcb821808aef6213a8e8eb9810d575371aa285e4",
+  "default-habitat_parcels.parquet": "1005ee18a28a08f5e194acb8fcb821808aef6213a8e8eb9810d575371aa285e4",
+  "default-impacted.parquet": "842323b985d059fe38d03d271b4341df23ab89d44b053d3bfc67eddad5f36f62",
+  "default-riparian.parquet": "1cb15f743804b3c62db9a912b7bb1da9faece36eca8468dede469266b7e25eb3",
+  "default-summary.parquet": "fb39356331a92d2a1f9d4bebce2bca9965c89aa44ceb03b1a3fd0f7a3c3a637f",
+  "default-waterway_buffers.parquet": "09dcbc966aa60c7d568b851b1508deb118b40b68cce9f78b44f61eed28f4ac21",
+  "default-wrong_area.parquet": "2dc08db6d4f680dfa32203737ee14fa4ebfa3749f2378dfdfcc13e25fb84aed7",
+  "default-wrong_join.parquet": "c0d3f0fe51f55fe73fe7fb0c87de900c81c8d9f55791661299cbe6f23fa91051",
+  "grouped-admin_clip.parquet": "5cc05aaef4febcc68094a6145df9265ea02c647188d33d54654ccd46aa38e5dc",
+  "grouped-admin_parcels.parquet": "02ecc1e6f99437942e4f3b7474071a59d305e168a0306caafc354e43f062decf",
+  "grouped-admin_union.parquet": "0f6eeccd7bf50d7dcb65c4542693e1c5dc374ff63d36c3d9e44956407073d127",
+  "grouped-complete.parquet": "ca689ed649cd8e238cde1eb8b2ee19acf495c7ea91475a9ac94207cf81a773a5",
+  "grouped-corridor_clip.parquet": "d1a4ac448467a81758b18794da57b22f5742cbe33d9282a70b14abf38ec82f05",
+  "grouped-corridor_parcels.parquet": "eaffa38be2dd3dbf9e466de8da1bad679a6b173323e30cbacb8bd7543da99925",
+  "grouped-habitat_parcels.parquet": "eaffa38be2dd3dbf9e466de8da1bad679a6b173323e30cbacb8bd7543da99925",
+  "grouped-impacted.parquet": "959f672889554b679ba601e406bdce6895b20451592d5814b9f35035e5d4a57b",
+  "grouped-riparian.parquet": "1cb15f743804b3c62db9a912b7bb1da9faece36eca8468dede469266b7e25eb3",
+  "grouped-summary.parquet": "ca689ed649cd8e238cde1eb8b2ee19acf495c7ea91475a9ac94207cf81a773a5",
+  "grouped-waterway_buffers.parquet": "09dcbc966aa60c7d568b851b1508deb118b40b68cce9f78b44f61eed28f4ac21",
+  "grouped-wrong_area.parquet": "f985401014db126f42511ec6b712e502e849362db07e57e30547f71de2035480",
+  "grouped-wrong_join.parquet": "18b30a13c66922d8f4cbd0208859f9b6155bb1823a7f4b7f49afbef44e987c35",
+  "grouped-wrong_ungrouped.parquet": "8f35cd0557ea641bd86384a9fb2534c6dec84bd6666d3fc5748210bc67e0236a",
+  "habitat.parquet": "a4811ab9424986853f974cb2a3c49a2b49ca171618d67b26976d7f2db735ea95",
+  "habitat_far.parquet": "3df1ffe151f1b12d85f39c7f0057646a84e583e23535bf84a9fdc7d81b639a6a",
+  "no_habitat-admin_clip.parquet": "cdf5190e3eb3d978f01a052b789708e8ef5151b289ccad60c2e7920935c8bcf1",
+  "no_habitat-admin_parcels.parquet": "7c28ddaedf639b142361e94ac766b29640f2999462ebbcb2fef8083a723bab12",
+  "no_habitat-admin_union.parquet": "0f6eeccd7bf50d7dcb65c4542693e1c5dc374ff63d36c3d9e44956407073d127",
+  "no_habitat-complete.parquet": "6dfa9abfedec4170259aef4c1f7677f6bd30af1a4795276d8593acd83105e4b9",
+  "no_habitat-corridor_clip.parquet": "8e8de06ea2b4effd8d9ca6ff3c5e706b6683cb46f8835add31a8e2861eb23914",
+  "no_habitat-corridor_parcels.parquet": "1005ee18a28a08f5e194acb8fcb821808aef6213a8e8eb9810d575371aa285e4",
+  "no_habitat-habitat_parcels.parquet": "1e7f438015612edfd818b6a954655d8caf500cb968c6343c0cd664d8d848c5f1",
+  "no_habitat-impacted.parquet": "9df25046d6f91c53003b5414ce1add1811d6f64109039708051d8672667b143c",
+  "no_habitat-riparian.parquet": "1cb15f743804b3c62db9a912b7bb1da9faece36eca8468dede469266b7e25eb3",
+  "no_habitat-summary.parquet": "6dfa9abfedec4170259aef4c1f7677f6bd30af1a4795276d8593acd83105e4b9",
+  "no_habitat-waterway_buffers.parquet": "09dcbc966aa60c7d568b851b1508deb118b40b68cce9f78b44f61eed28f4ac21",
+  "parcels_grouped.parquet": "4effff0c4ec8c1e9e675e68ba4ec834325ec3635205c298387ba6c5e87751d60",
+  "staged.sql": "a52abf765a6ae7c4791aed0172b83d949887b1432181b9afc402c567625866a6",
+  "waterways.parquet": "3f31b8d0d17ecb3a85b9585ab420640f5dfaa6ed6f33ec4bff3fbc29e8c9a887"
+ },
+ "space": {
+  "axes": [
+   "x",
+   "y"
+  ],
+  "srid": 0,
+  "units": "coordinate units"
+ }
+}

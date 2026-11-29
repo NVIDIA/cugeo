@@ -1,0 +1,133 @@
+[
+  {
+    "name": "Rings",
+    "oracle": {
+      "kind": "gdal",
+      "status": "passed"
+    },
+    "rows": [
+      {
+        "attributes": {},
+        "coordinates": [
+          [
+            0.0,
+            0.0,
+            null,
+            null
+          ],
+          [
+            12.0,
+            0.0,
+            null,
+            null
+          ],
+          [
+            12.0,
+            12.0,
+            null,
+            null
+          ],
+          [
+            0.0,
+            12.0,
+            null,
+            null
+          ],
+          [
+            0.0,
+            0.0,
+            null,
+            null
+          ],
+          [
+            2.0,
+            2.0,
+            null,
+            null
+          ],
+          [
+            2.0,
+            4.0,
+            null,
+            null
+          ],
+          [
+            4.0,
+            4.0,
+            null,
+            null
+          ],
+          [
+            4.0,
+            2.0,
+            null,
+            null
+          ],
+          [
+            2.0,
+            2.0,
+            null,
+            null
+          ],
+          [
+            30.0,
+            0.0,
+            null,
+            null
+          ],
+          [
+            35.0,
+            0.0,
+            null,
+            null
+          ],
+          [
+            35.0,
+            5.0,
+            null,
+            null
+          ],
+          [
+            30.0,
+            5.0,
+            null,
+            null
+          ],
+          [
+            30.0,
+            0.0,
+            null,
+            null
+          ]
+        ],
+        "dimensions": [
+          false,
+          false
+        ],
+        "fid": 1,
+        "wkb": "010600000002000000010300000002000000050000000000000000000000000000000000000000000000000028400000000000000000000000000000284000000000000028400000000000000000000000000000284000000000000000000000000000000000050000000000000000000040000000000000004000000000000000400000000000001040000000000000104000000000000010400000000000001040000000000000004000000000000000400000000000000040010300000001000000050000000000000000003e40000000000000000000000000008041400000000000000000000000000080414000000000000014400000000000003e4000000000000014400000000000003e400000000000000000",
+        "wkt": "MULTIPOLYGON (((0 0, 12 0, 12 12, 0 12, 0 0), (2 2, 2 4, 4 4, 4 2, 2 2)), ((30 0, 35 0, 35 5, 30 5, 30 0)))"
+      }
+    ],
+    "schema": {
+      "arrow": "OBJECTID: int64 not null\nSHAPE: binary\n  -- field metadata --\n  ARROW:extension:name: 'geoarrow.wkb'\n  ARROW:extension:metadata: '{\"crs\":{\n  \"$schema\": \"https://proj.org/sche' + 3884",
+      "arrow_metadata": {
+        "OBJECTID": {},
+        "SHAPE": {
+          "ARROW:extension:metadata": "{\"crs\":{\n  \"$schema\": \"https://proj.org/schemas/v0.7/projjson.schema.json\",\n  \"type\": \"ProjectedCRS\",\n  \"name\": \"WGS 84 / Pseudo-Mercator\",\n  \"base_crs\": {\n    \"type\": \"GeographicCRS\",\n    \"name\": \"WGS 84\",\n    \"datum_ensemble\": {\n      \"name\": \"World Geodetic System 1984 ensemble\",\n      \"members\": [\n        {\n          \"name\": \"World Geodetic System 1984 (Transit)\",\n          \"id\": {\n            \"authority\": \"EPSG\",\n            \"code\": 1166\n          }\n        },\n        {\n          \"name\": \"World Geodetic System 1984 (G730)\",\n          \"id\": {\n            \"authority\": \"EPSG\",\n            \"code\": 1152\n          }\n        },\n        {\n          \"name\": \"World Geodetic System 1984 (G873)\",\n          \"id\": {\n            \"authority\": \"EPSG\",\n            \"code\": 1153\n          }\n        },\n        {\n          \"name\": \"World Geodetic System 1984 (G1150)\",\n          \"id\": {\n            \"authority\": \"EPSG\",\n            \"code\": 1154\n          }\n        },\n        {\n          \"name\": \"World Geodetic System 1984 (G1674)\",\n          \"id\": {\n            \"authority\": \"EPSG\",\n            \"code\": 1155\n          }\n        },\n        {\n          \"name\": \"World Geodetic System 1984 (G1762)\",\n          \"id\": {\n            \"authority\": \"EPSG\",\n            \"code\": 1156\n          }\n        },\n        {\n          \"name\": \"World Geodetic System 1984 (G2139)\",\n          \"id\": {\n            \"authority\": \"EPSG\",\n            \"code\": 1309\n          }\n        },\n        {\n          \"name\": \"World Geodetic System 1984 (G2296)\",\n          \"id\": {\n            \"authority\": \"EPSG\",\n            \"code\": 1383\n          }\n        }\n      ],\n      \"ellipsoid\": {\n        \"name\": \"WGS 84\",\n        \"semi_major_axis\": 6378137,\n        \"inverse_flattening\": 298.257223563\n      },\n      \"accuracy\": \"2.0\",\n      \"id\": {\n        \"authority\": \"EPSG\",\n        \"code\": 6326\n      }\n    },\n    \"coordinate_system\": {\n      \"subtype\": \"ellipsoidal\",\n      \"axis\": [\n        {\n          \"name\": \"Geodetic latitude\",\n          \"abbreviation\": \"Lat\",\n          \"direction\": \"north\",\n          \"unit\": \"degree\"\n        },\n        {\n          \"name\": \"Geodetic longitude\",\n          \"abbreviation\": \"Lon\",\n          \"direction\": \"east\",\n          \"unit\": \"degree\"\n        }\n      ]\n    },\n    \"id\": {\n      \"authority\": \"EPSG\",\n      \"code\": 4326\n    }\n  },\n  \"conversion\": {\n    \"name\": \"Popular Visualisation Pseudo-Mercator\",\n    \"method\": {\n      \"name\": \"Popular Visualisation Pseudo Mercator\",\n      \"id\": {\n        \"authority\": \"EPSG\",\n        \"code\": 1024\n      }\n    },\n    \"parameters\": [\n      {\n        \"name\": \"Latitude of natural origin\",\n        \"value\": 0,\n        \"unit\": \"degree\",\n        \"id\": {\n          \"authority\": \"EPSG\",\n          \"code\": 8801\n        }\n      },\n      {\n        \"name\": \"Longitude of natural origin\",\n        \"value\": 0,\n        \"unit\": \"degree\",\n        \"id\": {\n          \"authority\": \"EPSG\",\n          \"code\": 8802\n        }\n      },\n      {\n        \"name\": \"False easting\",\n        \"value\": 0,\n        \"unit\": \"metre\",\n        \"id\": {\n          \"authority\": \"EPSG\",\n          \"code\": 8806\n        }\n      },\n      {\n        \"name\": \"False northing\",\n        \"value\": 0,\n        \"unit\": \"metre\",\n        \"id\": {\n          \"authority\": \"EPSG\",\n          \"code\": 8807\n        }\n      }\n    ]\n  },\n  \"coordinate_system\": {\n    \"subtype\": \"Cartesian\",\n    \"axis\": [\n      {\n        \"name\": \"Easting\",\n        \"abbreviation\": \"X\",\n        \"direction\": \"east\",\n        \"unit\": \"metre\"\n      },\n      {\n        \"name\": \"Northing\",\n        \"abbreviation\": \"Y\",\n        \"direction\": \"north\",\n        \"unit\": \"metre\"\n      }\n    ]\n  },\n  \"scope\": \"Web mapping and visualisation.\",\n  \"area\": \"World between 85.06°S and 85.06°N.\",\n  \"bbox\": {\n    \"south_latitude\": -85.06,\n    \"west_longitude\": -180,\n    \"north_latitude\": 85.06,\n    \"east_longitude\": 180\n  },\n  \"id\": {\n    \"authority\": \"EPSG\",\n    \"code\": 3857\n  }\n}}",
+          "ARROW:extension:name": "geoarrow.wkb"
+        }
+      },
+      "crs": "EPSG:3857",
+      "encoding": "UTF-8",
+      "fid_column": "OBJECTID",
+      "fields": [],
+      "geometry_type": "MultiPolygon",
+      "layer_metadata": {
+        "ALIAS_NAME": "display alias"
+      },
+      "ogr_subtypes": [],
+      "ogr_types": []
+    }
+  }
+]

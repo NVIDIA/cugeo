@@ -1,0 +1,1 @@
+SELECT i AS id, ST_GeomFromWKB(g) AS input_type, 1.0::float8 AS radius_type, ST_Buffer(ST_GeomFromWKB(g),1.0::float8,'quad_segs=8') AS result_type, ST_SRID(ST_Buffer(ST_GeomFromWKB(g),1.0::float8,'quad_segs=8')) AS srid, ST_Buffer(ST_GeomFromWKB(g),1.0::float8,'quad_segs=8') AS ewkb FROM retained ORDER BY i

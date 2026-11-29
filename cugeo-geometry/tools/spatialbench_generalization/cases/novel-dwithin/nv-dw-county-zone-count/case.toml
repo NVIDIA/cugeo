@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+parent = "none"
+class = "novel"
+expect = "reference"
+family = "dwithin"
+nearest = "Q1"
+why = "Count all zone boundaries within 0.001 coordinate units of each county boundary"
+
+[admission]
+outcome = "admit"
+
+[compare]
+oracle = "duckdb"
+order = "ordered"
+ties = "none"
+values = "exact"
+reference_defect = "cugeo-geometry/tools/spatialbench_generalization/cases/novel-dwithin/nv-dw-county-zone-count/reference-defect.json"
+
+[run]
+skip = { "sf0.1" = "Verified reference-defect evidence applies only at SF1", sf10 = "Verified reference-defect evidence applies only at SF1", sf100 = "Verified reference-defect evidence applies only at SF1", sf1000 = "Verified reference-defect evidence applies only at SF1" }

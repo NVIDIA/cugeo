@@ -1,0 +1,1 @@
+SELECT id, ST_Distance(ST_GeomFromWKB(geom), ST_GeomFromText('POINT (2 1)')) AS dp, ST_Distance(ST_GeomFromText('POLYGON ((5 5, 9 5, 9 9, 5 9, 5 5))'), ST_GeomFromWKB(geom)) AS dq, ST_DWithin(ST_GeomFromWKB(geom), ST_GeomFromText('POINT (2 1)'), 1.5) AS w FROM plain ORDER BY id

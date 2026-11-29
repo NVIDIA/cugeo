@@ -1,0 +1,142 @@
+{
+ "cases": [
+  "dense_numeric_inside",
+  "dense_numeric_outside",
+  "dense_point_hole_edge",
+  "multi_empty",
+  "null_point",
+  "null_region",
+  "numeric_inside",
+  "numeric_outside",
+  "overflow_square",
+  "overflow_triangle",
+  "point_empty",
+  "point_equal",
+  "point_hole_corner",
+  "point_hole_edge",
+  "point_hole_inside",
+  "point_hole_shell",
+  "point_multi_between",
+  "point_multi_edge",
+  "point_multi_inside",
+  "point_poly_corner",
+  "point_poly_edge",
+  "point_poly_interior",
+  "point_poly_outside",
+  "region_empty",
+  "repeated_edge"
+ ],
+ "generator": "tools/point_region_touches_fixture.py",
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\" TOPOLOGY",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "reference_divergences": {
+  "dense_numeric_inside": {
+   "answers": {
+    "contains_reverse": {
+     "exact": true,
+     "postgis": false
+    },
+    "within": {
+     "exact": true,
+     "postgis": false
+    }
+   },
+   "classification": "interior"
+  },
+  "dense_numeric_outside": {
+   "answers": {
+    "coveredby": {
+     "exact": false,
+     "postgis": true
+    },
+    "covers_reverse": {
+     "exact": false,
+     "postgis": true
+    },
+    "intersects": {
+     "exact": false,
+     "postgis": true
+    },
+    "intersects_reverse": {
+     "exact": false,
+     "postgis": true
+    }
+   },
+   "classification": "outside"
+  },
+  "numeric_inside": {
+   "answers": {
+    "contains_reverse": {
+     "exact": true,
+     "postgis": false
+    },
+    "within": {
+     "exact": true,
+     "postgis": false
+    }
+   },
+   "classification": "interior"
+  },
+  "numeric_outside": {
+   "answers": {
+    "coveredby": {
+     "exact": false,
+     "postgis": true
+    },
+    "covers_reverse": {
+     "exact": false,
+     "postgis": true
+    },
+    "intersects": {
+     "exact": false,
+     "postgis": true
+    },
+    "intersects_reverse": {
+     "exact": false,
+     "postgis": true
+    }
+   },
+   "classification": "outside"
+  },
+  "overflow_square": {
+   "answers": {
+    "touches": {
+     "exact": false,
+     "postgis": true
+    },
+    "touches_reverse": {
+     "exact": false,
+     "postgis": true
+    }
+   },
+   "classification": "interior"
+  },
+  "overflow_triangle": {
+   "answers": {
+    "touches": {
+     "exact": false,
+     "postgis": true
+    },
+    "touches_reverse": {
+     "exact": false,
+     "postgis": true
+    }
+   },
+   "classification": "outside"
+  }
+ },
+ "sha256": {
+  "capture.sql": "63783d1a544b17f514dfcaa20fef6288b245830aba31c6b4ee74862f03c612c3",
+  "cases.tsv": "3024774be1f026a0372997d5494fbbd158b2d8d6efdb04194e4cd6aeaca2a34e",
+  "observations.json": "2d7ce70d8b2257f3322f3dbf37d9a7a088ce5d0f3252a223723f190c0f75ba71"
+ }
+}

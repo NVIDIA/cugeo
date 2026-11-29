@@ -1,0 +1,1 @@
+SELECT a.id, a.k, CASE WHEN a.id < 0 THEN ST_Contains(ST_Buffer(ST_GeomFromWKB(c.g), 0.1), ST_GeomFromWKB(a.g)) ELSE ST_Intersects(ST_GeomFromWKB(a.g), ST_Buffer(ST_GeomFromWKB(a.g), 0.1)) END FROM ra a JOIN crs c ON a.id = c.id

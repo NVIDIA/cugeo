@@ -1,0 +1,185 @@
+--- a/cpp/src/groupby/common/utils.hpp
++++ b/cpp/src/groupby/common/utils.hpp
+@@ -62,6 +62,10 @@
+ std::pair<rmm::device_buffer, bitmask_type const*> compute_row_bitmask(table_view const& keys,
+                                                                        cuda::stream_ref stream);
+ 
++/// Explicit-resource counterpart used by stateful operators.
++std::pair<rmm::device_buffer, bitmask_type const*> compute_row_bitmask(
++  table_view const& keys, cuda::stream_ref stream, rmm::device_async_resource_ref mr);
++
+ /// Whether the given aggregation kind is supported by hash-based groupby.
+ constexpr bool is_hash_aggregation(aggregation::Kind k)
+ {
+--- a/cpp/src/groupby/common/utils.cpp
++++ b/cpp/src/groupby/common/utils.cpp
+@@ -13,8 +13,13 @@ namespace cudf::groupby::detail {
+ 
+ std::pair<rmm::device_buffer, bitmask_type const*> compute_row_bitmask(table_view const& keys,
+                                                                        cuda::stream_ref stream)
+ {
+-  auto const mr = cudf::get_current_device_resource_ref();
++  return compute_row_bitmask(keys, stream, cudf::get_current_device_resource_ref());
++}
++
++std::pair<rmm::device_buffer, bitmask_type const*> compute_row_bitmask(
++  table_view const& keys, cuda::stream_ref stream, rmm::device_async_resource_ref mr)
++{
+   if (keys.num_columns() == 0 || !cudf::has_nulls(keys)) {
+     return {rmm::device_buffer{0, stream, mr}, nullptr};
+   }
+--- a/cpp/src/groupby/streaming_groupby/common.cuh
++++ b/cpp/src/groupby/streaming_groupby/common.cuh
+@@ -24,6 +24,7 @@
+ #include <cuda/stream>
+ 
+ #include <atomic>
++#include <functional>
+ #include <memory>
+ #include <mutex>
+ #include <vector>
+@@ -248,6 +248,7 @@ auto build_cross_comparators(
+     preprocessed_batches,
+   cudf::nullate::DYNAMIC has_null,
+-  cuda::stream_ref stream)
++  cuda::stream_ref stream,
++  rmm::device_async_resource_ref temp_mr)
+ {
+   using eq_t = cudf::detail::row::equality::device_row_comparator<
+     has_nested_columns,
+@@ -257,7 +258,6 @@ auto build_cross_comparators(
+     cudf::detail::row::equality::nan_equal_physical_equality_comparator>;
+ 
+   auto const n       = static_cast<size_type>(preprocessed_batches.size());
+-  auto const temp_mr = cudf::get_current_device_resource_ref();
+ 
+   std::vector<eq_t> h_eqs;
+   h_eqs.reserve(n);
+@@ -333,7 +333,8 @@ struct streaming_groupby::impl {
+    * built once and reused on every aggregate() / merge() call rather than rebuilt
+    * (which requires a host-to-device copy of the column metadata).
+    */
+-  std::unique_ptr<mutable_table_device_view, void (*)(mutable_table_device_view*)> _d_agg_results;
++  std::unique_ptr<mutable_table_device_view, std::function<void(mutable_table_device_view*)>>
++    _d_agg_results;
+   std::vector<size_type> _value_col_indices;
+   std::unique_ptr<rmm::device_uvector<aggregation::Kind>> _d_agg_kinds;
+ 
+@@ -341,5 +342,9 @@ struct streaming_groupby::impl {
+ 
+   [[nodiscard]] size_type num_keys() const { return static_cast<size_type>(_key_indices.size()); }
++  [[nodiscard]] rmm::device_async_resource_ref resource()
++  {
++    return rmm::device_async_resource_ref{_mr};
++  }
+   void ensure_not_invalidated() const
+   {
+     CUDF_EXPECTS(!_invalidated.load(std::memory_order_relaxed),
+--- a/cpp/src/groupby/streaming_groupby/impl.cu
++++ b/cpp/src/groupby/streaming_groupby/impl.cu
+@@ -106,7 +106,7 @@ streaming_groupby::impl::impl(host_span<size_type const> key_indices,
+ 
+ void streaming_groupby::impl::initialize(table_view const& data, cuda::stream_ref stream)
+ {
+-  auto const mr = cudf::get_current_device_resource_ref();
++  auto const mr = resource();
+ 
+   // Detect nested key columns (struct, list) for comparator template dispatch.
+   std::vector<column_view> key_cols;
+@@ -164,9 +164,7 @@ void streaming_groupby::impl::initialize(table_view const& data, cuda::stream_ref stream)
+   // never reallocated, so the device-side descriptor stays valid for the whole
+   // lifetime of this impl.
+   {
+-    auto raii = mutable_table_device_view::create(*_agg_results, stream);
+-    _d_agg_results =
+-      decltype(_d_agg_results){raii.release(), +[](mutable_table_device_view* t) { t->destroy(); }};
++    _d_agg_results = mutable_table_device_view::create(*_agg_results, stream, mr);
+   }
+ 
+   _d_agg_kinds = std::make_unique<rmm::device_uvector<aggregation::Kind>>(
+--- a/cpp/src/groupby/streaming_groupby/insert.cuh
++++ b/cpp/src/groupby/streaming_groupby/insert.cuh
+@@ -30,7 +30,7 @@ streaming_groupby::impl::batch_insert_result streaming_groupby::impl::probe_and_insert_impl(
+   table_view const& batch_keys, cuda::stream_ref stream)
+ {
+   auto const batch_size = batch_keys.num_rows();
+-  auto const temp_mr    = cudf::get_current_device_resource_ref();
++  auto const temp_mr    = resource();
+   auto const has_null   = cudf::nullate::DYNAMIC{_has_nullable_keys};
+ 
+   // Preprocess batch for row operators.
+@@ -44,7 +44,8 @@ streaming_groupby::impl::batch_insert_result streaming_groupby::impl::probe_and_insert_impl(
+   auto [bitmask_buffer, batch_bitmask] =
+     skip_rows_with_nulls
+-      ? detail::compute_row_bitmask(batch_keys, stream)
+-      : std::pair<rmm::device_buffer, bitmask_type const*>{rmm::device_buffer{0, stream}, nullptr};
++      ? detail::compute_row_bitmask(batch_keys, stream, temp_mr)
++      : std::pair<rmm::device_buffer, bitmask_type const*>{
++          rmm::device_buffer{0, stream, temp_mr}, nullptr};
+ 
+   // Precompute batch hash values.  Caching is faster than inlining the row hasher
+   rmm::device_uvector<hash_value_type> batch_hash_cache(batch_size, stream, temp_mr);
+--- a/cpp/src/groupby/streaming_groupby/insert_first.cuh
++++ b/cpp/src/groupby/streaming_groupby/insert_first.cuh
+@@ -52,7 +52,7 @@ size_type streaming_groupby::impl::probe_and_insert_first_batch(
+   size_type* batch_local_indices,
+   cuda::stream_ref stream)
+ {
+-  auto const temp_mr        = cudf::get_current_device_resource_ref();
++  auto const temp_mr        = resource();
+   auto const batch_self_cmp = cudf::detail::row::equality::self_comparator{preprocessed_batch};
+   auto batch_self_eq        = batch_self_cmp.equal_to<has_nested>(has_null, null_equality::EQUAL);
+ 
+--- a/cpp/src/groupby/streaming_groupby/insert_subsequent.cuh
++++ b/cpp/src/groupby/streaming_groupby/insert_subsequent.cuh
+@@ -29,7 +29,7 @@ size_type streaming_groupby::impl::probe_and_insert_subsequent(
+   size_type* batch_local_indices,
+   cuda::stream_ref stream)
+ {
+-  auto const temp_mr        = cudf::get_current_device_resource_ref();
++  auto const temp_mr        = resource();
+   auto const batch_self_cmp = cudf::detail::row::equality::self_comparator{preprocessed_batch};
+   auto const batch_self_eq  = batch_self_cmp.equal_to<has_nested>(has_null, null_equality::EQUAL);
+   auto const hasher         = offset_cache_hasher{batch_hash_cache, _max_distinct_keys};
+@@ -38,6 +38,6 @@ size_type streaming_groupby::impl::probe_and_insert_subsequent(
+ 
+   auto d_cross_eqs = build_cross_comparators<has_nested>(
+-    preprocessed_batch, _preprocessed_batches, has_null, stream);
++    preprocessed_batch, _preprocessed_batches, has_null, stream, temp_mr);
+   auto const comparator =
+     n_table_comparator{batch_self_eq, d_cross_eqs.data(), _key_loc->data(), _max_distinct_keys};
+ 
+--- a/cpp/src/groupby/streaming_groupby/aggregate.cu
++++ b/cpp/src/groupby/streaming_groupby/aggregate.cu
+@@ -64,9 +64,9 @@ void streaming_groupby::impl::do_aggregate(table_view const& data, cuda::stream_ref stream)
+   }();
+ 
+   auto const values_view = data.select(_value_col_indices);
+-  auto const d_values    = table_device_view::create(values_view, stream);
++  auto const d_values    = table_device_view::create(values_view, stream, resource());
+ 
+-  auto const temp_mr      = cudf::get_current_device_resource_ref();
++  auto const temp_mr      = resource();
+   auto const num_agg_cols = static_cast<int64_t>(_agg_kinds.size());
+   thrust::for_each_n(
+     rmm::exec_policy_nosync(stream, temp_mr),
+--- a/cpp/src/groupby/streaming_groupby/merge.cu
++++ b/cpp/src/groupby/streaming_groupby/merge.cu
+@@ -117,7 +117,7 @@ void streaming_groupby::impl::do_merge(streaming_groupby const& other,
+                "Cannot merge streaming_groupby objects with different null handling policies.",
+                std::invalid_argument);
+ 
+-  auto const mr = cudf::get_current_device_resource_ref();
++  auto const mr = resource();
+ 
+   auto other_keys           = other.gather_distinct_keys(stream, mr);
+   auto const other_key_view = other_keys->view();
+@@ -135,7 +135,7 @@ void streaming_groupby::impl::do_merge(streaming_groupby const& other,
+   // `other._agg_results`; no need to deep-copy the source rows like keys.
+   auto const other_aggs_view =
+     cudf::detail::slice(other._agg_results->view(), {0, other_distinct_keys}, stream).front();
+-  auto const d_source = table_device_view::create(other_aggs_view, stream);
++  auto const d_source = table_device_view::create(other_aggs_view, stream, mr);
+ 
+   auto const num_agg_cols = static_cast<int64_t>(_agg_kinds.size());
+   thrust::for_each_n(

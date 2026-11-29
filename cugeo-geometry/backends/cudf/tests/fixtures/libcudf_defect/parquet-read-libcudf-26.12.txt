@@ -1,0 +1,80 @@
+========= COMPUTE-SANITIZER
+========= Uninitialized __global__ memory read of size 4 bytes
+=========     at void cub::detail::scan::DeviceScanKernel<cub::detail::scan::policy_selector_from_types<int *, int *, int, unsigned int, cuda::std::__4::plus<void>, (bool)0>, int *, int *, cub::ScanTileState<int, (bool)1>, cuda::std::__4::plus<void>, cub::detail::InputValue<int, int *>, unsigned int, int, (bool)0, (bool)0, int>(T2, T3, cub::detail::scan::tile_state_kernel_arg_t<T4, T8>, int, T5, T6, T7, int)+0x320
+=========     by thread (2,0,0) in block (0,0,0)
+=========     Address 0x74a51f604208
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cudaLaunchKernel [0x43c31f7] in libcudf.so
+=========         Host Frame: void cub::detail::scan::DeviceScanKernel<cub::detail::scan::policy_selector_from_types<int*, int*, int, unsigned int, cuda::std::__4::plus<void>, false>, int*, int*, cub::ScanTileState<int, true>, cuda::std::__4::plus<void>, cub::detail::InputValue<int, int*>, unsigned int, int, false, false, int>(int*, int*, cub::detail::scan::tile_state_kernel_arg_t<cub::ScanTileState<int, true>, int>, int, cuda::std::__4::plus<void>, cub::detail::InputValue<int, int*>, unsigned int, int) [0x1c1603f] in libcudf.so
+=========         Host Frame: auto cub::detail::scan::dispatch<(cub::ForceInclusive)1, false, int*, int*, cuda::std::__4::plus<void>, cub::detail::InputValue<int, int*>, unsigned int, int, cub::detail::scan::policy_selector_from_types<int*, int*, int, unsigned int, cuda::std::__4::plus<void>, false>, cub::detail::scan::DeviceScanKernelSource<cub::detail::scan::policy_selector_from_types<int*, int*, int, unsigned int, cuda::std::__4::plus<void>, false>, int*, int*, cuda::std::__4::plus<void>, cub::detail::InputValue<int, int*>, unsigned int, int, (cub::ForceInclusive)1, false>, cub::detail::TripleChevronFactory>(void*, unsigned long&, int*, int*, cuda::std::__4::plus<void>, cub::detail::InputValue<int, int*>, unsigned int, CUstream_st*, cub::detail::scan::policy_selector_from_types<int*, int*, int, unsigned int, cuda::std::__4::plus<void>, false>, cub::detail::scan::DeviceScanKernelSource<cub::detail::scan::policy_selector_from_types<int*, int*, int, unsigned int, cuda::std::__4::plus<void>, false>, int*, int*, cuda::std::__4::plus<void>, cub::detail::InputValue<int, int*>, unsigned int, int, (cub::ForceInclusive)1, false>, cub::detail::TripleChevronFactory)::{lambda(auto:1)#1}::operator()<cuda::std::__4::integral_constant<cub::ScanPolicy, cub::ScanPolicy{(cub::ScanAlgorithm)0, cub::ScanLookbackPolicy{128, 15, (cub::BlockLoadAlgorithm)4, (cub::CacheLoadModifier)0, (cub::BlockStoreAlgorithm)4, (cub::BlockScanAlgorithm)2, cub::LookbackDelayPolicy{(cub::LookbackDelayAlgorithm)1, 350u, 450u}}, cub::ScanLookaheadPolicy{0, 0, 0, 2, -1}}> >(cuda::std::__4::integral_constant<cub::ScanPolicy, cub::ScanPolicy{(cub::ScanAlgorithm)0, cub::ScanLookbackPolicy{128, 15, (cub::BlockLoadAlgorithm)4, (cub::CacheLoadModifier)0, (cub::BlockStoreAlgorithm)4, (cub::BlockScanAlgorithm)2, cub::LookbackDelayPolicy{(cub::LookbackDelayAlgorithm)1, 350u, 450u}}, cub::ScanLookaheadPolicy{0, 0, 0, 2, -1}}>) const [clone .isra.0] [0x1c2288b] in libcudf.so
+=========         Host Frame: int* thrust::cuda_cub::detail::exclusive_scan_n_impl<thrust::detail::execute_with_allocator<rmm::_RMM_26_12::mr::thrust_allocator<char>, thrust::cuda_cub::execute_on_stream_nosync_base>, int*, long, int*, int, cuda::std::__4::plus<void> >(thrust::cuda_cub::execution_policy<thrust::detail::execute_with_allocator<rmm::_RMM_26_12::mr::thrust_allocator<char>, thrust::cuda_cub::execute_on_stream_nosync_base> >&, int*, long, int*, int, cuda::std::__4::plus<void>) [clone .isra.0] [0x1c22cc0] in libcudf.so
+=========         Host Frame: int* thrust::exclusive_scan<thrust::detail::execute_with_allocator<rmm::_RMM_26_12::mr::thrust_allocator<char>, thrust::cuda_cub::execute_on_stream_nosync_base>, int*, int*>(thrust::detail::execution_policy_base<thrust::detail::execute_with_allocator<rmm::_RMM_26_12::mr::thrust_allocator<char>, thrust::cuda_cub::execute_on_stream_nosync_base> > const&, int*, int*, int*) [clone .isra.0] [0x1c22d77] in libcudf.so
+=========         Host Frame: void cudf::io::parquet::detail::(anonymous namespace)::decode_page_headers_impl<(cudf::io::parquet::detail::(anonymous namespace)::page_data_source_type)0>(cudf::io::parquet::detail::pass_intermediate_data&, cuda::std::__4::span<cudf::io::parquet::detail::PageInfo, 18446744073709551615ul>, std::span<cuda::std::__4::span<unsigned char const, 18446744073709551615ul> const, 18446744073709551615ul>, cuda::__4::stream_ref) [clone .isra.0] [0x1c26a1d] in libcudf.so
+=========         Host Frame: cudf::io::parquet::detail::reader_impl::read_compressed_data() [0x1bfa571] in libcudf.so
+=========         Host Frame: cudf::io::parquet::detail::reader_impl::setup_next_pass(cudf::io::parquet::detail::reader_impl::read_mode) [0x1b42b1e] in libcudf.so
+=========         Host Frame: cudf::io::parquet::detail::reader_impl::handle_chunking(cudf::io::parquet::detail::reader_impl::read_mode) [0x1b47b74] in libcudf.so
+=========         Host Frame: cudf::io::parquet::detail::reader_impl::read() [0x1b38fc3] in libcudf.so
+=========         Host Frame: cudf::io::parquet::detail::reader::read() [0x1b2a274] in libcudf.so
+=========         Host Frame: cudf::io::read_parquet(cudf::io::parquet_reader_options const&, cuda::__4::stream_ref, cuda::mr::__4::__version_bump_ver4_::resource_ref<cuda::mr::__4::device_accessible>) [0x1789997] in libcudf.so
+=========         Host Frame: main [0x8e4f] in cugeo_geometry_cudf_libcudf_defect_reproducers
+========= 
+========= Host API memory access error at host access to 0x74a51f604600 of size 320 bytes
+=========     Uninitialized access to 0x74a51f604680 on access by cudaMemcpy source
+=========     Saved host backtrace up to driver entry point at error
+=========         Host Frame: cudaMemcpyAsync [0x43bf8fc] in libcudf.so
+=========         Host Frame: cudf::detail::memcpy_batch_async(void* const*, void const* const*, unsigned long const*, unsigned long, cuda::__4::stream_ref) [0x40e73c9] in libcudf.so
+=========         Host Frame: cudf::detail::memcpy_async(void*, void const*, unsigned long, cuda::__4::stream_ref) [0x40e7d49] in libcudf.so
+=========         Host Frame: cudf::detail::cuda_memcpy_async_impl(void*, void const*, unsigned long, cudf::detail::host_memory_kind, cuda::__4::stream_ref) [0x40e83d0] in libcudf.so
+=========         Host Frame: void cudf::io::parquet::detail::(anonymous namespace)::decode_page_headers_impl<(cudf::io::parquet::detail::(anonymous namespace)::page_data_source_type)0>(cudf::io::parquet::detail::pass_intermediate_data&, cuda::std::__4::span<cudf::io::parquet::detail::PageInfo, 18446744073709551615ul>, std::span<cuda::std::__4::span<unsigned char const, 18446744073709551615ul> const, 18446744073709551615ul>, cuda::__4::stream_ref) [clone .isra.0] [0x1c27216] in libcudf.so
+=========         Host Frame: cudf::io::parquet::detail::reader_impl::read_compressed_data() [0x1bfa571] in libcudf.so
+=========         Host Frame: cudf::io::parquet::detail::reader_impl::setup_next_pass(cudf::io::parquet::detail::reader_impl::read_mode) [0x1b42b1e] in libcudf.so
+=========         Host Frame: cudf::io::parquet::detail::reader_impl::handle_chunking(cudf::io::parquet::detail::reader_impl::read_mode) [0x1b47b74] in libcudf.so
+=========         Host Frame: cudf::io::parquet::detail::reader_impl::read() [0x1b38fc3] in libcudf.so
+=========         Host Frame: cudf::io::parquet::detail::reader::read() [0x1b2a274] in libcudf.so
+=========         Host Frame: cudf::io::read_parquet(cudf::io::parquet_reader_options const&, cuda::__4::stream_ref, cuda::mr::__4::__version_bump_ver4_::resource_ref<cuda::mr::__4::device_accessible>) [0x1789997] in libcudf.so
+=========         Host Frame: main [0x8e4f] in cugeo_geometry_cudf_libcudf_defect_reproducers
+========= 
+========= Host API memory access error at host access to 0x74a51f604600 of size 320 bytes
+=========     Uninitialized access to 0x74a51f604720 on access by cudaMemcpy source
+=========     Saved host backtrace up to driver entry point at error
+=========         Host Frame: cudaMemcpyAsync [0x43bf8fc] in libcudf.so
+=========         Host Frame: cudf::detail::memcpy_batch_async(void* const*, void const* const*, unsigned long const*, unsigned long, cuda::__4::stream_ref) [0x40e73c9] in libcudf.so
+=========         Host Frame: cudf::detail::memcpy_async(void*, void const*, unsigned long, cuda::__4::stream_ref) [0x40e7d49] in libcudf.so
+=========         Host Frame: cudf::detail::cuda_memcpy_async_impl(void*, void const*, unsigned long, cudf::detail::host_memory_kind, cuda::__4::stream_ref) [0x40e83d0] in libcudf.so
+=========         Host Frame: void cudf::io::parquet::detail::(anonymous namespace)::decode_page_headers_impl<(cudf::io::parquet::detail::(anonymous namespace)::page_data_source_type)0>(cudf::io::parquet::detail::pass_intermediate_data&, cuda::std::__4::span<cudf::io::parquet::detail::PageInfo, 18446744073709551615ul>, std::span<cuda::std::__4::span<unsigned char const, 18446744073709551615ul> const, 18446744073709551615ul>, cuda::__4::stream_ref) [clone .isra.0] [0x1c27216] in libcudf.so
+=========         Host Frame: cudf::io::parquet::detail::reader_impl::read_compressed_data() [0x1bfa571] in libcudf.so
+=========         Host Frame: cudf::io::parquet::detail::reader_impl::setup_next_pass(cudf::io::parquet::detail::reader_impl::read_mode) [0x1b42b1e] in libcudf.so
+=========         Host Frame: cudf::io::parquet::detail::reader_impl::handle_chunking(cudf::io::parquet::detail::reader_impl::read_mode) [0x1b47b74] in libcudf.so
+=========         Host Frame: cudf::io::parquet::detail::reader_impl::read() [0x1b38fc3] in libcudf.so
+=========         Host Frame: cudf::io::parquet::detail::reader::read() [0x1b2a274] in libcudf.so
+=========         Host Frame: cudf::io::read_parquet(cudf::io::parquet_reader_options const&, cuda::__4::stream_ref, cuda::mr::__4::__version_bump_ver4_::resource_ref<cuda::mr::__4::device_accessible>) [0x1789997] in libcudf.so
+=========         Host Frame: main [0x8e4f] in cugeo_geometry_cudf_libcudf_defect_reproducers
+========= 
+========= Host API memory access error at host access to 0x74a51f604600 of size 320 bytes
+=========     Uninitialized access to 0x74a51f604680 on access by cudaMemcpy source
+=========     Saved host backtrace up to driver entry point at error
+=========         Host Frame: cudaMemcpyAsync [0x43bf8fc] in libcudf.so
+=========         Host Frame: cudf::detail::memcpy_batch_async(void* const*, void const* const*, unsigned long const*, unsigned long, cuda::__4::stream_ref) [0x40e73c9] in libcudf.so
+=========         Host Frame: cudf::detail::memcpy_async(void*, void const*, unsigned long, cuda::__4::stream_ref) [0x40e7d49] in libcudf.so
+=========         Host Frame: cudf::detail::cuda_memcpy_async_impl(void*, void const*, unsigned long, cudf::detail::host_memory_kind, cuda::__4::stream_ref) [0x40e83d0] in libcudf.so
+=========         Host Frame: cudf::io::parquet::detail::reader_impl::setup_next_subpass(cudf::io::parquet::detail::reader_impl::read_mode) [0x1b45332] in libcudf.so
+=========         Host Frame: cudf::io::parquet::detail::reader_impl::read() [0x1b38fc3] in libcudf.so
+=========         Host Frame: cudf::io::parquet::detail::reader::read() [0x1b2a274] in libcudf.so
+=========         Host Frame: cudf::io::read_parquet(cudf::io::parquet_reader_options const&, cuda::__4::stream_ref, cuda::mr::__4::__version_bump_ver4_::resource_ref<cuda::mr::__4::device_accessible>) [0x1789997] in libcudf.so
+=========         Host Frame: main [0x8e4f] in cugeo_geometry_cudf_libcudf_defect_reproducers
+========= 
+========= Host API memory access error at host access to 0x74a51f604600 of size 320 bytes
+=========     Uninitialized access to 0x74a51f604720 on access by cudaMemcpy source
+=========     Saved host backtrace up to driver entry point at error
+=========         Host Frame: cudaMemcpyAsync [0x43bf8fc] in libcudf.so
+=========         Host Frame: cudf::detail::memcpy_batch_async(void* const*, void const* const*, unsigned long const*, unsigned long, cuda::__4::stream_ref) [0x40e73c9] in libcudf.so
+=========         Host Frame: cudf::detail::memcpy_async(void*, void const*, unsigned long, cuda::__4::stream_ref) [0x40e7d49] in libcudf.so
+=========         Host Frame: cudf::detail::cuda_memcpy_async_impl(void*, void const*, unsigned long, cudf::detail::host_memory_kind, cuda::__4::stream_ref) [0x40e83d0] in libcudf.so
+=========         Host Frame: cudf::io::parquet::detail::reader_impl::setup_next_subpass(cudf::io::parquet::detail::reader_impl::read_mode) [0x1b45332] in libcudf.so
+=========         Host Frame: cudf::io::parquet::detail::reader_impl::read() [0x1b38fc3] in libcudf.so
+=========         Host Frame: cudf::io::parquet::detail::reader::read() [0x1b2a274] in libcudf.so
+=========         Host Frame: cudf::io::read_parquet(cudf::io::parquet_reader_options const&, cuda::__4::stream_ref, cuda::mr::__4::__version_bump_ver4_::resource_ref<cuda::mr::__4::device_accessible>) [0x1789997] in libcudf.so
+=========         Host Frame: main [0x8e4f] in cugeo_geometry_cudf_libcudf_defect_reproducers
+========= 
+parquet-read: PASS
+========= ERROR SUMMARY: 5 errors

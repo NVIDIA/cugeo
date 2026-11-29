@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "runners": [
+    {"id": "cpu-io", "area": "io", "path": "benchmarks/run_cpu_io_suite.py", "output": "suite-json", "profiles": ["smoke", "standard", "large", "xlarge"]},
+    {"id": "read-many", "area": "io", "path": "benchmarks/benchmark_read_many.py", "output": "runner-json", "profiles": ["standard", "large"]},
+    {"id": "layout-host", "area": "layout", "path": "benchmarks/benchmark_layout_copy.py", "output": "runner-json", "profiles": ["smoke", "standard", "large"]},
+    {"id": "affine-host", "area": "affine", "path": "benchmarks/benchmark_affine_host.py", "output": "runner-json", "profiles": ["smoke", "standard", "large"]},
+    {"id": "affine-cuda", "area": "affine", "path": "benchmarks/run_affine_cuda.sh", "output": "runner-json", "profiles": ["standard", "large"]},
+    {"id": "qualification", "area": "orthorect,temporal", "path": "benchmarks/qualification/src/main.rs", "output": "runner-json", "profiles": ["standard", "large"]},
+    {"id": "nvtiff-one-shot-prepared", "area": "io", "path": "benchmarks/run_nvtiff_device.sh", "output": "runner-json", "profiles": ["standard", "large"]},
+    {"id": "nvtiff-independent-streams", "area": "io", "path": "benchmarks/run_nvtiff_batch.sh", "output": "runner-json", "profiles": ["standard", "large"]},
+    {"id": "nvtiff-batch-suite", "area": "io", "path": "benchmarks/run_nvtiff_batch_suite.py", "output": "suite-json", "profiles": ["standard", "large"]},
+    {"id": "decode-affine", "area": "io,affine", "path": "benchmarks/benchmark_decode_affine.py", "output": "packet-bundle-json", "profiles": ["standard"]},
+    {"id": "temporal-cpu", "area": "temporal", "path": "benchmarks/run_composite_cpu_suite.py", "output": "suite-json", "profiles": ["standard", "large"]},
+    {"id": "annual-state", "area": "annual", "path": "benchmarks/run_annual_state_suite.py", "output": "suite-json", "profiles": ["smoke", "standard", "large", "xlarge"]}
+  ]
+}

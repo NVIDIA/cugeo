@@ -1,0 +1,1 @@
+SELECT l.position, r.position, l.wide, r.wide, l.text, r.text, encode(l.bin,'hex'), encode(r.bin,'hex'), encode(ST_AsEWKB(ST_GeomFromWKB(l.geom)),'hex'), encode(ST_AsEWKB(ST_GeomFromWKB(l.secondary)),'hex'), encode(ST_AsEWKB(ST_GeomFromWKB(r.secondary)),'hex') FROM eager_multipolygon l left JOIN eager_mixed r ON ST_Intersects(ST_GeomFromWKB(l.geom),ST_GeomFromWKB(r.geom))

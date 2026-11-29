@@ -1,0 +1,28 @@
+{
+ "accepted_pairs": 3876,
+ "conversion": "Lossless EWKB binary64/axis/order decode and exact threshold bits; expected outputs/errors copied from oracle.",
+ "converter_sha256": "ad8627060cd0aad529e6d0c433011a98079994f7683ef4e7733ccab7e96c7f7c",
+ "corpus_sha256": "136af350cdfe54113d818c9365e979ecaca4469ad47468bb4ee48c7c40ce4e9f",
+ "decoder_sha256": "b1e812306dd43a65261a78627112a8685693135d65b52e931bb73caf0d7ffcae",
+ "fixture_sha256": "252add61f632e53bf50d05379133a1a3fc8446c6dd429563bc7d1b371935905a",
+ "generator": "not in the repository: tools/spatial_cuda_frozen_fixtures.py; removed with the live PostGIS reference",
+ "guard_pairs": 0,
+ "native_qualification": false,
+ "observations": 95082,
+ "reference": {
+  "build": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\" TOPOLOGY",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "postgis-adversarial.bin": "252add61f632e53bf50d05379133a1a3fc8446c6dd429563bc7d1b371935905a"
+ },
+ "source": "build/spatial-cuda-proximity-adversarial.json",
+ "source_sha256": "b39a68b0de6ae1aa1b9dbb66f39c1f4af3197f868a257f2d8ab6487845623813"
+}

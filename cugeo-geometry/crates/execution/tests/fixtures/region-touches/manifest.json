@@ -1,0 +1,519 @@
+{
+ "capture_sha256": "c7d35131d77ca6499ffb0704c6ff5a9b29613a495010deee1b0de3ff3e408042",
+ "cases": [
+  {
+   "expected": "mixed-touches-pairs.tsv",
+   "name": "mixed-touches-pairs",
+   "ordered": false,
+   "parcels": "parcels-mixed.parquet",
+   "sql": "touches-pairs.sql",
+   "types": "ii",
+   "zones": "zones-mixed.parquet"
+  },
+  {
+   "expected": "mixed-touches-pairs-swapped.tsv",
+   "name": "mixed-touches-pairs-swapped",
+   "ordered": false,
+   "parcels": "parcels-mixed.parquet",
+   "sql": "touches-pairs-swapped.sql",
+   "types": "ii",
+   "zones": "zones-mixed.parquet"
+  },
+  {
+   "expected": "mixed-touches-per-zone.tsv",
+   "name": "mixed-touches-per-zone",
+   "ordered": true,
+   "parcels": "parcels-mixed.parquet",
+   "sql": "touches-per-zone.sql",
+   "types": "iti",
+   "zones": "zones-mixed.parquet"
+  },
+  {
+   "expected": "mixed-touches-left.tsv",
+   "name": "mixed-touches-left",
+   "ordered": false,
+   "parcels": "parcels-mixed.parquet",
+   "sql": "touches-left.sql",
+   "types": "ii",
+   "zones": "zones-mixed.parquet"
+  },
+  {
+   "expected": "mixed-zone-self-touches.tsv",
+   "name": "mixed-zone-self-touches",
+   "ordered": false,
+   "parcels": "parcels-mixed.parquet",
+   "sql": "zone-self-touches.sql",
+   "types": "ii",
+   "zones": "zones-mixed.parquet"
+  },
+  {
+   "expected": "mixed-zone-touches-constant.tsv",
+   "name": "mixed-zone-touches-constant",
+   "ordered": false,
+   "parcels": "parcels-mixed.parquet",
+   "sql": "zone-touches-constant.sql",
+   "types": "i",
+   "zones": "zones-mixed.parquet"
+  },
+  {
+   "expected": "mixed-parcel-touches-constant.tsv",
+   "name": "mixed-parcel-touches-constant",
+   "ordered": false,
+   "parcels": "parcels-mixed.parquet",
+   "sql": "parcel-touches-constant.sql",
+   "types": "i",
+   "zones": "zones-mixed.parquet"
+  },
+  {
+   "expected": "mixed-zone-within-constant.tsv",
+   "name": "mixed-zone-within-constant",
+   "ordered": false,
+   "parcels": "parcels-mixed.parquet",
+   "sql": "zone-within-constant.sql",
+   "types": "i",
+   "zones": "zones-mixed.parquet"
+  },
+  {
+   "expected": "mixed-declared-touches-pairs.tsv",
+   "name": "mixed-declared-touches-pairs",
+   "ordered": false,
+   "parcels": "parcels-mixed-declared.parquet",
+   "sql": "touches-pairs.sql",
+   "types": "ii",
+   "zones": "zones-mixed-declared.parquet"
+  },
+  {
+   "expected": "mixed-declared-touches-pairs-swapped.tsv",
+   "name": "mixed-declared-touches-pairs-swapped",
+   "ordered": false,
+   "parcels": "parcels-mixed-declared.parquet",
+   "sql": "touches-pairs-swapped.sql",
+   "types": "ii",
+   "zones": "zones-mixed-declared.parquet"
+  },
+  {
+   "expected": "mixed-declared-touches-per-zone.tsv",
+   "name": "mixed-declared-touches-per-zone",
+   "ordered": true,
+   "parcels": "parcels-mixed-declared.parquet",
+   "sql": "touches-per-zone.sql",
+   "types": "iti",
+   "zones": "zones-mixed-declared.parquet"
+  },
+  {
+   "expected": "mixed-declared-touches-left.tsv",
+   "name": "mixed-declared-touches-left",
+   "ordered": false,
+   "parcels": "parcels-mixed-declared.parquet",
+   "sql": "touches-left.sql",
+   "types": "ii",
+   "zones": "zones-mixed-declared.parquet"
+  },
+  {
+   "expected": "mixed-declared-zone-self-touches.tsv",
+   "name": "mixed-declared-zone-self-touches",
+   "ordered": false,
+   "parcels": "parcels-mixed-declared.parquet",
+   "sql": "zone-self-touches.sql",
+   "types": "ii",
+   "zones": "zones-mixed-declared.parquet"
+  },
+  {
+   "expected": "mixed-declared-zone-touches-constant.tsv",
+   "name": "mixed-declared-zone-touches-constant",
+   "ordered": false,
+   "parcels": "parcels-mixed-declared.parquet",
+   "sql": "zone-touches-constant.sql",
+   "types": "i",
+   "zones": "zones-mixed-declared.parquet"
+  },
+  {
+   "expected": "mixed-declared-parcel-touches-constant.tsv",
+   "name": "mixed-declared-parcel-touches-constant",
+   "ordered": false,
+   "parcels": "parcels-mixed-declared.parquet",
+   "sql": "parcel-touches-constant.sql",
+   "types": "i",
+   "zones": "zones-mixed-declared.parquet"
+  },
+  {
+   "expected": "mixed-declared-zone-within-constant.tsv",
+   "name": "mixed-declared-zone-within-constant",
+   "ordered": false,
+   "parcels": "parcels-mixed-declared.parquet",
+   "sql": "zone-within-constant.sql",
+   "types": "i",
+   "zones": "zones-mixed-declared.parquet"
+  },
+  {
+   "expected": "mixed-no-statistics-touches-pairs.tsv",
+   "name": "mixed-no-statistics-touches-pairs",
+   "ordered": false,
+   "parcels": "parcels-mixed-no-statistics.parquet",
+   "sql": "touches-pairs.sql",
+   "types": "ii",
+   "zones": "zones-mixed-no-statistics.parquet"
+  },
+  {
+   "expected": "mixed-no-statistics-touches-pairs-swapped.tsv",
+   "name": "mixed-no-statistics-touches-pairs-swapped",
+   "ordered": false,
+   "parcels": "parcels-mixed-no-statistics.parquet",
+   "sql": "touches-pairs-swapped.sql",
+   "types": "ii",
+   "zones": "zones-mixed-no-statistics.parquet"
+  },
+  {
+   "expected": "mixed-no-statistics-touches-per-zone.tsv",
+   "name": "mixed-no-statistics-touches-per-zone",
+   "ordered": true,
+   "parcels": "parcels-mixed-no-statistics.parquet",
+   "sql": "touches-per-zone.sql",
+   "types": "iti",
+   "zones": "zones-mixed-no-statistics.parquet"
+  },
+  {
+   "expected": "mixed-no-statistics-touches-left.tsv",
+   "name": "mixed-no-statistics-touches-left",
+   "ordered": false,
+   "parcels": "parcels-mixed-no-statistics.parquet",
+   "sql": "touches-left.sql",
+   "types": "ii",
+   "zones": "zones-mixed-no-statistics.parquet"
+  },
+  {
+   "expected": "mixed-no-statistics-zone-self-touches.tsv",
+   "name": "mixed-no-statistics-zone-self-touches",
+   "ordered": false,
+   "parcels": "parcels-mixed-no-statistics.parquet",
+   "sql": "zone-self-touches.sql",
+   "types": "ii",
+   "zones": "zones-mixed-no-statistics.parquet"
+  },
+  {
+   "expected": "mixed-no-statistics-zone-touches-constant.tsv",
+   "name": "mixed-no-statistics-zone-touches-constant",
+   "ordered": false,
+   "parcels": "parcels-mixed-no-statistics.parquet",
+   "sql": "zone-touches-constant.sql",
+   "types": "i",
+   "zones": "zones-mixed-no-statistics.parquet"
+  },
+  {
+   "expected": "mixed-no-statistics-parcel-touches-constant.tsv",
+   "name": "mixed-no-statistics-parcel-touches-constant",
+   "ordered": false,
+   "parcels": "parcels-mixed-no-statistics.parquet",
+   "sql": "parcel-touches-constant.sql",
+   "types": "i",
+   "zones": "zones-mixed-no-statistics.parquet"
+  },
+  {
+   "expected": "mixed-no-statistics-zone-within-constant.tsv",
+   "name": "mixed-no-statistics-zone-within-constant",
+   "ordered": false,
+   "parcels": "parcels-mixed-no-statistics.parquet",
+   "sql": "zone-within-constant.sql",
+   "types": "i",
+   "zones": "zones-mixed-no-statistics.parquet"
+  },
+  {
+   "expected": "regions-touches-pairs.tsv",
+   "name": "regions-touches-pairs",
+   "ordered": false,
+   "parcels": "parcels-regions.parquet",
+   "sql": "touches-pairs.sql",
+   "types": "ii",
+   "zones": "zones-regions.parquet"
+  },
+  {
+   "expected": "regions-touches-pairs-swapped.tsv",
+   "name": "regions-touches-pairs-swapped",
+   "ordered": false,
+   "parcels": "parcels-regions.parquet",
+   "sql": "touches-pairs-swapped.sql",
+   "types": "ii",
+   "zones": "zones-regions.parquet"
+  },
+  {
+   "expected": "regions-touches-per-zone.tsv",
+   "name": "regions-touches-per-zone",
+   "ordered": true,
+   "parcels": "parcels-regions.parquet",
+   "sql": "touches-per-zone.sql",
+   "types": "iti",
+   "zones": "zones-regions.parquet"
+  },
+  {
+   "expected": "regions-touches-left.tsv",
+   "name": "regions-touches-left",
+   "ordered": false,
+   "parcels": "parcels-regions.parquet",
+   "sql": "touches-left.sql",
+   "types": "ii",
+   "zones": "zones-regions.parquet"
+  },
+  {
+   "expected": "regions-zone-self-touches.tsv",
+   "name": "regions-zone-self-touches",
+   "ordered": false,
+   "parcels": "parcels-regions.parquet",
+   "sql": "zone-self-touches.sql",
+   "types": "ii",
+   "zones": "zones-regions.parquet"
+  },
+  {
+   "expected": "regions-zone-touches-constant.tsv",
+   "name": "regions-zone-touches-constant",
+   "ordered": false,
+   "parcels": "parcels-regions.parquet",
+   "sql": "zone-touches-constant.sql",
+   "types": "i",
+   "zones": "zones-regions.parquet"
+  },
+  {
+   "expected": "regions-parcel-touches-constant.tsv",
+   "name": "regions-parcel-touches-constant",
+   "ordered": false,
+   "parcels": "parcels-regions.parquet",
+   "sql": "parcel-touches-constant.sql",
+   "types": "i",
+   "zones": "zones-regions.parquet"
+  },
+  {
+   "expected": "regions-zone-within-constant.tsv",
+   "name": "regions-zone-within-constant",
+   "ordered": false,
+   "parcels": "parcels-regions.parquet",
+   "sql": "zone-within-constant.sql",
+   "types": "i",
+   "zones": "zones-regions.parquet"
+  },
+  {
+   "expected": "regions-declared-touches-pairs.tsv",
+   "name": "regions-declared-touches-pairs",
+   "ordered": false,
+   "parcels": "parcels-regions-declared.parquet",
+   "sql": "touches-pairs.sql",
+   "types": "ii",
+   "zones": "zones-regions-declared.parquet"
+  },
+  {
+   "expected": "regions-declared-touches-pairs-swapped.tsv",
+   "name": "regions-declared-touches-pairs-swapped",
+   "ordered": false,
+   "parcels": "parcels-regions-declared.parquet",
+   "sql": "touches-pairs-swapped.sql",
+   "types": "ii",
+   "zones": "zones-regions-declared.parquet"
+  },
+  {
+   "expected": "regions-declared-touches-per-zone.tsv",
+   "name": "regions-declared-touches-per-zone",
+   "ordered": true,
+   "parcels": "parcels-regions-declared.parquet",
+   "sql": "touches-per-zone.sql",
+   "types": "iti",
+   "zones": "zones-regions-declared.parquet"
+  },
+  {
+   "expected": "regions-declared-touches-left.tsv",
+   "name": "regions-declared-touches-left",
+   "ordered": false,
+   "parcels": "parcels-regions-declared.parquet",
+   "sql": "touches-left.sql",
+   "types": "ii",
+   "zones": "zones-regions-declared.parquet"
+  },
+  {
+   "expected": "regions-declared-zone-self-touches.tsv",
+   "name": "regions-declared-zone-self-touches",
+   "ordered": false,
+   "parcels": "parcels-regions-declared.parquet",
+   "sql": "zone-self-touches.sql",
+   "types": "ii",
+   "zones": "zones-regions-declared.parquet"
+  },
+  {
+   "expected": "regions-declared-zone-touches-constant.tsv",
+   "name": "regions-declared-zone-touches-constant",
+   "ordered": false,
+   "parcels": "parcels-regions-declared.parquet",
+   "sql": "zone-touches-constant.sql",
+   "types": "i",
+   "zones": "zones-regions-declared.parquet"
+  },
+  {
+   "expected": "regions-declared-parcel-touches-constant.tsv",
+   "name": "regions-declared-parcel-touches-constant",
+   "ordered": false,
+   "parcels": "parcels-regions-declared.parquet",
+   "sql": "parcel-touches-constant.sql",
+   "types": "i",
+   "zones": "zones-regions-declared.parquet"
+  },
+  {
+   "expected": "regions-declared-zone-within-constant.tsv",
+   "name": "regions-declared-zone-within-constant",
+   "ordered": false,
+   "parcels": "parcels-regions-declared.parquet",
+   "sql": "zone-within-constant.sql",
+   "types": "i",
+   "zones": "zones-regions-declared.parquet"
+  },
+  {
+   "expected": "regions-no-statistics-touches-pairs.tsv",
+   "name": "regions-no-statistics-touches-pairs",
+   "ordered": false,
+   "parcels": "parcels-regions-no-statistics.parquet",
+   "sql": "touches-pairs.sql",
+   "types": "ii",
+   "zones": "zones-regions-no-statistics.parquet"
+  },
+  {
+   "expected": "regions-no-statistics-touches-pairs-swapped.tsv",
+   "name": "regions-no-statistics-touches-pairs-swapped",
+   "ordered": false,
+   "parcels": "parcels-regions-no-statistics.parquet",
+   "sql": "touches-pairs-swapped.sql",
+   "types": "ii",
+   "zones": "zones-regions-no-statistics.parquet"
+  },
+  {
+   "expected": "regions-no-statistics-touches-per-zone.tsv",
+   "name": "regions-no-statistics-touches-per-zone",
+   "ordered": true,
+   "parcels": "parcels-regions-no-statistics.parquet",
+   "sql": "touches-per-zone.sql",
+   "types": "iti",
+   "zones": "zones-regions-no-statistics.parquet"
+  },
+  {
+   "expected": "regions-no-statistics-touches-left.tsv",
+   "name": "regions-no-statistics-touches-left",
+   "ordered": false,
+   "parcels": "parcels-regions-no-statistics.parquet",
+   "sql": "touches-left.sql",
+   "types": "ii",
+   "zones": "zones-regions-no-statistics.parquet"
+  },
+  {
+   "expected": "regions-no-statistics-zone-self-touches.tsv",
+   "name": "regions-no-statistics-zone-self-touches",
+   "ordered": false,
+   "parcels": "parcels-regions-no-statistics.parquet",
+   "sql": "zone-self-touches.sql",
+   "types": "ii",
+   "zones": "zones-regions-no-statistics.parquet"
+  },
+  {
+   "expected": "regions-no-statistics-zone-touches-constant.tsv",
+   "name": "regions-no-statistics-zone-touches-constant",
+   "ordered": false,
+   "parcels": "parcels-regions-no-statistics.parquet",
+   "sql": "zone-touches-constant.sql",
+   "types": "i",
+   "zones": "zones-regions-no-statistics.parquet"
+  },
+  {
+   "expected": "regions-no-statistics-parcel-touches-constant.tsv",
+   "name": "regions-no-statistics-parcel-touches-constant",
+   "ordered": false,
+   "parcels": "parcels-regions-no-statistics.parquet",
+   "sql": "parcel-touches-constant.sql",
+   "types": "i",
+   "zones": "zones-regions-no-statistics.parquet"
+  },
+  {
+   "expected": "regions-no-statistics-zone-within-constant.tsv",
+   "name": "regions-no-statistics-zone-within-constant",
+   "ordered": false,
+   "parcels": "parcels-regions-no-statistics.parquet",
+   "sql": "zone-within-constant.sql",
+   "types": "i",
+   "zones": "zones-regions-no-statistics.parquet"
+  }
+ ],
+ "generator": "not in the repository: tools/region_touches_file_fixture.py; removed with the live PostGIS reference",
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\"",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "mixed-declared-parcel-touches-constant.tsv": "2b682f97b4549a8b0abf136c2a9f9ae79316e67d026f17d099940c48d372138d",
+  "mixed-declared-touches-left.tsv": "6258c34fb2321525a4e600d8d1816f41da454049eb9821ce183cf2f88229aad3",
+  "mixed-declared-touches-pairs-swapped.tsv": "50cbf50adaba3a96c1b5603ab0d77eb57284bce4c0b2995f24b20c54dfbe9824",
+  "mixed-declared-touches-pairs.tsv": "50cbf50adaba3a96c1b5603ab0d77eb57284bce4c0b2995f24b20c54dfbe9824",
+  "mixed-declared-touches-per-zone.tsv": "8b7196899df519dacebce77b460ed1d5ac0a7d5f8c10ba82ff60e0eb085ce81a",
+  "mixed-declared-zone-self-touches.tsv": "451536e5ebdc35e30e499ea967ac5c56c86e3ad950acb331ddfd04cb032865c1",
+  "mixed-declared-zone-touches-constant.tsv": "a6e2b7a040683432de03a18fd8a1939a2fdf82585b364bfc874bdd4095c4cae1",
+  "mixed-declared-zone-within-constant.tsv": "70df528934492a33f66bffe9f5206ac62d6d27ab1b32db0ce1425c0e7c5e3342",
+  "mixed-no-statistics-parcel-touches-constant.tsv": "2b682f97b4549a8b0abf136c2a9f9ae79316e67d026f17d099940c48d372138d",
+  "mixed-no-statistics-touches-left.tsv": "6258c34fb2321525a4e600d8d1816f41da454049eb9821ce183cf2f88229aad3",
+  "mixed-no-statistics-touches-pairs-swapped.tsv": "50cbf50adaba3a96c1b5603ab0d77eb57284bce4c0b2995f24b20c54dfbe9824",
+  "mixed-no-statistics-touches-pairs.tsv": "50cbf50adaba3a96c1b5603ab0d77eb57284bce4c0b2995f24b20c54dfbe9824",
+  "mixed-no-statistics-touches-per-zone.tsv": "8b7196899df519dacebce77b460ed1d5ac0a7d5f8c10ba82ff60e0eb085ce81a",
+  "mixed-no-statistics-zone-self-touches.tsv": "451536e5ebdc35e30e499ea967ac5c56c86e3ad950acb331ddfd04cb032865c1",
+  "mixed-no-statistics-zone-touches-constant.tsv": "a6e2b7a040683432de03a18fd8a1939a2fdf82585b364bfc874bdd4095c4cae1",
+  "mixed-no-statistics-zone-within-constant.tsv": "70df528934492a33f66bffe9f5206ac62d6d27ab1b32db0ce1425c0e7c5e3342",
+  "mixed-parcel-touches-constant.tsv": "2b682f97b4549a8b0abf136c2a9f9ae79316e67d026f17d099940c48d372138d",
+  "mixed-touches-left.tsv": "6258c34fb2321525a4e600d8d1816f41da454049eb9821ce183cf2f88229aad3",
+  "mixed-touches-pairs-swapped.tsv": "50cbf50adaba3a96c1b5603ab0d77eb57284bce4c0b2995f24b20c54dfbe9824",
+  "mixed-touches-pairs.tsv": "50cbf50adaba3a96c1b5603ab0d77eb57284bce4c0b2995f24b20c54dfbe9824",
+  "mixed-touches-per-zone.tsv": "8b7196899df519dacebce77b460ed1d5ac0a7d5f8c10ba82ff60e0eb085ce81a",
+  "mixed-zone-self-touches.tsv": "451536e5ebdc35e30e499ea967ac5c56c86e3ad950acb331ddfd04cb032865c1",
+  "mixed-zone-touches-constant.tsv": "a6e2b7a040683432de03a18fd8a1939a2fdf82585b364bfc874bdd4095c4cae1",
+  "mixed-zone-within-constant.tsv": "70df528934492a33f66bffe9f5206ac62d6d27ab1b32db0ce1425c0e7c5e3342",
+  "parcel-touches-constant.sql": "a40d90b7cc4ca4defef35cbadd029d49d6f41962cb415c20d46a215e3a6d2c69",
+  "parcels-mixed-declared.parquet": "e5628b7385ba9513907274ecad7795fdac102eb3e2b511d8e01aa0cef5477608",
+  "parcels-mixed-no-statistics.parquet": "d4cc9796f58d331ab036ec8bbc896b315f6bd813fded3d13e49fb9d867756d58",
+  "parcels-mixed.parquet": "e8d1f336ce7d50baa1f571419a1a25fed4652f1341b34c5f1f41b54032306bb4",
+  "parcels-regions-declared.parquet": "e13dc1270611f70990209e59a1f4b0b31a2b6e4ec68a2b7245e726b46248d9d5",
+  "parcels-regions-no-statistics.parquet": "d1c87796887f110a1c5ab5e77440843cc6513691953daf28cd84de0d2c100fe1",
+  "parcels-regions.parquet": "efa85c3de215814bbc763fb664f4e9a6513054a34b40a97bffd80f155bf19e48",
+  "regions-declared-parcel-touches-constant.tsv": "20529825f325e11837a5f8b318861bb9c231abd7e07fa0cf06bf1cb80b7d2efb",
+  "regions-declared-touches-left.tsv": "c712bde024050312a663b01630e32057d403c949dfa373f01ef76b90a6eef2a1",
+  "regions-declared-touches-pairs-swapped.tsv": "d66acf7db213149d1ef6a4f17098b73cd5a18da897e441f8d02ea7edb78c962f",
+  "regions-declared-touches-pairs.tsv": "d66acf7db213149d1ef6a4f17098b73cd5a18da897e441f8d02ea7edb78c962f",
+  "regions-declared-touches-per-zone.tsv": "b48d0ef922950d4ee71ccd2eb2f18afdbcf5ed58d2de00be3f3571c12c7e624f",
+  "regions-declared-zone-self-touches.tsv": "451536e5ebdc35e30e499ea967ac5c56c86e3ad950acb331ddfd04cb032865c1",
+  "regions-declared-zone-touches-constant.tsv": "a6e2b7a040683432de03a18fd8a1939a2fdf82585b364bfc874bdd4095c4cae1",
+  "regions-declared-zone-within-constant.tsv": "70df528934492a33f66bffe9f5206ac62d6d27ab1b32db0ce1425c0e7c5e3342",
+  "regions-no-statistics-parcel-touches-constant.tsv": "20529825f325e11837a5f8b318861bb9c231abd7e07fa0cf06bf1cb80b7d2efb",
+  "regions-no-statistics-touches-left.tsv": "c712bde024050312a663b01630e32057d403c949dfa373f01ef76b90a6eef2a1",
+  "regions-no-statistics-touches-pairs-swapped.tsv": "d66acf7db213149d1ef6a4f17098b73cd5a18da897e441f8d02ea7edb78c962f",
+  "regions-no-statistics-touches-pairs.tsv": "d66acf7db213149d1ef6a4f17098b73cd5a18da897e441f8d02ea7edb78c962f",
+  "regions-no-statistics-touches-per-zone.tsv": "b48d0ef922950d4ee71ccd2eb2f18afdbcf5ed58d2de00be3f3571c12c7e624f",
+  "regions-no-statistics-zone-self-touches.tsv": "451536e5ebdc35e30e499ea967ac5c56c86e3ad950acb331ddfd04cb032865c1",
+  "regions-no-statistics-zone-touches-constant.tsv": "a6e2b7a040683432de03a18fd8a1939a2fdf82585b364bfc874bdd4095c4cae1",
+  "regions-no-statistics-zone-within-constant.tsv": "70df528934492a33f66bffe9f5206ac62d6d27ab1b32db0ce1425c0e7c5e3342",
+  "regions-parcel-touches-constant.tsv": "20529825f325e11837a5f8b318861bb9c231abd7e07fa0cf06bf1cb80b7d2efb",
+  "regions-touches-left.tsv": "c712bde024050312a663b01630e32057d403c949dfa373f01ef76b90a6eef2a1",
+  "regions-touches-pairs-swapped.tsv": "d66acf7db213149d1ef6a4f17098b73cd5a18da897e441f8d02ea7edb78c962f",
+  "regions-touches-pairs.tsv": "d66acf7db213149d1ef6a4f17098b73cd5a18da897e441f8d02ea7edb78c962f",
+  "regions-touches-per-zone.tsv": "b48d0ef922950d4ee71ccd2eb2f18afdbcf5ed58d2de00be3f3571c12c7e624f",
+  "regions-zone-self-touches.tsv": "451536e5ebdc35e30e499ea967ac5c56c86e3ad950acb331ddfd04cb032865c1",
+  "regions-zone-touches-constant.tsv": "a6e2b7a040683432de03a18fd8a1939a2fdf82585b364bfc874bdd4095c4cae1",
+  "regions-zone-within-constant.tsv": "70df528934492a33f66bffe9f5206ac62d6d27ab1b32db0ce1425c0e7c5e3342",
+  "touches-left.sql": "31fc18ce367daada16d2b8bc96f0da26e25c312bb4ccbaec034dd59625aa79f8",
+  "touches-pairs-swapped.sql": "23012704e9d0c53198669e4282c9b2bb7179db4f3193213896a684b0a0b6ac5f",
+  "touches-pairs.sql": "4734866ee47dfde780cafcb23130d0f77188999fec57d9f2d56d1355cf3c4016",
+  "touches-per-zone.sql": "3997334b4eaf751452ae195c456e48ec11719a27d4c3540d8d4e2418d0ba0576",
+  "zone-self-touches.sql": "8ce29741965386eab4ac4734ad19fa3e6cf229dd8949f6d81ba3a834846cd111",
+  "zone-touches-constant.sql": "5b64c61b92ba21061febcb0321fe2ea97d7b2c8c6a4c223ea484dc5c8948716f",
+  "zone-within-constant.sql": "20d45a17bf21d671ec37a7ca468abb2c80bc694067130a4b05657cf93522a58f",
+  "zones-mixed-declared.parquet": "0b3535227a3b9d1b298227a680d762e11cb9216d026c194bf1e7ff62aa45cb37",
+  "zones-mixed-no-statistics.parquet": "94482e91a464d08c24eeaa25ef0745023b601714de601c1a25b4d47dc7e7a34a",
+  "zones-mixed.parquet": "6963f2d4664fc5d2411d1343c5295f9d2c9d3901d8e99efa3e528aea4314a1e5",
+  "zones-regions-declared.parquet": "67196ba6b990e7ed46104f714f9ee2bdb1b8ad4a1a90cf2dee7a50d5fbfef710",
+  "zones-regions-no-statistics.parquet": "f39bb8f1063943f3bbcebaa0b1735ddf4d92c9851e29ca26805e583ed3944be1",
+  "zones-regions.parquet": "5f623bad5dc4b41d9296b483776930ccf92a03a9584db880ddebed3801d6280d"
+ }
+}

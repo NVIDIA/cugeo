@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "queries": {
+    "nonfinite_guarded_and": {
+      "columns": [
+        "grp",
+        "area"
+      ],
+      "rows": [
+        [
+          "good",
+          "6"
+        ]
+      ],
+      "sqlstate": "00000",
+      "message": null
+    },
+    "nonfinite_guarded_or": {
+      "columns": [
+        "grp",
+        "n"
+      ],
+      "rows": [
+        [
+          "bad",
+          "1"
+        ],
+        [
+          "good",
+          "3"
+        ]
+      ],
+      "sqlstate": "00000",
+      "message": null
+    },
+    "nonfinite_guarded_case": {
+      "columns": [
+        "grp",
+        "area"
+      ],
+      "rows": [
+        [
+          "bad",
+          null
+        ],
+        [
+          "good",
+          "6"
+        ]
+      ],
+      "sqlstate": "00000",
+      "message": null
+    },
+    "nonfinite_demanded": {
+      "columns": [
+        "grp",
+        "area"
+      ],
+      "rows": [
+        [
+          "bad",
+          "0"
+        ],
+        [
+          "good",
+          "6"
+        ]
+      ],
+      "sqlstate": "00000",
+      "message": null
+    }
+  }
+}

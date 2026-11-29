@@ -1,0 +1,1 @@
+SELECT a, (SELECT * FROM (SELECT x AS k FROM v WHERE x = 2) q) FROM t ORDER BY a

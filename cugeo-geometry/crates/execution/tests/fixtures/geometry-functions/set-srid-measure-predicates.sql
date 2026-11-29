@@ -1,0 +1,1 @@
+SELECT id, ST_DWithin(ST_SetSRID(ST_GeomFromWKB(geom), 3857), ST_SetSRID(ST_GeomFromText('POINT(0 0)'), 3857), 3) AS d, ST_Distance(ST_SetSRID(ST_GeomFromWKB(geom), 3857), ST_SetSRID(ST_GeomFromText('POINT(0 0)'), 3857)) AS m FROM flat ORDER BY id

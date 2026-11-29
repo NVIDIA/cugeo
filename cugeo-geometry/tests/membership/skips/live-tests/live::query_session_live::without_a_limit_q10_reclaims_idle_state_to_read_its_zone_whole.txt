@@ -1,0 +1,1 @@
+prints SKIP when the GPU has less than 16 GiB free, the most its caller pool can hold (about 4.3 GB of idle state plus a 5.0 GB Q10 peak measured); the reclaim of idle state for Q10's zone input is then unchecked

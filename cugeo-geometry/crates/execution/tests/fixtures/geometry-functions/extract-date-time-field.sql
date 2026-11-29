@@ -1,0 +1,1 @@
+SELECT id, EXTRACT(HOUR FROM day) AS h FROM shapes

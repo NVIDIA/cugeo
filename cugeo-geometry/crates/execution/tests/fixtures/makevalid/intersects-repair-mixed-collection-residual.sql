@@ -1,0 +1,1 @@
+SELECT c.id, v.id FROM collapsed c JOIN invalid v ON v.id = (c.id - 1) % 3 + 1 WHERE ST_Intersects(CASE WHEN v.id = 1 THEN ST_GeomFromWKB(v.g) ELSE ST_Intersection(ST_GeomFromText('POLYGON((20 20,24 20,24 24,20 24,20 20))'), ST_GeomFromText('POLYGON((22 21,22 17,28 17,28 28,24 24,27 21,22 21))')) END, ST_MakeValid(ST_GeomFromWKB(c.g)))

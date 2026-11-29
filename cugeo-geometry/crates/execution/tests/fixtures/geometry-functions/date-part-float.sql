@@ -1,0 +1,1 @@
+SELECT id, date_part('year', seen) AS y, date_part('second', seen) AS s, date_part('milliseconds', seen) AS ms, date_part('epoch', seen) AS ep, date_part('week', seen) AS wk, date_part('isoyear', seen) AS iy, date_part('century', seen) AS cen FROM shapes ORDER BY id

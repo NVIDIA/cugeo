@@ -1,0 +1,2096 @@
+{
+  "reference": {
+    "rasterio": "1.4.4",
+    "rasterio_base_sha256": "3b1c2c0b194635b9a6cae68f43dfc0ba61ccb8251e743df4ef938dbc48e082b9",
+    "gdal": "3.8.4",
+    "sentinel2_driver_sha256": "26be50fb1c2eba5e859cee9086d2dc4f5cd5f180d3ce2d5a85728c463ba39fab",
+    "codec": "JP2OpenJPEG",
+    "gdal_build": [
+      "PAM_ENABLED=YES",
+      "OGR_ENABLED=YES",
+      "CURL_ENABLED=YES",
+      "CURL_VERSION=8.5.0",
+      "GEOS_ENABLED=YES",
+      "GEOS_VERSION=3.12.1-CAPI-1.18.1",
+      "PROJ_BUILD_VERSION=9.4.0",
+      "PROJ_RUNTIME_VERSION=9.4.0",
+      "COMPILER=GCC 13.2.0"
+    ],
+    "openjpeg": "2.5.0"
+  },
+  "products": [
+    {
+      "level": "1C",
+      "source_assets": {
+        "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B01.jp2": {
+          "sha256": "3ee7f66d88864aaf33959065ad3c2a6f205e2094a64b81a88b5c17eed64f5d43",
+          "samples_sha256": "30a855c1252791b72d72a5054165898f9cf7cfeb51f27403a894a4d44e309b8b",
+          "dtype": "uint16",
+          "shape": [
+            1,
+            32,
+            64
+          ],
+          "tile": [
+            16,
+            16
+          ]
+        },
+        "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B02.jp2": {
+          "sha256": "6330e9b03994b8a69784522fd8114508dd762b41515e59161fb23fc56df0c978",
+          "samples_sha256": "190d99d1c16ab056452516291b0aef3df2371bcc6cd1cf942bddbe7e3c9bc519",
+          "dtype": "uint16",
+          "shape": [
+            1,
+            192,
+            384
+          ],
+          "tile": [
+            32,
+            16
+          ]
+        },
+        "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B03.jp2": {
+          "sha256": "08054fb12804069eced9e10bfc149cd094c56a81cd1c73d85f7540a1d31b936a",
+          "samples_sha256": "d5122c4cae897064d1fc433ee9c619d5f742fd744164ece41c77092631e8be67",
+          "dtype": "uint16",
+          "shape": [
+            1,
+            192,
+            384
+          ],
+          "tile": [
+            16,
+            16
+          ]
+        },
+        "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B04.jp2": {
+          "sha256": "3eb500938fae8bd9d7d0a1a6fbbb1d5f5c6265803b266474b97fe962ae0ab91f",
+          "samples_sha256": "7205700837579ffd4ab3d48d056f0e4a3f0e40452e7fbdbbc9ff17a9272c4490",
+          "dtype": "uint16",
+          "shape": [
+            1,
+            192,
+            384
+          ],
+          "tile": [
+            32,
+            16
+          ]
+        },
+        "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B05.jp2": {
+          "sha256": "422c49914ff2c810de7f956af74d91a3090113e70d1b5fbe6e14b82943716e81",
+          "samples_sha256": "9254e3298ecf5f93d9f5f7befd65b775bb0501636af85cea6f4c1253dd09674d",
+          "dtype": "uint16",
+          "shape": [
+            1,
+            96,
+            192
+          ],
+          "tile": [
+            16,
+            16
+          ]
+        },
+        "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B06.jp2": {
+          "sha256": "370b24628bb2f91ad41be126cabb524ae15533f15f565547bb030ccd28fbac58",
+          "samples_sha256": "3a3b56be3768f1529e9314a762f3312f1668bf69dbce1be5bbf28e1f7e46d9ad",
+          "dtype": "uint16",
+          "shape": [
+            1,
+            96,
+            192
+          ],
+          "tile": [
+            32,
+            16
+          ]
+        },
+        "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B07.jp2": {
+          "sha256": "8d130e73faa5f3bca40030440f7248584fd8dbb3b2ef6e1a5bf2c54f5e46b96c",
+          "samples_sha256": "07bf5bdb3a0f8aed1bb3bc9349caedb67260ad31566541f5241e97c6572bfa57",
+          "dtype": "uint16",
+          "shape": [
+            1,
+            96,
+            192
+          ],
+          "tile": [
+            16,
+            16
+          ]
+        },
+        "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B08.jp2": {
+          "sha256": "817270eec01821a97d04cf3a5cbe68513824c1e616e453e36346f2ea01f9feb0",
+          "samples_sha256": "57bfeee44d9ca93f6a41d086afb1f5c4114e1d9107fd194e60ace862304823a4",
+          "dtype": "uint16",
+          "shape": [
+            1,
+            192,
+            384
+          ],
+          "tile": [
+            32,
+            16
+          ]
+        },
+        "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B8A.jp2": {
+          "sha256": "c46ddb5a7836828c02444563ddfb8bd763c66b59e76a0ab39f600861e40d861f",
+          "samples_sha256": "666a79a3d26b9e7c4ac12613a274dc933f2b7cdec00f94421f36029ec947edd0",
+          "dtype": "uint16",
+          "shape": [
+            1,
+            96,
+            192
+          ],
+          "tile": [
+            16,
+            16
+          ]
+        },
+        "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B09.jp2": {
+          "sha256": "a905d335f10dd9bf38b767f613986f05ef436d180eb59ed2a087e79a7b7a0c7b",
+          "samples_sha256": "2c36ebc326c3aa333c1c1b3130226792bebcf31b4a5dfad5c06ba63f6b0bcebf",
+          "dtype": "uint16",
+          "shape": [
+            1,
+            32,
+            64
+          ],
+          "tile": [
+            32,
+            16
+          ]
+        },
+        "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B10.jp2": {
+          "sha256": "787f6fd660b501c052fca23e0383855f31a9d65204208b14e6c6b47548dec659",
+          "samples_sha256": "168cbc1d223c8af6aa2a3b9bcf59d6ebaaef1827b65054b4fc9f82afe52c2a3f",
+          "dtype": "uint16",
+          "shape": [
+            1,
+            32,
+            64
+          ],
+          "tile": [
+            16,
+            16
+          ]
+        },
+        "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B11.jp2": {
+          "sha256": "d4fc61b425edf215378d91603ce21217415c9d8fe7c35de525c709d4dc958688",
+          "samples_sha256": "c31bd334fe7de699ba06f20a68256c1c88ea92c55f3d5c833e6f4ff2f8fc6f19",
+          "dtype": "uint16",
+          "shape": [
+            1,
+            96,
+            192
+          ],
+          "tile": [
+            32,
+            16
+          ]
+        },
+        "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_B12.jp2": {
+          "sha256": "272c794b90c8c2eef698a220e5bddb95e79c189725d84aa17b6ea50eff9426f2",
+          "samples_sha256": "f1e91b9742cb514be11dcf329b7bc40754af3ad2c3187195362c4cd752b20618",
+          "dtype": "uint16",
+          "shape": [
+            1,
+            96,
+            192
+          ],
+          "tile": [
+            16,
+            16
+          ]
+        },
+        "L1C.SAFE/GRANULE/L1C_T19TCJ_A000001_20200102T030405/IMG_DATA/T19TCJ_20200102T030405_TCI.jp2": {
+          "sha256": "6314c316a36eeddf5b78399aa69be84bc602348d99ea1a5911f2df427f9667e6",
+          "samples_sha256": "df15ca7ce3bbfab7c6f893f08fae12cd4f4978c908d387685fb00017af4eba20",
+          "dtype": "uint8",
+          "shape": [
+            3,
+            192,
+            384
+          ],
+          "tile": [
+            32,
+            16
+          ]
+        }
+      },
+      "product": "L1C.SAFE/MTD_MSIL1C.xml",
+      "groups": [
+        {
+          "name": "SENTINEL2_L1C:L1C.SAFE/MTD_MSIL1C.xml:10m:EPSG_32619",
+          "description": "Bands B2, B3, B4, B8 with 10m resolution, UTM 19N",
+          "selector": "10m",
+          "epsg": 32619,
+          "transform": [
+            300000.0,
+            10.0,
+            0.0,
+            4700040.0,
+            0.0,
+            -10.0
+          ],
+          "size": [
+            384,
+            192
+          ],
+          "indexes": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "dtypes": [
+            "uint16",
+            "uint16",
+            "uint16",
+            "uint16"
+          ],
+          "descriptions": [
+            "B4, central wavelength 665 nm",
+            "B3, central wavelength 560 nm",
+            "B2, central wavelength 490 nm",
+            "B8, central wavelength 842 nm"
+          ],
+          "colorinterp": [
+            "red",
+            "green",
+            "blue",
+            "undefined"
+          ],
+          "tags": {
+            "CLOUD_COVERAGE_ASSESSMENT": "0",
+            "DATATAKE_1_DATATAKE_SENSING_START": "2020-01-02T03:04:05.000Z",
+            "DATATAKE_1_DATATAKE_TYPE": "INS-NOBS",
+            "DATATAKE_1_ID": "GS2A_20200102T030405_000001_N05.13",
+            "DATATAKE_1_SENSING_ORBIT_DIRECTION": "DESCENDING",
+            "DATATAKE_1_SENSING_ORBIT_NUMBER": "1",
+            "DATATAKE_1_SPACECRAFT_NAME": "Sentinel-2A",
+            "DEGRADED_ANC_DATA_PERCENTAGE": "0",
+            "DEGRADED_MSI_DATA_PERCENTAGE": "0",
+            "GENERATION_TIME": "2020-01-02T03:04:05.000Z",
+            "PREVIEW_GEO_INFO": "Not applicable",
+            "PREVIEW_IMAGE_URL": "https://example.invalid/preview",
+            "PROCESSING_BASELINE": "05.13",
+            "PROCESSING_LEVEL": "Level-1C",
+            "PRODUCT_DOI": "10.0000/synthetic",
+            "PRODUCT_START_TIME": "2020-01-02T03:04:05.000Z",
+            "PRODUCT_STOP_TIME": "2020-01-02T03:04:05.000Z",
+            "PRODUCT_TYPE": "S2MSI1C",
+            "PRODUCT_URI": "S2A_MSIL1C_20200102T030405_N0513_R001_T19TCJ_20200102T030405.SAFE",
+            "QUANTIFICATION_VALUE": "10000",
+            "REFLECTANCE_CONVERSION_U": "1",
+            "SPECIAL_VALUE_NODATA": "0",
+            "SPECIAL_VALUE_SATURATED": "65535"
+          },
+          "band_tags": [
+            {
+              "BANDNAME": "B4",
+              "BANDWIDTH": "30",
+              "BANDWIDTH_UNIT": "nm",
+              "RADIO_ADD_OFFSET": "-1000",
+              "WAVELENGTH": "665",
+              "WAVELENGTH_UNIT": "nm"
+            },
+            {
+              "BANDNAME": "B3",
+              "BANDWIDTH": "35",
+              "BANDWIDTH_UNIT": "nm",
+              "RADIO_ADD_OFFSET": "-1000",
+              "WAVELENGTH": "560",
+              "WAVELENGTH_UNIT": "nm"
+            },
+            {
+              "BANDNAME": "B2",
+              "BANDWIDTH": "65",
+              "BANDWIDTH_UNIT": "nm",
+              "RADIO_ADD_OFFSET": "-1000",
+              "SOLAR_IRRADIANCE": "1000",
+              "SOLAR_IRRADIANCE_UNIT": "W/m2/um",
+              "WAVELENGTH": "490",
+              "WAVELENGTH_UNIT": "nm"
+            },
+            {
+              "BANDNAME": "B8",
+              "BANDWIDTH": "115",
+              "BANDWIDTH_UNIT": "nm",
+              "RADIO_ADD_OFFSET": "-1000",
+              "WAVELENGTH": "842",
+              "WAVELENGTH_UNIT": "nm"
+            }
+          ],
+          "nodatavals": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "scales": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "offsets": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "window": [
+            15,
+            7,
+            20,
+            10
+          ],
+          "selection": [
+            4,
+            1,
+            4
+          ],
+          "samples": {
+            "full": {
+              "path": "PIXELS/L1C/10m/full.raw",
+              "sha256": "7530cd3b437b576f14329654172b4910f2945d50316ef1dbe03f7f59016ab5ec",
+              "shape": [
+                4,
+                192,
+                384
+              ]
+            },
+            "window": {
+              "path": "PIXELS/L1C/10m/window.raw",
+              "sha256": "8b3f46bc3a2235dccae61c4934870d8ae4fffc51a54a1dae7518ce446825296c",
+              "shape": [
+                4,
+                10,
+                20
+              ]
+            },
+            "selected": {
+              "path": "PIXELS/L1C/10m/selected.raw",
+              "sha256": "1c2b03331cff97798be7709c64fa10ce9775e648870cdd0ff0205f255dd94dd0",
+              "shape": [
+                3,
+                10,
+                20
+              ]
+            }
+          }
+        },
+        {
+          "name": "SENTINEL2_L1C:L1C.SAFE/MTD_MSIL1C.xml:20m:EPSG_32619",
+          "description": "Bands B5, B6, B7, B8A, B11, B12 with 20m resolution, UTM 19N",
+          "selector": "20m",
+          "epsg": 32619,
+          "transform": [
+            300000.0,
+            20.0,
+            0.0,
+            4700040.0,
+            0.0,
+            -20.0
+          ],
+          "size": [
+            192,
+            96
+          ],
+          "indexes": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "dtypes": [
+            "uint16",
+            "uint16",
+            "uint16",
+            "uint16",
+            "uint16",
+            "uint16"
+          ],
+          "descriptions": [
+            "B5, central wavelength 705 nm",
+            "B6, central wavelength 740 nm",
+            "B7, central wavelength 783 nm",
+            "B8A, central wavelength 865 nm",
+            "B11, central wavelength 1610 nm",
+            "B12, central wavelength 2190 nm"
+          ],
+          "colorinterp": [
+            "undefined",
+            "undefined",
+            "undefined",
+            "undefined",
+            "undefined",
+            "undefined"
+          ],
+          "tags": {
+            "CLOUD_COVERAGE_ASSESSMENT": "0",
+            "DATATAKE_1_DATATAKE_SENSING_START": "2020-01-02T03:04:05.000Z",
+            "DATATAKE_1_DATATAKE_TYPE": "INS-NOBS",
+            "DATATAKE_1_ID": "GS2A_20200102T030405_000001_N05.13",
+            "DATATAKE_1_SENSING_ORBIT_DIRECTION": "DESCENDING",
+            "DATATAKE_1_SENSING_ORBIT_NUMBER": "1",
+            "DATATAKE_1_SPACECRAFT_NAME": "Sentinel-2A",
+            "DEGRADED_ANC_DATA_PERCENTAGE": "0",
+            "DEGRADED_MSI_DATA_PERCENTAGE": "0",
+            "GENERATION_TIME": "2020-01-02T03:04:05.000Z",
+            "PREVIEW_GEO_INFO": "Not applicable",
+            "PREVIEW_IMAGE_URL": "https://example.invalid/preview",
+            "PROCESSING_BASELINE": "05.13",
+            "PROCESSING_LEVEL": "Level-1C",
+            "PRODUCT_DOI": "10.0000/synthetic",
+            "PRODUCT_START_TIME": "2020-01-02T03:04:05.000Z",
+            "PRODUCT_STOP_TIME": "2020-01-02T03:04:05.000Z",
+            "PRODUCT_TYPE": "S2MSI1C",
+            "PRODUCT_URI": "S2A_MSIL1C_20200102T030405_N0513_R001_T19TCJ_20200102T030405.SAFE",
+            "QUANTIFICATION_VALUE": "10000",
+            "REFLECTANCE_CONVERSION_U": "1",
+            "SPECIAL_VALUE_NODATA": "0",
+            "SPECIAL_VALUE_SATURATED": "65535"
+          },
+          "band_tags": [
+            {
+              "BANDNAME": "B5",
+              "BANDWIDTH": "15",
+              "BANDWIDTH_UNIT": "nm",
+              "RADIO_ADD_OFFSET": "-1000",
+              "WAVELENGTH": "705",
+              "WAVELENGTH_UNIT": "nm"
+            },
+            {
+              "BANDNAME": "B6",
+              "BANDWIDTH": "15",
+              "BANDWIDTH_UNIT": "nm",
+              "RADIO_ADD_OFFSET": "-1000",
+              "WAVELENGTH": "740",
+              "WAVELENGTH_UNIT": "nm"
+            },
+            {
+              "BANDNAME": "B7",
+              "BANDWIDTH": "20",
+              "BANDWIDTH_UNIT": "nm",
+              "RADIO_ADD_OFFSET": "-1000",
+              "WAVELENGTH": "783",
+              "WAVELENGTH_UNIT": "nm"
+            },
+            {
+              "BANDNAME": "B8A",
+              "BANDWIDTH": "20",
+              "BANDWIDTH_UNIT": "nm",
+              "RADIO_ADD_OFFSET": "-1000",
+              "WAVELENGTH": "865",
+              "WAVELENGTH_UNIT": "nm"
+            },
+            {
+              "BANDNAME": "B11",
+              "BANDWIDTH": "90",
+              "BANDWIDTH_UNIT": "nm",
+              "RADIO_ADD_OFFSET": "-1000",
+              "WAVELENGTH": "1610",
+              "WAVELENGTH_UNIT": "nm"
+            },
+            {
+              "BANDNAME": "B12",
+              "BANDWIDTH": "180",
+              "BANDWIDTH_UNIT": "nm",
+              "RADIO_ADD_OFFSET": "-1000",
+              "WAVELENGTH": "2190",
+              "WAVELENGTH_UNIT": "nm"
+            }
+          ],
+          "nodatavals": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "scales": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "offsets": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "window": [
+            15,
+            7,
+            20,
+            10
+          ],
+          "selection": [
+            6,
+            1,
+            6
+          ],
+          "samples": {
+            "full": {
+              "path": "PIXELS/L1C/20m/full.raw",
+              "sha256": "cb7de3fc324d423609010da3fac2d77b73cf9018ca5e0a1c0bdee860cceb786d",
+              "shape": [
+                6,
+                96,
+                192
+              ]
+            },
+            "window": {
+              "path": "PIXELS/L1C/20m/window.raw",
+              "sha256": "0ed072d6b107129b3f861ca7bcd6d1b9bc746d714729fe23e7af0926ecc7d14a",
+              "shape": [
+                6,
+                10,
+                20
+              ]
+            },
+            "selected": {
+              "path": "PIXELS/L1C/20m/selected.raw",
+              "sha256": "bdfaac3217b2216e22c6b1058e72fd62b4fefb56fe0e628b0ead22ab75deaef0",
+              "shape": [
+                3,
+                10,
+                20
+              ]
+            }
+          }
+        },
+        {
+          "name": "SENTINEL2_L1C:L1C.SAFE/MTD_MSIL1C.xml:60m:EPSG_32619",
+          "description": "Bands B1, B9, B10 with 60m resolution, UTM 19N",
+          "selector": "60m",
+          "epsg": 32619,
+          "transform": [
+            300000.0,
+            60.0,
+            0.0,
+            4700040.0,
+            0.0,
+            -60.0
+          ],
+          "size": [
+            64,
+            32
+          ],
+          "indexes": [
+            1,
+            2,
+            3
+          ],
+          "dtypes": [
+            "uint16",
+            "uint16",
+            "uint16"
+          ],
+          "descriptions": [
+            "B1, central wavelength 443 nm",
+            "B9, central wavelength 945 nm",
+            "B10, central wavelength 1375 nm"
+          ],
+          "colorinterp": [
+            "undefined",
+            "undefined",
+            "undefined"
+          ],
+          "tags": {
+            "CLOUD_COVERAGE_ASSESSMENT": "0",
+            "DATATAKE_1_DATATAKE_SENSING_START": "2020-01-02T03:04:05.000Z",
+            "DATATAKE_1_DATATAKE_TYPE": "INS-NOBS",
+            "DATATAKE_1_ID": "GS2A_20200102T030405_000001_N05.13",
+            "DATATAKE_1_SENSING_ORBIT_DIRECTION": "DESCENDING",
+            "DATATAKE_1_SENSING_ORBIT_NUMBER": "1",
+            "DATATAKE_1_SPACECRAFT_NAME": "Sentinel-2A",
+            "DEGRADED_ANC_DATA_PERCENTAGE": "0",
+            "DEGRADED_MSI_DATA_PERCENTAGE": "0",
+            "GENERATION_TIME": "2020-01-02T03:04:05.000Z",
+            "PREVIEW_GEO_INFO": "Not applicable",
+            "PREVIEW_IMAGE_URL": "https://example.invalid/preview",
+            "PROCESSING_BASELINE": "05.13",
+            "PROCESSING_LEVEL": "Level-1C",
+            "PRODUCT_DOI": "10.0000/synthetic",
+            "PRODUCT_START_TIME": "2020-01-02T03:04:05.000Z",
+            "PRODUCT_STOP_TIME": "2020-01-02T03:04:05.000Z",
+            "PRODUCT_TYPE": "S2MSI1C",
+            "PRODUCT_URI": "S2A_MSIL1C_20200102T030405_N0513_R001_T19TCJ_20200102T030405.SAFE",
+            "QUANTIFICATION_VALUE": "10000",
+            "REFLECTANCE_CONVERSION_U": "1",
+            "SPECIAL_VALUE_NODATA": "0",
+            "SPECIAL_VALUE_SATURATED": "65535"
+          },
+          "band_tags": [
+            {
+              "BANDNAME": "B1",
+              "BANDWIDTH": "20",
+              "BANDWIDTH_UNIT": "nm",
+              "RADIO_ADD_OFFSET": "-1000",
+              "WAVELENGTH": "443",
+              "WAVELENGTH_UNIT": "nm"
+            },
+            {
+              "BANDNAME": "B9",
+              "BANDWIDTH": "20",
+              "BANDWIDTH_UNIT": "nm",
+              "RADIO_ADD_OFFSET": "-1000",
+              "WAVELENGTH": "945",
+              "WAVELENGTH_UNIT": "nm"
+            },
+            {
+              "BANDNAME": "B10",
+              "BANDWIDTH": "30",
+              "BANDWIDTH_UNIT": "nm",
+              "RADIO_ADD_OFFSET": "-1000",
+              "WAVELENGTH": "1375",
+              "WAVELENGTH_UNIT": "nm"
+            }
+          ],
+          "nodatavals": [
+            null,
+            null,
+            null
+          ],
+          "scales": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "offsets": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "window": [
+            15,
+            7,
+            20,
+            10
+          ],
+          "selection": [
+            3,
+            1,
+            3
+          ],
+          "samples": {
+            "full": {
+              "path": "PIXELS/L1C/60m/full.raw",
+              "sha256": "3d546a4ea56ade4d6dd4915f4c25033abaa8eadff6dedf33a465ca2bc8650796",
+              "shape": [
+                3,
+                32,
+                64
+              ]
+            },
+            "window": {
+              "path": "PIXELS/L1C/60m/window.raw",
+              "sha256": "c24d905a532a5805daf3e7ce2a3070092b03bdc7629ac9c1930821a4a4c5f940",
+              "shape": [
+                3,
+                10,
+                20
+              ]
+            },
+            "selected": {
+              "path": "PIXELS/L1C/60m/selected.raw",
+              "sha256": "2ffa513542f9b6b07d2a01ce30fde4acf1908926d7c34c9d986b79ec1cabc234",
+              "shape": [
+                3,
+                10,
+                20
+              ]
+            }
+          }
+        },
+        {
+          "name": "SENTINEL2_L1C:L1C.SAFE/MTD_MSIL1C.xml:TCI:EPSG_32619",
+          "description": "True color image, UTM 19N",
+          "selector": "TCI",
+          "epsg": 32619,
+          "transform": [
+            300000.0,
+            10.0,
+            0.0,
+            4700040.0,
+            0.0,
+            -10.0
+          ],
+          "size": [
+            384,
+            192
+          ],
+          "indexes": [
+            1,
+            2,
+            3
+          ],
+          "dtypes": [
+            "uint8",
+            "uint8",
+            "uint8"
+          ],
+          "descriptions": [
+            "B4, central wavelength 665 nm",
+            "B3, central wavelength 560 nm",
+            "B2, central wavelength 490 nm"
+          ],
+          "colorinterp": [
+            "red",
+            "green",
+            "blue"
+          ],
+          "tags": {
+            "CLOUD_COVERAGE_ASSESSMENT": "0",
+            "DATATAKE_1_DATATAKE_SENSING_START": "2020-01-02T03:04:05.000Z",
+            "DATATAKE_1_DATATAKE_TYPE": "INS-NOBS",
+            "DATATAKE_1_ID": "GS2A_20200102T030405_000001_N05.13",
+            "DATATAKE_1_SENSING_ORBIT_DIRECTION": "DESCENDING",
+            "DATATAKE_1_SENSING_ORBIT_NUMBER": "1",
+            "DATATAKE_1_SPACECRAFT_NAME": "Sentinel-2A",
+            "DEGRADED_ANC_DATA_PERCENTAGE": "0",
+            "DEGRADED_MSI_DATA_PERCENTAGE": "0",
+            "GENERATION_TIME": "2020-01-02T03:04:05.000Z",
+            "PREVIEW_GEO_INFO": "Not applicable",
+            "PREVIEW_IMAGE_URL": "https://example.invalid/preview",
+            "PROCESSING_BASELINE": "05.13",
+            "PROCESSING_LEVEL": "Level-1C",
+            "PRODUCT_DOI": "10.0000/synthetic",
+            "PRODUCT_START_TIME": "2020-01-02T03:04:05.000Z",
+            "PRODUCT_STOP_TIME": "2020-01-02T03:04:05.000Z",
+            "PRODUCT_TYPE": "S2MSI1C",
+            "PRODUCT_URI": "S2A_MSIL1C_20200102T030405_N0513_R001_T19TCJ_20200102T030405.SAFE",
+            "QUANTIFICATION_VALUE": "10000",
+            "REFLECTANCE_CONVERSION_U": "1",
+            "SPECIAL_VALUE_NODATA": "0",
+            "SPECIAL_VALUE_SATURATED": "65535"
+          },
+          "band_tags": [
+            {
+              "BANDNAME": "B4",
+              "BANDWIDTH": "30",
+              "BANDWIDTH_UNIT": "nm",
+              "RADIO_ADD_OFFSET": "-1000",
+              "WAVELENGTH": "665",
+              "WAVELENGTH_UNIT": "nm"
+            },
+            {
+              "BANDNAME": "B3",
+              "BANDWIDTH": "35",
+              "BANDWIDTH_UNIT": "nm",
+              "RADIO_ADD_OFFSET": "-1000",
+              "WAVELENGTH": "560",
+              "WAVELENGTH_UNIT": "nm"
+            },
+            {
+              "BANDNAME": "B2",
+              "BANDWIDTH": "65",
+              "BANDWIDTH_UNIT": "nm",
+              "RADIO_ADD_OFFSET": "-1000",
+              "SOLAR_IRRADIANCE": "1000",
+              "SOLAR_IRRADIANCE_UNIT": "W/m2/um",
+              "WAVELENGTH": "490",
+              "WAVELENGTH_UNIT": "nm"
+            }
+          ],
+          "nodatavals": [
+            null,
+            null,
+            null
+          ],
+          "scales": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "offsets": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "window": [
+            15,
+            7,
+            20,
+            10
+          ],
+          "selection": [
+            3,
+            1,
+            3
+          ],
+          "samples": {
+            "full": {
+              "path": "PIXELS/L1C/TCI/full.raw",
+              "sha256": "df15ca7ce3bbfab7c6f893f08fae12cd4f4978c908d387685fb00017af4eba20",
+              "shape": [
+                3,
+                192,
+                384
+              ]
+            },
+            "window": {
+              "path": "PIXELS/L1C/TCI/window.raw",
+              "sha256": "b377af23e40161987da67548f9464e4c054b40fe6644fb2e32f23effde3a8841",
+              "shape": [
+                3,
+                10,
+                20
+              ]
+            },
+            "selected": {
+              "path": "PIXELS/L1C/TCI/selected.raw",
+              "sha256": "5d91e7ef9c0c1747f3f921bbe3f172693aa9e195e6c13def9e7859e13c4af122",
+              "shape": [
+                3,
+                10,
+                20
+              ]
+            }
+          }
+        }
+      ],
+      "path_probes": {
+        "directory": "RasterioIOError",
+        "relative_xml_selectors": [
+          "SENTINEL2_L1C:L1C space:colon.SAFE/MTD_MSIL1C.xml:10m:EPSG_32619",
+          "SENTINEL2_L1C:L1C space:colon.SAFE/MTD_MSIL1C.xml:20m:EPSG_32619",
+          "SENTINEL2_L1C:L1C space:colon.SAFE/MTD_MSIL1C.xml:60m:EPSG_32619",
+          "SENTINEL2_L1C:L1C space:colon.SAFE/MTD_MSIL1C.xml:TCI:EPSG_32619"
+        ],
+        "integer_prefix_selector": "opened",
+        "missing_blue_source": {
+          "missing_selected": {
+            "index": 3,
+            "samples_sha256": "8123c216413f82bbaa0339c27a43d9822c2a043e20662b27c97874429b996e9a"
+          },
+          "missing_unselected": {
+            "index": 1,
+            "samples_sha256": "7205700837579ffd4ab3d48d056f0e4a3f0e40452e7fbdbbc9ff17a9272c4490"
+          }
+        },
+        "malformed_product_xml": "RasterioIOError"
+      }
+    },
+    {
+      "level": "2A",
+      "source_assets": {
+        "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_B01_60m.jp2": {
+          "sha256": "3ee7f66d88864aaf33959065ad3c2a6f205e2094a64b81a88b5c17eed64f5d43",
+          "samples_sha256": "30a855c1252791b72d72a5054165898f9cf7cfeb51f27403a894a4d44e309b8b",
+          "dtype": "uint16",
+          "shape": [
+            1,
+            32,
+            64
+          ],
+          "tile": [
+            16,
+            16
+          ]
+        },
+        "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R10m/T19TCJ_20200102T030405_B02_10m.jp2": {
+          "sha256": "6330e9b03994b8a69784522fd8114508dd762b41515e59161fb23fc56df0c978",
+          "samples_sha256": "190d99d1c16ab056452516291b0aef3df2371bcc6cd1cf942bddbe7e3c9bc519",
+          "dtype": "uint16",
+          "shape": [
+            1,
+            192,
+            384
+          ],
+          "tile": [
+            32,
+            16
+          ]
+        },
+        "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R10m/T19TCJ_20200102T030405_B03_10m.jp2": {
+          "sha256": "08054fb12804069eced9e10bfc149cd094c56a81cd1c73d85f7540a1d31b936a",
+          "samples_sha256": "d5122c4cae897064d1fc433ee9c619d5f742fd744164ece41c77092631e8be67",
+          "dtype": "uint16",
+          "shape": [
+            1,
+            192,
+            384
+          ],
+          "tile": [
+            16,
+            16
+          ]
+        },
+        "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R10m/T19TCJ_20200102T030405_B04_10m.jp2": {
+          "sha256": "3eb500938fae8bd9d7d0a1a6fbbb1d5f5c6265803b266474b97fe962ae0ab91f",
+          "samples_sha256": "7205700837579ffd4ab3d48d056f0e4a3f0e40452e7fbdbbc9ff17a9272c4490",
+          "dtype": "uint16",
+          "shape": [
+            1,
+            192,
+            384
+          ],
+          "tile": [
+            32,
+            16
+          ]
+        },
+        "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B05_20m.jp2": {
+          "sha256": "422c49914ff2c810de7f956af74d91a3090113e70d1b5fbe6e14b82943716e81",
+          "samples_sha256": "9254e3298ecf5f93d9f5f7befd65b775bb0501636af85cea6f4c1253dd09674d",
+          "dtype": "uint16",
+          "shape": [
+            1,
+            96,
+            192
+          ],
+          "tile": [
+            16,
+            16
+          ]
+        },
+        "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B06_20m.jp2": {
+          "sha256": "370b24628bb2f91ad41be126cabb524ae15533f15f565547bb030ccd28fbac58",
+          "samples_sha256": "3a3b56be3768f1529e9314a762f3312f1668bf69dbce1be5bbf28e1f7e46d9ad",
+          "dtype": "uint16",
+          "shape": [
+            1,
+            96,
+            192
+          ],
+          "tile": [
+            32,
+            16
+          ]
+        },
+        "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B07_20m.jp2": {
+          "sha256": "8d130e73faa5f3bca40030440f7248584fd8dbb3b2ef6e1a5bf2c54f5e46b96c",
+          "samples_sha256": "07bf5bdb3a0f8aed1bb3bc9349caedb67260ad31566541f5241e97c6572bfa57",
+          "dtype": "uint16",
+          "shape": [
+            1,
+            96,
+            192
+          ],
+          "tile": [
+            16,
+            16
+          ]
+        },
+        "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R10m/T19TCJ_20200102T030405_B08_10m.jp2": {
+          "sha256": "817270eec01821a97d04cf3a5cbe68513824c1e616e453e36346f2ea01f9feb0",
+          "samples_sha256": "57bfeee44d9ca93f6a41d086afb1f5c4114e1d9107fd194e60ace862304823a4",
+          "dtype": "uint16",
+          "shape": [
+            1,
+            192,
+            384
+          ],
+          "tile": [
+            32,
+            16
+          ]
+        },
+        "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B8A_20m.jp2": {
+          "sha256": "c46ddb5a7836828c02444563ddfb8bd763c66b59e76a0ab39f600861e40d861f",
+          "samples_sha256": "666a79a3d26b9e7c4ac12613a274dc933f2b7cdec00f94421f36029ec947edd0",
+          "dtype": "uint16",
+          "shape": [
+            1,
+            96,
+            192
+          ],
+          "tile": [
+            16,
+            16
+          ]
+        },
+        "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_B09_60m.jp2": {
+          "sha256": "a905d335f10dd9bf38b767f613986f05ef436d180eb59ed2a087e79a7b7a0c7b",
+          "samples_sha256": "2c36ebc326c3aa333c1c1b3130226792bebcf31b4a5dfad5c06ba63f6b0bcebf",
+          "dtype": "uint16",
+          "shape": [
+            1,
+            32,
+            64
+          ],
+          "tile": [
+            32,
+            16
+          ]
+        },
+        "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B11_20m.jp2": {
+          "sha256": "bebf934e8bb588e13051f67930b9dfaadd9b6e122682e03471f856d1413cce42",
+          "samples_sha256": "7c8e9e29bb9a950f89e1c45dd15e657ba63117a197b21e3e587a4e9b33701bc0",
+          "dtype": "uint16",
+          "shape": [
+            1,
+            96,
+            192
+          ],
+          "tile": [
+            16,
+            16
+          ]
+        },
+        "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B12_20m.jp2": {
+          "sha256": "d4fc61b425edf215378d91603ce21217415c9d8fe7c35de525c709d4dc958688",
+          "samples_sha256": "c31bd334fe7de699ba06f20a68256c1c88ea92c55f3d5c833e6f4ff2f8fc6f19",
+          "dtype": "uint16",
+          "shape": [
+            1,
+            96,
+            192
+          ],
+          "tile": [
+            32,
+            16
+          ]
+        },
+        "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R10m/T19TCJ_20200102T030405_TCI_10m.jp2": {
+          "sha256": "aa67ee18107390d6c2eb0a4952b83ae804675a59c9065a73c3a8addde13fdbcd",
+          "samples_sha256": "1723131d66cb29b016912ce4eae43457446575f386e175d45ba96535a53f6672",
+          "dtype": "uint8",
+          "shape": [
+            3,
+            192,
+            384
+          ],
+          "tile": [
+            16,
+            16
+          ]
+        },
+        "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_B02_20m.jp2": {
+          "sha256": "77b7d25d42754bb10989faeb17dfe41566230f9d1247e98add649d942ae4487a",
+          "samples_sha256": "bade9709af248ef4251aecbe67e20a06c65f12914735aef2f51a891241aa8ce2",
+          "dtype": "uint16",
+          "shape": [
+            1,
+            96,
+            192
+          ],
+          "tile": [
+            32,
+            16
+          ]
+        },
+        "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_AOT_20m.jp2": {
+          "sha256": "b139d698c45e0d34ff16672bb61099f7053b03bcc5b699db4422f0d4269509fb",
+          "samples_sha256": "c0b24eb94a463cd1de24a2ade3b9cd69d0a77a6c8888564b9cf236e2ff5e89a6",
+          "dtype": "uint16",
+          "shape": [
+            1,
+            96,
+            192
+          ],
+          "tile": [
+            16,
+            16
+          ]
+        },
+        "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_WVP_20m.jp2": {
+          "sha256": "4867f1d9fdf57ec14f627d8845ecc1c43c03a0d0209c69c0b37cca730ce9a1bf",
+          "samples_sha256": "7eaaa84ae91591ffb9ab5ba767f4cb1fc64b3683289380ae41cb08a4d2f46c23",
+          "dtype": "uint16",
+          "shape": [
+            1,
+            96,
+            192
+          ],
+          "tile": [
+            32,
+            16
+          ]
+        },
+        "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R20m/T19TCJ_20200102T030405_SCL_20m.jp2": {
+          "sha256": "1f1a1678c9956fb9fb4dd26955246c259c9576584f7963ea85377c5a6c5fdfaf",
+          "samples_sha256": "ec4d56f3b7f264726643312c4601044e5da0122393c1728015d98a6584a25510",
+          "dtype": "uint8",
+          "shape": [
+            1,
+            96,
+            192
+          ],
+          "tile": [
+            16,
+            16
+          ]
+        },
+        "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/QI_DATA/MSK_CLDPRB_20m.jp2": {
+          "sha256": "802e4b606460c12c4fd6ebc6b1654db1585687ad53c4f62b17b2fd574fab24f2",
+          "samples_sha256": "316d3aa102d0a5ddab5e4fc6dd82b6920a0cf7910773ef2191e20e42ef2d0888",
+          "dtype": "uint8",
+          "shape": [
+            1,
+            96,
+            192
+          ],
+          "tile": [
+            32,
+            16
+          ]
+        },
+        "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/QI_DATA/MSK_SNWPRB_20m.jp2": {
+          "sha256": "6be0d238d0698a9713da8230bda1ff3d82f983cd4234d826a2b341ff11155b35",
+          "samples_sha256": "e5c754b75d3a14f44618f4ea319c8432103c230ac77ab76817d0a0a3608ccc5c",
+          "dtype": "uint8",
+          "shape": [
+            1,
+            96,
+            192
+          ],
+          "tile": [
+            16,
+            16
+          ]
+        },
+        "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_B02_60m.jp2": {
+          "sha256": "103b22b3ed005e0e21c572feb48b10d370ce48991e70bd9ed8218a8a689d9d53",
+          "samples_sha256": "7a72070253433a979f0cbbcb1daa615479820b0e7cb06e07c291105c1df448f0",
+          "dtype": "uint16",
+          "shape": [
+            1,
+            32,
+            64
+          ],
+          "tile": [
+            32,
+            16
+          ]
+        },
+        "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_AOT_60m.jp2": {
+          "sha256": "304a07a2999a4203b32e86c67244ce97aea5cb28874dd3d14cd61badb3eb3a99",
+          "samples_sha256": "479dfd23c5733fd3124237e415c617856811fa3dcdb39bb3aa04858a3a18bab9",
+          "dtype": "uint16",
+          "shape": [
+            1,
+            32,
+            64
+          ],
+          "tile": [
+            16,
+            16
+          ]
+        },
+        "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_WVP_60m.jp2": {
+          "sha256": "34578343e8d88dbb485beb1df47968c151ea61da2ea28ac4e18322ea7be034e1",
+          "samples_sha256": "f5b5b7e2556d7d7fda01dd9caa34990cfb414cdb22b24d54aa1975ace5090371",
+          "dtype": "uint16",
+          "shape": [
+            1,
+            32,
+            64
+          ],
+          "tile": [
+            32,
+            16
+          ]
+        },
+        "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/IMG_DATA/R60m/T19TCJ_20200102T030405_SCL_60m.jp2": {
+          "sha256": "95538c7dcde3507acdf9a3795e5b13061a24e3dc085101a5a19ff5651032835a",
+          "samples_sha256": "f1555449ee890910e5e6ddc185fb9010860c48d04e074f507ceab87babfa9334",
+          "dtype": "uint8",
+          "shape": [
+            1,
+            32,
+            64
+          ],
+          "tile": [
+            16,
+            16
+          ]
+        },
+        "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/QI_DATA/MSK_CLDPRB_60m.jp2": {
+          "sha256": "21f60e2c7975aa31e645ac2604606dd634a76c611d3bd7eb72b83819a463da1c",
+          "samples_sha256": "451d153672b6ff12bfadb2a5e95fe59f33e08136828e64ccf814f75dce53fb80",
+          "dtype": "uint8",
+          "shape": [
+            1,
+            32,
+            64
+          ],
+          "tile": [
+            32,
+            16
+          ]
+        },
+        "L2A.SAFE/GRANULE/L2A_T19TCJ_A000001_20200102T030405/QI_DATA/MSK_SNWPRB_60m.jp2": {
+          "sha256": "7ac057bc316d5a92f6909282913a1679f4c02c135d6bf3f0217ae8f8500d9ecd",
+          "samples_sha256": "29032bac3cf268bdcd02dbcc6a45c7d777493d458ef886a92bcdc8df17c654f5",
+          "dtype": "uint8",
+          "shape": [
+            1,
+            32,
+            64
+          ],
+          "tile": [
+            16,
+            16
+          ]
+        }
+      },
+      "product": "L2A.SAFE/MTD_MSIL2A.xml",
+      "groups": [
+        {
+          "name": "SENTINEL2_L2A:L2A.SAFE/MTD_MSIL2A.xml:10m:EPSG_32619",
+          "description": "Bands B2, B3, B4, B8 with 10m resolution, UTM 19N",
+          "selector": "10m",
+          "epsg": 32619,
+          "transform": [
+            300000.0,
+            10.0,
+            0.0,
+            4700040.0,
+            0.0,
+            -10.0
+          ],
+          "size": [
+            384,
+            192
+          ],
+          "indexes": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "dtypes": [
+            "uint16",
+            "uint16",
+            "uint16",
+            "uint16"
+          ],
+          "descriptions": [
+            "B4, central wavelength 665 nm",
+            "B3, central wavelength 560 nm",
+            "B2, central wavelength 490 nm",
+            "B8, central wavelength 842 nm"
+          ],
+          "colorinterp": [
+            "red",
+            "green",
+            "blue",
+            "undefined"
+          ],
+          "tags": {
+            "AOT_QUANTIFICATION_VALUE": "1000",
+            "AOT_QUANTIFICATION_VALUE_UNIT": "none",
+            "AOT_RETRIEVAL_ACCURACY": "0",
+            "AOT_RETRIEVAL_METHOD": "DEFAULT",
+            "BOA_QUANTIFICATION_VALUE": "10000",
+            "BOA_QUANTIFICATION_VALUE_UNIT": "none",
+            "CAST_SHADOW_PERCENTAGE": "0",
+            "CLOUDY_PIXEL_OVER_LAND_PERCENTAGE": "0",
+            "CLOUD_COVERAGE_ASSESSMENT": "0",
+            "CLOUD_SHADOW_PERCENTAGE": "0",
+            "DATATAKE_1_DATATAKE_SENSING_START": "2020-01-02T03:04:05.000Z",
+            "DATATAKE_1_DATATAKE_TYPE": "INS-NOBS",
+            "DATATAKE_1_ID": "GS2A_20200102T030405_000001_N05.13",
+            "DATATAKE_1_SENSING_ORBIT_DIRECTION": "DESCENDING",
+            "DATATAKE_1_SENSING_ORBIT_NUMBER": "1",
+            "DATATAKE_1_SPACECRAFT_NAME": "Sentinel-2A",
+            "DEGRADED_ANC_DATA_PERCENTAGE": "0",
+            "DEGRADED_MSI_DATA_PERCENTAGE": "0",
+            "GENERATION_TIME": "2020-01-02T03:04:05.000Z",
+            "GRANULE_MEAN_AOT": "0",
+            "GRANULE_MEAN_WV": "0",
+            "HIGH_PROBA_CLOUDS_PERCENTAGE": "0",
+            "MEDIUM_PROBA_CLOUDS_PERCENTAGE": "0",
+            "NODATA_PIXEL_PERCENTAGE": "0",
+            "NOT_VEGETATED_PERCENTAGE": "0",
+            "OZONE_SOURCE": "CONFIG",
+            "OZONE_VALUE": "0",
+            "PREVIEW_GEO_INFO": "Not applicable",
+            "PREVIEW_IMAGE_URL": "https://example.invalid/preview",
+            "PROCESSING_BASELINE": "05.13",
+            "PROCESSING_LEVEL": "Level-2A",
+            "PRODUCT_DOI": "10.0000/synthetic",
+            "PRODUCT_START_TIME": "2020-01-02T03:04:05.000Z",
+            "PRODUCT_STOP_TIME": "2020-01-02T03:04:05.000Z",
+            "PRODUCT_TYPE": "S2MSI2A",
+            "PRODUCT_URI": "S2A_MSIL2A_20200102T030405_N0513_R001_T19TCJ_20200102T030405.SAFE",
+            "RADIATIVE_TRANSFER_ACCURACY": "0",
+            "REFLECTANCE_CONVERSION_U": "1",
+            "SATURATED_DEFECTIVE_PIXEL_PERCENTAGE": "0",
+            "SNOW_ICE_PERCENTAGE": "0",
+            "SPECIAL_VALUE_NODATA": "0",
+            "SPECIAL_VALUE_SATURATED": "65535",
+            "THIN_CIRRUS_PERCENTAGE": "0",
+            "UNCLASSIFIED_PERCENTAGE": "0",
+            "VEGETATION_PERCENTAGE": "0",
+            "WATER_PERCENTAGE": "0",
+            "WATER_VAPOUR_RETRIEVAL_ACCURACY": "0",
+            "WVP_QUANTIFICATION_VALUE": "1000",
+            "WVP_QUANTIFICATION_VALUE_UNIT": "cm"
+          },
+          "band_tags": [
+            {
+              "BANDNAME": "B4",
+              "BANDWIDTH": "30",
+              "BANDWIDTH_UNIT": "nm",
+              "BOA_ADD_OFFSET": "-1000",
+              "WAVELENGTH": "665",
+              "WAVELENGTH_UNIT": "nm"
+            },
+            {
+              "BANDNAME": "B3",
+              "BANDWIDTH": "35",
+              "BANDWIDTH_UNIT": "nm",
+              "BOA_ADD_OFFSET": "-1000",
+              "WAVELENGTH": "560",
+              "WAVELENGTH_UNIT": "nm"
+            },
+            {
+              "BANDNAME": "B2",
+              "BANDWIDTH": "65",
+              "BANDWIDTH_UNIT": "nm",
+              "BOA_ADD_OFFSET": "-1000",
+              "SOLAR_IRRADIANCE": "1000",
+              "SOLAR_IRRADIANCE_UNIT": "W/m2/um",
+              "WAVELENGTH": "490",
+              "WAVELENGTH_UNIT": "nm"
+            },
+            {
+              "BANDNAME": "B8",
+              "BANDWIDTH": "115",
+              "BANDWIDTH_UNIT": "nm",
+              "BOA_ADD_OFFSET": "-1000",
+              "WAVELENGTH": "842",
+              "WAVELENGTH_UNIT": "nm"
+            }
+          ],
+          "nodatavals": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "scales": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "offsets": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "window": [
+            15,
+            7,
+            20,
+            10
+          ],
+          "selection": [
+            4,
+            1,
+            4
+          ],
+          "samples": {
+            "full": {
+              "path": "PIXELS/L2A/10m/full.raw",
+              "sha256": "7530cd3b437b576f14329654172b4910f2945d50316ef1dbe03f7f59016ab5ec",
+              "shape": [
+                4,
+                192,
+                384
+              ]
+            },
+            "window": {
+              "path": "PIXELS/L2A/10m/window.raw",
+              "sha256": "8b3f46bc3a2235dccae61c4934870d8ae4fffc51a54a1dae7518ce446825296c",
+              "shape": [
+                4,
+                10,
+                20
+              ]
+            },
+            "selected": {
+              "path": "PIXELS/L2A/10m/selected.raw",
+              "sha256": "1c2b03331cff97798be7709c64fa10ce9775e648870cdd0ff0205f255dd94dd0",
+              "shape": [
+                3,
+                10,
+                20
+              ]
+            }
+          }
+        },
+        {
+          "name": "SENTINEL2_L2A:L2A.SAFE/MTD_MSIL2A.xml:20m:EPSG_32619",
+          "description": "Bands B5, B6, B7, B8A, B11, B12, AOT, CLD, SCL, SNW, WVP with 20m resolution, UTM 19N",
+          "selector": "20m",
+          "epsg": 32619,
+          "transform": [
+            300000.0,
+            20.0,
+            0.0,
+            4700040.0,
+            0.0,
+            -20.0
+          ],
+          "size": [
+            192,
+            96
+          ],
+          "indexes": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "dtypes": [
+            "uint16",
+            "uint16",
+            "uint16",
+            "uint16",
+            "uint16",
+            "uint16",
+            "uint16",
+            "uint16",
+            "uint16",
+            "uint16",
+            "uint16"
+          ],
+          "descriptions": [
+            "B5, central wavelength 705 nm",
+            "B6, central wavelength 740 nm",
+            "B7, central wavelength 783 nm",
+            "B8A, central wavelength 865 nm",
+            "B11, central wavelength 1610 nm",
+            "B12, central wavelength 2190 nm",
+            "AOT, Aerosol Optical Thickness map (at 550nm)",
+            "CLD, Raster mask values range from 0 for high confidence clear sky to 100 for high confidence cloudy",
+            "SCL, Scene Classification",
+            "SNW, Raster mask values range from 0 for high confidence NO snow/ice to 100 for high confidence snow/ice",
+            "WVP, Scene-average Water Vapour map"
+          ],
+          "colorinterp": [
+            "undefined",
+            "undefined",
+            "undefined",
+            "undefined",
+            "undefined",
+            "undefined",
+            "undefined",
+            "undefined",
+            "undefined",
+            "undefined",
+            "undefined"
+          ],
+          "tags": {
+            "AOT_QUANTIFICATION_VALUE": "1000",
+            "AOT_QUANTIFICATION_VALUE_UNIT": "none",
+            "AOT_RETRIEVAL_ACCURACY": "0",
+            "AOT_RETRIEVAL_METHOD": "DEFAULT",
+            "BOA_QUANTIFICATION_VALUE": "10000",
+            "BOA_QUANTIFICATION_VALUE_UNIT": "none",
+            "CAST_SHADOW_PERCENTAGE": "0",
+            "CLOUDY_PIXEL_OVER_LAND_PERCENTAGE": "0",
+            "CLOUD_COVERAGE_ASSESSMENT": "0",
+            "CLOUD_SHADOW_PERCENTAGE": "0",
+            "DATATAKE_1_DATATAKE_SENSING_START": "2020-01-02T03:04:05.000Z",
+            "DATATAKE_1_DATATAKE_TYPE": "INS-NOBS",
+            "DATATAKE_1_ID": "GS2A_20200102T030405_000001_N05.13",
+            "DATATAKE_1_SENSING_ORBIT_DIRECTION": "DESCENDING",
+            "DATATAKE_1_SENSING_ORBIT_NUMBER": "1",
+            "DATATAKE_1_SPACECRAFT_NAME": "Sentinel-2A",
+            "DEGRADED_ANC_DATA_PERCENTAGE": "0",
+            "DEGRADED_MSI_DATA_PERCENTAGE": "0",
+            "GENERATION_TIME": "2020-01-02T03:04:05.000Z",
+            "GRANULE_MEAN_AOT": "0",
+            "GRANULE_MEAN_WV": "0",
+            "HIGH_PROBA_CLOUDS_PERCENTAGE": "0",
+            "MEDIUM_PROBA_CLOUDS_PERCENTAGE": "0",
+            "NODATA_PIXEL_PERCENTAGE": "0",
+            "NOT_VEGETATED_PERCENTAGE": "0",
+            "OZONE_SOURCE": "CONFIG",
+            "OZONE_VALUE": "0",
+            "PREVIEW_GEO_INFO": "Not applicable",
+            "PREVIEW_IMAGE_URL": "https://example.invalid/preview",
+            "PROCESSING_BASELINE": "05.13",
+            "PROCESSING_LEVEL": "Level-2A",
+            "PRODUCT_DOI": "10.0000/synthetic",
+            "PRODUCT_START_TIME": "2020-01-02T03:04:05.000Z",
+            "PRODUCT_STOP_TIME": "2020-01-02T03:04:05.000Z",
+            "PRODUCT_TYPE": "S2MSI2A",
+            "PRODUCT_URI": "S2A_MSIL2A_20200102T030405_N0513_R001_T19TCJ_20200102T030405.SAFE",
+            "RADIATIVE_TRANSFER_ACCURACY": "0",
+            "REFLECTANCE_CONVERSION_U": "1",
+            "SATURATED_DEFECTIVE_PIXEL_PERCENTAGE": "0",
+            "SNOW_ICE_PERCENTAGE": "0",
+            "SPECIAL_VALUE_NODATA": "0",
+            "SPECIAL_VALUE_SATURATED": "65535",
+            "THIN_CIRRUS_PERCENTAGE": "0",
+            "UNCLASSIFIED_PERCENTAGE": "0",
+            "VEGETATION_PERCENTAGE": "0",
+            "WATER_PERCENTAGE": "0",
+            "WATER_VAPOUR_RETRIEVAL_ACCURACY": "0",
+            "WVP_QUANTIFICATION_VALUE": "1000",
+            "WVP_QUANTIFICATION_VALUE_UNIT": "cm"
+          },
+          "band_tags": [
+            {
+              "BANDNAME": "B5",
+              "BANDWIDTH": "15",
+              "BANDWIDTH_UNIT": "nm",
+              "BOA_ADD_OFFSET": "-1000",
+              "WAVELENGTH": "705",
+              "WAVELENGTH_UNIT": "nm"
+            },
+            {
+              "BANDNAME": "B6",
+              "BANDWIDTH": "15",
+              "BANDWIDTH_UNIT": "nm",
+              "BOA_ADD_OFFSET": "-1000",
+              "WAVELENGTH": "740",
+              "WAVELENGTH_UNIT": "nm"
+            },
+            {
+              "BANDNAME": "B7",
+              "BANDWIDTH": "20",
+              "BANDWIDTH_UNIT": "nm",
+              "BOA_ADD_OFFSET": "-1000",
+              "WAVELENGTH": "783",
+              "WAVELENGTH_UNIT": "nm"
+            },
+            {
+              "BANDNAME": "B8A",
+              "BANDWIDTH": "20",
+              "BANDWIDTH_UNIT": "nm",
+              "BOA_ADD_OFFSET": "-1000",
+              "WAVELENGTH": "865",
+              "WAVELENGTH_UNIT": "nm"
+            },
+            {
+              "BANDNAME": "B11",
+              "BANDWIDTH": "90",
+              "BANDWIDTH_UNIT": "nm",
+              "BOA_ADD_OFFSET": "-1000",
+              "WAVELENGTH": "1610",
+              "WAVELENGTH_UNIT": "nm"
+            },
+            {
+              "BANDNAME": "B12",
+              "BANDWIDTH": "180",
+              "BANDWIDTH_UNIT": "nm",
+              "BOA_ADD_OFFSET": "-1000",
+              "WAVELENGTH": "2190",
+              "WAVELENGTH_UNIT": "nm"
+            },
+            {
+              "BANDNAME": "AOT"
+            },
+            {
+              "BANDNAME": "CLD"
+            },
+            {
+              "BANDNAME": "SCL"
+            },
+            {
+              "BANDNAME": "SNW"
+            },
+            {
+              "BANDNAME": "WVP"
+            }
+          ],
+          "nodatavals": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "scales": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "offsets": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "window": [
+            15,
+            7,
+            20,
+            10
+          ],
+          "selection": [
+            11,
+            1,
+            11
+          ],
+          "samples": {
+            "full": {
+              "path": "PIXELS/L2A/20m/full.raw",
+              "sha256": "400a7d9390a8d6a81390ebccb3e38d254e46de005483cb47ffc50cdd971cc046",
+              "shape": [
+                11,
+                96,
+                192
+              ]
+            },
+            "window": {
+              "path": "PIXELS/L2A/20m/window.raw",
+              "sha256": "79de6f4eb1b8bc4007192300ca59f793fc99ae022a3b518ccb149d81c5aeffc0",
+              "shape": [
+                11,
+                10,
+                20
+              ]
+            },
+            "selected": {
+              "path": "PIXELS/L2A/20m/selected.raw",
+              "sha256": "850b5b9958f60238a01db217429508593107e69d9ed07430d135abea69b3c8bc",
+              "shape": [
+                3,
+                10,
+                20
+              ]
+            }
+          }
+        },
+        {
+          "name": "SENTINEL2_L2A:L2A.SAFE/MTD_MSIL2A.xml:60m:EPSG_32619",
+          "description": "Bands B1, B9, AOT, CLD, SCL, SNW, WVP with 60m resolution, UTM 19N",
+          "selector": "60m",
+          "epsg": 32619,
+          "transform": [
+            300000.0,
+            60.0,
+            0.0,
+            4700040.0,
+            0.0,
+            -60.0
+          ],
+          "size": [
+            64,
+            32
+          ],
+          "indexes": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "dtypes": [
+            "uint16",
+            "uint16",
+            "uint16",
+            "uint16",
+            "uint16",
+            "uint16",
+            "uint16"
+          ],
+          "descriptions": [
+            "B1, central wavelength 443 nm",
+            "B9, central wavelength 945 nm",
+            "AOT, Aerosol Optical Thickness map (at 550nm)",
+            "CLD, Raster mask values range from 0 for high confidence clear sky to 100 for high confidence cloudy",
+            "SCL, Scene Classification",
+            "SNW, Raster mask values range from 0 for high confidence NO snow/ice to 100 for high confidence snow/ice",
+            "WVP, Scene-average Water Vapour map"
+          ],
+          "colorinterp": [
+            "undefined",
+            "undefined",
+            "undefined",
+            "undefined",
+            "undefined",
+            "undefined",
+            "undefined"
+          ],
+          "tags": {
+            "AOT_QUANTIFICATION_VALUE": "1000",
+            "AOT_QUANTIFICATION_VALUE_UNIT": "none",
+            "AOT_RETRIEVAL_ACCURACY": "0",
+            "AOT_RETRIEVAL_METHOD": "DEFAULT",
+            "BOA_QUANTIFICATION_VALUE": "10000",
+            "BOA_QUANTIFICATION_VALUE_UNIT": "none",
+            "CAST_SHADOW_PERCENTAGE": "0",
+            "CLOUDY_PIXEL_OVER_LAND_PERCENTAGE": "0",
+            "CLOUD_COVERAGE_ASSESSMENT": "0",
+            "CLOUD_SHADOW_PERCENTAGE": "0",
+            "DATATAKE_1_DATATAKE_SENSING_START": "2020-01-02T03:04:05.000Z",
+            "DATATAKE_1_DATATAKE_TYPE": "INS-NOBS",
+            "DATATAKE_1_ID": "GS2A_20200102T030405_000001_N05.13",
+            "DATATAKE_1_SENSING_ORBIT_DIRECTION": "DESCENDING",
+            "DATATAKE_1_SENSING_ORBIT_NUMBER": "1",
+            "DATATAKE_1_SPACECRAFT_NAME": "Sentinel-2A",
+            "DEGRADED_ANC_DATA_PERCENTAGE": "0",
+            "DEGRADED_MSI_DATA_PERCENTAGE": "0",
+            "GENERATION_TIME": "2020-01-02T03:04:05.000Z",
+            "GRANULE_MEAN_AOT": "0",
+            "GRANULE_MEAN_WV": "0",
+            "HIGH_PROBA_CLOUDS_PERCENTAGE": "0",
+            "MEDIUM_PROBA_CLOUDS_PERCENTAGE": "0",
+            "NODATA_PIXEL_PERCENTAGE": "0",
+            "NOT_VEGETATED_PERCENTAGE": "0",
+            "OZONE_SOURCE": "CONFIG",
+            "OZONE_VALUE": "0",
+            "PREVIEW_GEO_INFO": "Not applicable",
+            "PREVIEW_IMAGE_URL": "https://example.invalid/preview",
+            "PROCESSING_BASELINE": "05.13",
+            "PROCESSING_LEVEL": "Level-2A",
+            "PRODUCT_DOI": "10.0000/synthetic",
+            "PRODUCT_START_TIME": "2020-01-02T03:04:05.000Z",
+            "PRODUCT_STOP_TIME": "2020-01-02T03:04:05.000Z",
+            "PRODUCT_TYPE": "S2MSI2A",
+            "PRODUCT_URI": "S2A_MSIL2A_20200102T030405_N0513_R001_T19TCJ_20200102T030405.SAFE",
+            "RADIATIVE_TRANSFER_ACCURACY": "0",
+            "REFLECTANCE_CONVERSION_U": "1",
+            "SATURATED_DEFECTIVE_PIXEL_PERCENTAGE": "0",
+            "SNOW_ICE_PERCENTAGE": "0",
+            "SPECIAL_VALUE_NODATA": "0",
+            "SPECIAL_VALUE_SATURATED": "65535",
+            "THIN_CIRRUS_PERCENTAGE": "0",
+            "UNCLASSIFIED_PERCENTAGE": "0",
+            "VEGETATION_PERCENTAGE": "0",
+            "WATER_PERCENTAGE": "0",
+            "WATER_VAPOUR_RETRIEVAL_ACCURACY": "0",
+            "WVP_QUANTIFICATION_VALUE": "1000",
+            "WVP_QUANTIFICATION_VALUE_UNIT": "cm"
+          },
+          "band_tags": [
+            {
+              "BANDNAME": "B1",
+              "BANDWIDTH": "20",
+              "BANDWIDTH_UNIT": "nm",
+              "BOA_ADD_OFFSET": "-1000",
+              "WAVELENGTH": "443",
+              "WAVELENGTH_UNIT": "nm"
+            },
+            {
+              "BANDNAME": "B9",
+              "BANDWIDTH": "20",
+              "BANDWIDTH_UNIT": "nm",
+              "BOA_ADD_OFFSET": "-1000",
+              "WAVELENGTH": "945",
+              "WAVELENGTH_UNIT": "nm"
+            },
+            {
+              "BANDNAME": "AOT"
+            },
+            {
+              "BANDNAME": "CLD"
+            },
+            {
+              "BANDNAME": "SCL"
+            },
+            {
+              "BANDNAME": "SNW"
+            },
+            {
+              "BANDNAME": "WVP"
+            }
+          ],
+          "nodatavals": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "scales": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "offsets": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "window": [
+            15,
+            7,
+            20,
+            10
+          ],
+          "selection": [
+            7,
+            1,
+            7
+          ],
+          "samples": {
+            "full": {
+              "path": "PIXELS/L2A/60m/full.raw",
+              "sha256": "692801781bbd2ebdc19014ecde757dee0447d20b094b42336f8774fdf8f8760a",
+              "shape": [
+                7,
+                32,
+                64
+              ]
+            },
+            "window": {
+              "path": "PIXELS/L2A/60m/window.raw",
+              "sha256": "7d9541943a1bd7af423c8a6afbf12ed1963d2067693dd5eabd94cf39f0dcce81",
+              "shape": [
+                7,
+                10,
+                20
+              ]
+            },
+            "selected": {
+              "path": "PIXELS/L2A/60m/selected.raw",
+              "sha256": "7494eb447062e9bdf8d85de93d3413749937d580c0d43ace01ceb78975dde236",
+              "shape": [
+                3,
+                10,
+                20
+              ]
+            }
+          }
+        },
+        {
+          "name": "SENTINEL2_L2A:L2A.SAFE/MTD_MSIL2A.xml:TCI:EPSG_32619",
+          "description": "True color image, UTM 19N",
+          "selector": "TCI",
+          "epsg": 32619,
+          "transform": [
+            300000.0,
+            10.0,
+            0.0,
+            4700040.0,
+            0.0,
+            -10.0
+          ],
+          "size": [
+            384,
+            192
+          ],
+          "indexes": [
+            1,
+            2,
+            3
+          ],
+          "dtypes": [
+            "uint8",
+            "uint8",
+            "uint8"
+          ],
+          "descriptions": [
+            "B4, central wavelength 665 nm",
+            "B3, central wavelength 560 nm",
+            "B2, central wavelength 490 nm"
+          ],
+          "colorinterp": [
+            "red",
+            "green",
+            "blue"
+          ],
+          "tags": {
+            "AOT_QUANTIFICATION_VALUE": "1000",
+            "AOT_QUANTIFICATION_VALUE_UNIT": "none",
+            "AOT_RETRIEVAL_ACCURACY": "0",
+            "AOT_RETRIEVAL_METHOD": "DEFAULT",
+            "BOA_QUANTIFICATION_VALUE": "10000",
+            "BOA_QUANTIFICATION_VALUE_UNIT": "none",
+            "CAST_SHADOW_PERCENTAGE": "0",
+            "CLOUDY_PIXEL_OVER_LAND_PERCENTAGE": "0",
+            "CLOUD_COVERAGE_ASSESSMENT": "0",
+            "CLOUD_SHADOW_PERCENTAGE": "0",
+            "DATATAKE_1_DATATAKE_SENSING_START": "2020-01-02T03:04:05.000Z",
+            "DATATAKE_1_DATATAKE_TYPE": "INS-NOBS",
+            "DATATAKE_1_ID": "GS2A_20200102T030405_000001_N05.13",
+            "DATATAKE_1_SENSING_ORBIT_DIRECTION": "DESCENDING",
+            "DATATAKE_1_SENSING_ORBIT_NUMBER": "1",
+            "DATATAKE_1_SPACECRAFT_NAME": "Sentinel-2A",
+            "DEGRADED_ANC_DATA_PERCENTAGE": "0",
+            "DEGRADED_MSI_DATA_PERCENTAGE": "0",
+            "GENERATION_TIME": "2020-01-02T03:04:05.000Z",
+            "GRANULE_MEAN_AOT": "0",
+            "GRANULE_MEAN_WV": "0",
+            "HIGH_PROBA_CLOUDS_PERCENTAGE": "0",
+            "MEDIUM_PROBA_CLOUDS_PERCENTAGE": "0",
+            "NODATA_PIXEL_PERCENTAGE": "0",
+            "NOT_VEGETATED_PERCENTAGE": "0",
+            "OZONE_SOURCE": "CONFIG",
+            "OZONE_VALUE": "0",
+            "PREVIEW_GEO_INFO": "Not applicable",
+            "PREVIEW_IMAGE_URL": "https://example.invalid/preview",
+            "PROCESSING_BASELINE": "05.13",
+            "PROCESSING_LEVEL": "Level-2A",
+            "PRODUCT_DOI": "10.0000/synthetic",
+            "PRODUCT_START_TIME": "2020-01-02T03:04:05.000Z",
+            "PRODUCT_STOP_TIME": "2020-01-02T03:04:05.000Z",
+            "PRODUCT_TYPE": "S2MSI2A",
+            "PRODUCT_URI": "S2A_MSIL2A_20200102T030405_N0513_R001_T19TCJ_20200102T030405.SAFE",
+            "RADIATIVE_TRANSFER_ACCURACY": "0",
+            "REFLECTANCE_CONVERSION_U": "1",
+            "SATURATED_DEFECTIVE_PIXEL_PERCENTAGE": "0",
+            "SNOW_ICE_PERCENTAGE": "0",
+            "SPECIAL_VALUE_NODATA": "0",
+            "SPECIAL_VALUE_SATURATED": "65535",
+            "THIN_CIRRUS_PERCENTAGE": "0",
+            "UNCLASSIFIED_PERCENTAGE": "0",
+            "VEGETATION_PERCENTAGE": "0",
+            "WATER_PERCENTAGE": "0",
+            "WATER_VAPOUR_RETRIEVAL_ACCURACY": "0",
+            "WVP_QUANTIFICATION_VALUE": "1000",
+            "WVP_QUANTIFICATION_VALUE_UNIT": "cm"
+          },
+          "band_tags": [
+            {
+              "BANDNAME": "B4",
+              "BANDWIDTH": "30",
+              "BANDWIDTH_UNIT": "nm",
+              "BOA_ADD_OFFSET": "-1000",
+              "WAVELENGTH": "665",
+              "WAVELENGTH_UNIT": "nm"
+            },
+            {
+              "BANDNAME": "B3",
+              "BANDWIDTH": "35",
+              "BANDWIDTH_UNIT": "nm",
+              "BOA_ADD_OFFSET": "-1000",
+              "WAVELENGTH": "560",
+              "WAVELENGTH_UNIT": "nm"
+            },
+            {
+              "BANDNAME": "B2",
+              "BANDWIDTH": "65",
+              "BANDWIDTH_UNIT": "nm",
+              "BOA_ADD_OFFSET": "-1000",
+              "SOLAR_IRRADIANCE": "1000",
+              "SOLAR_IRRADIANCE_UNIT": "W/m2/um",
+              "WAVELENGTH": "490",
+              "WAVELENGTH_UNIT": "nm"
+            }
+          ],
+          "nodatavals": [
+            null,
+            null,
+            null
+          ],
+          "scales": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "offsets": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "window": [
+            15,
+            7,
+            20,
+            10
+          ],
+          "selection": [
+            3,
+            1,
+            3
+          ],
+          "samples": {
+            "full": {
+              "path": "PIXELS/L2A/TCI/full.raw",
+              "sha256": "1723131d66cb29b016912ce4eae43457446575f386e175d45ba96535a53f6672",
+              "shape": [
+                3,
+                192,
+                384
+              ]
+            },
+            "window": {
+              "path": "PIXELS/L2A/TCI/window.raw",
+              "sha256": "e72a399eccdf2e97cf93f070e8c2c8691fddf99c8e673ae5f1d9d3b567d98324",
+              "shape": [
+                3,
+                10,
+                20
+              ]
+            },
+            "selected": {
+              "path": "PIXELS/L2A/TCI/selected.raw",
+              "sha256": "08ad0c032cc978c326b17b3b00d3d18a1ecbbff0e25e7b38b35d8dc526ba31a1",
+              "shape": [
+                3,
+                10,
+                20
+              ]
+            }
+          }
+        }
+      ],
+      "path_probes": {
+        "directory": "RasterioIOError",
+        "relative_xml_selectors": [
+          "SENTINEL2_L2A:L2A space:colon.SAFE/MTD_MSIL2A.xml:10m:EPSG_32619",
+          "SENTINEL2_L2A:L2A space:colon.SAFE/MTD_MSIL2A.xml:20m:EPSG_32619",
+          "SENTINEL2_L2A:L2A space:colon.SAFE/MTD_MSIL2A.xml:60m:EPSG_32619",
+          "SENTINEL2_L2A:L2A space:colon.SAFE/MTD_MSIL2A.xml:TCI:EPSG_32619"
+        ],
+        "integer_prefix_selector": "opened",
+        "missing_blue_source": {
+          "missing_selected": {
+            "index": 3,
+            "samples_sha256": "8123c216413f82bbaa0339c27a43d9822c2a043e20662b27c97874429b996e9a"
+          },
+          "missing_unselected": {
+            "index": 1,
+            "samples_sha256": "7205700837579ffd4ab3d48d056f0e4a3f0e40452e7fbdbbc9ff17a9272c4490"
+          }
+        },
+        "malformed_product_xml": "RasterioIOError"
+      }
+    }
+  ]
+}

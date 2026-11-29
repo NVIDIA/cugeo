@@ -1,0 +1,55 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+cugeo_geometry_cudf_add_test(cugeo_geometry_cudf_live_arrow_table_import_test
+  tests/live_arrow_table_import_test.cpp RUNTIME
+  INCLUDES include src GENERATED_INCLUDES include private
+  LABELS gpu io TIMEOUT 120)
+set(_copy_table_symbol
+  "_ZN5cugeo8geometry4cudf6detail10copy_tableEP27cugeo_geometry_cudf_contextRKNS2_14TablePreflightEPNSt3pmr15memory_resourceEPvPDoFvSB_E")
+target_compile_definitions(cugeo_geometry_cudf_live_arrow_table_import_test PRIVATE
+  "CUGEO_GEOMETRY_CUDF_COPY_TABLE_SYMBOL=\"${_copy_table_symbol}\"")
+target_link_options(cugeo_geometry_cudf_live_arrow_table_import_test PRIVATE
+  "LINKER:--wrap=${_copy_table_symbol}")
+cugeo_geometry_cudf_add_test_command(cugeo_geometry_cudf_live_arrow_table_import_bound_input_stream
+  COMMAND cugeo_geometry_cudf_live_arrow_table_import_test bound_input_stream
+    "${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/native_geoarrow"
+  LABELS gpu io TIMEOUT 120)
+cugeo_geometry_cudf_add_test_command(cugeo_geometry_cudf_live_arrow_coordinate_borrow
+  COMMAND cugeo_geometry_cudf_live_arrow_table_import_test coordinate_borrow
+  LABELS gpu io TIMEOUT 120)
+cugeo_geometry_cudf_add_test_command(cugeo_geometry_cudf_live_arrow_table_import_geometry_maps
+  COMMAND cugeo_geometry_cudf_live_arrow_table_import_test geometry_maps
+  LABELS gpu io TIMEOUT 120)
+cugeo_geometry_cudf_add_test_command(cugeo_geometry_cudf_live_arrow_table_import_geometry_source_order
+  COMMAND cugeo_geometry_cudf_live_arrow_table_import_test geometry_source_order
+  LABELS gpu io TIMEOUT 120)
+cugeo_geometry_cudf_add_test_command(cugeo_geometry_cudf_live_arrow_table_import_selection_allocation_failure
+  COMMAND cugeo_geometry_cudf_live_arrow_table_import_test selection_allocation_failure
+  LABELS gpu io TIMEOUT 120)
+cugeo_geometry_cudf_add_test_command(cugeo_geometry_cudf_live_arrow_table_import_zero_row_selection
+  COMMAND cugeo_geometry_cudf_live_arrow_table_import_test zero_row_selection
+  LABELS gpu io TIMEOUT 120)
+cugeo_geometry_cudf_add_test_command(cugeo_geometry_cudf_live_arrow_table_import_zero_row_selection_stream_order
+  COMMAND cugeo_geometry_cudf_live_arrow_table_import_test zero_row_selection_stream_order
+  LABELS gpu io TIMEOUT 120)
+cugeo_geometry_cudf_add_test_command(cugeo_geometry_cudf_live_arrow_table_import_selection_publication_failures
+  COMMAND cugeo_geometry_cudf_live_arrow_table_import_test selection_publication_failures
+  LABELS gpu io TIMEOUT 120)
+cugeo_geometry_cudf_add_test_command(cugeo_geometry_cudf_live_arrow_table_import_registration_publication_failures
+  COMMAND cugeo_geometry_cudf_live_arrow_table_import_test registration_publication_failures
+  LABELS gpu io TIMEOUT 120)
+# Text and binary past INT32_MAX bytes in one column: 2.2 GB of host
+# payload and a context of 5000 MiB of input device memory.
+cugeo_geometry_cudf_add_test_command(cugeo_geometry_cudf_live_arrow_table_import_offsets_past_int32
+  COMMAND cugeo_geometry_cudf_live_arrow_table_import_test offsets_past_int32
+  LABELS gpu io tier:on-demand TIMEOUT 600)
+cugeo_geometry_cudf_add_test_command(cugeo_geometry_cudf_live_arrow_table_import_geoarrow_past_int32
+  COMMAND cugeo_geometry_cudf_live_arrow_table_import_test geoarrow_past_int32
+  LABELS gpu io tier:on-demand TIMEOUT 1200)
+cugeo_geometry_cudf_add_test_command(cugeo_geometry_cudf_live_arrow_table_import_view_values
+  COMMAND cugeo_geometry_cudf_live_arrow_table_import_test view_values
+  LABELS gpu io TIMEOUT 120)
+cugeo_geometry_cudf_add_test_command(cugeo_geometry_cudf_live_arrow_table_import_views_past_int32
+  COMMAND cugeo_geometry_cudf_live_arrow_table_import_test views_past_int32
+  LABELS gpu io tier:on-demand TIMEOUT 1200)

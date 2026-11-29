@@ -1,0 +1,1 @@
+SELECT id, ST_NPoints(ST_Buffer(ST_GeomFromWKB(geom), 0.5, 4)) AS n4, ST_Area(ST_Buffer(ST_GeomFromWKB(geom), 0.5, 4)) AS a4, ST_NPoints(ST_Buffer(ST_GeomFromWKB(geom), 0.5, 8)) AS n8, ST_Area(ST_Buffer(ST_GeomFromWKB(geom), 0.5, 8)) AS a8, ST_NPoints(ST_Buffer(ST_GeomFromWKB(geom), 0.5, 16)) AS n16, ST_Area(ST_Buffer(ST_GeomFromWKB(geom), 0.5, 16)) AS a16 FROM shapes ORDER BY id

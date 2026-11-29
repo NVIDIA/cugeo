@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "queries": {
+    "demand_first_and": {
+      "columns": [
+        "grp",
+        "area"
+      ],
+      "rows": [
+        [
+          "good",
+          "6"
+        ]
+      ],
+      "sqlstate": "00000",
+      "message": null
+    },
+    "demand_first_or": {
+      "columns": [
+        "grp",
+        "n"
+      ],
+      "rows": [
+        [
+          "bad",
+          "2"
+        ],
+        [
+          "good",
+          "3"
+        ]
+      ],
+      "sqlstate": "00000",
+      "message": null
+    },
+    "demand_first_case": {
+      "columns": [
+        "grp",
+        "area"
+      ],
+      "rows": [
+        [
+          "bad",
+          null
+        ],
+        [
+          "good",
+          "6"
+        ]
+      ],
+      "sqlstate": "00000",
+      "message": null
+    }
+  }
+}

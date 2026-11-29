@@ -1,0 +1,11 @@
+diff --git a/velox/experimental/cudf/vector/CudfVector.cpp b/velox/experimental/cudf/vector/CudfVector.cpp
+--- a/velox/experimental/cudf/vector/CudfVector.cpp
++++ b/velox/experimental/cudf/vector/CudfVector.cpp
+@@ -100,6 +100,6 @@ void logDefaultStreamIfNeeded(
+     cuda::stream_ref stream,
+     const char* constructorName) {
+-  if (stream.get() != rmm::cuda_stream_default.value()) {
++  if (stream.get() != nullptr) {
+     return;
+   }
+   LOG(WARNING) << constructorName

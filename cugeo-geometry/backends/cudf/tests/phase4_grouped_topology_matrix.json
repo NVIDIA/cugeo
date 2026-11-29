@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "base_corpus": "phase4_grouped_sql_exploration.json",
+  "base_corpus_sha256": "7008600fee961a026eae5ddfb640db12f01f01bfc83a87a14b45f54c9fe325f8",
+  "topologies": [
+    {
+      "name": "intersects-point-region",
+      "predicate": "Intersects",
+      "operand_order": "point-region",
+      "sql": "SELECT z.key AS key, count(*) AS count FROM points p JOIN zones z ON ST_Intersects(p.geom,z.geom) GROUP BY z.key",
+      "expected_class": "boundary_inclusive"
+    },
+    {
+      "name": "intersects-region-point",
+      "predicate": "Intersects",
+      "operand_order": "region-point",
+      "sql": "SELECT z.key AS key, count(*) AS count FROM points p JOIN zones z ON ST_Intersects(z.geom,p.geom) GROUP BY z.key",
+      "expected_class": "boundary_inclusive"
+    },
+    {
+      "name": "contains-point-region",
+      "predicate": "Contains",
+      "operand_order": "point-region",
+      "sql": "SELECT z.key AS key, count(*) AS count FROM points p JOIN zones z ON ST_Contains(p.geom,z.geom) GROUP BY z.key",
+      "expected_class": "no_matches"
+    },
+    {
+      "name": "contains-region-point",
+      "predicate": "Contains",
+      "operand_order": "region-point",
+      "sql": "SELECT z.key AS key, count(*) AS count FROM points p JOIN zones z ON ST_Contains(z.geom,p.geom) GROUP BY z.key",
+      "expected_class": "strict_interior"
+    },
+    {
+      "name": "within-point-region",
+      "predicate": "Within",
+      "operand_order": "point-region",
+      "sql": "SELECT z.key AS key, count(*) AS count FROM points p JOIN zones z ON ST_Within(p.geom,z.geom) GROUP BY z.key",
+      "expected_class": "strict_interior"
+    },
+    {
+      "name": "within-region-point",
+      "predicate": "Within",
+      "operand_order": "region-point",
+      "sql": "SELECT z.key AS key, count(*) AS count FROM points p JOIN zones z ON ST_Within(z.geom,p.geom) GROUP BY z.key",
+      "expected_class": "no_matches"
+    },
+    {
+      "name": "covers-point-region",
+      "predicate": "Covers",
+      "operand_order": "point-region",
+      "sql": "SELECT z.key AS key, count(*) AS count FROM points p JOIN zones z ON ST_Covers(p.geom,z.geom) GROUP BY z.key",
+      "expected_class": "no_matches"
+    },
+    {
+      "name": "covers-region-point",
+      "predicate": "Covers",
+      "operand_order": "region-point",
+      "sql": "SELECT z.key AS key, count(*) AS count FROM points p JOIN zones z ON ST_Covers(z.geom,p.geom) GROUP BY z.key",
+      "expected_class": "boundary_inclusive"
+    },
+    {
+      "name": "covered-by-point-region",
+      "predicate": "CoveredBy",
+      "operand_order": "point-region",
+      "sql": "SELECT z.key AS key, count(*) AS count FROM points p JOIN zones z ON ST_CoveredBy(p.geom,z.geom) GROUP BY z.key",
+      "expected_class": "boundary_inclusive"
+    },
+    {
+      "name": "covered-by-region-point",
+      "predicate": "CoveredBy",
+      "operand_order": "region-point",
+      "sql": "SELECT z.key AS key, count(*) AS count FROM points p JOIN zones z ON ST_CoveredBy(z.geom,p.geom) GROUP BY z.key",
+      "expected_class": "no_matches"
+    }
+  ],
+  "case_expectations": [
+    {
+      "name": "baseline nullable-key overlap",
+      "boundary_inclusive": [{"key": null, "count": 3}, {"key": 7, "count": 3}],
+      "strict_interior": [{"key": null, "count": 1}, {"key": 7, "count": 2}],
+      "no_matches": []
+    },
+    {
+      "name": "one shared-boundary point and distinct extreme keys",
+      "boundary_inclusive": [
+        {"key": -9223372036854775808, "count": 1},
+        {"key": 9223372036854775807, "count": 1}
+      ],
+      "strict_interior": [{"key": -9223372036854775808, "count": 1}],
+      "no_matches": []
+    },
+    {
+      "name": "duplicate keys merge spatial matches",
+      "boundary_inclusive": [{"key": 42, "count": 6}],
+      "strict_interior": [{"key": 42, "count": 3}],
+      "no_matches": []
+    },
+    {
+      "name": "two NULL keys merge spatial matches",
+      "boundary_inclusive": [{"key": null, "count": 6}],
+      "strict_interior": [{"key": null, "count": 3}],
+      "no_matches": []
+    },
+    {
+      "name": "empty match stream",
+      "boundary_inclusive": [],
+      "strict_interior": [],
+      "no_matches": []
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+path	reason
+backends/cuda/cmake/MetadataTargets.cmake	registers sdk_request_metadata_contracts only with CUGEO_GEOMETRY_CUDA_BUILD_METADATA_STAGE=ON (default OFF), which no gate tree sets
+backends/cudf/cmake/CugeoGeometryCudfProbes.cmake	historical Phase 0 probes, registered only with CUGEO_GEOMETRY_CUDF_BUILD_PROBES=ON, which needs the exact native dependency closure; off in every gate tree
+crates/execution-c/tests/c-consumer/CMakeLists.txt	C-only consumer project built by hand (crates/execution-c/README.md); no gate lane configures it
+backends/cudf/tests/validate_geoparquet.py	manual validator of the GeoParquet files named on its command line; nothing registers it

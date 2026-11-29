@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+parent = "none"
+class = "novel"
+expect = "reference"
+family = "geomfn"
+nearest = "Q4"
+why = "PostGIS quad_segs=8x has default Buffer meaning; independent full trip parent reference"
+
+[admission]
+outcome = "admit"
+
+[compare]
+oracle = "duckdb,sedonadb"
+order = "bag"
+ties = "none"
+values = "float"

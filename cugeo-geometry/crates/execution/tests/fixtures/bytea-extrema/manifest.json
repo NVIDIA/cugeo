@@ -1,0 +1,97 @@
+{
+ "capture_sha256": "a556d86e6a116af189de1e14a134fbdf13950562d7a823d9c5bce46c5f08cbb4",
+ "cases": [
+  {
+   "name": "keyless",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "grouped",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "empty-input",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "all-null",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "filtered-ordered",
+   "ordered": true,
+   "streams": true
+  },
+  {
+   "name": "having",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "order-by-aggregate",
+   "ordered": true,
+   "streams": true
+  },
+  {
+   "name": "over-aggregate-output",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "join",
+   "ordered": false,
+   "streams": false
+  },
+  {
+   "name": "beside-other-decode",
+   "ordered": false,
+   "streams": true
+  },
+  {
+   "name": "raw-wkb",
+   "ordered": false,
+   "streams": true
+  }
+ ],
+ "generator": "not in the repository: tools/bytea_extrema_file_fixture.py; removed with the live PostGIS reference",
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\"",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "all-null.sql": "83e83ad951afa64cf82eaa3760825d915539e1210b58ee16b7cb238e00ec5892",
+  "all-null.tsv": "e1e63166863d92bdb4dd6cc8b752f301714e3fe48f4298349a408cce8a1d1df8",
+  "beside-other-decode.sql": "c4dcdc10755d3d1d75ef1d19a0d12d94f0fca6e300be517ff469f0a4af38ea13",
+  "beside-other-decode.tsv": "335eaca88ece0cb0aed48c3c32faf9e091bf6a153d61a9e22d38719bd8cdad13",
+  "blobs.parquet": "92bde57e98a8fe5adcc7846cc586104ad6e5e36d5dfa987d77c2a1dc76b93f72",
+  "empty-input.sql": "ab1c54a95a33882e9acd44abfc903e4d51433d5f19bcbb1b3124fabab99a7b08",
+  "empty-input.tsv": "e1e63166863d92bdb4dd6cc8b752f301714e3fe48f4298349a408cce8a1d1df8",
+  "filtered-ordered.sql": "76ae2de1a315697b7da7297dcaa6b1c1c9285f5642c56891ab1246b247ee9292",
+  "filtered-ordered.tsv": "7cebe15034b86d9b9710b6b4f64c4ca95b96a13efe1a57b87dbbfa7d0c3998f7",
+  "grouped.sql": "3cb54ffbff26da6543ab2fc5af1384d54c60ed2be281da834694c96ae3763c25",
+  "grouped.tsv": "03e0d9938fb716a24943798d99c0a6db53e99cc0ba4bf39e01f58453a7977658",
+  "having.sql": "08475bff60d004daabdc7e0e55335461428e9a7a4746af8aa39207e5b8c23abe",
+  "having.tsv": "dbf3fd8d571aee56d7a86da0cc101a35a4eb3a677ff0c25b624f34bf341adaf9",
+  "join.sql": "04337d07e94c33ec5237783630cc9e079a045615054edfb7e9621458c6df7d59",
+  "join.tsv": "5e951a693cac8fa977f4ee35f56e4a1dee7c9fa54a3a774405dc34e9aaa90d3e",
+  "keyless.sql": "1fc4192b502472529c7629c5441a057fdcc9de8c03b064c8e5c9388b3050f48c",
+  "keyless.tsv": "01c65d7a8d928eacb8b9a14dc5c692df46bfd462b2fac54af38fccf2e55097d9",
+  "order-by-aggregate.sql": "6aa60fa2cdd49bcd6041fa76101695e6cd159f5e7be602046ac9ada73507c828",
+  "order-by-aggregate.tsv": "e60918f22eb21a889682248941dd2da4011a3cc1e0fd6fc96ff4421f4ac35590",
+  "over-aggregate-output.sql": "8d4d848b6407c49294bc9876585c866536e225fa937c7aac59d942d5c4d7459d",
+  "over-aggregate-output.tsv": "6dd1c7c9f9b07d7f961b0aa45b50648c8ebfb2b4e945bd98927d3418c8eeb021",
+  "raw-wkb.sql": "7e537b7eb15752ef5b977b4dca6f20cc628e0b6ed425330347561561bade1d0d",
+  "raw-wkb.tsv": "25f64be8378e5112370bfd28021a228fd5398aad08595252cd395f1f7d4bb271"
+ }
+}

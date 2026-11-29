@@ -1,0 +1,9 @@
+id,k,payload,location,use_spheroid
+1,10,new-york,POINT(-74 40.7),true
+2,10,new-york duplicate payload,POINT(-74 40.7),false
+3,20,empty,POINT EMPTY,true
+4,20,null coordinate,,false
+5,30,null mode,POINT(180 0),
+6,30,dateline,POINT(179.99 0),false
+7,40,north pole,POINT(0 90),true
+8,50,unmatched,POINT(1 2),true

@@ -1,0 +1,173 @@
+{
+  "schema": 1,
+  "result_schema": [
+    {
+      "name": "pickup_month",
+      "sql_type": "timestamp without time zone",
+      "unit": "microsecond",
+      "nullable": true,
+      "exact_encoding": "signed-unix-epoch-microseconds-plus-ISO-8601"
+    },
+    {
+      "name": "total_trips",
+      "sql_type": "bigint",
+      "nullable": false,
+      "exact_encoding": "json-integer"
+    },
+    {
+      "name": "avg_distance",
+      "sql_type": "numeric",
+      "nullable": true,
+      "exact_encoding": "postgresql-numeric-display-text-and-scale"
+    },
+    {
+      "name": "avg_duration",
+      "sql_type": "interval",
+      "unit": "microsecond",
+      "nullable": true,
+      "exact_encoding": "signed-total-microseconds"
+    },
+    {
+      "name": "avg_fare",
+      "sql_type": "numeric",
+      "nullable": true,
+      "exact_encoding": "postgresql-numeric-display-text-and-scale"
+    }
+  ],
+  "rows": [
+    {
+      "pickup_month": {
+        "unix_epoch_microseconds": 1704067200000000,
+        "iso8601": "2024-01-01T00:00:00.000000"
+      },
+      "total_trips": 1,
+      "avg_distance": {
+        "text": "0.15000000000000000000",
+        "scale": 20
+      },
+      "avg_duration": {
+        "total_microseconds": 86400000000
+      },
+      "avg_fare": {
+        "text": "0.35000000000000000000",
+        "scale": 20
+      }
+    },
+    {
+      "pickup_month": {
+        "unix_epoch_microseconds": 1706745600000000,
+        "iso8601": "2024-02-01T00:00:00.000000"
+      },
+      "total_trips": 3,
+      "avg_distance": {
+        "text": "0.33333333333333333333",
+        "scale": 20
+      },
+      "avg_duration": {
+        "total_microseconds": 86400000000
+      },
+      "avg_fare": {
+        "text": "0.20000000000000000000",
+        "scale": 20
+      }
+    },
+    {
+      "pickup_month": {
+        "unix_epoch_microseconds": 1709251200000000,
+        "iso8601": "2024-03-01T00:00:00.000000"
+      },
+      "total_trips": 2,
+      "avg_distance": {
+        "text": "1.50000000000000000000",
+        "scale": 20
+      },
+      "avg_duration": {
+        "total_microseconds": 500
+      },
+      "avg_fare": {
+        "text": "3.0000000000000000",
+        "scale": 16
+      }
+    },
+    {
+      "pickup_month": {
+        "unix_epoch_microseconds": 1711929600000000,
+        "iso8601": "2024-04-01T00:00:00.000000"
+      },
+      "total_trips": 1,
+      "avg_distance": {
+        "text": "4.0000000000000000",
+        "scale": 16
+      },
+      "avg_duration": {
+        "total_microseconds": -2000
+      },
+      "avg_fare": {
+        "text": "5.0000000000000000",
+        "scale": 16
+      }
+    },
+    {
+      "pickup_month": null,
+      "total_trips": 1,
+      "avg_distance": {
+        "text": "6.0000000000000000",
+        "scale": 16
+      },
+      "avg_duration": null,
+      "avg_fare": null
+    }
+  ],
+  "spatialbench_comparison": {
+    "columns": [
+      "pickup_month",
+      "total_trips",
+      "avg_distance",
+      "avg_duration_seconds",
+      "avg_fare"
+    ],
+    "normalization": {
+      "pickup_month": "ISO-8601 timestamp[us] text, or JSON null",
+      "avg_distance": "exact reduced fraction of decimal128(15,5) inputs",
+      "avg_duration_seconds": "exact reduced fraction of seconds",
+      "avg_fare": "exact reduced fraction of decimal128(15,5) inputs"
+    },
+    "rows": [
+      [
+        "2024-01-01T00:00:00.000000",
+        1,
+        "3/20",
+        "86400/1",
+        "7/20"
+      ],
+      [
+        "2024-02-01T00:00:00.000000",
+        3,
+        "1/3",
+        "86400/1",
+        "1/5"
+      ],
+      [
+        "2024-03-01T00:00:00.000000",
+        2,
+        "3/2",
+        "1/2000",
+        "3/1"
+      ],
+      [
+        "2024-04-01T00:00:00.000000",
+        1,
+        "4/1",
+        "-1/500",
+        "5/1"
+      ],
+      [
+        null,
+        1,
+        "6/1",
+        null,
+        null
+      ]
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "queries": {
+    "mixed_guarded_and": {
+      "columns": [],
+      "rows": [],
+      "sqlstate": "XX000",
+      "message": "lwcollection_construct: mixed dimension geometries: 0/2"
+    },
+    "mixed_guarded_or": {
+      "columns": [],
+      "rows": [],
+      "sqlstate": "XX000",
+      "message": "lwcollection_construct: mixed dimension geometries: 0/2"
+    },
+    "mixed_guarded_case": {
+      "columns": [],
+      "rows": [],
+      "sqlstate": "XX000",
+      "message": "lwcollection_construct: mixed dimension geometries: 0/2"
+    },
+    "mixed_demanded": {
+      "columns": [],
+      "rows": [],
+      "sqlstate": "XX000",
+      "message": "lwcollection_construct: mixed dimension geometries: 0/2"
+    },
+    "exact_inputs": {
+      "columns": [
+        "grp",
+        "geometry"
+      ],
+      "rows": [
+        [
+          "good",
+          "010100000000000000000000000000000000000000"
+        ],
+        [
+          "good",
+          "010100000000000000000010400000000000000000"
+        ],
+        [
+          "good",
+          "010100000000000000000000000000000000000840"
+        ],
+        [
+          "bad",
+          "010100000000000000000000000000000000000000"
+        ],
+        [
+          "bad",
+          "0101000080000000000000f03f000000000000f03f0000000000000040"
+        ]
+      ],
+      "sqlstate": "00000",
+      "message": null
+    }
+  }
+}

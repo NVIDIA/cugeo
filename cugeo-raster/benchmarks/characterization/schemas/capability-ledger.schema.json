@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cugeo-raster.local/schemas/capability-ledger-v1.json",
+  "title": "cugeo-raster capability ledger",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "packet_type", "generated_at", "identity", "runtime_capabilities", "rows"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "packet_type": {"const": "capability-ledger"},
+    "generated_at": {"type": "string"},
+    "identity": {"$ref": "#/$defs/identity"},
+    "runtime_capabilities": {"type": "object"},
+    "rows": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/row"}
+    }
+  },
+  "$defs": {
+    "identity": {
+      "type": "object",
+      "required": ["revision", "dirty", "dirty_source_sha256", "cargo_lock_sha256", "features"],
+      "properties": {
+        "revision": {"type": ["string", "null"]},
+        "dirty": {"type": "boolean"},
+        "dirty_source_sha256": {"type": "string"},
+        "cargo_lock_sha256": {"type": ["string", "null"]},
+        "features": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "api_state": {
+      "enum": ["available", "unavailable", "not-applicable"]
+    },
+    "row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "operation", "semantic_variant", "apis", "required_features",
+        "runtime_libraries", "contract", "routes", "fallback_policy",
+        "unsupported_reason", "maturity", "availability_reason", "evidence",
+        "last_passing_revision", "fixture_sha256", "environment_sha256", "evidence_files"
+      ],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]+$"},
+        "operation": {"type": "string"},
+        "semantic_variant": {"type": "string"},
+        "apis": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["rust", "c", "cpp", "python"],
+          "properties": {
+            "rust": {"$ref": "#/$defs/api_state"},
+            "c": {"$ref": "#/$defs/api_state"},
+            "cpp": {"$ref": "#/$defs/api_state"},
+            "python": {"$ref": "#/$defs/api_state"}
+          }
+        },
+        "required_features": {"type": "array", "items": {"type": "string"}},
+        "runtime_libraries": {"type": "array", "items": {"type": "string"}},
+        "contract": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["source_format", "compression", "dtype", "bands", "interleave", "window_overview", "source_residency", "destination_residency", "destination_layout"],
+          "properties": {
+            "source_format": {"type": "string"},
+            "compression": {"type": "string"},
+            "dtype": {"type": "string"},
+            "bands": {"type": "string"},
+            "interleave": {"type": "string"},
+            "window_overview": {"type": "string"},
+            "source_residency": {"type": "string"},
+            "destination_residency": {"type": "string"},
+            "destination_layout": {"type": "string"}
+          }
+        },
+        "routes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["storage", "parser", "codec", "conversion", "geometry", "compute"],
+          "properties": {
+            "storage": {"type": "string"},
+            "parser": {"type": "string"},
+            "codec": {"type": "string"},
+            "conversion": {"type": "string"},
+            "geometry": {"type": "string"},
+            "compute": {"type": "string"}
+          }
+        },
+        "fallback_policy": {"type": "string"},
+        "unsupported_reason": {"type": ["string", "null"]},
+        "maturity": {"enum": ["supported", "experimental", "unsupported"]},
+        "availability_reason": {"type": "string"},
+        "evidence": {"enum": ["declared", "fixture-qualified", "runtime-qualified", "performance-characterized", "unmeasured"]},
+        "last_passing_revision": {"type": ["string", "null"]},
+        "fixture_sha256": {"type": ["string", "null"]},
+        "environment_sha256": {"type": ["string", "null"]},
+        "evidence_files": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

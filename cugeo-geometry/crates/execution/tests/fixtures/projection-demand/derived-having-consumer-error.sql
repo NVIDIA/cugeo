@@ -1,0 +1,1 @@
+SELECT o_id, CASE WHEN o_id <> 2 THEN v END AS v, c FROM (SELECT o_id, count(*) AS c, 1.0::double precision / (o_id::double precision - 2.0::double precision) AS v FROM outer_rows GROUP BY o_id HAVING count(*) > 0) d ORDER BY o_id

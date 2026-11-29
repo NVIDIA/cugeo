@@ -1,0 +1,35 @@
+{
+ "capture_sha256": "92ec751ca80dac39d53c20321db41f80094d14d18258295ff9e3d69db8091639",
+ "fixtures": {
+  "distance_pairs_guards.tsv": {
+   "cases_sha256": "5410e6daf1f0a80aa8be8a88829076b99e57638d0d77319fdbbef1e4d90eeb10"
+  },
+  "distance_pairs_members.tsv": {
+   "cases_sha256": "9ae61695c4eecb5e9bcc266910c8bf4391207414a2a684ca332cf631a466c643"
+  },
+  "distance_pairs_postgis.tsv": {
+   "cases_sha256": "7742cfa4764582d41780d93d705ba5a141c3fdeac9da312f5899c88e3881fff2"
+  },
+  "nearest_postgis.tsv": {
+   "cases_sha256": "853c4a2825c3fb5666a1b2825cc50880af4e971607f2a873b1910c70a68682be"
+  }
+ },
+ "generator": "not in the repository: backends/spatial-cuda/tests/sdk/distance_pairs_reference.py; removed with the live PostGIS reference",
+ "reference": {
+  "build": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\" TOPOLOGY",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "distance_pairs_guards.tsv": "3e1d3552ba363fa6f1b7d6bb65b2493f226b161cd475cc1817a6f329d36cd3e0",
+  "distance_pairs_members.tsv": "e60dce4075fad1b4491d0cbdbd43bf53229db5a5436388dcfbe5358d745fc75e",
+  "distance_pairs_postgis.tsv": "dbbf18864671804efec913d3831ac16e57ba3abbe29314afa9e38fd303491a7e",
+  "nearest_postgis.tsv": "47cd38bf3603eb05bb78b7f25a9740a213b14e90d05add811b2036a68ec61569"
+ }
+}

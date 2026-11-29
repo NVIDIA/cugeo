@@ -1,0 +1,1539 @@
+[
+  {
+    "name": "direct_rows",
+    "sql": "WITH input AS (SELECT id, ST_GeomFromWKB(a) AS a, ST_GeomFromWKB(b) AS b FROM pairs)\nSELECT id, ST_AsBinary(l), ST_AsEWKB(l), ST_AsText(l), ST_IsEmpty(l), ST_NPoints(l), ST_SRID(l), ST_GeometryType(l), ST_Length(l) FROM (SELECT id, ST_MakeLine(a,b) AS l FROM input) s ORDER BY id",
+    "columns": [
+      "id",
+      "encode",
+      "encode",
+      "st_astext",
+      "st_isempty",
+      "st_npoints",
+      "st_srid",
+      "st_geometrytype",
+      "st_length"
+    ],
+    "rows": [
+      [
+        "1",
+        "010200000002000000000000000000f03f000000000000004000000000000008400000000000001040",
+        "010200000002000000000000000000f03f000000000000004000000000000008400000000000001040",
+        "LINESTRING(1 2,3 4)",
+        "f",
+        "2",
+        "0",
+        "ST_LineString",
+        "2.8284271247461903"
+      ],
+      [
+        "2",
+        "01020000000200000000000000000008400000000000001040000000000000f03f0000000000000040",
+        "01020000000200000000000000000008400000000000001040000000000000f03f0000000000000040",
+        "LINESTRING(3 4,1 2)",
+        "f",
+        "2",
+        "0",
+        "ST_LineString",
+        "2.8284271247461903"
+      ],
+      [
+        "3",
+        "010200000002000000000000000000f03f0000000000000040000000000000f03f0000000000000040",
+        "010200000002000000000000000000f03f0000000000000040000000000000f03f0000000000000040",
+        "LINESTRING(1 2,1 2)",
+        "f",
+        "2",
+        "0",
+        "ST_LineString",
+        "0"
+      ],
+      [
+        "4",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        "5",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        "6",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        "7",
+        "01020000000100000000000000000008400000000000001040",
+        "01020000000100000000000000000008400000000000001040",
+        "LINESTRING(3 4)",
+        "f",
+        "1",
+        "0",
+        "ST_LineString",
+        "0"
+      ],
+      [
+        "8",
+        "010200000001000000000000000000f03f0000000000000040",
+        "010200000001000000000000000000f03f0000000000000040",
+        "LINESTRING(1 2)",
+        "f",
+        "1",
+        "0",
+        "ST_LineString",
+        "0"
+      ],
+      [
+        "9",
+        "010200000000000000",
+        "010200000000000000",
+        "LINESTRING EMPTY",
+        "t",
+        "0",
+        "0",
+        "ST_LineString",
+        "0"
+      ],
+      [
+        "10",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        "11",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        "12",
+        "0102000000020000000000000000000080000000000000000000000000000000000000000000000080",
+        "0102000000020000000000000000000080000000000000000000000000000000000000000000000080",
+        "LINESTRING(0 0,0 0)",
+        "f",
+        "2",
+        "0",
+        "ST_LineString",
+        "0"
+      ],
+      [
+        "13",
+        "010200000002000000000000000000f03f000000000000004000000000000008400000000000001040",
+        "010200000002000000000000000000f03f000000000000004000000000000008400000000000001040",
+        "LINESTRING(1 2,3 4)",
+        "f",
+        "2",
+        "0",
+        "ST_LineString",
+        "2.8284271247461903"
+      ],
+      [
+        "14",
+        "010200000002000000acf74e15927e6816acf74e15927e68965a62d7d718e774695a62d7d718e774e9",
+        "010200000002000000acf74e15927e6816acf74e15927e68965a62d7d718e774695a62d7d718e774e9",
+        "LINESTRING(1e-200 -1e-200,1e+200 -1e+200)",
+        "f",
+        "2",
+        "0",
+        "ST_LineString",
+        "Infinity"
+      ]
+    ],
+    "sqlstate": "00000",
+    "message": null
+  },
+  {
+    "name": "swapped_rows",
+    "sql": "WITH input AS (SELECT id, ST_GeomFromWKB(a) AS a, ST_GeomFromWKB(b) AS b FROM pairs)\nSELECT id, ST_AsEWKB(ST_MakeLine(b,a)) FROM input ORDER BY id",
+    "columns": [
+      "id",
+      "encode"
+    ],
+    "rows": [
+      [
+        "1",
+        "01020000000200000000000000000008400000000000001040000000000000f03f0000000000000040"
+      ],
+      [
+        "2",
+        "010200000002000000000000000000f03f000000000000004000000000000008400000000000001040"
+      ],
+      [
+        "3",
+        "010200000002000000000000000000f03f0000000000000040000000000000f03f0000000000000040"
+      ],
+      [
+        "4",
+        null
+      ],
+      [
+        "5",
+        null
+      ],
+      [
+        "6",
+        null
+      ],
+      [
+        "7",
+        "01020000000100000000000000000008400000000000001040"
+      ],
+      [
+        "8",
+        "010200000001000000000000000000f03f0000000000000040"
+      ],
+      [
+        "9",
+        "010200000000000000"
+      ],
+      [
+        "10",
+        null
+      ],
+      [
+        "11",
+        null
+      ],
+      [
+        "12",
+        "0102000000020000000000000000000000000000000000008000000000000000800000000000000000"
+      ],
+      [
+        "13",
+        "01020000000200000000000000000008400000000000001040000000000000f03f0000000000000040"
+      ],
+      [
+        "14",
+        "0102000000020000005a62d7d718e774695a62d7d718e774e9acf74e15927e6816acf74e15927e6896"
+      ]
+    ],
+    "sqlstate": "00000",
+    "message": null
+  },
+  {
+    "name": "srid_rows",
+    "sql": "WITH input AS (SELECT id, ST_GeomFromWKB(a) AS a, ST_GeomFromWKB(b) AS b FROM pairs)\nSELECT id, ST_AsEWKB(l), ST_SRID(l) FROM (SELECT id, ST_MakeLine(ST_SetSRID(a,4326),ST_SetSRID(b,4326)) AS l FROM input) s ORDER BY id",
+    "columns": [
+      "id",
+      "encode",
+      "st_srid"
+    ],
+    "rows": [
+      [
+        "1",
+        "0102000020e610000002000000000000000000f03f000000000000004000000000000008400000000000001040",
+        "4326"
+      ],
+      [
+        "2",
+        "0102000020e61000000200000000000000000008400000000000001040000000000000f03f0000000000000040",
+        "4326"
+      ],
+      [
+        "3",
+        "0102000020e610000002000000000000000000f03f0000000000000040000000000000f03f0000000000000040",
+        "4326"
+      ],
+      [
+        "4",
+        null,
+        null
+      ],
+      [
+        "5",
+        null,
+        null
+      ],
+      [
+        "6",
+        null,
+        null
+      ],
+      [
+        "7",
+        "0102000020e61000000100000000000000000008400000000000001040",
+        "4326"
+      ],
+      [
+        "8",
+        "0102000020e610000001000000000000000000f03f0000000000000040",
+        "4326"
+      ],
+      [
+        "9",
+        "0102000020e610000000000000",
+        "4326"
+      ],
+      [
+        "10",
+        null,
+        null
+      ],
+      [
+        "11",
+        null,
+        null
+      ],
+      [
+        "12",
+        "0102000020e6100000020000000000000000000080000000000000000000000000000000000000000000000080",
+        "4326"
+      ],
+      [
+        "13",
+        "0102000020e610000002000000000000000000f03f000000000000004000000000000008400000000000001040",
+        "4326"
+      ],
+      [
+        "14",
+        "0102000020e610000002000000acf74e15927e6816acf74e15927e68965a62d7d718e774695a62d7d718e774e9",
+        "4326"
+      ]
+    ],
+    "sqlstate": "00000",
+    "message": null
+  },
+  {
+    "name": "literal_right",
+    "sql": "WITH input AS (SELECT id, ST_GeomFromWKB(a) AS a, ST_GeomFromWKB(b) AS b FROM pairs)\nSELECT id, ST_AsEWKB(ST_MakeLine(a, ST_GeomFromText('POINT (9 8)'))) FROM input ORDER BY id",
+    "columns": [
+      "id",
+      "encode"
+    ],
+    "rows": [
+      [
+        "1",
+        "010200000002000000000000000000f03f000000000000004000000000000022400000000000002040"
+      ],
+      [
+        "2",
+        "0102000000020000000000000000000840000000000000104000000000000022400000000000002040"
+      ],
+      [
+        "3",
+        "010200000002000000000000000000f03f000000000000004000000000000022400000000000002040"
+      ],
+      [
+        "4",
+        null
+      ],
+      [
+        "5",
+        "010200000002000000000000000000f03f000000000000004000000000000022400000000000002040"
+      ],
+      [
+        "6",
+        null
+      ],
+      [
+        "7",
+        "01020000000100000000000000000022400000000000002040"
+      ],
+      [
+        "8",
+        "010200000002000000000000000000f03f000000000000004000000000000022400000000000002040"
+      ],
+      [
+        "9",
+        "01020000000100000000000000000022400000000000002040"
+      ],
+      [
+        "10",
+        null
+      ],
+      [
+        "11",
+        "01020000000100000000000000000022400000000000002040"
+      ],
+      [
+        "12",
+        "0102000000020000000000000000000080000000000000000000000000000022400000000000002040"
+      ],
+      [
+        "13",
+        "010200000002000000000000000000f03f000000000000004000000000000022400000000000002040"
+      ],
+      [
+        "14",
+        "010200000002000000acf74e15927e6816acf74e15927e689600000000000022400000000000002040"
+      ]
+    ],
+    "sqlstate": "00000",
+    "message": null
+  },
+  {
+    "name": "literal_left",
+    "sql": "WITH input AS (SELECT id, ST_GeomFromWKB(a) AS a, ST_GeomFromWKB(b) AS b FROM pairs)\nSELECT id, ST_AsEWKB(ST_MakeLine(ST_GeomFromText('POINT (9 8)'), b)) FROM input ORDER BY id",
+    "columns": [
+      "id",
+      "encode"
+    ],
+    "rows": [
+      [
+        "1",
+        "0102000000020000000000000000002240000000000000204000000000000008400000000000001040"
+      ],
+      [
+        "2",
+        "01020000000200000000000000000022400000000000002040000000000000f03f0000000000000040"
+      ],
+      [
+        "3",
+        "01020000000200000000000000000022400000000000002040000000000000f03f0000000000000040"
+      ],
+      [
+        "4",
+        "0102000000020000000000000000002240000000000000204000000000000008400000000000001040"
+      ],
+      [
+        "5",
+        null
+      ],
+      [
+        "6",
+        null
+      ],
+      [
+        "7",
+        "0102000000020000000000000000002240000000000000204000000000000008400000000000001040"
+      ],
+      [
+        "8",
+        "01020000000100000000000000000022400000000000002040"
+      ],
+      [
+        "9",
+        "01020000000100000000000000000022400000000000002040"
+      ],
+      [
+        "10",
+        "01020000000100000000000000000022400000000000002040"
+      ],
+      [
+        "11",
+        null
+      ],
+      [
+        "12",
+        "0102000000020000000000000000002240000000000000204000000000000000000000000000000080"
+      ],
+      [
+        "13",
+        "0102000000020000000000000000002240000000000000204000000000000008400000000000001040"
+      ],
+      [
+        "14",
+        "010200000002000000000000000000224000000000000020405a62d7d718e774695a62d7d718e774e9"
+      ]
+    ],
+    "sqlstate": "00000",
+    "message": null
+  },
+  {
+    "name": "filtered_reordered_duplicates",
+    "sql": "WITH input AS (SELECT id, ST_GeomFromWKB(a) AS a, ST_GeomFromWKB(b) AS b FROM pairs)\nSELECT id, ST_AsEWKB(ST_MakeLine(a,b)) FROM input WHERE id IN (1,2,3,7,8,9,13) ORDER BY id DESC",
+    "columns": [
+      "id",
+      "encode"
+    ],
+    "rows": [
+      [
+        "13",
+        "010200000002000000000000000000f03f000000000000004000000000000008400000000000001040"
+      ],
+      [
+        "9",
+        "010200000000000000"
+      ],
+      [
+        "8",
+        "010200000001000000000000000000f03f0000000000000040"
+      ],
+      [
+        "7",
+        "01020000000100000000000000000008400000000000001040"
+      ],
+      [
+        "3",
+        "010200000002000000000000000000f03f0000000000000040000000000000f03f0000000000000040"
+      ],
+      [
+        "2",
+        "01020000000200000000000000000008400000000000001040000000000000f03f0000000000000040"
+      ],
+      [
+        "1",
+        "010200000002000000000000000000f03f000000000000004000000000000008400000000000001040"
+      ]
+    ],
+    "sqlstate": "00000",
+    "message": null
+  },
+  {
+    "name": "joined_rows",
+    "sql": "WITH input AS (SELECT id, ST_GeomFromWKB(a) AS a, ST_GeomFromWKB(b) AS b FROM pairs)\nSELECT x.id, y.id, ST_AsEWKB(ST_MakeLine(x.a,y.b)) FROM input x JOIN input y ON x.id=y.id OR x.id=y.id+1 WHERE x.id<=9 ORDER BY x.id,y.id",
+    "columns": [
+      "id",
+      "id",
+      "encode"
+    ],
+    "rows": [
+      [
+        "1",
+        "1",
+        "010200000002000000000000000000f03f000000000000004000000000000008400000000000001040"
+      ],
+      [
+        "2",
+        "1",
+        "0102000000020000000000000000000840000000000000104000000000000008400000000000001040"
+      ],
+      [
+        "2",
+        "2",
+        "01020000000200000000000000000008400000000000001040000000000000f03f0000000000000040"
+      ],
+      [
+        "3",
+        "2",
+        "010200000002000000000000000000f03f0000000000000040000000000000f03f0000000000000040"
+      ],
+      [
+        "3",
+        "3",
+        "010200000002000000000000000000f03f0000000000000040000000000000f03f0000000000000040"
+      ],
+      [
+        "4",
+        "3",
+        null
+      ],
+      [
+        "4",
+        "4",
+        null
+      ],
+      [
+        "5",
+        "4",
+        "010200000002000000000000000000f03f000000000000004000000000000008400000000000001040"
+      ],
+      [
+        "5",
+        "5",
+        null
+      ],
+      [
+        "6",
+        "5",
+        null
+      ],
+      [
+        "6",
+        "6",
+        null
+      ],
+      [
+        "7",
+        "6",
+        null
+      ],
+      [
+        "7",
+        "7",
+        "01020000000100000000000000000008400000000000001040"
+      ],
+      [
+        "8",
+        "7",
+        "010200000002000000000000000000f03f000000000000004000000000000008400000000000001040"
+      ],
+      [
+        "8",
+        "8",
+        "010200000001000000000000000000f03f0000000000000040"
+      ],
+      [
+        "9",
+        "8",
+        "010200000000000000"
+      ],
+      [
+        "9",
+        "9",
+        "010200000000000000"
+      ]
+    ],
+    "sqlstate": "00000",
+    "message": null
+  },
+  {
+    "name": "downstream_rows",
+    "sql": "WITH input AS (SELECT id, ST_GeomFromWKB(a) AS a, ST_GeomFromWKB(b) AS b FROM pairs)\nSELECT id, ST_NPoints(l), ST_XMin(l), ST_YMin(l), ST_XMax(l), ST_YMax(l), ST_AsText(ST_Centroid(l)), ST_Intersects(l, ST_GeomFromText('POINT (2 3)')), ST_Distance(l, ST_GeomFromText('POINT (2 3)')) FROM (SELECT id, ST_MakeLine(a,b) AS l FROM input WHERE id<=13) s ORDER BY id",
+    "columns": [
+      "id",
+      "st_npoints",
+      "st_xmin",
+      "st_ymin",
+      "st_xmax",
+      "st_ymax",
+      "st_astext",
+      "st_intersects",
+      "st_distance"
+    ],
+    "rows": [
+      [
+        "1",
+        "2",
+        "1",
+        "2",
+        "3",
+        "4",
+        "POINT(2 3)",
+        "t",
+        "0"
+      ],
+      [
+        "2",
+        "2",
+        "1",
+        "2",
+        "3",
+        "4",
+        "POINT(2 3)",
+        "t",
+        "0"
+      ],
+      [
+        "3",
+        "2",
+        "1",
+        "2",
+        "1",
+        "2",
+        "POINT(1 2)",
+        "f",
+        "1.4142135623730951"
+      ],
+      [
+        "4",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        "5",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        "6",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        "7",
+        "1",
+        "3",
+        "4",
+        "3",
+        "4",
+        "POINT(3 4)",
+        "f",
+        "1.4142135623730951"
+      ],
+      [
+        "8",
+        "1",
+        "1",
+        "2",
+        "1",
+        "2",
+        "POINT(1 2)",
+        "f",
+        "1.4142135623730951"
+      ],
+      [
+        "9",
+        "0",
+        null,
+        null,
+        null,
+        null,
+        "POINT EMPTY",
+        "f",
+        null
+      ],
+      [
+        "10",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        "11",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        "12",
+        "2",
+        "0",
+        "-0",
+        "0",
+        "-0",
+        "POINT(0 0)",
+        "f",
+        "3.605551275463989"
+      ],
+      [
+        "13",
+        "2",
+        "1",
+        "2",
+        "3",
+        "4",
+        "POINT(2 3)",
+        "t",
+        "0"
+      ]
+    ],
+    "sqlstate": "00000",
+    "message": null
+  },
+  {
+    "name": "zero_rows",
+    "sql": "WITH input AS (SELECT id, ST_GeomFromWKB(a) AS a, ST_GeomFromWKB(b) AS b FROM pairs)\nSELECT id, ST_AsEWKB(ST_MakeLine(a,ST_SetSRID(b,4326))) FROM input WHERE id<0",
+    "columns": [
+      "id",
+      "encode"
+    ],
+    "rows": [],
+    "sqlstate": "00000",
+    "message": null
+  },
+  {
+    "name": "null_mixed_srid",
+    "sql": "WITH input AS (SELECT id, ST_GeomFromWKB(a) AS a, ST_GeomFromWKB(b) AS b FROM pairs)\nSELECT id, ST_AsEWKB(ST_MakeLine(a,ST_SetSRID(b,4326))) FROM input WHERE id IN (4,5,6,10,11) ORDER BY id",
+    "columns": [
+      "id",
+      "encode"
+    ],
+    "rows": [
+      [
+        "4",
+        null
+      ],
+      [
+        "5",
+        null
+      ],
+      [
+        "6",
+        null
+      ],
+      [
+        "10",
+        null
+      ],
+      [
+        "11",
+        null
+      ]
+    ],
+    "sqlstate": "00000",
+    "message": null
+  },
+  {
+    "name": "guarded_mixed_srid",
+    "sql": "WITH input AS (SELECT id, ST_GeomFromWKB(a) AS a, ST_GeomFromWKB(b) AS b FROM pairs)\nSELECT id, CASE WHEN id IN (4,5,6,10,11) THEN ST_MakeLine(a,ST_SetSRID(b,4326)) ELSE NULL END FROM input ORDER BY id",
+    "columns": [
+      "id",
+      "case"
+    ],
+    "rows": [
+      [
+        "1",
+        null
+      ],
+      [
+        "2",
+        null
+      ],
+      [
+        "3",
+        null
+      ],
+      [
+        "4",
+        null
+      ],
+      [
+        "5",
+        null
+      ],
+      [
+        "6",
+        null
+      ],
+      [
+        "7",
+        null
+      ],
+      [
+        "8",
+        null
+      ],
+      [
+        "9",
+        null
+      ],
+      [
+        "10",
+        null
+      ],
+      [
+        "11",
+        null
+      ],
+      [
+        "12",
+        null
+      ],
+      [
+        "13",
+        null
+      ],
+      [
+        "14",
+        null
+      ]
+    ],
+    "sqlstate": "00000",
+    "message": null
+  },
+  {
+    "name": "mixed_srid_nonempty",
+    "sql": "WITH input AS (SELECT id, ST_GeomFromWKB(a) AS a, ST_GeomFromWKB(b) AS b FROM pairs)\nSELECT ST_AsEWKB(ST_MakeLine(a,ST_SetSRID(b,4326))) FROM input WHERE id=1",
+    "columns": [],
+    "rows": [],
+    "sqlstate": "XX000",
+    "message": "LWGEOM_makeline: Operation on mixed SRID geometries (Point, 0) != (Point, 4326)"
+  },
+  {
+    "name": "mixed_srid_empty_left",
+    "sql": "WITH input AS (SELECT id, ST_GeomFromWKB(a) AS a, ST_GeomFromWKB(b) AS b FROM pairs)\nSELECT ST_AsEWKB(ST_MakeLine(a,ST_SetSRID(b,4326))) FROM input WHERE id=7",
+    "columns": [],
+    "rows": [],
+    "sqlstate": "XX000",
+    "message": "LWGEOM_makeline: Operation on mixed SRID geometries (Point, 0) != (Point, 4326)"
+  },
+  {
+    "name": "mixed_srid_empty_right",
+    "sql": "WITH input AS (SELECT id, ST_GeomFromWKB(a) AS a, ST_GeomFromWKB(b) AS b FROM pairs)\nSELECT ST_AsEWKB(ST_MakeLine(a,ST_SetSRID(b,4326))) FROM input WHERE id=8",
+    "columns": [],
+    "rows": [],
+    "sqlstate": "XX000",
+    "message": "LWGEOM_makeline: Operation on mixed SRID geometries (Point, 0) != (Point, 4326)"
+  },
+  {
+    "name": "mixed_srid_both_empty",
+    "sql": "WITH input AS (SELECT id, ST_GeomFromWKB(a) AS a, ST_GeomFromWKB(b) AS b FROM pairs)\nSELECT ST_AsEWKB(ST_MakeLine(a,ST_SetSRID(b,4326))) FROM input WHERE id=9",
+    "columns": [],
+    "rows": [],
+    "sqlstate": "XX000",
+    "message": "LWGEOM_makeline: Operation on mixed SRID geometries (Point, 0) != (Point, 4326)"
+  },
+  {
+    "name": "nonfinite_constructor_points",
+    "sql": "SELECT ST_AsEWKB(ST_MakeLine(ST_MakePoint('NaN'::float8,'NaN'::float8), ST_MakePoint('Infinity'::float8,2))), ST_NPoints(ST_MakeLine(ST_MakePoint('NaN'::float8,'NaN'::float8), ST_MakePoint('Infinity'::float8,2)))",
+    "columns": [
+      "encode",
+      "st_npoints"
+    ],
+    "rows": [
+      [
+        "010200000002000000000000000000f87f000000000000f87f000000000000f07f0000000000000040",
+        "2"
+      ]
+    ],
+    "sqlstate": "00000",
+    "message": null
+  },
+  {
+    "name": "singleton_ST_Intersects",
+    "sql": "SELECT ST_Intersects(ST_MakeLine(ST_GeomFromWKB(a),ST_GeomFromText('POINT(3 4)')),ST_GeomFromText('POINT(3 4)')) FROM pairs WHERE id=7",
+    "columns": [
+      "st_intersects"
+    ],
+    "rows": [
+      [
+        "t"
+      ]
+    ],
+    "sqlstate": "00000",
+    "message": null
+  },
+  {
+    "name": "singleton_ST_Contains",
+    "sql": "SELECT ST_Contains(ST_MakeLine(ST_GeomFromWKB(a),ST_GeomFromText('POINT(3 4)')),ST_GeomFromText('POINT(3 4)')) FROM pairs WHERE id=7",
+    "columns": [
+      "st_contains"
+    ],
+    "rows": [
+      [
+        "t"
+      ]
+    ],
+    "sqlstate": "00000",
+    "message": null
+  },
+  {
+    "name": "singleton_ST_Within",
+    "sql": "SELECT ST_Within(ST_MakeLine(ST_GeomFromWKB(a),ST_GeomFromText('POINT(3 4)')),ST_GeomFromText('POINT(3 4)')) FROM pairs WHERE id=7",
+    "columns": [
+      "st_within"
+    ],
+    "rows": [
+      [
+        "t"
+      ]
+    ],
+    "sqlstate": "00000",
+    "message": null
+  },
+  {
+    "name": "singleton_ST_Covers",
+    "sql": "SELECT ST_Covers(ST_MakeLine(ST_GeomFromWKB(a),ST_GeomFromText('POINT(3 4)')),ST_GeomFromText('POINT(3 4)')) FROM pairs WHERE id=7",
+    "columns": [
+      "st_covers"
+    ],
+    "rows": [
+      [
+        "t"
+      ]
+    ],
+    "sqlstate": "00000",
+    "message": null
+  },
+  {
+    "name": "singleton_ST_CoveredBy",
+    "sql": "SELECT ST_CoveredBy(ST_MakeLine(ST_GeomFromWKB(a),ST_GeomFromText('POINT(3 4)')),ST_GeomFromText('POINT(3 4)')) FROM pairs WHERE id=7",
+    "columns": [
+      "st_coveredby"
+    ],
+    "rows": [
+      [
+        "t"
+      ]
+    ],
+    "sqlstate": "00000",
+    "message": null
+  },
+  {
+    "name": "singleton_ST_Touches",
+    "sql": "SELECT ST_Touches(ST_MakeLine(ST_GeomFromWKB(a),ST_GeomFromText('POINT(3 4)')),ST_GeomFromText('POINT(3 4)')) FROM pairs WHERE id=7",
+    "columns": [
+      "st_touches"
+    ],
+    "rows": [
+      [
+        "f"
+      ]
+    ],
+    "sqlstate": "00000",
+    "message": null
+  },
+  {
+    "name": "singleton_ST_Equals",
+    "sql": "SELECT ST_Equals(ST_MakeLine(ST_GeomFromWKB(a),ST_GeomFromText('POINT(3 4)')),ST_GeomFromText('POINT(3 4)')) FROM pairs WHERE id=7",
+    "columns": [
+      "st_equals"
+    ],
+    "rows": [
+      [
+        "t"
+      ]
+    ],
+    "sqlstate": "00000",
+    "message": null
+  },
+  {
+    "name": "singleton_ST_Distance",
+    "sql": "SELECT ST_Distance(ST_MakeLine(ST_GeomFromWKB(a),ST_GeomFromText('POINT(3 4)')),ST_GeomFromText('POINT(3 4)')) FROM pairs WHERE id=7",
+    "columns": [
+      "st_distance"
+    ],
+    "rows": [
+      [
+        "0"
+      ]
+    ],
+    "sqlstate": "00000",
+    "message": null
+  },
+  {
+    "name": "singleton_ST_Boundary",
+    "sql": "SELECT ST_AsEWKB(ST_Boundary(ST_MakeLine(ST_GeomFromWKB(a),ST_GeomFromText('POINT(3 4)')))) FROM pairs WHERE id=7",
+    "columns": [
+      "encode"
+    ],
+    "rows": [
+      [
+        "010400000000000000"
+      ]
+    ],
+    "sqlstate": "00000",
+    "message": null
+  },
+  {
+    "name": "singleton_ST_Envelope",
+    "sql": "SELECT ST_AsEWKB(ST_Envelope(ST_MakeLine(ST_GeomFromWKB(a),ST_GeomFromText('POINT(3 4)')))) FROM pairs WHERE id=7",
+    "columns": [
+      "encode"
+    ],
+    "rows": [
+      [
+        "010100000000000000000008400000000000001040"
+      ]
+    ],
+    "sqlstate": "00000",
+    "message": null
+  },
+  {
+    "name": "singleton_ST_ConvexHull",
+    "sql": "SELECT ST_AsEWKB(ST_ConvexHull(ST_MakeLine(ST_GeomFromWKB(a),ST_GeomFromText('POINT(3 4)')))) FROM pairs WHERE id=7",
+    "columns": [
+      "encode"
+    ],
+    "rows": [
+      [
+        "010100000000000000000008400000000000001040"
+      ]
+    ],
+    "sqlstate": "00000",
+    "message": null
+  },
+  {
+    "name": "direct_geometry",
+    "sql": "SELECT id, ST_MakeLine(ST_GeomFromWKB(a),ST_GeomFromWKB(b)) FROM pairs ORDER BY id",
+    "columns": [
+      "id",
+      "line"
+    ],
+    "sqlstate": "00000",
+    "message": null,
+    "rows": [
+      [
+        "1",
+        "010200000002000000000000000000f03f000000000000004000000000000008400000000000001040"
+      ],
+      [
+        "2",
+        "01020000000200000000000000000008400000000000001040000000000000f03f0000000000000040"
+      ],
+      [
+        "3",
+        "010200000002000000000000000000f03f0000000000000040000000000000f03f0000000000000040"
+      ],
+      [
+        "4",
+        null
+      ],
+      [
+        "5",
+        null
+      ],
+      [
+        "6",
+        null
+      ],
+      [
+        "7",
+        "01020000000100000000000000000008400000000000001040"
+      ],
+      [
+        "8",
+        "010200000001000000000000000000f03f0000000000000040"
+      ],
+      [
+        "9",
+        "010200000000000000"
+      ],
+      [
+        "10",
+        null
+      ],
+      [
+        "11",
+        null
+      ],
+      [
+        "12",
+        "0102000000020000000000000000000080000000000000000000000000000000000000000000000080"
+      ],
+      [
+        "13",
+        "010200000002000000000000000000f03f000000000000004000000000000008400000000000001040"
+      ],
+      [
+        "14",
+        "010200000002000000acf74e15927e6816acf74e15927e68965a62d7d718e774695a62d7d718e774e9"
+      ]
+    ]
+  },
+  {
+    "name": "case_geometry",
+    "sql": "SELECT id, CASE WHEN id > 0 THEN ST_MakeLine(ST_GeomFromWKB(a),ST_GeomFromWKB(b)) ELSE NULL END FROM pairs ORDER BY id",
+    "columns": [
+      "id",
+      "line"
+    ],
+    "sqlstate": "00000",
+    "message": null,
+    "rows": [
+      [
+        "1",
+        "010200000002000000000000000000f03f000000000000004000000000000008400000000000001040"
+      ],
+      [
+        "2",
+        "01020000000200000000000000000008400000000000001040000000000000f03f0000000000000040"
+      ],
+      [
+        "3",
+        "010200000002000000000000000000f03f0000000000000040000000000000f03f0000000000000040"
+      ],
+      [
+        "4",
+        null
+      ],
+      [
+        "5",
+        null
+      ],
+      [
+        "6",
+        null
+      ],
+      [
+        "7",
+        "01020000000100000000000000000008400000000000001040"
+      ],
+      [
+        "8",
+        "010200000001000000000000000000f03f0000000000000040"
+      ],
+      [
+        "9",
+        "010200000000000000"
+      ],
+      [
+        "10",
+        null
+      ],
+      [
+        "11",
+        null
+      ],
+      [
+        "12",
+        "0102000000020000000000000000000080000000000000000000000000000000000000000000000080"
+      ],
+      [
+        "13",
+        "010200000002000000000000000000f03f000000000000004000000000000008400000000000001040"
+      ],
+      [
+        "14",
+        "010200000002000000acf74e15927e6816acf74e15927e68965a62d7d718e774695a62d7d718e774e9"
+      ]
+    ]
+  },
+  {
+    "name": "coalesce_geometry",
+    "sql": "SELECT id, COALESCE(ST_MakeLine(ST_GeomFromWKB(a),ST_GeomFromWKB(b)), NULL::geometry) FROM pairs ORDER BY id",
+    "columns": [
+      "id",
+      "line"
+    ],
+    "sqlstate": "00000",
+    "message": null,
+    "rows": [
+      [
+        "1",
+        "010200000002000000000000000000f03f000000000000004000000000000008400000000000001040"
+      ],
+      [
+        "2",
+        "01020000000200000000000000000008400000000000001040000000000000f03f0000000000000040"
+      ],
+      [
+        "3",
+        "010200000002000000000000000000f03f0000000000000040000000000000f03f0000000000000040"
+      ],
+      [
+        "4",
+        null
+      ],
+      [
+        "5",
+        null
+      ],
+      [
+        "6",
+        null
+      ],
+      [
+        "7",
+        "01020000000100000000000000000008400000000000001040"
+      ],
+      [
+        "8",
+        "010200000001000000000000000000f03f0000000000000040"
+      ],
+      [
+        "9",
+        "010200000000000000"
+      ],
+      [
+        "10",
+        null
+      ],
+      [
+        "11",
+        null
+      ],
+      [
+        "12",
+        "0102000000020000000000000000000080000000000000000000000000000000000000000000000080"
+      ],
+      [
+        "13",
+        "010200000002000000000000000000f03f000000000000004000000000000008400000000000001040"
+      ],
+      [
+        "14",
+        "010200000002000000acf74e15927e6816acf74e15927e68965a62d7d718e774695a62d7d718e774e9"
+      ]
+    ]
+  },
+  {
+    "name": "aliased_geometry",
+    "sql": "SELECT id, l FROM (SELECT id, ST_MakeLine(ST_GeomFromWKB(a),ST_GeomFromWKB(b)) AS l FROM pairs) s ORDER BY id",
+    "columns": [
+      "id",
+      "line"
+    ],
+    "sqlstate": "00000",
+    "message": null,
+    "rows": [
+      [
+        "1",
+        "010200000002000000000000000000f03f000000000000004000000000000008400000000000001040"
+      ],
+      [
+        "2",
+        "01020000000200000000000000000008400000000000001040000000000000f03f0000000000000040"
+      ],
+      [
+        "3",
+        "010200000002000000000000000000f03f0000000000000040000000000000f03f0000000000000040"
+      ],
+      [
+        "4",
+        null
+      ],
+      [
+        "5",
+        null
+      ],
+      [
+        "6",
+        null
+      ],
+      [
+        "7",
+        "01020000000100000000000000000008400000000000001040"
+      ],
+      [
+        "8",
+        "010200000001000000000000000000f03f0000000000000040"
+      ],
+      [
+        "9",
+        "010200000000000000"
+      ],
+      [
+        "10",
+        null
+      ],
+      [
+        "11",
+        null
+      ],
+      [
+        "12",
+        "0102000000020000000000000000000080000000000000000000000000000000000000000000000080"
+      ],
+      [
+        "13",
+        "010200000002000000000000000000f03f000000000000004000000000000008400000000000001040"
+      ],
+      [
+        "14",
+        "010200000002000000acf74e15927e6816acf74e15927e68965a62d7d718e774695a62d7d718e774e9"
+      ]
+    ]
+  },
+  {
+    "name": "scalar_endpoint",
+    "sql": "SELECT id, ST_MakeLine(ST_GeomFromWKB(a), (SELECT ST_GeomFromText('POINT (9 8)'))) FROM pairs ORDER BY id",
+    "columns": [
+      "id",
+      "line"
+    ],
+    "sqlstate": "00000",
+    "message": null,
+    "rows": [
+      [
+        "1",
+        "010200000002000000000000000000f03f000000000000004000000000000022400000000000002040"
+      ],
+      [
+        "2",
+        "0102000000020000000000000000000840000000000000104000000000000022400000000000002040"
+      ],
+      [
+        "3",
+        "010200000002000000000000000000f03f000000000000004000000000000022400000000000002040"
+      ],
+      [
+        "4",
+        null
+      ],
+      [
+        "5",
+        "010200000002000000000000000000f03f000000000000004000000000000022400000000000002040"
+      ],
+      [
+        "6",
+        null
+      ],
+      [
+        "7",
+        "01020000000100000000000000000022400000000000002040"
+      ],
+      [
+        "8",
+        "010200000002000000000000000000f03f000000000000004000000000000022400000000000002040"
+      ],
+      [
+        "9",
+        "01020000000100000000000000000022400000000000002040"
+      ],
+      [
+        "10",
+        null
+      ],
+      [
+        "11",
+        "01020000000100000000000000000022400000000000002040"
+      ],
+      [
+        "12",
+        "0102000000020000000000000000000080000000000000000000000000000022400000000000002040"
+      ],
+      [
+        "13",
+        "010200000002000000000000000000f03f000000000000004000000000000022400000000000002040"
+      ],
+      [
+        "14",
+        "010200000002000000acf74e15927e6816acf74e15927e689600000000000022400000000000002040"
+      ]
+    ]
+  },
+  {
+    "name": "broadcast_endpoint",
+    "sql": "SELECT p.id, ST_MakeLine(ST_GeomFromWKB(p.a), s.g) FROM pairs p CROSS JOIN (SELECT ST_GeomFromText('POINT (9 8)') AS g FROM pairs ORDER BY id LIMIT 1) s ORDER BY p.id",
+    "columns": [
+      "id",
+      "line"
+    ],
+    "sqlstate": "00000",
+    "message": null,
+    "rows": [
+      [
+        "1",
+        "010200000002000000000000000000f03f000000000000004000000000000022400000000000002040"
+      ],
+      [
+        "2",
+        "0102000000020000000000000000000840000000000000104000000000000022400000000000002040"
+      ],
+      [
+        "3",
+        "010200000002000000000000000000f03f000000000000004000000000000022400000000000002040"
+      ],
+      [
+        "4",
+        null
+      ],
+      [
+        "5",
+        "010200000002000000000000000000f03f000000000000004000000000000022400000000000002040"
+      ],
+      [
+        "6",
+        null
+      ],
+      [
+        "7",
+        "01020000000100000000000000000022400000000000002040"
+      ],
+      [
+        "8",
+        "010200000002000000000000000000f03f000000000000004000000000000022400000000000002040"
+      ],
+      [
+        "9",
+        "01020000000100000000000000000022400000000000002040"
+      ],
+      [
+        "10",
+        null
+      ],
+      [
+        "11",
+        "01020000000100000000000000000022400000000000002040"
+      ],
+      [
+        "12",
+        "0102000000020000000000000000000080000000000000000000000000000022400000000000002040"
+      ],
+      [
+        "13",
+        "010200000002000000000000000000f03f000000000000004000000000000022400000000000002040"
+      ],
+      [
+        "14",
+        "010200000002000000acf74e15927e6816acf74e15927e689600000000000022400000000000002040"
+      ]
+    ]
+  },
+  {
+    "name": "conjunct_demand",
+    "sql": "SELECT id, ST_MakeLine(ST_GeomFromWKB(a),ST_SetSRID(ST_GeomFromWKB(b),4326)) FROM pairs WHERE ST_NPoints(ST_MakeLine(ST_GeomFromWKB(a),ST_SetSRID(ST_GeomFromWKB(b),4326))) IS NULL AND a IS NULL ORDER BY id",
+    "columns": [
+      "id",
+      "line"
+    ],
+    "sqlstate": "00000",
+    "message": null,
+    "rows": [
+      [
+        "4",
+        null
+      ],
+      [
+        "6",
+        null
+      ],
+      [
+        "10",
+        null
+      ]
+    ]
+  },
+  {
+    "name": "limit_demand",
+    "sql": "SELECT id, ST_MakeLine(ST_GeomFromWKB(a),ST_SetSRID(ST_GeomFromWKB(b),4326)) FROM pairs WHERE id>=4 ORDER BY id LIMIT 3",
+    "columns": [
+      "id",
+      "line"
+    ],
+    "sqlstate": "00000",
+    "message": null,
+    "rows": [
+      [
+        "4",
+        null
+      ],
+      [
+        "5",
+        null
+      ],
+      [
+        "6",
+        null
+      ]
+    ]
+  },
+  {
+    "name": "limit_demands_error",
+    "sql": "SELECT id, ST_MakeLine(ST_GeomFromWKB(a),ST_SetSRID(ST_GeomFromWKB(b),4326)) FROM pairs WHERE id>=4 ORDER BY id LIMIT 4",
+    "columns": [],
+    "rows": [],
+    "sqlstate": "XX000",
+    "message": "LWGEOM_makeline: Operation on mixed SRID geometries (Point, 0) != (Point, 4326)"
+  }
+]

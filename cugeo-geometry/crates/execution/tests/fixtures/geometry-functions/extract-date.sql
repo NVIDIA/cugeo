@@ -1,0 +1,1 @@
+SELECT id, EXTRACT(YEAR FROM day) AS y, EXTRACT(EPOCH FROM day) AS ep, EXTRACT(DOW FROM day) AS dow, EXTRACT(WEEK FROM day) AS wk, EXTRACT(ISOYEAR FROM day) AS iy, EXTRACT(CENTURY FROM day) AS cen, date_part('epoch', day) AS dep, date_part('hour', day) AS dh FROM shapes ORDER BY id

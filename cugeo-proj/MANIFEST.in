@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+include Cargo.lock
+include Cargo.toml
+include CMakeLists.txt
+include LICENSE
+include NOTICE
+include README.md
+include THIRD_PARTY_NOTICES.md
+include VERSION
+include build.rs
+include pyproject.toml
+include rust-toolchain.toml
+include setup.py
+recursive-include config *.json
+recursive-include cmake *.cmake *.in
+include docs/cpp-api.md
+include examples/cpp_host.cpp
+include examples/cpp_cuda.cu
+recursive-include experiments/cpp-device-utm CMakeLists.txt *.cu *.md *.py
+recursive-include tools/cugeo_proj_dev *.py
+include tests/utm_numerics.cu
+include tests/utm_primitives.cuh
+include tests/utm_retained.cuh
+recursive-include tests/fixtures utm_*.json utm_*.cuh
+include tests/fixtures/rectangle_intervals.json
+include tools/benchmark_geocentric.py
+include tools/validate_geocentric_benchmark.py
+include schemas/cuda-build-evidence.schema.json
+include schemas/geocentric-performance.schema.json
+include schemas/geocentric-qualification.schema.json
+include schemas/helmert-qualification.schema.json
+include schemas/qualification-record.schema.json
+include schemas/solver-telemetry.schema.json
+
+recursive-include cugeo/proj *.py
+recursive-include include *.h *.hpp *.cuh
+recursive-include kernels *.cu *.cuh *.hpp
+recursive-include registry *.json
+recursive-include src *.rs

@@ -1,0 +1,2469 @@
+{
+  "schema": 1,
+  "oracle": "independent exact axis-aligned Polygon/MultiPolygon/LineString area and intersection construction",
+  "result_schema": [
+    {
+      "name": "building_1",
+      "type": "int64",
+      "nullable": false
+    },
+    {
+      "name": "building_2",
+      "type": "int64",
+      "nullable": false
+    },
+    {
+      "name": "area1",
+      "type": "float64",
+      "nullable": false
+    },
+    {
+      "name": "area2",
+      "type": "float64",
+      "nullable": false
+    },
+    {
+      "name": "overlap_area",
+      "type": "float64",
+      "nullable": false
+    },
+    {
+      "name": "iou",
+      "type": "float64",
+      "nullable": false
+    }
+  ],
+  "input_row_count": 17,
+  "candidate_row_count": 119,
+  "row_count": 100,
+  "limit": 100,
+  "limit_truncated": true,
+  "observable_cases": {
+    "value_key_not_source_order": {
+      "source_rows": [
+        1,
+        0
+      ],
+      "keys": [
+        10,
+        50
+      ]
+    },
+    "duplicate_key_bag_rows": 2,
+    "no_intersection_key_absent": 999,
+    "union_zero_case_precedence_pair": [
+      5,
+      6
+    ],
+    "mixed_iou_bits": [
+      "0000000000000000",
+      "3fdc71c71c71c71c",
+      "3fe0000000000000",
+      "3fe999999999999a",
+      "3ff0000000000000"
+    ],
+    "discarded_after_limit": 19
+  },
+  "rows": [
+    {
+      "source_rows": [
+        1,
+        3
+      ],
+      "building_1": 10,
+      "building_2": 20,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        1,
+        5
+      ],
+      "building_1": 10,
+      "building_2": 30,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        1,
+        4
+      ],
+      "building_1": 10,
+      "building_2": 40,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        1,
+        7
+      ],
+      "building_1": 10,
+      "building_2": 40,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        1,
+        0
+      ],
+      "building_1": 10,
+      "building_2": 50,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        1,
+        8
+      ],
+      "building_1": 10,
+      "building_2": 60,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        1,
+        6
+      ],
+      "building_1": 10,
+      "building_2": 70,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        1,
+        2
+      ],
+      "building_1": 10,
+      "building_2": 90,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        1,
+        9
+      ],
+      "building_1": 10,
+      "building_2": 100,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        1,
+        10
+      ],
+      "building_1": 10,
+      "building_2": 110,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        1,
+        11
+      ],
+      "building_1": 10,
+      "building_2": 120,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        3,
+        5
+      ],
+      "building_1": 20,
+      "building_2": 30,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        3,
+        4
+      ],
+      "building_1": 20,
+      "building_2": 40,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        3,
+        7
+      ],
+      "building_1": 20,
+      "building_2": 40,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        3,
+        0
+      ],
+      "building_1": 20,
+      "building_2": 50,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        3,
+        8
+      ],
+      "building_1": 20,
+      "building_2": 60,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        3,
+        6
+      ],
+      "building_1": 20,
+      "building_2": 70,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        3,
+        2
+      ],
+      "building_1": 20,
+      "building_2": 90,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        3,
+        9
+      ],
+      "building_1": 20,
+      "building_2": 100,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        3,
+        10
+      ],
+      "building_1": 20,
+      "building_2": 110,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        3,
+        11
+      ],
+      "building_1": 20,
+      "building_2": 120,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        5,
+        4
+      ],
+      "building_1": 30,
+      "building_2": 40,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        5,
+        7
+      ],
+      "building_1": 30,
+      "building_2": 40,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        5,
+        0
+      ],
+      "building_1": 30,
+      "building_2": 50,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        5,
+        8
+      ],
+      "building_1": 30,
+      "building_2": 60,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        5,
+        6
+      ],
+      "building_1": 30,
+      "building_2": 70,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        5,
+        2
+      ],
+      "building_1": 30,
+      "building_2": 90,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        5,
+        9
+      ],
+      "building_1": 30,
+      "building_2": 100,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        5,
+        10
+      ],
+      "building_1": 30,
+      "building_2": 110,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        5,
+        11
+      ],
+      "building_1": 30,
+      "building_2": 120,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        4,
+        0
+      ],
+      "building_1": 40,
+      "building_2": 50,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        7,
+        0
+      ],
+      "building_1": 40,
+      "building_2": 50,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        4,
+        8
+      ],
+      "building_1": 40,
+      "building_2": 60,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        7,
+        8
+      ],
+      "building_1": 40,
+      "building_2": 60,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        4,
+        6
+      ],
+      "building_1": 40,
+      "building_2": 70,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        7,
+        6
+      ],
+      "building_1": 40,
+      "building_2": 70,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        4,
+        2
+      ],
+      "building_1": 40,
+      "building_2": 90,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        7,
+        2
+      ],
+      "building_1": 40,
+      "building_2": 90,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        4,
+        9
+      ],
+      "building_1": 40,
+      "building_2": 100,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        7,
+        9
+      ],
+      "building_1": 40,
+      "building_2": 100,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        4,
+        10
+      ],
+      "building_1": 40,
+      "building_2": 110,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        7,
+        10
+      ],
+      "building_1": 40,
+      "building_2": 110,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        4,
+        11
+      ],
+      "building_1": 40,
+      "building_2": 120,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        7,
+        11
+      ],
+      "building_1": 40,
+      "building_2": 120,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        0,
+        8
+      ],
+      "building_1": 50,
+      "building_2": 60,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        0,
+        6
+      ],
+      "building_1": 50,
+      "building_2": 70,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        0,
+        2
+      ],
+      "building_1": 50,
+      "building_2": 90,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        0,
+        9
+      ],
+      "building_1": 50,
+      "building_2": 100,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        0,
+        10
+      ],
+      "building_1": 50,
+      "building_2": 110,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        0,
+        11
+      ],
+      "building_1": 50,
+      "building_2": 120,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        8,
+        6
+      ],
+      "building_1": 60,
+      "building_2": 70,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        8,
+        2
+      ],
+      "building_1": 60,
+      "building_2": 90,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        8,
+        9
+      ],
+      "building_1": 60,
+      "building_2": 100,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        8,
+        10
+      ],
+      "building_1": 60,
+      "building_2": 110,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        8,
+        11
+      ],
+      "building_1": 60,
+      "building_2": 120,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        6,
+        2
+      ],
+      "building_1": 70,
+      "building_2": 90,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        6,
+        9
+      ],
+      "building_1": 70,
+      "building_2": 100,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        6,
+        10
+      ],
+      "building_1": 70,
+      "building_2": 110,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        6,
+        11
+      ],
+      "building_1": 70,
+      "building_2": 120,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        2,
+        9
+      ],
+      "building_1": 90,
+      "building_2": 100,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        2,
+        10
+      ],
+      "building_1": 90,
+      "building_2": 110,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        2,
+        11
+      ],
+      "building_1": 90,
+      "building_2": 120,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        9,
+        10
+      ],
+      "building_1": 100,
+      "building_2": 110,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        9,
+        11
+      ],
+      "building_1": 100,
+      "building_2": 120,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        10,
+        11
+      ],
+      "building_1": 110,
+      "building_2": 120,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "iou": {
+        "decimal": "1.0",
+        "ieee754_bits": "3ff0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        1,
+        13
+      ],
+      "building_1": 10,
+      "building_2": 25,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "80.0",
+        "ieee754_bits": "4054000000000000"
+      },
+      "overlap_area": {
+        "decimal": "80.0",
+        "ieee754_bits": "4054000000000000"
+      },
+      "iou": {
+        "decimal": "0.8",
+        "ieee754_bits": "3fe999999999999a"
+      }
+    },
+    {
+      "source_rows": [
+        3,
+        13
+      ],
+      "building_1": 20,
+      "building_2": 25,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "80.0",
+        "ieee754_bits": "4054000000000000"
+      },
+      "overlap_area": {
+        "decimal": "80.0",
+        "ieee754_bits": "4054000000000000"
+      },
+      "iou": {
+        "decimal": "0.8",
+        "ieee754_bits": "3fe999999999999a"
+      }
+    },
+    {
+      "source_rows": [
+        13,
+        5
+      ],
+      "building_1": 25,
+      "building_2": 30,
+      "area1": {
+        "decimal": "80.0",
+        "ieee754_bits": "4054000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "80.0",
+        "ieee754_bits": "4054000000000000"
+      },
+      "iou": {
+        "decimal": "0.8",
+        "ieee754_bits": "3fe999999999999a"
+      }
+    },
+    {
+      "source_rows": [
+        13,
+        4
+      ],
+      "building_1": 25,
+      "building_2": 40,
+      "area1": {
+        "decimal": "80.0",
+        "ieee754_bits": "4054000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "80.0",
+        "ieee754_bits": "4054000000000000"
+      },
+      "iou": {
+        "decimal": "0.8",
+        "ieee754_bits": "3fe999999999999a"
+      }
+    },
+    {
+      "source_rows": [
+        13,
+        7
+      ],
+      "building_1": 25,
+      "building_2": 40,
+      "area1": {
+        "decimal": "80.0",
+        "ieee754_bits": "4054000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "80.0",
+        "ieee754_bits": "4054000000000000"
+      },
+      "iou": {
+        "decimal": "0.8",
+        "ieee754_bits": "3fe999999999999a"
+      }
+    },
+    {
+      "source_rows": [
+        13,
+        0
+      ],
+      "building_1": 25,
+      "building_2": 50,
+      "area1": {
+        "decimal": "80.0",
+        "ieee754_bits": "4054000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "80.0",
+        "ieee754_bits": "4054000000000000"
+      },
+      "iou": {
+        "decimal": "0.8",
+        "ieee754_bits": "3fe999999999999a"
+      }
+    },
+    {
+      "source_rows": [
+        13,
+        8
+      ],
+      "building_1": 25,
+      "building_2": 60,
+      "area1": {
+        "decimal": "80.0",
+        "ieee754_bits": "4054000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "80.0",
+        "ieee754_bits": "4054000000000000"
+      },
+      "iou": {
+        "decimal": "0.8",
+        "ieee754_bits": "3fe999999999999a"
+      }
+    },
+    {
+      "source_rows": [
+        13,
+        6
+      ],
+      "building_1": 25,
+      "building_2": 70,
+      "area1": {
+        "decimal": "80.0",
+        "ieee754_bits": "4054000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "80.0",
+        "ieee754_bits": "4054000000000000"
+      },
+      "iou": {
+        "decimal": "0.8",
+        "ieee754_bits": "3fe999999999999a"
+      }
+    },
+    {
+      "source_rows": [
+        13,
+        2
+      ],
+      "building_1": 25,
+      "building_2": 90,
+      "area1": {
+        "decimal": "80.0",
+        "ieee754_bits": "4054000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "80.0",
+        "ieee754_bits": "4054000000000000"
+      },
+      "iou": {
+        "decimal": "0.8",
+        "ieee754_bits": "3fe999999999999a"
+      }
+    },
+    {
+      "source_rows": [
+        13,
+        9
+      ],
+      "building_1": 25,
+      "building_2": 100,
+      "area1": {
+        "decimal": "80.0",
+        "ieee754_bits": "4054000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "80.0",
+        "ieee754_bits": "4054000000000000"
+      },
+      "iou": {
+        "decimal": "0.8",
+        "ieee754_bits": "3fe999999999999a"
+      }
+    },
+    {
+      "source_rows": [
+        13,
+        10
+      ],
+      "building_1": 25,
+      "building_2": 110,
+      "area1": {
+        "decimal": "80.0",
+        "ieee754_bits": "4054000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "80.0",
+        "ieee754_bits": "4054000000000000"
+      },
+      "iou": {
+        "decimal": "0.8",
+        "ieee754_bits": "3fe999999999999a"
+      }
+    },
+    {
+      "source_rows": [
+        13,
+        11
+      ],
+      "building_1": 25,
+      "building_2": 120,
+      "area1": {
+        "decimal": "80.0",
+        "ieee754_bits": "4054000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "80.0",
+        "ieee754_bits": "4054000000000000"
+      },
+      "iou": {
+        "decimal": "0.8",
+        "ieee754_bits": "3fe999999999999a"
+      }
+    },
+    {
+      "source_rows": [
+        1,
+        12
+      ],
+      "building_1": 10,
+      "building_2": 15,
+      "area1": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "area2": {
+        "decimal": "50.0",
+        "ieee754_bits": "4049000000000000"
+      },
+      "overlap_area": {
+        "decimal": "50.0",
+        "ieee754_bits": "4049000000000000"
+      },
+      "iou": {
+        "decimal": "0.5",
+        "ieee754_bits": "3fe0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        12,
+        3
+      ],
+      "building_1": 15,
+      "building_2": 20,
+      "area1": {
+        "decimal": "50.0",
+        "ieee754_bits": "4049000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "50.0",
+        "ieee754_bits": "4049000000000000"
+      },
+      "iou": {
+        "decimal": "0.5",
+        "ieee754_bits": "3fe0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        12,
+        5
+      ],
+      "building_1": 15,
+      "building_2": 30,
+      "area1": {
+        "decimal": "50.0",
+        "ieee754_bits": "4049000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "50.0",
+        "ieee754_bits": "4049000000000000"
+      },
+      "iou": {
+        "decimal": "0.5",
+        "ieee754_bits": "3fe0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        12,
+        4
+      ],
+      "building_1": 15,
+      "building_2": 40,
+      "area1": {
+        "decimal": "50.0",
+        "ieee754_bits": "4049000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "50.0",
+        "ieee754_bits": "4049000000000000"
+      },
+      "iou": {
+        "decimal": "0.5",
+        "ieee754_bits": "3fe0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        12,
+        7
+      ],
+      "building_1": 15,
+      "building_2": 40,
+      "area1": {
+        "decimal": "50.0",
+        "ieee754_bits": "4049000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "50.0",
+        "ieee754_bits": "4049000000000000"
+      },
+      "iou": {
+        "decimal": "0.5",
+        "ieee754_bits": "3fe0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        12,
+        0
+      ],
+      "building_1": 15,
+      "building_2": 50,
+      "area1": {
+        "decimal": "50.0",
+        "ieee754_bits": "4049000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "50.0",
+        "ieee754_bits": "4049000000000000"
+      },
+      "iou": {
+        "decimal": "0.5",
+        "ieee754_bits": "3fe0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        12,
+        8
+      ],
+      "building_1": 15,
+      "building_2": 60,
+      "area1": {
+        "decimal": "50.0",
+        "ieee754_bits": "4049000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "50.0",
+        "ieee754_bits": "4049000000000000"
+      },
+      "iou": {
+        "decimal": "0.5",
+        "ieee754_bits": "3fe0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        12,
+        6
+      ],
+      "building_1": 15,
+      "building_2": 70,
+      "area1": {
+        "decimal": "50.0",
+        "ieee754_bits": "4049000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "50.0",
+        "ieee754_bits": "4049000000000000"
+      },
+      "iou": {
+        "decimal": "0.5",
+        "ieee754_bits": "3fe0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        12,
+        2
+      ],
+      "building_1": 15,
+      "building_2": 90,
+      "area1": {
+        "decimal": "50.0",
+        "ieee754_bits": "4049000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "50.0",
+        "ieee754_bits": "4049000000000000"
+      },
+      "iou": {
+        "decimal": "0.5",
+        "ieee754_bits": "3fe0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        12,
+        9
+      ],
+      "building_1": 15,
+      "building_2": 100,
+      "area1": {
+        "decimal": "50.0",
+        "ieee754_bits": "4049000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "50.0",
+        "ieee754_bits": "4049000000000000"
+      },
+      "iou": {
+        "decimal": "0.5",
+        "ieee754_bits": "3fe0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        12,
+        10
+      ],
+      "building_1": 15,
+      "building_2": 110,
+      "area1": {
+        "decimal": "50.0",
+        "ieee754_bits": "4049000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "50.0",
+        "ieee754_bits": "4049000000000000"
+      },
+      "iou": {
+        "decimal": "0.5",
+        "ieee754_bits": "3fe0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        12,
+        11
+      ],
+      "building_1": 15,
+      "building_2": 120,
+      "area1": {
+        "decimal": "50.0",
+        "ieee754_bits": "4049000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "50.0",
+        "ieee754_bits": "4049000000000000"
+      },
+      "iou": {
+        "decimal": "0.5",
+        "ieee754_bits": "3fe0000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        12,
+        13
+      ],
+      "building_1": 15,
+      "building_2": 25,
+      "area1": {
+        "decimal": "50.0",
+        "ieee754_bits": "4049000000000000"
+      },
+      "area2": {
+        "decimal": "80.0",
+        "ieee754_bits": "4054000000000000"
+      },
+      "overlap_area": {
+        "decimal": "40.0",
+        "ieee754_bits": "4044000000000000"
+      },
+      "iou": {
+        "decimal": "0.4444444444444444",
+        "ieee754_bits": "3fdc71c71c71c71c"
+      }
+    },
+    {
+      "source_rows": [
+        14,
+        15
+      ],
+      "building_1": 5,
+      "building_2": 6,
+      "area1": {
+        "decimal": "0.0",
+        "ieee754_bits": "0000000000000000"
+      },
+      "area2": {
+        "decimal": "0.0",
+        "ieee754_bits": "0000000000000000"
+      },
+      "overlap_area": {
+        "decimal": "0.0",
+        "ieee754_bits": "0000000000000000"
+      },
+      "iou": {
+        "decimal": "0.0",
+        "ieee754_bits": "0000000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        14,
+        1
+      ],
+      "building_1": 5,
+      "building_2": 10,
+      "area1": {
+        "decimal": "0.0",
+        "ieee754_bits": "0000000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "0.0",
+        "ieee754_bits": "0000000000000000"
+      },
+      "iou": {
+        "decimal": "0.0",
+        "ieee754_bits": "0000000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        14,
+        12
+      ],
+      "building_1": 5,
+      "building_2": 15,
+      "area1": {
+        "decimal": "0.0",
+        "ieee754_bits": "0000000000000000"
+      },
+      "area2": {
+        "decimal": "50.0",
+        "ieee754_bits": "4049000000000000"
+      },
+      "overlap_area": {
+        "decimal": "0.0",
+        "ieee754_bits": "0000000000000000"
+      },
+      "iou": {
+        "decimal": "0.0",
+        "ieee754_bits": "0000000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        14,
+        3
+      ],
+      "building_1": 5,
+      "building_2": 20,
+      "area1": {
+        "decimal": "0.0",
+        "ieee754_bits": "0000000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "0.0",
+        "ieee754_bits": "0000000000000000"
+      },
+      "iou": {
+        "decimal": "0.0",
+        "ieee754_bits": "0000000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        14,
+        13
+      ],
+      "building_1": 5,
+      "building_2": 25,
+      "area1": {
+        "decimal": "0.0",
+        "ieee754_bits": "0000000000000000"
+      },
+      "area2": {
+        "decimal": "80.0",
+        "ieee754_bits": "4054000000000000"
+      },
+      "overlap_area": {
+        "decimal": "0.0",
+        "ieee754_bits": "0000000000000000"
+      },
+      "iou": {
+        "decimal": "0.0",
+        "ieee754_bits": "0000000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        14,
+        5
+      ],
+      "building_1": 5,
+      "building_2": 30,
+      "area1": {
+        "decimal": "0.0",
+        "ieee754_bits": "0000000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "0.0",
+        "ieee754_bits": "0000000000000000"
+      },
+      "iou": {
+        "decimal": "0.0",
+        "ieee754_bits": "0000000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        14,
+        4
+      ],
+      "building_1": 5,
+      "building_2": 40,
+      "area1": {
+        "decimal": "0.0",
+        "ieee754_bits": "0000000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "0.0",
+        "ieee754_bits": "0000000000000000"
+      },
+      "iou": {
+        "decimal": "0.0",
+        "ieee754_bits": "0000000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        14,
+        7
+      ],
+      "building_1": 5,
+      "building_2": 40,
+      "area1": {
+        "decimal": "0.0",
+        "ieee754_bits": "0000000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "0.0",
+        "ieee754_bits": "0000000000000000"
+      },
+      "iou": {
+        "decimal": "0.0",
+        "ieee754_bits": "0000000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        14,
+        0
+      ],
+      "building_1": 5,
+      "building_2": 50,
+      "area1": {
+        "decimal": "0.0",
+        "ieee754_bits": "0000000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "0.0",
+        "ieee754_bits": "0000000000000000"
+      },
+      "iou": {
+        "decimal": "0.0",
+        "ieee754_bits": "0000000000000000"
+      }
+    },
+    {
+      "source_rows": [
+        14,
+        8
+      ],
+      "building_1": 5,
+      "building_2": 60,
+      "area1": {
+        "decimal": "0.0",
+        "ieee754_bits": "0000000000000000"
+      },
+      "area2": {
+        "decimal": "100.0",
+        "ieee754_bits": "4059000000000000"
+      },
+      "overlap_area": {
+        "decimal": "0.0",
+        "ieee754_bits": "0000000000000000"
+      },
+      "iou": {
+        "decimal": "0.0",
+        "ieee754_bits": "0000000000000000"
+      }
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+ "capture_sha256": "cc9f23742c0f1a6355b0dc7b2278d99f44397e0590dc175bab2ac184667f773b",
+ "cases": [
+  {
+   "name": "nan_XY"
+  },
+  {
+   "name": "empty_XY"
+  },
+  {
+   "name": "nested_XY"
+  },
+  {
+   "name": "parsed_nan_XY"
+  },
+  {
+   "name": "nan_Z"
+  },
+  {
+   "name": "empty_Z"
+  },
+  {
+   "name": "nested_Z"
+  },
+  {
+   "name": "parsed_nan_Z"
+  },
+  {
+   "name": "nan_M"
+  },
+  {
+   "name": "empty_M"
+  },
+  {
+   "name": "nested_M"
+  },
+  {
+   "name": "parsed_nan_M"
+  },
+  {
+   "name": "nan_ZM"
+  },
+  {
+   "name": "empty_ZM"
+  },
+  {
+   "name": "nested_ZM"
+  },
+  {
+   "name": "parsed_nan_ZM"
+  },
+  {
+   "name": "empty_containers"
+  },
+  {
+   "name": "preassembly_nested_XY"
+  },
+  {
+   "name": "preassembly_empty_containers"
+  },
+  {
+   "name": "preassembly_nested_Z"
+  },
+  {
+   "name": "preassembly_nested_M"
+  },
+  {
+   "name": "preassembly_nested_ZM"
+  },
+  {
+   "name": "root_srid_nan"
+  },
+  {
+   "name": "srid_0_member_0"
+  },
+  {
+   "name": "srid_0_member_4326"
+  },
+  {
+   "name": "srid_0_member_3857"
+  },
+  {
+   "name": "srid_4326_member_0"
+  },
+  {
+   "name": "srid_4326_member_4326"
+  },
+  {
+   "name": "srid_4326_member_3857"
+  },
+  {
+   "name": "collect_mixed_srid"
+  },
+  {
+   "name": "collection_xy_point_z"
+  },
+  {
+   "name": "multipoint_xy_point_z"
+  },
+  {
+   "name": "collection_z_point_xy"
+  },
+  {
+   "name": "closure_positive_zero_ndr"
+  },
+  {
+   "name": "closure_negative_zero_ndr"
+  },
+  {
+   "name": "closure_signed_zero_x_ndr"
+  },
+  {
+   "name": "closure_signed_zero_y_ndr"
+  },
+  {
+   "name": "closure_nan_equal_ndr"
+  },
+  {
+   "name": "closure_nan_distinct_ndr"
+  },
+  {
+   "name": "closure_axes_1_ndr"
+  },
+  {
+   "name": "closure_axes_2_ndr"
+  },
+  {
+   "name": "closure_axes_3_ndr"
+  },
+  {
+   "name": "closure_positive_zero_xdr"
+  },
+  {
+   "name": "closure_negative_zero_xdr"
+  },
+  {
+   "name": "closure_signed_zero_x_xdr"
+  },
+  {
+   "name": "closure_signed_zero_y_xdr"
+  },
+  {
+   "name": "closure_nan_equal_xdr"
+  },
+  {
+   "name": "closure_nan_distinct_xdr"
+  },
+  {
+   "name": "closure_axes_1_xdr"
+  },
+  {
+   "name": "closure_axes_2_xdr"
+  },
+  {
+   "name": "closure_axes_3_xdr"
+  }
+ ],
+ "generator": "not in the repository: tools/geometry_constructor_oracle.py; removed with the live PostGIS reference",
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\" TOPOLOGY",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "capture.sql": "80994d92fc47694631e04e5c829341d9941a3ae3a8e4a67810f0dbf4cf5fdf25",
+  "cases.json": "0a07e684190b0a96f538a9b2886b6b0b25012813ffc9dc3d287e347d80c43d2a"
+ }
+}

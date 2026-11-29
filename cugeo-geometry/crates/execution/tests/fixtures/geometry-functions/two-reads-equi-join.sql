@@ -1,0 +1,1 @@
+SELECT a.id, ST_X(ST_Centroid(ST_GeomFromWKB(a.geom))) AS ax, ST_GeometryType(ST_GeomFromWKB(b.geom)) AS bt, EXTRACT(YEAR FROM b.seen) AS yr FROM shapes a JOIN shapes b ON a.id = b.id WHERE a.id % 2 = 0

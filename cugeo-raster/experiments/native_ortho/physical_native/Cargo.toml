@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+[package]
+name = "cugeo-local-physical"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85.1"
+publish = false
+
+[lib]
+path = "mod.rs"
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+cugeo-raster = { path = "../../..", default-features = false }
+roxmltree = { version = "=0.21.1", default-features = false, features = ["std", "positions"] }
+miniz_oxide = { version = "=0.9.1", default-features = false, features = ["with-alloc"] }
+regex = { version = "=1.12.2", default-features = false, features = ["std", "perf", "unicode"] }
+serde = { version = "=1.0.219", features = ["derive"] }
+serde_json = "=1.0.140"

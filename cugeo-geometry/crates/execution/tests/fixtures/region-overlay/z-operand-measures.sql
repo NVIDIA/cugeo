@@ -1,0 +1,1 @@
+SELECT z.id, ST_Area(ST_Intersection(ST_GeomFromWKB(z.g), ST_GeomFromText('POLYGON((1 1, 9 1, 9 2.5, 1 2.5, 1 1))'))) AS a, ST_NPoints(ST_Difference(ST_GeomFromWKB(z.g), ST_GeomFromText('POLYGON((1 1, 9 1, 9 2.5, 1 2.5, 1 1))'))) AS n FROM zs z

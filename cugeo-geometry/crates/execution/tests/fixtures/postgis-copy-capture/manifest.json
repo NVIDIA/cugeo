@@ -1,0 +1,353 @@
+{
+ "capture_sha256": "32149b03e976542282bac6e9f03396c3da5f8a63cf2d971b29b89532ed0ee974",
+ "cases": [
+  {
+   "copy": "point.copy",
+   "copy_sql": "COPY (\nSELECT \"id\", \"geom\" FROM \"capture\".\"point\"\n) TO STDOUT (FORMAT binary)",
+   "dimension": "",
+   "geometry_type": "Point",
+   "name": "point",
+   "select": "SELECT \"id\", \"geom\" FROM \"capture\".\"point\"",
+   "srids": {}
+  },
+  {
+   "copy": "pointz.copy",
+   "copy_sql": "COPY (\nSELECT \"id\", \"geom\" FROM \"capture\".\"pointz\"\n) TO STDOUT (FORMAT binary)",
+   "dimension": "Z",
+   "geometry_type": "Point",
+   "name": "pointz",
+   "select": "SELECT \"id\", \"geom\" FROM \"capture\".\"pointz\"",
+   "srids": {}
+  },
+  {
+   "copy": "pointm.copy",
+   "copy_sql": "COPY (\nSELECT \"id\", \"geom\" FROM \"capture\".\"pointm\"\n) TO STDOUT (FORMAT binary)",
+   "dimension": "M",
+   "geometry_type": "Point",
+   "name": "pointm",
+   "select": "SELECT \"id\", \"geom\" FROM \"capture\".\"pointm\"",
+   "srids": {}
+  },
+  {
+   "copy": "pointzm.copy",
+   "copy_sql": "COPY (\nSELECT \"id\", \"geom\" FROM \"capture\".\"pointzm\"\n) TO STDOUT (FORMAT binary)",
+   "dimension": "ZM",
+   "geometry_type": "Point",
+   "name": "pointzm",
+   "select": "SELECT \"id\", \"geom\" FROM \"capture\".\"pointzm\"",
+   "srids": {}
+  },
+  {
+   "copy": "linestring.copy",
+   "copy_sql": "COPY (\nSELECT \"id\", \"geom\" FROM \"capture\".\"linestring\"\n) TO STDOUT (FORMAT binary)",
+   "dimension": "",
+   "geometry_type": "LineString",
+   "name": "linestring",
+   "select": "SELECT \"id\", \"geom\" FROM \"capture\".\"linestring\"",
+   "srids": {}
+  },
+  {
+   "copy": "linestringz.copy",
+   "copy_sql": "COPY (\nSELECT \"id\", \"geom\" FROM \"capture\".\"linestringz\"\n) TO STDOUT (FORMAT binary)",
+   "dimension": "Z",
+   "geometry_type": "LineString",
+   "name": "linestringz",
+   "select": "SELECT \"id\", \"geom\" FROM \"capture\".\"linestringz\"",
+   "srids": {}
+  },
+  {
+   "copy": "linestringm.copy",
+   "copy_sql": "COPY (\nSELECT \"id\", \"geom\" FROM \"capture\".\"linestringm\"\n) TO STDOUT (FORMAT binary)",
+   "dimension": "M",
+   "geometry_type": "LineString",
+   "name": "linestringm",
+   "select": "SELECT \"id\", \"geom\" FROM \"capture\".\"linestringm\"",
+   "srids": {}
+  },
+  {
+   "copy": "linestringzm.copy",
+   "copy_sql": "COPY (\nSELECT \"id\", \"geom\" FROM \"capture\".\"linestringzm\"\n) TO STDOUT (FORMAT binary)",
+   "dimension": "ZM",
+   "geometry_type": "LineString",
+   "name": "linestringzm",
+   "select": "SELECT \"id\", \"geom\" FROM \"capture\".\"linestringzm\"",
+   "srids": {}
+  },
+  {
+   "copy": "polygon.copy",
+   "copy_sql": "COPY (\nSELECT \"id\", \"geom\" FROM \"capture\".\"polygon\"\n) TO STDOUT (FORMAT binary)",
+   "dimension": "",
+   "geometry_type": "Polygon",
+   "name": "polygon",
+   "select": "SELECT \"id\", \"geom\" FROM \"capture\".\"polygon\"",
+   "srids": {}
+  },
+  {
+   "copy": "polygonz.copy",
+   "copy_sql": "COPY (\nSELECT \"id\", \"geom\" FROM \"capture\".\"polygonz\"\n) TO STDOUT (FORMAT binary)",
+   "dimension": "Z",
+   "geometry_type": "Polygon",
+   "name": "polygonz",
+   "select": "SELECT \"id\", \"geom\" FROM \"capture\".\"polygonz\"",
+   "srids": {}
+  },
+  {
+   "copy": "polygonm.copy",
+   "copy_sql": "COPY (\nSELECT \"id\", \"geom\" FROM \"capture\".\"polygonm\"\n) TO STDOUT (FORMAT binary)",
+   "dimension": "M",
+   "geometry_type": "Polygon",
+   "name": "polygonm",
+   "select": "SELECT \"id\", \"geom\" FROM \"capture\".\"polygonm\"",
+   "srids": {}
+  },
+  {
+   "copy": "polygonzm.copy",
+   "copy_sql": "COPY (\nSELECT \"id\", \"geom\" FROM \"capture\".\"polygonzm\"\n) TO STDOUT (FORMAT binary)",
+   "dimension": "ZM",
+   "geometry_type": "Polygon",
+   "name": "polygonzm",
+   "select": "SELECT \"id\", \"geom\" FROM \"capture\".\"polygonzm\"",
+   "srids": {}
+  },
+  {
+   "copy": "multipoint.copy",
+   "copy_sql": "COPY (\nSELECT \"id\", \"geom\" FROM \"capture\".\"multipoint\"\n) TO STDOUT (FORMAT binary)",
+   "dimension": "",
+   "geometry_type": "MultiPoint",
+   "name": "multipoint",
+   "select": "SELECT \"id\", \"geom\" FROM \"capture\".\"multipoint\"",
+   "srids": {}
+  },
+  {
+   "copy": "multipointz.copy",
+   "copy_sql": "COPY (\nSELECT \"id\", \"geom\" FROM \"capture\".\"multipointz\"\n) TO STDOUT (FORMAT binary)",
+   "dimension": "Z",
+   "geometry_type": "MultiPoint",
+   "name": "multipointz",
+   "select": "SELECT \"id\", \"geom\" FROM \"capture\".\"multipointz\"",
+   "srids": {}
+  },
+  {
+   "copy": "multipointm.copy",
+   "copy_sql": "COPY (\nSELECT \"id\", \"geom\" FROM \"capture\".\"multipointm\"\n) TO STDOUT (FORMAT binary)",
+   "dimension": "M",
+   "geometry_type": "MultiPoint",
+   "name": "multipointm",
+   "select": "SELECT \"id\", \"geom\" FROM \"capture\".\"multipointm\"",
+   "srids": {}
+  },
+  {
+   "copy": "multipointzm.copy",
+   "copy_sql": "COPY (\nSELECT \"id\", \"geom\" FROM \"capture\".\"multipointzm\"\n) TO STDOUT (FORMAT binary)",
+   "dimension": "ZM",
+   "geometry_type": "MultiPoint",
+   "name": "multipointzm",
+   "select": "SELECT \"id\", \"geom\" FROM \"capture\".\"multipointzm\"",
+   "srids": {}
+  },
+  {
+   "copy": "multilinestring.copy",
+   "copy_sql": "COPY (\nSELECT \"id\", \"geom\" FROM \"capture\".\"multilinestring\"\n) TO STDOUT (FORMAT binary)",
+   "dimension": "",
+   "geometry_type": "MultiLineString",
+   "name": "multilinestring",
+   "select": "SELECT \"id\", \"geom\" FROM \"capture\".\"multilinestring\"",
+   "srids": {}
+  },
+  {
+   "copy": "multilinestringz.copy",
+   "copy_sql": "COPY (\nSELECT \"id\", \"geom\" FROM \"capture\".\"multilinestringz\"\n) TO STDOUT (FORMAT binary)",
+   "dimension": "Z",
+   "geometry_type": "MultiLineString",
+   "name": "multilinestringz",
+   "select": "SELECT \"id\", \"geom\" FROM \"capture\".\"multilinestringz\"",
+   "srids": {}
+  },
+  {
+   "copy": "multilinestringm.copy",
+   "copy_sql": "COPY (\nSELECT \"id\", \"geom\" FROM \"capture\".\"multilinestringm\"\n) TO STDOUT (FORMAT binary)",
+   "dimension": "M",
+   "geometry_type": "MultiLineString",
+   "name": "multilinestringm",
+   "select": "SELECT \"id\", \"geom\" FROM \"capture\".\"multilinestringm\"",
+   "srids": {}
+  },
+  {
+   "copy": "multilinestringzm.copy",
+   "copy_sql": "COPY (\nSELECT \"id\", \"geom\" FROM \"capture\".\"multilinestringzm\"\n) TO STDOUT (FORMAT binary)",
+   "dimension": "ZM",
+   "geometry_type": "MultiLineString",
+   "name": "multilinestringzm",
+   "select": "SELECT \"id\", \"geom\" FROM \"capture\".\"multilinestringzm\"",
+   "srids": {}
+  },
+  {
+   "copy": "multipolygon.copy",
+   "copy_sql": "COPY (\nSELECT \"id\", \"geom\" FROM \"capture\".\"multipolygon\"\n) TO STDOUT (FORMAT binary)",
+   "dimension": "",
+   "geometry_type": "MultiPolygon",
+   "name": "multipolygon",
+   "select": "SELECT \"id\", \"geom\" FROM \"capture\".\"multipolygon\"",
+   "srids": {}
+  },
+  {
+   "copy": "multipolygonz.copy",
+   "copy_sql": "COPY (\nSELECT \"id\", \"geom\" FROM \"capture\".\"multipolygonz\"\n) TO STDOUT (FORMAT binary)",
+   "dimension": "Z",
+   "geometry_type": "MultiPolygon",
+   "name": "multipolygonz",
+   "select": "SELECT \"id\", \"geom\" FROM \"capture\".\"multipolygonz\"",
+   "srids": {}
+  },
+  {
+   "copy": "multipolygonm.copy",
+   "copy_sql": "COPY (\nSELECT \"id\", \"geom\" FROM \"capture\".\"multipolygonm\"\n) TO STDOUT (FORMAT binary)",
+   "dimension": "M",
+   "geometry_type": "MultiPolygon",
+   "name": "multipolygonm",
+   "select": "SELECT \"id\", \"geom\" FROM \"capture\".\"multipolygonm\"",
+   "srids": {}
+  },
+  {
+   "copy": "multipolygonzm.copy",
+   "copy_sql": "COPY (\nSELECT \"id\", \"geom\" FROM \"capture\".\"multipolygonzm\"\n) TO STDOUT (FORMAT binary)",
+   "dimension": "ZM",
+   "geometry_type": "MultiPolygon",
+   "name": "multipolygonzm",
+   "select": "SELECT \"id\", \"geom\" FROM \"capture\".\"multipolygonzm\"",
+   "srids": {}
+  },
+  {
+   "copy": "mixed-srid.copy",
+   "copy_sql": "COPY (\nSELECT \"id\", \"geom\" FROM \"capture\".\"mixed\"\n) TO STDOUT (FORMAT binary)",
+   "name": "mixed-srid",
+   "select": "SELECT \"id\", \"geom\" FROM \"capture\".\"mixed\"",
+   "srids": {
+    "geom": 4326
+   }
+  },
+  {
+   "copy": "attributes.copy",
+   "copy_sql": "COPY (\nSELECT \"b\", \"s\", \"i\", \"l\", \"f\", \"d\", \"n\", \"t\", \"v\", \"y\", \"dt\", \"ts\", \"tz\" FROM \"capture\".\"Attrs \"\"Quoted\"\"\"\n) TO STDOUT (FORMAT binary)",
+   "name": "attributes",
+   "select": "SELECT \"b\", \"s\", \"i\", \"l\", \"f\", \"d\", \"n\", \"t\", \"v\", \"y\", \"dt\", \"ts\", \"tz\" FROM \"capture\".\"Attrs \"\"Quoted\"\"\"",
+   "srids": {}
+  },
+  {
+   "copy": "attributes-projection.copy",
+   "copy_sql": "COPY (\nSELECT \"t\", \"i\" FROM \"capture\".\"Attrs \"\"Quoted\"\"\"\n) TO STDOUT (FORMAT binary)",
+   "name": "attributes-projection",
+   "select": "SELECT \"t\", \"i\" FROM \"capture\".\"Attrs \"\"Quoted\"\"\"",
+   "srids": {}
+  },
+  {
+   "copy": "computed-srid.copy",
+   "copy_sql": "COPY (\nSELECT ST_SetSRID(ST_MakePoint(1, 2), 4326) AS g\n) TO STDOUT (FORMAT binary)",
+   "name": "computed-srid",
+   "select": "SELECT ST_SetSRID(ST_MakePoint(1, 2), 4326) AS g",
+   "srids": {
+    "g": 4326
+   }
+  },
+  {
+   "copy": "zones.copy",
+   "copy_sql": "COPY (\nSELECT \"zone_id\", \"geom\" FROM \"capture\".\"zones\"\n) TO STDOUT (FORMAT binary)",
+   "name": "zones",
+   "select": "SELECT \"zone_id\", \"geom\" FROM \"capture\".\"zones\"",
+   "srids": {}
+  },
+  {
+   "copy": "points.copy",
+   "copy_sql": "COPY (\nSELECT \"geom\" FROM \"capture\".\"points\"\n) TO STDOUT (FORMAT binary)",
+   "name": "points",
+   "select": "SELECT \"geom\" FROM \"capture\".\"points\"",
+   "srids": {}
+  },
+  {
+   "copy": null,
+   "copy_sql": null,
+   "name": "geography",
+   "select": "SELECT 'SRID=4326;POINT(1 2)'::geography AS g",
+   "srids": {}
+  },
+  {
+   "copy": null,
+   "copy_sql": null,
+   "name": "unconstrained-numeric",
+   "select": "SELECT 1.5::numeric AS n",
+   "srids": {}
+  },
+  {
+   "copy": null,
+   "copy_sql": null,
+   "name": "undeclared-computed",
+   "select": "SELECT ST_MakePoint(1, 2) AS g",
+   "srids": {}
+  },
+  {
+   "copy": null,
+   "copy_sql": null,
+   "name": "jsonb",
+   "select": "SELECT '{}'::jsonb AS j",
+   "srids": {}
+  }
+ ],
+ "gaps": [
+  {
+   "form": "geometry(Geometry, 4326), geometry(GeometryZ, 4326), geometry(GeometryM, 4326), geometry(GeometryZM, 4326)",
+   "name": "srid-typmod-of-family-geometry",
+   "reason": "the typmod of family Geometry (code 0) with an SRID is accepted by the planner; no case captures it"
+  },
+  {
+   "form": "geometry(Point), SRID-less typmod of any family",
+   "name": "srid-less-typmod",
+   "reason": "a typmod without an SRID constrains the family only and needs a declared SRID; no case captures it"
+  }
+ ],
+ "generator": "not in the repository: tools/postgis_copy_capture_fixture.py; removed with the live PostGIS reference",
+ "inputs": "cuGeo-authored SQL and literals of the generator; no third-party data",
+ "reference": {
+  "build": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\" TOPOLOGY",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "answers.json": "46f5e1cfe986cb119fabfe5ad7d1b6db18cb52dccb19b2a572e61332a8a2b8a3",
+  "attributes-projection.copy": "9f0d08e563542c7954f77a3404ee5526ab249a7d23521ae7ed5d453b22a49a16",
+  "attributes.copy": "5eaf73e5b198e207bee6c868324bf6ad1f3fd4e225e272a27f397a9fa7528c7a",
+  "computed-srid.copy": "73a636595f5c0f428676b48b7d4ffd8c4feb0e43269356f30424ec99cc83b1a6",
+  "linestring.copy": "da48be99e63123dcd674fe8a6980e03cb8ddd14959b0130147f2b8f3bb1c71df",
+  "linestringm.copy": "a355c2aa3f22626a236da1f87244091a06510a1d55f8169fdf75f7b4d90bf2ce",
+  "linestringz.copy": "ff6f983ace22db9f48f42e40965db5d491fd312090f9fc3353a2081bddcd4ef2",
+  "linestringzm.copy": "5e8dfab523e040629d2610b240016e63c07e4fba99567c25d718e29c664c5bb6",
+  "mixed-srid.copy": "04813867f1fb77db3624ff14fa83d2ab7fbe1f9cab7fd233ec91d05658f73193",
+  "multilinestring.copy": "fc5918a95ddf38afcfc9d8bda213d52e3efd542fc52ff65e763f39e211ac573a",
+  "multilinestringm.copy": "57df19b870e43e55f92e9e29308a69c542986cf9659c542ede3bc6c96cd7fa03",
+  "multilinestringz.copy": "1c837238b3b575b74471b4bda70d080d7c95a9cb4cd40ee75d75e32c909f0a76",
+  "multilinestringzm.copy": "47fccafa3b0714cc9ed16de497ebb72a9cb2ab341f8dff957792314e9b36477d",
+  "multipoint.copy": "5c7093a17bf655d78ae0295d98613ef125c6eb07d40997c3ef88aa046dc26d2a",
+  "multipointm.copy": "4d9af5e4b416f6d374f161b76d38e9466f6e1f71f9056e3cd7c94540adb280af",
+  "multipointz.copy": "330eb6185744c359236347aeb814f9726cd376e30ebe2d23e49e4fcbfe014f00",
+  "multipointzm.copy": "2ed4d4d753844caa82865e78919fba1987a8c06dc8ab96960e7a9bedaf22788b",
+  "multipolygon.copy": "a8b9735235d4f6a94c1fa99085cf389f1a74bb6845325643e3403f75053492a7",
+  "multipolygonm.copy": "67b4a29f2bbc0c63731ab8574db46a4be44e4b40325c7e5e6f1d1f6d0945bfac",
+  "multipolygonz.copy": "7533d88a386446928de47ad7f782da3202e87345489058156105cda092167e7d",
+  "multipolygonzm.copy": "de8d75578c641e87cdfb744a35fb99baf2a11d1e8675ad9370b0edd2f529b6b8",
+  "point.copy": "4e9da2f539937d021ae0b5968e9cb1427e2321da5027107b7c8d229d9cd2047c",
+  "pointm.copy": "0c8879bc5144f7e298b15811c393a02dfdf73f85816b0006a0f143c107d5bafd",
+  "points.copy": "b762a9c37cc83308da0af9f3a5e4ecd9b8eedb3e1816b552bc3ba4698c309883",
+  "pointz.copy": "7b6578d0ad21076b49ffd71c7605950d836bd1853ce1f478bcf35e07c3fd77db",
+  "pointzm.copy": "07df0a1984c3d0b296a8c0cf25068dcdcf71f6cfb8a78a12c51ff9f295a515ea",
+  "polygon.copy": "5e3d1d4098e2cd5f32a2a6cd5dd789c75a3ac08939913b5947d6de17196687ba",
+  "polygonm.copy": "c9a23bd350412b496b730ce793f1c34905cc9678ca1285325b3b3d34091cc860",
+  "polygonz.copy": "4f0aff73716325bed6d397238c72613c3c34ee7e379d82b9fd50cd2184f1793d",
+  "polygonzm.copy": "879bafaf7cec570068428d2b012ed880f3acc52e76562f0db2079734556a2bfd",
+  "zones.copy": "8d66f34ec3845b8b1129dea0f9e6573c1237baeacb64e1802d4beb212d2f0a19"
+ }
+}

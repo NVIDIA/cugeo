@@ -1,0 +1,46 @@
+{
+  "definitions": [
+    "EPSG:4326",
+    "EPSG:6318",
+    "EPSG:32631",
+    "EPSG:4978",
+    "EPSG:5703",
+    "EPSG:7405",
+    "OGC:CRS84",
+    "EPSG:4979",
+    "EPSG:7911",
+    "EPSG:7912",
+    "+proj=longlat +ellps=clrk66 +towgs84=-8,160,176 +type=crs",
+    "ENGCRS[\"Local\",EDATUM[\"Local datum\"],CS[Cartesian,2],AXIS[\"x\",east],AXIS[\"y\",north],LENGTHUNIT[\"metre\",1]]",
+    "+proj=aeqd +lat_0=12.345 +lon_0=67.89 +ellps=GRS80 +units=ft +type=crs",
+    "ESRI:54009",
+    "EPSG:4326+5773",
+    "ENGCRS[\"\",EDATUM[\"\"],CS[Cartesian,2],AXIS[\"\",east],AXIS[\"\",north],LENGTHUNIT[\"custom length\",2.5]]"
+  ],
+  "equality_pairs": [
+    [
+      "EPSG:4326",
+      "OGC:CRS84"
+    ],
+    [
+      "EPSG:4326",
+      "EPSG:6318"
+    ],
+    [
+      "EPSG:4326",
+      "EPSG:4979"
+    ],
+    [
+      "EPSG:7911",
+      "EPSG:7912"
+    ],
+    [
+      "EPSG:7405",
+      "EPSG:27700"
+    ],
+    [
+      "EPSG:32631",
+      "+proj=utm +zone=31 +datum=WGS84 +type=crs"
+    ]
+  ]
+}

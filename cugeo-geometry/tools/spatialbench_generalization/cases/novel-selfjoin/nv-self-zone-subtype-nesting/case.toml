@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+parent = "none"
+class = "novel"
+expect = "reference"
+family = "selfjoin"
+nearest = "Q9"
+why = "zone self-join microhood-within-county, COUNT per county"
+
+[admission]
+# The region x region ST_Within SPATIAL_JOIN of two decodes of z_boundary (one family on both
+# sides); undeclared, the stage observes both sides.
+outcome = "admit"
+tier0 = true
+
+[compare]
+oracle = "sedonadb,duckdb"
+order = "ordered"
+ties = "none"
+values = "float"

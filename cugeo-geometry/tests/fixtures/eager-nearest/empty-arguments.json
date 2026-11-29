@@ -1,0 +1,2379 @@
+{
+ "reference": {
+  "components": {
+   "geopandas": "1.1.4",
+   "pandas": "3.0.3",
+   "shapely": "2.1.2",
+   "pyarrow": "25.0.1"
+  },
+  "python": "3.12.13 (main, Aug  7 2026, 02:24:44) [Clang 22.1.3 ]",
+  "geos": "3.13.1",
+  "signatures": {
+   "module": "(left_df: geopandas.geodataframe.GeoDataFrame, right_df: geopandas.geodataframe.GeoDataFrame, how: str = 'inner', max_distance: float | None = None, lsuffix: str = 'left', rsuffix: str = 'right', distance_col: str | None = None, exclusive: bool = False) -> geopandas.geodataframe.GeoDataFrame",
+   "method": "(self, right: 'GeoDataFrame', how: \"Literal['left', 'right', 'inner']\" = 'inner', max_distance: 'float | None' = None, lsuffix: 'str' = 'left', rsuffix: 'str' = 'right', distance_col: 'str | None' = None, exclusive: 'bool' = False) -> 'GeoDataFrame'"
+  },
+  "source_sha256": {
+   "geopandas/__init__.py": "c658c97862d301afb21fc2cb0f1df9a8a7cc8a301bb8b4101b4ba8b784328a6b",
+   "pandas/__init__.py": "742f85c135ee654bff1203efcee7664bf82fc7305ac3912ff304a063f5f7ea3c",
+   "shapely/__init__.py": "ec46944357e1207798213bf98e715cf862906ec317082494f9823f2370fd70e3"
+  },
+  "postgis_fixture_sha256": "47cd38bf3603eb05bb78b7f25a9740a213b14e90d05add811b2036a68ec61569"
+ },
+ "input_case": "point/point/inner/None",
+ "cases": [
+  {
+   "domain": "present",
+   "left": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "right": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "options": {
+    "how": "inner",
+    "max_distance": 0
+   },
+   "error": "ValueError",
+   "message": "max_distance must be greater than 0"
+  },
+  {
+   "domain": "present",
+   "left": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "right": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "options": {
+    "how": "inner",
+    "max_distance": -1
+   },
+   "error": "ValueError",
+   "message": "max_distance must be greater than 0"
+  },
+  {
+   "domain": "present",
+   "left": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "right": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "options": {
+    "how": "inner",
+    "max_distance": [
+     1,
+     2
+    ]
+   },
+   "error": "ValueError",
+   "message": "max_distance parameter only accepts scalar values"
+  },
+  {
+   "domain": "present",
+   "left": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "right": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "options": {
+    "how": "inner",
+    "max_distance": "a"
+   },
+   "error": "TypeError",
+   "message": "'<=' not supported between instances of 'str' and 'int'"
+  },
+  {
+   "domain": "present",
+   "left": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "right": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "options": {
+    "how": "inner",
+    "exclusive": "yes"
+   },
+   "error": "ValueError",
+   "message": "exclusive parameter must be boolean"
+  },
+  {
+   "domain": "present",
+   "left": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "right": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "options": {
+    "how": "inner",
+    "distance_col": []
+   },
+   "error": "ValueError",
+   "message": "Columns must be same length as key"
+  },
+  {
+   "domain": "present",
+   "left": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "right": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "options": {
+    "how": "left",
+    "max_distance": 0
+   },
+   "error": "ValueError",
+   "message": "max_distance must be greater than 0"
+  },
+  {
+   "domain": "present",
+   "left": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "right": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "options": {
+    "how": "left",
+    "max_distance": -1
+   },
+   "error": "ValueError",
+   "message": "max_distance must be greater than 0"
+  },
+  {
+   "domain": "present",
+   "left": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "right": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "options": {
+    "how": "left",
+    "max_distance": [
+     1,
+     2
+    ]
+   },
+   "error": "ValueError",
+   "message": "max_distance parameter only accepts scalar values"
+  },
+  {
+   "domain": "present",
+   "left": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "right": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "options": {
+    "how": "left",
+    "max_distance": "a"
+   },
+   "error": "TypeError",
+   "message": "'<=' not supported between instances of 'str' and 'int'"
+  },
+  {
+   "domain": "present",
+   "left": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "right": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "options": {
+    "how": "left",
+    "exclusive": "yes"
+   },
+   "error": "ValueError",
+   "message": "exclusive parameter must be boolean"
+  },
+  {
+   "domain": "present",
+   "left": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "right": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "options": {
+    "how": "left",
+    "distance_col": []
+   },
+   "error": "ValueError",
+   "message": "Columns must be same length as key"
+  },
+  {
+   "domain": "empty_left",
+   "left": [],
+   "right": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "options": {
+    "how": "inner",
+    "max_distance": 0
+   },
+   "error": "ValueError",
+   "message": "max_distance must be greater than 0"
+  },
+  {
+   "domain": "empty_left",
+   "left": [],
+   "right": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "options": {
+    "how": "inner",
+    "max_distance": -1
+   },
+   "error": "ValueError",
+   "message": "max_distance must be greater than 0"
+  },
+  {
+   "domain": "empty_left",
+   "left": [],
+   "right": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "options": {
+    "how": "inner",
+    "max_distance": [
+     1,
+     2
+    ]
+   },
+   "error": "ValueError",
+   "message": "max_distance parameter only accepts scalar values"
+  },
+  {
+   "domain": "empty_left",
+   "left": [],
+   "right": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "options": {
+    "how": "inner",
+    "max_distance": "a"
+   },
+   "error": "TypeError",
+   "message": "'<=' not supported between instances of 'str' and 'int'"
+  },
+  {
+   "domain": "empty_left",
+   "left": [],
+   "right": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "options": {
+    "how": "inner",
+    "exclusive": "yes"
+   },
+   "error": "ValueError",
+   "message": "exclusive parameter must be boolean"
+  },
+  {
+   "domain": "empty_left",
+   "left": [],
+   "right": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "options": {
+    "how": "inner",
+    "distance_col": []
+   },
+   "output": {
+    "columns": [
+     "lp",
+     "shared_left",
+     "large_left",
+     "secondary_left",
+     "geometry",
+     "right_label",
+     "rp",
+     "shared_right",
+     "large_right",
+     "secondary_right"
+    ],
+    "active": "geometry",
+    "crs": "EPSG:3857",
+    "geometry_crs": {
+     "secondary_left": "EPSG:3857",
+     "geometry": "EPSG:3857",
+     "secondary_right": "EPSG:3857"
+    },
+    "index_names": [
+     "left_label"
+    ],
+    "index": [],
+    "rows": []
+   }
+  },
+  {
+   "domain": "empty_left",
+   "left": [],
+   "right": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "options": {
+    "how": "left",
+    "max_distance": 0
+   },
+   "error": "ValueError",
+   "message": "max_distance must be greater than 0"
+  },
+  {
+   "domain": "empty_left",
+   "left": [],
+   "right": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "options": {
+    "how": "left",
+    "max_distance": -1
+   },
+   "error": "ValueError",
+   "message": "max_distance must be greater than 0"
+  },
+  {
+   "domain": "empty_left",
+   "left": [],
+   "right": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "options": {
+    "how": "left",
+    "max_distance": [
+     1,
+     2
+    ]
+   },
+   "error": "ValueError",
+   "message": "max_distance parameter only accepts scalar values"
+  },
+  {
+   "domain": "empty_left",
+   "left": [],
+   "right": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "options": {
+    "how": "left",
+    "max_distance": "a"
+   },
+   "error": "TypeError",
+   "message": "'<=' not supported between instances of 'str' and 'int'"
+  },
+  {
+   "domain": "empty_left",
+   "left": [],
+   "right": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "options": {
+    "how": "left",
+    "exclusive": "yes"
+   },
+   "error": "ValueError",
+   "message": "exclusive parameter must be boolean"
+  },
+  {
+   "domain": "empty_left",
+   "left": [],
+   "right": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "options": {
+    "how": "left",
+    "distance_col": []
+   },
+   "output": {
+    "columns": [
+     "lp",
+     "shared_left",
+     "large_left",
+     "secondary_left",
+     "geometry",
+     "right_label",
+     "rp",
+     "shared_right",
+     "large_right",
+     "secondary_right"
+    ],
+    "active": "geometry",
+    "crs": "EPSG:3857",
+    "geometry_crs": {
+     "secondary_left": "EPSG:3857",
+     "geometry": "EPSG:3857",
+     "secondary_right": "EPSG:3857"
+    },
+    "index_names": [
+     "left_label"
+    ],
+    "index": [],
+    "rows": []
+   }
+  },
+  {
+   "domain": "empty_right",
+   "left": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "right": [],
+   "options": {
+    "how": "inner",
+    "max_distance": 0
+   },
+   "output": {
+    "columns": [
+     "lp",
+     "shared_left",
+     "large_left",
+     "secondary_left",
+     "geometry",
+     "right_label",
+     "rp",
+     "shared_right",
+     "large_right",
+     "secondary_right"
+    ],
+    "active": "geometry",
+    "crs": "EPSG:3857",
+    "geometry_crs": {
+     "secondary_left": "EPSG:3857",
+     "geometry": "EPSG:3857",
+     "secondary_right": "EPSG:3857"
+    },
+    "index_names": [
+     "left_label"
+    ],
+    "index": [],
+    "rows": []
+   }
+  },
+  {
+   "domain": "empty_right",
+   "left": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "right": [],
+   "options": {
+    "how": "inner",
+    "max_distance": -1
+   },
+   "output": {
+    "columns": [
+     "lp",
+     "shared_left",
+     "large_left",
+     "secondary_left",
+     "geometry",
+     "right_label",
+     "rp",
+     "shared_right",
+     "large_right",
+     "secondary_right"
+    ],
+    "active": "geometry",
+    "crs": "EPSG:3857",
+    "geometry_crs": {
+     "secondary_left": "EPSG:3857",
+     "geometry": "EPSG:3857",
+     "secondary_right": "EPSG:3857"
+    },
+    "index_names": [
+     "left_label"
+    ],
+    "index": [],
+    "rows": []
+   }
+  },
+  {
+   "domain": "empty_right",
+   "left": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "right": [],
+   "options": {
+    "how": "inner",
+    "max_distance": [
+     1,
+     2
+    ]
+   },
+   "output": {
+    "columns": [
+     "lp",
+     "shared_left",
+     "large_left",
+     "secondary_left",
+     "geometry",
+     "right_label",
+     "rp",
+     "shared_right",
+     "large_right",
+     "secondary_right"
+    ],
+    "active": "geometry",
+    "crs": "EPSG:3857",
+    "geometry_crs": {
+     "secondary_left": "EPSG:3857",
+     "geometry": "EPSG:3857",
+     "secondary_right": "EPSG:3857"
+    },
+    "index_names": [
+     "left_label"
+    ],
+    "index": [],
+    "rows": []
+   }
+  },
+  {
+   "domain": "empty_right",
+   "left": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "right": [],
+   "options": {
+    "how": "inner",
+    "max_distance": "a"
+   },
+   "output": {
+    "columns": [
+     "lp",
+     "shared_left",
+     "large_left",
+     "secondary_left",
+     "geometry",
+     "right_label",
+     "rp",
+     "shared_right",
+     "large_right",
+     "secondary_right"
+    ],
+    "active": "geometry",
+    "crs": "EPSG:3857",
+    "geometry_crs": {
+     "secondary_left": "EPSG:3857",
+     "geometry": "EPSG:3857",
+     "secondary_right": "EPSG:3857"
+    },
+    "index_names": [
+     "left_label"
+    ],
+    "index": [],
+    "rows": []
+   }
+  },
+  {
+   "domain": "empty_right",
+   "left": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "right": [],
+   "options": {
+    "how": "inner",
+    "exclusive": "yes"
+   },
+   "output": {
+    "columns": [
+     "lp",
+     "shared_left",
+     "large_left",
+     "secondary_left",
+     "geometry",
+     "right_label",
+     "rp",
+     "shared_right",
+     "large_right",
+     "secondary_right"
+    ],
+    "active": "geometry",
+    "crs": "EPSG:3857",
+    "geometry_crs": {
+     "secondary_left": "EPSG:3857",
+     "geometry": "EPSG:3857",
+     "secondary_right": "EPSG:3857"
+    },
+    "index_names": [
+     "left_label"
+    ],
+    "index": [],
+    "rows": []
+   }
+  },
+  {
+   "domain": "empty_right",
+   "left": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "right": [],
+   "options": {
+    "how": "inner",
+    "distance_col": []
+   },
+   "output": {
+    "columns": [
+     "lp",
+     "shared_left",
+     "large_left",
+     "secondary_left",
+     "geometry",
+     "right_label",
+     "rp",
+     "shared_right",
+     "large_right",
+     "secondary_right"
+    ],
+    "active": "geometry",
+    "crs": "EPSG:3857",
+    "geometry_crs": {
+     "secondary_left": "EPSG:3857",
+     "geometry": "EPSG:3857",
+     "secondary_right": "EPSG:3857"
+    },
+    "index_names": [
+     "left_label"
+    ],
+    "index": [],
+    "rows": []
+   }
+  },
+  {
+   "domain": "empty_right",
+   "left": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "right": [],
+   "options": {
+    "how": "left",
+    "max_distance": 0
+   },
+   "output": {
+    "columns": [
+     "lp",
+     "shared_left",
+     "large_left",
+     "secondary_left",
+     "geometry",
+     "right_label",
+     "rp",
+     "shared_right",
+     "large_right",
+     "secondary_right"
+    ],
+    "active": "geometry",
+    "crs": "EPSG:3857",
+    "geometry_crs": {
+     "secondary_left": "EPSG:3857",
+     "geometry": "EPSG:3857",
+     "secondary_right": "EPSG:3857"
+    },
+    "index_names": [
+     "left_label"
+    ],
+    "index": [
+     9,
+     9,
+     2,
+     2,
+     9
+    ],
+    "rows": [
+     [
+      0,
+      "a",
+      9007199254741003,
+      {
+       "wkb": "010100000000000000000000000000000000001440"
+      },
+      {
+       "wkb": "010100000000000000000000000000000000000000"
+      },
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      1,
+      null,
+      9007199254741004,
+      {
+       "wkb": "0101000000000000000000F03F0000000000001440"
+      },
+      {
+       "wkb": "010100000000000000000059400000000000000000"
+      },
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      2,
+      "c",
+      9007199254741005,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      3,
+      "d",
+      9007199254741006,
+      {
+       "wkb": "010100000000000000000008400000000000001440"
+      },
+      {
+       "wkb": "0101000000000000000000F87F000000000000F87F"
+      },
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      4,
+      "e",
+      9007199254741007,
+      {
+       "wkb": "010100000000000000000010400000000000001440"
+      },
+      {
+       "wkb": "010100000000000000000000000000000000000000"
+      },
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "domain": "empty_right",
+   "left": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "right": [],
+   "options": {
+    "how": "left",
+    "max_distance": -1
+   },
+   "output": {
+    "columns": [
+     "lp",
+     "shared_left",
+     "large_left",
+     "secondary_left",
+     "geometry",
+     "right_label",
+     "rp",
+     "shared_right",
+     "large_right",
+     "secondary_right"
+    ],
+    "active": "geometry",
+    "crs": "EPSG:3857",
+    "geometry_crs": {
+     "secondary_left": "EPSG:3857",
+     "geometry": "EPSG:3857",
+     "secondary_right": "EPSG:3857"
+    },
+    "index_names": [
+     "left_label"
+    ],
+    "index": [
+     9,
+     9,
+     2,
+     2,
+     9
+    ],
+    "rows": [
+     [
+      0,
+      "a",
+      9007199254741003,
+      {
+       "wkb": "010100000000000000000000000000000000001440"
+      },
+      {
+       "wkb": "010100000000000000000000000000000000000000"
+      },
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      1,
+      null,
+      9007199254741004,
+      {
+       "wkb": "0101000000000000000000F03F0000000000001440"
+      },
+      {
+       "wkb": "010100000000000000000059400000000000000000"
+      },
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      2,
+      "c",
+      9007199254741005,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      3,
+      "d",
+      9007199254741006,
+      {
+       "wkb": "010100000000000000000008400000000000001440"
+      },
+      {
+       "wkb": "0101000000000000000000F87F000000000000F87F"
+      },
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      4,
+      "e",
+      9007199254741007,
+      {
+       "wkb": "010100000000000000000010400000000000001440"
+      },
+      {
+       "wkb": "010100000000000000000000000000000000000000"
+      },
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "domain": "empty_right",
+   "left": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "right": [],
+   "options": {
+    "how": "left",
+    "max_distance": [
+     1,
+     2
+    ]
+   },
+   "output": {
+    "columns": [
+     "lp",
+     "shared_left",
+     "large_left",
+     "secondary_left",
+     "geometry",
+     "right_label",
+     "rp",
+     "shared_right",
+     "large_right",
+     "secondary_right"
+    ],
+    "active": "geometry",
+    "crs": "EPSG:3857",
+    "geometry_crs": {
+     "secondary_left": "EPSG:3857",
+     "geometry": "EPSG:3857",
+     "secondary_right": "EPSG:3857"
+    },
+    "index_names": [
+     "left_label"
+    ],
+    "index": [
+     9,
+     9,
+     2,
+     2,
+     9
+    ],
+    "rows": [
+     [
+      0,
+      "a",
+      9007199254741003,
+      {
+       "wkb": "010100000000000000000000000000000000001440"
+      },
+      {
+       "wkb": "010100000000000000000000000000000000000000"
+      },
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      1,
+      null,
+      9007199254741004,
+      {
+       "wkb": "0101000000000000000000F03F0000000000001440"
+      },
+      {
+       "wkb": "010100000000000000000059400000000000000000"
+      },
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      2,
+      "c",
+      9007199254741005,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      3,
+      "d",
+      9007199254741006,
+      {
+       "wkb": "010100000000000000000008400000000000001440"
+      },
+      {
+       "wkb": "0101000000000000000000F87F000000000000F87F"
+      },
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      4,
+      "e",
+      9007199254741007,
+      {
+       "wkb": "010100000000000000000010400000000000001440"
+      },
+      {
+       "wkb": "010100000000000000000000000000000000000000"
+      },
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "domain": "empty_right",
+   "left": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "right": [],
+   "options": {
+    "how": "left",
+    "max_distance": "a"
+   },
+   "output": {
+    "columns": [
+     "lp",
+     "shared_left",
+     "large_left",
+     "secondary_left",
+     "geometry",
+     "right_label",
+     "rp",
+     "shared_right",
+     "large_right",
+     "secondary_right"
+    ],
+    "active": "geometry",
+    "crs": "EPSG:3857",
+    "geometry_crs": {
+     "secondary_left": "EPSG:3857",
+     "geometry": "EPSG:3857",
+     "secondary_right": "EPSG:3857"
+    },
+    "index_names": [
+     "left_label"
+    ],
+    "index": [
+     9,
+     9,
+     2,
+     2,
+     9
+    ],
+    "rows": [
+     [
+      0,
+      "a",
+      9007199254741003,
+      {
+       "wkb": "010100000000000000000000000000000000001440"
+      },
+      {
+       "wkb": "010100000000000000000000000000000000000000"
+      },
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      1,
+      null,
+      9007199254741004,
+      {
+       "wkb": "0101000000000000000000F03F0000000000001440"
+      },
+      {
+       "wkb": "010100000000000000000059400000000000000000"
+      },
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      2,
+      "c",
+      9007199254741005,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      3,
+      "d",
+      9007199254741006,
+      {
+       "wkb": "010100000000000000000008400000000000001440"
+      },
+      {
+       "wkb": "0101000000000000000000F87F000000000000F87F"
+      },
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      4,
+      "e",
+      9007199254741007,
+      {
+       "wkb": "010100000000000000000010400000000000001440"
+      },
+      {
+       "wkb": "010100000000000000000000000000000000000000"
+      },
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "domain": "empty_right",
+   "left": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "right": [],
+   "options": {
+    "how": "left",
+    "exclusive": "yes"
+   },
+   "output": {
+    "columns": [
+     "lp",
+     "shared_left",
+     "large_left",
+     "secondary_left",
+     "geometry",
+     "right_label",
+     "rp",
+     "shared_right",
+     "large_right",
+     "secondary_right"
+    ],
+    "active": "geometry",
+    "crs": "EPSG:3857",
+    "geometry_crs": {
+     "secondary_left": "EPSG:3857",
+     "geometry": "EPSG:3857",
+     "secondary_right": "EPSG:3857"
+    },
+    "index_names": [
+     "left_label"
+    ],
+    "index": [
+     9,
+     9,
+     2,
+     2,
+     9
+    ],
+    "rows": [
+     [
+      0,
+      "a",
+      9007199254741003,
+      {
+       "wkb": "010100000000000000000000000000000000001440"
+      },
+      {
+       "wkb": "010100000000000000000000000000000000000000"
+      },
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      1,
+      null,
+      9007199254741004,
+      {
+       "wkb": "0101000000000000000000F03F0000000000001440"
+      },
+      {
+       "wkb": "010100000000000000000059400000000000000000"
+      },
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      2,
+      "c",
+      9007199254741005,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      3,
+      "d",
+      9007199254741006,
+      {
+       "wkb": "010100000000000000000008400000000000001440"
+      },
+      {
+       "wkb": "0101000000000000000000F87F000000000000F87F"
+      },
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      4,
+      "e",
+      9007199254741007,
+      {
+       "wkb": "010100000000000000000010400000000000001440"
+      },
+      {
+       "wkb": "010100000000000000000000000000000000000000"
+      },
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "domain": "empty_right",
+   "left": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "right": [],
+   "options": {
+    "how": "left",
+    "distance_col": []
+   },
+   "error": "ValueError",
+   "message": "Columns must be same length as key"
+  },
+  {
+   "domain": "absent_right",
+   "left": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "right": [
+    3,
+    4
+   ],
+   "options": {
+    "how": "inner",
+    "max_distance": 0
+   },
+   "output": {
+    "columns": [
+     "lp",
+     "shared_left",
+     "large_left",
+     "secondary_left",
+     "geometry",
+     "right_label",
+     "rp",
+     "shared_right",
+     "large_right",
+     "secondary_right"
+    ],
+    "active": "geometry",
+    "crs": "EPSG:3857",
+    "geometry_crs": {
+     "secondary_left": "EPSG:3857",
+     "geometry": "EPSG:3857",
+     "secondary_right": "EPSG:3857"
+    },
+    "index_names": [
+     "left_label"
+    ],
+    "index": [],
+    "rows": []
+   }
+  },
+  {
+   "domain": "absent_right",
+   "left": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "right": [
+    3,
+    4
+   ],
+   "options": {
+    "how": "inner",
+    "max_distance": -1
+   },
+   "output": {
+    "columns": [
+     "lp",
+     "shared_left",
+     "large_left",
+     "secondary_left",
+     "geometry",
+     "right_label",
+     "rp",
+     "shared_right",
+     "large_right",
+     "secondary_right"
+    ],
+    "active": "geometry",
+    "crs": "EPSG:3857",
+    "geometry_crs": {
+     "secondary_left": "EPSG:3857",
+     "geometry": "EPSG:3857",
+     "secondary_right": "EPSG:3857"
+    },
+    "index_names": [
+     "left_label"
+    ],
+    "index": [],
+    "rows": []
+   }
+  },
+  {
+   "domain": "absent_right",
+   "left": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "right": [
+    3,
+    4
+   ],
+   "options": {
+    "how": "inner",
+    "max_distance": [
+     1,
+     2
+    ]
+   },
+   "output": {
+    "columns": [
+     "lp",
+     "shared_left",
+     "large_left",
+     "secondary_left",
+     "geometry",
+     "right_label",
+     "rp",
+     "shared_right",
+     "large_right",
+     "secondary_right"
+    ],
+    "active": "geometry",
+    "crs": "EPSG:3857",
+    "geometry_crs": {
+     "secondary_left": "EPSG:3857",
+     "geometry": "EPSG:3857",
+     "secondary_right": "EPSG:3857"
+    },
+    "index_names": [
+     "left_label"
+    ],
+    "index": [],
+    "rows": []
+   }
+  },
+  {
+   "domain": "absent_right",
+   "left": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "right": [
+    3,
+    4
+   ],
+   "options": {
+    "how": "inner",
+    "max_distance": "a"
+   },
+   "output": {
+    "columns": [
+     "lp",
+     "shared_left",
+     "large_left",
+     "secondary_left",
+     "geometry",
+     "right_label",
+     "rp",
+     "shared_right",
+     "large_right",
+     "secondary_right"
+    ],
+    "active": "geometry",
+    "crs": "EPSG:3857",
+    "geometry_crs": {
+     "secondary_left": "EPSG:3857",
+     "geometry": "EPSG:3857",
+     "secondary_right": "EPSG:3857"
+    },
+    "index_names": [
+     "left_label"
+    ],
+    "index": [],
+    "rows": []
+   }
+  },
+  {
+   "domain": "absent_right",
+   "left": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "right": [
+    3,
+    4
+   ],
+   "options": {
+    "how": "inner",
+    "exclusive": "yes"
+   },
+   "output": {
+    "columns": [
+     "lp",
+     "shared_left",
+     "large_left",
+     "secondary_left",
+     "geometry",
+     "right_label",
+     "rp",
+     "shared_right",
+     "large_right",
+     "secondary_right"
+    ],
+    "active": "geometry",
+    "crs": "EPSG:3857",
+    "geometry_crs": {
+     "secondary_left": "EPSG:3857",
+     "geometry": "EPSG:3857",
+     "secondary_right": "EPSG:3857"
+    },
+    "index_names": [
+     "left_label"
+    ],
+    "index": [],
+    "rows": []
+   }
+  },
+  {
+   "domain": "absent_right",
+   "left": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "right": [
+    3,
+    4
+   ],
+   "options": {
+    "how": "inner",
+    "distance_col": []
+   },
+   "output": {
+    "columns": [
+     "lp",
+     "shared_left",
+     "large_left",
+     "secondary_left",
+     "geometry",
+     "right_label",
+     "rp",
+     "shared_right",
+     "large_right",
+     "secondary_right"
+    ],
+    "active": "geometry",
+    "crs": "EPSG:3857",
+    "geometry_crs": {
+     "secondary_left": "EPSG:3857",
+     "geometry": "EPSG:3857",
+     "secondary_right": "EPSG:3857"
+    },
+    "index_names": [
+     "left_label"
+    ],
+    "index": [],
+    "rows": []
+   }
+  },
+  {
+   "domain": "absent_right",
+   "left": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "right": [
+    3,
+    4
+   ],
+   "options": {
+    "how": "left",
+    "max_distance": 0
+   },
+   "output": {
+    "columns": [
+     "lp",
+     "shared_left",
+     "large_left",
+     "secondary_left",
+     "geometry",
+     "right_label",
+     "rp",
+     "shared_right",
+     "large_right",
+     "secondary_right"
+    ],
+    "active": "geometry",
+    "crs": "EPSG:3857",
+    "geometry_crs": {
+     "secondary_left": "EPSG:3857",
+     "geometry": "EPSG:3857",
+     "secondary_right": "EPSG:3857"
+    },
+    "index_names": [
+     "left_label"
+    ],
+    "index": [
+     9,
+     9,
+     2,
+     2,
+     9
+    ],
+    "rows": [
+     [
+      0,
+      "a",
+      9007199254741003,
+      {
+       "wkb": "010100000000000000000000000000000000001440"
+      },
+      {
+       "wkb": "010100000000000000000000000000000000000000"
+      },
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      1,
+      null,
+      9007199254741004,
+      {
+       "wkb": "0101000000000000000000F03F0000000000001440"
+      },
+      {
+       "wkb": "010100000000000000000059400000000000000000"
+      },
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      2,
+      "c",
+      9007199254741005,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      3,
+      "d",
+      9007199254741006,
+      {
+       "wkb": "010100000000000000000008400000000000001440"
+      },
+      {
+       "wkb": "0101000000000000000000F87F000000000000F87F"
+      },
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      4,
+      "e",
+      9007199254741007,
+      {
+       "wkb": "010100000000000000000010400000000000001440"
+      },
+      {
+       "wkb": "010100000000000000000000000000000000000000"
+      },
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "domain": "absent_right",
+   "left": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "right": [
+    3,
+    4
+   ],
+   "options": {
+    "how": "left",
+    "max_distance": -1
+   },
+   "output": {
+    "columns": [
+     "lp",
+     "shared_left",
+     "large_left",
+     "secondary_left",
+     "geometry",
+     "right_label",
+     "rp",
+     "shared_right",
+     "large_right",
+     "secondary_right"
+    ],
+    "active": "geometry",
+    "crs": "EPSG:3857",
+    "geometry_crs": {
+     "secondary_left": "EPSG:3857",
+     "geometry": "EPSG:3857",
+     "secondary_right": "EPSG:3857"
+    },
+    "index_names": [
+     "left_label"
+    ],
+    "index": [
+     9,
+     9,
+     2,
+     2,
+     9
+    ],
+    "rows": [
+     [
+      0,
+      "a",
+      9007199254741003,
+      {
+       "wkb": "010100000000000000000000000000000000001440"
+      },
+      {
+       "wkb": "010100000000000000000000000000000000000000"
+      },
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      1,
+      null,
+      9007199254741004,
+      {
+       "wkb": "0101000000000000000000F03F0000000000001440"
+      },
+      {
+       "wkb": "010100000000000000000059400000000000000000"
+      },
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      2,
+      "c",
+      9007199254741005,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      3,
+      "d",
+      9007199254741006,
+      {
+       "wkb": "010100000000000000000008400000000000001440"
+      },
+      {
+       "wkb": "0101000000000000000000F87F000000000000F87F"
+      },
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      4,
+      "e",
+      9007199254741007,
+      {
+       "wkb": "010100000000000000000010400000000000001440"
+      },
+      {
+       "wkb": "010100000000000000000000000000000000000000"
+      },
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "domain": "absent_right",
+   "left": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "right": [
+    3,
+    4
+   ],
+   "options": {
+    "how": "left",
+    "max_distance": [
+     1,
+     2
+    ]
+   },
+   "output": {
+    "columns": [
+     "lp",
+     "shared_left",
+     "large_left",
+     "secondary_left",
+     "geometry",
+     "right_label",
+     "rp",
+     "shared_right",
+     "large_right",
+     "secondary_right"
+    ],
+    "active": "geometry",
+    "crs": "EPSG:3857",
+    "geometry_crs": {
+     "secondary_left": "EPSG:3857",
+     "geometry": "EPSG:3857",
+     "secondary_right": "EPSG:3857"
+    },
+    "index_names": [
+     "left_label"
+    ],
+    "index": [
+     9,
+     9,
+     2,
+     2,
+     9
+    ],
+    "rows": [
+     [
+      0,
+      "a",
+      9007199254741003,
+      {
+       "wkb": "010100000000000000000000000000000000001440"
+      },
+      {
+       "wkb": "010100000000000000000000000000000000000000"
+      },
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      1,
+      null,
+      9007199254741004,
+      {
+       "wkb": "0101000000000000000000F03F0000000000001440"
+      },
+      {
+       "wkb": "010100000000000000000059400000000000000000"
+      },
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      2,
+      "c",
+      9007199254741005,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      3,
+      "d",
+      9007199254741006,
+      {
+       "wkb": "010100000000000000000008400000000000001440"
+      },
+      {
+       "wkb": "0101000000000000000000F87F000000000000F87F"
+      },
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      4,
+      "e",
+      9007199254741007,
+      {
+       "wkb": "010100000000000000000010400000000000001440"
+      },
+      {
+       "wkb": "010100000000000000000000000000000000000000"
+      },
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "domain": "absent_right",
+   "left": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "right": [
+    3,
+    4
+   ],
+   "options": {
+    "how": "left",
+    "max_distance": "a"
+   },
+   "output": {
+    "columns": [
+     "lp",
+     "shared_left",
+     "large_left",
+     "secondary_left",
+     "geometry",
+     "right_label",
+     "rp",
+     "shared_right",
+     "large_right",
+     "secondary_right"
+    ],
+    "active": "geometry",
+    "crs": "EPSG:3857",
+    "geometry_crs": {
+     "secondary_left": "EPSG:3857",
+     "geometry": "EPSG:3857",
+     "secondary_right": "EPSG:3857"
+    },
+    "index_names": [
+     "left_label"
+    ],
+    "index": [
+     9,
+     9,
+     2,
+     2,
+     9
+    ],
+    "rows": [
+     [
+      0,
+      "a",
+      9007199254741003,
+      {
+       "wkb": "010100000000000000000000000000000000001440"
+      },
+      {
+       "wkb": "010100000000000000000000000000000000000000"
+      },
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      1,
+      null,
+      9007199254741004,
+      {
+       "wkb": "0101000000000000000000F03F0000000000001440"
+      },
+      {
+       "wkb": "010100000000000000000059400000000000000000"
+      },
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      2,
+      "c",
+      9007199254741005,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      3,
+      "d",
+      9007199254741006,
+      {
+       "wkb": "010100000000000000000008400000000000001440"
+      },
+      {
+       "wkb": "0101000000000000000000F87F000000000000F87F"
+      },
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      4,
+      "e",
+      9007199254741007,
+      {
+       "wkb": "010100000000000000000010400000000000001440"
+      },
+      {
+       "wkb": "010100000000000000000000000000000000000000"
+      },
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "domain": "absent_right",
+   "left": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "right": [
+    3,
+    4
+   ],
+   "options": {
+    "how": "left",
+    "exclusive": "yes"
+   },
+   "output": {
+    "columns": [
+     "lp",
+     "shared_left",
+     "large_left",
+     "secondary_left",
+     "geometry",
+     "right_label",
+     "rp",
+     "shared_right",
+     "large_right",
+     "secondary_right"
+    ],
+    "active": "geometry",
+    "crs": "EPSG:3857",
+    "geometry_crs": {
+     "secondary_left": "EPSG:3857",
+     "geometry": "EPSG:3857",
+     "secondary_right": "EPSG:3857"
+    },
+    "index_names": [
+     "left_label"
+    ],
+    "index": [
+     9,
+     9,
+     2,
+     2,
+     9
+    ],
+    "rows": [
+     [
+      0,
+      "a",
+      9007199254741003,
+      {
+       "wkb": "010100000000000000000000000000000000001440"
+      },
+      {
+       "wkb": "010100000000000000000000000000000000000000"
+      },
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      1,
+      null,
+      9007199254741004,
+      {
+       "wkb": "0101000000000000000000F03F0000000000001440"
+      },
+      {
+       "wkb": "010100000000000000000059400000000000000000"
+      },
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      2,
+      "c",
+      9007199254741005,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      3,
+      "d",
+      9007199254741006,
+      {
+       "wkb": "010100000000000000000008400000000000001440"
+      },
+      {
+       "wkb": "0101000000000000000000F87F000000000000F87F"
+      },
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      4,
+      "e",
+      9007199254741007,
+      {
+       "wkb": "010100000000000000000010400000000000001440"
+      },
+      {
+       "wkb": "010100000000000000000000000000000000000000"
+      },
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "domain": "absent_right",
+   "left": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "right": [
+    3,
+    4
+   ],
+   "options": {
+    "how": "left",
+    "distance_col": []
+   },
+   "error": "ValueError",
+   "message": "Columns must be same length as key"
+  }
+ ]
+}

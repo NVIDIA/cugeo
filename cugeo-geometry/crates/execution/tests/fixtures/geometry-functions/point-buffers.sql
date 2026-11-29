@@ -1,0 +1,1 @@
+SELECT id, ST_Area(ST_Buffer(ST_GeomFromWKB(geom), 0.5)) AS a, ST_NPoints(ST_Buffer(ST_GeomFromWKB(geom), 0.5)) AS n, ST_XMax(ST_Buffer(ST_GeomFromWKB(geom), 0.5)) AS x1, ST_IsEmpty(ST_Buffer(ST_GeomFromWKB(geom), -1.0)) AS gone FROM shapes WHERE ST_GeometryType(ST_GeomFromWKB(geom)) = 'ST_Point' ORDER BY id

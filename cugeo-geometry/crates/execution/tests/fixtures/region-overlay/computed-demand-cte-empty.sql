@@ -1,0 +1,1 @@
+WITH source AS (SELECT id, k, ST_Centroid(ST_GeomFromWKB(g)) AS g FROM centers), r AS (SELECT id, k, ST_Buffer(g, 'NaN'::float8) AS buffered FROM source) SELECT p.id, r.id, p.k, r.k FROM join_points p JOIN r ON ST_Intersects(ST_GeomFromWKB(p.g), r.buffered) WHERE p.id < 0

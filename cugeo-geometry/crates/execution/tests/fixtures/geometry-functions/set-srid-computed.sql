@@ -1,0 +1,1 @@
+SELECT id, ST_SetSRID(ST_Centroid(ST_GeomFromWKB(geom)), 4326) AS c, ST_SetSRID(ST_Envelope(ST_GeomFromWKB(geom)), 3857) AS v, ST_Area(ST_SetSRID(ST_Buffer(ST_GeomFromWKB(geom), 0.5), 4326)) AS b FROM flat ORDER BY id

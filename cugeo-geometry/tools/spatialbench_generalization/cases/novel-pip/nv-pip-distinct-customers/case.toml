@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+parent = "none"
+class = "novel"
+expect = "reference"
+family = "pip"
+nearest = "Q10"
+why = "PIP join with COUNT(DISTINCT t_custkey) per zone"
+
+[admission]
+# COUNT(DISTINCT) runs as a grouping by (keys, argument) below the aggregate.
+outcome = "admit"
+tier0 = true
+
+[compare]
+oracle = "sedonadb,duckdb"
+order = "ordered"
+ties = "final-row"
+values = "float"
+
+[run]
+device_memory_limit = { sf10 = "8704MiB" }

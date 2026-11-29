@@ -1,0 +1,3187 @@
+{
+ "capture_sha256": "7f616a0b68e306b0f6c85ec98c0de01fd812e667accd5a8b83799281a7f6630b",
+ "case_verdicts": [
+  {
+   "columns": "flag boolean, p1 geometry(Point,4326), p2 geometry(Point,4326), q geometry(Polygon,4326), s geometry(Polygon,3857), g geography, b bytea, i int4, f float8, t text",
+   "expression": "CASE WHEN v.flag THEN v.p1 ELSE v.p2 END",
+   "name": "same-typmod",
+   "statement_typmod": 1107460,
+   "type": "geometry(Point,4326)"
+  },
+  {
+   "columns": "flag boolean, p1 geometry(Point,4326), p2 geometry(Point,4326), q geometry(Polygon,4326), s geometry(Polygon,3857), g geography, b bytea, i int4, f float8, t text",
+   "expression": "COALESCE(v.p1, v.p2)",
+   "name": "coalesce-same-typmod",
+   "statement_typmod": 1107460,
+   "type": "geometry(Point,4326)"
+  },
+  {
+   "columns": "flag boolean, p1 geometry(Point,4326), p2 geometry(Point,4326), q geometry(Polygon,4326), s geometry(Polygon,3857), g geography, b bytea, i int4, f float8, t text",
+   "expression": "CASE WHEN v.flag THEN v.p1 END",
+   "name": "without-else",
+   "statement_typmod": -1,
+   "type": "geometry"
+  },
+  {
+   "columns": "flag boolean, p1 geometry(Point,4326), p2 geometry(Point,4326), q geometry(Polygon,4326), s geometry(Polygon,3857), g geography, b bytea, i int4, f float8, t text",
+   "expression": "CASE WHEN v.flag THEN v.p1 ELSE NULL::geometry END",
+   "name": "else-typed-null",
+   "statement_typmod": -1,
+   "type": "geometry"
+  },
+  {
+   "columns": "flag boolean, p1 geometry(Point,4326), p2 geometry(Point,4326), q geometry(Polygon,4326), s geometry(Polygon,3857), g geography, b bytea, i int4, f float8, t text",
+   "expression": "CASE WHEN v.flag THEN v.p1 ELSE NULL END",
+   "name": "else-untyped-null",
+   "statement_typmod": -1,
+   "type": "geometry"
+  },
+  {
+   "columns": "flag boolean, p1 geometry(Point,4326), p2 geometry(Point,4326), q geometry(Polygon,4326), s geometry(Polygon,3857), g geography, b bytea, i int4, f float8, t text",
+   "expression": "COALESCE(v.p1, NULL)",
+   "name": "coalesce-null",
+   "statement_typmod": -1,
+   "type": "geometry(Point,4326)"
+  },
+  {
+   "columns": "flag boolean, p1 geometry(Point,4326), p2 geometry(Point,4326), q geometry(Polygon,4326), s geometry(Polygon,3857), g geography, b bytea, i int4, f float8, t text",
+   "expression": "CASE WHEN v.flag THEN v.p1 ELSE v.q END",
+   "name": "different-family",
+   "statement_typmod": -1,
+   "type": "geometry"
+  },
+  {
+   "columns": "flag boolean, p1 geometry(Point,4326), p2 geometry(Point,4326), q geometry(Polygon,4326), s geometry(Polygon,3857), g geography, b bytea, i int4, f float8, t text",
+   "expression": "CASE WHEN v.flag THEN v.p1 ELSE v.s END",
+   "name": "different-srid",
+   "statement_typmod": -1,
+   "type": "geometry"
+  },
+  {
+   "columns": "flag boolean, p1 geometry(Point,4326), p2 geometry(Point,4326), q geometry(Polygon,4326), s geometry(Polygon,3857), g geography, b bytea, i int4, f float8, t text",
+   "expression": "COALESCE(v.p1, v.s)",
+   "name": "coalesce-different-srid",
+   "statement_typmod": -1,
+   "type": "geometry"
+  },
+  {
+   "columns": "flag boolean, p1 geometry(Point,4326), p2 geometry(Point,4326), q geometry(Polygon,4326), s geometry(Polygon,3857), g geography, b bytea, i int4, f float8, t text",
+   "expression": "CASE WHEN v.flag THEN v.p1 ELSE v.b END",
+   "name": "geometry-then-bytea",
+   "statement_typmod": -1,
+   "type": "bytea"
+  },
+  {
+   "columns": "flag boolean, p1 geometry(Point,4326), p2 geometry(Point,4326), q geometry(Polygon,4326), s geometry(Polygon,3857), g geography, b bytea, i int4, f float8, t text",
+   "expression": "CASE WHEN v.flag THEN v.b ELSE v.p1 END",
+   "name": "bytea-then-geometry",
+   "statement_typmod": -1,
+   "type": "geometry"
+  },
+  {
+   "columns": "flag boolean, p1 geometry(Point,4326), p2 geometry(Point,4326), q geometry(Polygon,4326), s geometry(Polygon,3857), g geography, b bytea, i int4, f float8, t text",
+   "expression": "CASE WHEN v.flag THEN v.p1 ELSE v.g END",
+   "name": "geometry-geography",
+   "statement_typmod": -1,
+   "type": "geography"
+  },
+  {
+   "columns": "flag boolean, p1 geometry(Point,4326), p2 geometry(Point,4326), q geometry(Polygon,4326), s geometry(Polygon,3857), g geography, b bytea, i int4, f float8, t text",
+   "expression": "CASE WHEN v.flag THEN v.g ELSE v.g END",
+   "name": "geography-geography",
+   "statement_typmod": -1,
+   "type": "geography"
+  },
+  {
+   "columns": "flag boolean, p1 geometry(Point,4326), p2 geometry(Point,4326), q geometry(Polygon,4326), s geometry(Polygon,3857), g geography, b bytea, i int4, f float8, t text",
+   "expression": "CASE WHEN v.flag THEN v.g ELSE v.b END",
+   "name": "geography-bytea",
+   "statement_typmod": -1,
+   "type": "bytea"
+  },
+  {
+   "columns": "flag boolean, p1 geometry(Point,4326), p2 geometry(Point,4326), q geometry(Polygon,4326), s geometry(Polygon,3857), g geography, b bytea, i int4, f float8, t text",
+   "expression": "CASE WHEN v.flag THEN v.b ELSE v.b END",
+   "name": "bytea-bytea",
+   "statement_typmod": -1,
+   "type": "bytea"
+  },
+  {
+   "columns": "flag boolean, p1 geometry(Point,4326), p2 geometry(Point,4326), q geometry(Polygon,4326), s geometry(Polygon,3857), g geography, b bytea, i int4, f float8, t text",
+   "error": {
+    "message": "CASE types integer and geometry cannot be matched",
+    "sqlstate": "42804"
+   },
+   "expression": "CASE WHEN v.flag THEN v.p1 ELSE v.i END",
+   "name": "geometry-int4"
+  },
+  {
+   "columns": "flag boolean, p1 geometry(Point,4326), p2 geometry(Point,4326), q geometry(Polygon,4326), s geometry(Polygon,3857), g geography, b bytea, i int4, f float8, t text",
+   "error": {
+    "message": "CASE types geometry and integer cannot be matched",
+    "sqlstate": "42804"
+   },
+   "expression": "CASE WHEN v.flag THEN v.i ELSE v.p1 END",
+   "name": "int4-geometry"
+  },
+  {
+   "columns": "flag boolean, p1 geometry(Point,4326), p2 geometry(Point,4326), q geometry(Polygon,4326), s geometry(Polygon,3857), g geography, b bytea, i int4, f float8, t text",
+   "error": {
+    "message": "CASE types double precision and geometry cannot be matched",
+    "sqlstate": "42804"
+   },
+   "expression": "CASE WHEN v.flag THEN v.p1 ELSE v.f END",
+   "name": "geometry-float8"
+  },
+  {
+   "columns": "flag boolean, p1 geometry(Point,4326), p2 geometry(Point,4326), q geometry(Polygon,4326), s geometry(Polygon,3857), g geography, b bytea, i int4, f float8, t text",
+   "error": {
+    "message": "CASE types text and geometry cannot be matched",
+    "sqlstate": "42804"
+   },
+   "expression": "CASE WHEN v.flag THEN v.p1 ELSE v.t END",
+   "name": "geometry-text"
+  },
+  {
+   "columns": "flag boolean, p1 geometry(Point,4326), p2 geometry(Point,4326), q geometry(Polygon,4326), s geometry(Polygon,3857), g geography, b bytea, i int4, f float8, t text",
+   "error": {
+    "message": "argument of CASE/WHEN must be type boolean, not type integer",
+    "sqlstate": "42804"
+   },
+   "expression": "CASE WHEN v.i THEN v.p1 ELSE v.p2 END",
+   "name": "non-boolean-condition"
+  },
+  {
+   "columns": "flag boolean, p1 geometry(Point,4326), p2 geometry(Point,4326), q geometry(Polygon,4326), s geometry(Polygon,3857), g geography, b bytea, i int4, f float8, t text",
+   "error": {
+    "message": "argument of CASE/WHEN must be type boolean, not type geometry",
+    "sqlstate": "42804"
+   },
+   "expression": "CASE WHEN v.p1 THEN v.p1 ELSE v.p2 END",
+   "name": "geometry-condition"
+  }
+ ],
+ "cases": [
+  {
+   "error": null,
+   "kinds": "iifgf",
+   "name": "logical-geometry",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "iif",
+   "name": "logical-unread",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "iitfffff",
+   "name": "measures",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ill",
+   "name": "lengths",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "il",
+   "name": "lengths-sorted",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "iml",
+   "name": "lengths-beside-pair-metric",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ill",
+   "name": "path-lengths",
+   "ordered": true,
+   "reference_defects": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "iddddd",
+   "name": "lengths-of-nonlinear-operands",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itt",
+   "name": "geometry-type-names",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itt",
+   "name": "collection-type-names",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "if",
+   "name": "collection-areas-filtered",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "iffifcf",
+   "name": "collection-measures-behind-case",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "i",
+   "name": "collection-areas-behind-and",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "if",
+   "name": "collection-areas",
+   "ordered": false,
+   "refusal": {
+    "code": "CUGEO_GEOMETRY_CUDF_BACKEND_MISMATCH",
+    "reason": "unsupported geometry family GeometryCollection"
+   }
+  },
+  {
+   "error": null,
+   "kinds": "it",
+   "name": "geometry-type-of-m",
+   "ordered": false,
+   "refusal": {
+    "code": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+    "reason": "GeometryType of an XYM record is not computed"
+   }
+  },
+  {
+   "error": null,
+   "kinds": "iccb",
+   "name": "centroids",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "iccb",
+   "name": "guarded-centroids",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ib",
+   "name": "guarded-centroids-without-else",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "iti",
+   "name": "guarded-geometry-of-two-calls",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ib",
+   "name": "geometry-case-of-null-arms",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ic",
+   "name": "geometry-case-centroid-or-original",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ic",
+   "name": "geometry-case-original-or-centroid",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ifs",
+   "name": "geometry-case-without-else",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ic",
+   "name": "geometry-case-of-two-calls",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ic",
+   "name": "geometry-case-nested-with-constant",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "iss",
+   "name": "geometry-case-all-null",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "is",
+   "name": "geometry-case-zero-rows",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ic",
+   "name": "geometry-case-filtered-top-k",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ic",
+   "name": "geometry-case-sort-key",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "iib",
+   "name": "geometry-case-consumers",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "iibf",
+   "name": "geometry-case-point-lead-consumers",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ib",
+   "name": "geometry-case-point-lead-topology",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "is",
+   "name": "geometry-case-scalar-subquery-null",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ic",
+   "name": "geometry-case-excluded-raise",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": {
+    "code": "CUGEO_GEOMETRY_CUDF_NON_FINITE_DISTANCE",
+    "divergence": null,
+    "postgresql": {
+     "message": "GEOSBuffer: IllegalArgumentException: BufferOp::getResultGeometry distance must be a finite value",
+     "sqlstate": "XX000"
+    },
+    "sqlstate": "XX000"
+   },
+   "kinds": "is",
+   "name": "geometry-case-selected-raise",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": {
+    "code": "TypeMismatch",
+    "divergence": {
+     "cugeo_message": "the values have no common type",
+     "reason": "cuGeo's message lacks PostgreSQL's types",
+     "wording": true
+    },
+    "postgresql": {
+     "message": "CASE types integer and geometry cannot be matched",
+     "sqlstate": "42804"
+    },
+    "sqlstate": null
+   },
+   "kinds": "it",
+   "name": "geometry-case-beside-integer",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itifffc",
+   "name": "envelopes",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "is",
+   "name": "convex-hulls",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itifffb",
+   "name": "convex-hull-measures",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "if",
+   "name": "convex-hull-solidity",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "is",
+   "name": "convex-hull-with-z-or-m",
+   "ordered": false,
+   "refusal": {
+    "code": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+    "reason": "would keep the Z or M ordinates"
+   }
+  },
+  {
+   "error": null,
+   "kinds": "fif",
+   "name": "convex-hull-beside-point-hull",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "if",
+   "name": "convex-hull-keyed-point-hull",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "if",
+   "name": "convex-hull-having-beside-point-hull",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "if",
+   "name": "fill-ratio",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "tiif",
+   "name": "type-groups",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "i",
+   "name": "filtered-by-measure",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ifc",
+   "name": "largest-areas",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "iaiab",
+   "name": "point-buffers",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "iaia",
+   "name": "buffers-of-every-family",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itt",
+   "name": "buffers-quad-segs-4",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itt",
+   "name": "buffers-quad-segs-16",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "iiaiaia",
+   "name": "buffer-integer-resolutions",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ittt",
+   "name": "buffer-null-options",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "iiaia",
+   "name": "buffer-numeric-prefixes",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": {
+    "code": "CUGEO_GEOMETRY_CUDF_INVALID_BUFFER_STYLE",
+    "divergence": {
+     "cugeo_message": "invalid buffer style",
+     "reason": "the native Buffer body reports the invalid-style class without echoing the parameter",
+     "wording": true
+    },
+    "postgresql": {
+     "message": "Invalid buffer parameter: unknown (accept: 'endcap', 'join', 'mitre_limit', 'miter_limit', 'quad_segs' and 'side')",
+     "sqlstate": "XX000"
+    },
+    "sqlstate": "XX000"
+   },
+   "kinds": "it",
+   "name": "buffer-invalid-style-nonempty",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": {
+    "code": "CUGEO_GEOMETRY_CUDF_INVALID_BUFFER_STYLE",
+    "divergence": {
+     "cugeo_message": "invalid buffer style",
+     "reason": "the native Buffer body reports the invalid-style class without echoing the parameter",
+     "wording": true
+    },
+    "postgresql": {
+     "message": "Invalid buffer parameter: unknown (accept: 'endcap', 'join', 'mitre_limit', 'miter_limit', 'quad_segs' and 'side')",
+     "sqlstate": "XX000"
+    },
+    "sqlstate": "XX000"
+   },
+   "kinds": "it",
+   "name": "buffer-invalid-style-before-nan",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itb",
+   "name": "buffer-invalid-style-empty-and-null",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "it",
+   "name": "buffer-invalid-style-filtered-out",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ib",
+   "name": "buffer-invalid-style-inactive-point",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": {
+    "code": "CUGEO_GEOMETRY_CUDF_INVALID_BUFFER_STYLE",
+    "divergence": {
+     "cugeo_message": "invalid buffer style",
+     "reason": "the native Buffer body reports the invalid-style class without echoing the parameter",
+     "wording": true
+    },
+    "postgresql": {
+     "message": "Invalid buffer parameter: unknown (accept: 'endcap', 'join', 'mitre_limit', 'miter_limit', 'quad_segs' and 'side')",
+     "sqlstate": "XX000"
+    },
+    "sqlstate": "XX000"
+   },
+   "kinds": "ib",
+   "name": "buffer-invalid-style-active-point",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ia",
+   "name": "buffer-guarded-by-case",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "i",
+   "name": "buffer-guarded-by-and",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "i",
+   "name": "buffer-guarded-by-or",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ia",
+   "name": "buffer-snap-rounded",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": {
+    "code": "CUGEO_GEOMETRY_CUDF_NON_FINITE_DISTANCE",
+    "divergence": null,
+    "postgresql": {
+     "message": "GEOSBuffer: IllegalArgumentException: BufferOp::getResultGeometry distance must be a finite value",
+     "sqlstate": "XX000"
+    },
+    "sqlstate": "XX000"
+   },
+   "kinds": "ia",
+   "name": "buffer-nan-distance",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": {
+    "code": "CUGEO_GEOMETRY_CUDF_NON_FINITE_DISTANCE",
+    "divergence": null,
+    "postgresql": {
+     "message": "GEOSBuffer: IllegalArgumentException: BufferOp::getResultGeometry distance must be a finite value",
+     "sqlstate": "XX000"
+    },
+    "sqlstate": "XX000"
+   },
+   "kinds": "ia",
+   "name": "buffer-infinite-distance",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": {
+    "code": "CUGEO_GEOMETRY_CUDF_NON_FINITE_DISTANCE",
+    "divergence": null,
+    "postgresql": {
+     "message": "GEOSBuffer: IllegalArgumentException: BufferOp::getResultGeometry distance must be a finite value",
+     "sqlstate": "XX000"
+    },
+    "sqlstate": "XX000"
+   },
+   "kinds": "ia",
+   "name": "buffer-negative-infinite-distance",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": {
+    "code": "CUGEO_GEOMETRY_CUDF_NON_FINITE_DISTANCE",
+    "divergence": null,
+    "postgresql": {
+     "message": "GEOSBuffer: IllegalArgumentException: BufferOp::getResultGeometry distance must be a finite value",
+     "sqlstate": "XX000"
+    },
+    "sqlstate": "XX000"
+   },
+   "kinds": "ii",
+   "name": "buffer-non-finite-distance-of-one-point",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ibti",
+   "name": "buffer-non-finite-distances-of-empty-and-null-rows",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ii",
+   "name": "buffer-non-finite-distance-guarded-by-case",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ii",
+   "name": "buffer-non-finite-distance-of-an-empty-scalar-subquery",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": {
+    "code": "CUGEO_GEOMETRY_CUDF_NON_FINITE_DISTANCE",
+    "divergence": null,
+    "postgresql": {
+     "message": "GEOSBuffer: IllegalArgumentException: BufferOp::getResultGeometry distance must be a finite value",
+     "sqlstate": "XX000"
+    },
+    "sqlstate": "XX000"
+   },
+   "kinds": "ii",
+   "name": "buffer-non-finite-distance-of-a-literal",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "iacf",
+   "name": "derivations-of-literals",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ii",
+   "name": "buffer-non-finite-distance-below-top-k",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "i",
+   "name": "buffer-non-finite-distance-below-limit",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "if",
+   "name": "point-accessor-of-a-buffer-of-null-rows",
+   "ordered": false,
+   "refusal": {
+    "code": null,
+    "reason": "needs a Point operand"
+   }
+  },
+  {
+   "error": {
+    "code": "CUGEO_GEOMETRY_CUDF_NEGATIVE_RADIUS",
+    "divergence": null,
+    "postgresql": {
+     "message": "Tolerance cannot be less than zero",
+     "sqlstate": "XX000"
+    },
+    "sqlstate": "XX000"
+   },
+   "kinds": "ib",
+   "name": "dwithin-negative-radius",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": {
+    "code": "CUGEO_GEOMETRY_CUDF_NEGATIVE_RADIUS",
+    "divergence": null,
+    "postgresql": {
+     "message": "Tolerance cannot be less than zero",
+     "sqlstate": "XX000"
+    },
+    "sqlstate": "XX000"
+   },
+   "kinds": "ib",
+   "name": "dwithin-negative-radius-of-empty-rows",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ib",
+   "name": "dwithin-negative-radius-of-null-rows",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ib",
+   "name": "dwithin-negative-radius-in-a-case-arm",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "i",
+   "name": "dwithin-negative-radius-after-a-guard",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ib",
+   "name": "dwithin-negative-zero-radius",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": {
+    "code": "CUGEO_GEOMETRY_CUDF_NEGATIVE_RADIUS",
+    "divergence": null,
+    "postgresql": {
+     "message": "Tolerance cannot be less than zero",
+     "sqlstate": "XX000"
+    },
+    "sqlstate": "XX000"
+   },
+   "kinds": "iib",
+   "name": "pair-dwithin-negative-radius",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ttttttttttttttttttt",
+   "name": "extract-numeric",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ifffffff",
+   "name": "date-part-float",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ittttttff",
+   "name": "extract-date",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itttt",
+   "name": "extract-julian",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itt",
+   "name": "extract-julian-date",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "tttttttttttttttt",
+   "name": "extract-julian-scales",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": {
+    "code": "Unsupported",
+    "divergence": null,
+    "postgresql": {
+     "message": "unit \"hour\" not supported for type date",
+     "sqlstate": "0A000"
+    },
+    "sqlstate": "0A000"
+   },
+   "kinds": "it",
+   "name": "extract-date-time-field",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ii",
+   "name": "hour-groups",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "fii",
+   "name": "floor-buckets",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "iff",
+   "name": "checked-division",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": {
+    "code": "CUGEO_GEOMETRY_CUDF_DIVISION_BY_ZERO",
+    "divergence": null,
+    "postgresql": {
+     "message": "division by zero",
+     "sqlstate": "22012"
+    },
+    "sqlstate": "22012"
+   },
+   "kinds": "if",
+   "name": "division-by-zero",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "iffb",
+   "name": "distances-of-every-family",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "iifb",
+   "name": "pair-distances-of-every-family",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "if",
+   "name": "nearest-from-every-family",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "if",
+   "name": "nearest-to-every-family",
+   "ordered": false,
+   "refusal": {
+    "code": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+    "reason": "a target index holds Point, LineString, Polygon or MultiPolygon rows"
+   }
+  },
+  {
+   "error": null,
+   "kinds": "icti",
+   "name": "two-reads-equi-join",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "i",
+   "name": "order-by-geometry",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ii",
+   "name": "order-by-geometry-desc-top",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "iiii",
+   "name": "order-by-geometry-window-peers",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ii",
+   "name": "order-by-joined-centroid",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "i",
+   "name": "order-by-line-count-bytes",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "i",
+   "name": "order-by-line-count-bytes-desc-top",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "iii",
+   "name": "order-by-line-count-bytes-window",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "i",
+   "name": "order-by-geometry-with-z-or-m",
+   "ordered": true,
+   "refusal": {
+    "code": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+    "reason": "would keep the Z or M ordinates"
+   }
+  },
+  {
+   "error": null,
+   "kinds": "igggggggg",
+   "name": "set-srid-source-labels",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "iggggg",
+   "name": "set-srid-source-labels-edges",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itg",
+   "name": "set-srid-non-finite-point",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "icga",
+   "name": "set-srid-computed",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "iggg",
+   "name": "set-srid-relabel",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "igg",
+   "name": "set-srid-constants",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "icfibt",
+   "name": "set-srid-measures",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ibf",
+   "name": "set-srid-measure-predicates",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ibb",
+   "name": "set-srid-intersects",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ig",
+   "name": "set-srid-filter-top",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "i",
+   "name": "set-srid-order-key",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ig",
+   "name": "set-srid-with-z-or-m",
+   "ordered": true,
+   "refusal": {
+    "code": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+    "reason": "would keep the Z or M ordinates"
+   }
+  },
+  {
+   "error": {
+    "code": "CUGEO_GEOMETRY_CUDF_MIXED_SRID",
+    "divergence": null,
+    "postgresql": {
+     "message": "LWGEOM_dwithin: Operation on mixed SRID geometries (Point, 4326) != (Point, 0)",
+     "sqlstate": "XX000"
+    },
+    "sqlstate": "XX000"
+   },
+   "kinds": "i",
+   "name": "set-srid-mixed-with-unlabeled",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": {
+    "code": "CUGEO_GEOMETRY_CUDF_MIXED_SRID",
+    "divergence": null,
+    "postgresql": {
+     "message": "LWGEOM_dwithin: Operation on mixed SRID geometries (Point, 4326) != (Point, 3857)",
+     "sqlstate": "XX000"
+    },
+    "sqlstate": "XX000"
+   },
+   "kinds": "ib",
+   "name": "set-srid-mixed-labels",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ii",
+   "name": "set-srid-point-region-join",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ii",
+   "name": "set-srid-source-point-region-join",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ii",
+   "name": "set-srid-source-point-polygon-join",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": {
+    "code": "CUGEO_GEOMETRY_CUDF_MIXED_SRID",
+    "divergence": null,
+    "postgresql": {
+     "message": "ST_Intersects: Operation on mixed SRID geometries (Point, 4326) != (Polygon, 0)",
+     "sqlstate": "XX000"
+    },
+    "sqlstate": "XX000"
+   },
+   "kinds": "ii",
+   "name": "set-srid-mixed-join",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "igggg",
+   "name": "set-srid-wkb-column",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "iggg",
+   "name": "set-srid-collection-extract",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ii",
+   "name": "set-srid-source-pair-dwithin-join",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ib",
+   "name": "set-srid-row-pair",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ii",
+   "name": "set-srid-source-pair-join",
+   "ordered": false,
+   "refusal": {
+    "code": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+    "reason": "decode-only family: unsupported geometry family MultiPoint"
+   }
+  },
+  {
+   "error": null,
+   "kinds": "ii",
+   "name": "set-srid-source-pair-join-unlabeled",
+   "ordered": false,
+   "refusal": {
+    "code": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+    "reason": "decode-only family: unsupported geometry family MultiPoint"
+   }
+  },
+  {
+   "error": null,
+   "kinds": "ibfgg",
+   "name": "set-srid-projected-pair",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ii",
+   "name": "set-srid-projected-join",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "g",
+   "name": "collect-envelope-global",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "igi",
+   "name": "collect-envelope-grouped",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ig",
+   "name": "collect-envelope-degenerate",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "g",
+   "name": "collect-envelope-all-null",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "g",
+   "name": "collect-envelope-zero-rows",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ig",
+   "name": "collect-envelope-zero-groups",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "g",
+   "name": "collect-envelope-labeled",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ifg",
+   "name": "collect-envelope-having",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ig",
+   "name": "collect-envelope-signed-zero",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "g",
+   "name": "collect-envelope-signed-zero-point",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "g",
+   "name": "collect-envelope-signed-zero-tie",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "g",
+   "name": "collect-envelope-nan",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "g",
+   "name": "collect-envelope-every-nan",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "g",
+   "name": "collect-envelope-all-empty",
+   "ordered": false,
+   "refusal": {
+    "code": "CUGEO_GEOMETRY_CUDF_BACKEND_MISMATCH",
+    "reason": null
+   }
+  },
+  {
+   "error": null,
+   "kinds": "g",
+   "name": "collect-envelope-z",
+   "ordered": false,
+   "refusal": {
+    "code": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+    "reason": null
+   }
+  },
+  {
+   "error": null,
+   "kinds": "g",
+   "name": "collect-envelope-collection",
+   "ordered": false,
+   "refusal": {
+    "code": "CUGEO_GEOMETRY_CUDF_BACKEND_MISMATCH",
+    "reason": "unsupported geometry family GeometryCollection"
+   }
+  },
+  {
+   "error": null,
+   "kinds": "ii",
+   "name": "set-srid-declared-point-point-join",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ii",
+   "name": "set-srid-declared-point-polygon-join",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ii",
+   "name": "set-srid-declared-polygon-point-join",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ii",
+   "name": "set-srid-declared-polygon-polygon-join",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "if",
+   "name": "set-srid-row-distance",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "iif",
+   "name": "set-srid-projected-knn",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "iif",
+   "name": "set-srid-source-knn",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "igg",
+   "name": "set-srid-registered-rows",
+   "ordered": true,
+   "refusal": null,
+   "registered": {
+    "labeled": "SELECT id, ST_SetSRID(ST_GeomFromWKB(geom), 4326) AS g FROM flat"
+   }
+  },
+  {
+   "error": null,
+   "kinds": "i",
+   "name": "set-srid-registered-predicate",
+   "ordered": false,
+   "refusal": null,
+   "registered": {
+    "labeled": "SELECT id, ST_SetSRID(ST_GeomFromWKB(geom), 4326) AS g FROM flat"
+   }
+  },
+  {
+   "error": null,
+   "kinds": "i",
+   "name": "set-srid-registered-row-pair",
+   "ordered": false,
+   "refusal": null,
+   "registered": {
+    "labeled": "SELECT id, ST_SetSRID(ST_GeomFromWKB(geom), 4326) AS g FROM flat"
+   }
+  },
+  {
+   "error": null,
+   "kinds": "ibmiii",
+   "name": "set-srid-registered-pair-values",
+   "ordered": true,
+   "refusal": null,
+   "registered": {
+    "labeled": "SELECT id, ST_SetSRID(ST_Centroid(ST_GeomFromWKB(geom)), 4326) AS g, ST_SetSRID(ST_Centroid(ST_Envelope(ST_GeomFromWKB(geom))), 4326) AS r FROM flat"
+   }
+  },
+  {
+   "error": null,
+   "kinds": "ibm",
+   "name": "set-srid-registered-projected-pair",
+   "ordered": true,
+   "refusal": null,
+   "registered": {
+    "labeled": "SELECT id, ST_SetSRID(ST_Centroid(ST_GeomFromWKB(geom)), 4326) AS g, ST_SetSRID(ST_Centroid(ST_Envelope(ST_GeomFromWKB(geom))), 4326) AS r FROM flat"
+   }
+  },
+  {
+   "error": null,
+   "kinds": "ii",
+   "name": "set-srid-registered-dwithin-join",
+   "ordered": false,
+   "refusal": null,
+   "registered": {
+    "labeled": "SELECT id, ST_SetSRID(ST_Centroid(ST_GeomFromWKB(geom)), 4326) AS g, ST_SetSRID(ST_Centroid(ST_Envelope(ST_GeomFromWKB(geom))), 4326) AS r FROM flat"
+   }
+  },
+  {
+   "error": null,
+   "kinds": "iim",
+   "name": "set-srid-registered-knn",
+   "ordered": false,
+   "refusal": null,
+   "registered": {
+    "labeled": "SELECT id, ST_SetSRID(ST_Centroid(ST_GeomFromWKB(geom)), 4326) AS g, ST_SetSRID(ST_Centroid(ST_Envelope(ST_GeomFromWKB(geom))), 4326) AS r FROM flat"
+   }
+  },
+  {
+   "error": {
+    "code": "CUGEO_GEOMETRY_CUDF_MIXED_SRID",
+    "divergence": null,
+    "postgresql": {
+     "message": "LWGEOM_dwithin: Operation on mixed SRID geometries (Point, 4326) != (Point, 0)",
+     "sqlstate": "XX000"
+    },
+    "sqlstate": "XX000"
+   },
+   "kinds": "i",
+   "name": "set-srid-registered-mixed-srid",
+   "ordered": false,
+   "refusal": null,
+   "registered": {
+    "labeled": "SELECT id, ST_SetSRID(ST_GeomFromWKB(geom), 4326) AS g FROM flat"
+   }
+  },
+  {
+   "error": null,
+   "kinds": "iim",
+   "name": "set-srid-registered-projected-knn",
+   "ordered": false,
+   "refusal": null,
+   "registered": {
+    "labeled": "SELECT id, ST_SetSRID(ST_Centroid(ST_GeomFromWKB(geom)), 4326) AS g, ST_SetSRID(ST_Centroid(ST_Envelope(ST_GeomFromWKB(geom))), 4326) AS r FROM flat"
+   }
+  },
+  {
+   "error": null,
+   "kinds": "k",
+   "name": "one-row-limit-one",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "k",
+   "name": "one-row-limit-zero",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "imf",
+   "name": "one-row-key-filter",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "imfbb",
+   "name": "one-row-metrics-from-1",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "imfbb",
+   "name": "one-row-metrics-from-2",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "imfbb",
+   "name": "one-row-metrics-from-3",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "imfbb",
+   "name": "one-row-metrics-from-4",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "imfbb",
+   "name": "one-row-metrics-from-6",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "imfbb",
+   "name": "one-row-metrics-from-7",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "imfbb",
+   "name": "one-row-metrics-limit-zero",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "i",
+   "name": "one-row-distance-filter-limit-zero",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "i",
+   "name": "one-row-filter",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "mfb",
+   "name": "one-row-join-of-two",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "imf",
+   "name": "one-row-broadcast-end",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "imm",
+   "name": "one-row-literal-end",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "a",
+   "name": "one-row-buffer-from-4",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "a",
+   "name": "one-row-buffer-from-5",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "fa",
+   "name": "one-row-buffer-of-literal-from-1",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "fa",
+   "name": "one-row-buffer-of-literal-from-4",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "fa",
+   "name": "one-row-buffer-of-literal-from-7",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "fa",
+   "name": "one-row-buffer-of-literal-aggregate",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ia",
+   "name": "pair-buffer-inner",
+   "ordered": false,
+   "refusal": {
+    "code": null,
+    "reason": "distance"
+   }
+  },
+  {
+   "error": null,
+   "kinds": "ia",
+   "name": "pair-buffer-inner-reversed",
+   "ordered": false,
+   "refusal": {
+    "code": null,
+    "reason": "distance"
+   }
+  },
+  {
+   "error": null,
+   "kinds": "ia",
+   "name": "pair-buffer-both-one",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ia",
+   "name": "pair-buffer-left",
+   "ordered": false,
+   "refusal": {
+    "code": null,
+    "reason": "distance"
+   }
+  },
+  {
+   "error": null,
+   "kinds": "ia",
+   "name": "pair-buffer-left-multirow-literal",
+   "ordered": false,
+   "refusal": {
+    "code": null,
+    "reason": "distance"
+   }
+  },
+  {
+   "error": null,
+   "kinds": "ii",
+   "name": "pair-buffer-left-distance-on",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ii",
+   "name": "pair-buffer-left-one-distance-on",
+   "ordered": false,
+   "refusal": {
+    "code": null,
+    "reason": "distance"
+   }
+  },
+  {
+   "error": null,
+   "kinds": "ia",
+   "name": "pair-buffer-global-aggregate",
+   "ordered": false,
+   "refusal": {
+    "code": null,
+    "reason": "distance"
+   }
+  },
+  {
+   "error": null,
+   "kinds": "a",
+   "name": "pair-buffer-aggregate-argument",
+   "ordered": false,
+   "refusal": {
+    "code": null,
+    "reason": "distance"
+   }
+  },
+  {
+   "error": null,
+   "kinds": "i",
+   "name": "pair-buffer-where",
+   "ordered": false,
+   "refusal": {
+    "code": null,
+    "reason": "distance"
+   }
+  },
+  {
+   "error": null,
+   "kinds": "ia",
+   "name": "pair-buffer-multirow-literal",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ia",
+   "name": "pair-buffer-broadcast",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itddgddbi",
+   "name": "constructor-makepoint",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itddgddbi",
+   "name": "constructor-point",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itddgddbi",
+   "name": "constructor-srid-zero",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itddgddbi",
+   "name": "constructor-scalar-y",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itddgddbi",
+   "name": "constructor-scalar-x",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itddgddbi",
+   "name": "constructor-coerced",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itddgddbi",
+   "name": "constructor-srid-null",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itgbi",
+   "name": "constructor-case-source",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itgbi",
+   "name": "constructor-case-source-topk",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itgbi",
+   "name": "constructor-case-constructor",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itgbi",
+   "name": "constructor-case-constructor-topk",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itgbi",
+   "name": "constructor-case-region",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itgbi",
+   "name": "constructor-case-region-topk",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itgbi",
+   "name": "constructor-case-null",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itgbi",
+   "name": "constructor-case-null-topk",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itgbi",
+   "name": "constructor-filter",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itgbi",
+   "name": "constructor-filter-topk",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itgbi",
+   "name": "constructor-cte",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itgbi",
+   "name": "constructor-cte-topk",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itgbi",
+   "name": "constructor-fanout",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itgbi",
+   "name": "constructor-fanout-topk",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itd",
+   "name": "constructor-guard",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": {
+    "code": "CUGEO_GEOMETRY_CUDF_DIVISION_BY_ZERO",
+    "divergence": null,
+    "postgresql": {
+     "message": "division by zero",
+     "sqlstate": "22012"
+    },
+    "sqlstate": "22012"
+   },
+   "kinds": "itd",
+   "name": "constructor-guard-raises",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itig",
+   "name": "constructor-spatial-join",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itg",
+   "name": "constructor-and",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itg",
+   "name": "constructor-or",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "t",
+   "name": "constructor-qual-constructor-first",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "t",
+   "name": "constructor-qual-arithmetic-first",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itg",
+   "name": "constructor-limit",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itg",
+   "name": "constructor-zero",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itddddgbitdddd",
+   "name": "constructor-envelope-columns",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itddddgbitdddd",
+   "name": "constructor-envelope-srid-zero",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itddddgbitdddd",
+   "name": "constructor-envelope-srid-null",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itddddgbitdddd",
+   "name": "constructor-envelope-scalar",
+   "ordered": true,
+   "reference_defect": "ST_XMin..ST_YMax: PostGIS's running box keeps a NaN only where it is the ring's last ordinate; expected values are IEEE 754-2019 minimum and maximum (NaN for an axis holding a NaN)",
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itddddgbitdddd",
+   "name": "constructor-envelope-coerced",
+   "ordered": true,
+   "reference_defect": "ST_XMin..ST_YMax: PostGIS's running box keeps a NaN only where it is the ring's last ordinate; expected values are IEEE 754-2019 minimum and maximum (NaN for an axis holding a NaN)",
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itddddgbitdddd",
+   "name": "constructor-envelope-repeated",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itddddgbitdddd",
+   "name": "constructor-envelope-repeated-swapped",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itgi",
+   "name": "constructor-envelope-case-source",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itgi",
+   "name": "constructor-envelope-case-source-topk",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itgi",
+   "name": "constructor-envelope-case-point",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itgi",
+   "name": "constructor-envelope-case-point-topk",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itgi",
+   "name": "constructor-envelope-case-null",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itgi",
+   "name": "constructor-envelope-case-null-topk",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itgi",
+   "name": "constructor-envelope-filter",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itgi",
+   "name": "constructor-envelope-filter-topk",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itgi",
+   "name": "constructor-envelope-fanout",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itgi",
+   "name": "constructor-envelope-fanout-topk",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": {
+    "code": "CUGEO_GEOMETRY_CUDF_DISTANCE_EVALUATION_FAILED",
+    "divergence": null,
+    "postgresql": {
+     "message": "ptarray_contains_point called on unclosed ring",
+     "sqlstate": "XX000"
+    },
+    "sqlstate": "XX000"
+   },
+   "kinds": "itd",
+   "name": "constructor-envelope-distance-raises",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itd",
+   "name": "constructor-envelope-distance-filter",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itd",
+   "name": "constructor-envelope-distance-case",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itd",
+   "name": "constructor-envelope-distance-and",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itd",
+   "name": "constructor-envelope-distance-or",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itd",
+   "name": "constructor-envelope-distance-limit",
+   "ordered": true,
+   "refusal": null
+  },
+  {
+   "error": {
+    "code": "CUGEO_GEOMETRY_CUDF_DISTANCE_EVALUATION_FAILED",
+    "divergence": null,
+    "postgresql": {
+     "message": "ptarray_contains_point called on unclosed ring",
+     "sqlstate": "XX000"
+    },
+    "sqlstate": "XX000"
+   },
+   "kinds": "itd",
+   "name": "constructor-envelope-projected-distance-raises",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itd",
+   "name": "constructor-envelope-projected-distance-coalesce",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": {
+    "code": "CUGEO_GEOMETRY_CUDF_DISTANCE_EVALUATION_FAILED",
+    "divergence": null,
+    "postgresql": {
+     "message": "ptarray_contains_point called on unclosed ring",
+     "sqlstate": "XX000"
+    },
+    "sqlstate": "XX000"
+   },
+   "kinds": "itb",
+   "name": "constructor-envelope-projected-dwithin-raises",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itb",
+   "name": "constructor-envelope-projected-dwithin-coalesce",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": {
+    "code": "CUGEO_GEOMETRY_CUDF_DISTANCE_EVALUATION_FAILED",
+    "divergence": null,
+    "postgresql": {
+     "message": "ptarray_contains_point called on unclosed ring",
+     "sqlstate": "XX000"
+    },
+    "sqlstate": "XX000"
+   },
+   "kinds": "itd",
+   "name": "constructor-envelope-subquery-distance-raises",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itd",
+   "name": "constructor-envelope-subquery-distance-coalesce",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": {
+    "code": "CUGEO_GEOMETRY_CUDF_DISTANCE_EVALUATION_FAILED",
+    "divergence": null,
+    "postgresql": {
+     "message": "ptarray_contains_point called on unclosed ring",
+     "sqlstate": "XX000"
+    },
+    "sqlstate": "XX000"
+   },
+   "kinds": "itb",
+   "name": "constructor-envelope-subquery-dwithin-raises",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itb",
+   "name": "constructor-envelope-subquery-dwithin-coalesce",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itd",
+   "name": "constructor-point-envelope-distance",
+   "ordered": false,
+   "refusal": {
+    "code": null,
+    "reason": "a computed per-row operand pairs only in ST_Intersects and ST_Contains"
+   }
+  },
+  {
+   "error": null,
+   "kinds": "ititgg",
+   "name": "constructor-point-envelope-intersects",
+   "ordered": false,
+   "refusal": {
+    "code": "CUGEO_GEOMETRY_CUDF_BACKEND_MISMATCH",
+    "reason": "with a non-finite X or Y"
+   }
+  },
+  {
+   "error": null,
+   "kinds": "ititgg",
+   "name": "constructor-point-envelope-intersects-finite",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "ititgg",
+   "name": "constructor-point-envelope-contains",
+   "ordered": false,
+   "refusal": {
+    "code": "CUGEO_GEOMETRY_CUDF_BACKEND_MISMATCH",
+    "reason": "with a non-finite X or Y"
+   }
+  },
+  {
+   "error": null,
+   "kinds": "ititgg",
+   "name": "constructor-point-envelope-contains-finite",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itit",
+   "name": "constructor-point-envelope-contains-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itit",
+   "name": "constructor-point-envelope-contains-labeled",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itit",
+   "name": "constructor-point-envelope-contains-case",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itit",
+   "name": "constructor-point-envelope-contains-coalesce",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itit",
+   "name": "constructor-point-envelope-contains-coalesce-projected",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "itg",
+   "name": "constructor-envelope-zero",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "iss",
+   "name": "join_point_required-buffer-left",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "isxs",
+   "name": "join_point_required-buffer-raw",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "iss",
+   "name": "join_point_required-buffer-direct",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "isc",
+   "name": "join_point_required-centroid-left",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "isxc",
+   "name": "join_point_required-centroid-raw",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "isc",
+   "name": "join_point_required-centroid-direct",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "iss",
+   "name": "join_point_nullable-buffer-left",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "isxs",
+   "name": "join_point_nullable-buffer-raw",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "iss",
+   "name": "join_point_nullable-buffer-direct",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "isc",
+   "name": "join_point_nullable-centroid-left",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "isxc",
+   "name": "join_point_nullable-centroid-raw",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "isc",
+   "name": "join_point_nullable-centroid-direct",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "iss",
+   "name": "join_polygon_required-buffer-left",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "isxs",
+   "name": "join_polygon_required-buffer-raw",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "iss",
+   "name": "join_polygon_required-buffer-direct",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "isc",
+   "name": "join_polygon_required-centroid-left",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "isxc",
+   "name": "join_polygon_required-centroid-raw",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "isc",
+   "name": "join_polygon_required-centroid-direct",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "iss",
+   "name": "join_polygon_nullable-buffer-left",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "isxs",
+   "name": "join_polygon_nullable-buffer-raw",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "iss",
+   "name": "join_polygon_nullable-buffer-direct",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "isc",
+   "name": "join_polygon_nullable-centroid-left",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "isxc",
+   "name": "join_polygon_nullable-centroid-raw",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "isc",
+   "name": "join_polygon_nullable-centroid-direct",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "isc",
+   "name": "join_point_nullable-case-left",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "isc",
+   "name": "join_point_nullable-case-null-page",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "isc",
+   "name": "join_polygon_nullable-case-left",
+   "ordered": false,
+   "refusal": null
+  },
+  {
+   "error": null,
+   "kinds": "isc",
+   "name": "join_polygon_nullable-case-null-page",
+   "ordered": false,
+   "refusal": null
+  }
+ ],
+ "generator": "tools/geometry_functions_file_fixture.py",
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\"",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "bounds.parquet": "84661d2007c970b0afab85cf545285559d68f60255bb97473c0482ee432c177e",
+  "buffer-guarded-by-and.sql": "6f3bee8936466840d683b4cc71120b6f2bb1e217d431bc62e9a37c5873246751",
+  "buffer-guarded-by-and.tsv": "7b90b6c82d45cab1f3b5f170e4b90c5545cd08cf90f6e6c28877b72e54da852b",
+  "buffer-guarded-by-case.sql": "ec8504594273b78bb5898aaf77f972a4532cff53e2f3ecec652f133753b8db4a",
+  "buffer-guarded-by-case.tsv": "840a42d6657e3fcc59b0abf48687425e940b7d261ac7eef4b65ed11df57579b3",
+  "buffer-guarded-by-or.sql": "943696ce2dbe1169baddc8d29eae657fb6f8fc59d4c3703905ee19561a667959",
+  "buffer-guarded-by-or.tsv": "acfe4f5e5d1787e8e54f06c2a7645385237d0d7c564743a7100e94826355025c",
+  "buffer-infinite-distance.sql": "1ccc49df96e660062128818113939102d327441fd1ecc09b0d225dcaa1fdcc1e",
+  "buffer-integer-resolutions.sql": "a95df63c33638e95ad6e727c3afb7c0dfba9c8687e4ca046ff2bbf425bb07446",
+  "buffer-integer-resolutions.tsv": "c4444e0390850477bcc441a5a6270f3f7a03eea963960bc46ccdeb28ca10dc76",
+  "buffer-invalid-style-active-point.sql": "1d377da52fbb6285f678e01567fb54389039326b8b3175a69dcb3ec01a7184c3",
+  "buffer-invalid-style-before-nan.sql": "4f88e401fc63cd2e57e0b71b35469656eee4274f223f0185216c29404b71e9a0",
+  "buffer-invalid-style-empty-and-null.sql": "98eb5cfe769ae710e75faf3f6d7fcef375034fcd82b4b789dde374c9856b8157",
+  "buffer-invalid-style-empty-and-null.tsv": "9ce6eec7e0dad394e7926cb7001f4fa62db74c3262480ac42759fd20ef60833f",
+  "buffer-invalid-style-filtered-out.sql": "d85a6c8846df493490e51ad4a846185868ee7d9294cfe96349cc76299456173e",
+  "buffer-invalid-style-filtered-out.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "buffer-invalid-style-inactive-point.sql": "3a926d1ddb8619f492fae48e4a500a9408721aede59bedd8e94353bafdc7258a",
+  "buffer-invalid-style-inactive-point.tsv": "71d7c971dba46ec355405329722f11f684d647b4a6a15537fa38b6fd960a4385",
+  "buffer-invalid-style-nonempty.sql": "9c0a66f182ddb38911a0b65cf0a18e92bc49561280ed1921bfd07d115d6ba609",
+  "buffer-nan-distance.sql": "508723d7979e6447e53b3771b9af9f52a2b935abe89047196337569eff7f940c",
+  "buffer-negative-infinite-distance.sql": "9a0e15941ab6504b9ec3401ef62b51a27230e6452506558d5e0feeeb96cf13af",
+  "buffer-non-finite-distance-below-limit.sql": "c2cabe9ea93d2ebc04509d25d579b4b3f59c75b5df194756f5593b0249b48377",
+  "buffer-non-finite-distance-below-limit.tsv": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "buffer-non-finite-distance-below-top-k.sql": "cd97cea5c659ab5c30b3dcd07d1837d377e2aea96ace49170b4c5ab26070bb9b",
+  "buffer-non-finite-distance-below-top-k.tsv": "c6683f443879773564709475a46faed21871fe502f53f4266d693b201cab3bda",
+  "buffer-non-finite-distance-guarded-by-case.sql": "c48e56eafa2b95569a3942ee04cf8ae4669310fd24cbadaf356f0cbfa8f7ca9b",
+  "buffer-non-finite-distance-guarded-by-case.tsv": "aafe9cdb082659b5483723e5a06fb03d73452eb37c02d1c5fb3d7700ffd30a97",
+  "buffer-non-finite-distance-of-a-literal.sql": "cb6111022eca5dca67133098b441b57aa13014ee65c721b577dc1b1096c125fd",
+  "buffer-non-finite-distance-of-an-empty-scalar-subquery.sql": "4e013bdbee1cadf32bbde3ee654c3c9df4e5da9cc11a3bb6665138a1d6edfad4",
+  "buffer-non-finite-distance-of-an-empty-scalar-subquery.tsv": "2dfb7125ae037d40833a0b3b80d51dff057ccd099e631850b056759fdbff466c",
+  "buffer-non-finite-distance-of-one-point.sql": "96aabfb3e62502919b3176ba136beed413e18152cf752011eb91b94c13955b00",
+  "buffer-non-finite-distances-of-empty-and-null-rows.sql": "cbd7461ffef632cda7a4a84bcfb02aa0264f75d343e90712c9260ed2351b3640",
+  "buffer-non-finite-distances-of-empty-and-null-rows.tsv": "0b7df34adb37fe6b8eb92db9f630ced98fc0920ba1a4ce64213ea81dff6e941d",
+  "buffer-null-options.sql": "a30d01fa9fefb24d1a96e0aceadd731c2049a096143ebe50aab9741c220ff455",
+  "buffer-null-options.tsv": "93ab2d7afe3438239cf139724294f15958a3084d286c76e298e3a69fccd4da45",
+  "buffer-numeric-prefixes.sql": "6159cbe2366f31dda24d705bd0f4c81b01d3c6e6f4ca816338adcd62cc0a6f35",
+  "buffer-numeric-prefixes.tsv": "33c60f204caa6395c557a54cc5d402cf5b976a2d5b24ca483cdce57866a78e65",
+  "buffer-snap-rounded.sql": "d225fa74a05b962ad3109a15252a88f8bc569e4d72975a6817661b684f1d8d05",
+  "buffer-snap-rounded.tsv": "6495bb5ce71e4635855d8ab7df0bd11435fa32cafba5d7255fe40c4e881b4027",
+  "buffers-of-every-family.sql": "2398726921110fd341f29c869830befe74067f432415a447f3d7d0f10dd44b54",
+  "buffers-of-every-family.tsv": "8f451e1c245d81222d23202e5e422bc724c5caa2ff8f47d3323d1620c8ee3634",
+  "buffers-quad-segs-16.sql": "a7d44a17f05b6851cac7a14f7dd8ec7b45e57534b1770991b6a7329b244da161",
+  "buffers-quad-segs-16.tsv": "02c424109eba1d9eac529534f17c9ed71e858654f5a6c11c331a9f4719a513d5",
+  "buffers-quad-segs-4.sql": "6490c979987ef241d93e03d9478cb60de242bb3b071253950cf91eaac7df2f01",
+  "buffers-quad-segs-4.tsv": "42551a02b9bdcd1ee1a0d320612ed4de1efc10ad213790acc888f969a9852d2f",
+  "centroids.sql": "4544fbdf758b54d0f96e6cc64dc8dc3478bcea435f1714e947785086318e1745",
+  "centroids.tsv": "043f46938fe026752d89cf647f8dc488509cf489954a6a6bd4f46d102685f567",
+  "checked-division.sql": "aec0fd004933503ea6ad3f2f9ffd851ac3987f9888be72da3d93108b697a3f40",
+  "checked-division.tsv": "813087ff7ca19d1af6885ecdeac98675a7382606472c9d9d780b43c706d9938f",
+  "collect-envelope-all-empty.sql": "d84f1feddef38e2063120c247459dbd04a891b42bfd599b38e326ee111ac87b3",
+  "collect-envelope-all-empty.tsv": "1531a7870745b28a2e3c7c7712cca51a630d9f6e58c7cea316b6c30eb989e6f0",
+  "collect-envelope-all-null.sql": "a6b4aca69a7fb6e9102e29f7e2fd2d69e259298ef819975f374572f5f3ff4458",
+  "collect-envelope-all-null.tsv": "b7433f3a592333a02415fb191c55935b192cad18507eedb19c1c2d859fd3dc24",
+  "collect-envelope-collection.sql": "9ece3392896bdfa8b1ac17f797c1014fe536bb2990332ea64787e71b2dd6802e",
+  "collect-envelope-collection.tsv": "8c92b5066347c7d4606090c6f4d30a6c79af8bfdb46f37e4b10fa64de6abf914",
+  "collect-envelope-degenerate.sql": "6c6da4dc9898dc6fe2fb91379f570c674d7f26c6668c1df7b9235da378258443",
+  "collect-envelope-degenerate.tsv": "15c3f30305f550d918282da36c14568902b9f20434ed3701fdc3de73130045ef",
+  "collect-envelope-every-nan.sql": "180ce5e09528ba88bdbf3d5e7f29720d4a607ae9d0aed95297d34264732e2dd6",
+  "collect-envelope-every-nan.tsv": "5606ea0c416071171f228587f5b764549374d90afa245b481d02b3e111ec9fa5",
+  "collect-envelope-global.sql": "872e7960b970991be372de145038dd4b0a81f2976eddf839e71d8e41b1664521",
+  "collect-envelope-global.tsv": "fa2b234ba32ad12c3ecce67ae696adca3b5be768bcfc983bd9ef717b34b3ea0b",
+  "collect-envelope-grouped.sql": "7f4744b93bf07eaa2bbb33eea236e6e2afa594e527333e66d7b414c5d93fa738",
+  "collect-envelope-grouped.tsv": "651f6ff57b1562cadf9f0e1d2bf7a76671e99b8788abac37f0d3a6673754d09f",
+  "collect-envelope-having.sql": "dbd4df458ef849faca2f53258865a5ac311fa54d871f9146fb5fff15165b9e9a",
+  "collect-envelope-having.tsv": "e75d32ad3f37a90e26515cceffac9dd442463ef2e07ed271c5cd3cf4310ca6c3",
+  "collect-envelope-labeled.sql": "29bd1df0bd546f106b21f952fb0befcc80e15dc3f4ee1a518391f4c8efd8eea6",
+  "collect-envelope-labeled.tsv": "6983bb074b001b2fe3c6b72422699fafff0d1235d4f6453008ca58a1cfd8063c",
+  "collect-envelope-nan.sql": "42557806ed275487ad7bf3dad0ad3810408d3e4f178424730d10c339f1de86c0",
+  "collect-envelope-nan.tsv": "2a32e39182f0c830695823e6727cc63ed165e4899828767e3a1e8299d3cabc07",
+  "collect-envelope-signed-zero-point.sql": "d2fa6616542bf5cf7fd03b811a6d27f45927c36bb8571993fdafda7b9012ab3c",
+  "collect-envelope-signed-zero-point.tsv": "ff71857df4cae770c1247be3363ce14014a227b8858195bd008bc3ed9b6edd02",
+  "collect-envelope-signed-zero-tie.sql": "2a9673d86caf8a60ef5d4ba3e0d624db35e92cf4373525e315783bb144b5df41",
+  "collect-envelope-signed-zero-tie.tsv": "5f24f378ff417d6430ff25d37e97d0964347dbe882e8385361a3e8a0014c53f3",
+  "collect-envelope-signed-zero.sql": "f67a9715e2c7f2b2b6fbfbcbae6cb0c3537621ec4e9df2feafc228cb25fd21ad",
+  "collect-envelope-signed-zero.tsv": "04340826cbc2570aa8c7cd24d206c5bb90456b16540ce4debc9170f3778cdbaf",
+  "collect-envelope-z.sql": "8042c7fe2fddba392db45a0b4df6e347faaa037a33aab68d881b5dfe6d49a20c",
+  "collect-envelope-z.tsv": "f1b3d9ec156a7e20df269e9ba8938bb778fc42b90fd955afb944845567a635cd",
+  "collect-envelope-zero-groups.sql": "8ad784439478f1c092ba080575732651108f6ac614d59d3cc624b1609b547466",
+  "collect-envelope-zero-groups.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "collect-envelope-zero-rows.sql": "7f9986d23c6847335c170cb6a29b696de58353f74e9a6884054616278869a420",
+  "collect-envelope-zero-rows.tsv": "b7433f3a592333a02415fb191c55935b192cad18507eedb19c1c2d859fd3dc24",
+  "collection-areas-behind-and.sql": "ccaca9770eb4e960da29f4959fdbda8aa74f5246de27315a3a04bfa58cb88825",
+  "collection-areas-behind-and.tsv": "45708af5e9d6cef5f5835f27be4d8ccf48fc2730ada940f94cf9632bd19a6bc5",
+  "collection-areas-filtered.sql": "073a241842c77ba29fd33f7506bfb564f0261c3be5b6f9ec5ae9f3cac2c3fd8b",
+  "collection-areas-filtered.tsv": "144008da7c8609e21f7dd3a95124f02681e62a728704b53e0cd1f154be86f27b",
+  "collection-areas.sql": "bb9b0a02a0499bc05446fd7ac94be42db02cbb4285d87c32652753f2937e417b",
+  "collection-areas.tsv": "38d965f26c2419b1bc2377c6c7e6e111a85b5cd1fd2b64a322b57b8ace4a5e59",
+  "collection-measures-behind-case.sql": "2707bec2d26c71ba8d19036ff60b63ed6da2d0ef3f5dfb99ad8adb61bb84f29d",
+  "collection-measures-behind-case.tsv": "6fc46db966f38e850867ccb69a3bba3eb11fb3de0c53c9e31cc151c6b2feece6",
+  "collection-type-names.sql": "eb72b8db7a3d01af61377ad29566116a1613bd4e0774def64b05c90f6df404be",
+  "collection-type-names.tsv": "da64d5ace3dc6dbd04338b12a4b98fe67b8fff1d1c185b90fd5735ca60ea0d6d",
+  "collections.parquet": "9e93188dc6fddbf27ccec033bb8457c464185b764d63ada0b345c035c7eb50b1",
+  "constructor-and.sql": "2c31a43b37d298952da372a8597e73ad23ae2fc5748665e5099006896b283e90",
+  "constructor-and.tsv": "b9329b92b93f428e1bbe98d0af285589bb7e019646177695abb1ff059a4bdfda",
+  "constructor-case-constructor-topk.sql": "1edb0ee384c8aef0f932940209661dc04dc6e5c011e8e3fcfde6a09c2415ecbd",
+  "constructor-case-constructor-topk.tsv": "ee948865ebf4e5bc164964740459824ea169b8db098ed578f6f5e37040d822d0",
+  "constructor-case-constructor.sql": "42235293e73018bbd47ccdd3a17555f978148e3231dbe4b6770eabaf54123543",
+  "constructor-case-constructor.tsv": "98d6b4100cfe674f42931c08b10df8aa54fe93f1d61489b2b4873840b0048c9d",
+  "constructor-case-null-topk.sql": "f4cc114a254dae694f163b7375936f232c2535aa7e77f2d318bae6a3de12108e",
+  "constructor-case-null-topk.tsv": "31a095d5606ce0483a06e8b811258db99368dcbd58cb4667da534f96982745eb",
+  "constructor-case-null.sql": "eb6552a26f3b435ee3e3f4e3999257f2965bae923d506dbec1acd1cb509cb1da",
+  "constructor-case-null.tsv": "18b47dd99d1917bacb8b68329ecba617bd4cccd2359cbf1f6670f378f9d4511f",
+  "constructor-case-region-topk.sql": "13cc9a4a855323670e36711936065e1eab02f381dc67f6b9efa2727f4e1b23f5",
+  "constructor-case-region-topk.tsv": "396955e09f7b266578d878b4b58dbc110f5ad5f07366574eff8732b7005d65ed",
+  "constructor-case-region.sql": "ef858e2c5660157439741be40a4476371cecb12698c4afd0a13ccb820c8abdeb",
+  "constructor-case-region.tsv": "961d1f306fef2e2297fb0ed326fcb04a01894fce6724907767871cd12f55c432",
+  "constructor-case-source-topk.sql": "e4a40e406d4fa1e75d09884a82d904347fa237c6192588861c06de8f65c3e094",
+  "constructor-case-source-topk.tsv": "8ef9a6518354d69668788eb4e72f2a40ba0d970859e9b6afc2e8584ecedf069f",
+  "constructor-case-source.sql": "45a0c94c8ab22ea6e6c206b6005dc7fab4f68dad2e689333598a54590fe75c01",
+  "constructor-case-source.tsv": "22367f7f4380784a36061f262194474e53e94a97e024ad40cc5ea298c0c26273",
+  "constructor-coerced.sql": "032256eedfe8fb066d1a2dc86fb25d1faff2d4e2f42817e3866932a8ce189a72",
+  "constructor-coerced.tsv": "2666f25a3c1da73666e549a62d3c0c5b8cc5e2df27050de5cea809e70636b76d",
+  "constructor-cte-topk.sql": "693a39565b8d09593a2b5be8ea0d4be185201fc563475a95eaa78c6436a3c388",
+  "constructor-cte-topk.tsv": "27fef33236beb65b7f69dc5aeff91da601c77708184e949934467a52d090f340",
+  "constructor-cte.sql": "406ef6c03f73d28740d5b3cdb442c7484a29eb8ae3e10032a50727c05b6d48be",
+  "constructor-cte.tsv": "3f22391cf2bb4db82ec097fe35917488c13ccd51e807c61b2f7f124afddf5c0f",
+  "constructor-envelope-case-null-topk.sql": "4018453b1b7070e2337d98343916cfff17f43935570516fd36afce74f5b27b47",
+  "constructor-envelope-case-null-topk.tsv": "a8a6dfb19736faf93c0c963463d2c1c48468f0f174e470a3c962ad1f1c989271",
+  "constructor-envelope-case-null.sql": "009a5857bc9e7e458373c692fe7f5c510a6d1132189a3579facda76411069cf8",
+  "constructor-envelope-case-null.tsv": "4eb5350e471778987fe6aa4decd8ff87929de517523f6f590d541b9c981c3bbf",
+  "constructor-envelope-case-point-topk.sql": "be8beb5c07c36f371e94b56ea65dfab0ede9c03df7c779d03eb0cb2901bdae0d",
+  "constructor-envelope-case-point-topk.tsv": "7701c9397d38152c1179a3fe0a317875567c6cbf2dc8e99cbe6876af4c6be32a",
+  "constructor-envelope-case-point.sql": "ad40a30a10b4ff40d8cd53e8ec35cc7d6b672969cbc1a4739227f8f8202b5fe4",
+  "constructor-envelope-case-point.tsv": "2d0e797f669a403b660532fa565ea15af03692b0e123db5b6a8071ae758b3a1c",
+  "constructor-envelope-case-source-topk.sql": "0edb288df2a0cb37435c6c113668c9fbf7aecff1fe7294f4c3642ecdb5435ebc",
+  "constructor-envelope-case-source-topk.tsv": "722fd097bef1277bd66da6c1e085f152836746967692361bc4f5004546a0d281",
+  "constructor-envelope-case-source.sql": "585c40da4effff64a38372c4344fa485faaa7df4ab0cf60ccfae56c125842e6d",
+  "constructor-envelope-case-source.tsv": "e86b78841986130d49f86f773ccf84c402a6619405df921795126c9b0ead9274",
+  "constructor-envelope-coerced.sql": "942b407eb75df37370733e2241ba66d1849a3167f9f478ccf45f563a488cc555",
+  "constructor-envelope-coerced.tsv": "4f277a5ca161d837a78e10fb06a167c1b234d24719247d6872e1525766b9b386",
+  "constructor-envelope-columns.sql": "a896da89f4ef26c0c0c31a5409c9c07af27f81ed71ef0b6d3f52527caf212709",
+  "constructor-envelope-columns.tsv": "2037b5db3b1bd731fb8d9b6cffaa87cdd8791fb48934ae5ca50d5769c76932d6",
+  "constructor-envelope-distance-and.sql": "7dd6941929a2a37c9eb4eef0986fa4af77482f41862e4b726c7aa9881f149ef7",
+  "constructor-envelope-distance-and.tsv": "5a986f342784f1dac6ae8b454c4e5bbbb528af7a1a1cdab9007619739aafcc5b",
+  "constructor-envelope-distance-case.sql": "a311e4717ce7ea05a7950e135f5e198ec2b432caebfd1b47c2f00dfaef021e0a",
+  "constructor-envelope-distance-case.tsv": "23702769a9ee80e24c1823d750b381cf058adc775469a3d5b035ed8c0327533c",
+  "constructor-envelope-distance-filter.sql": "8164ea62641c2b9913b5ced23aa6ba11c94032f5c17309cf134db2e690f026f1",
+  "constructor-envelope-distance-filter.tsv": "8b945cf272618160ee5c87acf2f5b5dc8a474861d797cee983e1426356db23a5",
+  "constructor-envelope-distance-limit.sql": "62ad34257fd7c100d261d6e95be025f05a5f384042c67b02701670c8d4df7a28",
+  "constructor-envelope-distance-limit.tsv": "a27104aa01ba6ed194d9c191ceb407b2613dfae74f9c4e7cd1d8760ab5a49c0e",
+  "constructor-envelope-distance-or.sql": "458cd8e57840e4db1ae85e7a6bed2efce74fc03c3e808e8ac59c81080943629d",
+  "constructor-envelope-distance-or.tsv": "7d81a771be835fa259f9317f7f9be5f8510a2e961459c9cc3a7e7c0809bdad6b",
+  "constructor-envelope-distance-raises.sql": "b9c7094c9b9dc41d4014880bccde6ad0a083a01ac956dc06b7f27071e4283a9f",
+  "constructor-envelope-fanout-topk.sql": "26cae63dc2cc52f2a5aa0e93977622a71e37fb21442cd39e6e67b388ed5105d1",
+  "constructor-envelope-fanout-topk.tsv": "0e5747ee31fd5586888bf66be9de78febff8d5d17e544d1239f0a62e0aabe120",
+  "constructor-envelope-fanout.sql": "d14e1ce5c61eb0d5f5adc2a0f7fb008035d6fce9a3f7333cfd847e3ea81e57b1",
+  "constructor-envelope-fanout.tsv": "fa7251442e2d5a569a575d5bb9cf1626bf75020a2406dc4479bc3fb836ea7d02",
+  "constructor-envelope-filter-topk.sql": "b15631c5cb5f0650cea1c8cf16750987c99b627e5648cdefb59d5d7d7a91eef6",
+  "constructor-envelope-filter-topk.tsv": "2df29ac603c308a591a7b86b0eae566030a31a6594f07d0b074d9e2deb0a784a",
+  "constructor-envelope-filter.sql": "cda352b8f8173cddf3cfd2e1aa1cc0d36a5732b22a5a6e6cb4f76877670d63b1",
+  "constructor-envelope-filter.tsv": "2df29ac603c308a591a7b86b0eae566030a31a6594f07d0b074d9e2deb0a784a",
+  "constructor-envelope-projected-distance-coalesce.sql": "85285b60ae2d944b556c8a95faa10cac3eaa61def58db19fd5e18c41c7b8f56a",
+  "constructor-envelope-projected-distance-coalesce.tsv": "facf1f3913513752159204d239bf337056f9e51e2c2cb08effa6cb91a4d4adba",
+  "constructor-envelope-projected-distance-raises.sql": "1fe3d3614c7c68fbebe8ed3c07b4c396065cb86efad58bc1410c1a5553101f85",
+  "constructor-envelope-projected-dwithin-coalesce.sql": "3876481a7428f25baf18b34d264df5dd0a94b3a8063617c7c9b7268e3f0e9edd",
+  "constructor-envelope-projected-dwithin-coalesce.tsv": "4eb04b23f37d9b3c3e3b646e6dcfd471dca6a9e06bab5587bf298cb4ab2892b8",
+  "constructor-envelope-projected-dwithin-raises.sql": "94115183fe7d9863f4a345dcd4bccd76442eae977a3fd68c10567e0e17e097ef",
+  "constructor-envelope-repeated-swapped.sql": "7f0aa4f4d806a697e95a580d1fc5e1b83465a9ba15315dae563c9da87f355d86",
+  "constructor-envelope-repeated-swapped.tsv": "b8ceebcf20d520ccfca12df135b335780efe16b717568c8d4a132c232fdd79bf",
+  "constructor-envelope-repeated.sql": "310e8d1d8b86c3314a1faf7b49eb711702c7fdaea42ff1032f02c4c605219b2d",
+  "constructor-envelope-repeated.tsv": "d078a3f260081809cb81415fcb511faf028220a19dbe15a51e910253bad99cba",
+  "constructor-envelope-scalar.sql": "18cab76a64ceece3f9e057be55ffbece7f67a15283ef21e97fa429357294cd76",
+  "constructor-envelope-scalar.tsv": "0d19e61a110c75ddda6c60f568ff80176b2fcba606142d6d4301a59251c01674",
+  "constructor-envelope-srid-null.sql": "68684d204a4dd2f57caf4816a0cba3ff99730df7fdb9e9f5e35b59fe4e1a57c8",
+  "constructor-envelope-srid-null.tsv": "05a5707bfdaf442517b8bfca0cef624208dfe92ecbf8175a380a8a39cbd8f663",
+  "constructor-envelope-srid-zero.sql": "6c9675e61ffcf2961abff013bb0c16fc8aa08444b7721f3af43876e15f9b6052",
+  "constructor-envelope-srid-zero.tsv": "2037b5db3b1bd731fb8d9b6cffaa87cdd8791fb48934ae5ca50d5769c76932d6",
+  "constructor-envelope-subquery-distance-coalesce.sql": "e90e8bf71ec815e899aef427b19ba0caf1b135701e6dbdf8f9452faaf1722a10",
+  "constructor-envelope-subquery-distance-coalesce.tsv": "facf1f3913513752159204d239bf337056f9e51e2c2cb08effa6cb91a4d4adba",
+  "constructor-envelope-subquery-distance-raises.sql": "9f360ddc9e6e98fc50dc5e9c8221140a8a43f8ccc25b98f7b5bf573f47e451c9",
+  "constructor-envelope-subquery-dwithin-coalesce.sql": "1f1acf3c1751389d05a60d3f4aa5be878278f37e27107b74fa03fd3c839afaa6",
+  "constructor-envelope-subquery-dwithin-coalesce.tsv": "4eb04b23f37d9b3c3e3b646e6dcfd471dca6a9e06bab5587bf298cb4ab2892b8",
+  "constructor-envelope-subquery-dwithin-raises.sql": "5c4c9952b9cac4d337aabc13e28f8a2b2b696566ab4ae5adf7256896e18062af",
+  "constructor-envelope-zero.sql": "48220906d250fb299df08fe2d0270ddc4cafba1229abbdcab94d9fa32507ec24",
+  "constructor-envelope-zero.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "constructor-fanout-topk.sql": "86f3b8cc83a651a2c94440aa80e286c9553a2fce00c63f60a267d30feb18ffbb",
+  "constructor-fanout-topk.tsv": "013439c51972385613c62b4933c9523ccb9bb796222cd66bdc902c162d554b34",
+  "constructor-fanout.sql": "315e0f37a3eb40b89bb82a58c053ea591605032a64dc6708a4cdda6b4fcb396f",
+  "constructor-fanout.tsv": "bef7f252db2ae06ba736a03cf63c96cda84b6a8bafd5ba16f6ea5ad473e92724",
+  "constructor-filter-topk.sql": "8008fea6f7d60a5a1fdba3c8f358e6eea3a8c7d5ac082d7dcce5f7fe72676822",
+  "constructor-filter-topk.tsv": "35b0a86bf0adb4048d0a8f892391f8b86ab3e0897b946038333f04d828b12be0",
+  "constructor-filter.sql": "374f41ff461df9a0ddeabe460f8981e953116d9255f472893092c9cdc27161bf",
+  "constructor-filter.tsv": "35b0a86bf0adb4048d0a8f892391f8b86ab3e0897b946038333f04d828b12be0",
+  "constructor-guard-raises.sql": "f8f03af8c80d9d7803a94bc56b42bca504e1b3cb28cb8964ed6d41c0926441fd",
+  "constructor-guard.sql": "a6caa1c9f12bdd1761c470fde136e5d664e157d11cdcb4a46849047a0cc17552",
+  "constructor-guard.tsv": "4348f8bcc2aca454751d988ad04c5f20128f5ecacab1438b55d18b3d0bf655be",
+  "constructor-limit.sql": "677bef6cd41abb861d2e09a908ec14bb69d7aa5d05c10a7ba3a41589168f8598",
+  "constructor-limit.tsv": "8ab64d9b62b237f8480f6376c68897b120226e9387b015f87c9843dde50f95c4",
+  "constructor-makepoint.sql": "caa5eda977888f6403baac064f808a32d52c3d0d222b017d8c5f117bc179088e",
+  "constructor-makepoint.tsv": "f80ac3efd169477e8c3715c1af35f2392260b5d3dcd357d4157bfd550660a2ad",
+  "constructor-or.sql": "8f0ef980e22293d32cd30d689431ab062d57996350021d86da08df5397cd28e4",
+  "constructor-or.tsv": "7664bc7f33abdf077908a7786008b3f5187ff19eb51cc0a5b8985ee416936db2",
+  "constructor-point-envelope-contains-case.sql": "51200f8989f40918c7dd97067d41c1ff5f1478f168fb935f9f50162f8b448e09",
+  "constructor-point-envelope-contains-case.tsv": "432a81da2d3eb248c8853fd7b722be8bf39d8d226d8be64cfbdc6825a0fd27fb",
+  "constructor-point-envelope-contains-coalesce-projected.sql": "0109a9081bbbeb0968018bdb8af8565fbe2648e02deaf8da121aecb2d1e96a04",
+  "constructor-point-envelope-contains-coalesce-projected.tsv": "79e0d94a86aac596fed758703c2dfde29bffb37e4c48c81aceb446c341716664",
+  "constructor-point-envelope-contains-coalesce.sql": "ac895c70b1cb0d0edbf9a8b0fda6cbfda594233cf0666505a700e5a7cea577e1",
+  "constructor-point-envelope-contains-coalesce.tsv": "79e0d94a86aac596fed758703c2dfde29bffb37e4c48c81aceb446c341716664",
+  "constructor-point-envelope-contains-finite.sql": "7e4962862d540e6f30f61a9c54a500aaedae929fb32f62709b24f8fab2f3e651",
+  "constructor-point-envelope-contains-finite.tsv": "5a1bbe6082c39ed44a4e5fd2e201a759cdb904d806d75baa6a0d5bb9b76ea5b5",
+  "constructor-point-envelope-contains-labeled.sql": "a9fc58f61641ee998b1255797402b955aa79e6e418e78277e06e1293420941e8",
+  "constructor-point-envelope-contains-labeled.tsv": "f9a063b31699bf298cb4f4d6168db9c085472c62e779b57b18cb676b8c7dbe03",
+  "constructor-point-envelope-contains-projected.sql": "ff2791f3f95d5b186f16727a86a4fd1402be80385ae3e1124138b71eae225e7a",
+  "constructor-point-envelope-contains-projected.tsv": "f9a063b31699bf298cb4f4d6168db9c085472c62e779b57b18cb676b8c7dbe03",
+  "constructor-point-envelope-contains.sql": "542bc62da4348533096c0777e183bab7dcaead69a1e7fc7f40fc6993d522511b",
+  "constructor-point-envelope-contains.tsv": "a7487924dfc08a73bbdeef80860cadd13075b8d95340c6b3e0f6f5a91a90e26e",
+  "constructor-point-envelope-distance.sql": "3beceb64aba1774ac3b0e6f4e49300c671bc0159ff5c7d1cb01c3fdb47965676",
+  "constructor-point-envelope-distance.tsv": "5d5759e858d7c82fb742636ad93833fb51d8fa404510253c77fa5203ad0fe4c9",
+  "constructor-point-envelope-intersects-finite.sql": "c05a2ee352cea383c31059ccf611c4f261645bd3f848bdb32f62d29e3861b273",
+  "constructor-point-envelope-intersects-finite.tsv": "57f1a79b832735718f7783d268475990db9304279504d897900b774782fe4cc8",
+  "constructor-point-envelope-intersects.sql": "67e0cb3afa5f58a1d969b6890e1c2c0649f982ec762aeed82308126bb3355cb8",
+  "constructor-point-envelope-intersects.tsv": "7cb66e2ac7caba0fd4ca953ac501b48eda0fabf727b36087c94881a37d869ff3",
+  "constructor-point.sql": "7cb2975a9d0a778c35fb69aff8e71770978a47943b6c829ceac71afdcddb211e",
+  "constructor-point.tsv": "f80ac3efd169477e8c3715c1af35f2392260b5d3dcd357d4157bfd550660a2ad",
+  "constructor-qual-arithmetic-first.sql": "986c95890f7d1a0f781e05c3b812857379b474572523961c0a2ae396e9099f28",
+  "constructor-qual-arithmetic-first.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "constructor-qual-constructor-first.sql": "7af887acb0527386fcd82c4939a11f2388e4c7a5f72d6c211d1d6c98f9d031f8",
+  "constructor-qual-constructor-first.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "constructor-scalar-x.sql": "2631556a99fe6d9e44bd2d7067c57796f7429b1ab5f8ebf851fbff2297c9333e",
+  "constructor-scalar-x.tsv": "f6d61dfd33fcff0fd8c74a3d70e10c02dce445f3194c28343e7cba0107c78928",
+  "constructor-scalar-y.sql": "36bb217e4b1a0e31d03170801ce989ce177f3d53b0338b69fc29ddd96f199f63",
+  "constructor-scalar-y.tsv": "58ef196274d59dca5b80c61f453d2d91de2fbd14734c60fc7d9f146b8a97163e",
+  "constructor-spatial-join.sql": "903533d248370f2695fc086b21f89b394239140d16750d14692c1a6a699ebc68",
+  "constructor-spatial-join.tsv": "4a2482095ff6867a76af9abc2c5863ebab87d374f03244f0e9b6909ab18715ab",
+  "constructor-srid-null.sql": "2b2082cd15e90f6ca078fd2353fba532f1e4f8ad06fec9f5af2e84508f119e91",
+  "constructor-srid-null.tsv": "4587f31896f3ffe966dc32b3ff9e8fe1eb2aaa949b86d8a8c81540b51952d935",
+  "constructor-srid-zero.sql": "e725516638ea70147a3959d0b7ca21fb6577cbf2d8ed5fa06c67ccba48311954",
+  "constructor-srid-zero.tsv": "f80ac3efd169477e8c3715c1af35f2392260b5d3dcd357d4157bfd550660a2ad",
+  "constructor-zero.sql": "18a3ecbc4e11fa64e07b8bb7fdbe56123bbf96be4f265a3de3b24eb067889136",
+  "constructor-zero.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "convex-hull-beside-point-hull.sql": "d44b70bcabfd9126b058a253a08313027a54b6d59e105a12af460350e60303e9",
+  "convex-hull-beside-point-hull.tsv": "8d4350ef550089af240a3b290c5ef79d451688748c90b9863dac6e6baa1c84d6",
+  "convex-hull-having-beside-point-hull.sql": "f3275f4d19619fedbe89b41a27621da218a895875c625cbc7232b3c2fa0bdb8c",
+  "convex-hull-having-beside-point-hull.tsv": "51a7ca85412fb1554fa15097a078acc157814ec3dd6ab894e2c3788ecaf5d7f2",
+  "convex-hull-keyed-point-hull.sql": "3dc41a6c58dea7d836b6c30e9585070e420573208c868ebd56859b04fe513ba2",
+  "convex-hull-keyed-point-hull.tsv": "86598f0626c84d4277fc1cb37b330b713d4254e8bb946875c7079481fa5861a1",
+  "convex-hull-measures.sql": "0feb8505890100c0b913201c361563feb09733bc6531f7b9ada6a561f4f4aca2",
+  "convex-hull-measures.tsv": "2a0f7534cfc72f4bcb0e028d9d04b2755c2c290db9735175a09ad270818003da",
+  "convex-hull-solidity.sql": "64c51562f0eaeacd251aa161c2636e9e8330f92e4c62c1a5a11fcc9540baba71",
+  "convex-hull-solidity.tsv": "1148768b3a55611d713160c9653a95f4b2315b9eeee3df82edc93078ac52af58",
+  "convex-hull-with-z-or-m.sql": "e303b3822652c071197cf248e152ccb50d2c76b2987453af74b29c914b306f9c",
+  "convex-hull-with-z-or-m.tsv": "a7254c48fba3faddfc1716f60c49d286b20dc436ad56946d19d00941b1392890",
+  "convex-hulls.sql": "fd3a3aa54400e05a38d03426aa620bc0e5e86cc939e02c0c48b7c5cc9950095c",
+  "convex-hulls.tsv": "1ff9d3bd672d096503f52fed80b001313e3367a1e27da2bd1d22d89cda98a299",
+  "covers.parquet": "e0c50298fce58411b2b829262aea2e4a33d4e8a2568e76b6414afdf7247881f5",
+  "date-part-float.sql": "68120f83e1367318c500fb9079eac1272ee5d9bbf99718f690ff113eda6bf412",
+  "date-part-float.tsv": "3750e4159d3dc04bf4f8db6a837c4d76d7ee0aa58e9e251b9cd155c0936f27e4",
+  "derivations-of-literals.sql": "995ff319bdd18632d73ed8c068d8c99c7c73607ba98310a488330ca8446f54f1",
+  "derivations-of-literals.tsv": "1d98f3cb1b5729c3425b497a17ea52111d2123e8a7d5640d1e984051f70c49c3",
+  "distances-of-every-family.sql": "65d4d7fde790f04ded924c0b1b4b374fe727b6e468fafc7c6f26209645c3897d",
+  "distances-of-every-family.tsv": "6c495754580a6a0d612691dac357762fe3435f1ca1eda3e77ff3bb9335c507df",
+  "division-by-zero.sql": "8d564a053095badd7ad4462a85e0d933667f4c1de21a47d361573f9a9c1cb6fd",
+  "dwithin-negative-radius-after-a-guard.sql": "0cf0512bce0b3143abe946c105f42e0c24ce00f9da8c679fd716ee7929885b42",
+  "dwithin-negative-radius-after-a-guard.tsv": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "dwithin-negative-radius-in-a-case-arm.sql": "bd63aeb4ce9cde852d16fe8f820d246ebc8d8a7d0bf838982255b02c326f64ee",
+  "dwithin-negative-radius-in-a-case-arm.tsv": "1091766ae18e666dc11573f7e9fcdaddb3ab50ab9b1a3e920d0b4a102500bf79",
+  "dwithin-negative-radius-of-empty-rows.sql": "d34012e9754d901424e54a6fab94701d1e22fe01c1a56099d2a55acdf80c6f98",
+  "dwithin-negative-radius-of-null-rows.sql": "059646c7996392cabc01dcb955729f13b48d1a1369deded49b0eb315b7050c65",
+  "dwithin-negative-radius-of-null-rows.tsv": "fe84c0dd6d0861b2255b73cafc20bc9d19b298a7c6d40924238458b9566da0b0",
+  "dwithin-negative-radius.sql": "a60d7ca438a3976315ef43b7644a84f75428fbbfba4641e1041427587f38c949",
+  "dwithin-negative-zero-radius.sql": "622a925106d182b66f286047a70df8753edcadf005f5539296124377b323c879",
+  "dwithin-negative-zero-radius.tsv": "4a2a27453916ae9543067c070debae97dd1301698589811058af8af0e9599ed0",
+  "edges.parquet": "1a9d002e3adc9eaf2c1624114646b4cf488656c27a39d757840763761d2985a3",
+  "envelopes.sql": "c37f420b2f92c67e5c629a88703c197031f80d2e8e0b3825f9d0a5e64e7e009e",
+  "envelopes.tsv": "54557414303336e580e829016e51108cfc3da3f3c56462c97d6fd0b7ebd4c1e2",
+  "extract-date-time-field.sql": "10493ea8e40347abf99a6370837f0ba1cfb2b70ea8b16b8d8cef5deb6d363ff6",
+  "extract-date.sql": "1d1a6ee33c4334e1ec80494016026b40ff59f8677fcffdd90f52da32936180ec",
+  "extract-date.tsv": "c04b66dfb51efa268ec2363a1139415bf3e5c570e248f8bf76b5c2e9968d9949",
+  "extract-julian-date.sql": "248d1e70f5abab182e9bc5e3456af9b116982d407d3a65b59b592edf71dbe155",
+  "extract-julian-date.tsv": "19b98440a1583c6fdc1856df135ed0fb8ef76350e48975b332012b551613c6b1",
+  "extract-julian-scales.sql": "faf1bb103519cf76f4648e1b387d89d4e9cd4992ebb0a7e01c3b2942b295c9bc",
+  "extract-julian-scales.tsv": "63182c2c2b0bdcccdf54fc74506cdff0b83472c50268c4a29cb6f28721419cb2",
+  "extract-julian.sql": "8e2569ff62c849adc57e8171d1d2ce1c6db320a9706950c8db4c6b0eedb135df",
+  "extract-julian.tsv": "791bd70fedc0bba9610047d87571418752a895bf2969c67b778e78a610027f04",
+  "extract-numeric.sql": "bef000f49df06db6cd35c5747139322de293c197199fa863692ab5f7af606fa4",
+  "extract-numeric.tsv": "d3dcffa4298b13ff529d563d0be8069345be2b2423ba469b79e36c24a7696682",
+  "fill-ratio.sql": "1a773f330817c802158f42a86190eeaeaa1fa72ba42ce699566a6c63a690a11f",
+  "fill-ratio.tsv": "31b4a34835c6b265294fc822031898c68bc1e3e45654f70a2a0a499bfa557fe5",
+  "filtered-by-measure.sql": "ea990d76f4c9618f47f9e42a87ae6939a0ad4554fd2bc0b0da5667a64827908d",
+  "filtered-by-measure.tsv": "79c51df9f17066a3e64f9be4b2a6ff77f304ad72a1952893d6b6d86f62010862",
+  "flat.parquet": "5cf9676d0b1316065d52b0d7a09a5ec97793ffcedeb9dae6940d3e8d2438f352",
+  "floor-buckets.sql": "860e6877aa5ca74457d05bf5770a796b12c7371c71427422b8407d2c6e6e2783",
+  "floor-buckets.tsv": "9299a422cfd479cc028b0c3f5a734ab907284730b9aaaef0f04557598e3c21bd",
+  "geometry-case-all-null.sql": "d9745cec7232076b8bdeff209f528e916d781f9538cd3b91e151959dd0622b69",
+  "geometry-case-all-null.tsv": "4913676adacc492e07c30b93dace95796650699d58d8bae0469607fe4260c6c3",
+  "geometry-case-beside-integer.sql": "878f5a067c304835bcdc322cad2fbdb72301e627ca160e08b0dc9fcb078c8712",
+  "geometry-case-centroid-or-original.sql": "13a8fb37429b8d1f2d9bc49dfb8aabf96bed306a508df462dd2800f88c86a29c",
+  "geometry-case-centroid-or-original.tsv": "6e0512259dfef1e69e70100991561ca5c056faac4b47bc39b4ac683de36dc65f",
+  "geometry-case-consumers.sql": "adc6083de3cc8c29d1b2e146a3757eb8e54165161003f01a6aa74144a78498f4",
+  "geometry-case-consumers.tsv": "6bb178e06c3585f3ab3346f5e7fe012cd3c1b46eedda2ef91077f559c571b506",
+  "geometry-case-excluded-raise.sql": "407c954673fb189676a1c97434552ed09416c6c9f0485fd5cfcbdc8dff99edae",
+  "geometry-case-excluded-raise.tsv": "84bcbc62211f36eb3be36f17a807bdeadc5a99fb6a792d0f156cbb2283936dd1",
+  "geometry-case-filtered-top-k.sql": "fb4da7a4e3279bfd2ba6639e239319411ec827745e65c51445878622f6fc151b",
+  "geometry-case-filtered-top-k.tsv": "64dcd801973dd0c4c3a43acf31393759dc4b31e8bc5fbf644019ff6684de27aa",
+  "geometry-case-nested-with-constant.sql": "afbf752e92fdf33604e44df87b8fc33ad1bc6ed92c350019fda1d604f77bd6b5",
+  "geometry-case-nested-with-constant.tsv": "0041dc80518d7cdfec1b3a4fba96e3818eba4174d26b1ebf3b36145db316609d",
+  "geometry-case-of-null-arms.sql": "2443f3fddd41aa01082b267c8134da5c92ef50f3628fa373c345dc548d9eddb3",
+  "geometry-case-of-null-arms.tsv": "f869f6e1affb736fe7b5d7c44ea9f6bb31fa85d030fc705d8e05b708527ae4ba",
+  "geometry-case-of-two-calls.sql": "b37cdd002aa488bc65ba6389b9da63df6081a37a53cde4034e7f76514c04e54c",
+  "geometry-case-of-two-calls.tsv": "3289a8eb2446e3a097dd64859c0d536de6172a300877517cbeed6cb9cab1fa4a",
+  "geometry-case-original-or-centroid.sql": "795c8f3b5d97e89df26d36061feb7ac770f231ca5f7368f114a1eab18ae8d774",
+  "geometry-case-original-or-centroid.tsv": "62682b7601a2c961c0afe8661ecf59dc6e92176b4c63258fb9c725f7a3999975",
+  "geometry-case-point-lead-consumers.sql": "7c25ba9be84ddf240d3ffc2cd003d3e5e003839ae738a87087c4e5654bff6925",
+  "geometry-case-point-lead-consumers.tsv": "c4e7c867eb9f9e0e7a04ec568ded49a9811df5ad5f1c75c4ece667507fe4ff7f",
+  "geometry-case-point-lead-topology.sql": "0fe1b52d328c241b84c193aa319f62eac92d5447b5ffb2589b10723dbd8e8cf9",
+  "geometry-case-point-lead-topology.tsv": "ca2d1cbf4931f152f707c1c35aa322562cf4d166531c6ca1f3480163b05e92c2",
+  "geometry-case-scalar-subquery-null.sql": "16aabe3478ab0ceca2c25a58bbf05f01583e0d73a3ddb1e3309115460603f5a3",
+  "geometry-case-scalar-subquery-null.tsv": "12890f0c909c3e64329f8f8c5869b4b8a565e6f7061f38ed0015b967f64bdf52",
+  "geometry-case-selected-raise.sql": "1553cc60eaa5a1e0be9a9d419b3ae85e4a1935d2a01d2df97ce27f29485784d7",
+  "geometry-case-sort-key.sql": "3d432d3881ab68f47601ad8e6ccbe27db3d0a753352e468444cfa5ea5cb204b7",
+  "geometry-case-sort-key.tsv": "49c18fd53642767a06d2e0474cf0e46b6a5f332e9ea9146162eb44ca20700113",
+  "geometry-case-without-else.sql": "22e35eb40ac292915d02def01e15135104046dadf37dae9759f9747f5ece7be9",
+  "geometry-case-without-else.tsv": "0c661a199db2241c38368da89441a6ebd3a364db57c5a29d0fa3bfc106b62857",
+  "geometry-case-zero-rows.sql": "005a980621a128d0cfc063fa1567b7192cbf8baa9b06016315a0c9369491a9ee",
+  "geometry-case-zero-rows.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "geometry-type-names.sql": "98f1637dde5656e82552b0e0cd583e74adf8183f90f865630681fd4f9c82efe6",
+  "geometry-type-names.tsv": "2f28b76f2761f6d5f400cddb6fa69609f015c2484b95a0f61be5ab83593d1c5a",
+  "geometry-type-of-m.sql": "2d7bf20e9f06c219c6c5e004ee0fd7592a3ae4c76b2a491190b0fcf30ad2afdf",
+  "geometry-type-of-m.tsv": "85bafdd55d0bc385b332394a21b03e329d50e9e2468c73ae893f390436398d79",
+  "guarded-centroids-without-else.sql": "ef44bed4064be61885ee7e6b3430ae5f836c9146740d0b1d234593d825a4d343",
+  "guarded-centroids-without-else.tsv": "56b26565f92caaa008a18fc92725c1a5b1ada5ca691ca2614a6a5ccbefae0f07",
+  "guarded-centroids.sql": "729b0da66d390683505746a06df7ccd0fd1f5b558c2032cc4f7c18c5ef8390e7",
+  "guarded-centroids.tsv": "14f7cd5372736a21763b5d099bc992c61c1cc4c6b831b563d67030fb8ac42b83",
+  "guarded-geometry-of-two-calls.sql": "58fe0ec4e7316432bd601f04408c80908ed733d466edc29a75a41bf0843d5004",
+  "guarded-geometry-of-two-calls.tsv": "520dc16e72cf0904f102657ed8c4ef6b49c6a46124cd994bcf0f67dcae08c284",
+  "hour-groups.sql": "103c0347a2fcad9ce9a8ac41b92786c8f00c246b23c240d53b8e4536a519b5c5",
+  "hour-groups.tsv": "16545dafd4b5f5efc2048d171b9e9d3e27dae9fe3107fd7419fd0feb364ff9af",
+  "join_point_nullable-buffer-direct.sql": "d83b9fcb03732a90249a5076e4aa76c10cb6b0299af5b4e57699f1d1e4a44271",
+  "join_point_nullable-buffer-direct.tsv": "2e660ea6ec4ab6fb0f111c152164b56fce87c5ed6d89f889b9c4af2b4a12e084",
+  "join_point_nullable-buffer-left.sql": "1ffb5595d80487b7950e231716f701b8dbfc9cf6bd737b0fd89658d03ebe1b18",
+  "join_point_nullable-buffer-left.tsv": "ef89af9a83228a5343fceec058c0ae1687472ba6c72abb509573e612fd57838f",
+  "join_point_nullable-buffer-raw.sql": "10a4c881e0649d139fe9024aeef30da1b8d969d41428b95bfd9c7b41d6a1573f",
+  "join_point_nullable-buffer-raw.tsv": "ebb9ff28492ddfb3f7f42d87fecfffa36bf107cfe2222cab66317829b314af72",
+  "join_point_nullable-case-left.sql": "41702bf5f9e2c8234fc698e69de50082427d5544bf7fb4a4204981e0c4eaf7f7",
+  "join_point_nullable-case-left.tsv": "7fc3993d7d871ea2b646023ee7ebc8f4442afa31ae0d102722f1c2219f4d5928",
+  "join_point_nullable-case-null-page.sql": "124ddb1979136e348927c34a7a45aed070c052fee25e9f58d79cd545c00a9e0b",
+  "join_point_nullable-case-null-page.tsv": "d7abab480a1359ef7e9b54b974c5001e665b6e45cd602081faa4de9063e0c298",
+  "join_point_nullable-centroid-direct.sql": "44a4d915f7cc2492f2184ecc3e23e038ab99bb5d1fc07f593fdf10cbfd385f64",
+  "join_point_nullable-centroid-direct.tsv": "868d6428a0710f6b63a5b565bfc79abfcd640707641e915e9e44b4c82511b7c6",
+  "join_point_nullable-centroid-left.sql": "0c18cd38d5c55aac5101624346b12bf5975d9a31d988e4406c989037f2ec96a7",
+  "join_point_nullable-centroid-left.tsv": "d7abab480a1359ef7e9b54b974c5001e665b6e45cd602081faa4de9063e0c298",
+  "join_point_nullable-centroid-raw.sql": "5e5172a90cd71f6b60c7120ee812f0f184364b90309749467508c92021d3aa61",
+  "join_point_nullable-centroid-raw.tsv": "cf53d3983da5d6190a06fabd018d8bb9b7d196fa5efefc3dad57292611e316bf",
+  "join_point_nullable.parquet": "42dac0a3549c9434db0fb495b240a3dabe18c28f9453ad7c8a5a9275e324f63a",
+  "join_point_required-buffer-direct.sql": "1dc54ef708f30a5c2537334a983114eaf567d50e5de6afd10c166ac755d4b38e",
+  "join_point_required-buffer-direct.tsv": "4a741de6f9b0b54bcb5968f4e4d5e2e56ad8f9b75e34879db3bc2226b99238ab",
+  "join_point_required-buffer-left.sql": "bb76dcb12f80dbe52760b03ad15df50150f0dc651f771c766729ed565ca00c51",
+  "join_point_required-buffer-left.tsv": "4ba460cf8023eb1dee9c7765ccc557867e01d414e704e15124647c529ab20fb5",
+  "join_point_required-buffer-raw.sql": "5e57fdfcda628b344e31f3cba0f15b1bd160fb7f5b2321fb0966e9be826c2645",
+  "join_point_required-buffer-raw.tsv": "342a41791a90ffc61044b01249a08641010fda1f8a2f457ae9822964385b7297",
+  "join_point_required-centroid-direct.sql": "0f29fc005d947da187774cb7433e9aa9c73fc6183b90818f8cbe62e126e6a204",
+  "join_point_required-centroid-direct.tsv": "0d8d1664b087d9d80ecbfd8cde712d473160a5a716d745296e482e51867bd39d",
+  "join_point_required-centroid-left.sql": "85c8f81e4e1ab21ead0ff0e96767f37291a8f8c7e07e1cc8bb0a184ac1656213",
+  "join_point_required-centroid-left.tsv": "4601f6c73493c00850569f97652774fca3043089f72acd8ab2f5262b331d7042",
+  "join_point_required-centroid-raw.sql": "422c81d01487e0a88e10806f7caaf5cb571c78229f2b80d283db53227a8cb855",
+  "join_point_required-centroid-raw.tsv": "89f82052f19e5e097039e5e5b47838bd9bfa9b89249822714c39b89cc23d34be",
+  "join_point_required.parquet": "cd9b7f2bff497a687e04f263b4a9388c08b7cc69ef8861310334d72b37b1ff58",
+  "join_polygon_nullable-buffer-direct.sql": "4c401e554efc19272e90ef0a234d5a9a220114a8e82861d1688bab54594fe02c",
+  "join_polygon_nullable-buffer-direct.tsv": "ffe2b462672cfabab14fe83b7fe05d1ea4a4bf0b9851038c025f52e3a6f3242d",
+  "join_polygon_nullable-buffer-left.sql": "f4af9d65efc4c0bcfcde6d3d3c995c72bbad6af84a9e49ed275e2ba1c2c9e8a5",
+  "join_polygon_nullable-buffer-left.tsv": "3ed2045d352e275df4f244d36d7c44454323ec168a1d8b05a9870bc971b4ac74",
+  "join_polygon_nullable-buffer-raw.sql": "3e676ceb635879a85e02cc9de6f9690365fca6dbb0e47b4021b99c6e0e10df30",
+  "join_polygon_nullable-buffer-raw.tsv": "3bd502169384584b036404b4d70881449f42fd8781e5d66e941ec5ce6d3f717f",
+  "join_polygon_nullable-case-left.sql": "4c71e0791f40a6527727b46735d2719074f902a885e739b8ea4c92c4b8ecdfa4",
+  "join_polygon_nullable-case-left.tsv": "f656794662a36192e6f1cae2b4462166b5ec5a38c7afda70aa3a9e1070ba2002",
+  "join_polygon_nullable-case-null-page.sql": "a5afb0b65275ce143ecae8500661cde021c75e84b429520429eeee111203a8b9",
+  "join_polygon_nullable-case-null-page.tsv": "60793ee7faba21af3677fe57cf1ac1bf7a2dc380a188e41de3f0bf0a81eb2d20",
+  "join_polygon_nullable-centroid-direct.sql": "ae520dd53f6ba5ceb9b05a26d81c65abae18e020c557f6b7b126edfc54b84947",
+  "join_polygon_nullable-centroid-direct.tsv": "f3b5b077c9e5f10bac425b5594ee0d5ad092d5ab625e27124b0e3c6a0a3b6b80",
+  "join_polygon_nullable-centroid-left.sql": "4fd8e7cbb08c07ce0f5ef18ecd659e11f901ffeb2797909c8d625a62501dfa01",
+  "join_polygon_nullable-centroid-left.tsv": "60793ee7faba21af3677fe57cf1ac1bf7a2dc380a188e41de3f0bf0a81eb2d20",
+  "join_polygon_nullable-centroid-raw.sql": "f7e877e3f51838122017929129c7d682a6b133c3ba7ec28a48cc63d4edcd4514",
+  "join_polygon_nullable-centroid-raw.tsv": "300e7f9e8faa645db162d337256c5c9cbc4037bfaa58bafbe09183c934ede68b",
+  "join_polygon_nullable.parquet": "a7b51bb120f1f7f013a34ae5f1a3c61deb2a28d95c735a840dd4f0927a05cf79",
+  "join_polygon_required-buffer-direct.sql": "ac7872ba6203f5444df81821b16d4776d942f4193107b9df439c224d43fd8be3",
+  "join_polygon_required-buffer-direct.tsv": "95b457f8d877dff6e44599e56dda577199070a67fdfe75dc02a459cf8619e56b",
+  "join_polygon_required-buffer-left.sql": "90cc67ebfd09650dbf9599f1fb21dbde0979a652b29f54e12d049ead0afaff8d",
+  "join_polygon_required-buffer-left.tsv": "23bdda2e53cecb068353a6a3b260071c296dcea83841a2a311692dd98b3f4eba",
+  "join_polygon_required-buffer-raw.sql": "350e70059587cb6335e26aa434c3c51bc84025bfa96bdda4a1decbe35f52e5c8",
+  "join_polygon_required-buffer-raw.tsv": "15985bff552a2f0027cf69865ac9d5ef37ace837ead7fdfecb1d0aeab579a139",
+  "join_polygon_required-centroid-direct.sql": "8f4223555d6ae8be327fc14ec321d48c28153ff9bf8c983a793f454e06e91312",
+  "join_polygon_required-centroid-direct.tsv": "f208be0b639ded000c7da4f7d7664ac15f2cf5f87ac30ff6d22458458ff8a54f",
+  "join_polygon_required-centroid-left.sql": "044e25c294f108e98f9ad10a8dfa29d136a99fe0c2055aec6ebed6338a30dcfd",
+  "join_polygon_required-centroid-left.tsv": "9ac59999c578b676e7abc717e928d96f8da4458a0bc169735edb6809a173d73b",
+  "join_polygon_required-centroid-raw.sql": "847d31ad93b7d4275a75aba264a1450da5f9a565c6c5cca327d0eec1cf8ba8d0",
+  "join_polygon_required-centroid-raw.tsv": "88d269ccb19b2c0770e467b2a9476e1e4469435db8814611087e280ee7a595af",
+  "join_polygon_required.parquet": "1bb35cac4c99658aad945bb4a7b56ae56283e1f04b71c383fe00e034b2ad44ef",
+  "knots.parquet": "b11002e5a10f91544edd9ccfc56c8f4994a9b5534cda73db9bdfa5c3bd894c80",
+  "largest-areas.sql": "d3cc9ea8f097c84475edd4fd80e7b15038dc5b76ead054a3ba69070e9c74f5fb",
+  "largest-areas.tsv": "1ee89e119c9c82410ba9bdd15a884ef7004bc988eda25f07e37db4fe319dca2c",
+  "legs.parquet": "1c3ab3393d1bf2659c05e6fb75756ffdd5e488ac2fac6d89dce9ea7520ab95f7",
+  "lengths-beside-pair-metric.sql": "be0a0b4a344509daeef6b2916f50cecc774c189cf5ab0ea940fed70f53f220b0",
+  "lengths-beside-pair-metric.tsv": "b771b5c178c922078a856abac1d31fa4a7d57f0599912fc9cb46a2ee193c5120",
+  "lengths-of-nonlinear-operands.sql": "213e7a34a2f25d95e2ae6501d72629e84d649050543f401f53757cfe22f55af0",
+  "lengths-of-nonlinear-operands.tsv": "98206a526576a28ccee69eed94f9824658941f1fe62d23579d685c928fddd4fa",
+  "lengths-sorted.sql": "00bc07166d16167b55592abbc4d73b97b53e2cdb79bfcbe5228428f7a4d1dd60",
+  "lengths-sorted.tsv": "223325fac62d695fae1d76a34588d4f7e73c28f358afbc5676cf48b15bf79f79",
+  "lengths.sql": "9165e34983cd369ea62d116a2082e18b2372d9251a384ef4c1f5e35dff728af5",
+  "lengths.tsv": "d1e361ce77a84ac2eb9ed8dbf5b36577e1c66b08a78ab817e84926948f58abfa",
+  "lines.parquet": "3888c677e6584f539ba3afae4b0f34b241d84a71bb56468d30970426c09bd291",
+  "logical-geometry.sql": "c91e7d5ac6962755860ff0a00c69711e904450a64652f65847d35b1dc4764671",
+  "logical-geometry.tsv": "4c5368cfebeac76c1b4f950a6ba66fd93e898085f8640920aaa9ab8c55062ced",
+  "logical-schema.json": "c8e053b1c9594e7920e4cb3ccf3975b22e7731b25899ab9e17c83323053b113c",
+  "logical-unread.sql": "445b1d1fbc46b7aa43c84bd09ec0eb2db39706729324ba024f44600fae01cc1b",
+  "logical-unread.tsv": "f6d5e20a9bb9630e70933295d897c38a94400454d24cdecf23a7c2c215af152f",
+  "measures.sql": "53bffc82687193df25d874d018bc8078df37e57a06a844e8f359186bfe6e321d",
+  "measures.tsv": "9a8761183cd8c63617682b6056091ce0f0f5552139388ce854bec1a7cd2a10df",
+  "nearest-from-every-family.sql": "e24c9e8ce776aee68cac42f64a750fd120afb2e207aaaf6f42df8e87e096b372",
+  "nearest-from-every-family.tsv": "05570e685e555eebaeefce217354831f3c2c0d43e20a95f3a526bad47c14bb95",
+  "nearest-to-every-family.sql": "6640b3c9bb1c9b714d1fc811777a11c08cf624e89a0f54673a1d2dadde8e38fd",
+  "nearest-to-every-family.tsv": "f0f1cf43c1a15ce5845d45976e362f53c515e1891fdda22ec2874eed1b829b9a",
+  "one-row-broadcast-end.sql": "857005e3477eeef1335c5c2c763659801a2c12dd6b98e9167c256e9c1f07f872",
+  "one-row-broadcast-end.tsv": "621834e1a72327323191b3d445bb25f36f2b157d3cf8f4e4dd24619c2a157b19",
+  "one-row-buffer-from-4.sql": "e09516be6908ccf1c18c4585a5578d4a4e2343310816b234e3ec7d333719ca03",
+  "one-row-buffer-from-4.tsv": "b7433f3a592333a02415fb191c55935b192cad18507eedb19c1c2d859fd3dc24",
+  "one-row-buffer-from-5.sql": "f407b04b5db60271942934b1c1da33a8969464612e71643a63ca11b294ed4c14",
+  "one-row-buffer-from-5.tsv": "892249e4188c7457e665e85d251bb5b4f8d17d856185c420c94039b065757387",
+  "one-row-buffer-of-literal-aggregate.sql": "82caa67a8d5a11b214b94a92afc13e49c1eda3b217b0daa65151673d61240a43",
+  "one-row-buffer-of-literal-aggregate.tsv": "bf5a721cf042dcbb7fa9a0c9fa36a90f5ec281eea1c6a406ff15bb99bba1c602",
+  "one-row-buffer-of-literal-from-1.sql": "279ec4535ea136d87bcee651ef6b01c36f3f06e93a2cca1e1e3ca8852c011825",
+  "one-row-buffer-of-literal-from-1.tsv": "563d53347d5bca6d0822b87d5f3c46eaf1c73aa111dd4f6081b85ec3186dcb71",
+  "one-row-buffer-of-literal-from-4.sql": "fd01a0e8b4f0663e196c0e0ae3bb7b98a741158561f20fd1509591bef4690c46",
+  "one-row-buffer-of-literal-from-4.tsv": "e1e63166863d92bdb4dd6cc8b752f301714e3fe48f4298349a408cce8a1d1df8",
+  "one-row-buffer-of-literal-from-7.sql": "8b8ec096da2b3a135830ee08b3c82ea660aa305af84a4f64f88a413f2d2ce5f0",
+  "one-row-buffer-of-literal-from-7.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "one-row-distance-filter-limit-zero.sql": "da082cd53fd49129fb8e9a4c894920df8fc84a3e9c9e3a57467c1c66fede42a0",
+  "one-row-distance-filter-limit-zero.tsv": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "one-row-filter.sql": "491ca3478cf44420f15038c97cd471a0eaaa7e102be31a260d8cbb789da39cb0",
+  "one-row-filter.tsv": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+  "one-row-join-of-two.sql": "b5eb3e64a15714b0aadd1de5faee32ac8cb812a54adcf59499343919e18f9765",
+  "one-row-join-of-two.tsv": "cefa8590b12aa3f95b15beddebf33761cfba96be0166781885764be12e7cf0d8",
+  "one-row-key-filter.sql": "b567dcd4a8820007e17ed0e7e631bf0197159482db5a423e4ad203455376cf25",
+  "one-row-key-filter.tsv": "0120c91da15160149d8ed6b58f4c9db51b09e8e16a20c42b2d85af2d888a95b4",
+  "one-row-limit-one.sql": "52dd9de059e099e769c2d1c96170824e835faf3edaa019cda0993cedb1bdd704",
+  "one-row-limit-one.tsv": "b1e74676141c99cb63d241a9217e64329de2f73a09e02875f00c97069f0ac916",
+  "one-row-limit-zero.sql": "a9708018efa261ef0f25c25d21fe59c8ef8a029f561a7c2398747c6f209e4a53",
+  "one-row-limit-zero.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "one-row-literal-end.sql": "d7d9d7ecddedc1b53dd70954635304b188fb46e999f00eb240df6c20f5a4b6df",
+  "one-row-literal-end.tsv": "b3e3140f7af49c991244f9cd730af843611c2d36133043214555e404d7ce3b86",
+  "one-row-metrics-from-1.sql": "39b11da23988f9f7ed263fa5c9a751aa974323063cc4b6ea8cd0953353dfc5d0",
+  "one-row-metrics-from-1.tsv": "4e2b6b853e07bb81943187148aec045e3215c1c6f9a2d765d4893c21b368fe54",
+  "one-row-metrics-from-2.sql": "8c9225672f091b0fbfa966a7aa9f9e8475c6a9a0949cc9387be264d3b1785db5",
+  "one-row-metrics-from-2.tsv": "52c6dc34c11e668c28e662a1798a7e87998e8bf6f5043065f6690062bade4f20",
+  "one-row-metrics-from-3.sql": "298ad329e69d8736dd5e76fcfa9c279922fe469b8923707b37f8ae90cf15a01d",
+  "one-row-metrics-from-3.tsv": "14183464b3f91ff2a90ca648930827f6301f012447e8a51b968f0a63735438e2",
+  "one-row-metrics-from-4.sql": "670f3e7d90a52494dfd469f4ef508556743a306d4b498f1648bb88aedb357b0d",
+  "one-row-metrics-from-4.tsv": "1be310bbabfef7cef6754db3d4e5fc5d45ae72c3a9caf95b5b1a7440e23ef666",
+  "one-row-metrics-from-6.sql": "fd77b8d91625d6d8fd3d20f3bd8fde9ec17db0f187cba8940752a191846d82f7",
+  "one-row-metrics-from-6.tsv": "043316b8a33e32c6685cbc0576c5ced04f845d67e0dd0276c08b1181228d816a",
+  "one-row-metrics-from-7.sql": "71760a87c4d558f923544ccca2139eacf5aa8aecc6e68f103b2552e31ab4f64f",
+  "one-row-metrics-from-7.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "one-row-metrics-limit-zero.sql": "ccde3eaec906b7a25518ec7358b61f0bf0f7782803bda4f907a6ebc7510f142c",
+  "one-row-metrics-limit-zero.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "order-by-geometry-desc-top.sql": "f86af644d52a009f9af9565bd5e1f7ac25d0dea5e20beeabf7f96e9a6f8fdd0d",
+  "order-by-geometry-desc-top.tsv": "dc7e3f4b969aad35bb481316f9a21625fde37af32c12c07e3df1f45afb949365",
+  "order-by-geometry-window-peers.sql": "2b82bf84dab1e7f72e464e303c66909ae3b27b3e4168d7274a0a381e86c4fb57",
+  "order-by-geometry-window-peers.tsv": "f0db422006f6092bc7909a5745fb68c9f997d5a9edcdb53b34b46cef85e59535",
+  "order-by-geometry-with-z-or-m.sql": "2f6960b1d815001770f014ff2aae3355794f634a8ca2ebba3af7c7c210a34b6f",
+  "order-by-geometry-with-z-or-m.tsv": "2ccc3709bc2778eaff2af82a3f0bfee1ab1069afdf51ea782b0e677e918c0c13",
+  "order-by-geometry.sql": "6e505b9e005fb3f0fdc278fa56485496578b36566f726928af9718ddd99f4dc9",
+  "order-by-geometry.tsv": "ef3025aadb9e049b8f06d2fbf6ae5da5fa5e5d41c3e1bda59559480f43689974",
+  "order-by-joined-centroid.sql": "6fb687642e15b12d1ce115d1d1ec93534b0c8b98d2d384f7988ddd1f167bc912",
+  "order-by-joined-centroid.tsv": "d63c0dbebd4f05ac7d5c785b8f8527a70583c2015ff317e67f5c0afd9bc0673b",
+  "order-by-line-count-bytes-desc-top.sql": "e7176c71b095a907348491ea1dba4a4528531e9cba78266bab325ba8da77df3d",
+  "order-by-line-count-bytes-desc-top.tsv": "3a20228be38622120857f2782525dbac1e1361caa2fb479ea98a9dff1f76bd73",
+  "order-by-line-count-bytes-window.sql": "730a23ef9bbcf0fb9f56a380e0888a66f38927c9b4a50e0f1e308bd255bc10a9",
+  "order-by-line-count-bytes-window.tsv": "65df2465f77b12ffa209e2e37eac12a7d60dcc9cada40dab8affd83788c55bca",
+  "order-by-line-count-bytes.sql": "6da19d902ed5e0dab64c8fddafd60f83deaeb7c8fc614dc46987d4189398004a",
+  "order-by-line-count-bytes.tsv": "4b0da207d5daec92439c3f37a1772992138ac24b1061e9bef8e0723cd5bd6508",
+  "ordinates.parquet": "079810893a3288321c2dcfbc96d7379640e565b5ce69d1430094b1174f928d10",
+  "pair-buffer-aggregate-argument.sql": "2a03161e9a22cb1d4b05fd87ac40845133989cbc84d9e88a10c15734dd246549",
+  "pair-buffer-aggregate-argument.tsv": "9da15692109c24f427bce4096df3cefb490b1bf3ed8586bcd4c32345e80609a9",
+  "pair-buffer-both-one.sql": "8dc4405b27da5acb05119d098be28d578c12fc7a5aa2f77de1d8d992596fe7e1",
+  "pair-buffer-both-one.tsv": "fce0b2a0825d055bfd98de16986dc5e6afb24ec93c0be89dc639af9d2de9b01c",
+  "pair-buffer-broadcast.sql": "76828a4912eae7c703281177454e20722543db716c9e4e23c7346e41fa0ef20d",
+  "pair-buffer-broadcast.tsv": "70c55ebbf3bdc0321f32004749b15507f5a638a96c7af3473c094b423c6f2f14",
+  "pair-buffer-global-aggregate.sql": "ec4877386661da6d6aff8bebcdbe12e38d38d59f021498c4ec9831efda22e35d",
+  "pair-buffer-global-aggregate.tsv": "fce0b2a0825d055bfd98de16986dc5e6afb24ec93c0be89dc639af9d2de9b01c",
+  "pair-buffer-inner-reversed.sql": "93a34909e92334194f798a1c46d6b8f8d1492a48d51cc867d8c16c1375a90542",
+  "pair-buffer-inner-reversed.tsv": "fce0b2a0825d055bfd98de16986dc5e6afb24ec93c0be89dc639af9d2de9b01c",
+  "pair-buffer-inner.sql": "9acbb620476c236f1df60436c41eeb2cd84c32f0e78c3cdeef5fc29956a46e33",
+  "pair-buffer-inner.tsv": "fce0b2a0825d055bfd98de16986dc5e6afb24ec93c0be89dc639af9d2de9b01c",
+  "pair-buffer-left-distance-on.sql": "27a9102f7459c12bcf294583dc508a4ce476993aeccc7e713ff4a7b0cbbaadec",
+  "pair-buffer-left-distance-on.tsv": "695fd3fc84007e7d29d41294672444279929fe10c25fa2bc76c7b5914c035b56",
+  "pair-buffer-left-multirow-literal.sql": "71b79cce08173f370c1f5739026d55368bffcc4f24c8e76c1dda167b2dc1d09f",
+  "pair-buffer-left-multirow-literal.tsv": "70c55ebbf3bdc0321f32004749b15507f5a638a96c7af3473c094b423c6f2f14",
+  "pair-buffer-left-one-distance-on.sql": "525671eefe8bf3372b9facef6b69ef565bb384617b1d66b549be53812bd7040a",
+  "pair-buffer-left-one-distance-on.tsv": "9526c305c4fb7164a1dc64bb6c9ac3f4831966da129be1bca2b27254fa71593e",
+  "pair-buffer-left.sql": "da4ef1cff737a2309b5452fe8311838ed6952dc5932291b96ffa6ed19f574590",
+  "pair-buffer-left.tsv": "e9d5ec5450dd26508720cf58121695ee02263b20f5908224d1263247dcec402d",
+  "pair-buffer-multirow-literal.sql": "9aeb01352a3590c7f434b641eb91167d5672570f255faecd939a129a9d0a55ca",
+  "pair-buffer-multirow-literal.tsv": "70c55ebbf3bdc0321f32004749b15507f5a638a96c7af3473c094b423c6f2f14",
+  "pair-buffer-where.sql": "3d5d338ccee4d3476ebab36e222917ab9d4585c2cdafdaf418b014a8cc6cbca5",
+  "pair-buffer-where.tsv": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+  "pair-distances-of-every-family.sql": "e149e7a33c7c178117a0307100a1a0404ac693de18039887d4848c6b5c74470a",
+  "pair-distances-of-every-family.tsv": "91283e1fb31b94afa8831f0aef36e5c8985e057bf6fefb3fbdc997b1e821a78a",
+  "pair-dwithin-negative-radius.sql": "6c53cff3178326fa35f4bd411a3a0552e3510a4d6dc95f9433b929a9e6605545",
+  "path-lengths.sql": "31ebf24f46cfa362a63d6667a2e65689ef8d79f7e3fd4518a005105fb9e3fd06",
+  "path-lengths.tsv": "18f2f0c0e161bdbbaf3f07e7368098859afe20095165df85ee67e89a71c94b20",
+  "paths.parquet": "019f7bb7589b42d203ea80094c72611f4ae2af6592f64a4580ee18d279af7a2f",
+  "plain.parquet": "18b1cb8b12d123b0471192a3f765ba094c338889eda936832a4d389fb16c7638",
+  "point-accessor-of-a-buffer-of-null-rows.sql": "d19dabb91ab5a395fca0026219b0717072b32006e3f76b8c3486875a89aa950c",
+  "point-accessor-of-a-buffer-of-null-rows.tsv": "fe84c0dd6d0861b2255b73cafc20bc9d19b298a7c6d40924238458b9566da0b0",
+  "point-buffers.sql": "caf796194a866e50c6baf3d437fb4cfefdd0809470e7c244e82ca459c7b90ffe",
+  "point-buffers.tsv": "09c9183715b6225f015bec71474c0d56cbdfe9ff00dc16e49076f6f2c1a51eec",
+  "set-srid-collection-extract.sql": "7050eec27a9ccde6c61161eca79941acd71af2e28a4c4d2ea6f10866a3db855b",
+  "set-srid-collection-extract.tsv": "6b4663bc00ae6fa9041417129d3408f1113a1afed7afc08303b437dc4840a2f0",
+  "set-srid-computed.sql": "b49a1a3b7b85a77f5df5cc0ba45cc17be44c865eb1920ec0328cea0a193ef678",
+  "set-srid-computed.tsv": "490dd27ecf7c318dfce0825387d7ad72b13bd3779e23b328d95ebd89fb1b77e9",
+  "set-srid-constants.sql": "8ce8e19b33476b7b98ec23d0025ee2eba0f409de6ffc1bf6f1f99b82ceac6476",
+  "set-srid-constants.tsv": "a92e6c753f2611752abf4955dd875f635c399b26c352f29e58490d720021b0ea",
+  "set-srid-declared-point-point-join.sql": "c345eb992043954e8e2e990df5eadfa6593941a449924df922159dbbeb62631b",
+  "set-srid-declared-point-point-join.tsv": "810d8e18697cbd65f183f14258e67a6bfe500a0dfe26318e2e689c486b2ab763",
+  "set-srid-declared-point-polygon-join.sql": "bd3cf52df64ffeb8c626bf354a9ae123c8fa61f85698f4de8f4ad6b41f81016c",
+  "set-srid-declared-point-polygon-join.tsv": "d6ebc2c961a336caa0e6ea6dc32ca8bf9b1fb883334a336942bcbad30bbea0aa",
+  "set-srid-declared-polygon-point-join.sql": "20ef4262c3ad406cad20dfba7656cf116463d34f440f9d4fa66f2637c1db00f4",
+  "set-srid-declared-polygon-point-join.tsv": "ca9cedafe3e2a6512c770358bb3f514ef4746020d4cadae9cf9597ef1ef07c93",
+  "set-srid-declared-polygon-polygon-join.sql": "57578672a4f5611ed3575621b4e8053262fdb3291bce7fa1477f201aa8f69fe8",
+  "set-srid-declared-polygon-polygon-join.tsv": "78265c43b610e74c552bddc6bbd3c14cc9d995ee33f193bee97838200332a4db",
+  "set-srid-filter-top.sql": "7ceb8e909b20c94d037ffa8b6990ded64eefea4dce85c14d389ccb5f00879e12",
+  "set-srid-filter-top.tsv": "a5ef224359c257e7647e2b751350a1c6b5497cf8147bfdbbcfe3a1f42cca387f",
+  "set-srid-intersects.sql": "1c60aff4fa1127d54c46151dde33a641300cd608508dc17ebcfb5c33f1ea3b33",
+  "set-srid-intersects.tsv": "355e73d75b493d97e495f075fd07ce7b1f84ec1b522ef93023175555432317ca",
+  "set-srid-measure-predicates.sql": "47a9e67acc4237088f83ec7c4999ef5a7e6ba7e250def5f16a4b2e104147752e",
+  "set-srid-measure-predicates.tsv": "9b730c7dd101bc888a2be7c665c4b078d7858bde1ce2f4c99a48434eed085b88",
+  "set-srid-measures.sql": "208358908ebf1507f3400f2df1eb21d03b9adc898d9ba598a179b41e55c5586e",
+  "set-srid-measures.tsv": "a5ed01eea00d440a0e6203107a6e6c71242a68f3e46a50692987d577af91f865",
+  "set-srid-mixed-join.sql": "2934c1d443aec63e7cc5cd8a4fac4ed079b1c015201cbd229c76ba2d91f86d1c",
+  "set-srid-mixed-labels.sql": "3430b59acf163729457dc1238c508f03b88f8822b5e067aa7a6fe90f653e8872",
+  "set-srid-mixed-with-unlabeled.sql": "9d05e74eae75cb3e0d801244201d53e6a9feda35c27f20e2c0b5fb3a4068524c",
+  "set-srid-non-finite-point.sql": "090904e675d527f740ff6f597007472e036fceb93d5b190e9a035fc5fa597a39",
+  "set-srid-non-finite-point.tsv": "f8aa4fb3de9899c7805d3d3790ead7b60c2ac732f629d088e60de8967bb2aca3",
+  "set-srid-order-key.sql": "6f29f1ad632ef92a47119c77c8198eec66eeccaa7c59b8d625085a7f4fb7291f",
+  "set-srid-order-key.tsv": "046515ca0ed6eca478cefccfcea70de27eb759d5a14af4fee1bd287e166a8230",
+  "set-srid-point-region-join.sql": "d59a0d642ecc5e90655e9d147b73e5a503940e447c9ced2de21617e7192ca884",
+  "set-srid-point-region-join.tsv": "072953b91142607004f2c21198cd7f3d870235e021f52c388d93db4c55a6a074",
+  "set-srid-projected-join.sql": "32f0e823727e58cb677e8b821735281546422195d9614bc635ad78237212f0c6",
+  "set-srid-projected-join.tsv": "d6ebc2c961a336caa0e6ea6dc32ca8bf9b1fb883334a336942bcbad30bbea0aa",
+  "set-srid-projected-knn.sql": "81aebf9ac5eed48ee204dcd51d89a6fd594a01c3a9da0b5d665714f16a2ebf36",
+  "set-srid-projected-knn.tsv": "15c595197641dc1c3c84dfa4fb437aa984def0f0bcc2f45d5419c97321e8aee5",
+  "set-srid-projected-pair.sql": "1c81d6366731a99dfdc9e9abfa41ae766993d408c449b0461736cd7924d7ea98",
+  "set-srid-projected-pair.tsv": "0270730c1c4be8e4812ed43bfffa52ad2d6ae79024c1bd99ea3434d474c4b99d",
+  "set-srid-registered-dwithin-join.sql": "6bffec75a30499c9a56642dc060b50c1debeca0cef9f1fe8b5e6bd1aa3c16d4f",
+  "set-srid-registered-dwithin-join.tsv": "a65776a3da078ceb9031edcbd94a5cc52968145d777e9411f737965ee0f3aa28",
+  "set-srid-registered-knn.sql": "36c6ece27bfa1d5a896cd7b1dc1dcf65a6c3df6e57d94e6ac003e01088db8224",
+  "set-srid-registered-knn.tsv": "897947f568c8a2499c9938c05dce18ad24e5f2c4fc11e9a58da60d7cc868e7e7",
+  "set-srid-registered-mixed-srid.sql": "2d9648f6052a097a3d09aec1f07e68422d8c0e2be7a03587b8129ac4090a8e0f",
+  "set-srid-registered-pair-values.sql": "b237af0f4a556b32a383ea4d7f10532f15c97cf97685b95795a6711265df36db",
+  "set-srid-registered-pair-values.tsv": "3aceb6df26858aa88914af14b8b305c201b0a24cf80cf43aec37605f7ee96cd0",
+  "set-srid-registered-predicate.sql": "1bda23d2c71bb8a803bbeee8300f1def167ee639e3282baef8104657444eb2a4",
+  "set-srid-registered-predicate.tsv": "6579f67e90cc3d69e7bf1fe623b01be69ed355359cf759b8448c2f3676f4365c",
+  "set-srid-registered-projected-knn.sql": "264c167bf20821db65d9fc2d099a4c20cbd902742c9902c87f9e531515efe35d",
+  "set-srid-registered-projected-knn.tsv": "897947f568c8a2499c9938c05dce18ad24e5f2c4fc11e9a58da60d7cc868e7e7",
+  "set-srid-registered-projected-pair.sql": "f9276301e4e742b1b17ff21155ee5d05316595d2a2dcbe9ba209401b71ccb3c3",
+  "set-srid-registered-projected-pair.tsv": "8458b98bf41f46151b9b1129d7bbdb08773e08c0a2e32b23092957a7419e2b2e",
+  "set-srid-registered-row-pair.sql": "723fb23f6afdca0f8e8d51319d928c25f5444de987a9b9975f46760bf07177b9",
+  "set-srid-registered-row-pair.tsv": "51fa7b44e7277b28e0bc30a5cb93497181f8066d9045d46d43bc0e32d7835ecb",
+  "set-srid-registered-rows.sql": "a0f77bd609ef6f3c308ea479f77dab17d3c5f84386b8e865c60ad85b2b497490",
+  "set-srid-registered-rows.tsv": "431abcdd680dffd1550dae4f4547a8c284b5276efda297420360b02762d16753",
+  "set-srid-relabel.sql": "5615c976b295902f9c8c380a643a237667d36bddc1baca0dedd05ebba149adb2",
+  "set-srid-relabel.tsv": "e669128a28888f99ad612336648440d7be4f164ee7d82d5ccda843d970b31ac3",
+  "set-srid-row-distance.sql": "edb7fd2a8a2f7996c86427a458d6461a73568eecc735aa668df619678ac1165b",
+  "set-srid-row-distance.tsv": "fcc411e4eba1e088dcc8490c2e2d87d4b8d3badd0cb70e3821913a5cd8b75d7e",
+  "set-srid-row-pair.sql": "7d8d709a69220751c8a178f7e22721564ad3b7f84b443c5a0dc516bcb0748dc0",
+  "set-srid-row-pair.tsv": "68a3843901d9d7897174858fb49a93efd140744b1f6d7aae84666ca4b2c058ba",
+  "set-srid-source-knn.sql": "0ca47dc9a36f465a5fb3a0939474f3e5f2eef5da64bd07377cb048b1fef3ffcb",
+  "set-srid-source-knn.tsv": "15c595197641dc1c3c84dfa4fb437aa984def0f0bcc2f45d5419c97321e8aee5",
+  "set-srid-source-labels-edges.sql": "55dd76a633c04829b5bbd6cbf26bcebe8c308192963dc8dea285743e72b4e097",
+  "set-srid-source-labels-edges.tsv": "8f36a87d975d8d2ac6c0c330415b50fedee0519424489b066ee66e87132c0830",
+  "set-srid-source-labels.sql": "d6fd8c42f08338a352bf41e09c273015275aba5f90fc1269061bc302c19d374b",
+  "set-srid-source-labels.tsv": "b8ce99879c224c844e126550b72a4820f312178b5832cb01cd14f0e13257fe30",
+  "set-srid-source-pair-dwithin-join.sql": "dc3b83d7a7412ed1ca720802e5c1ac63f8773b2b9fc828b716d8fe4fe23d4968",
+  "set-srid-source-pair-dwithin-join.tsv": "b8388c44e448858ae751c59912c120badd77182a983ab50e9665fde279963a9e",
+  "set-srid-source-pair-join-unlabeled.sql": "2080ad8da790941d61f796f4ccdf4a398aaf46659883f9cbc7aec62dd8abe881",
+  "set-srid-source-pair-join-unlabeled.tsv": "6d1372bec9f15ddf19ce77508d7f45c1afed05815a7f832cfad15a3fa9a6cb6f",
+  "set-srid-source-pair-join.sql": "a5f439e509546784ce3ec2ef4d7a8e84ba848ab7d3525846615151580faaae63",
+  "set-srid-source-pair-join.tsv": "6d1372bec9f15ddf19ce77508d7f45c1afed05815a7f832cfad15a3fa9a6cb6f",
+  "set-srid-source-point-polygon-join.sql": "bd3cf52df64ffeb8c626bf354a9ae123c8fa61f85698f4de8f4ad6b41f81016c",
+  "set-srid-source-point-polygon-join.tsv": "d6ebc2c961a336caa0e6ea6dc32ca8bf9b1fb883334a336942bcbad30bbea0aa",
+  "set-srid-source-point-region-join.sql": "e274d4fb5c4c3b94c66d280b05eb72298d9ea45a6f8c3f33b5be25fdbc4ba690",
+  "set-srid-source-point-region-join.tsv": "b8388c44e448858ae751c59912c120badd77182a983ab50e9665fde279963a9e",
+  "set-srid-with-z-or-m.sql": "c083e5cb526fc3bce2c29e3ae6e10af9439fc3908d8053b7991b05506b9cf906",
+  "set-srid-with-z-or-m.tsv": "cdf6aa01dac051c6daea48b87706289c2930bd3e9047878cb9eab1ffb3358717",
+  "set-srid-wkb-column.sql": "afecd983b121059bcf1c41a5bd142e9fc3ec8df61c3bd3a6e705409a117edb0d",
+  "set-srid-wkb-column.tsv": "3f650e0183e8fca951e3848e9a185afbaaca3d17724e06c63a1a4734c51dd713",
+  "shapes.parquet": "730b8b92a5c1e8a7cb49acbf27ee10f277ae9a4a6538e66245fcf547f4ac884f",
+  "tracks.parquet": "7aaa1fe9e2e5e9292a0074b2e89004d8e9d42e6c5f90f889d8408bb3e26335c7",
+  "two-reads-equi-join.sql": "c0a9c63f07c78749821543c8de7490a6f308907ffaa0647515c7c557188c3f30",
+  "two-reads-equi-join.tsv": "b7eb5eafacb111abd2f78877ce5023ed9805d577c2492b03000ac59012c330a5",
+  "type-groups.sql": "86320304ada4904f12622420e75e37cb7fb8b785f1b23d96eb342c7d541e079f",
+  "type-groups.tsv": "5bb027e3d170f38b2eff7f842cb709c998847283ea2d898f71e5e3c4b347177b"
+ }
+}

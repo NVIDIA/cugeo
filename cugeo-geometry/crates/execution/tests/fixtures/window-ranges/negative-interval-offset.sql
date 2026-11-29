@@ -1,0 +1,1 @@
+SELECT id, COUNT(*) OVER (ORDER BY ts RANGE '-1 hour' PRECEDING) FROM wr

@@ -1,0 +1,1 @@
+SELECT a.id AS a, b.id AS b, ST_Distance(ST_SetSRID(ST_GeomFromWKB(a.geom), 4326),ST_SetSRID(ST_GeomFromWKB(b.geom), 4326)) AS d FROM join_point_nullable a JOIN join_polygon_nullable b ON ST_KNN(ST_SetSRID(ST_GeomFromWKB(a.geom), 4326),ST_SetSRID(ST_GeomFromWKB(b.geom), 4326), 2, FALSE)

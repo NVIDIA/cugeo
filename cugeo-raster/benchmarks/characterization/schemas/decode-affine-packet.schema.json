@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cugeo-raster.local/schemas/decode-affine-packet-v1.json",
+  "title": "cugeo-raster decode-to-affine benchmark evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "packet_type", "status", "reason", "identity", "fixture", "workload", "contract", "timings", "run_groups", "throughput", "correctness", "resources", "child_receipts"],
+  "properties": {
+    "$schema": {"const": "https://cugeo-raster.local/schemas/decode-affine-packet-v1.json"},
+    "schema_version": {"const": 1},
+    "packet_type": {"const": "decode-affine-benchmark"},
+    "status": {"enum": ["measured", "unavailable", "no-device", "failed"]},
+    "reason": {"type": ["string", "null"]},
+    "identity": {
+      "type": "object", "additionalProperties": false,
+      "required": ["revision", "dirty", "dirty_paths", "dirty_source_sha256", "cargo_lock_sha256", "benchmark_source_sha256", "build", "features", "compiled_sms", "environment"],
+      "properties": {
+        "revision": {"type": ["string", "null"]},
+        "dirty": {"type": "boolean"},
+        "dirty_paths": {"type": "array", "items": {"type": "string"}},
+        "dirty_source_sha256": {"$ref": "#/$defs/sha256"},
+        "cargo_lock_sha256": {"anyOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+        "benchmark_source_sha256": {"$ref": "#/$defs/sha256"},
+        "build": {"$ref": "#/$defs/build_identity"},
+        "features": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "compiled_sms": {"type": ["array", "null"], "items": {"type": "string"}},
+        "environment": {"type": "object"}
+      }
+    },
+    "fixture": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "path", "sha256", "manifest_path", "manifest_record_id", "format_family", "container", "width", "height", "bands", "dtype", "file_size_bytes", "byte_order", "interleave", "organization", "block", "compression", "predictor", "levels", "overviews", "masks", "nodata", "crs", "transform", "oracle", "provenance"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1}, "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"}, "manifest_path": {"type": ["string", "null"]}, "manifest_record_id": {"type": ["string", "null"]},
+        "format_family": {"type": "string"}, "container": {"type": "string"}, "width": {"type": "integer", "minimum": 1}, "height": {"type": "integer", "minimum": 1}, "bands": {"type": "integer", "minimum": 1}, "dtype": {"type": "string"}, "file_size_bytes": {"type": "integer", "minimum": 1}, "byte_order": {"type": "string"}, "interleave": {"type": "string"}, "organization": {"type": "string"}, "block": {"type": ["object", "null"]}, "compression": {"type": "string"}, "predictor": {"type": "string"}, "levels": {"type": "integer", "minimum": 1}, "overviews": {"type": "array"}, "masks": {"type": "array"}, "nodata": {}, "crs": {"type": ["string", "null"]}, "transform": {"type": ["array", "null"], "items": {"type": "number"}},
+        "oracle": {"type": "object", "additionalProperties": false, "required": ["producer", "driver", "inside_timing"], "properties": {"producer": {"type": "string"}, "driver": {"type": "string"}, "inside_timing": {"const": false}}},
+        "provenance": {"$ref": "#/$defs/fixture_provenance"}
+      }
+    },
+    "workload": {
+      "type": "object", "additionalProperties": false,
+      "required": ["backend", "codec_family", "source_window", "output_extent", "affine", "interpolation", "warmups", "repetitions", "cold_samples_per_group", "run_group_count", "timeout_seconds", "memory_policy", "page_cache_policy"],
+      "properties": {
+        "backend": {"enum": ["nvtiff-prepared", "nvimagecodec-tiff-prepared", "nvimagecodec-jpeg2000-prepared"]},
+        "codec_family": {"enum": ["tiff", "jpeg2000"]}, "source_window": {"$ref": "#/$defs/quad"},
+        "output_extent": {"type": "array", "minItems": 2, "maxItems": 2, "prefixItems": [{"type": "integer", "minimum": 1}, {"type": "integer", "minimum": 1}]},
+        "affine": {"type": "array", "minItems": 6, "maxItems": 6, "items": {"type": "number"}}, "interpolation": {"type": "string"},
+        "warmups": {"type": "integer", "minimum": 0}, "repetitions": {"type": "integer", "minimum": 0}, "cold_samples_per_group": {"type": "integer", "minimum": 0}, "run_group_count": {"type": "integer", "minimum": 0}, "timeout_seconds": {"type": "integer", "minimum": 1}, "memory_policy": {"$ref": "#/$defs/memory_policy"}, "page_cache_policy": {"type": "string", "minLength": 1}
+      }
+    },
+    "contract": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source_allocation", "decoder_reused", "affine_plan_reused", "stream", "ordering", "host_wait_between_decode_and_affine", "pixel_round_trip", "conversion"],
+      "properties": {
+        "source_allocation": {"type": "object", "additionalProperties": false, "required": ["owner", "count", "residency", "layout", "pitch_bytes", "extent_bytes"], "properties": {"owner": {"const": "caller"}, "count": {"type": "integer", "minimum": 0}, "residency": {"const": "cuda-device"}, "layout": {"const": "pitched-bip"}, "pitch_bytes": {"type": ["integer", "null"], "minimum": 1}, "extent_bytes": {"type": ["integer", "null"], "minimum": 1}}},
+        "decoder_reused": {"type": "boolean"}, "affine_plan_reused": {"type": "boolean"},
+        "stream": {"type": "object", "additionalProperties": false, "required": ["explicit", "non_default", "count"], "properties": {"explicit": {"type": "boolean"}, "non_default": {"type": "boolean"}, "count": {"type": "integer", "minimum": 0}}},
+        "ordering": {"type": "string", "minLength": 1}, "host_wait_between_decode_and_affine": {"type": "boolean"}, "pixel_round_trip": {"enum": ["none", "validation-after-timing"]}, "conversion": {"enum": ["none", "unavailable"]}
+      }
+    },
+    "timings": {
+      "type": "object", "additionalProperties": false,
+      "required": ["open_native_parse", "codec_prepare", "compressed_read_staging", "decode_submit", "decode_device_complete", "controller_scheduling", "affine_prepare", "affine_submit", "affine_device_complete", "warm_composition", "cold_full_composition"],
+      "properties": {"open_native_parse": {"$ref": "#/$defs/stage"}, "codec_prepare": {"$ref": "#/$defs/stage"}, "compressed_read_staging": {"$ref": "#/$defs/stage"}, "decode_submit": {"$ref": "#/$defs/stage"}, "decode_device_complete": {"$ref": "#/$defs/stage"}, "controller_scheduling": {"$ref": "#/$defs/stage"}, "affine_prepare": {"$ref": "#/$defs/stage"}, "affine_submit": {"$ref": "#/$defs/stage"}, "affine_device_complete": {"$ref": "#/$defs/stage"}, "warm_composition": {"$ref": "#/$defs/stage"}, "cold_full_composition": {"$ref": "#/$defs/stage"}}
+    },
+    "run_groups": {"type": "array", "items": {"$ref": "#/$defs/run_group"}},
+    "throughput": {"$ref": "#/$defs/throughput"},
+    "correctness": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "decoded_pixels_exact", "output_pixels_exact", "status_exact", "validity_exact", "source_padding_exact", "destination_padding_exact", "validity_unused_bits_exact", "fingerprints"],
+      "properties": {
+        "status": {"enum": ["passed", "failed", "not-run"]}, "decoded_pixels_exact": {"type": ["boolean", "null"]}, "output_pixels_exact": {"type": ["boolean", "null"]}, "status_exact": {"type": ["boolean", "null"]}, "validity_exact": {"type": ["boolean", "null"]}, "source_padding_exact": {"type": ["boolean", "null"]}, "destination_padding_exact": {"type": ["boolean", "null"]}, "validity_unused_bits_exact": {"type": ["boolean", "null"]},
+        "fingerprints": {"type": "object", "additionalProperties": false, "required": ["algorithm", "decoded", "output", "status", "validity"], "properties": {"algorithm": {"const": "fnv1a64-native-endian-v1"}, "decoded": {"type": ["string", "null"]}, "output": {"type": ["string", "null"]}, "status": {"type": ["string", "null"]}, "validity": {"type": ["string", "null"]}}}
+      }
+    },
+    "resources": {
+      "type": "object", "additionalProperties": false,
+      "required": ["cugeo_raster_h2d_bytes", "cugeo_raster_d2h_bytes", "cugeo_raster_d2d_bytes", "codec_conversion_bytes", "foreign_transfer_bytes", "foreign_device_bytes", "foreign_pinned_bytes", "custom_allocator", "caller_allocations", "encoded_file_bytes", "compressed_bytes_read", "validation_d2h_bytes_per_iteration", "validation_iteration_count", "validation_d2h_bytes_total"],
+      "properties": {
+        "cugeo_raster_h2d_bytes": {"type": ["integer", "null"], "minimum": 0}, "cugeo_raster_d2h_bytes": {"type": ["integer", "null"], "minimum": 0}, "cugeo_raster_d2d_bytes": {"type": ["integer", "null"], "minimum": 0}, "codec_conversion_bytes": {"type": ["integer", "null"], "minimum": 0}, "foreign_transfer_bytes": {"type": ["integer", "null"], "minimum": 0},
+        "foreign_device_bytes": {"$ref": "#/$defs/known_bytes"}, "foreign_pinned_bytes": {"$ref": "#/$defs/known_bytes"}, "custom_allocator": {"$ref": "#/$defs/custom_allocator"},
+        "caller_allocations": {"type": "object", "additionalProperties": false, "required": ["count", "source_capacity_bytes", "destination_capacity_bytes", "status_capacity_bytes", "validity_capacity_bytes", "total_capacity_bytes", "high_water_bytes"], "properties": {"count": {"type": ["integer", "null"], "minimum": 0}, "source_capacity_bytes": {"type": ["integer", "null"], "minimum": 0}, "destination_capacity_bytes": {"type": ["integer", "null"], "minimum": 0}, "status_capacity_bytes": {"type": ["integer", "null"], "minimum": 0}, "validity_capacity_bytes": {"type": ["integer", "null"], "minimum": 0}, "total_capacity_bytes": {"type": ["integer", "null"], "minimum": 0}, "high_water_bytes": {"type": ["integer", "null"], "minimum": 0}}},
+        "encoded_file_bytes": {"type": "integer", "minimum": 1}, "compressed_bytes_read": {"$ref": "#/$defs/known_bytes"}, "validation_d2h_bytes_per_iteration": {"type": ["integer", "null"], "minimum": 0}, "validation_iteration_count": {"type": "integer", "minimum": 0}, "validation_d2h_bytes_total": {"type": "integer", "minimum": 0}
+      }
+    },
+    "child_receipts": {"type": "object", "additionalProperties": false, "required": ["codec", "affine"], "properties": {"codec": {"type": "array", "items": {"type": "object"}}, "affine": {"type": "array", "items": {"type": "object"}}}}
+  },
+  "allOf": [{
+    "if": {"properties": {"status": {"const": "measured"}}, "required": ["status"]},
+    "then": {"properties": {
+      "reason": {"type": "null"},
+      "workload": {"properties": {"backend": {"const": "nvtiff-prepared"}, "warmups": {"minimum": 5}, "repetitions": {"minimum": 30}, "cold_samples_per_group": {"minimum": 5}, "run_group_count": {"minimum": 2}, "memory_policy": {"properties": {"custom_allocator_device_cap_bytes": {"const": 536870912}, "custom_allocator_pinned_cap_bytes": {"const": 536870912}, "caller_capacity_bytes": {"type": "integer", "minimum": 1}, "total_memory_ceiling_known": {"const": false}, "total_memory_ceiling_bytes": {"type": "null"}, "reason": {"const": "unknown foreign allocator bypasses prevent a total-memory ceiling"}}}, "page_cache_policy": {"const": "hot-page-cache-preloaded-before-each-run-group"}}},
+      "contract": {"properties": {"source_allocation": {"properties": {"count": {"const": 1}, "pitch_bytes": {"type": "integer"}, "extent_bytes": {"type": "integer"}}}, "decoder_reused": {"const": true}, "affine_plan_reused": {"const": true}, "stream": {"properties": {"explicit": {"const": true}, "non_default": {"const": true}, "count": {"const": 1}}}, "host_wait_between_decode_and_affine": {"const": false}, "pixel_round_trip": {"const": "validation-after-timing"}, "conversion": {"const": "none"}}},
+      "timings": {"properties": {"open_native_parse": {"$ref": "#/$defs/measured_cold"}, "codec_prepare": {"$ref": "#/$defs/measured_cold"}, "decode_submit": {"$ref": "#/$defs/measured_warm"}, "decode_device_complete": {"$ref": "#/$defs/measured_warm"}, "affine_prepare": {"$ref": "#/$defs/measured_cold"}, "affine_submit": {"$ref": "#/$defs/measured_warm"}, "affine_device_complete": {"$ref": "#/$defs/measured_warm"}, "warm_composition": {"$ref": "#/$defs/measured_warm"}, "cold_full_composition": {"$ref": "#/$defs/measured_cold"}}},
+      "run_groups": {"minItems": 2},
+      "throughput": {"properties": {"decoded_bytes_per_second": {"$ref": "#/$defs/warm_summary"}, "output_bytes_per_second": {"$ref": "#/$defs/warm_summary"}}},
+      "correctness": {"properties": {"status": {"const": "passed"}, "decoded_pixels_exact": {"const": true}, "output_pixels_exact": {"const": true}, "status_exact": {"const": true}, "validity_exact": {"const": true}, "source_padding_exact": {"const": true}, "destination_padding_exact": {"const": true}, "validity_unused_bits_exact": {"const": true}, "fingerprints": {"properties": {"decoded": {"$ref": "#/$defs/fnv64"}, "output": {"$ref": "#/$defs/fnv64"}, "status": {"$ref": "#/$defs/fnv64"}, "validity": {"$ref": "#/$defs/fnv64"}}}}},
+      "resources": {"properties": {"foreign_device_bytes": {"properties": {"known": {"const": false}, "bytes": {"type": "null"}}}, "foreign_pinned_bytes": {"properties": {"known": {"const": false}, "bytes": {"type": "null"}}}, "custom_allocator": {"properties": {"known": {"const": true}, "device_budget_bytes": {"const": 536870912}, "pinned_budget_bytes": {"const": 536870912}}}, "caller_allocations": {"properties": {"count": {"const": 4}, "source_capacity_bytes": {"type": "integer", "minimum": 1}, "destination_capacity_bytes": {"type": "integer", "minimum": 1}, "status_capacity_bytes": {"type": "integer", "minimum": 1}, "validity_capacity_bytes": {"type": "integer", "minimum": 1}, "total_capacity_bytes": {"type": "integer", "minimum": 1}, "high_water_bytes": {"type": "integer", "minimum": 1}}}, "compressed_bytes_read": {"properties": {"known": {"const": false}, "bytes": {"type": "null"}}}, "validation_d2h_bytes_per_iteration": {"type": "integer", "minimum": 1}, "validation_iteration_count": {"minimum": 72}, "validation_d2h_bytes_total": {"minimum": 1}}},
+      "child_receipts": {"properties": {"codec": {"minItems": 12}, "affine": {"minItems": 12}}}
+    }},
+    "else": {"properties": {"reason": {"type": "string", "minLength": 1}}}
+  }],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "fnv64": {"type": "string", "pattern": "^[0-9a-f]{16}$"},
+    "quad": {"type": "array", "minItems": 4, "maxItems": 4, "prefixItems": [{"type": "integer", "minimum": 0}, {"type": "integer", "minimum": 0}, {"type": "integer", "minimum": 1}, {"type": "integer", "minimum": 1}]},
+    "direct_library": {"type": "object", "additionalProperties": false, "required": ["path", "sha256", "version"], "properties": {"path": {"type": "string", "pattern": "^/"}, "sha256": {"$ref": "#/$defs/sha256"}, "version": {"type": "string", "minLength": 1}}},
+    "native_component": {"type": "object", "additionalProperties": false, "required": ["status", "root", "header_path", "header_sha256", "library"], "properties": {"status": {"const": "used"}, "root": {"type": "string", "pattern": "^/"}, "header_path": {"type": "string", "pattern": "^/"}, "header_sha256": {"$ref": "#/$defs/sha256"}, "library": {"$ref": "#/$defs/direct_library"}}},
+    "na_component": {"type": "object", "additionalProperties": false, "required": ["status", "reason"], "properties": {"status": {"const": "not-applicable"}, "reason": {"type": "string", "minLength": 1}}},
+    "build_identity": {
+      "type": "object", "additionalProperties": false, "required": ["cargo_test_profile", "rust", "cuda_toolkit", "native_libraries", "optional_dependencies"],
+      "properties": {
+        "cargo_test_profile": {"type": "object", "additionalProperties": false, "required": ["name", "opt_level", "debug", "debug_assertions", "overflow_checks"], "properties": {"name": {"const": "test"}, "opt_level": {"const": "0"}, "debug": {"const": "full"}, "debug_assertions": {"const": true}, "overflow_checks": {"const": true}}},
+        "rust": {"type": "object", "additionalProperties": false, "required": ["cargo_version", "rustc_version"], "properties": {"cargo_version": {"type": "string", "minLength": 1}, "rustc_version": {"type": "string", "minLength": 1}}},
+        "cuda_toolkit": {"type": "object", "additionalProperties": false, "required": ["status", "root", "version", "version_manifest_path", "version_manifest_sha256", "compiler_path", "compiler_sha256", "compiler_version", "runtime"], "properties": {"status": {"const": "used"}, "root": {"type": "string", "pattern": "^/"}, "version": {"type": "string", "minLength": 1}, "version_manifest_path": {"type": "string", "pattern": "^/"}, "version_manifest_sha256": {"$ref": "#/$defs/sha256"}, "compiler_path": {"type": "string", "pattern": "^/"}, "compiler_sha256": {"$ref": "#/$defs/sha256"}, "compiler_version": {"type": "string", "minLength": 1}, "runtime": {"$ref": "#/$defs/direct_library"}}},
+        "native_libraries": {"type": "object", "additionalProperties": false, "required": ["nvtiff", "nvimagecodec"], "properties": {"nvtiff": {"$ref": "#/$defs/native_component"}, "nvimagecodec": {"$ref": "#/$defs/native_component"}}},
+        "optional_dependencies": {"type": "object", "additionalProperties": false, "required": ["cugeo_proj", "npp", "rmm"], "properties": {"cugeo_proj": {"$ref": "#/$defs/na_component"}, "npp": {"$ref": "#/$defs/na_component"}, "rmm": {"$ref": "#/$defs/na_component"}}}
+      }
+    },
+    "fixture_provenance": {"type": "object", "additionalProperties": false, "required": ["subject", "kind", "origin", "upstream_revision", "retrieved_on", "local_modification", "license_record", "redistribution", "required_notice"], "properties": {"subject": {"enum": ["fixture", "source-tiff"]}, "kind": {"const": "derived-third-party"}, "origin": {"const": "https://raw.githubusercontent.com/mommermi/geotiff_sample/52e65c3e5529d3c5bc51788cec60dc94ba92b80a/sample.tif"}, "upstream_revision": {"const": "52e65c3e5529d3c5bc51788cec60dc94ba92b80a"}, "retrieved_on": {"const": "2026-09-11"}, "local_modification": {"type": "string", "minLength": 1}, "license_record": {"type": "object", "additionalProperties": false, "required": ["path", "sha256"], "properties": {"path": {"const": "tests/data/README.md"}, "sha256": {"$ref": "#/$defs/sha256"}}}, "redistribution": {"const": "allowed-with-notice"}, "required_notice": {"const": "Contains modified Copernicus Sentinel data 2020"}}},
+    "memory_policy": {"type": "object", "additionalProperties": false, "required": ["custom_allocator_device_cap_bytes", "custom_allocator_pinned_cap_bytes", "caller_capacity_bytes", "total_memory_ceiling_known", "total_memory_ceiling_bytes", "reason"], "properties": {"custom_allocator_device_cap_bytes": {"type": ["integer", "null"], "minimum": 1}, "custom_allocator_pinned_cap_bytes": {"type": ["integer", "null"], "minimum": 1}, "caller_capacity_bytes": {"type": ["integer", "null"], "minimum": 1}, "total_memory_ceiling_known": {"const": false}, "total_memory_ceiling_bytes": {"type": "null"}, "reason": {"type": "string", "minLength": 1}}},
+    "summary": {"type": "object", "additionalProperties": false, "required": ["median", "p10", "p90", "mad", "count"], "properties": {"median": {"type": ["number", "null"], "minimum": 0}, "p10": {"type": ["number", "null"], "minimum": 0}, "p90": {"type": ["number", "null"], "minimum": 0}, "mad": {"type": ["number", "null"], "minimum": 0}, "count": {"type": "integer", "minimum": 0}}},
+    "warm_summary": {"allOf": [{"$ref": "#/$defs/summary"}, {"properties": {"median": {"type": "number"}, "p10": {"type": "number"}, "p90": {"type": "number"}, "mad": {"type": "number"}, "count": {"minimum": 60}}}]},
+    "stage": {
+      "type": "object", "additionalProperties": false, "required": ["availability", "clock", "boundary", "reason", "samples_ns", "summary_ns"],
+      "properties": {"availability": {"enum": ["measured", "unavailable", "included-in-other-stage"]}, "clock": {"enum": ["host-monotonic", "cuda-events-same-stream", "none"]}, "boundary": {"type": "string", "minLength": 1}, "reason": {"type": ["string", "null"]}, "samples_ns": {"type": "array", "items": {"type": "integer", "minimum": 1}}, "summary_ns": {"$ref": "#/$defs/summary"}},
+      "allOf": [{"if": {"properties": {"availability": {"const": "measured"}}, "required": ["availability"]}, "then": {"properties": {"clock": {"enum": ["host-monotonic", "cuda-events-same-stream"]}, "reason": {"type": "null"}, "samples_ns": {"minItems": 1}}}, "else": {"properties": {"clock": {"const": "none"}, "reason": {"type": "string", "minLength": 1}, "samples_ns": {"maxItems": 0}, "summary_ns": {"properties": {"median": {"type": "null"}, "p10": {"type": "null"}, "p90": {"type": "null"}, "mad": {"type": "null"}, "count": {"const": 0}}}}}}]
+    },
+    "measured_cold": {"allOf": [{"$ref": "#/$defs/stage"}, {"properties": {"availability": {"const": "measured"}, "samples_ns": {"minItems": 10}, "summary_ns": {"properties": {"count": {"minimum": 10}}}}}]},
+    "measured_warm": {"allOf": [{"$ref": "#/$defs/stage"}, {"properties": {"availability": {"const": "measured"}, "samples_ns": {"minItems": 60}, "summary_ns": {"properties": {"count": {"minimum": 60}}}}}]},
+    "throughput": {"type": "object", "additionalProperties": false, "required": ["decoded_bytes_per_second", "output_bytes_per_second"], "properties": {"decoded_bytes_per_second": {"$ref": "#/$defs/summary"}, "output_bytes_per_second": {"$ref": "#/$defs/summary"}}},
+    "run_group": {
+      "type": "object", "additionalProperties": false, "required": ["group_index", "fresh_process_count", "cold_owner_samples", "warmups", "warm_samples", "cold_full_composition", "warm_composition", "throughput"],
+      "properties": {"group_index": {"type": "integer", "minimum": 0}, "fresh_process_count": {"type": "integer", "minimum": 6}, "cold_owner_samples": {"type": "integer", "minimum": 5}, "warmups": {"type": "integer", "minimum": 5}, "warm_samples": {"type": "integer", "minimum": 30}, "cold_full_composition": {"allOf": [{"$ref": "#/$defs/stage"}, {"properties": {"availability": {"const": "measured"}, "samples_ns": {"minItems": 5}, "summary_ns": {"properties": {"count": {"minimum": 5}}}}}]}, "warm_composition": {"allOf": [{"$ref": "#/$defs/stage"}, {"properties": {"availability": {"const": "measured"}, "samples_ns": {"minItems": 30}, "summary_ns": {"properties": {"count": {"minimum": 30}}}}}]}, "throughput": {"type": "object", "additionalProperties": false, "required": ["decoded_bytes_per_second", "output_bytes_per_second"], "properties": {"decoded_bytes_per_second": {"allOf": [{"$ref": "#/$defs/summary"}, {"properties": {"count": {"minimum": 30}}}]}, "output_bytes_per_second": {"allOf": [{"$ref": "#/$defs/summary"}, {"properties": {"count": {"minimum": 30}}}]}}}}
+    },
+    "known_bytes": {"type": "object", "additionalProperties": false, "required": ["known", "bytes", "reason"], "properties": {"known": {"type": "boolean"}, "bytes": {"type": ["integer", "null"], "minimum": 0}, "reason": {"type": ["string", "null"]}}, "allOf": [{"if": {"properties": {"known": {"const": true}}, "required": ["known"]}, "then": {"properties": {"bytes": {"type": "integer"}}}, "else": {"properties": {"bytes": {"type": "null"}, "reason": {"type": "string", "minLength": 1}}}}]},
+    "custom_allocator": {
+      "type": "object", "additionalProperties": false, "required": ["known", "device_budget_bytes", "pinned_budget_bytes", "retained_device_high_water_bytes", "retained_pinned_high_water_bytes", "transient_device_high_water_bytes", "transient_pinned_high_water_bytes", "reason"],
+      "properties": {"known": {"type": "boolean"}, "device_budget_bytes": {"type": ["integer", "null"], "minimum": 0}, "pinned_budget_bytes": {"type": ["integer", "null"], "minimum": 0}, "retained_device_high_water_bytes": {"type": ["integer", "null"], "minimum": 0}, "retained_pinned_high_water_bytes": {"type": ["integer", "null"], "minimum": 0}, "transient_device_high_water_bytes": {"type": ["integer", "null"], "minimum": 0}, "transient_pinned_high_water_bytes": {"type": ["integer", "null"], "minimum": 0}, "reason": {"type": ["string", "null"]}},
+      "allOf": [{"if": {"properties": {"known": {"const": true}}, "required": ["known"]}, "then": {"properties": {"device_budget_bytes": {"type": "integer"}, "pinned_budget_bytes": {"type": "integer"}, "retained_device_high_water_bytes": {"type": "integer"}, "retained_pinned_high_water_bytes": {"type": "integer"}, "transient_device_high_water_bytes": {"type": "integer"}, "transient_pinned_high_water_bytes": {"type": "integer"}}}, "else": {"properties": {"device_budget_bytes": {"type": "null"}, "pinned_budget_bytes": {"type": "null"}, "retained_device_high_water_bytes": {"type": "null"}, "retained_pinned_high_water_bytes": {"type": "null"}, "transient_device_high_water_bytes": {"type": "null"}, "transient_pinned_high_water_bytes": {"type": "null"}, "reason": {"type": "string", "minLength": 1}}}}]
+    }
+  }
+}

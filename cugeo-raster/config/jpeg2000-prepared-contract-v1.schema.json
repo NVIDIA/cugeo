@@ -1,0 +1,218 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cugeo-raster.invalid/schemas/jpeg2000-prepared-contract-v1.schema.json",
+  "title": "cugeo-raster prepared JPEG2000 contract v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "contract_id", "status", "ownership", "source_bytes",
+    "backend_policy", "execution", "selection", "output", "scratch",
+    "rejection_reasons", "receipt_fields", "negative_matrix", "abi_design",
+    "scalar_migration", "unresolved_jp3_inputs"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "contract_id": {"const": "cugeo.raster.jpeg2000-prepared-v1"},
+    "status": {"const": "direct-nvjpeg2000-product-path"},
+    "ownership": {
+      "type": "object", "additionalProperties": false,
+      "required": ["prepared_streams", "max_in_flight_per_prepared", "busy_behavior", "concurrency", "prepared_close_with_execution", "source_close_with_prepared", "pool_authority", "preparation_slot_reservation", "shared_pressure", "state_capacity", "initialization_admission"],
+      "properties": {
+        "prepared_streams": {"const": "per-operation-with-preparation-convenience"},
+        "max_in_flight_per_prepared": {"const": 1},
+        "busy_behavior": {"const": "reject-before-backend-submit"},
+        "concurrency": {"const": "shared-context-pool"},
+        "prepared_close_with_execution": {"const": "execution-retains-backend-state"},
+        "source_close_with_prepared": {"const": "prepared-retains-authoritative-compressed-snapshot"},
+        "pool_authority": {"const": "one-native-context-pool"},
+        "preparation_slot_reservation": {"const": false},
+        "shared_pressure": {"const": "success-null-execution-owned-availability"},
+        "state_capacity": {"const": "two-per-bank-lane-ceilings"},
+        "initialization_admission": {"const": "same-owner-generation-native-wait-or-successful-no-submit"}
+      }
+    },
+    "source_bytes": {
+      "type": "object", "additionalProperties": false,
+      "required": ["open_behavior", "prepare_behavior", "metadata_authority", "pre_prepare_mutation_detection", "post_prepare_source_changes", "backend_input", "path_reopen_allowed", "limit_field", "zero_limit_allowed", "file_larger_than_limit", "retained_bytes_accounting"],
+      "properties": {
+        "open_behavior": {"const": "retain-opened-file-descriptor-and-advisory-native-metadata"},
+        "prepare_behavior": {"const": "one-bounded-descriptor-read-then-parse-immutable-owned-host-snapshot"},
+        "metadata_authority": {"const": "prepared-snapshot"},
+        "pre_prepare_mutation_detection": {"const": "complete-native-fact-reparse-on-held-descriptor"},
+        "post_prepare_source_changes": {"const": "do-not-affect-prepared-snapshot"},
+        "backend_input": {"const": "retained-host-memory-only"},
+        "path_reopen_allowed": {"const": false},
+        "limit_field": {"const": "max_compressed_bytes"},
+        "zero_limit_allowed": {"const": false},
+        "file_larger_than_limit": {"const": "compressed-file-too-large"},
+        "retained_bytes_accounting": {"const": "exact-prepared-snapshot-length"}
+      }
+    },
+    "backend_policy": {
+      "type": "object", "additionalProperties": false,
+      "required": ["automatic_available", "fallback_allowed", "values", "first_rejection_required"],
+      "properties": {
+        "automatic_available": {"const": false},
+        "fallback_allowed": {"const": false},
+        "values": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/namedValue"}},
+        "first_rejection_required": {"const": true}
+      }
+    },
+    "execution": {
+      "type": "object", "additionalProperties": false,
+      "required": ["prepare_requires_current_context", "enqueue_requires_current_context", "query_requires_current_context", "wait_requires_current_context", "query_not_ready", "query_error", "wait_async_failure", "close_after_async_failure", "close_activates_stored_context", "close_restores_caller_context", "restore_failure", "preflight_failure", "partial_submission_failure", "close_failure", "legacy_release_failure"],
+      "properties": {
+        "prepare_requires_current_context": {"const": true},
+        "enqueue_requires_current_context": {"const": true},
+        "query_requires_current_context": {"const": true},
+        "wait_requires_current_context": {"const": true},
+        "query_not_ready": {"const": "success-complete-false"},
+        "query_error": {"const": "error-owner-retained"},
+        "wait_async_failure": {"const": "error-owner-retained"},
+        "close_after_async_failure": {"const": "report-once-exact-handle-retryable-then-clean"},
+        "close_activates_stored_context": {"const": true},
+        "close_restores_caller_context": {"const": true},
+        "restore_failure": {"const": "abort"},
+        "preflight_failure": {"const": "null-execution-unchanged-destination"},
+        "partial_submission_failure": {"const": "drain-and-clean-before-error-or-abort"},
+        "close_failure": {"const": "exact-handle-retryable"},
+        "legacy_release_failure": {"const": "abort"}
+      }
+    },
+    "selection": {
+      "type": "object", "additionalProperties": false,
+      "required": ["resolution_parameter", "full_resolution_value", "reference_grid_fields", "reduced_bounds_rule", "dimension_rule", "window_coordinates", "full_window_sentinel", "resolution_count_authority", "nonuniform_tile_or_component_levels"],
+      "properties": {
+        "resolution_parameter": {"const": "discard_levels"},
+        "full_resolution_value": {"const": 0},
+        "reference_grid_fields": {"const": "Xsiz-Ysiz-XOsiz-YOsiz"},
+        "reduced_bounds_rule": {"const": "ceil-coordinate-divide-by-2^discard"},
+        "dimension_rule": {"const": "reduced-limit-minus-reduced-origin"},
+        "window_coordinates": {"const": "selected-resolution-local-half-open-pixels"},
+        "full_window_sentinel": {"const": "has_window-zero"},
+        "resolution_count_authority": {"const": "prepared-snapshot-native-codestream-parser"},
+        "nonuniform_tile_or_component_levels": {"const": "reject"}
+      }
+    },
+    "output": {
+      "type": "object", "additionalProperties": false,
+      "required": ["residency", "layout", "component_order", "conversion", "dtype_rule", "components", "component_stride", "pixel_stride", "row_stride", "capacity"],
+      "properties": {
+        "residency": {"const": "cuda-device"},
+        "layout": {"const": "pitched-bip-or-bsq"},
+        "component_order": {"const": "one-based-selection-or-native-order"},
+        "conversion": {"const": "layout-and-band-selection"},
+        "dtype_rule": {"const": "precision-1-8-to-uint8-precision-9-16-to-uint16"},
+        "components": {"const": "nonzero-source-bounds-and-representable-selection"},
+        "component_stride": {"const": "sample-bytes-bip-or-at-least-plane-span-bsq"},
+        "pixel_stride": {"const": "selected-components-times-sample-bytes-bip-or-sample-bytes-bsq"},
+        "row_stride": {"const": "at-least-row-payload"},
+        "capacity": {"const": "caller-declared-addressed-extent"}
+      }
+    },
+    "scratch": {
+      "type": "object", "additionalProperties": false,
+      "required": ["caller_output_excluded", "compressed_host_bytes_known", "device_states", "pinned_host_states", "unknown_means_zero", "explicit_capacity_zero_allowed", "explicit_capacity_enforcement", "unknown_blocks_automatic_policy", "pool_reserved_bytes_reported_separately"],
+      "properties": {
+        "caller_output_excluded": {"const": true},
+        "compressed_host_bytes_known": {"const": true},
+        "device_states": {"const": ["unknown", "explicit-capacity"]},
+        "pinned_host_states": {"const": ["unknown", "explicit-capacity"]},
+        "unknown_means_zero": {"const": false},
+        "explicit_capacity_zero_allowed": {"const": false},
+        "explicit_capacity_enforcement": {"const": "backend-callback-or-reject-before-prepare"},
+        "unknown_blocks_automatic_policy": {"const": true},
+        "pool_reserved_bytes_reported_separately": {"const": true}
+      }
+    },
+    "rejection_reasons": {"type": "array", "minItems": 9, "maxItems": 9, "items": {"$ref": "#/$defs/namedValue"}},
+    "receipt_fields": {"type": "array", "minItems": 52, "maxItems": 52, "items": {"$ref": "#/$defs/receiptField"}},
+    "negative_matrix": {"type": "array", "minItems": 36, "maxItems": 36, "items": {"$ref": "#/$defs/negativeCase"}},
+    "abi_design": {
+      "type": "object", "additionalProperties": false,
+      "required": ["compatibility", "integer_width_policy", "new_handles", "enums", "known_flags_policy", "known_flags", "records", "functions", "feature_absent_behavior", "implementation_gate"],
+      "properties": {
+        "compatibility": {"const": "abi-v1-exact-record-size"},
+        "integer_width_policy": {"const": "fixed-width-with-size_t-band-index-count"},
+        "new_handles": {"const": ["cugeo_raster_jpeg2000_prepared", "cugeo_raster_jpeg2000_execution"]},
+        "enums": {"type": "array", "minItems": 9, "maxItems": 9, "items": {"$ref": "#/$defs/abiEnum"}},
+        "known_flags_policy": {
+          "type": "object", "additionalProperties": false,
+          "required": ["set_bit", "clear_bit", "unassigned_bits"],
+          "properties": {
+            "set_bit": {"const": "corresponding-field-value-is-known"},
+            "clear_bit": {"const": "stored-zero-is-placeholder-not-measurement"},
+            "unassigned_bits": {"const": "must-be-zero"}
+          }
+        },
+        "known_flags": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/knownFlagTable"}},
+        "records": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"$ref": "#/$defs/abiRecord"}},
+        "functions": {"type": "array", "minItems": 10, "maxItems": 10, "items": {"$ref": "#/$defs/abiFunction"}},
+        "feature_absent_behavior": {"const": "symbols-present-return-unsupported"},
+        "implementation_gate": {"const": "product-plan-direct-nvjpeg2000"}
+      }
+    },
+    "scalar_migration": {
+      "type": "object", "additionalProperties": false,
+      "required": ["existing_function", "status", "execution_type", "implicit_backend_change_allowed", "new_resolution_or_backend_controls", "deprecation_before_jp4"],
+      "properties": {
+        "existing_function": {"const": "cugeo_raster_jpeg2000_source_read_device_v1"},
+        "status": {"const": "retained-compatibility-path"},
+        "execution_type": {"const": "cugeo_raster_nvimagecodec_decode"},
+        "implicit_backend_change_allowed": {"const": false},
+        "new_resolution_or_backend_controls": {"const": false},
+        "deprecation_before_jp4": {"const": false}
+      }
+    },
+    "unresolved_jp3_inputs": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+  },
+  "$defs": {
+    "namedValue": {
+      "type": "object", "additionalProperties": false, "required": ["name", "value"],
+      "properties": {"name": {"type": "string", "minLength": 1}, "value": {"type": "integer", "minimum": 0}}
+    },
+    "receiptField": {
+      "type": "object", "additionalProperties": false, "required": ["name", "type", "phase"],
+      "properties": {"name": {"type": "string", "minLength": 1}, "type": {"type": "string", "minLength": 1}, "phase": {"enum": ["prepare", "enqueue", "completion"]}}
+    },
+    "negativeCase": {
+      "type": "object", "additionalProperties": false, "required": ["id", "phase", "reason", "destination_unchanged"],
+      "properties": {"id": {"type": "string", "minLength": 1}, "phase": {"enum": ["prepare-preflight", "prepare-cleanup", "enqueue-preflight", "enqueue-cleanup", "query", "wait", "close"]}, "reason": {"type": "string", "minLength": 1}, "destination_unchanged": {"type": "boolean"}}
+    },
+    "abiField": {
+      "type": "object", "additionalProperties": false, "required": ["name", "type"],
+      "properties": {"name": {"type": "string", "minLength": 1}, "type": {"enum": ["uint32_t", "uint64_t", "uintptr_t", "uint64_t[4]"]}}
+    },
+    "abiEnum": {
+      "type": "object", "additionalProperties": false, "required": ["name", "source", "values"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "source": {"enum": ["new-v1", "existing-header-exact"]},
+        "values": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/namedValue"}}
+      }
+    },
+    "knownFlag": {
+      "type": "object", "additionalProperties": false, "required": ["name", "bit", "mask"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "bit": {"type": "integer", "minimum": 0, "maximum": 63},
+        "mask": {"type": "integer", "minimum": 1}
+      }
+    },
+    "knownFlagTable": {
+      "type": "object", "additionalProperties": false, "required": ["record", "fields"],
+      "properties": {
+        "record": {"enum": ["cugeo_raster_jpeg2000_prepare_receipt_v1", "cugeo_raster_jpeg2000_execution_receipt_v1"]},
+        "fields": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/knownFlag"}}
+      }
+    },
+    "abiRecord": {
+      "type": "object", "additionalProperties": false, "required": ["name", "fields"],
+      "properties": {"name": {"type": "string", "minLength": 1}, "fields": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/abiField"}}}
+    },
+    "abiFunction": {
+      "type": "object", "additionalProperties": false, "required": ["name", "signature"],
+      "properties": {"name": {"type": "string", "minLength": 1}, "signature": {"type": "string", "minLength": 1}}
+    }
+  }
+}

@@ -1,0 +1,1 @@
+SELECT id,payload,x,y,ST_MakePoint(x,2) AS g,ST_X(ST_MakePoint(x,2)) AS gx,ST_Y(ST_MakePoint(x,2)) AS gy, ST_IsEmpty(ST_MakePoint(x,2)) AS e,ST_NPoints(ST_MakePoint(x,2)) AS n FROM ordinates ORDER BY payload

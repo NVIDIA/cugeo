@@ -1,0 +1,13 @@
+# canonical SpatialBench query	stage implementations	physical operation kinds (see query_stages.rs)
+q1	FILTER,PROJECT,READ,RESULT,TOP_K	field,filter,literal,project,read,requirement_validation,result,scalar_call,top_k
+q10	AGGREGATE,PROJECT,READ,RESULT,SPATIAL_JOIN,TOP_K	aggregate,field,project,read,relational_join,requirement_validation,result,scalar_call,top_k
+q11	AGGREGATE,PROJECT,READ,RESULT,SPATIAL_JOIN	aggregate,field,project,read,relational_join,requirement_validation,result,scalar_call
+q12	AGGREGATE,KNN_JOIN,PROJECT,READ,RESULT,TOP_K	aggregate,field,knn_join,project,read,requirement_validation,result,scalar_call,top_k
+q2	AGGREGATE,CONSTANT_JOIN,FILTER,LIMIT,PROJECT,READ,RESULT,SCALARIZE	aggregate,field,filter,limit,literal,project,read,relational_join,requirement_validation,result,scalar_call,scalarize
+q3	AGGREGATE,FILTER,PROJECT,READ,RESULT,SORT	aggregate,field,filter,literal,project,read,requirement_validation,result,scalar_call,sort
+q4	AGGREGATE,PROJECT,READ,RESULT,SORT,SPATIAL_JOIN,TOP_K	aggregate,field,project,read,relational_join,requirement_validation,result,scalar_call,sort,top_k
+q5	AGGREGATE,EQUI_JOIN,FILTER,PROJECT,READ,RESULT,TOP_K	aggregate,field,filter,literal,project,read,relational_join,requirement_validation,result,scalar_call,top_k
+q6	AGGREGATE,FILTER,PROJECT,READ,RESULT,SORT,SPATIAL_JOIN	aggregate,field,filter,literal,project,read,relational_join,requirement_validation,result,scalar_call,sort
+q7	PROJECT,READ,RESULT,TOP_K	field,literal,project,read,requirement_validation,result,scalar_call,top_k
+q8	AGGREGATE,PROJECT,READ,RESULT,SPATIAL_JOIN,TOP_K	aggregate,field,literal,project,read,relational_join,requirement_validation,result,scalar_call,top_k
+q9	PROJECT,READ,RESULT,SPATIAL_JOIN,TOP_K	field,literal,project,read,relational_join,requirement_validation,result,scalar_call,top_k

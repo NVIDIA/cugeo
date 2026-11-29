@@ -1,0 +1,1 @@
+SELECT id, CASE WHEN f <> 0 THEN 'Infinity'::float8 / f END, 'NaN'::float8 / f, f / 'Infinity'::float8, f / '-Infinity'::float8, CASE WHEN f <> 0 THEN f / f END, CASE WHEN f <> 0 THEN -0.0::float8 / f END FROM tx

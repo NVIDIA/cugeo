@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "query_source": "sedona-spatialbench/spatialbench-queries/print_queries.py:SpatialBenchBenchmark.q2",
+  "query_source_revision": "2c88536a24b3c34c13cc93a465e9e7c199128833",
+  "query_source_sha256": "2017ca7e9ca6ad234cfe393782495a015ade8f1ccb5ad34c493bfefb1b9bfc63",
+  "canonical_sql_sha256": "aec50b817fe88c5e20bd1b4c3b5ac1b40dc42c5da5da30eeaae07952df1f724a",
+  "canonical_sql_format": "SpatialBenchBenchmark.q2().strip() plus one trailing LF",
+  "source": "sedona-spatialbench/benchmark/answers/sf1/q2.csv",
+  "source_parquet": "sedona-spatialbench/benchmark/answers/sf1/q2.parquet",
+  "source_revision": "02572d236839e91a02625ea7c0b0e607452c3556",
+  "source_csv_sha256": "bde78c9b1598fc074fb3a5f4a40adcb058993251cebd07dcc5eeb286d071266e",
+  "source_parquet_sha256": "8b6b30003e678bab733ebb50d6930302b3e60faa2055ef0ce0e82665401b0234",
+  "canonical_tsv_sha256": "bde78c9b1598fc074fb3a5f4a40adcb058993251cebd07dcc5eeb286d071266e",
+  "canonical_tsv_format": "UTF-8, LF, header included; the one-column CSV is byte-identical to the canonical TSV",
+  "profile_receipt": {
+    "required_environment": "CUGEO_GEOMETRY_CUDF_QUERY_PROFILE=1",
+    "required_complete_query_stages": ["schema_discovery", "end_to_end"],
+    "timing_scope": "caller-mapped Parquet discovery through typed host-result export; TSV export is checked byte-for-byte by the gate"
+  },
+  "input": {
+    "trip_row_count": 6000000,
+    "zone_row_count": 156095,
+    "trip_projected_columns": ["t_pickuploc"],
+    "zone_projected_columns": ["z_name", "z_boundary"]
+  },
+  "row_count": 1,
+  "columns": [
+    {
+      "name": "trip_count_in_coconino_county",
+      "type": "int64",
+      "nullable": false,
+      "null_count": 0
+    }
+  ],
+  "rows": [
+    {
+      "trip_count_in_coconino_county": 541
+    }
+  ]
+}

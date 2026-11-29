@@ -1,0 +1,227 @@
+{
+ "count-size": {
+  "table": "wd",
+  "columns": [
+   {
+    "name": "d12_2",
+    "type": "numeric",
+    "data": {
+     "kind": "Decimal",
+     "detail": {
+      "precision": 12,
+      "scale": 2
+     }
+    },
+    "nullable": true
+   },
+   {
+    "name": "rows",
+    "type": "bigint",
+    "data": {
+     "kind": "Int64"
+    }
+   }
+  ],
+  "keys": [
+   "d12_2"
+  ],
+  "counts": null
+ },
+ "count-valid": {
+  "table": "wd",
+  "columns": [
+   {
+    "name": "d12_2",
+    "type": "numeric",
+    "data": {
+     "kind": "Decimal",
+     "detail": {
+      "precision": 12,
+      "scale": 2
+     }
+    },
+    "nullable": true
+   },
+   {
+    "name": "d12_2",
+    "type": "bigint",
+    "data": {
+     "kind": "Int64"
+    }
+   },
+   {
+    "name": "present",
+    "type": "bigint",
+    "data": {
+     "kind": "Int64"
+    }
+   }
+  ],
+  "keys": [
+   "d12_2"
+  ],
+  "counts": [
+   [
+    "d12_2",
+    "d19_0"
+   ],
+   [
+    "present",
+    "d38_0"
+   ]
+  ]
+ },
+ "count-duplicate-keys": {
+  "table": "wd",
+  "columns": [
+   {
+    "name": "d12_2",
+    "type": "numeric",
+    "data": {
+     "kind": "Decimal",
+     "detail": {
+      "precision": 12,
+      "scale": 2
+     }
+    },
+    "nullable": true
+   },
+   {
+    "name": "d12_2",
+    "type": "numeric",
+    "data": {
+     "kind": "Decimal",
+     "detail": {
+      "precision": 12,
+      "scale": 2
+     }
+    },
+    "nullable": true
+   },
+   {
+    "name": "present",
+    "type": "bigint",
+    "data": {
+     "kind": "Int64"
+    }
+   }
+  ],
+  "keys": [
+   "d12_2",
+   "d12_2"
+  ],
+  "counts": [
+   [
+    "present",
+    "d19_0"
+   ]
+  ]
+ },
+ "count-composite": {
+  "table": "wd",
+  "columns": [
+   {
+    "name": "d19_4",
+    "type": "numeric",
+    "data": {
+     "kind": "Decimal",
+     "detail": {
+      "precision": 19,
+      "scale": 4
+     }
+    },
+    "nullable": true
+   },
+   {
+    "name": "d12_2",
+    "type": "numeric",
+    "data": {
+     "kind": "Decimal",
+     "detail": {
+      "precision": 12,
+      "scale": 2
+     }
+    },
+    "nullable": true
+   },
+   {
+    "name": "present",
+    "type": "bigint",
+    "data": {
+     "kind": "Int64"
+    }
+   }
+  ],
+  "keys": [
+   "d19_4",
+   "d12_2"
+  ],
+  "counts": [
+   [
+    "present",
+    "d19_0"
+   ]
+  ]
+ },
+ "count-empty": {
+  "table": "we",
+  "columns": [
+   {
+    "name": "b19_2",
+    "type": "numeric",
+    "data": {
+     "kind": "Decimal",
+     "detail": {
+      "precision": 19,
+      "scale": 2
+     }
+    },
+    "nullable": true
+   },
+   {
+    "name": "present",
+    "type": "bigint",
+    "data": {
+     "kind": "Int64"
+    }
+   }
+  ],
+  "keys": [
+   "b19_2"
+  ],
+  "counts": [
+   [
+    "present",
+    "id"
+   ]
+  ]
+ },
+ "size-empty": {
+  "table": "we",
+  "columns": [
+   {
+    "name": "b19_2",
+    "type": "numeric",
+    "data": {
+     "kind": "Decimal",
+     "detail": {
+      "precision": 19,
+      "scale": 2
+     }
+    },
+    "nullable": true
+   },
+   {
+    "name": "rows",
+    "type": "bigint",
+    "data": {
+     "kind": "Int64"
+    }
+   }
+  ],
+  "keys": [
+   "b19_2"
+  ],
+  "counts": null
+ }
+}

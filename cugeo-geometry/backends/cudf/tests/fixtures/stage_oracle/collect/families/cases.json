@@ -1,0 +1,168 @@
+[
+  {
+    "name": "xyz_grouped_area",
+    "sql": "WITH src AS (SELECT grp,ST_GeomFromWKB(geometry) AS g FROM points) SELECT grp, ST_Area(ST_ConvexHull(ST_Collect(g))) AS area FROM src GROUP BY grp ORDER BY grp;",
+    "source": "../family_inputs/xyz.parquet",
+    "kinds": "sa",
+    "rows": [
+      [
+        "a",
+        "6"
+      ],
+      [
+        "b",
+        "3"
+      ]
+    ],
+    "sqlstate": "00000"
+  },
+  {
+    "name": "xyz_grouped_topk",
+    "sql": "WITH src AS (SELECT grp,ST_GeomFromWKB(geometry) AS g FROM points) SELECT grp, ST_Area(ST_ConvexHull(ST_Collect(g))) AS area FROM src GROUP BY grp ORDER BY area DESC,grp LIMIT 1;",
+    "source": "../family_inputs/xyz.parquet",
+    "kinds": "sa",
+    "rows": [
+      [
+        "a",
+        "6"
+      ]
+    ],
+    "sqlstate": "00000"
+  },
+  {
+    "name": "xyz_guarded_area",
+    "sql": "WITH src AS (SELECT grp,ST_GeomFromWKB(geometry) AS g FROM points) SELECT grp, ST_Area(ST_ConvexHull(ST_Collect(g))) AS area FROM src GROUP BY grp HAVING COUNT(*)>2 AND ST_Area(ST_ConvexHull(ST_Collect(g)))>4 ORDER BY grp;",
+    "source": "../family_inputs/xyz.parquet",
+    "kinds": "sa",
+    "rows": [
+      [
+        "a",
+        "6"
+      ]
+    ],
+    "sqlstate": "00000"
+  },
+  {
+    "name": "mixed_dimensionality_error",
+    "sql": "SELECT ST_Area(ST_ConvexHull(ST_Collect(ST_GeomFromWKB(geometry)))) FROM points;",
+    "source": "../family_inputs/mixed_dimensions.parquet",
+    "kinds": "a",
+    "rows": [],
+    "sqlstate": "XX000"
+  },
+  {
+    "name": "polygon_grouped_area",
+    "sql": "WITH src AS (SELECT grp,ST_GeomFromWKB(geometry) AS g FROM points) SELECT grp, ST_Area(ST_ConvexHull(ST_Collect(g))) AS area FROM src GROUP BY grp ORDER BY grp;",
+    "source": "../family_inputs/polygon.parquet",
+    "kinds": "sa",
+    "rows": [
+      [
+        "a",
+        "3"
+      ],
+      [
+        "b",
+        "4"
+      ]
+    ],
+    "sqlstate": "00000"
+  },
+  {
+    "name": "polygon_grouped_hull",
+    "sql": "WITH src AS (SELECT grp,ST_GeomFromWKB(geometry) AS g FROM points) SELECT grp, ST_Area(ST_ConvexHull(ST_Collect(g))) AS area, ST_GeometryType(ST_Collect(g)) FROM src GROUP BY grp ORDER BY grp;",
+    "source": "../family_inputs/polygon.parquet",
+    "kinds": "sas",
+    "rows": [
+      [
+        "a",
+        "3",
+        "ST_MultiPolygon"
+      ],
+      [
+        "b",
+        "4",
+        "ST_MultiPolygon"
+      ]
+    ],
+    "sqlstate": "00000"
+  },
+  {
+    "name": "multi_family_collect",
+    "sql": "WITH src AS (SELECT grp,ord,ST_GeomFromWKB(geometry) AS g FROM points) SELECT grp, ST_GeometryType(c),   ST_AsText(c) FROM (SELECT grp,ST_Collect(g) AS c FROM src GROUP BY grp) t ORDER BY grp;",
+    "source": "../family_inputs/multi.parquet",
+    "kinds": "ssc",
+    "rows": [
+      [
+        "line",
+        "ST_GeometryCollection",
+        "GEOMETRYCOLLECTION(MULTILINESTRING((0 0,1 1),(2 2,3 3)),LINESTRING(0 0,2 2))"
+      ],
+      [
+        "mixed",
+        "ST_GeometryCollection",
+        "GEOMETRYCOLLECTION(MULTIPOINT((0 0),(1 1)),MULTILINESTRING((0 0,1 1)))"
+      ],
+      [
+        "point",
+        "ST_GeometryCollection",
+        "GEOMETRYCOLLECTION(MULTIPOINT((0 0),(1 1)),POINT(2 2))"
+      ]
+    ],
+    "sqlstate": "00000",
+    "projection_of": {
+      "query": "multi_family_collect",
+      "columns": [
+        0,
+        1,
+        4
+      ],
+      "member_order": "free",
+      "skipped": "collection ST_NPoints and ST_NumGeometries are outside current admission"
+    }
+  },
+  {
+    "name": "all_empty_envelope_only",
+    "sql": "WITH src AS (SELECT grp,ST_GeomFromWKB(geometry) AS g FROM points) SELECT grp, ST_AsText(ST_Envelope(ST_Collect(g))) FROM src GROUP BY grp ORDER BY grp;",
+    "source": "../family_inputs/empty.parquet",
+    "kinds": "st",
+    "rows": [
+      [
+        "empty",
+        "MULTIPOINT(EMPTY,EMPTY)"
+      ],
+      [
+        "mixed",
+        "MULTIPOINT(EMPTY)"
+      ],
+      [
+        "null",
+        null
+      ]
+    ],
+    "sqlstate": "00000"
+  },
+  {
+    "name": "all_empty_members_and_envelope",
+    "sql": "WITH src AS (SELECT grp,ST_GeomFromWKB(geometry) AS g FROM points) SELECT grp, ST_AsText(ST_Envelope(ST_Collect(g))),ST_AsText(ST_Collect(g)) FROM src GROUP BY grp ORDER BY grp;",
+    "source": "../family_inputs/empty.parquet",
+    "kinds": "stt",
+    "rows": [
+      [
+        "empty",
+        "MULTIPOINT(EMPTY,EMPTY)",
+        "MULTIPOINT(EMPTY,EMPTY)"
+      ],
+      [
+        "mixed",
+        "MULTIPOINT(EMPTY)",
+        "MULTIPOINT(EMPTY)"
+      ],
+      [
+        "null",
+        null,
+        null
+      ]
+    ],
+    "sqlstate": "00000"
+  }
+]

@@ -1,0 +1,1 @@
+exits 77 when the tree's configure found no compute-sanitizer (CUGEO_GEOMETRY_CUDA_COMPUTE_SANITIZER), and when its CUDA compiler is 13.2 or newer and its architectures include sm_103, where compute-sanitizer memcheck stops cub::DeviceTopK with an illegal instruction; the memcheck pass over the KNN AVG TopK test's --tolerance cases is then unchecked

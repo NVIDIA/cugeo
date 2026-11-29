@@ -1,0 +1,4544 @@
+[
+ {
+  "class": "logical",
+  "expected_outcome": "rows",
+  "name": "nan_XY",
+  "nonempty_points": [
+   []
+  ],
+  "outcome": "rows",
+  "paths": [
+   []
+  ],
+  "point_headers": [
+   {
+    "offset": 0,
+    "path": []
+   }
+  ],
+  "raw_reference": "{\"rows\": [{\"ewkb\": \"0101000000000000000000f87f000000000000f87f\", \"nodes\": [{\"axes\": 0, \"bits\": [\"7ff8000000000000\", \"7ff8000000000000\", null, null], \"path\": [], \"srid\": 0, \"type\": \"ST_Point\", \"count\": 1, \"empty\": false, \"npoints\": 1}], \"ordinal\": 0, \"dump_paths\": [[]]}], \"outcome\": \"rows\", \"sqlstate\": \"00000\"}",
+  "rows": [
+   {
+    "dump_paths": [
+     []
+    ],
+    "ewkb": "0101000000000000000000f87f000000000000f87f",
+    "nodes": [
+     {
+      "axes": 0,
+      "bits": [
+       "7ff8000000000000",
+       "7ff8000000000000",
+       null,
+       null
+      ],
+      "count": 1,
+      "empty": false,
+      "npoints": 1,
+      "path": [],
+      "srid": 0,
+      "type": "ST_Point"
+     }
+    ],
+    "ordinal": 0
+   }
+  ],
+  "sql": "WITH g AS (SELECT ST_MakePoint('NaN'::float8,'NaN'::float8) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g)) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "00000",
+  "unavailable_paths": []
+ },
+ {
+  "class": "logical",
+  "expected_outcome": "rows",
+  "name": "empty_XY",
+  "nonempty_points": [],
+  "outcome": "rows",
+  "paths": [
+   []
+  ],
+  "point_headers": [
+   {
+    "offset": 0,
+    "path": []
+   }
+  ],
+  "raw_reference": "{\"rows\": [{\"ewkb\": \"0101000000000000000000f87f000000000000f87f\", \"nodes\": [{\"axes\": 0, \"bits\": [null, null, null, null], \"path\": [], \"srid\": 0, \"type\": \"ST_Point\", \"count\": 0, \"empty\": true, \"npoints\": 0}], \"ordinal\": 0, \"dump_paths\": []}], \"outcome\": \"rows\", \"sqlstate\": \"00000\"}",
+  "rows": [
+   {
+    "dump_paths": [],
+    "ewkb": "0101000000000000000000f87f000000000000f87f",
+    "nodes": [
+     {
+      "axes": 0,
+      "bits": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "count": 0,
+      "empty": true,
+      "npoints": 0,
+      "path": [],
+      "srid": 0,
+      "type": "ST_Point"
+     }
+    ],
+    "ordinal": 0
+   }
+  ],
+  "sql": "WITH g AS (SELECT 'POINT  EMPTY'::geometry AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g)) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "00000",
+  "unavailable_paths": []
+ },
+ {
+  "class": "logical",
+  "expected_outcome": "rows",
+  "name": "nested_XY",
+  "nonempty_points": [
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "outcome": "rows",
+  "paths": [
+   [],
+   [
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    5
+   ]
+  ],
+  "point_headers": [
+   {
+    "offset": 18,
+    "path": [
+     1,
+     1
+    ]
+   },
+   {
+    "offset": 39,
+    "path": [
+     1,
+     2
+    ]
+   },
+   {
+    "offset": 69,
+    "path": [
+     2,
+     1
+    ]
+   }
+  ],
+  "raw_reference": "{\"rows\": [{\"ewkb\": \"0107000000020000000104000000020000000101000000000000000000f87f000000000000f87f0101000000000000000000f87f000000000000f87f0107000000050000000101000000000000000000f03f0000000000000040010200000000000000010300000000000000010400000000000000010700000000000000\", \"nodes\": [{\"axes\": 0, \"bits\": null, \"path\": [], \"srid\": 0, \"type\": \"ST_GeometryCollection\", \"count\": 2, \"empty\": false, \"npoints\": 2}, {\"axes\": 0, \"bits\": null, \"path\": [1], \"srid\": 0, \"type\": \"ST_MultiPoint\", \"count\": 2, \"empty\": false, \"npoints\": 1}, {\"axes\": 0, \"bits\": [\"7ff8000000000000\", \"7ff8000000000000\", null, null], \"path\": [1, 1], \"srid\": 0, \"type\": \"ST_Point\", \"count\": 1, \"empty\": false, \"npoints\": 1}, {\"axes\": 0, \"bits\": [null, null, null, null], \"path\": [1, 2], \"srid\": 0, \"type\": \"ST_Point\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 0, \"bits\": null, \"path\": [2], \"srid\": 0, \"type\": \"ST_GeometryCollection\", \"count\": 5, \"empty\": false, \"npoints\": 1}, {\"axes\": 0, \"bits\": [\"3ff0000000000000\", \"4000000000000000\", null, null], \"path\": [2, 1], \"srid\": 0, \"type\": \"ST_Point\", \"count\": 1, \"empty\": false, \"npoints\": 1}, {\"axes\": 0, \"bits\": null, \"path\": [2, 2], \"srid\": 0, \"type\": \"ST_LineString\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 0, \"bits\": null, \"path\": [2, 3], \"srid\": 0, \"type\": \"ST_Polygon\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 0, \"bits\": null, \"path\": [2, 4], \"srid\": 0, \"type\": \"ST_MultiPoint\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 0, \"bits\": null, \"path\": [2, 5], \"srid\": 0, \"type\": \"ST_GeometryCollection\", \"count\": 0, \"empty\": true, \"npoints\": 0}], \"ordinal\": 0, \"dump_paths\": [[1, 1], [1, 2], [2, 1], [2, 2], [2, 3]]}], \"outcome\": \"rows\", \"sqlstate\": \"00000\"}",
+  "rows": [
+   {
+    "dump_paths": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "ewkb": "0107000000020000000104000000020000000101000000000000000000f87f000000000000f87f0101000000000000000000f87f000000000000f87f0107000000050000000101000000000000000000f03f0000000000000040010200000000000000010300000000000000010400000000000000010700000000000000",
+    "nodes": [
+     {
+      "axes": 0,
+      "bits": null,
+      "count": 2,
+      "empty": false,
+      "npoints": 2,
+      "path": [],
+      "srid": 0,
+      "type": "ST_GeometryCollection"
+     },
+     {
+      "axes": 0,
+      "bits": null,
+      "count": 2,
+      "empty": false,
+      "npoints": 1,
+      "path": [
+       1
+      ],
+      "srid": 0,
+      "type": "ST_MultiPoint"
+     },
+     {
+      "axes": 0,
+      "bits": [
+       "7ff8000000000000",
+       "7ff8000000000000",
+       null,
+       null
+      ],
+      "count": 1,
+      "empty": false,
+      "npoints": 1,
+      "path": [
+       1,
+       1
+      ],
+      "srid": 0,
+      "type": "ST_Point"
+     },
+     {
+      "axes": 0,
+      "bits": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "count": 0,
+      "empty": true,
+      "npoints": 0,
+      "path": [
+       1,
+       2
+      ],
+      "srid": 0,
+      "type": "ST_Point"
+     },
+     {
+      "axes": 0,
+      "bits": null,
+      "count": 5,
+      "empty": false,
+      "npoints": 1,
+      "path": [
+       2
+      ],
+      "srid": 0,
+      "type": "ST_GeometryCollection"
+     },
+     {
+      "axes": 0,
+      "bits": [
+       "3ff0000000000000",
+       "4000000000000000",
+       null,
+       null
+      ],
+      "count": 1,
+      "empty": false,
+      "npoints": 1,
+      "path": [
+       2,
+       1
+      ],
+      "srid": 0,
+      "type": "ST_Point"
+     },
+     {
+      "axes": 0,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "npoints": 0,
+      "path": [
+       2,
+       2
+      ],
+      "srid": 0,
+      "type": "ST_LineString"
+     },
+     {
+      "axes": 0,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "npoints": 0,
+      "path": [
+       2,
+       3
+      ],
+      "srid": 0,
+      "type": "ST_Polygon"
+     },
+     {
+      "axes": 0,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "npoints": 0,
+      "path": [
+       2,
+       4
+      ],
+      "srid": 0,
+      "type": "ST_MultiPoint"
+     },
+     {
+      "axes": 0,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "npoints": 0,
+      "path": [
+       2,
+       5
+      ],
+      "srid": 0,
+      "type": "ST_GeometryCollection"
+     }
+    ],
+    "ordinal": 0
+   }
+  ],
+  "sql": "WITH g AS (SELECT ST_Collect(ARRAY[ST_Collect(ARRAY[ST_MakePoint('NaN'::float8,'NaN'::float8),'POINT  EMPTY'::geometry]),ST_Collect(ARRAY[ST_MakePoint(1,2),'LINESTRING  EMPTY'::geometry,'POLYGON  EMPTY'::geometry,'MULTIPOINT  EMPTY'::geometry,'GEOMETRYCOLLECTION  EMPTY'::geometry])]) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g),(ARRAY[1]::int[],ST_GeometryN(g,1)),(ARRAY[1,1]::int[],ST_GeometryN(ST_GeometryN(g,1),1)),(ARRAY[1,2]::int[],ST_GeometryN(ST_GeometryN(g,1),2)),(ARRAY[2]::int[],ST_GeometryN(g,2)),(ARRAY[2,1]::int[],ST_GeometryN(ST_GeometryN(g,2),1)),(ARRAY[2,2]::int[],ST_GeometryN(ST_GeometryN(g,2),2)),(ARRAY[2,3]::int[],ST_GeometryN(ST_GeometryN(g,2),3)),(ARRAY[2,4]::int[],ST_GeometryN(ST_GeometryN(g,2),4)),(ARRAY[2,5]::int[],ST_GeometryN(ST_GeometryN(g,2),5))) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "00000",
+  "unavailable_paths": []
+ },
+ {
+  "class": "logical",
+  "expected_outcome": "rows",
+  "name": "parsed_nan_XY",
+  "nonempty_points": [],
+  "outcome": "rows",
+  "paths": [
+   []
+  ],
+  "point_headers": [
+   {
+    "offset": 0,
+    "path": []
+   }
+  ],
+  "raw_reference": "{\"rows\": [{\"ewkb\": \"0101000000000000000000f87f000000000000f87f\", \"nodes\": [{\"axes\": 0, \"bits\": [null, null, null, null], \"path\": [], \"srid\": 0, \"type\": \"ST_Point\", \"count\": 0, \"empty\": true, \"npoints\": 0}], \"ordinal\": 0, \"dump_paths\": []}], \"outcome\": \"rows\", \"sqlstate\": \"00000\"}",
+  "rows": [
+   {
+    "dump_paths": [],
+    "ewkb": "0101000000000000000000f87f000000000000f87f",
+    "nodes": [
+     {
+      "axes": 0,
+      "bits": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "count": 0,
+      "empty": true,
+      "npoints": 0,
+      "path": [],
+      "srid": 0,
+      "type": "ST_Point"
+     }
+    ],
+    "ordinal": 0
+   }
+  ],
+  "sql": "WITH g AS (SELECT ST_GeomFromWKB(decode('0101000000000000000000f87f000000000000f87f','hex')) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g)) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "00000",
+  "unavailable_paths": []
+ },
+ {
+  "class": "logical",
+  "expected_outcome": "rows",
+  "name": "nan_Z",
+  "nonempty_points": [
+   []
+  ],
+  "outcome": "rows",
+  "paths": [
+   []
+  ],
+  "point_headers": [
+   {
+    "offset": 0,
+    "path": []
+   }
+  ],
+  "raw_reference": "{\"rows\": [{\"ewkb\": \"0101000080000000000000f87f000000000000f87f0000000000001440\", \"nodes\": [{\"axes\": 2, \"bits\": [\"7ff8000000000000\", \"7ff8000000000000\", \"4014000000000000\", null], \"path\": [], \"srid\": 0, \"type\": \"ST_Point\", \"count\": 1, \"empty\": false, \"npoints\": 1}], \"ordinal\": 0, \"dump_paths\": [[]]}], \"outcome\": \"rows\", \"sqlstate\": \"00000\"}",
+  "rows": [
+   {
+    "dump_paths": [
+     []
+    ],
+    "ewkb": "0101000080000000000000f87f000000000000f87f0000000000001440",
+    "nodes": [
+     {
+      "axes": 2,
+      "bits": [
+       "7ff8000000000000",
+       "7ff8000000000000",
+       "4014000000000000",
+       null
+      ],
+      "count": 1,
+      "empty": false,
+      "npoints": 1,
+      "path": [],
+      "srid": 0,
+      "type": "ST_Point"
+     }
+    ],
+    "ordinal": 0
+   }
+  ],
+  "sql": "WITH g AS (SELECT ST_MakePoint('NaN'::float8,'NaN'::float8,5) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g)) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "00000",
+  "unavailable_paths": []
+ },
+ {
+  "class": "logical",
+  "expected_outcome": "rows",
+  "name": "empty_Z",
+  "nonempty_points": [],
+  "outcome": "rows",
+  "paths": [
+   []
+  ],
+  "point_headers": [
+   {
+    "offset": 0,
+    "path": []
+   }
+  ],
+  "raw_reference": "{\"rows\": [{\"ewkb\": \"0101000080000000000000f87f000000000000f87f000000000000f87f\", \"nodes\": [{\"axes\": 2, \"bits\": [null, null, null, null], \"path\": [], \"srid\": 0, \"type\": \"ST_Point\", \"count\": 0, \"empty\": true, \"npoints\": 0}], \"ordinal\": 0, \"dump_paths\": []}], \"outcome\": \"rows\", \"sqlstate\": \"00000\"}",
+  "rows": [
+   {
+    "dump_paths": [],
+    "ewkb": "0101000080000000000000f87f000000000000f87f000000000000f87f",
+    "nodes": [
+     {
+      "axes": 2,
+      "bits": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "count": 0,
+      "empty": true,
+      "npoints": 0,
+      "path": [],
+      "srid": 0,
+      "type": "ST_Point"
+     }
+    ],
+    "ordinal": 0
+   }
+  ],
+  "sql": "WITH g AS (SELECT 'POINT Z EMPTY'::geometry AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g)) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "00000",
+  "unavailable_paths": []
+ },
+ {
+  "class": "logical",
+  "expected_outcome": "rows",
+  "name": "nested_Z",
+  "nonempty_points": [
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "outcome": "rows",
+  "paths": [
+   [],
+   [
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    5
+   ]
+  ],
+  "point_headers": [
+   {
+    "offset": 18,
+    "path": [
+     1,
+     1
+    ]
+   },
+   {
+    "offset": 47,
+    "path": [
+     1,
+     2
+    ]
+   },
+   {
+    "offset": 85,
+    "path": [
+     2,
+     1
+    ]
+   }
+  ],
+  "raw_reference": "{\"rows\": [{\"ewkb\": \"0107000080020000000104000080020000000101000080000000000000f87f000000000000f87f00000000000014400101000080000000000000f87f000000000000f87f000000000000f87f0107000080050000000101000080000000000000f03f00000000000000400000000000001440010200008000000000010300008000000000010400008000000000010700008000000000\", \"nodes\": [{\"axes\": 2, \"bits\": null, \"path\": [], \"srid\": 0, \"type\": \"ST_GeometryCollection\", \"count\": 2, \"empty\": false, \"npoints\": 2}, {\"axes\": 2, \"bits\": null, \"path\": [1], \"srid\": 0, \"type\": \"ST_MultiPoint\", \"count\": 2, \"empty\": false, \"npoints\": 1}, {\"axes\": 2, \"bits\": [\"7ff8000000000000\", \"7ff8000000000000\", \"4014000000000000\", null], \"path\": [1, 1], \"srid\": 0, \"type\": \"ST_Point\", \"count\": 1, \"empty\": false, \"npoints\": 1}, {\"axes\": 2, \"bits\": [null, null, null, null], \"path\": [1, 2], \"srid\": 0, \"type\": \"ST_Point\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 2, \"bits\": null, \"path\": [2], \"srid\": 0, \"type\": \"ST_GeometryCollection\", \"count\": 5, \"empty\": false, \"npoints\": 1}, {\"axes\": 2, \"bits\": [\"3ff0000000000000\", \"4000000000000000\", \"4014000000000000\", null], \"path\": [2, 1], \"srid\": 0, \"type\": \"ST_Point\", \"count\": 1, \"empty\": false, \"npoints\": 1}, {\"axes\": 2, \"bits\": null, \"path\": [2, 2], \"srid\": 0, \"type\": \"ST_LineString\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 2, \"bits\": null, \"path\": [2, 3], \"srid\": 0, \"type\": \"ST_Polygon\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 2, \"bits\": null, \"path\": [2, 4], \"srid\": 0, \"type\": \"ST_MultiPoint\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 2, \"bits\": null, \"path\": [2, 5], \"srid\": 0, \"type\": \"ST_GeometryCollection\", \"count\": 0, \"empty\": true, \"npoints\": 0}], \"ordinal\": 0, \"dump_paths\": [[1, 1], [1, 2], [2, 1], [2, 2], [2, 3]]}], \"outcome\": \"rows\", \"sqlstate\": \"00000\"}",
+  "rows": [
+   {
+    "dump_paths": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "ewkb": "0107000080020000000104000080020000000101000080000000000000f87f000000000000f87f00000000000014400101000080000000000000f87f000000000000f87f000000000000f87f0107000080050000000101000080000000000000f03f00000000000000400000000000001440010200008000000000010300008000000000010400008000000000010700008000000000",
+    "nodes": [
+     {
+      "axes": 2,
+      "bits": null,
+      "count": 2,
+      "empty": false,
+      "npoints": 2,
+      "path": [],
+      "srid": 0,
+      "type": "ST_GeometryCollection"
+     },
+     {
+      "axes": 2,
+      "bits": null,
+      "count": 2,
+      "empty": false,
+      "npoints": 1,
+      "path": [
+       1
+      ],
+      "srid": 0,
+      "type": "ST_MultiPoint"
+     },
+     {
+      "axes": 2,
+      "bits": [
+       "7ff8000000000000",
+       "7ff8000000000000",
+       "4014000000000000",
+       null
+      ],
+      "count": 1,
+      "empty": false,
+      "npoints": 1,
+      "path": [
+       1,
+       1
+      ],
+      "srid": 0,
+      "type": "ST_Point"
+     },
+     {
+      "axes": 2,
+      "bits": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "count": 0,
+      "empty": true,
+      "npoints": 0,
+      "path": [
+       1,
+       2
+      ],
+      "srid": 0,
+      "type": "ST_Point"
+     },
+     {
+      "axes": 2,
+      "bits": null,
+      "count": 5,
+      "empty": false,
+      "npoints": 1,
+      "path": [
+       2
+      ],
+      "srid": 0,
+      "type": "ST_GeometryCollection"
+     },
+     {
+      "axes": 2,
+      "bits": [
+       "3ff0000000000000",
+       "4000000000000000",
+       "4014000000000000",
+       null
+      ],
+      "count": 1,
+      "empty": false,
+      "npoints": 1,
+      "path": [
+       2,
+       1
+      ],
+      "srid": 0,
+      "type": "ST_Point"
+     },
+     {
+      "axes": 2,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "npoints": 0,
+      "path": [
+       2,
+       2
+      ],
+      "srid": 0,
+      "type": "ST_LineString"
+     },
+     {
+      "axes": 2,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "npoints": 0,
+      "path": [
+       2,
+       3
+      ],
+      "srid": 0,
+      "type": "ST_Polygon"
+     },
+     {
+      "axes": 2,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "npoints": 0,
+      "path": [
+       2,
+       4
+      ],
+      "srid": 0,
+      "type": "ST_MultiPoint"
+     },
+     {
+      "axes": 2,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "npoints": 0,
+      "path": [
+       2,
+       5
+      ],
+      "srid": 0,
+      "type": "ST_GeometryCollection"
+     }
+    ],
+    "ordinal": 0
+   }
+  ],
+  "sql": "WITH g AS (SELECT ST_Collect(ARRAY[ST_Collect(ARRAY[ST_MakePoint('NaN'::float8,'NaN'::float8,5),'POINT Z EMPTY'::geometry]),ST_Collect(ARRAY[ST_MakePoint(1,2,5),'LINESTRING Z EMPTY'::geometry,'POLYGON Z EMPTY'::geometry,'MULTIPOINT Z EMPTY'::geometry,'GEOMETRYCOLLECTION Z EMPTY'::geometry])]) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g),(ARRAY[1]::int[],ST_GeometryN(g,1)),(ARRAY[1,1]::int[],ST_GeometryN(ST_GeometryN(g,1),1)),(ARRAY[1,2]::int[],ST_GeometryN(ST_GeometryN(g,1),2)),(ARRAY[2]::int[],ST_GeometryN(g,2)),(ARRAY[2,1]::int[],ST_GeometryN(ST_GeometryN(g,2),1)),(ARRAY[2,2]::int[],ST_GeometryN(ST_GeometryN(g,2),2)),(ARRAY[2,3]::int[],ST_GeometryN(ST_GeometryN(g,2),3)),(ARRAY[2,4]::int[],ST_GeometryN(ST_GeometryN(g,2),4)),(ARRAY[2,5]::int[],ST_GeometryN(ST_GeometryN(g,2),5))) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "00000",
+  "unavailable_paths": []
+ },
+ {
+  "class": "logical",
+  "expected_outcome": "rows",
+  "name": "parsed_nan_Z",
+  "nonempty_points": [],
+  "outcome": "rows",
+  "paths": [
+   []
+  ],
+  "point_headers": [
+   {
+    "offset": 0,
+    "path": []
+   }
+  ],
+  "raw_reference": "{\"rows\": [{\"ewkb\": \"0101000080000000000000f87f000000000000f87f000000000000f87f\", \"nodes\": [{\"axes\": 2, \"bits\": [null, null, null, null], \"path\": [], \"srid\": 0, \"type\": \"ST_Point\", \"count\": 0, \"empty\": true, \"npoints\": 0}], \"ordinal\": 0, \"dump_paths\": []}], \"outcome\": \"rows\", \"sqlstate\": \"00000\"}",
+  "rows": [
+   {
+    "dump_paths": [],
+    "ewkb": "0101000080000000000000f87f000000000000f87f000000000000f87f",
+    "nodes": [
+     {
+      "axes": 2,
+      "bits": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "count": 0,
+      "empty": true,
+      "npoints": 0,
+      "path": [],
+      "srid": 0,
+      "type": "ST_Point"
+     }
+    ],
+    "ordinal": 0
+   }
+  ],
+  "sql": "WITH g AS (SELECT ST_GeomFromWKB(decode('01e9030000000000000000f87f000000000000f87f0000000000001440','hex')) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g)) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "00000",
+  "unavailable_paths": []
+ },
+ {
+  "class": "logical",
+  "expected_outcome": "rows",
+  "name": "nan_M",
+  "nonempty_points": [
+   []
+  ],
+  "outcome": "rows",
+  "paths": [
+   []
+  ],
+  "point_headers": [
+   {
+    "offset": 0,
+    "path": []
+   }
+  ],
+  "raw_reference": "{\"rows\": [{\"ewkb\": \"0101000040000000000000f87f000000000000f87f0000000000001c40\", \"nodes\": [{\"axes\": 1, \"bits\": [\"7ff8000000000000\", \"7ff8000000000000\", null, \"401c000000000000\"], \"path\": [], \"srid\": 0, \"type\": \"ST_Point\", \"count\": 1, \"empty\": false, \"npoints\": 1}], \"ordinal\": 0, \"dump_paths\": [[]]}], \"outcome\": \"rows\", \"sqlstate\": \"00000\"}",
+  "rows": [
+   {
+    "dump_paths": [
+     []
+    ],
+    "ewkb": "0101000040000000000000f87f000000000000f87f0000000000001c40",
+    "nodes": [
+     {
+      "axes": 1,
+      "bits": [
+       "7ff8000000000000",
+       "7ff8000000000000",
+       null,
+       "401c000000000000"
+      ],
+      "count": 1,
+      "empty": false,
+      "npoints": 1,
+      "path": [],
+      "srid": 0,
+      "type": "ST_Point"
+     }
+    ],
+    "ordinal": 0
+   }
+  ],
+  "sql": "WITH g AS (SELECT ST_MakePointM('NaN'::float8,'NaN'::float8,7) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g)) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "00000",
+  "unavailable_paths": []
+ },
+ {
+  "class": "logical",
+  "expected_outcome": "rows",
+  "name": "empty_M",
+  "nonempty_points": [],
+  "outcome": "rows",
+  "paths": [
+   []
+  ],
+  "point_headers": [
+   {
+    "offset": 0,
+    "path": []
+   }
+  ],
+  "raw_reference": "{\"rows\": [{\"ewkb\": \"0101000040000000000000f87f000000000000f87f000000000000f87f\", \"nodes\": [{\"axes\": 1, \"bits\": [null, null, null, null], \"path\": [], \"srid\": 0, \"type\": \"ST_Point\", \"count\": 0, \"empty\": true, \"npoints\": 0}], \"ordinal\": 0, \"dump_paths\": []}], \"outcome\": \"rows\", \"sqlstate\": \"00000\"}",
+  "rows": [
+   {
+    "dump_paths": [],
+    "ewkb": "0101000040000000000000f87f000000000000f87f000000000000f87f",
+    "nodes": [
+     {
+      "axes": 1,
+      "bits": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "count": 0,
+      "empty": true,
+      "npoints": 0,
+      "path": [],
+      "srid": 0,
+      "type": "ST_Point"
+     }
+    ],
+    "ordinal": 0
+   }
+  ],
+  "sql": "WITH g AS (SELECT 'POINT M EMPTY'::geometry AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g)) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "00000",
+  "unavailable_paths": []
+ },
+ {
+  "class": "logical",
+  "expected_outcome": "rows",
+  "name": "nested_M",
+  "nonempty_points": [
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "outcome": "rows",
+  "paths": [
+   [],
+   [
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    5
+   ]
+  ],
+  "point_headers": [
+   {
+    "offset": 18,
+    "path": [
+     1,
+     1
+    ]
+   },
+   {
+    "offset": 47,
+    "path": [
+     1,
+     2
+    ]
+   },
+   {
+    "offset": 85,
+    "path": [
+     2,
+     1
+    ]
+   }
+  ],
+  "raw_reference": "{\"rows\": [{\"ewkb\": \"0107000040020000000104000040020000000101000040000000000000f87f000000000000f87f0000000000001c400101000040000000000000f87f000000000000f87f000000000000f87f0107000040050000000101000040000000000000f03f00000000000000400000000000001c40010200004000000000010300004000000000010400004000000000010700004000000000\", \"nodes\": [{\"axes\": 1, \"bits\": null, \"path\": [], \"srid\": 0, \"type\": \"ST_GeometryCollection\", \"count\": 2, \"empty\": false, \"npoints\": 2}, {\"axes\": 1, \"bits\": null, \"path\": [1], \"srid\": 0, \"type\": \"ST_MultiPoint\", \"count\": 2, \"empty\": false, \"npoints\": 1}, {\"axes\": 1, \"bits\": [\"7ff8000000000000\", \"7ff8000000000000\", null, \"401c000000000000\"], \"path\": [1, 1], \"srid\": 0, \"type\": \"ST_Point\", \"count\": 1, \"empty\": false, \"npoints\": 1}, {\"axes\": 1, \"bits\": [null, null, null, null], \"path\": [1, 2], \"srid\": 0, \"type\": \"ST_Point\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 1, \"bits\": null, \"path\": [2], \"srid\": 0, \"type\": \"ST_GeometryCollection\", \"count\": 5, \"empty\": false, \"npoints\": 1}, {\"axes\": 1, \"bits\": [\"3ff0000000000000\", \"4000000000000000\", null, \"401c000000000000\"], \"path\": [2, 1], \"srid\": 0, \"type\": \"ST_Point\", \"count\": 1, \"empty\": false, \"npoints\": 1}, {\"axes\": 1, \"bits\": null, \"path\": [2, 2], \"srid\": 0, \"type\": \"ST_LineString\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 1, \"bits\": null, \"path\": [2, 3], \"srid\": 0, \"type\": \"ST_Polygon\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 1, \"bits\": null, \"path\": [2, 4], \"srid\": 0, \"type\": \"ST_MultiPoint\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 1, \"bits\": null, \"path\": [2, 5], \"srid\": 0, \"type\": \"ST_GeometryCollection\", \"count\": 0, \"empty\": true, \"npoints\": 0}], \"ordinal\": 0, \"dump_paths\": [[1, 1], [1, 2], [2, 1], [2, 2], [2, 3]]}], \"outcome\": \"rows\", \"sqlstate\": \"00000\"}",
+  "rows": [
+   {
+    "dump_paths": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "ewkb": "0107000040020000000104000040020000000101000040000000000000f87f000000000000f87f0000000000001c400101000040000000000000f87f000000000000f87f000000000000f87f0107000040050000000101000040000000000000f03f00000000000000400000000000001c40010200004000000000010300004000000000010400004000000000010700004000000000",
+    "nodes": [
+     {
+      "axes": 1,
+      "bits": null,
+      "count": 2,
+      "empty": false,
+      "npoints": 2,
+      "path": [],
+      "srid": 0,
+      "type": "ST_GeometryCollection"
+     },
+     {
+      "axes": 1,
+      "bits": null,
+      "count": 2,
+      "empty": false,
+      "npoints": 1,
+      "path": [
+       1
+      ],
+      "srid": 0,
+      "type": "ST_MultiPoint"
+     },
+     {
+      "axes": 1,
+      "bits": [
+       "7ff8000000000000",
+       "7ff8000000000000",
+       null,
+       "401c000000000000"
+      ],
+      "count": 1,
+      "empty": false,
+      "npoints": 1,
+      "path": [
+       1,
+       1
+      ],
+      "srid": 0,
+      "type": "ST_Point"
+     },
+     {
+      "axes": 1,
+      "bits": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "count": 0,
+      "empty": true,
+      "npoints": 0,
+      "path": [
+       1,
+       2
+      ],
+      "srid": 0,
+      "type": "ST_Point"
+     },
+     {
+      "axes": 1,
+      "bits": null,
+      "count": 5,
+      "empty": false,
+      "npoints": 1,
+      "path": [
+       2
+      ],
+      "srid": 0,
+      "type": "ST_GeometryCollection"
+     },
+     {
+      "axes": 1,
+      "bits": [
+       "3ff0000000000000",
+       "4000000000000000",
+       null,
+       "401c000000000000"
+      ],
+      "count": 1,
+      "empty": false,
+      "npoints": 1,
+      "path": [
+       2,
+       1
+      ],
+      "srid": 0,
+      "type": "ST_Point"
+     },
+     {
+      "axes": 1,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "npoints": 0,
+      "path": [
+       2,
+       2
+      ],
+      "srid": 0,
+      "type": "ST_LineString"
+     },
+     {
+      "axes": 1,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "npoints": 0,
+      "path": [
+       2,
+       3
+      ],
+      "srid": 0,
+      "type": "ST_Polygon"
+     },
+     {
+      "axes": 1,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "npoints": 0,
+      "path": [
+       2,
+       4
+      ],
+      "srid": 0,
+      "type": "ST_MultiPoint"
+     },
+     {
+      "axes": 1,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "npoints": 0,
+      "path": [
+       2,
+       5
+      ],
+      "srid": 0,
+      "type": "ST_GeometryCollection"
+     }
+    ],
+    "ordinal": 0
+   }
+  ],
+  "sql": "WITH g AS (SELECT ST_Collect(ARRAY[ST_Collect(ARRAY[ST_MakePointM('NaN'::float8,'NaN'::float8,7),'POINT M EMPTY'::geometry]),ST_Collect(ARRAY[ST_MakePointM(1,2,7),'LINESTRING M EMPTY'::geometry,'POLYGON M EMPTY'::geometry,'MULTIPOINT M EMPTY'::geometry,'GEOMETRYCOLLECTION M EMPTY'::geometry])]) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g),(ARRAY[1]::int[],ST_GeometryN(g,1)),(ARRAY[1,1]::int[],ST_GeometryN(ST_GeometryN(g,1),1)),(ARRAY[1,2]::int[],ST_GeometryN(ST_GeometryN(g,1),2)),(ARRAY[2]::int[],ST_GeometryN(g,2)),(ARRAY[2,1]::int[],ST_GeometryN(ST_GeometryN(g,2),1)),(ARRAY[2,2]::int[],ST_GeometryN(ST_GeometryN(g,2),2)),(ARRAY[2,3]::int[],ST_GeometryN(ST_GeometryN(g,2),3)),(ARRAY[2,4]::int[],ST_GeometryN(ST_GeometryN(g,2),4)),(ARRAY[2,5]::int[],ST_GeometryN(ST_GeometryN(g,2),5))) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "00000",
+  "unavailable_paths": []
+ },
+ {
+  "class": "logical",
+  "expected_outcome": "rows",
+  "name": "parsed_nan_M",
+  "nonempty_points": [],
+  "outcome": "rows",
+  "paths": [
+   []
+  ],
+  "point_headers": [
+   {
+    "offset": 0,
+    "path": []
+   }
+  ],
+  "raw_reference": "{\"rows\": [{\"ewkb\": \"0101000040000000000000f87f000000000000f87f000000000000f87f\", \"nodes\": [{\"axes\": 1, \"bits\": [null, null, null, null], \"path\": [], \"srid\": 0, \"type\": \"ST_Point\", \"count\": 0, \"empty\": true, \"npoints\": 0}], \"ordinal\": 0, \"dump_paths\": []}], \"outcome\": \"rows\", \"sqlstate\": \"00000\"}",
+  "rows": [
+   {
+    "dump_paths": [],
+    "ewkb": "0101000040000000000000f87f000000000000f87f000000000000f87f",
+    "nodes": [
+     {
+      "axes": 1,
+      "bits": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "count": 0,
+      "empty": true,
+      "npoints": 0,
+      "path": [],
+      "srid": 0,
+      "type": "ST_Point"
+     }
+    ],
+    "ordinal": 0
+   }
+  ],
+  "sql": "WITH g AS (SELECT ST_GeomFromWKB(decode('01d1070000000000000000f87f000000000000f87f0000000000001c40','hex')) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g)) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "00000",
+  "unavailable_paths": []
+ },
+ {
+  "class": "logical",
+  "expected_outcome": "rows",
+  "name": "nan_ZM",
+  "nonempty_points": [
+   []
+  ],
+  "outcome": "rows",
+  "paths": [
+   []
+  ],
+  "point_headers": [
+   {
+    "offset": 0,
+    "path": []
+   }
+  ],
+  "raw_reference": "{\"rows\": [{\"ewkb\": \"01010000c0000000000000f87f000000000000f87f00000000000014400000000000001c40\", \"nodes\": [{\"axes\": 3, \"bits\": [\"7ff8000000000000\", \"7ff8000000000000\", \"4014000000000000\", \"401c000000000000\"], \"path\": [], \"srid\": 0, \"type\": \"ST_Point\", \"count\": 1, \"empty\": false, \"npoints\": 1}], \"ordinal\": 0, \"dump_paths\": [[]]}], \"outcome\": \"rows\", \"sqlstate\": \"00000\"}",
+  "rows": [
+   {
+    "dump_paths": [
+     []
+    ],
+    "ewkb": "01010000c0000000000000f87f000000000000f87f00000000000014400000000000001c40",
+    "nodes": [
+     {
+      "axes": 3,
+      "bits": [
+       "7ff8000000000000",
+       "7ff8000000000000",
+       "4014000000000000",
+       "401c000000000000"
+      ],
+      "count": 1,
+      "empty": false,
+      "npoints": 1,
+      "path": [],
+      "srid": 0,
+      "type": "ST_Point"
+     }
+    ],
+    "ordinal": 0
+   }
+  ],
+  "sql": "WITH g AS (SELECT ST_MakePoint('NaN'::float8,'NaN'::float8,5,7) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g)) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "00000",
+  "unavailable_paths": []
+ },
+ {
+  "class": "logical",
+  "expected_outcome": "rows",
+  "name": "empty_ZM",
+  "nonempty_points": [],
+  "outcome": "rows",
+  "paths": [
+   []
+  ],
+  "point_headers": [
+   {
+    "offset": 0,
+    "path": []
+   }
+  ],
+  "raw_reference": "{\"rows\": [{\"ewkb\": \"01010000c0000000000000f87f000000000000f87f000000000000f87f000000000000f87f\", \"nodes\": [{\"axes\": 3, \"bits\": [null, null, null, null], \"path\": [], \"srid\": 0, \"type\": \"ST_Point\", \"count\": 0, \"empty\": true, \"npoints\": 0}], \"ordinal\": 0, \"dump_paths\": []}], \"outcome\": \"rows\", \"sqlstate\": \"00000\"}",
+  "rows": [
+   {
+    "dump_paths": [],
+    "ewkb": "01010000c0000000000000f87f000000000000f87f000000000000f87f000000000000f87f",
+    "nodes": [
+     {
+      "axes": 3,
+      "bits": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "count": 0,
+      "empty": true,
+      "npoints": 0,
+      "path": [],
+      "srid": 0,
+      "type": "ST_Point"
+     }
+    ],
+    "ordinal": 0
+   }
+  ],
+  "sql": "WITH g AS (SELECT 'POINT ZM EMPTY'::geometry AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g)) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "00000",
+  "unavailable_paths": []
+ },
+ {
+  "class": "logical",
+  "expected_outcome": "rows",
+  "name": "nested_ZM",
+  "nonempty_points": [
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "outcome": "rows",
+  "paths": [
+   [],
+   [
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    5
+   ]
+  ],
+  "point_headers": [
+   {
+    "offset": 18,
+    "path": [
+     1,
+     1
+    ]
+   },
+   {
+    "offset": 55,
+    "path": [
+     1,
+     2
+    ]
+   },
+   {
+    "offset": 101,
+    "path": [
+     2,
+     1
+    ]
+   }
+  ],
+  "raw_reference": "{\"rows\": [{\"ewkb\": \"01070000c00200000001040000c00200000001010000c0000000000000f87f000000000000f87f00000000000014400000000000001c4001010000c0000000000000f87f000000000000f87f000000000000f87f000000000000f87f01070000c00500000001010000c0000000000000f03f000000000000004000000000000014400000000000001c4001020000c00000000001030000c00000000001040000c00000000001070000c000000000\", \"nodes\": [{\"axes\": 3, \"bits\": null, \"path\": [], \"srid\": 0, \"type\": \"ST_GeometryCollection\", \"count\": 2, \"empty\": false, \"npoints\": 2}, {\"axes\": 3, \"bits\": null, \"path\": [1], \"srid\": 0, \"type\": \"ST_MultiPoint\", \"count\": 2, \"empty\": false, \"npoints\": 1}, {\"axes\": 3, \"bits\": [\"7ff8000000000000\", \"7ff8000000000000\", \"4014000000000000\", \"401c000000000000\"], \"path\": [1, 1], \"srid\": 0, \"type\": \"ST_Point\", \"count\": 1, \"empty\": false, \"npoints\": 1}, {\"axes\": 3, \"bits\": [null, null, null, null], \"path\": [1, 2], \"srid\": 0, \"type\": \"ST_Point\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 3, \"bits\": null, \"path\": [2], \"srid\": 0, \"type\": \"ST_GeometryCollection\", \"count\": 5, \"empty\": false, \"npoints\": 1}, {\"axes\": 3, \"bits\": [\"3ff0000000000000\", \"4000000000000000\", \"4014000000000000\", \"401c000000000000\"], \"path\": [2, 1], \"srid\": 0, \"type\": \"ST_Point\", \"count\": 1, \"empty\": false, \"npoints\": 1}, {\"axes\": 3, \"bits\": null, \"path\": [2, 2], \"srid\": 0, \"type\": \"ST_LineString\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 3, \"bits\": null, \"path\": [2, 3], \"srid\": 0, \"type\": \"ST_Polygon\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 3, \"bits\": null, \"path\": [2, 4], \"srid\": 0, \"type\": \"ST_MultiPoint\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 3, \"bits\": null, \"path\": [2, 5], \"srid\": 0, \"type\": \"ST_GeometryCollection\", \"count\": 0, \"empty\": true, \"npoints\": 0}], \"ordinal\": 0, \"dump_paths\": [[1, 1], [1, 2], [2, 1], [2, 2], [2, 3]]}], \"outcome\": \"rows\", \"sqlstate\": \"00000\"}",
+  "rows": [
+   {
+    "dump_paths": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "ewkb": "01070000c00200000001040000c00200000001010000c0000000000000f87f000000000000f87f00000000000014400000000000001c4001010000c0000000000000f87f000000000000f87f000000000000f87f000000000000f87f01070000c00500000001010000c0000000000000f03f000000000000004000000000000014400000000000001c4001020000c00000000001030000c00000000001040000c00000000001070000c000000000",
+    "nodes": [
+     {
+      "axes": 3,
+      "bits": null,
+      "count": 2,
+      "empty": false,
+      "npoints": 2,
+      "path": [],
+      "srid": 0,
+      "type": "ST_GeometryCollection"
+     },
+     {
+      "axes": 3,
+      "bits": null,
+      "count": 2,
+      "empty": false,
+      "npoints": 1,
+      "path": [
+       1
+      ],
+      "srid": 0,
+      "type": "ST_MultiPoint"
+     },
+     {
+      "axes": 3,
+      "bits": [
+       "7ff8000000000000",
+       "7ff8000000000000",
+       "4014000000000000",
+       "401c000000000000"
+      ],
+      "count": 1,
+      "empty": false,
+      "npoints": 1,
+      "path": [
+       1,
+       1
+      ],
+      "srid": 0,
+      "type": "ST_Point"
+     },
+     {
+      "axes": 3,
+      "bits": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "count": 0,
+      "empty": true,
+      "npoints": 0,
+      "path": [
+       1,
+       2
+      ],
+      "srid": 0,
+      "type": "ST_Point"
+     },
+     {
+      "axes": 3,
+      "bits": null,
+      "count": 5,
+      "empty": false,
+      "npoints": 1,
+      "path": [
+       2
+      ],
+      "srid": 0,
+      "type": "ST_GeometryCollection"
+     },
+     {
+      "axes": 3,
+      "bits": [
+       "3ff0000000000000",
+       "4000000000000000",
+       "4014000000000000",
+       "401c000000000000"
+      ],
+      "count": 1,
+      "empty": false,
+      "npoints": 1,
+      "path": [
+       2,
+       1
+      ],
+      "srid": 0,
+      "type": "ST_Point"
+     },
+     {
+      "axes": 3,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "npoints": 0,
+      "path": [
+       2,
+       2
+      ],
+      "srid": 0,
+      "type": "ST_LineString"
+     },
+     {
+      "axes": 3,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "npoints": 0,
+      "path": [
+       2,
+       3
+      ],
+      "srid": 0,
+      "type": "ST_Polygon"
+     },
+     {
+      "axes": 3,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "npoints": 0,
+      "path": [
+       2,
+       4
+      ],
+      "srid": 0,
+      "type": "ST_MultiPoint"
+     },
+     {
+      "axes": 3,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "npoints": 0,
+      "path": [
+       2,
+       5
+      ],
+      "srid": 0,
+      "type": "ST_GeometryCollection"
+     }
+    ],
+    "ordinal": 0
+   }
+  ],
+  "sql": "WITH g AS (SELECT ST_Collect(ARRAY[ST_Collect(ARRAY[ST_MakePoint('NaN'::float8,'NaN'::float8,5,7),'POINT ZM EMPTY'::geometry]),ST_Collect(ARRAY[ST_MakePoint(1,2,5,7),'LINESTRING ZM EMPTY'::geometry,'POLYGON ZM EMPTY'::geometry,'MULTIPOINT ZM EMPTY'::geometry,'GEOMETRYCOLLECTION ZM EMPTY'::geometry])]) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g),(ARRAY[1]::int[],ST_GeometryN(g,1)),(ARRAY[1,1]::int[],ST_GeometryN(ST_GeometryN(g,1),1)),(ARRAY[1,2]::int[],ST_GeometryN(ST_GeometryN(g,1),2)),(ARRAY[2]::int[],ST_GeometryN(g,2)),(ARRAY[2,1]::int[],ST_GeometryN(ST_GeometryN(g,2),1)),(ARRAY[2,2]::int[],ST_GeometryN(ST_GeometryN(g,2),2)),(ARRAY[2,3]::int[],ST_GeometryN(ST_GeometryN(g,2),3)),(ARRAY[2,4]::int[],ST_GeometryN(ST_GeometryN(g,2),4)),(ARRAY[2,5]::int[],ST_GeometryN(ST_GeometryN(g,2),5))) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "00000",
+  "unavailable_paths": []
+ },
+ {
+  "class": "logical",
+  "expected_outcome": "rows",
+  "name": "parsed_nan_ZM",
+  "nonempty_points": [],
+  "outcome": "rows",
+  "paths": [
+   []
+  ],
+  "point_headers": [
+   {
+    "offset": 0,
+    "path": []
+   }
+  ],
+  "raw_reference": "{\"rows\": [{\"ewkb\": \"01010000c0000000000000f87f000000000000f87f000000000000f87f000000000000f87f\", \"nodes\": [{\"axes\": 3, \"bits\": [null, null, null, null], \"path\": [], \"srid\": 0, \"type\": \"ST_Point\", \"count\": 0, \"empty\": true, \"npoints\": 0}], \"ordinal\": 0, \"dump_paths\": []}], \"outcome\": \"rows\", \"sqlstate\": \"00000\"}",
+  "rows": [
+   {
+    "dump_paths": [],
+    "ewkb": "01010000c0000000000000f87f000000000000f87f000000000000f87f000000000000f87f",
+    "nodes": [
+     {
+      "axes": 3,
+      "bits": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "count": 0,
+      "empty": true,
+      "npoints": 0,
+      "path": [],
+      "srid": 0,
+      "type": "ST_Point"
+     }
+    ],
+    "ordinal": 0
+   }
+  ],
+  "sql": "WITH g AS (SELECT ST_GeomFromWKB(decode('01b90b0000000000000000f87f000000000000f87f00000000000014400000000000001c40','hex')) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g)) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "00000",
+  "unavailable_paths": []
+ },
+ {
+  "class": "logical",
+  "expected_outcome": "rows",
+  "name": "empty_containers",
+  "nonempty_points": [],
+  "outcome": "rows",
+  "paths": [
+   [],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "point_headers": [
+   {
+    "offset": 27,
+    "path": [
+     3
+    ]
+   }
+  ],
+  "raw_reference": "{\"rows\": [{\"ewkb\": \"0107000000030000000104000000000000000107000000000000000101000000000000000000f87f000000000000f87f\", \"nodes\": [{\"axes\": 0, \"bits\": null, \"path\": [], \"srid\": 0, \"type\": \"ST_GeometryCollection\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": null, \"bits\": null, \"path\": [1], \"srid\": null, \"type\": null, \"count\": null, \"empty\": null, \"npoints\": null}, {\"axes\": null, \"bits\": null, \"path\": [2], \"srid\": null, \"type\": null, \"count\": null, \"empty\": null, \"npoints\": null}, {\"axes\": null, \"bits\": null, \"path\": [3], \"srid\": null, \"type\": null, \"count\": null, \"empty\": null, \"npoints\": null}], \"ordinal\": 0, \"dump_paths\": []}], \"outcome\": \"rows\", \"sqlstate\": \"00000\"}",
+  "rows": [
+   {
+    "dump_paths": [],
+    "ewkb": "0107000000030000000104000000000000000107000000000000000101000000000000000000f87f000000000000f87f",
+    "nodes": [
+     {
+      "axes": 0,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "npoints": 0,
+      "path": [],
+      "srid": 0,
+      "type": "ST_GeometryCollection"
+     },
+     {
+      "axes": null,
+      "bits": null,
+      "count": null,
+      "empty": null,
+      "npoints": null,
+      "path": [
+       1
+      ],
+      "srid": null,
+      "type": null
+     },
+     {
+      "axes": null,
+      "bits": null,
+      "count": null,
+      "empty": null,
+      "npoints": null,
+      "path": [
+       2
+      ],
+      "srid": null,
+      "type": null
+     },
+     {
+      "axes": null,
+      "bits": null,
+      "count": null,
+      "empty": null,
+      "npoints": null,
+      "path": [
+       3
+      ],
+      "srid": null,
+      "type": null
+     }
+    ],
+    "ordinal": 0
+   }
+  ],
+  "sql": "WITH g AS (SELECT 'GEOMETRYCOLLECTION(MULTIPOINT EMPTY,GEOMETRYCOLLECTION EMPTY,POINT EMPTY)'::geometry AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g),(ARRAY[1]::int[],ST_GeometryN(g,1)),(ARRAY[2]::int[],ST_GeometryN(g,2)),(ARRAY[3]::int[],ST_GeometryN(g,3))) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "00000",
+  "unavailable_paths": [
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ]
+ },
+ {
+  "class": "logical",
+  "components": [
+   [
+    [],
+    "g"
+   ],
+   [
+    [
+     1
+    ],
+    "collection"
+   ],
+   [
+    [
+     1,
+     1
+    ],
+    "multipoint"
+   ],
+   [
+    [
+     1,
+     1,
+     1
+    ],
+    "point"
+   ],
+   [
+    [
+     1,
+     2
+    ],
+    "line"
+   ],
+   [
+    [
+     1,
+     3
+    ],
+    "polygon"
+   ],
+   [
+    [
+     1,
+     4
+    ],
+    "empty_multi"
+   ],
+   [
+    [
+     1,
+     5
+    ],
+    "empty_collection"
+   ],
+   [
+    [
+     2
+    ],
+    "point"
+   ]
+  ],
+  "expected_outcome": "rows",
+  "name": "preassembly_nested_XY",
+  "nonempty_points": [],
+  "outcome": "rows",
+  "paths": [
+   [],
+   [
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    2
+   ]
+  ],
+  "point_headers": [
+   {
+    "offset": 27,
+    "path": [
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "offset": 84,
+    "path": [
+     2
+    ]
+   }
+  ],
+  "raw_reference": "{\"rows\": [{\"ewkb\": \"0107000000020000000107000000050000000104000000010000000101000000000000000000f87f000000000000f87f0102000000000000000103000000000000000104000000000000000107000000000000000101000000000000000000f87f000000000000f87f\", \"nodes\": [{\"axes\": 0, \"bits\": null, \"path\": [], \"srid\": 0, \"type\": \"ST_GeometryCollection\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": null, \"bits\": null, \"path\": [1], \"srid\": null, \"type\": null, \"count\": null, \"empty\": null, \"npoints\": null}, {\"axes\": null, \"bits\": null, \"path\": [1, 1], \"srid\": null, \"type\": null, \"count\": null, \"empty\": null, \"npoints\": null}, {\"axes\": null, \"bits\": null, \"path\": [1, 1, 1], \"srid\": null, \"type\": null, \"count\": null, \"empty\": null, \"npoints\": null}, {\"axes\": null, \"bits\": null, \"path\": [1, 2], \"srid\": null, \"type\": null, \"count\": null, \"empty\": null, \"npoints\": null}, {\"axes\": null, \"bits\": null, \"path\": [1, 3], \"srid\": null, \"type\": null, \"count\": null, \"empty\": null, \"npoints\": null}, {\"axes\": null, \"bits\": null, \"path\": [1, 4], \"srid\": null, \"type\": null, \"count\": null, \"empty\": null, \"npoints\": null}, {\"axes\": null, \"bits\": null, \"path\": [1, 5], \"srid\": null, \"type\": null, \"count\": null, \"empty\": null, \"npoints\": null}, {\"axes\": null, \"bits\": null, \"path\": [2], \"srid\": null, \"type\": null, \"count\": null, \"empty\": null, \"npoints\": null}], \"ordinal\": 0, \"components\": [{\"axes\": 0, \"bits\": null, \"ewkb\": \"0107000000020000000107000000050000000104000000010000000101000000000000000000f87f000000000000f87f0102000000000000000103000000000000000104000000000000000107000000000000000101000000000000000000f87f000000000000f87f\", \"path\": [], \"srid\": 0, \"type\": \"ST_GeometryCollection\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 0, \"bits\": null, \"ewkb\": \"0107000000050000000104000000010000000101000000000000000000f87f000000000000f87f010200000000000000010300000000000000010400000000000000010700000000000000\", \"path\": [1], \"srid\": 0, \"type\": \"ST_GeometryCollection\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 0, \"bits\": null, \"ewkb\": \"0104000000010000000101000000000000000000f87f000000000000f87f\", \"path\": [1, 1], \"srid\": 0, \"type\": \"ST_MultiPoint\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 0, \"bits\": [null, null, null, null], \"ewkb\": \"0101000000000000000000f87f000000000000f87f\", \"path\": [1, 1, 1], \"srid\": 0, \"type\": \"ST_Point\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 0, \"bits\": null, \"ewkb\": \"010200000000000000\", \"path\": [1, 2], \"srid\": 0, \"type\": \"ST_LineString\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 0, \"bits\": null, \"ewkb\": \"010300000000000000\", \"path\": [1, 3], \"srid\": 0, \"type\": \"ST_Polygon\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 0, \"bits\": null, \"ewkb\": \"010400000000000000\", \"path\": [1, 4], \"srid\": 0, \"type\": \"ST_MultiPoint\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 0, \"bits\": null, \"ewkb\": \"010700000000000000\", \"path\": [1, 5], \"srid\": 0, \"type\": \"ST_GeometryCollection\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 0, \"bits\": [null, null, null, null], \"ewkb\": \"0101000000000000000000f87f000000000000f87f\", \"path\": [2], \"srid\": 0, \"type\": \"ST_Point\", \"count\": 0, \"empty\": true, \"npoints\": 0}], \"dump_paths\": []}], \"outcome\": \"rows\", \"sqlstate\": \"00000\"}",
+  "rows": [
+   {
+    "components": [
+     {
+      "axes": 0,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "ewkb": "0107000000020000000107000000050000000104000000010000000101000000000000000000f87f000000000000f87f0102000000000000000103000000000000000104000000000000000107000000000000000101000000000000000000f87f000000000000f87f",
+      "npoints": 0,
+      "path": [],
+      "srid": 0,
+      "type": "ST_GeometryCollection"
+     },
+     {
+      "axes": 0,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "ewkb": "0107000000050000000104000000010000000101000000000000000000f87f000000000000f87f010200000000000000010300000000000000010400000000000000010700000000000000",
+      "npoints": 0,
+      "path": [
+       1
+      ],
+      "srid": 0,
+      "type": "ST_GeometryCollection"
+     },
+     {
+      "axes": 0,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "ewkb": "0104000000010000000101000000000000000000f87f000000000000f87f",
+      "npoints": 0,
+      "path": [
+       1,
+       1
+      ],
+      "srid": 0,
+      "type": "ST_MultiPoint"
+     },
+     {
+      "axes": 0,
+      "bits": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "count": 0,
+      "empty": true,
+      "ewkb": "0101000000000000000000f87f000000000000f87f",
+      "npoints": 0,
+      "path": [
+       1,
+       1,
+       1
+      ],
+      "srid": 0,
+      "type": "ST_Point"
+     },
+     {
+      "axes": 0,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "ewkb": "010200000000000000",
+      "npoints": 0,
+      "path": [
+       1,
+       2
+      ],
+      "srid": 0,
+      "type": "ST_LineString"
+     },
+     {
+      "axes": 0,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "ewkb": "010300000000000000",
+      "npoints": 0,
+      "path": [
+       1,
+       3
+      ],
+      "srid": 0,
+      "type": "ST_Polygon"
+     },
+     {
+      "axes": 0,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "ewkb": "010400000000000000",
+      "npoints": 0,
+      "path": [
+       1,
+       4
+      ],
+      "srid": 0,
+      "type": "ST_MultiPoint"
+     },
+     {
+      "axes": 0,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "ewkb": "010700000000000000",
+      "npoints": 0,
+      "path": [
+       1,
+       5
+      ],
+      "srid": 0,
+      "type": "ST_GeometryCollection"
+     },
+     {
+      "axes": 0,
+      "bits": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "count": 0,
+      "empty": true,
+      "ewkb": "0101000000000000000000f87f000000000000f87f",
+      "npoints": 0,
+      "path": [
+       2
+      ],
+      "srid": 0,
+      "type": "ST_Point"
+     }
+    ],
+    "dump_paths": [],
+    "ewkb": "0107000000020000000107000000050000000104000000010000000101000000000000000000f87f000000000000f87f0102000000000000000103000000000000000104000000000000000107000000000000000101000000000000000000f87f000000000000f87f",
+    "nodes": [
+     {
+      "axes": 0,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "npoints": 0,
+      "path": [],
+      "srid": 0,
+      "type": "ST_GeometryCollection"
+     },
+     {
+      "axes": null,
+      "bits": null,
+      "count": null,
+      "empty": null,
+      "npoints": null,
+      "path": [
+       1
+      ],
+      "srid": null,
+      "type": null
+     },
+     {
+      "axes": null,
+      "bits": null,
+      "count": null,
+      "empty": null,
+      "npoints": null,
+      "path": [
+       1,
+       1
+      ],
+      "srid": null,
+      "type": null
+     },
+     {
+      "axes": null,
+      "bits": null,
+      "count": null,
+      "empty": null,
+      "npoints": null,
+      "path": [
+       1,
+       1,
+       1
+      ],
+      "srid": null,
+      "type": null
+     },
+     {
+      "axes": null,
+      "bits": null,
+      "count": null,
+      "empty": null,
+      "npoints": null,
+      "path": [
+       1,
+       2
+      ],
+      "srid": null,
+      "type": null
+     },
+     {
+      "axes": null,
+      "bits": null,
+      "count": null,
+      "empty": null,
+      "npoints": null,
+      "path": [
+       1,
+       3
+      ],
+      "srid": null,
+      "type": null
+     },
+     {
+      "axes": null,
+      "bits": null,
+      "count": null,
+      "empty": null,
+      "npoints": null,
+      "path": [
+       1,
+       4
+      ],
+      "srid": null,
+      "type": null
+     },
+     {
+      "axes": null,
+      "bits": null,
+      "count": null,
+      "empty": null,
+      "npoints": null,
+      "path": [
+       1,
+       5
+      ],
+      "srid": null,
+      "type": null
+     },
+     {
+      "axes": null,
+      "bits": null,
+      "count": null,
+      "empty": null,
+      "npoints": null,
+      "path": [
+       2
+      ],
+      "srid": null,
+      "type": null
+     }
+    ],
+    "ordinal": 0
+   }
+  ],
+  "sql": "WITH point AS MATERIALIZED (SELECT 'POINT  EMPTY'::geometry AS geom),line AS MATERIALIZED (SELECT 'LINESTRING  EMPTY'::geometry AS geom),polygon AS MATERIALIZED (SELECT 'POLYGON  EMPTY'::geometry AS geom),empty_multi AS MATERIALIZED (SELECT 'MULTIPOINT  EMPTY'::geometry AS geom),empty_collection AS MATERIALIZED (SELECT 'GEOMETRYCOLLECTION  EMPTY'::geometry AS geom),multipoint AS MATERIALIZED (SELECT ST_Collect(ARRAY[(SELECT geom FROM point)]) AS geom),collection AS MATERIALIZED (SELECT ST_Collect(ARRAY[(SELECT geom FROM multipoint),(SELECT geom FROM line),(SELECT geom FROM polygon),(SELECT geom FROM empty_multi),(SELECT geom FROM empty_collection)]) AS geom),g AS (SELECT ST_Collect(ARRAY[(SELECT geom FROM collection),(SELECT geom FROM point)]) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g),(ARRAY[1]::int[],ST_GeometryN(g,1)),(ARRAY[1,1]::int[],ST_GeometryN(ST_GeometryN(g,1),1)),(ARRAY[1,1,1]::int[],ST_GeometryN(ST_GeometryN(ST_GeometryN(g,1),1),1)),(ARRAY[1,2]::int[],ST_GeometryN(ST_GeometryN(g,1),2)),(ARRAY[1,3]::int[],ST_GeometryN(ST_GeometryN(g,1),3)),(ARRAY[1,4]::int[],ST_GeometryN(ST_GeometryN(g,1),4)),(ARRAY[1,5]::int[],ST_GeometryN(ST_GeometryN(g,1),5)),(ARRAY[2]::int[],ST_GeometryN(g,2))) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths,(SELECT jsonb_agg(jsonb_build_object('ewkb',encode(ST_AsEWKB(node),'hex'),'path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g),(ARRAY[1]::int[],(SELECT geom FROM collection)),(ARRAY[1,1]::int[],(SELECT geom FROM multipoint)),(ARRAY[1,1,1]::int[],(SELECT geom FROM point)),(ARRAY[1,2]::int[],(SELECT geom FROM line)),(ARRAY[1,3]::int[],(SELECT geom FROM polygon)),(ARRAY[1,4]::int[],(SELECT geom FROM empty_multi)),(ARRAY[1,5]::int[],(SELECT geom FROM empty_collection)),(ARRAY[2]::int[],(SELECT geom FROM point))) AS n(path,node)) AS components FROM g",
+  "sqlstate": "00000",
+  "unavailable_paths": [
+   [
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    2
+   ]
+  ]
+ },
+ {
+  "class": "logical",
+  "components": [
+   [
+    [],
+    "g"
+   ],
+   [
+    [
+     1
+    ],
+    "empty_multi"
+   ],
+   [
+    [
+     2
+    ],
+    "empty_collection"
+   ],
+   [
+    [
+     3
+    ],
+    "point"
+   ]
+  ],
+  "expected_outcome": "rows",
+  "name": "preassembly_empty_containers",
+  "nonempty_points": [],
+  "outcome": "rows",
+  "paths": [
+   [],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "point_headers": [
+   {
+    "offset": 27,
+    "path": [
+     3
+    ]
+   }
+  ],
+  "raw_reference": "{\"rows\": [{\"ewkb\": \"0107000000030000000104000000000000000107000000000000000101000000000000000000f87f000000000000f87f\", \"nodes\": [{\"axes\": 0, \"bits\": null, \"path\": [], \"srid\": 0, \"type\": \"ST_GeometryCollection\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": null, \"bits\": null, \"path\": [1], \"srid\": null, \"type\": null, \"count\": null, \"empty\": null, \"npoints\": null}, {\"axes\": null, \"bits\": null, \"path\": [2], \"srid\": null, \"type\": null, \"count\": null, \"empty\": null, \"npoints\": null}, {\"axes\": null, \"bits\": null, \"path\": [3], \"srid\": null, \"type\": null, \"count\": null, \"empty\": null, \"npoints\": null}], \"ordinal\": 0, \"components\": [{\"axes\": 0, \"bits\": null, \"ewkb\": \"0107000000030000000104000000000000000107000000000000000101000000000000000000f87f000000000000f87f\", \"path\": [], \"srid\": 0, \"type\": \"ST_GeometryCollection\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 0, \"bits\": null, \"ewkb\": \"010400000000000000\", \"path\": [1], \"srid\": 0, \"type\": \"ST_MultiPoint\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 0, \"bits\": null, \"ewkb\": \"010700000000000000\", \"path\": [2], \"srid\": 0, \"type\": \"ST_GeometryCollection\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 0, \"bits\": [null, null, null, null], \"ewkb\": \"0101000000000000000000f87f000000000000f87f\", \"path\": [3], \"srid\": 0, \"type\": \"ST_Point\", \"count\": 0, \"empty\": true, \"npoints\": 0}], \"dump_paths\": []}], \"outcome\": \"rows\", \"sqlstate\": \"00000\"}",
+  "rows": [
+   {
+    "components": [
+     {
+      "axes": 0,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "ewkb": "0107000000030000000104000000000000000107000000000000000101000000000000000000f87f000000000000f87f",
+      "npoints": 0,
+      "path": [],
+      "srid": 0,
+      "type": "ST_GeometryCollection"
+     },
+     {
+      "axes": 0,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "ewkb": "010400000000000000",
+      "npoints": 0,
+      "path": [
+       1
+      ],
+      "srid": 0,
+      "type": "ST_MultiPoint"
+     },
+     {
+      "axes": 0,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "ewkb": "010700000000000000",
+      "npoints": 0,
+      "path": [
+       2
+      ],
+      "srid": 0,
+      "type": "ST_GeometryCollection"
+     },
+     {
+      "axes": 0,
+      "bits": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "count": 0,
+      "empty": true,
+      "ewkb": "0101000000000000000000f87f000000000000f87f",
+      "npoints": 0,
+      "path": [
+       3
+      ],
+      "srid": 0,
+      "type": "ST_Point"
+     }
+    ],
+    "dump_paths": [],
+    "ewkb": "0107000000030000000104000000000000000107000000000000000101000000000000000000f87f000000000000f87f",
+    "nodes": [
+     {
+      "axes": 0,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "npoints": 0,
+      "path": [],
+      "srid": 0,
+      "type": "ST_GeometryCollection"
+     },
+     {
+      "axes": null,
+      "bits": null,
+      "count": null,
+      "empty": null,
+      "npoints": null,
+      "path": [
+       1
+      ],
+      "srid": null,
+      "type": null
+     },
+     {
+      "axes": null,
+      "bits": null,
+      "count": null,
+      "empty": null,
+      "npoints": null,
+      "path": [
+       2
+      ],
+      "srid": null,
+      "type": null
+     },
+     {
+      "axes": null,
+      "bits": null,
+      "count": null,
+      "empty": null,
+      "npoints": null,
+      "path": [
+       3
+      ],
+      "srid": null,
+      "type": null
+     }
+    ],
+    "ordinal": 0
+   }
+  ],
+  "sql": "WITH point AS MATERIALIZED (SELECT 'POINT  EMPTY'::geometry AS geom),line AS MATERIALIZED (SELECT 'LINESTRING  EMPTY'::geometry AS geom),polygon AS MATERIALIZED (SELECT 'POLYGON  EMPTY'::geometry AS geom),empty_multi AS MATERIALIZED (SELECT 'MULTIPOINT  EMPTY'::geometry AS geom),empty_collection AS MATERIALIZED (SELECT 'GEOMETRYCOLLECTION  EMPTY'::geometry AS geom),multipoint AS MATERIALIZED (SELECT ST_Collect(ARRAY[(SELECT geom FROM point)]) AS geom),collection AS MATERIALIZED (SELECT ST_Collect(ARRAY[(SELECT geom FROM multipoint),(SELECT geom FROM line),(SELECT geom FROM polygon),(SELECT geom FROM empty_multi),(SELECT geom FROM empty_collection)]) AS geom),g AS (SELECT ST_Collect(ARRAY[(SELECT geom FROM empty_multi),(SELECT geom FROM empty_collection),(SELECT geom FROM point)]) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g),(ARRAY[1]::int[],ST_GeometryN(g,1)),(ARRAY[2]::int[],ST_GeometryN(g,2)),(ARRAY[3]::int[],ST_GeometryN(g,3))) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths,(SELECT jsonb_agg(jsonb_build_object('ewkb',encode(ST_AsEWKB(node),'hex'),'path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g),(ARRAY[1]::int[],(SELECT geom FROM empty_multi)),(ARRAY[2]::int[],(SELECT geom FROM empty_collection)),(ARRAY[3]::int[],(SELECT geom FROM point))) AS n(path,node)) AS components FROM g",
+  "sqlstate": "00000",
+  "unavailable_paths": [
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ]
+ },
+ {
+  "class": "logical",
+  "components": [
+   [
+    [],
+    "g"
+   ],
+   [
+    [
+     1
+    ],
+    "collection"
+   ],
+   [
+    [
+     1,
+     1
+    ],
+    "multipoint"
+   ],
+   [
+    [
+     1,
+     1,
+     1
+    ],
+    "point"
+   ],
+   [
+    [
+     1,
+     2
+    ],
+    "line"
+   ],
+   [
+    [
+     1,
+     3
+    ],
+    "polygon"
+   ],
+   [
+    [
+     1,
+     4
+    ],
+    "empty_multi"
+   ],
+   [
+    [
+     1,
+     5
+    ],
+    "empty_collection"
+   ],
+   [
+    [
+     2
+    ],
+    "point"
+   ]
+  ],
+  "expected_outcome": "rows",
+  "name": "preassembly_nested_Z",
+  "nonempty_points": [],
+  "outcome": "rows",
+  "paths": [
+   [],
+   [
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    2
+   ]
+  ],
+  "point_headers": [
+   {
+    "offset": 27,
+    "path": [
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "offset": 92,
+    "path": [
+     2
+    ]
+   }
+  ],
+  "raw_reference": "{\"rows\": [{\"ewkb\": \"0107000080020000000107000080050000000104000080010000000101000080000000000000f87f000000000000f87f000000000000f87f0102000080000000000103000080000000000104000080000000000107000080000000000101000080000000000000f87f000000000000f87f000000000000f87f\", \"nodes\": [{\"axes\": 2, \"bits\": null, \"path\": [], \"srid\": 0, \"type\": \"ST_GeometryCollection\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": null, \"bits\": null, \"path\": [1], \"srid\": null, \"type\": null, \"count\": null, \"empty\": null, \"npoints\": null}, {\"axes\": null, \"bits\": null, \"path\": [1, 1], \"srid\": null, \"type\": null, \"count\": null, \"empty\": null, \"npoints\": null}, {\"axes\": null, \"bits\": null, \"path\": [1, 1, 1], \"srid\": null, \"type\": null, \"count\": null, \"empty\": null, \"npoints\": null}, {\"axes\": null, \"bits\": null, \"path\": [1, 2], \"srid\": null, \"type\": null, \"count\": null, \"empty\": null, \"npoints\": null}, {\"axes\": null, \"bits\": null, \"path\": [1, 3], \"srid\": null, \"type\": null, \"count\": null, \"empty\": null, \"npoints\": null}, {\"axes\": null, \"bits\": null, \"path\": [1, 4], \"srid\": null, \"type\": null, \"count\": null, \"empty\": null, \"npoints\": null}, {\"axes\": null, \"bits\": null, \"path\": [1, 5], \"srid\": null, \"type\": null, \"count\": null, \"empty\": null, \"npoints\": null}, {\"axes\": null, \"bits\": null, \"path\": [2], \"srid\": null, \"type\": null, \"count\": null, \"empty\": null, \"npoints\": null}], \"ordinal\": 0, \"components\": [{\"axes\": 2, \"bits\": null, \"ewkb\": \"0107000080020000000107000080050000000104000080010000000101000080000000000000f87f000000000000f87f000000000000f87f0102000080000000000103000080000000000104000080000000000107000080000000000101000080000000000000f87f000000000000f87f000000000000f87f\", \"path\": [], \"srid\": 0, \"type\": \"ST_GeometryCollection\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 2, \"bits\": null, \"ewkb\": \"0107000080050000000104000080010000000101000080000000000000f87f000000000000f87f000000000000f87f010200008000000000010300008000000000010400008000000000010700008000000000\", \"path\": [1], \"srid\": 0, \"type\": \"ST_GeometryCollection\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 2, \"bits\": null, \"ewkb\": \"0104000080010000000101000080000000000000f87f000000000000f87f000000000000f87f\", \"path\": [1, 1], \"srid\": 0, \"type\": \"ST_MultiPoint\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 2, \"bits\": [null, null, null, null], \"ewkb\": \"0101000080000000000000f87f000000000000f87f000000000000f87f\", \"path\": [1, 1, 1], \"srid\": 0, \"type\": \"ST_Point\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 2, \"bits\": null, \"ewkb\": \"010200008000000000\", \"path\": [1, 2], \"srid\": 0, \"type\": \"ST_LineString\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 2, \"bits\": null, \"ewkb\": \"010300008000000000\", \"path\": [1, 3], \"srid\": 0, \"type\": \"ST_Polygon\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 2, \"bits\": null, \"ewkb\": \"010400008000000000\", \"path\": [1, 4], \"srid\": 0, \"type\": \"ST_MultiPoint\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 2, \"bits\": null, \"ewkb\": \"010700008000000000\", \"path\": [1, 5], \"srid\": 0, \"type\": \"ST_GeometryCollection\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 2, \"bits\": [null, null, null, null], \"ewkb\": \"0101000080000000000000f87f000000000000f87f000000000000f87f\", \"path\": [2], \"srid\": 0, \"type\": \"ST_Point\", \"count\": 0, \"empty\": true, \"npoints\": 0}], \"dump_paths\": []}], \"outcome\": \"rows\", \"sqlstate\": \"00000\"}",
+  "rows": [
+   {
+    "components": [
+     {
+      "axes": 2,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "ewkb": "0107000080020000000107000080050000000104000080010000000101000080000000000000f87f000000000000f87f000000000000f87f0102000080000000000103000080000000000104000080000000000107000080000000000101000080000000000000f87f000000000000f87f000000000000f87f",
+      "npoints": 0,
+      "path": [],
+      "srid": 0,
+      "type": "ST_GeometryCollection"
+     },
+     {
+      "axes": 2,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "ewkb": "0107000080050000000104000080010000000101000080000000000000f87f000000000000f87f000000000000f87f010200008000000000010300008000000000010400008000000000010700008000000000",
+      "npoints": 0,
+      "path": [
+       1
+      ],
+      "srid": 0,
+      "type": "ST_GeometryCollection"
+     },
+     {
+      "axes": 2,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "ewkb": "0104000080010000000101000080000000000000f87f000000000000f87f000000000000f87f",
+      "npoints": 0,
+      "path": [
+       1,
+       1
+      ],
+      "srid": 0,
+      "type": "ST_MultiPoint"
+     },
+     {
+      "axes": 2,
+      "bits": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "count": 0,
+      "empty": true,
+      "ewkb": "0101000080000000000000f87f000000000000f87f000000000000f87f",
+      "npoints": 0,
+      "path": [
+       1,
+       1,
+       1
+      ],
+      "srid": 0,
+      "type": "ST_Point"
+     },
+     {
+      "axes": 2,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "ewkb": "010200008000000000",
+      "npoints": 0,
+      "path": [
+       1,
+       2
+      ],
+      "srid": 0,
+      "type": "ST_LineString"
+     },
+     {
+      "axes": 2,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "ewkb": "010300008000000000",
+      "npoints": 0,
+      "path": [
+       1,
+       3
+      ],
+      "srid": 0,
+      "type": "ST_Polygon"
+     },
+     {
+      "axes": 2,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "ewkb": "010400008000000000",
+      "npoints": 0,
+      "path": [
+       1,
+       4
+      ],
+      "srid": 0,
+      "type": "ST_MultiPoint"
+     },
+     {
+      "axes": 2,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "ewkb": "010700008000000000",
+      "npoints": 0,
+      "path": [
+       1,
+       5
+      ],
+      "srid": 0,
+      "type": "ST_GeometryCollection"
+     },
+     {
+      "axes": 2,
+      "bits": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "count": 0,
+      "empty": true,
+      "ewkb": "0101000080000000000000f87f000000000000f87f000000000000f87f",
+      "npoints": 0,
+      "path": [
+       2
+      ],
+      "srid": 0,
+      "type": "ST_Point"
+     }
+    ],
+    "dump_paths": [],
+    "ewkb": "0107000080020000000107000080050000000104000080010000000101000080000000000000f87f000000000000f87f000000000000f87f0102000080000000000103000080000000000104000080000000000107000080000000000101000080000000000000f87f000000000000f87f000000000000f87f",
+    "nodes": [
+     {
+      "axes": 2,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "npoints": 0,
+      "path": [],
+      "srid": 0,
+      "type": "ST_GeometryCollection"
+     },
+     {
+      "axes": null,
+      "bits": null,
+      "count": null,
+      "empty": null,
+      "npoints": null,
+      "path": [
+       1
+      ],
+      "srid": null,
+      "type": null
+     },
+     {
+      "axes": null,
+      "bits": null,
+      "count": null,
+      "empty": null,
+      "npoints": null,
+      "path": [
+       1,
+       1
+      ],
+      "srid": null,
+      "type": null
+     },
+     {
+      "axes": null,
+      "bits": null,
+      "count": null,
+      "empty": null,
+      "npoints": null,
+      "path": [
+       1,
+       1,
+       1
+      ],
+      "srid": null,
+      "type": null
+     },
+     {
+      "axes": null,
+      "bits": null,
+      "count": null,
+      "empty": null,
+      "npoints": null,
+      "path": [
+       1,
+       2
+      ],
+      "srid": null,
+      "type": null
+     },
+     {
+      "axes": null,
+      "bits": null,
+      "count": null,
+      "empty": null,
+      "npoints": null,
+      "path": [
+       1,
+       3
+      ],
+      "srid": null,
+      "type": null
+     },
+     {
+      "axes": null,
+      "bits": null,
+      "count": null,
+      "empty": null,
+      "npoints": null,
+      "path": [
+       1,
+       4
+      ],
+      "srid": null,
+      "type": null
+     },
+     {
+      "axes": null,
+      "bits": null,
+      "count": null,
+      "empty": null,
+      "npoints": null,
+      "path": [
+       1,
+       5
+      ],
+      "srid": null,
+      "type": null
+     },
+     {
+      "axes": null,
+      "bits": null,
+      "count": null,
+      "empty": null,
+      "npoints": null,
+      "path": [
+       2
+      ],
+      "srid": null,
+      "type": null
+     }
+    ],
+    "ordinal": 0
+   }
+  ],
+  "sql": "WITH point AS MATERIALIZED (SELECT 'POINT Z EMPTY'::geometry AS geom),line AS MATERIALIZED (SELECT 'LINESTRING Z EMPTY'::geometry AS geom),polygon AS MATERIALIZED (SELECT 'POLYGON Z EMPTY'::geometry AS geom),empty_multi AS MATERIALIZED (SELECT 'MULTIPOINT Z EMPTY'::geometry AS geom),empty_collection AS MATERIALIZED (SELECT 'GEOMETRYCOLLECTION Z EMPTY'::geometry AS geom),multipoint AS MATERIALIZED (SELECT ST_Collect(ARRAY[(SELECT geom FROM point)]) AS geom),collection AS MATERIALIZED (SELECT ST_Collect(ARRAY[(SELECT geom FROM multipoint),(SELECT geom FROM line),(SELECT geom FROM polygon),(SELECT geom FROM empty_multi),(SELECT geom FROM empty_collection)]) AS geom),g AS (SELECT ST_Collect(ARRAY[(SELECT geom FROM collection),(SELECT geom FROM point)]) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g),(ARRAY[1]::int[],ST_GeometryN(g,1)),(ARRAY[1,1]::int[],ST_GeometryN(ST_GeometryN(g,1),1)),(ARRAY[1,1,1]::int[],ST_GeometryN(ST_GeometryN(ST_GeometryN(g,1),1),1)),(ARRAY[1,2]::int[],ST_GeometryN(ST_GeometryN(g,1),2)),(ARRAY[1,3]::int[],ST_GeometryN(ST_GeometryN(g,1),3)),(ARRAY[1,4]::int[],ST_GeometryN(ST_GeometryN(g,1),4)),(ARRAY[1,5]::int[],ST_GeometryN(ST_GeometryN(g,1),5)),(ARRAY[2]::int[],ST_GeometryN(g,2))) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths,(SELECT jsonb_agg(jsonb_build_object('ewkb',encode(ST_AsEWKB(node),'hex'),'path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g),(ARRAY[1]::int[],(SELECT geom FROM collection)),(ARRAY[1,1]::int[],(SELECT geom FROM multipoint)),(ARRAY[1,1,1]::int[],(SELECT geom FROM point)),(ARRAY[1,2]::int[],(SELECT geom FROM line)),(ARRAY[1,3]::int[],(SELECT geom FROM polygon)),(ARRAY[1,4]::int[],(SELECT geom FROM empty_multi)),(ARRAY[1,5]::int[],(SELECT geom FROM empty_collection)),(ARRAY[2]::int[],(SELECT geom FROM point))) AS n(path,node)) AS components FROM g",
+  "sqlstate": "00000",
+  "unavailable_paths": [
+   [
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    2
+   ]
+  ]
+ },
+ {
+  "class": "logical",
+  "components": [
+   [
+    [],
+    "g"
+   ],
+   [
+    [
+     1
+    ],
+    "collection"
+   ],
+   [
+    [
+     1,
+     1
+    ],
+    "multipoint"
+   ],
+   [
+    [
+     1,
+     1,
+     1
+    ],
+    "point"
+   ],
+   [
+    [
+     1,
+     2
+    ],
+    "line"
+   ],
+   [
+    [
+     1,
+     3
+    ],
+    "polygon"
+   ],
+   [
+    [
+     1,
+     4
+    ],
+    "empty_multi"
+   ],
+   [
+    [
+     1,
+     5
+    ],
+    "empty_collection"
+   ],
+   [
+    [
+     2
+    ],
+    "point"
+   ]
+  ],
+  "expected_outcome": "rows",
+  "name": "preassembly_nested_M",
+  "nonempty_points": [],
+  "outcome": "rows",
+  "paths": [
+   [],
+   [
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    2
+   ]
+  ],
+  "point_headers": [
+   {
+    "offset": 27,
+    "path": [
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "offset": 92,
+    "path": [
+     2
+    ]
+   }
+  ],
+  "raw_reference": "{\"rows\": [{\"ewkb\": \"0107000040020000000107000040050000000104000040010000000101000040000000000000f87f000000000000f87f000000000000f87f0102000040000000000103000040000000000104000040000000000107000040000000000101000040000000000000f87f000000000000f87f000000000000f87f\", \"nodes\": [{\"axes\": 1, \"bits\": null, \"path\": [], \"srid\": 0, \"type\": \"ST_GeometryCollection\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": null, \"bits\": null, \"path\": [1], \"srid\": null, \"type\": null, \"count\": null, \"empty\": null, \"npoints\": null}, {\"axes\": null, \"bits\": null, \"path\": [1, 1], \"srid\": null, \"type\": null, \"count\": null, \"empty\": null, \"npoints\": null}, {\"axes\": null, \"bits\": null, \"path\": [1, 1, 1], \"srid\": null, \"type\": null, \"count\": null, \"empty\": null, \"npoints\": null}, {\"axes\": null, \"bits\": null, \"path\": [1, 2], \"srid\": null, \"type\": null, \"count\": null, \"empty\": null, \"npoints\": null}, {\"axes\": null, \"bits\": null, \"path\": [1, 3], \"srid\": null, \"type\": null, \"count\": null, \"empty\": null, \"npoints\": null}, {\"axes\": null, \"bits\": null, \"path\": [1, 4], \"srid\": null, \"type\": null, \"count\": null, \"empty\": null, \"npoints\": null}, {\"axes\": null, \"bits\": null, \"path\": [1, 5], \"srid\": null, \"type\": null, \"count\": null, \"empty\": null, \"npoints\": null}, {\"axes\": null, \"bits\": null, \"path\": [2], \"srid\": null, \"type\": null, \"count\": null, \"empty\": null, \"npoints\": null}], \"ordinal\": 0, \"components\": [{\"axes\": 1, \"bits\": null, \"ewkb\": \"0107000040020000000107000040050000000104000040010000000101000040000000000000f87f000000000000f87f000000000000f87f0102000040000000000103000040000000000104000040000000000107000040000000000101000040000000000000f87f000000000000f87f000000000000f87f\", \"path\": [], \"srid\": 0, \"type\": \"ST_GeometryCollection\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 1, \"bits\": null, \"ewkb\": \"0107000040050000000104000040010000000101000040000000000000f87f000000000000f87f000000000000f87f010200004000000000010300004000000000010400004000000000010700004000000000\", \"path\": [1], \"srid\": 0, \"type\": \"ST_GeometryCollection\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 1, \"bits\": null, \"ewkb\": \"0104000040010000000101000040000000000000f87f000000000000f87f000000000000f87f\", \"path\": [1, 1], \"srid\": 0, \"type\": \"ST_MultiPoint\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 1, \"bits\": [null, null, null, null], \"ewkb\": \"0101000040000000000000f87f000000000000f87f000000000000f87f\", \"path\": [1, 1, 1], \"srid\": 0, \"type\": \"ST_Point\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 1, \"bits\": null, \"ewkb\": \"010200004000000000\", \"path\": [1, 2], \"srid\": 0, \"type\": \"ST_LineString\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 1, \"bits\": null, \"ewkb\": \"010300004000000000\", \"path\": [1, 3], \"srid\": 0, \"type\": \"ST_Polygon\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 1, \"bits\": null, \"ewkb\": \"010400004000000000\", \"path\": [1, 4], \"srid\": 0, \"type\": \"ST_MultiPoint\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 1, \"bits\": null, \"ewkb\": \"010700004000000000\", \"path\": [1, 5], \"srid\": 0, \"type\": \"ST_GeometryCollection\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 1, \"bits\": [null, null, null, null], \"ewkb\": \"0101000040000000000000f87f000000000000f87f000000000000f87f\", \"path\": [2], \"srid\": 0, \"type\": \"ST_Point\", \"count\": 0, \"empty\": true, \"npoints\": 0}], \"dump_paths\": []}], \"outcome\": \"rows\", \"sqlstate\": \"00000\"}",
+  "rows": [
+   {
+    "components": [
+     {
+      "axes": 1,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "ewkb": "0107000040020000000107000040050000000104000040010000000101000040000000000000f87f000000000000f87f000000000000f87f0102000040000000000103000040000000000104000040000000000107000040000000000101000040000000000000f87f000000000000f87f000000000000f87f",
+      "npoints": 0,
+      "path": [],
+      "srid": 0,
+      "type": "ST_GeometryCollection"
+     },
+     {
+      "axes": 1,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "ewkb": "0107000040050000000104000040010000000101000040000000000000f87f000000000000f87f000000000000f87f010200004000000000010300004000000000010400004000000000010700004000000000",
+      "npoints": 0,
+      "path": [
+       1
+      ],
+      "srid": 0,
+      "type": "ST_GeometryCollection"
+     },
+     {
+      "axes": 1,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "ewkb": "0104000040010000000101000040000000000000f87f000000000000f87f000000000000f87f",
+      "npoints": 0,
+      "path": [
+       1,
+       1
+      ],
+      "srid": 0,
+      "type": "ST_MultiPoint"
+     },
+     {
+      "axes": 1,
+      "bits": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "count": 0,
+      "empty": true,
+      "ewkb": "0101000040000000000000f87f000000000000f87f000000000000f87f",
+      "npoints": 0,
+      "path": [
+       1,
+       1,
+       1
+      ],
+      "srid": 0,
+      "type": "ST_Point"
+     },
+     {
+      "axes": 1,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "ewkb": "010200004000000000",
+      "npoints": 0,
+      "path": [
+       1,
+       2
+      ],
+      "srid": 0,
+      "type": "ST_LineString"
+     },
+     {
+      "axes": 1,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "ewkb": "010300004000000000",
+      "npoints": 0,
+      "path": [
+       1,
+       3
+      ],
+      "srid": 0,
+      "type": "ST_Polygon"
+     },
+     {
+      "axes": 1,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "ewkb": "010400004000000000",
+      "npoints": 0,
+      "path": [
+       1,
+       4
+      ],
+      "srid": 0,
+      "type": "ST_MultiPoint"
+     },
+     {
+      "axes": 1,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "ewkb": "010700004000000000",
+      "npoints": 0,
+      "path": [
+       1,
+       5
+      ],
+      "srid": 0,
+      "type": "ST_GeometryCollection"
+     },
+     {
+      "axes": 1,
+      "bits": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "count": 0,
+      "empty": true,
+      "ewkb": "0101000040000000000000f87f000000000000f87f000000000000f87f",
+      "npoints": 0,
+      "path": [
+       2
+      ],
+      "srid": 0,
+      "type": "ST_Point"
+     }
+    ],
+    "dump_paths": [],
+    "ewkb": "0107000040020000000107000040050000000104000040010000000101000040000000000000f87f000000000000f87f000000000000f87f0102000040000000000103000040000000000104000040000000000107000040000000000101000040000000000000f87f000000000000f87f000000000000f87f",
+    "nodes": [
+     {
+      "axes": 1,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "npoints": 0,
+      "path": [],
+      "srid": 0,
+      "type": "ST_GeometryCollection"
+     },
+     {
+      "axes": null,
+      "bits": null,
+      "count": null,
+      "empty": null,
+      "npoints": null,
+      "path": [
+       1
+      ],
+      "srid": null,
+      "type": null
+     },
+     {
+      "axes": null,
+      "bits": null,
+      "count": null,
+      "empty": null,
+      "npoints": null,
+      "path": [
+       1,
+       1
+      ],
+      "srid": null,
+      "type": null
+     },
+     {
+      "axes": null,
+      "bits": null,
+      "count": null,
+      "empty": null,
+      "npoints": null,
+      "path": [
+       1,
+       1,
+       1
+      ],
+      "srid": null,
+      "type": null
+     },
+     {
+      "axes": null,
+      "bits": null,
+      "count": null,
+      "empty": null,
+      "npoints": null,
+      "path": [
+       1,
+       2
+      ],
+      "srid": null,
+      "type": null
+     },
+     {
+      "axes": null,
+      "bits": null,
+      "count": null,
+      "empty": null,
+      "npoints": null,
+      "path": [
+       1,
+       3
+      ],
+      "srid": null,
+      "type": null
+     },
+     {
+      "axes": null,
+      "bits": null,
+      "count": null,
+      "empty": null,
+      "npoints": null,
+      "path": [
+       1,
+       4
+      ],
+      "srid": null,
+      "type": null
+     },
+     {
+      "axes": null,
+      "bits": null,
+      "count": null,
+      "empty": null,
+      "npoints": null,
+      "path": [
+       1,
+       5
+      ],
+      "srid": null,
+      "type": null
+     },
+     {
+      "axes": null,
+      "bits": null,
+      "count": null,
+      "empty": null,
+      "npoints": null,
+      "path": [
+       2
+      ],
+      "srid": null,
+      "type": null
+     }
+    ],
+    "ordinal": 0
+   }
+  ],
+  "sql": "WITH point AS MATERIALIZED (SELECT 'POINT M EMPTY'::geometry AS geom),line AS MATERIALIZED (SELECT 'LINESTRING M EMPTY'::geometry AS geom),polygon AS MATERIALIZED (SELECT 'POLYGON M EMPTY'::geometry AS geom),empty_multi AS MATERIALIZED (SELECT 'MULTIPOINT M EMPTY'::geometry AS geom),empty_collection AS MATERIALIZED (SELECT 'GEOMETRYCOLLECTION M EMPTY'::geometry AS geom),multipoint AS MATERIALIZED (SELECT ST_Collect(ARRAY[(SELECT geom FROM point)]) AS geom),collection AS MATERIALIZED (SELECT ST_Collect(ARRAY[(SELECT geom FROM multipoint),(SELECT geom FROM line),(SELECT geom FROM polygon),(SELECT geom FROM empty_multi),(SELECT geom FROM empty_collection)]) AS geom),g AS (SELECT ST_Collect(ARRAY[(SELECT geom FROM collection),(SELECT geom FROM point)]) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g),(ARRAY[1]::int[],ST_GeometryN(g,1)),(ARRAY[1,1]::int[],ST_GeometryN(ST_GeometryN(g,1),1)),(ARRAY[1,1,1]::int[],ST_GeometryN(ST_GeometryN(ST_GeometryN(g,1),1),1)),(ARRAY[1,2]::int[],ST_GeometryN(ST_GeometryN(g,1),2)),(ARRAY[1,3]::int[],ST_GeometryN(ST_GeometryN(g,1),3)),(ARRAY[1,4]::int[],ST_GeometryN(ST_GeometryN(g,1),4)),(ARRAY[1,5]::int[],ST_GeometryN(ST_GeometryN(g,1),5)),(ARRAY[2]::int[],ST_GeometryN(g,2))) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths,(SELECT jsonb_agg(jsonb_build_object('ewkb',encode(ST_AsEWKB(node),'hex'),'path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g),(ARRAY[1]::int[],(SELECT geom FROM collection)),(ARRAY[1,1]::int[],(SELECT geom FROM multipoint)),(ARRAY[1,1,1]::int[],(SELECT geom FROM point)),(ARRAY[1,2]::int[],(SELECT geom FROM line)),(ARRAY[1,3]::int[],(SELECT geom FROM polygon)),(ARRAY[1,4]::int[],(SELECT geom FROM empty_multi)),(ARRAY[1,5]::int[],(SELECT geom FROM empty_collection)),(ARRAY[2]::int[],(SELECT geom FROM point))) AS n(path,node)) AS components FROM g",
+  "sqlstate": "00000",
+  "unavailable_paths": [
+   [
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    2
+   ]
+  ]
+ },
+ {
+  "class": "logical",
+  "components": [
+   [
+    [],
+    "g"
+   ],
+   [
+    [
+     1
+    ],
+    "collection"
+   ],
+   [
+    [
+     1,
+     1
+    ],
+    "multipoint"
+   ],
+   [
+    [
+     1,
+     1,
+     1
+    ],
+    "point"
+   ],
+   [
+    [
+     1,
+     2
+    ],
+    "line"
+   ],
+   [
+    [
+     1,
+     3
+    ],
+    "polygon"
+   ],
+   [
+    [
+     1,
+     4
+    ],
+    "empty_multi"
+   ],
+   [
+    [
+     1,
+     5
+    ],
+    "empty_collection"
+   ],
+   [
+    [
+     2
+    ],
+    "point"
+   ]
+  ],
+  "expected_outcome": "rows",
+  "name": "preassembly_nested_ZM",
+  "nonempty_points": [],
+  "outcome": "rows",
+  "paths": [
+   [],
+   [
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    2
+   ]
+  ],
+  "point_headers": [
+   {
+    "offset": 27,
+    "path": [
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "offset": 100,
+    "path": [
+     2
+    ]
+   }
+  ],
+  "raw_reference": "{\"rows\": [{\"ewkb\": \"01070000c00200000001070000c00500000001040000c00100000001010000c0000000000000f87f000000000000f87f000000000000f87f000000000000f87f01020000c00000000001030000c00000000001040000c00000000001070000c00000000001010000c0000000000000f87f000000000000f87f000000000000f87f000000000000f87f\", \"nodes\": [{\"axes\": 3, \"bits\": null, \"path\": [], \"srid\": 0, \"type\": \"ST_GeometryCollection\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": null, \"bits\": null, \"path\": [1], \"srid\": null, \"type\": null, \"count\": null, \"empty\": null, \"npoints\": null}, {\"axes\": null, \"bits\": null, \"path\": [1, 1], \"srid\": null, \"type\": null, \"count\": null, \"empty\": null, \"npoints\": null}, {\"axes\": null, \"bits\": null, \"path\": [1, 1, 1], \"srid\": null, \"type\": null, \"count\": null, \"empty\": null, \"npoints\": null}, {\"axes\": null, \"bits\": null, \"path\": [1, 2], \"srid\": null, \"type\": null, \"count\": null, \"empty\": null, \"npoints\": null}, {\"axes\": null, \"bits\": null, \"path\": [1, 3], \"srid\": null, \"type\": null, \"count\": null, \"empty\": null, \"npoints\": null}, {\"axes\": null, \"bits\": null, \"path\": [1, 4], \"srid\": null, \"type\": null, \"count\": null, \"empty\": null, \"npoints\": null}, {\"axes\": null, \"bits\": null, \"path\": [1, 5], \"srid\": null, \"type\": null, \"count\": null, \"empty\": null, \"npoints\": null}, {\"axes\": null, \"bits\": null, \"path\": [2], \"srid\": null, \"type\": null, \"count\": null, \"empty\": null, \"npoints\": null}], \"ordinal\": 0, \"components\": [{\"axes\": 3, \"bits\": null, \"ewkb\": \"01070000c00200000001070000c00500000001040000c00100000001010000c0000000000000f87f000000000000f87f000000000000f87f000000000000f87f01020000c00000000001030000c00000000001040000c00000000001070000c00000000001010000c0000000000000f87f000000000000f87f000000000000f87f000000000000f87f\", \"path\": [], \"srid\": 0, \"type\": \"ST_GeometryCollection\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 3, \"bits\": null, \"ewkb\": \"01070000c00500000001040000c00100000001010000c0000000000000f87f000000000000f87f000000000000f87f000000000000f87f01020000c00000000001030000c00000000001040000c00000000001070000c000000000\", \"path\": [1], \"srid\": 0, \"type\": \"ST_GeometryCollection\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 3, \"bits\": null, \"ewkb\": \"01040000c00100000001010000c0000000000000f87f000000000000f87f000000000000f87f000000000000f87f\", \"path\": [1, 1], \"srid\": 0, \"type\": \"ST_MultiPoint\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 3, \"bits\": [null, null, null, null], \"ewkb\": \"01010000c0000000000000f87f000000000000f87f000000000000f87f000000000000f87f\", \"path\": [1, 1, 1], \"srid\": 0, \"type\": \"ST_Point\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 3, \"bits\": null, \"ewkb\": \"01020000c000000000\", \"path\": [1, 2], \"srid\": 0, \"type\": \"ST_LineString\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 3, \"bits\": null, \"ewkb\": \"01030000c000000000\", \"path\": [1, 3], \"srid\": 0, \"type\": \"ST_Polygon\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 3, \"bits\": null, \"ewkb\": \"01040000c000000000\", \"path\": [1, 4], \"srid\": 0, \"type\": \"ST_MultiPoint\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 3, \"bits\": null, \"ewkb\": \"01070000c000000000\", \"path\": [1, 5], \"srid\": 0, \"type\": \"ST_GeometryCollection\", \"count\": 0, \"empty\": true, \"npoints\": 0}, {\"axes\": 3, \"bits\": [null, null, null, null], \"ewkb\": \"01010000c0000000000000f87f000000000000f87f000000000000f87f000000000000f87f\", \"path\": [2], \"srid\": 0, \"type\": \"ST_Point\", \"count\": 0, \"empty\": true, \"npoints\": 0}], \"dump_paths\": []}], \"outcome\": \"rows\", \"sqlstate\": \"00000\"}",
+  "rows": [
+   {
+    "components": [
+     {
+      "axes": 3,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "ewkb": "01070000c00200000001070000c00500000001040000c00100000001010000c0000000000000f87f000000000000f87f000000000000f87f000000000000f87f01020000c00000000001030000c00000000001040000c00000000001070000c00000000001010000c0000000000000f87f000000000000f87f000000000000f87f000000000000f87f",
+      "npoints": 0,
+      "path": [],
+      "srid": 0,
+      "type": "ST_GeometryCollection"
+     },
+     {
+      "axes": 3,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "ewkb": "01070000c00500000001040000c00100000001010000c0000000000000f87f000000000000f87f000000000000f87f000000000000f87f01020000c00000000001030000c00000000001040000c00000000001070000c000000000",
+      "npoints": 0,
+      "path": [
+       1
+      ],
+      "srid": 0,
+      "type": "ST_GeometryCollection"
+     },
+     {
+      "axes": 3,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "ewkb": "01040000c00100000001010000c0000000000000f87f000000000000f87f000000000000f87f000000000000f87f",
+      "npoints": 0,
+      "path": [
+       1,
+       1
+      ],
+      "srid": 0,
+      "type": "ST_MultiPoint"
+     },
+     {
+      "axes": 3,
+      "bits": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "count": 0,
+      "empty": true,
+      "ewkb": "01010000c0000000000000f87f000000000000f87f000000000000f87f000000000000f87f",
+      "npoints": 0,
+      "path": [
+       1,
+       1,
+       1
+      ],
+      "srid": 0,
+      "type": "ST_Point"
+     },
+     {
+      "axes": 3,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "ewkb": "01020000c000000000",
+      "npoints": 0,
+      "path": [
+       1,
+       2
+      ],
+      "srid": 0,
+      "type": "ST_LineString"
+     },
+     {
+      "axes": 3,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "ewkb": "01030000c000000000",
+      "npoints": 0,
+      "path": [
+       1,
+       3
+      ],
+      "srid": 0,
+      "type": "ST_Polygon"
+     },
+     {
+      "axes": 3,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "ewkb": "01040000c000000000",
+      "npoints": 0,
+      "path": [
+       1,
+       4
+      ],
+      "srid": 0,
+      "type": "ST_MultiPoint"
+     },
+     {
+      "axes": 3,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "ewkb": "01070000c000000000",
+      "npoints": 0,
+      "path": [
+       1,
+       5
+      ],
+      "srid": 0,
+      "type": "ST_GeometryCollection"
+     },
+     {
+      "axes": 3,
+      "bits": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "count": 0,
+      "empty": true,
+      "ewkb": "01010000c0000000000000f87f000000000000f87f000000000000f87f000000000000f87f",
+      "npoints": 0,
+      "path": [
+       2
+      ],
+      "srid": 0,
+      "type": "ST_Point"
+     }
+    ],
+    "dump_paths": [],
+    "ewkb": "01070000c00200000001070000c00500000001040000c00100000001010000c0000000000000f87f000000000000f87f000000000000f87f000000000000f87f01020000c00000000001030000c00000000001040000c00000000001070000c00000000001010000c0000000000000f87f000000000000f87f000000000000f87f000000000000f87f",
+    "nodes": [
+     {
+      "axes": 3,
+      "bits": null,
+      "count": 0,
+      "empty": true,
+      "npoints": 0,
+      "path": [],
+      "srid": 0,
+      "type": "ST_GeometryCollection"
+     },
+     {
+      "axes": null,
+      "bits": null,
+      "count": null,
+      "empty": null,
+      "npoints": null,
+      "path": [
+       1
+      ],
+      "srid": null,
+      "type": null
+     },
+     {
+      "axes": null,
+      "bits": null,
+      "count": null,
+      "empty": null,
+      "npoints": null,
+      "path": [
+       1,
+       1
+      ],
+      "srid": null,
+      "type": null
+     },
+     {
+      "axes": null,
+      "bits": null,
+      "count": null,
+      "empty": null,
+      "npoints": null,
+      "path": [
+       1,
+       1,
+       1
+      ],
+      "srid": null,
+      "type": null
+     },
+     {
+      "axes": null,
+      "bits": null,
+      "count": null,
+      "empty": null,
+      "npoints": null,
+      "path": [
+       1,
+       2
+      ],
+      "srid": null,
+      "type": null
+     },
+     {
+      "axes": null,
+      "bits": null,
+      "count": null,
+      "empty": null,
+      "npoints": null,
+      "path": [
+       1,
+       3
+      ],
+      "srid": null,
+      "type": null
+     },
+     {
+      "axes": null,
+      "bits": null,
+      "count": null,
+      "empty": null,
+      "npoints": null,
+      "path": [
+       1,
+       4
+      ],
+      "srid": null,
+      "type": null
+     },
+     {
+      "axes": null,
+      "bits": null,
+      "count": null,
+      "empty": null,
+      "npoints": null,
+      "path": [
+       1,
+       5
+      ],
+      "srid": null,
+      "type": null
+     },
+     {
+      "axes": null,
+      "bits": null,
+      "count": null,
+      "empty": null,
+      "npoints": null,
+      "path": [
+       2
+      ],
+      "srid": null,
+      "type": null
+     }
+    ],
+    "ordinal": 0
+   }
+  ],
+  "sql": "WITH point AS MATERIALIZED (SELECT 'POINT ZM EMPTY'::geometry AS geom),line AS MATERIALIZED (SELECT 'LINESTRING ZM EMPTY'::geometry AS geom),polygon AS MATERIALIZED (SELECT 'POLYGON ZM EMPTY'::geometry AS geom),empty_multi AS MATERIALIZED (SELECT 'MULTIPOINT ZM EMPTY'::geometry AS geom),empty_collection AS MATERIALIZED (SELECT 'GEOMETRYCOLLECTION ZM EMPTY'::geometry AS geom),multipoint AS MATERIALIZED (SELECT ST_Collect(ARRAY[(SELECT geom FROM point)]) AS geom),collection AS MATERIALIZED (SELECT ST_Collect(ARRAY[(SELECT geom FROM multipoint),(SELECT geom FROM line),(SELECT geom FROM polygon),(SELECT geom FROM empty_multi),(SELECT geom FROM empty_collection)]) AS geom),g AS (SELECT ST_Collect(ARRAY[(SELECT geom FROM collection),(SELECT geom FROM point)]) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g),(ARRAY[1]::int[],ST_GeometryN(g,1)),(ARRAY[1,1]::int[],ST_GeometryN(ST_GeometryN(g,1),1)),(ARRAY[1,1,1]::int[],ST_GeometryN(ST_GeometryN(ST_GeometryN(g,1),1),1)),(ARRAY[1,2]::int[],ST_GeometryN(ST_GeometryN(g,1),2)),(ARRAY[1,3]::int[],ST_GeometryN(ST_GeometryN(g,1),3)),(ARRAY[1,4]::int[],ST_GeometryN(ST_GeometryN(g,1),4)),(ARRAY[1,5]::int[],ST_GeometryN(ST_GeometryN(g,1),5)),(ARRAY[2]::int[],ST_GeometryN(g,2))) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths,(SELECT jsonb_agg(jsonb_build_object('ewkb',encode(ST_AsEWKB(node),'hex'),'path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g),(ARRAY[1]::int[],(SELECT geom FROM collection)),(ARRAY[1,1]::int[],(SELECT geom FROM multipoint)),(ARRAY[1,1,1]::int[],(SELECT geom FROM point)),(ARRAY[1,2]::int[],(SELECT geom FROM line)),(ARRAY[1,3]::int[],(SELECT geom FROM polygon)),(ARRAY[1,4]::int[],(SELECT geom FROM empty_multi)),(ARRAY[1,5]::int[],(SELECT geom FROM empty_collection)),(ARRAY[2]::int[],(SELECT geom FROM point))) AS n(path,node)) AS components FROM g",
+  "sqlstate": "00000",
+  "unavailable_paths": [
+   [
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    2
+   ]
+  ]
+ },
+ {
+  "class": "logical",
+  "expected_outcome": "rows",
+  "name": "root_srid_nan",
+  "nonempty_points": [
+   []
+  ],
+  "outcome": "rows",
+  "paths": [
+   []
+  ],
+  "point_headers": [
+   {
+    "offset": 0,
+    "path": []
+   }
+  ],
+  "raw_reference": "{\"rows\": [{\"ewkb\": \"0101000020e6100000000000000000f87f000000000000f87f\", \"nodes\": [{\"axes\": 0, \"bits\": [\"7ff8000000000000\", \"7ff8000000000000\", null, null], \"path\": [], \"srid\": 4326, \"type\": \"ST_Point\", \"count\": 1, \"empty\": false, \"npoints\": 1}], \"ordinal\": 0, \"dump_paths\": [[]]}], \"outcome\": \"rows\", \"sqlstate\": \"00000\"}",
+  "rows": [
+   {
+    "dump_paths": [
+     []
+    ],
+    "ewkb": "0101000020e6100000000000000000f87f000000000000f87f",
+    "nodes": [
+     {
+      "axes": 0,
+      "bits": [
+       "7ff8000000000000",
+       "7ff8000000000000",
+       null,
+       null
+      ],
+      "count": 1,
+      "empty": false,
+      "npoints": 1,
+      "path": [],
+      "srid": 4326,
+      "type": "ST_Point"
+     }
+    ],
+    "ordinal": 0
+   }
+  ],
+  "sql": "WITH g AS (SELECT ST_SetSRID(ST_MakePoint('NaN'::float8,'NaN'::float8),4326) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g)) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "00000",
+  "unavailable_paths": []
+ },
+ {
+  "class": "logical",
+  "expected_outcome": "rows",
+  "name": "srid_0_member_0",
+  "nonempty_points": [
+   [
+    1
+   ]
+  ],
+  "outcome": "rows",
+  "paths": [
+   [],
+   [
+    1
+   ]
+  ],
+  "point_headers": [
+   {
+    "offset": 9,
+    "path": [
+     1
+    ]
+   }
+  ],
+  "raw_reference": "{\"rows\": [{\"ewkb\": \"0107000000010000000101000000000000000000f03f0000000000000040\", \"nodes\": [{\"axes\": 0, \"bits\": null, \"path\": [], \"srid\": 0, \"type\": \"ST_GeometryCollection\", \"count\": 1, \"empty\": false, \"npoints\": 1}, {\"axes\": 0, \"bits\": [\"3ff0000000000000\", \"4000000000000000\", null, null], \"path\": [1], \"srid\": 0, \"type\": \"ST_Point\", \"count\": 1, \"empty\": false, \"npoints\": 1}], \"ordinal\": 0, \"dump_paths\": [[1]]}], \"outcome\": \"rows\", \"sqlstate\": \"00000\"}",
+  "rows": [
+   {
+    "dump_paths": [
+     [
+      1
+     ]
+    ],
+    "ewkb": "0107000000010000000101000000000000000000f03f0000000000000040",
+    "nodes": [
+     {
+      "axes": 0,
+      "bits": null,
+      "count": 1,
+      "empty": false,
+      "npoints": 1,
+      "path": [],
+      "srid": 0,
+      "type": "ST_GeometryCollection"
+     },
+     {
+      "axes": 0,
+      "bits": [
+       "3ff0000000000000",
+       "4000000000000000",
+       null,
+       null
+      ],
+      "count": 1,
+      "empty": false,
+      "npoints": 1,
+      "path": [
+       1
+      ],
+      "srid": 0,
+      "type": "ST_Point"
+     }
+    ],
+    "ordinal": 0
+   }
+  ],
+  "sql": "WITH g AS (SELECT ST_GeomFromEWKB(decode('0107000000010000000101000000000000000000f03f0000000000000040','hex')) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g),(ARRAY[1]::int[],ST_GeometryN(g,1))) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "00000",
+  "unavailable_paths": []
+ },
+ {
+  "class": "logical",
+  "expected_outcome": "rows",
+  "name": "srid_0_member_4326",
+  "nonempty_points": [
+   [
+    1
+   ]
+  ],
+  "outcome": "rows",
+  "paths": [
+   [],
+   [
+    1
+   ]
+  ],
+  "point_headers": [
+   {
+    "offset": 9,
+    "path": [
+     1
+    ]
+   }
+  ],
+  "raw_reference": "{\"rows\": [{\"ewkb\": \"0107000000010000000101000000000000000000f03f0000000000000040\", \"nodes\": [{\"axes\": 0, \"bits\": null, \"path\": [], \"srid\": 0, \"type\": \"ST_GeometryCollection\", \"count\": 1, \"empty\": false, \"npoints\": 1}, {\"axes\": 0, \"bits\": [\"3ff0000000000000\", \"4000000000000000\", null, null], \"path\": [1], \"srid\": 0, \"type\": \"ST_Point\", \"count\": 1, \"empty\": false, \"npoints\": 1}], \"ordinal\": 0, \"dump_paths\": [[1]]}], \"outcome\": \"rows\", \"sqlstate\": \"00000\"}",
+  "rows": [
+   {
+    "dump_paths": [
+     [
+      1
+     ]
+    ],
+    "ewkb": "0107000000010000000101000000000000000000f03f0000000000000040",
+    "nodes": [
+     {
+      "axes": 0,
+      "bits": null,
+      "count": 1,
+      "empty": false,
+      "npoints": 1,
+      "path": [],
+      "srid": 0,
+      "type": "ST_GeometryCollection"
+     },
+     {
+      "axes": 0,
+      "bits": [
+       "3ff0000000000000",
+       "4000000000000000",
+       null,
+       null
+      ],
+      "count": 1,
+      "empty": false,
+      "npoints": 1,
+      "path": [
+       1
+      ],
+      "srid": 0,
+      "type": "ST_Point"
+     }
+    ],
+    "ordinal": 0
+   }
+  ],
+  "sql": "WITH g AS (SELECT ST_GeomFromEWKB(decode('0107000000010000000101000020e6100000000000000000f03f0000000000000040','hex')) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g),(ARRAY[1]::int[],ST_GeometryN(g,1))) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "00000",
+  "unavailable_paths": []
+ },
+ {
+  "class": "logical",
+  "expected_outcome": "rows",
+  "name": "srid_0_member_3857",
+  "nonempty_points": [
+   [
+    1
+   ]
+  ],
+  "outcome": "rows",
+  "paths": [
+   [],
+   [
+    1
+   ]
+  ],
+  "point_headers": [
+   {
+    "offset": 9,
+    "path": [
+     1
+    ]
+   }
+  ],
+  "raw_reference": "{\"rows\": [{\"ewkb\": \"0107000000010000000101000000000000000000f03f0000000000000040\", \"nodes\": [{\"axes\": 0, \"bits\": null, \"path\": [], \"srid\": 0, \"type\": \"ST_GeometryCollection\", \"count\": 1, \"empty\": false, \"npoints\": 1}, {\"axes\": 0, \"bits\": [\"3ff0000000000000\", \"4000000000000000\", null, null], \"path\": [1], \"srid\": 0, \"type\": \"ST_Point\", \"count\": 1, \"empty\": false, \"npoints\": 1}], \"ordinal\": 0, \"dump_paths\": [[1]]}], \"outcome\": \"rows\", \"sqlstate\": \"00000\"}",
+  "rows": [
+   {
+    "dump_paths": [
+     [
+      1
+     ]
+    ],
+    "ewkb": "0107000000010000000101000000000000000000f03f0000000000000040",
+    "nodes": [
+     {
+      "axes": 0,
+      "bits": null,
+      "count": 1,
+      "empty": false,
+      "npoints": 1,
+      "path": [],
+      "srid": 0,
+      "type": "ST_GeometryCollection"
+     },
+     {
+      "axes": 0,
+      "bits": [
+       "3ff0000000000000",
+       "4000000000000000",
+       null,
+       null
+      ],
+      "count": 1,
+      "empty": false,
+      "npoints": 1,
+      "path": [
+       1
+      ],
+      "srid": 0,
+      "type": "ST_Point"
+     }
+    ],
+    "ordinal": 0
+   }
+  ],
+  "sql": "WITH g AS (SELECT ST_GeomFromEWKB(decode('0107000000010000000101000020110f0000000000000000f03f0000000000000040','hex')) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g),(ARRAY[1]::int[],ST_GeometryN(g,1))) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "00000",
+  "unavailable_paths": []
+ },
+ {
+  "class": "logical",
+  "expected_outcome": "rows",
+  "name": "srid_4326_member_0",
+  "nonempty_points": [
+   [
+    1
+   ]
+  ],
+  "outcome": "rows",
+  "paths": [
+   [],
+   [
+    1
+   ]
+  ],
+  "point_headers": [
+   {
+    "offset": 13,
+    "path": [
+     1
+    ]
+   }
+  ],
+  "raw_reference": "{\"rows\": [{\"ewkb\": \"0107000020e6100000010000000101000000000000000000f03f0000000000000040\", \"nodes\": [{\"axes\": 0, \"bits\": null, \"path\": [], \"srid\": 4326, \"type\": \"ST_GeometryCollection\", \"count\": 1, \"empty\": false, \"npoints\": 1}, {\"axes\": 0, \"bits\": [\"3ff0000000000000\", \"4000000000000000\", null, null], \"path\": [1], \"srid\": 4326, \"type\": \"ST_Point\", \"count\": 1, \"empty\": false, \"npoints\": 1}], \"ordinal\": 0, \"dump_paths\": [[1]]}], \"outcome\": \"rows\", \"sqlstate\": \"00000\"}",
+  "rows": [
+   {
+    "dump_paths": [
+     [
+      1
+     ]
+    ],
+    "ewkb": "0107000020e6100000010000000101000000000000000000f03f0000000000000040",
+    "nodes": [
+     {
+      "axes": 0,
+      "bits": null,
+      "count": 1,
+      "empty": false,
+      "npoints": 1,
+      "path": [],
+      "srid": 4326,
+      "type": "ST_GeometryCollection"
+     },
+     {
+      "axes": 0,
+      "bits": [
+       "3ff0000000000000",
+       "4000000000000000",
+       null,
+       null
+      ],
+      "count": 1,
+      "empty": false,
+      "npoints": 1,
+      "path": [
+       1
+      ],
+      "srid": 4326,
+      "type": "ST_Point"
+     }
+    ],
+    "ordinal": 0
+   }
+  ],
+  "sql": "WITH g AS (SELECT ST_GeomFromEWKB(decode('0107000020e6100000010000000101000000000000000000f03f0000000000000040','hex')) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g),(ARRAY[1]::int[],ST_GeometryN(g,1))) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "00000",
+  "unavailable_paths": []
+ },
+ {
+  "class": "logical",
+  "expected_outcome": "rows",
+  "name": "srid_4326_member_4326",
+  "nonempty_points": [
+   [
+    1
+   ]
+  ],
+  "outcome": "rows",
+  "paths": [
+   [],
+   [
+    1
+   ]
+  ],
+  "point_headers": [
+   {
+    "offset": 13,
+    "path": [
+     1
+    ]
+   }
+  ],
+  "raw_reference": "{\"rows\": [{\"ewkb\": \"0107000020e6100000010000000101000000000000000000f03f0000000000000040\", \"nodes\": [{\"axes\": 0, \"bits\": null, \"path\": [], \"srid\": 4326, \"type\": \"ST_GeometryCollection\", \"count\": 1, \"empty\": false, \"npoints\": 1}, {\"axes\": 0, \"bits\": [\"3ff0000000000000\", \"4000000000000000\", null, null], \"path\": [1], \"srid\": 4326, \"type\": \"ST_Point\", \"count\": 1, \"empty\": false, \"npoints\": 1}], \"ordinal\": 0, \"dump_paths\": [[1]]}], \"outcome\": \"rows\", \"sqlstate\": \"00000\"}",
+  "rows": [
+   {
+    "dump_paths": [
+     [
+      1
+     ]
+    ],
+    "ewkb": "0107000020e6100000010000000101000000000000000000f03f0000000000000040",
+    "nodes": [
+     {
+      "axes": 0,
+      "bits": null,
+      "count": 1,
+      "empty": false,
+      "npoints": 1,
+      "path": [],
+      "srid": 4326,
+      "type": "ST_GeometryCollection"
+     },
+     {
+      "axes": 0,
+      "bits": [
+       "3ff0000000000000",
+       "4000000000000000",
+       null,
+       null
+      ],
+      "count": 1,
+      "empty": false,
+      "npoints": 1,
+      "path": [
+       1
+      ],
+      "srid": 4326,
+      "type": "ST_Point"
+     }
+    ],
+    "ordinal": 0
+   }
+  ],
+  "sql": "WITH g AS (SELECT ST_GeomFromEWKB(decode('0107000020e6100000010000000101000020e6100000000000000000f03f0000000000000040','hex')) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g),(ARRAY[1]::int[],ST_GeometryN(g,1))) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "00000",
+  "unavailable_paths": []
+ },
+ {
+  "class": "logical",
+  "expected_outcome": "rows",
+  "name": "srid_4326_member_3857",
+  "nonempty_points": [
+   [
+    1
+   ]
+  ],
+  "outcome": "rows",
+  "paths": [
+   [],
+   [
+    1
+   ]
+  ],
+  "point_headers": [
+   {
+    "offset": 13,
+    "path": [
+     1
+    ]
+   }
+  ],
+  "raw_reference": "{\"rows\": [{\"ewkb\": \"0107000020e6100000010000000101000000000000000000f03f0000000000000040\", \"nodes\": [{\"axes\": 0, \"bits\": null, \"path\": [], \"srid\": 4326, \"type\": \"ST_GeometryCollection\", \"count\": 1, \"empty\": false, \"npoints\": 1}, {\"axes\": 0, \"bits\": [\"3ff0000000000000\", \"4000000000000000\", null, null], \"path\": [1], \"srid\": 4326, \"type\": \"ST_Point\", \"count\": 1, \"empty\": false, \"npoints\": 1}], \"ordinal\": 0, \"dump_paths\": [[1]]}], \"outcome\": \"rows\", \"sqlstate\": \"00000\"}",
+  "rows": [
+   {
+    "dump_paths": [
+     [
+      1
+     ]
+    ],
+    "ewkb": "0107000020e6100000010000000101000000000000000000f03f0000000000000040",
+    "nodes": [
+     {
+      "axes": 0,
+      "bits": null,
+      "count": 1,
+      "empty": false,
+      "npoints": 1,
+      "path": [],
+      "srid": 4326,
+      "type": "ST_GeometryCollection"
+     },
+     {
+      "axes": 0,
+      "bits": [
+       "3ff0000000000000",
+       "4000000000000000",
+       null,
+       null
+      ],
+      "count": 1,
+      "empty": false,
+      "npoints": 1,
+      "path": [
+       1
+      ],
+      "srid": 4326,
+      "type": "ST_Point"
+     }
+    ],
+    "ordinal": 0
+   }
+  ],
+  "sql": "WITH g AS (SELECT ST_GeomFromEWKB(decode('0107000020e6100000010000000101000020110f0000000000000000f03f0000000000000040','hex')) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g),(ARRAY[1]::int[],ST_GeometryN(g,1))) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "00000",
+  "unavailable_paths": []
+ },
+ {
+  "class": "reference_invalid",
+  "expected_outcome": "reference_error",
+  "message": "LWGEOM_collect: Operation on mixed SRID geometries (Point, 4326) != (Point, 3857)",
+  "name": "collect_mixed_srid",
+  "nonempty_points": [],
+  "outcome": "reference_error",
+  "paths": [
+   []
+  ],
+  "point_headers": [],
+  "raw_reference": "{\"rows\": [], \"message\": \"LWGEOM_collect: Operation on mixed SRID geometries (Point, 4326) != (Point, 3857)\", \"outcome\": \"reference_error\", \"sqlstate\": \"XX000\"}",
+  "rows": [],
+  "sql": "WITH g AS (SELECT ST_Collect(ST_SetSRID(ST_Point(1,2),4326),ST_SetSRID(ST_Point(3,4),3857)) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g)) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "XX000",
+  "unavailable_paths": []
+ },
+ {
+  "class": "reference_invalid",
+  "expected_outcome": "reference_error",
+  "input_wkb": "0107000000010000000101000080000000000000f03f00000000000000400000000000000840",
+  "message": "Dimensions mismatch in lwcollection",
+  "name": "collection_xy_point_z",
+  "nonempty_points": [],
+  "outcome": "reference_error",
+  "paths": [
+   []
+  ],
+  "point_headers": [],
+  "raw_reference": "{\"rows\": [], \"message\": \"Dimensions mismatch in lwcollection\", \"outcome\": \"reference_error\", \"sqlstate\": \"XX000\"}",
+  "rows": [],
+  "sql": "WITH g AS (SELECT ST_GeomFromEWKB(decode('0107000000010000000101000080000000000000f03f00000000000000400000000000000840','hex')) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g)) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "XX000",
+  "unavailable_paths": []
+ },
+ {
+  "class": "reference_invalid",
+  "expected_outcome": "reference_error",
+  "input_wkb": "0104000000010000000101000080000000000000f03f00000000000000400000000000000840",
+  "message": "Dimensions mismatch in lwcollection",
+  "name": "multipoint_xy_point_z",
+  "nonempty_points": [],
+  "outcome": "reference_error",
+  "paths": [
+   []
+  ],
+  "point_headers": [],
+  "raw_reference": "{\"rows\": [], \"message\": \"Dimensions mismatch in lwcollection\", \"outcome\": \"reference_error\", \"sqlstate\": \"XX000\"}",
+  "rows": [],
+  "sql": "WITH g AS (SELECT ST_GeomFromEWKB(decode('0104000000010000000101000080000000000000f03f00000000000000400000000000000840','hex')) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g)) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "XX000",
+  "unavailable_paths": []
+ },
+ {
+  "class": "reference_invalid",
+  "expected_outcome": "reference_error",
+  "input_wkb": "0107000080010000000101000000000000000000f03f0000000000000040",
+  "message": "Dimensions mismatch in lwcollection",
+  "name": "collection_z_point_xy",
+  "nonempty_points": [],
+  "outcome": "reference_error",
+  "paths": [
+   []
+  ],
+  "point_headers": [],
+  "raw_reference": "{\"rows\": [], \"message\": \"Dimensions mismatch in lwcollection\", \"outcome\": \"reference_error\", \"sqlstate\": \"XX000\"}",
+  "rows": [],
+  "sql": "WITH g AS (SELECT ST_GeomFromEWKB(decode('0107000080010000000101000000000000000000f03f0000000000000040','hex')) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g)) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "XX000",
+  "unavailable_paths": []
+ },
+ {
+  "class": "logical",
+  "expected_outcome": "rows",
+  "input_wkb": "0103000000010000000400000000000000000000000000000000000000000000000000f03f00000000000000000000000000000000000000000000f03f00000000000000000000000000000000",
+  "name": "closure_positive_zero_ndr",
+  "nonempty_points": [],
+  "outcome": "rows",
+  "paths": [
+   []
+  ],
+  "point_headers": [],
+  "raw_reference": "{\"rows\": [{\"ewkb\": \"0103000000010000000400000000000000000000000000000000000000000000000000f03f00000000000000000000000000000000000000000000f03f00000000000000000000000000000000\", \"nodes\": [{\"axes\": 0, \"bits\": null, \"path\": [], \"srid\": 0, \"type\": \"ST_Polygon\", \"count\": 1, \"empty\": false, \"npoints\": 4}], \"ordinal\": 0, \"dump_paths\": [[]]}], \"outcome\": \"rows\", \"sqlstate\": \"00000\"}",
+  "rows": [
+   {
+    "dump_paths": [
+     []
+    ],
+    "ewkb": "0103000000010000000400000000000000000000000000000000000000000000000000f03f00000000000000000000000000000000000000000000f03f00000000000000000000000000000000",
+    "nodes": [
+     {
+      "axes": 0,
+      "bits": null,
+      "count": 1,
+      "empty": false,
+      "npoints": 4,
+      "path": [],
+      "srid": 0,
+      "type": "ST_Polygon"
+     }
+    ],
+    "ordinal": 0
+   }
+  ],
+  "sql": "WITH g AS (SELECT ST_GeomFromEWKB(decode('0103000000010000000400000000000000000000000000000000000000000000000000f03f00000000000000000000000000000000000000000000f03f00000000000000000000000000000000','hex')) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g)) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "00000",
+  "unavailable_paths": []
+ },
+ {
+  "class": "logical",
+  "expected_outcome": "rows",
+  "input_wkb": "0103000000010000000400000000000000000000800000000000000080000000000000f03f00000000000000000000000000000000000000000000f03f00000000000000800000000000000080",
+  "name": "closure_negative_zero_ndr",
+  "nonempty_points": [],
+  "outcome": "rows",
+  "paths": [
+   []
+  ],
+  "point_headers": [],
+  "raw_reference": "{\"rows\": [{\"ewkb\": \"0103000000010000000400000000000000000000800000000000000080000000000000f03f00000000000000000000000000000000000000000000f03f00000000000000800000000000000080\", \"nodes\": [{\"axes\": 0, \"bits\": null, \"path\": [], \"srid\": 0, \"type\": \"ST_Polygon\", \"count\": 1, \"empty\": false, \"npoints\": 4}], \"ordinal\": 0, \"dump_paths\": [[]]}], \"outcome\": \"rows\", \"sqlstate\": \"00000\"}",
+  "rows": [
+   {
+    "dump_paths": [
+     []
+    ],
+    "ewkb": "0103000000010000000400000000000000000000800000000000000080000000000000f03f00000000000000000000000000000000000000000000f03f00000000000000800000000000000080",
+    "nodes": [
+     {
+      "axes": 0,
+      "bits": null,
+      "count": 1,
+      "empty": false,
+      "npoints": 4,
+      "path": [],
+      "srid": 0,
+      "type": "ST_Polygon"
+     }
+    ],
+    "ordinal": 0
+   }
+  ],
+  "sql": "WITH g AS (SELECT ST_GeomFromEWKB(decode('0103000000010000000400000000000000000000800000000000000080000000000000f03f00000000000000000000000000000000000000000000f03f00000000000000800000000000000080','hex')) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g)) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "00000",
+  "unavailable_paths": []
+ },
+ {
+  "class": "reference_invalid",
+  "expected_outcome": "reference_error",
+  "input_wkb": "0103000000010000000400000000000000000000000000000000000000000000000000f03f00000000000000000000000000000000000000000000f03f00000000000000800000000000000000",
+  "message": "Polygon must have closed rings",
+  "name": "closure_signed_zero_x_ndr",
+  "nonempty_points": [],
+  "outcome": "reference_error",
+  "paths": [
+   []
+  ],
+  "point_headers": [],
+  "raw_reference": "{\"rows\": [], \"message\": \"Polygon must have closed rings\", \"outcome\": \"reference_error\", \"sqlstate\": \"XX000\"}",
+  "rows": [],
+  "sql": "WITH g AS (SELECT ST_GeomFromEWKB(decode('0103000000010000000400000000000000000000000000000000000000000000000000f03f00000000000000000000000000000000000000000000f03f00000000000000800000000000000000','hex')) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g)) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "XX000",
+  "unavailable_paths": []
+ },
+ {
+  "class": "reference_invalid",
+  "expected_outcome": "reference_error",
+  "input_wkb": "0103000000010000000400000000000000000000000000000000000000000000000000f03f00000000000000000000000000000000000000000000f03f00000000000000000000000000000080",
+  "message": "Polygon must have closed rings",
+  "name": "closure_signed_zero_y_ndr",
+  "nonempty_points": [],
+  "outcome": "reference_error",
+  "paths": [
+   []
+  ],
+  "point_headers": [],
+  "raw_reference": "{\"rows\": [], \"message\": \"Polygon must have closed rings\", \"outcome\": \"reference_error\", \"sqlstate\": \"XX000\"}",
+  "rows": [],
+  "sql": "WITH g AS (SELECT ST_GeomFromEWKB(decode('0103000000010000000400000000000000000000000000000000000000000000000000f03f00000000000000000000000000000000000000000000f03f00000000000000000000000000000080','hex')) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g)) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "XX000",
+  "unavailable_paths": []
+ },
+ {
+  "class": "logical",
+  "expected_outcome": "rows",
+  "input_wkb": "01030000000100000004000000000000000000f87f0000000000000000000000000000f03f00000000000000000000000000000000000000000000f03f000000000000f87f0000000000000000",
+  "name": "closure_nan_equal_ndr",
+  "nonempty_points": [],
+  "outcome": "rows",
+  "paths": [
+   []
+  ],
+  "point_headers": [],
+  "raw_reference": "{\"rows\": [{\"ewkb\": \"01030000000100000004000000000000000000f87f0000000000000000000000000000f03f00000000000000000000000000000000000000000000f03f000000000000f87f0000000000000000\", \"nodes\": [{\"axes\": 0, \"bits\": null, \"path\": [], \"srid\": 0, \"type\": \"ST_Polygon\", \"count\": 1, \"empty\": false, \"npoints\": 4}], \"ordinal\": 0, \"dump_paths\": [[]]}], \"outcome\": \"rows\", \"sqlstate\": \"00000\"}",
+  "rows": [
+   {
+    "dump_paths": [
+     []
+    ],
+    "ewkb": "01030000000100000004000000000000000000f87f0000000000000000000000000000f03f00000000000000000000000000000000000000000000f03f000000000000f87f0000000000000000",
+    "nodes": [
+     {
+      "axes": 0,
+      "bits": null,
+      "count": 1,
+      "empty": false,
+      "npoints": 4,
+      "path": [],
+      "srid": 0,
+      "type": "ST_Polygon"
+     }
+    ],
+    "ordinal": 0
+   }
+  ],
+  "sql": "WITH g AS (SELECT ST_GeomFromEWKB(decode('01030000000100000004000000000000000000f87f0000000000000000000000000000f03f00000000000000000000000000000000000000000000f03f000000000000f87f0000000000000000','hex')) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g)) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "00000",
+  "unavailable_paths": []
+ },
+ {
+  "class": "reference_invalid",
+  "expected_outcome": "reference_error",
+  "input_wkb": "01030000000100000004000000000000000000f87f0000000000000000000000000000f03f00000000000000000000000000000000000000000000f03f010000000000f87f0000000000000000",
+  "message": "Polygon must have closed rings",
+  "name": "closure_nan_distinct_ndr",
+  "nonempty_points": [],
+  "outcome": "reference_error",
+  "paths": [
+   []
+  ],
+  "point_headers": [],
+  "raw_reference": "{\"rows\": [], \"message\": \"Polygon must have closed rings\", \"outcome\": \"reference_error\", \"sqlstate\": \"XX000\"}",
+  "rows": [],
+  "sql": "WITH g AS (SELECT ST_GeomFromEWKB(decode('01030000000100000004000000000000000000f87f0000000000000000000000000000f03f00000000000000000000000000000000000000000000f03f010000000000f87f0000000000000000','hex')) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g)) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "XX000",
+  "unavailable_paths": []
+ },
+ {
+  "class": "logical",
+  "expected_outcome": "rows",
+  "input_wkb": "0103000080010000000400000000000000000000000000000000000000000000000000f03f000000000000f03f000000000000000000000000000008400000000000000000000000000000f03f0000000000001440000000000000000000000000000000000000000000001c40",
+  "name": "closure_axes_1_ndr",
+  "nonempty_points": [],
+  "outcome": "rows",
+  "paths": [
+   []
+  ],
+  "point_headers": [],
+  "raw_reference": "{\"rows\": [{\"ewkb\": \"0103000080010000000400000000000000000000000000000000000000000000000000f03f000000000000f03f000000000000000000000000000008400000000000000000000000000000f03f0000000000001440000000000000000000000000000000000000000000001c40\", \"nodes\": [{\"axes\": 2, \"bits\": null, \"path\": [], \"srid\": 0, \"type\": \"ST_Polygon\", \"count\": 1, \"empty\": false, \"npoints\": 4}], \"ordinal\": 0, \"dump_paths\": [[]]}], \"outcome\": \"rows\", \"sqlstate\": \"00000\"}",
+  "rows": [
+   {
+    "dump_paths": [
+     []
+    ],
+    "ewkb": "0103000080010000000400000000000000000000000000000000000000000000000000f03f000000000000f03f000000000000000000000000000008400000000000000000000000000000f03f0000000000001440000000000000000000000000000000000000000000001c40",
+    "nodes": [
+     {
+      "axes": 2,
+      "bits": null,
+      "count": 1,
+      "empty": false,
+      "npoints": 4,
+      "path": [],
+      "srid": 0,
+      "type": "ST_Polygon"
+     }
+    ],
+    "ordinal": 0
+   }
+  ],
+  "sql": "WITH g AS (SELECT ST_GeomFromEWKB(decode('0103000080010000000400000000000000000000000000000000000000000000000000f03f000000000000f03f000000000000000000000000000008400000000000000000000000000000f03f0000000000001440000000000000000000000000000000000000000000001c40','hex')) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g)) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "00000",
+  "unavailable_paths": []
+ },
+ {
+  "class": "logical",
+  "expected_outcome": "rows",
+  "input_wkb": "01030000400100000004000000000000000000000000000000000000000000000000000040000000000000f03f000000000000000000000000000010400000000000000000000000000000f03f0000000000001840000000000000000000000000000000000000000000002040",
+  "name": "closure_axes_2_ndr",
+  "nonempty_points": [],
+  "outcome": "rows",
+  "paths": [
+   []
+  ],
+  "point_headers": [],
+  "raw_reference": "{\"rows\": [{\"ewkb\": \"01030000400100000004000000000000000000000000000000000000000000000000000040000000000000f03f000000000000000000000000000010400000000000000000000000000000f03f0000000000001840000000000000000000000000000000000000000000002040\", \"nodes\": [{\"axes\": 1, \"bits\": null, \"path\": [], \"srid\": 0, \"type\": \"ST_Polygon\", \"count\": 1, \"empty\": false, \"npoints\": 4}], \"ordinal\": 0, \"dump_paths\": [[]]}], \"outcome\": \"rows\", \"sqlstate\": \"00000\"}",
+  "rows": [
+   {
+    "dump_paths": [
+     []
+    ],
+    "ewkb": "01030000400100000004000000000000000000000000000000000000000000000000000040000000000000f03f000000000000000000000000000010400000000000000000000000000000f03f0000000000001840000000000000000000000000000000000000000000002040",
+    "nodes": [
+     {
+      "axes": 1,
+      "bits": null,
+      "count": 1,
+      "empty": false,
+      "npoints": 4,
+      "path": [],
+      "srid": 0,
+      "type": "ST_Polygon"
+     }
+    ],
+    "ordinal": 0
+   }
+  ],
+  "sql": "WITH g AS (SELECT ST_GeomFromEWKB(decode('01030000400100000004000000000000000000000000000000000000000000000000000040000000000000f03f000000000000000000000000000010400000000000000000000000000000f03f0000000000001840000000000000000000000000000000000000000000002040','hex')) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g)) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "00000",
+  "unavailable_paths": []
+ },
+ {
+  "class": "logical",
+  "expected_outcome": "rows",
+  "input_wkb": "01030000c0010000000400000000000000000000000000000000000000000000000000f03f0000000000000040000000000000f03f0000000000000000000000000000084000000000000010400000000000000000000000000000f03f00000000000014400000000000001840000000000000000000000000000000000000000000001c400000000000002040",
+  "name": "closure_axes_3_ndr",
+  "nonempty_points": [],
+  "outcome": "rows",
+  "paths": [
+   []
+  ],
+  "point_headers": [],
+  "raw_reference": "{\"rows\": [{\"ewkb\": \"01030000c0010000000400000000000000000000000000000000000000000000000000f03f0000000000000040000000000000f03f0000000000000000000000000000084000000000000010400000000000000000000000000000f03f00000000000014400000000000001840000000000000000000000000000000000000000000001c400000000000002040\", \"nodes\": [{\"axes\": 3, \"bits\": null, \"path\": [], \"srid\": 0, \"type\": \"ST_Polygon\", \"count\": 1, \"empty\": false, \"npoints\": 4}], \"ordinal\": 0, \"dump_paths\": [[]]}], \"outcome\": \"rows\", \"sqlstate\": \"00000\"}",
+  "rows": [
+   {
+    "dump_paths": [
+     []
+    ],
+    "ewkb": "01030000c0010000000400000000000000000000000000000000000000000000000000f03f0000000000000040000000000000f03f0000000000000000000000000000084000000000000010400000000000000000000000000000f03f00000000000014400000000000001840000000000000000000000000000000000000000000001c400000000000002040",
+    "nodes": [
+     {
+      "axes": 3,
+      "bits": null,
+      "count": 1,
+      "empty": false,
+      "npoints": 4,
+      "path": [],
+      "srid": 0,
+      "type": "ST_Polygon"
+     }
+    ],
+    "ordinal": 0
+   }
+  ],
+  "sql": "WITH g AS (SELECT ST_GeomFromEWKB(decode('01030000c0010000000400000000000000000000000000000000000000000000000000f03f0000000000000040000000000000f03f0000000000000000000000000000084000000000000010400000000000000000000000000000f03f00000000000014400000000000001840000000000000000000000000000000000000000000001c400000000000002040','hex')) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g)) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "00000",
+  "unavailable_paths": []
+ },
+ {
+  "class": "logical",
+  "expected_outcome": "rows",
+  "input_wkb": "00000000030000000100000004000000000000000000000000000000003ff0000000000000000000000000000000000000000000003ff000000000000000000000000000000000000000000000",
+  "name": "closure_positive_zero_xdr",
+  "nonempty_points": [],
+  "outcome": "rows",
+  "paths": [
+   []
+  ],
+  "point_headers": [],
+  "raw_reference": "{\"rows\": [{\"ewkb\": \"0103000000010000000400000000000000000000000000000000000000000000000000f03f00000000000000000000000000000000000000000000f03f00000000000000000000000000000000\", \"nodes\": [{\"axes\": 0, \"bits\": null, \"path\": [], \"srid\": 0, \"type\": \"ST_Polygon\", \"count\": 1, \"empty\": false, \"npoints\": 4}], \"ordinal\": 0, \"dump_paths\": [[]]}], \"outcome\": \"rows\", \"sqlstate\": \"00000\"}",
+  "rows": [
+   {
+    "dump_paths": [
+     []
+    ],
+    "ewkb": "0103000000010000000400000000000000000000000000000000000000000000000000f03f00000000000000000000000000000000000000000000f03f00000000000000000000000000000000",
+    "nodes": [
+     {
+      "axes": 0,
+      "bits": null,
+      "count": 1,
+      "empty": false,
+      "npoints": 4,
+      "path": [],
+      "srid": 0,
+      "type": "ST_Polygon"
+     }
+    ],
+    "ordinal": 0
+   }
+  ],
+  "sql": "WITH g AS (SELECT ST_GeomFromEWKB(decode('00000000030000000100000004000000000000000000000000000000003ff0000000000000000000000000000000000000000000003ff000000000000000000000000000000000000000000000','hex')) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g)) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "00000",
+  "unavailable_paths": []
+ },
+ {
+  "class": "logical",
+  "expected_outcome": "rows",
+  "input_wkb": "00000000030000000100000004800000000000000080000000000000003ff0000000000000000000000000000000000000000000003ff000000000000080000000000000008000000000000000",
+  "name": "closure_negative_zero_xdr",
+  "nonempty_points": [],
+  "outcome": "rows",
+  "paths": [
+   []
+  ],
+  "point_headers": [],
+  "raw_reference": "{\"rows\": [{\"ewkb\": \"0103000000010000000400000000000000000000800000000000000080000000000000f03f00000000000000000000000000000000000000000000f03f00000000000000800000000000000080\", \"nodes\": [{\"axes\": 0, \"bits\": null, \"path\": [], \"srid\": 0, \"type\": \"ST_Polygon\", \"count\": 1, \"empty\": false, \"npoints\": 4}], \"ordinal\": 0, \"dump_paths\": [[]]}], \"outcome\": \"rows\", \"sqlstate\": \"00000\"}",
+  "rows": [
+   {
+    "dump_paths": [
+     []
+    ],
+    "ewkb": "0103000000010000000400000000000000000000800000000000000080000000000000f03f00000000000000000000000000000000000000000000f03f00000000000000800000000000000080",
+    "nodes": [
+     {
+      "axes": 0,
+      "bits": null,
+      "count": 1,
+      "empty": false,
+      "npoints": 4,
+      "path": [],
+      "srid": 0,
+      "type": "ST_Polygon"
+     }
+    ],
+    "ordinal": 0
+   }
+  ],
+  "sql": "WITH g AS (SELECT ST_GeomFromEWKB(decode('00000000030000000100000004800000000000000080000000000000003ff0000000000000000000000000000000000000000000003ff000000000000080000000000000008000000000000000','hex')) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g)) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "00000",
+  "unavailable_paths": []
+ },
+ {
+  "class": "reference_invalid",
+  "expected_outcome": "reference_error",
+  "input_wkb": "00000000030000000100000004000000000000000000000000000000003ff0000000000000000000000000000000000000000000003ff000000000000080000000000000000000000000000000",
+  "message": "Polygon must have closed rings",
+  "name": "closure_signed_zero_x_xdr",
+  "nonempty_points": [],
+  "outcome": "reference_error",
+  "paths": [
+   []
+  ],
+  "point_headers": [],
+  "raw_reference": "{\"rows\": [], \"message\": \"Polygon must have closed rings\", \"outcome\": \"reference_error\", \"sqlstate\": \"XX000\"}",
+  "rows": [],
+  "sql": "WITH g AS (SELECT ST_GeomFromEWKB(decode('00000000030000000100000004000000000000000000000000000000003ff0000000000000000000000000000000000000000000003ff000000000000080000000000000000000000000000000','hex')) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g)) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "XX000",
+  "unavailable_paths": []
+ },
+ {
+  "class": "reference_invalid",
+  "expected_outcome": "reference_error",
+  "input_wkb": "00000000030000000100000004000000000000000000000000000000003ff0000000000000000000000000000000000000000000003ff000000000000000000000000000008000000000000000",
+  "message": "Polygon must have closed rings",
+  "name": "closure_signed_zero_y_xdr",
+  "nonempty_points": [],
+  "outcome": "reference_error",
+  "paths": [
+   []
+  ],
+  "point_headers": [],
+  "raw_reference": "{\"rows\": [], \"message\": \"Polygon must have closed rings\", \"outcome\": \"reference_error\", \"sqlstate\": \"XX000\"}",
+  "rows": [],
+  "sql": "WITH g AS (SELECT ST_GeomFromEWKB(decode('00000000030000000100000004000000000000000000000000000000003ff0000000000000000000000000000000000000000000003ff000000000000000000000000000008000000000000000','hex')) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g)) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "XX000",
+  "unavailable_paths": []
+ },
+ {
+  "class": "logical",
+  "expected_outcome": "rows",
+  "input_wkb": "000000000300000001000000047ff800000000000000000000000000003ff0000000000000000000000000000000000000000000003ff00000000000007ff80000000000000000000000000000",
+  "name": "closure_nan_equal_xdr",
+  "nonempty_points": [],
+  "outcome": "rows",
+  "paths": [
+   []
+  ],
+  "point_headers": [],
+  "raw_reference": "{\"rows\": [{\"ewkb\": \"01030000000100000004000000000000000000f87f0000000000000000000000000000f03f00000000000000000000000000000000000000000000f03f000000000000f87f0000000000000000\", \"nodes\": [{\"axes\": 0, \"bits\": null, \"path\": [], \"srid\": 0, \"type\": \"ST_Polygon\", \"count\": 1, \"empty\": false, \"npoints\": 4}], \"ordinal\": 0, \"dump_paths\": [[]]}], \"outcome\": \"rows\", \"sqlstate\": \"00000\"}",
+  "rows": [
+   {
+    "dump_paths": [
+     []
+    ],
+    "ewkb": "01030000000100000004000000000000000000f87f0000000000000000000000000000f03f00000000000000000000000000000000000000000000f03f000000000000f87f0000000000000000",
+    "nodes": [
+     {
+      "axes": 0,
+      "bits": null,
+      "count": 1,
+      "empty": false,
+      "npoints": 4,
+      "path": [],
+      "srid": 0,
+      "type": "ST_Polygon"
+     }
+    ],
+    "ordinal": 0
+   }
+  ],
+  "sql": "WITH g AS (SELECT ST_GeomFromEWKB(decode('000000000300000001000000047ff800000000000000000000000000003ff0000000000000000000000000000000000000000000003ff00000000000007ff80000000000000000000000000000','hex')) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g)) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "00000",
+  "unavailable_paths": []
+ },
+ {
+  "class": "reference_invalid",
+  "expected_outcome": "reference_error",
+  "input_wkb": "000000000300000001000000047ff800000000000000000000000000003ff0000000000000000000000000000000000000000000003ff00000000000007ff80000000000010000000000000000",
+  "message": "Polygon must have closed rings",
+  "name": "closure_nan_distinct_xdr",
+  "nonempty_points": [],
+  "outcome": "reference_error",
+  "paths": [
+   []
+  ],
+  "point_headers": [],
+  "raw_reference": "{\"rows\": [], \"message\": \"Polygon must have closed rings\", \"outcome\": \"reference_error\", \"sqlstate\": \"XX000\"}",
+  "rows": [],
+  "sql": "WITH g AS (SELECT ST_GeomFromEWKB(decode('000000000300000001000000047ff800000000000000000000000000003ff0000000000000000000000000000000000000000000003ff00000000000007ff80000000000010000000000000000','hex')) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g)) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "XX000",
+  "unavailable_paths": []
+ },
+ {
+  "class": "logical",
+  "expected_outcome": "rows",
+  "input_wkb": "00800000030000000100000004000000000000000000000000000000003ff00000000000003ff00000000000000000000000000000400800000000000000000000000000003ff0000000000000401400000000000000000000000000000000000000000000401c000000000000",
+  "name": "closure_axes_1_xdr",
+  "nonempty_points": [],
+  "outcome": "rows",
+  "paths": [
+   []
+  ],
+  "point_headers": [],
+  "raw_reference": "{\"rows\": [{\"ewkb\": \"0103000080010000000400000000000000000000000000000000000000000000000000f03f000000000000f03f000000000000000000000000000008400000000000000000000000000000f03f0000000000001440000000000000000000000000000000000000000000001c40\", \"nodes\": [{\"axes\": 2, \"bits\": null, \"path\": [], \"srid\": 0, \"type\": \"ST_Polygon\", \"count\": 1, \"empty\": false, \"npoints\": 4}], \"ordinal\": 0, \"dump_paths\": [[]]}], \"outcome\": \"rows\", \"sqlstate\": \"00000\"}",
+  "rows": [
+   {
+    "dump_paths": [
+     []
+    ],
+    "ewkb": "0103000080010000000400000000000000000000000000000000000000000000000000f03f000000000000f03f000000000000000000000000000008400000000000000000000000000000f03f0000000000001440000000000000000000000000000000000000000000001c40",
+    "nodes": [
+     {
+      "axes": 2,
+      "bits": null,
+      "count": 1,
+      "empty": false,
+      "npoints": 4,
+      "path": [],
+      "srid": 0,
+      "type": "ST_Polygon"
+     }
+    ],
+    "ordinal": 0
+   }
+  ],
+  "sql": "WITH g AS (SELECT ST_GeomFromEWKB(decode('00800000030000000100000004000000000000000000000000000000003ff00000000000003ff00000000000000000000000000000400800000000000000000000000000003ff0000000000000401400000000000000000000000000000000000000000000401c000000000000','hex')) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g)) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "00000",
+  "unavailable_paths": []
+ },
+ {
+  "class": "logical",
+  "expected_outcome": "rows",
+  "input_wkb": "004000000300000001000000040000000000000000000000000000000040000000000000003ff00000000000000000000000000000401000000000000000000000000000003ff00000000000004018000000000000000000000000000000000000000000004020000000000000",
+  "name": "closure_axes_2_xdr",
+  "nonempty_points": [],
+  "outcome": "rows",
+  "paths": [
+   []
+  ],
+  "point_headers": [],
+  "raw_reference": "{\"rows\": [{\"ewkb\": \"01030000400100000004000000000000000000000000000000000000000000000000000040000000000000f03f000000000000000000000000000010400000000000000000000000000000f03f0000000000001840000000000000000000000000000000000000000000002040\", \"nodes\": [{\"axes\": 1, \"bits\": null, \"path\": [], \"srid\": 0, \"type\": \"ST_Polygon\", \"count\": 1, \"empty\": false, \"npoints\": 4}], \"ordinal\": 0, \"dump_paths\": [[]]}], \"outcome\": \"rows\", \"sqlstate\": \"00000\"}",
+  "rows": [
+   {
+    "dump_paths": [
+     []
+    ],
+    "ewkb": "01030000400100000004000000000000000000000000000000000000000000000000000040000000000000f03f000000000000000000000000000010400000000000000000000000000000f03f0000000000001840000000000000000000000000000000000000000000002040",
+    "nodes": [
+     {
+      "axes": 1,
+      "bits": null,
+      "count": 1,
+      "empty": false,
+      "npoints": 4,
+      "path": [],
+      "srid": 0,
+      "type": "ST_Polygon"
+     }
+    ],
+    "ordinal": 0
+   }
+  ],
+  "sql": "WITH g AS (SELECT ST_GeomFromEWKB(decode('004000000300000001000000040000000000000000000000000000000040000000000000003ff00000000000000000000000000000401000000000000000000000000000003ff00000000000004018000000000000000000000000000000000000000000004020000000000000','hex')) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g)) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "00000",
+  "unavailable_paths": []
+ },
+ {
+  "class": "logical",
+  "expected_outcome": "rows",
+  "input_wkb": "00c00000030000000100000004000000000000000000000000000000003ff000000000000040000000000000003ff000000000000000000000000000004008000000000000401000000000000000000000000000003ff00000000000004014000000000000401800000000000000000000000000000000000000000000401c0000000000004020000000000000",
+  "name": "closure_axes_3_xdr",
+  "nonempty_points": [],
+  "outcome": "rows",
+  "paths": [
+   []
+  ],
+  "point_headers": [],
+  "raw_reference": "{\"rows\": [{\"ewkb\": \"01030000c0010000000400000000000000000000000000000000000000000000000000f03f0000000000000040000000000000f03f0000000000000000000000000000084000000000000010400000000000000000000000000000f03f00000000000014400000000000001840000000000000000000000000000000000000000000001c400000000000002040\", \"nodes\": [{\"axes\": 3, \"bits\": null, \"path\": [], \"srid\": 0, \"type\": \"ST_Polygon\", \"count\": 1, \"empty\": false, \"npoints\": 4}], \"ordinal\": 0, \"dump_paths\": [[]]}], \"outcome\": \"rows\", \"sqlstate\": \"00000\"}",
+  "rows": [
+   {
+    "dump_paths": [
+     []
+    ],
+    "ewkb": "01030000c0010000000400000000000000000000000000000000000000000000000000f03f0000000000000040000000000000f03f0000000000000000000000000000084000000000000010400000000000000000000000000000f03f00000000000014400000000000001840000000000000000000000000000000000000000000001c400000000000002040",
+    "nodes": [
+     {
+      "axes": 3,
+      "bits": null,
+      "count": 1,
+      "empty": false,
+      "npoints": 4,
+      "path": [],
+      "srid": 0,
+      "type": "ST_Polygon"
+     }
+    ],
+    "ordinal": 0
+   }
+  ],
+  "sql": "WITH g AS (SELECT ST_GeomFromEWKB(decode('00c00000030000000100000004000000000000000000000000000000003ff000000000000040000000000000003ff000000000000000000000000000004008000000000000401000000000000000000000000000003ff00000000000004014000000000000401800000000000000000000000000000000000000000000401c0000000000004020000000000000','hex')) AS g) SELECT 0 AS ordinal,encode(ST_AsEWKB(g),'hex') AS ewkb,(SELECT jsonb_agg(jsonb_build_object('path',path,'empty',ST_IsEmpty(node),'npoints',ST_NPoints(node),'type',ST_GeometryType(node),'axes',ST_Zmflag(node),'srid',ST_SRID(node),'count',ST_NumGeometries(node),'bits',CASE WHEN ST_GeometryType(node)='ST_Point' THEN jsonb_build_array(encode(float8send(ST_X(node)),'hex'),encode(float8send(ST_Y(node)),'hex'),encode(float8send(ST_Z(node)),'hex'),encode(float8send(ST_M(node)),'hex')) END) ORDER BY path) FROM (VALUES (ARRAY[]::int[],g)) AS n(path,node)) AS nodes,(SELECT coalesce(jsonb_agg(path ORDER BY path),'[]'::jsonb) FROM ST_Dump(g)) AS dump_paths FROM g",
+  "sqlstate": "00000",
+  "unavailable_paths": []
+ }
+]

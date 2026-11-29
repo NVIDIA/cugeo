@@ -1,0 +1,262 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cugeo-raster.local/schemas/affine-baseline-packet-v1.json",
+  "title": "cugeo-raster AF1 stage-separated affine baseline evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "packet_type", "status", "reason", "generated_at", "identity", "source", "protocol", "lanes", "profiling", "conclusion"],
+  "properties": {
+    "$schema": {"const": "https://cugeo-raster.local/schemas/affine-baseline-packet-v1.json"},
+    "schema_version": {"const": 1},
+    "packet_type": {"const": "affine-stage-baseline"},
+    "status": {"enum": ["measured", "no-device", "unavailable", "failed"]},
+    "reason": {"type": ["string", "null"]},
+    "generated_at": {"type": "string", "minLength": 1},
+    "identity": {"$ref": "#/$defs/identity"},
+    "source": {"$ref": "#/$defs/source"},
+    "protocol": {"$ref": "#/$defs/protocol"},
+    "lanes": {"type": "array", "minItems": 25, "maxItems": 25, "items": {"$ref": "#/$defs/lane"}},
+    "profiling": {"$ref": "#/$defs/profiling"},
+    "conclusion": {"$ref": "#/$defs/conclusion"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "measured"}}, "required": ["status"]},
+      "then": {"properties": {
+        "reason": {"const": null},
+        "identity": {"properties": {"compiler": {"properties": {"status": {"const": "used"}}}, "benchmark_executable": {"properties": {"status": {"const": "used"}}}, "runtime": {"properties": {"status": {"const": "selected"}}}}},
+        "lanes": {"items": {"allOf": [{"$ref": "#/$defs/lane"}, {"properties": {"status": {"const": "measured"}}}]}}
+      }}
+    },
+    {
+      "if": {"properties": {"status": {"const": "no-device"}}, "required": ["status"]},
+      "then": {"properties": {
+        "reason": {"type": "string", "minLength": 1},
+        "identity": {"properties": {"runtime": {"properties": {"status": {"const": "no-device"}}}}},
+        "lanes": {"items": {"allOf": [{"$ref": "#/$defs/lane"}, {"properties": {"status": {"const": "no-device"}}}]}}
+      }}
+    },
+    {
+      "if": {"properties": {"status": {"const": "unavailable"}}, "required": ["status"]},
+      "then": {"properties": {"reason": {"type": "string", "minLength": 1}, "lanes": {"items": {"allOf": [{"$ref": "#/$defs/lane"}, {"properties": {"status": {"const": "unavailable"}}}]}}}}
+    },
+    {
+      "if": {"properties": {"status": {"const": "failed"}}, "required": ["status"]},
+      "then": {"properties": {"reason": {"type": "string", "minLength": 1}, "lanes": {"items": {"properties": {"status": {"enum": ["measured", "failed"]}}}, "contains": {"properties": {"status": {"const": "failed"}}, "required": ["status"]}, "minContains": 1}}}
+    }
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "artifact": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "path", "sha256", "version"],
+      "properties": {
+        "status": {"enum": ["used", "not-supplied", "unavailable"]},
+        "path": {"type": ["string", "null"]},
+        "sha256": {"anyOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+        "version": {"type": ["string", "null"]}
+      }
+    },
+    "device": {
+      "type": "object", "additionalProperties": false,
+      "required": ["ordinal", "uuid", "model", "driver_version", "runtime_version"],
+      "properties": {
+        "ordinal": {"type": "integer", "minimum": 0},
+        "uuid": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
+        "model": {"type": "string", "minLength": 1},
+        "driver_version": {"type": "integer", "minimum": 1},
+        "runtime_version": {"type": "integer", "minimum": 1}
+      }
+    },
+    "runtime": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "reason", "selected_device"],
+      "properties": {
+        "status": {"enum": ["selected", "no-device", "unavailable", "failed"]},
+        "reason": {"type": ["string", "null"]},
+        "selected_device": {"anyOf": [{"$ref": "#/$defs/device"}, {"type": "null"}]}
+      }
+    },
+    "identity": {
+      "type": "object", "additionalProperties": false,
+      "required": ["revision", "dirty", "dirty_paths", "dirty_source_sha256", "cargo_lock_sha256", "benchmark_source_sha256", "build_profile", "features", "compiled_sms", "compiler", "benchmark_executable", "runtime", "environment"],
+      "properties": {
+        "revision": {"type": ["string", "null"]},
+        "dirty": {"type": "boolean"},
+        "dirty_paths": {"type": "array", "items": {"type": "string"}},
+        "dirty_source_sha256": {"$ref": "#/$defs/sha256"},
+        "cargo_lock_sha256": {"anyOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+        "benchmark_source_sha256": {"$ref": "#/$defs/sha256"},
+        "build_profile": {"const": "release"},
+        "features": {"const": ["cuda"]},
+        "compiled_sms": {"type": ["array", "null"], "items": {"type": "string"}},
+        "compiler": {"$ref": "#/$defs/artifact"},
+        "benchmark_executable": {"$ref": "#/$defs/artifact"},
+        "runtime": {"$ref": "#/$defs/runtime"},
+        "environment": {"type": "object"}
+      }
+    },
+    "source": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "recipe", "seed", "generator_path", "generator_sha256", "provenance", "license"],
+      "properties": {
+        "kind": {"const": "deterministic-generated"},
+        "recipe": {"const": "uint16 value = (row_major_logical_index * 17 + 23) % 65521"},
+        "seed": {"const": null},
+        "generator_path": {"const": "benchmarks/benchmark_affine_stages.cu"},
+        "generator_sha256": {"$ref": "#/$defs/sha256"},
+        "provenance": {"const": "first-party cugeo-raster AF1 generated source; no external fixture bytes"},
+        "license": {"const": "Apache-2.0"}
+      }
+    },
+    "summary": {
+      "type": "object", "additionalProperties": false,
+      "required": ["median", "p10", "p90", "mad", "count"],
+      "properties": {
+        "median": {"type": ["number", "null"], "minimum": 0},
+        "p10": {"type": ["number", "null"], "minimum": 0},
+        "p90": {"type": ["number", "null"], "minimum": 0},
+        "mad": {"type": ["number", "null"], "minimum": 0},
+        "count": {"type": "integer", "minimum": 0}
+      }
+    },
+    "stage": {
+      "type": "object", "additionalProperties": false,
+      "required": ["availability", "clock", "boundary", "fusion", "samples_ns", "summary_ns"],
+      "properties": {
+        "availability": {"enum": ["measured", "fused", "unavailable"]},
+        "clock": {"enum": ["host-monotonic", "cuda-event-caller-stream", "none"]},
+        "boundary": {"type": "string", "minLength": 1},
+        "fusion": {"type": ["string", "null"]},
+        "samples_ns": {"type": "array", "items": {"type": "integer", "minimum": 0}},
+        "summary_ns": {"$ref": "#/$defs/summary"}
+      }
+    },
+    "protocol": {
+      "type": "object", "additionalProperties": false,
+      "required": ["output_squares", "bands", "layouts", "backends", "dtype", "interpolation", "transform", "warmups", "repetitions", "run_groups", "timeout_seconds", "stream", "cache_policy", "power_clock_controlled", "correctness_oracle", "thresholds"],
+      "properties": {
+        "output_squares": {"const": [64, 256, 512, 2048, 4096]},
+        "bands": {"const": [1, 3, 4]},
+        "layouts": {"const": ["pitched-bip", "pitched-bil", "pitched-bsq", "general-strided"]},
+        "backends": {"const": ["cuda-generic", "cuda-u16-bip-pixel-double"]},
+        "dtype": {"const": "uint16"},
+        "interpolation": {"const": "nearest"},
+        "transform": {"const": [0.375, 1.0, 0.0, 0.375, 0.0, 1.0]},
+        "warmups": {"const": 5},
+        "repetitions": {"const": 30},
+        "run_groups": {"const": 2},
+        "timeout_seconds": {"type": "integer", "minimum": 1},
+        "stream": {"const": "explicit-non-default"},
+        "cache_policy": {"const": "not-applicable-device-resident-compute"},
+        "power_clock_controlled": {"type": "boolean"},
+        "correctness_oracle": {"const": "exact-host-affine-v1-plus-cross-backend"},
+        "thresholds": {
+          "type": "object", "additionalProperties": false,
+          "required": ["compute_specialization_minimum_speedup", "representative_lane_count", "maximum_required_lane_regression"],
+          "properties": {
+            "compute_specialization_minimum_speedup": {"const": 1.15},
+            "representative_lane_count": {"const": 2},
+            "maximum_required_lane_regression": {"const": 0.05}
+          }
+        }
+      }
+    },
+    "workload": {
+      "type": "object", "additionalProperties": false,
+      "required": ["width", "height", "bands", "dtype", "layout", "backend", "interpolation", "transform", "source_row_stride_bytes", "destination_row_stride_bytes", "source_extent_bytes", "destination_extent_bytes", "logical_raster_bytes", "status_bytes", "validity_bytes", "launch_count"],
+      "properties": {
+        "width": {"enum": [64, 256, 512, 2048, 4096]}, "height": {"enum": [64, 256, 512, 2048, 4096]}, "bands": {"enum": [1, 3, 4]},
+        "dtype": {"const": "uint16"}, "layout": {"enum": ["pitched-bip", "pitched-bil", "pitched-bsq", "general-strided"]}, "backend": {"enum": ["cuda-generic", "cuda-u16-bip-pixel-double"]},
+        "interpolation": {"const": "nearest"}, "transform": {"const": [0.375, 1.0, 0.0, 0.375, 0.0, 1.0]},
+        "source_row_stride_bytes": {"type": ["integer", "null"], "minimum": 1}, "destination_row_stride_bytes": {"type": ["integer", "null"], "minimum": 1},
+        "source_extent_bytes": {"type": ["integer", "null"], "minimum": 1}, "destination_extent_bytes": {"type": ["integer", "null"], "minimum": 1},
+        "logical_raster_bytes": {"type": "integer", "minimum": 1}, "status_bytes": {"type": "integer", "minimum": 1}, "validity_bytes": {"type": "integer", "minimum": 1}, "launch_count": {"type": ["integer", "null"], "minimum": 1}
+      }
+    },
+    "correctness": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "pixels_exact", "status_exact", "validity_exact", "padding_exact", "unused_validity_bits_exact", "route_exact", "fingerprints"],
+      "properties": {
+        "status": {"enum": ["passed", "failed", "not-run"]}, "pixels_exact": {"type": ["boolean", "null"]}, "status_exact": {"type": ["boolean", "null"]}, "validity_exact": {"type": ["boolean", "null"]}, "padding_exact": {"type": ["boolean", "null"]}, "unused_validity_bits_exact": {"type": ["boolean", "null"]}, "route_exact": {"type": ["boolean", "null"]},
+        "fingerprints": {"type": "object", "additionalProperties": false, "required": ["algorithm", "source", "pixels", "status", "validity"], "properties": {
+          "algorithm": {"const": "fnv1a64-logical-order-v1"}, "source": {"type": ["string", "null"], "pattern": "^[0-9a-f]{16}$"}, "pixels": {"type": ["string", "null"], "pattern": "^[0-9a-f]{16}$"}, "status": {"type": ["string", "null"], "pattern": "^[0-9a-f]{16}$"}, "validity": {"type": ["string", "null"], "pattern": "^[0-9a-f]{16}$"}
+        }}
+      }
+    },
+    "resources": {
+      "type": "object", "additionalProperties": false,
+      "required": ["caller_allocation_count", "caller_capacity_bytes", "planned_live_bytes", "measured_peak_live_bytes", "cugeo_raster_allocation_count", "cugeo_raster_owned_bytes", "setup_h2d_bytes_excluded", "validation_d2h_bytes_excluded", "h2d_bytes_inside_timing", "d2h_bytes_inside_timing", "d2d_bytes_inside_timing", "known_foreign_bytes", "unknown_foreign_scope", "memory_budget_bytes", "capacity_one_byte_below_test"],
+      "properties": {
+        "caller_allocation_count": {"type": ["integer", "null"], "minimum": 0}, "caller_capacity_bytes": {"type": ["integer", "null"], "minimum": 0}, "planned_live_bytes": {"type": ["integer", "null"], "minimum": 0}, "measured_peak_live_bytes": {"type": ["integer", "null"], "minimum": 0},
+        "cugeo_raster_allocation_count": {"type": ["integer", "null"], "minimum": 0}, "cugeo_raster_owned_bytes": {"type": ["integer", "null"], "minimum": 0}, "setup_h2d_bytes_excluded": {"type": ["integer", "null"], "minimum": 0}, "validation_d2h_bytes_excluded": {"type": ["integer", "null"], "minimum": 0},
+        "h2d_bytes_inside_timing": {"type": ["integer", "null"], "minimum": 0}, "d2h_bytes_inside_timing": {"type": ["integer", "null"], "minimum": 0}, "d2d_bytes_inside_timing": {"type": ["integer", "null"], "minimum": 0}, "known_foreign_bytes": {"type": ["integer", "null"], "minimum": 0},
+        "unknown_foreign_scope": {"type": ["string", "null"]}, "memory_budget_bytes": {"type": ["integer", "null"], "minimum": 1}, "capacity_one_byte_below_test": {"enum": ["not-applicable-caller-owned", "not-run"]}
+      }
+    },
+    "route_receipt": {
+      "type": "object", "additionalProperties": false,
+      "required": ["route", "backend", "source_layout", "destination_layout", "logical_bytes", "output_bytes", "layout_conversion_bytes", "allocation_count", "allocated_bytes", "host_to_device_transfer_bytes", "device_to_host_transfer_bytes", "device_to_device_transfer_bytes", "fallback"],
+      "properties": {
+        "route": {"enum": [2, 4]}, "backend": {"enum": [2, 5]}, "source_layout": {"type": "integer", "minimum": 1}, "destination_layout": {"type": "integer", "minimum": 1}, "logical_bytes": {"type": "integer", "minimum": 1}, "output_bytes": {"type": "integer", "minimum": 1},
+        "layout_conversion_bytes": {"const": 0}, "allocation_count": {"const": 0}, "allocated_bytes": {"const": 0}, "host_to_device_transfer_bytes": {"const": 0}, "device_to_host_transfer_bytes": {"const": 0}, "device_to_device_transfer_bytes": {"const": 0}, "fallback": {"const": false}
+      }
+    },
+    "run_group": {
+      "type": "object", "additionalProperties": false,
+      "required": ["group", "submission_ns", "sampling_status_validity_device_ns", "device_completion_wait_ns", "caller_wall_ns"],
+      "properties": {
+        "group": {"enum": [1, 2]},
+        "submission_ns": {"type": "array", "minItems": 30, "maxItems": 30, "items": {"type": "integer", "minimum": 0}},
+        "sampling_status_validity_device_ns": {"type": "array", "minItems": 30, "maxItems": 30, "items": {"type": "integer", "minimum": 0}},
+        "device_completion_wait_ns": {"type": "array", "minItems": 30, "maxItems": 30, "items": {"type": "integer", "minimum": 0}},
+        "caller_wall_ns": {"type": "array", "minItems": 30, "maxItems": 30, "items": {"type": "integer", "minimum": 0}}
+      }
+    },
+    "lane": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "status", "reason", "workload", "runtime", "stages", "run_groups", "correctness", "resources", "route_receipt"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1}, "status": {"enum": ["measured", "no-device", "unavailable", "failed"]}, "reason": {"type": ["string", "null"]}, "workload": {"$ref": "#/$defs/workload"}, "runtime": {"anyOf": [{"$ref": "#/$defs/device"}, {"type": "null"}]},
+        "stages": {"type": "object", "additionalProperties": false, "required": ["plan", "prepare", "grid_generation", "submission", "sampling_status_validity", "device_completion_wait", "caller_wall"], "properties": {
+          "plan": {"$ref": "#/$defs/stage"}, "prepare": {"$ref": "#/$defs/stage"}, "grid_generation": {"$ref": "#/$defs/stage"}, "submission": {"$ref": "#/$defs/stage"}, "sampling_status_validity": {"$ref": "#/$defs/stage"}, "device_completion_wait": {"$ref": "#/$defs/stage"}, "caller_wall": {"$ref": "#/$defs/stage"}
+        }},
+        "run_groups": {"type": "array", "items": {"$ref": "#/$defs/run_group"}}, "correctness": {"$ref": "#/$defs/correctness"}, "resources": {"$ref": "#/$defs/resources"}, "route_receipt": {"anyOf": [{"$ref": "#/$defs/route_receipt"}, {"type": "null"}]}
+      },
+      "allOf": [{
+        "if": {"properties": {"status": {"const": "measured"}}, "required": ["status"]},
+        "then": {"properties": {
+          "reason": {"const": null}, "runtime": {"$ref": "#/$defs/device"},
+          "workload": {"properties": {"source_row_stride_bytes": {"type": "integer"}, "destination_row_stride_bytes": {"type": "integer"}, "source_extent_bytes": {"type": "integer"}, "destination_extent_bytes": {"type": "integer"}, "launch_count": {"type": "integer"}}},
+          "run_groups": {"minItems": 2, "maxItems": 2}, "route_receipt": {"$ref": "#/$defs/route_receipt"},
+          "correctness": {"properties": {"status": {"const": "passed"}, "pixels_exact": {"const": true}, "status_exact": {"const": true}, "validity_exact": {"const": true}, "padding_exact": {"const": true}, "unused_validity_bits_exact": {"const": true}, "route_exact": {"const": true}, "fingerprints": {"properties": {"source": {"type": "string"}, "pixels": {"type": "string"}, "status": {"type": "string"}, "validity": {"type": "string"}}}}},
+          "resources": {"properties": {"caller_allocation_count": {"type": "integer"}, "caller_capacity_bytes": {"type": "integer"}, "planned_live_bytes": {"type": "integer"}, "measured_peak_live_bytes": {"type": "integer"}, "cugeo_raster_allocation_count": {"type": "integer"}, "cugeo_raster_owned_bytes": {"type": "integer"}, "setup_h2d_bytes_excluded": {"type": "integer"}, "validation_d2h_bytes_excluded": {"type": "integer"}, "h2d_bytes_inside_timing": {"type": "integer"}, "d2h_bytes_inside_timing": {"type": "integer"}, "d2d_bytes_inside_timing": {"type": "integer"}, "known_foreign_bytes": {"type": "integer"}, "capacity_one_byte_below_test": {"const": "not-applicable-caller-owned"}}},
+          "stages": {"properties": {
+            "plan": {"properties": {"availability": {"const": "measured"}, "samples_ns": {"minItems": 5, "maxItems": 5}, "summary_ns": {"properties": {"count": {"const": 5}}}}},
+            "prepare": {"properties": {"availability": {"const": "measured"}, "samples_ns": {"minItems": 5, "maxItems": 5}, "summary_ns": {"properties": {"count": {"const": 5}}}}},
+            "grid_generation": {"properties": {"availability": {"const": "fused"}, "samples_ns": {"maxItems": 0}, "summary_ns": {"properties": {"count": {"const": 0}}}}},
+            "submission": {"properties": {"availability": {"const": "measured"}, "samples_ns": {"minItems": 60, "maxItems": 60}, "summary_ns": {"properties": {"count": {"const": 60}}}}},
+            "sampling_status_validity": {"properties": {"availability": {"const": "measured"}, "samples_ns": {"minItems": 60, "maxItems": 60}, "summary_ns": {"properties": {"count": {"const": 60}}}}},
+            "device_completion_wait": {"properties": {"availability": {"const": "measured"}, "samples_ns": {"minItems": 60, "maxItems": 60}, "summary_ns": {"properties": {"count": {"const": 60}}}}},
+            "caller_wall": {"properties": {"availability": {"const": "measured"}, "samples_ns": {"minItems": 60, "maxItems": 60}, "summary_ns": {"properties": {"count": {"const": 60}}}}}
+          }}
+        }},
+        "else": {"properties": {
+          "reason": {"type": "string", "minLength": 1}, "runtime": {"const": null}, "run_groups": {"maxItems": 0}, "route_receipt": {"const": null},
+          "workload": {"properties": {"source_row_stride_bytes": {"const": null}, "destination_row_stride_bytes": {"const": null}, "source_extent_bytes": {"const": null}, "destination_extent_bytes": {"const": null}, "launch_count": {"const": null}}},
+          "resources": {"properties": {"caller_allocation_count": {"const": null}, "caller_capacity_bytes": {"const": null}, "planned_live_bytes": {"const": null}, "measured_peak_live_bytes": {"const": null}, "cugeo_raster_allocation_count": {"const": null}, "cugeo_raster_owned_bytes": {"const": null}, "setup_h2d_bytes_excluded": {"const": null}, "validation_d2h_bytes_excluded": {"const": null}, "h2d_bytes_inside_timing": {"const": null}, "d2h_bytes_inside_timing": {"const": null}, "d2d_bytes_inside_timing": {"const": null}, "known_foreign_bytes": {"const": null}, "memory_budget_bytes": {"const": null}, "capacity_one_byte_below_test": {"const": "not-run"}}},
+          "correctness": {"properties": {"status": {"const": "not-run"}, "pixels_exact": {"const": null}, "status_exact": {"const": null}, "validity_exact": {"const": null}, "padding_exact": {"const": null}, "unused_validity_bits_exact": {"const": null}, "route_exact": {"const": null}, "fingerprints": {"properties": {"source": {"const": null}, "pixels": {"const": null}, "status": {"const": null}, "validity": {"const": null}}}}},
+          "stages": {"properties": {
+            "plan": {"properties": {"samples_ns": {"maxItems": 0}, "summary_ns": {"properties": {"count": {"const": 0}}}}}, "prepare": {"properties": {"samples_ns": {"maxItems": 0}, "summary_ns": {"properties": {"count": {"const": 0}}}}}, "grid_generation": {"properties": {"samples_ns": {"maxItems": 0}, "summary_ns": {"properties": {"count": {"const": 0}}}}}, "submission": {"properties": {"samples_ns": {"maxItems": 0}, "summary_ns": {"properties": {"count": {"const": 0}}}}}, "sampling_status_validity": {"properties": {"samples_ns": {"maxItems": 0}, "summary_ns": {"properties": {"count": {"const": 0}}}}}, "device_completion_wait": {"properties": {"samples_ns": {"maxItems": 0}, "summary_ns": {"properties": {"count": {"const": 0}}}}}, "caller_wall": {"properties": {"samples_ns": {"maxItems": 0}, "summary_ns": {"properties": {"count": {"const": 0}}}}}
+          }}
+        }}
+      }]
+    },
+    "profiling": {"type": "object", "additionalProperties": false, "required": ["status", "reason", "representative_lanes", "nsys_commands", "ncu_commands", "requested_metrics", "artifact_policy"], "properties": {
+      "status": {"enum": ["captured", "not-captured"]}, "reason": {"type": ["string", "null"]}, "representative_lanes": {"type": "array", "items": {"type": "string"}}, "nsys_commands": {"type": "array", "items": {"type": "array", "items": {"type": "string"}}}, "ncu_commands": {"type": "array", "items": {"type": "array", "items": {"type": "string"}}}, "requested_metrics": {"type": "array", "minItems": 1, "items": {"type": "string"}}, "artifact_policy": {"const": "write-under-ignored-artifacts/af1-only"}
+    }},
+    "conclusion": {"type": "object", "additionalProperties": false, "required": ["promotion_decision", "bottlenecks", "claims_allowed", "remaining_gate"], "properties": {
+      "promotion_decision": {"enum": ["none-baseline-only", "blocked-no-device", "blocked-unavailable", "blocked-failed-run"]}, "bottlenecks": {"type": "array", "items": {"type": "object"}}, "claims_allowed": {"type": "array", "items": {"type": "string"}}, "remaining_gate": {"type": ["string", "null"]}
+    }}
+  }
+}

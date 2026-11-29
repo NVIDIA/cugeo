@@ -1,0 +1,4 @@
+SELECT COUNT(*) AS n
+FROM (
+  SELECT 1 FROM points p ORDER BY p.p_id LIMIT 4
+) s

@@ -1,0 +1,92 @@
+{
+ "answers": {
+  "rows": [
+   [
+    "0",
+    "0",
+    "",
+    "3000ff",
+    "0"
+   ],
+   [
+    "1",
+    "1",
+    "61",
+    "3100ff",
+    "7"
+   ],
+   [
+    "2",
+    "2",
+    "610062",
+    "3200ff",
+    "14"
+   ],
+   [
+    "3",
+    "3",
+    "610063",
+    "3300ff",
+    "21"
+   ],
+   [
+    "4",
+    "4",
+    "636166c3a9",
+    "3400ff",
+    "28"
+   ],
+   [
+    "5",
+    "5",
+    "e69db1e4baac",
+    "3500ff",
+    "35"
+   ],
+   [
+    "6",
+    "6",
+    "f09f8c8d",
+    "3600ff",
+    "42"
+   ],
+   [
+    "7",
+    "7",
+    "787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787861",
+    "3700ff",
+    "49"
+   ],
+   [
+    "8",
+    "8",
+    "787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787862",
+    "3800ff",
+    "56"
+   ]
+  ],
+  "text_equals_bytes": true
+ },
+ "capture_sha256": "30e512ec64a3aae2dcd5c13d99cf92e16cb5e237ac7d73510634fb973137cc5c",
+ "generator": "backends/cudf/tests/fixtures/parquet_text/generate.py",
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\" TOPOLOGY",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "fixtures.inc": "3642e8b02bf5d5382831adb0d384ef0ab7f43a3d2e3e8636ee1df29e343b8a15"
+ },
+ "statistics": [
+  "legacy",
+  "mixed",
+  "unordered",
+  "truncated"
+ ]
+}

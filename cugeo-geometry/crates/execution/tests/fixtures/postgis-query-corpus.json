@@ -1,0 +1,711 @@
+{
+  "schema_version": 1,
+  "corpus_version": "postgis-query-corpus",
+  "purpose": "Target-state query shapes for future spatial-execution tests. Inclusion does not imply current frontend, planner, or backend support.",
+  "reference_profile": "PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2) with PostGIS 3.6.4 94d984b",
+  "scope": "Two-dimensional vector geometry and geography analytics",
+  "non_goals": [
+    "3D computation",
+    "curved geometry types",
+    "TIN, polyhedral, or other surface types",
+    "raster",
+    "PostGIS topology extension"
+  ],
+  "comparison_defaults": {
+    "unordered_rows": "bag equality unless ORDER BY is present",
+    "scalar": "PostgreSQL type and value equality",
+    "geometry": "operation-specific; record exact EWKB, normalized topology, or numeric tolerance before promoting a case to a correctness gate",
+    "errors": "SQLSTATE and error phase"
+  },
+  "catalog": [
+    "observations(id bigint, group_id bigint, category text, observed_at timestamptz, value double precision, radius_m double precision, geom geometry(Point,3857), geog geography(Point,4326))",
+    "facilities(id bigint, category text, capacity integer, geom geometry(Point,3857), geog geography(Point,4326))",
+    "roads(id bigint, class text, speed_limit integer, geom geometry(LineString,3857))",
+    "regions(id bigint, parent_id bigint, name text, population bigint, geom geometry(MultiPolygon,3857), geog geography(MultiPolygon,4326))",
+    "parcels(id bigint, owner_id bigint, land_use text, assessed_value numeric, geom geometry(Polygon,3857))",
+    "features(id bigint, group_id bigint, category text, geom geometry(Geometry,3857))"
+  ],
+  "cases": [
+    {
+      "id": "inspect-geometry-metadata",
+      "category": "inspection",
+      "priority": "core",
+      "sql": "SELECT id, ST_GeometryType(geom) AS geometry_type, ST_SRID(geom) AS srid, ST_IsEmpty(geom) AS is_empty FROM features",
+      "focus": ["type metadata", "SRID", "empty geometry"]
+    },
+    {
+      "id": "extract-point-coordinates",
+      "category": "inspection",
+      "priority": "core",
+      "sql": "SELECT id, ST_X(geom) AS x, ST_Y(geom) AS y FROM observations WHERE geom IS NOT NULL AND NOT ST_IsEmpty(geom)",
+      "focus": ["coordinate accessors", "NULL filter", "empty filter"]
+    },
+    {
+      "id": "inspect-geometry-structure",
+      "category": "inspection",
+      "priority": "broad",
+      "sql": "SELECT id, ST_NPoints(geom) AS points, ST_NumGeometries(geom) AS parts FROM features",
+      "focus": ["structural accessors", "mixed geometry"]
+    },
+    {
+      "id": "inspect-polygon-rings",
+      "category": "inspection",
+      "priority": "broad",
+      "sql": "SELECT id, ST_NumInteriorRings(geom) AS holes FROM parcels",
+      "focus": ["polygon holes", "structural accessor"]
+    },
+    {
+      "id": "serialize-results",
+      "category": "interchange",
+      "priority": "core",
+      "sql": "SELECT id, ST_AsEWKB(geom) AS ewkb, ST_AsGeoJSON(geom, 9) AS geojson FROM features",
+      "focus": ["EWKB output", "GeoJSON output", "NULL propagation"]
+    },
+    {
+      "id": "parse-external-geometry",
+      "category": "interchange",
+      "priority": "broad",
+      "sql": "SELECT ST_SetSRID(ST_GeomFromGeoJSON('{\"type\":\"Point\",\"coordinates\":[1,2]}'), 3857) AS geom",
+      "focus": ["GeoJSON input", "SRID assignment", "constant expression"]
+    },
+    {
+      "id": "predicate-intersects",
+      "category": "predicates",
+      "priority": "core",
+      "sql": "SELECT p.id, r.id AS region_id FROM observations p JOIN regions r ON ST_Intersects(p.geom, r.geom)",
+      "focus": ["ST_Intersects", "point-in-polygon join", "boundary inclusion", "multiplicity"]
+    },
+    {
+      "id": "predicate-within",
+      "category": "predicates",
+      "priority": "core",
+      "sql": "SELECT p.id, r.id AS region_id FROM observations p JOIN regions r ON ST_Within(p.geom, r.geom)",
+      "focus": ["ST_Within", "boundary exclusion", "operand direction"]
+    },
+    {
+      "id": "predicate-contains",
+      "category": "predicates",
+      "priority": "core",
+      "sql": "SELECT r.id, p.id AS observation_id FROM regions r JOIN observations p ON ST_Contains(r.geom, p.geom)",
+      "focus": ["ST_Contains", "interior semantics", "operand direction"]
+    },
+    {
+      "id": "predicate-covers",
+      "category": "predicates",
+      "priority": "core",
+      "sql": "SELECT r.id, p.id AS observation_id FROM regions r JOIN observations p ON ST_Covers(r.geom, p.geom)",
+      "focus": ["ST_Covers", "boundary inclusion", "empty behavior"]
+    },
+    {
+      "id": "predicate-covered-by",
+      "category": "predicates",
+      "priority": "broad",
+      "sql": "SELECT p.id, r.id AS region_id FROM observations p JOIN regions r ON ST_CoveredBy(p.geom, r.geom)",
+      "focus": ["ST_CoveredBy", "operand direction"]
+    },
+    {
+      "id": "predicate-contains-properly",
+      "category": "predicates",
+      "priority": "broad",
+      "sql": "SELECT r.id, p.id AS parcel_id FROM regions r JOIN parcels p ON ST_ContainsProperly(r.geom, p.geom)",
+      "focus": ["ST_ContainsProperly", "polygon relationship"]
+    },
+    {
+      "id": "predicate-touches",
+      "category": "predicates",
+      "priority": "core",
+      "sql": "SELECT a.id, b.id FROM parcels a JOIN parcels b ON a.id < b.id AND ST_Touches(a.geom, b.geom)",
+      "focus": ["ST_Touches", "self join", "symmetric pair deduplication"]
+    },
+    {
+      "id": "predicate-overlaps",
+      "category": "predicates",
+      "priority": "core",
+      "sql": "SELECT a.id, b.id FROM parcels a JOIN parcels b ON a.id < b.id AND ST_Overlaps(a.geom, b.geom)",
+      "focus": ["ST_Overlaps", "polygon self join", "pair multiplicity"]
+    },
+    {
+      "id": "predicate-crosses",
+      "category": "predicates",
+      "priority": "broad",
+      "sql": "SELECT rd.id, r.id AS region_id FROM roads rd JOIN regions r ON ST_Crosses(rd.geom, r.geom)",
+      "focus": ["ST_Crosses", "line-polygon join"]
+    },
+    {
+      "id": "predicate-disjoint",
+      "category": "predicates",
+      "priority": "broad",
+      "sql": "SELECT f.id, r.id AS region_id FROM facilities f CROSS JOIN regions r WHERE ST_Disjoint(f.geom, r.geom)",
+      "focus": ["ST_Disjoint", "negative spatial relation", "large output risk"]
+    },
+    {
+      "id": "predicate-equals",
+      "category": "predicates",
+      "priority": "broad",
+      "sql": "SELECT a.id, b.id FROM features a JOIN features b ON a.id < b.id AND ST_Equals(a.geom, b.geom)",
+      "focus": ["ST_Equals", "topological equality", "self join"]
+    },
+    {
+      "id": "predicate-relate-mask",
+      "category": "predicates",
+      "priority": "advanced",
+      "sql": "SELECT a.id, b.id FROM parcels a JOIN parcels b ON a.id < b.id AND ST_Relate(a.geom, b.geom, 'T********')",
+      "focus": ["DE-9IM mask", "general relation"]
+    },
+    {
+      "id": "predicate-relate-matrix",
+      "category": "predicates",
+      "priority": "advanced",
+      "sql": "SELECT a.id, b.id, ST_Relate(a.geom, b.geom) AS de9im FROM parcels a JOIN parcels b ON a.id < b.id AND a.geom && b.geom",
+      "focus": ["DE-9IM result", "explicit bounding-box prefilter"]
+    },
+    {
+      "id": "bbox-filter",
+      "category": "predicates",
+      "priority": "core",
+      "sql": "SELECT id FROM features WHERE geom && ST_MakeEnvelope(0, 0, 1000, 1000, 3857)",
+      "focus": ["bounding-box operator", "index filter", "false-positive candidates"]
+    },
+    {
+      "id": "geofence-assignment-count",
+      "category": "spatial-joins",
+      "priority": "core",
+      "sql": "SELECT r.id, count(*) AS observation_count FROM observations o JOIN regions r ON ST_Intersects(o.geom, r.geom) GROUP BY r.id",
+      "focus": ["spatial join", "grouped count", "duplicate rows", "NULL geometry"]
+    },
+    {
+      "id": "geofence-assignment-with-attributes",
+      "category": "spatial-joins",
+      "priority": "core",
+      "sql": "SELECT r.id, o.category, count(*) AS observation_count, avg(o.value) AS mean_value FROM observations o JOIN regions r ON ST_Covers(r.geom, o.geom) WHERE o.observed_at >= timestamptz '2025-01-01 00:00:00+00' GROUP BY r.id, o.category",
+      "focus": ["pre-join filter", "multi-key grouping", "average", "boundary inclusion"]
+    },
+    {
+      "id": "left-spatial-join",
+      "category": "spatial-joins",
+      "priority": "core",
+      "sql": "SELECT o.id, r.id AS region_id FROM observations o LEFT JOIN regions r ON ST_Intersects(o.geom, r.geom)",
+      "focus": ["left join", "unmatched row preservation", "one-to-many result"]
+    },
+    {
+      "id": "spatial-semijoin",
+      "category": "spatial-joins",
+      "priority": "core",
+      "sql": "SELECT p.* FROM parcels p WHERE EXISTS (SELECT 1 FROM regions r WHERE r.name = 'target' AND ST_Intersects(p.geom, r.geom))",
+      "focus": ["EXISTS", "spatial semijoin", "duplicate suppression"]
+    },
+    {
+      "id": "spatial-antijoin",
+      "category": "spatial-joins",
+      "priority": "core",
+      "sql": "SELECT p.* FROM parcels p WHERE NOT EXISTS (SELECT 1 FROM regions r WHERE r.name = 'protected' AND ST_Intersects(p.geom, r.geom))",
+      "focus": ["NOT EXISTS", "spatial antijoin", "NULL-safe exclusion"]
+    },
+    {
+      "id": "spatial-join-distinct-left",
+      "category": "spatial-joins",
+      "priority": "broad",
+      "sql": "SELECT DISTINCT o.id FROM observations o JOIN regions r ON ST_Intersects(o.geom, r.geom)",
+      "focus": ["many-to-many join", "DISTINCT", "left identity"]
+    },
+    {
+      "id": "multi-stage-spatial-join",
+      "category": "spatial-joins",
+      "priority": "advanced",
+      "sql": "SELECT r.id, count(DISTINCT o.id) AS observations, count(DISTINCT f.id) AS facilities FROM regions r LEFT JOIN observations o ON ST_Covers(r.geom, o.geom) LEFT JOIN facilities f ON ST_Covers(r.geom, f.geom) GROUP BY r.id",
+      "focus": ["two spatial joins", "left joins", "distinct aggregates", "fanout control"]
+    },
+    {
+      "id": "post-join-spatial-filter",
+      "category": "spatial-joins",
+      "priority": "broad",
+      "sql": "SELECT o.id, r.id FROM observations o JOIN regions r ON ST_Intersects(o.geom, r.geom) WHERE ST_Distance(o.geom, ST_Centroid(r.geom)) < 500",
+      "focus": ["join then filter", "derived geometry", "distance"]
+    },
+    {
+      "id": "planar-radius-search",
+      "category": "distance-and-nearest",
+      "priority": "core",
+      "sql": "SELECT id, ST_Distance(geom, ST_SetSRID(ST_Point(500, 500), 3857)) AS distance_m FROM facilities WHERE ST_DWithin(geom, ST_SetSRID(ST_Point(500, 500), 3857), 1000) ORDER BY distance_m, id",
+      "focus": ["ST_DWithin", "ST_Distance", "filter and exact order", "ties"]
+    },
+    {
+      "id": "per-row-variable-radius",
+      "category": "distance-and-nearest",
+      "priority": "core",
+      "sql": "SELECT o.id, f.id AS facility_id FROM observations o JOIN facilities f ON ST_DWithin(o.geom, f.geom, o.radius_m)",
+      "focus": ["variable radius", "distance join", "NULL radius", "negative radius error"]
+    },
+    {
+      "id": "nearest-fixed-point-knn",
+      "category": "distance-and-nearest",
+      "priority": "core",
+      "sql": "SELECT id, geom <-> ST_SetSRID(ST_Point(500, 500), 3857) AS distance_m FROM facilities ORDER BY geom <-> ST_SetSRID(ST_Point(500, 500), 3857), id LIMIT 10",
+      "focus": ["KNN operator", "ORDER BY", "LIMIT", "deterministic ties"]
+    },
+    {
+      "id": "nearest-neighbor-lateral",
+      "category": "distance-and-nearest",
+      "priority": "core",
+      "sql": "SELECT o.id, n.id AS facility_id, n.distance_m FROM observations o CROSS JOIN LATERAL (SELECT f.id, ST_Distance(o.geom, f.geom) AS distance_m FROM facilities f ORDER BY o.geom <-> f.geom, f.id LIMIT 1) n",
+      "focus": ["LATERAL", "KNN join", "nearest per row", "tie breaking"]
+    },
+    {
+      "id": "nearest-neighbors-within-cap",
+      "category": "distance-and-nearest",
+      "priority": "broad",
+      "sql": "SELECT o.id, n.id AS facility_id, n.distance_m FROM observations o LEFT JOIN LATERAL (SELECT f.id, ST_Distance(o.geom, f.geom) AS distance_m FROM facilities f WHERE ST_DWithin(o.geom, f.geom, 5000) ORDER BY o.geom <-> f.geom, f.id LIMIT 3) n ON true",
+      "focus": ["bounded KNN join", "top-k per row", "left lateral join", "unmatched rows"]
+    },
+    {
+      "id": "closest-point-and-shortest-line",
+      "category": "distance-and-nearest",
+      "priority": "broad",
+      "sql": "SELECT o.id, rd.id AS road_id, ST_ClosestPoint(rd.geom, o.geom) AS snapped_point, ST_ShortestLine(o.geom, rd.geom) AS connector FROM observations o JOIN roads rd ON ST_DWithin(o.geom, rd.geom, 100)",
+      "focus": ["closest point", "shortest line", "distance join", "geometry output"]
+    },
+    {
+      "id": "shape-similarity-distances",
+      "category": "distance-and-nearest",
+      "priority": "advanced",
+      "sql": "SELECT a.id, b.id, ST_HausdorffDistance(a.geom, b.geom) AS hausdorff, ST_FrechetDistance(a.geom, b.geom) AS frechet FROM roads a JOIN roads b ON a.id < b.id AND a.geom && ST_Expand(b.geom, 1000)",
+      "focus": ["Hausdorff distance", "Frechet distance", "candidate prefilter"]
+    },
+    {
+      "id": "planar-area-and-perimeter",
+      "category": "measurement",
+      "priority": "core",
+      "sql": "SELECT id, ST_Area(geom) AS area_m2, ST_Perimeter(geom) AS perimeter_m FROM parcels",
+      "focus": ["area", "perimeter", "planar units", "empty geometry"]
+    },
+    {
+      "id": "line-length",
+      "category": "measurement",
+      "priority": "core",
+      "sql": "SELECT id, ST_Length(geom) AS length_m FROM roads",
+      "focus": ["line length", "planar units"]
+    },
+    {
+      "id": "line-fraction-and-interpolation",
+      "category": "measurement",
+      "priority": "broad",
+      "sql": "SELECT rd.id, o.id, ST_LineLocatePoint(rd.geom, o.geom) AS fraction, ST_LineInterpolatePoint(rd.geom, ST_LineLocatePoint(rd.geom, o.geom)) AS projected FROM roads rd JOIN observations o ON ST_DWithin(rd.geom, o.geom, 100)",
+      "focus": ["linear referencing", "projection to line", "repeated expression"]
+    },
+    {
+      "id": "azimuth-between-points",
+      "category": "measurement",
+      "priority": "broad",
+      "sql": "SELECT a.id, b.id, ST_Azimuth(a.geom, b.geom) AS azimuth FROM observations a JOIN observations b ON a.id < b.id AND ST_DWithin(a.geom, b.geom, 1000)",
+      "focus": ["azimuth", "point pairs", "NULL for coincident points"]
+    },
+    {
+      "id": "centroid-and-point-on-surface",
+      "category": "derived-geometry",
+      "priority": "core",
+      "sql": "SELECT id, ST_Centroid(geom) AS centroid, ST_PointOnSurface(geom) AS interior_point FROM regions",
+      "focus": ["centroid", "point on surface", "multipolygon", "geometry output"]
+    },
+    {
+      "id": "envelope-and-oriented-envelope",
+      "category": "derived-geometry",
+      "priority": "broad",
+      "sql": "SELECT id, ST_Envelope(geom) AS envelope, ST_OrientedEnvelope(geom) AS oriented_envelope FROM features",
+      "focus": ["axis-aligned envelope", "minimum rotated rectangle", "degenerate output types"]
+    },
+    {
+      "id": "convex-and-concave-hulls",
+      "category": "derived-geometry",
+      "priority": "broad",
+      "sql": "SELECT group_id, ST_ConvexHull(ST_Collect(geom)) AS convex_hull, ST_ConcaveHull(ST_Collect(geom), 0.8, false) AS concave_hull FROM observations GROUP BY group_id",
+      "focus": ["geometry aggregation", "convex hull", "concave hull", "degenerate groups"]
+    },
+    {
+      "id": "minimum-bounding-circle",
+      "category": "derived-geometry",
+      "priority": "advanced",
+      "sql": "SELECT group_id, ST_MinimumBoundingCircle(ST_Collect(geom)) AS circle FROM observations GROUP BY group_id",
+      "focus": ["minimum bounding circle", "grouped geometry output"]
+    },
+    {
+      "id": "fixed-buffer",
+      "category": "constructive",
+      "priority": "core",
+      "sql": "SELECT id, ST_Buffer(geom, 250) AS service_area FROM facilities",
+      "focus": ["buffer", "point-to-polygon", "planar units"]
+    },
+    {
+      "id": "variable-buffer",
+      "category": "constructive",
+      "priority": "broad",
+      "sql": "SELECT id, ST_Buffer(geom, radius_m, 'quad_segs=8') AS footprint FROM observations WHERE radius_m >= 0",
+      "focus": ["variable buffer", "buffer style", "attribute filter"]
+    },
+    {
+      "id": "parcel-region-intersection",
+      "category": "overlay",
+      "priority": "core",
+      "sql": "SELECT p.id, r.id AS region_id, ST_Intersection(p.geom, r.geom) AS clipped_geom FROM parcels p JOIN regions r ON ST_Intersects(p.geom, r.geom)",
+      "focus": ["intersection overlay", "polygon-polygon join", "mixed-dimensional output"]
+    },
+    {
+      "id": "parcel-region-intersection-area",
+      "category": "overlay",
+      "priority": "core",
+      "sql": "SELECT p.id, r.id AS region_id, ST_Area(ST_Intersection(p.geom, r.geom)) AS overlap_area FROM parcels p JOIN regions r ON ST_Intersects(p.geom, r.geom)",
+      "focus": ["overlay measurement", "expression composition", "zero-area boundary hits"]
+    },
+    {
+      "id": "polygon-iou",
+      "category": "overlay",
+      "priority": "broad",
+      "sql": "SELECT a.id, b.id, ST_Area(ST_Intersection(a.geom, b.geom)) / NULLIF(ST_Area(ST_Union(a.geom, b.geom)), 0) AS iou FROM parcels a JOIN parcels b ON a.id < b.id AND ST_Intersects(a.geom, b.geom)",
+      "focus": ["intersection over union", "numeric arithmetic", "division by zero guard"]
+    },
+    {
+      "id": "difference-exclusion-zones",
+      "category": "overlay",
+      "priority": "core",
+      "sql": "SELECT p.id, ST_Difference(p.geom, ST_UnaryUnion(ST_Collect(r.geom))) AS buildable_geom FROM parcels p LEFT JOIN regions r ON r.name = 'excluded' AND ST_Intersects(p.geom, r.geom) GROUP BY p.id, p.geom",
+      "focus": ["difference", "grouped union", "left join", "no-overlap case"]
+    },
+    {
+      "id": "symmetric-difference",
+      "category": "overlay",
+      "priority": "broad",
+      "sql": "SELECT a.id, b.id, ST_SymDifference(a.geom, b.geom) AS changed_area FROM parcels a JOIN parcels b ON a.id < b.id AND a.geom && b.geom",
+      "focus": ["symmetric difference", "geometry output"]
+    },
+    {
+      "id": "grid-snapped-intersection",
+      "category": "overlay",
+      "priority": "advanced",
+      "sql": "SELECT p.id, r.id, ST_Intersection(ST_ReducePrecision(p.geom, 0.01), ST_ReducePrecision(r.geom, 0.01), 0.01) AS clipped_geom FROM parcels p JOIN regions r ON ST_Intersects(p.geom, r.geom)",
+      "focus": ["precision grid", "overlay robustness", "coordinate determinism"]
+    },
+    {
+      "id": "split-roads-at-region-boundary",
+      "category": "overlay",
+      "priority": "advanced",
+      "sql": "SELECT rd.id, r.id AS region_id, ST_Split(rd.geom, ST_Boundary(r.geom)) AS pieces FROM roads rd JOIN regions r ON ST_Intersects(rd.geom, r.geom)",
+      "focus": ["line split", "boundary extraction", "geometry collection output"]
+    },
+    {
+      "id": "clip-to-box",
+      "category": "overlay",
+      "priority": "broad",
+      "sql": "SELECT id, ST_ClipByBox2D(geom, ST_MakeEnvelope(0, 0, 1000, 1000, 3857)::box2d) AS clipped_geom FROM features WHERE geom && ST_MakeEnvelope(0, 0, 1000, 1000, 3857)",
+      "focus": ["box clipping", "bounding-box filter", "mixed geometry"]
+    },
+    {
+      "id": "collect-by-group",
+      "category": "spatial-aggregation",
+      "priority": "core",
+      "sql": "SELECT group_id, ST_Collect(geom ORDER BY id) AS geometries FROM observations GROUP BY group_id",
+      "focus": ["ST_Collect aggregate", "aggregate ordering", "NULL geometry"]
+    },
+    {
+      "id": "dissolve-by-land-use",
+      "category": "spatial-aggregation",
+      "priority": "core",
+      "sql": "SELECT land_use, ST_Union(geom) AS dissolved_geom FROM parcels GROUP BY land_use",
+      "focus": ["aggregate union", "dissolve", "grouping"]
+    },
+    {
+      "id": "unary-union-collected-lines",
+      "category": "spatial-aggregation",
+      "priority": "broad",
+      "sql": "SELECT class, ST_UnaryUnion(ST_Collect(geom)) AS noded_network FROM roads GROUP BY class",
+      "focus": ["collect", "unary union", "line noding"]
+    },
+    {
+      "id": "coverage-union",
+      "category": "spatial-aggregation",
+      "priority": "advanced",
+      "sql": "SELECT land_use, ST_CoverageUnion(geom) AS coverage FROM parcels GROUP BY land_use",
+      "focus": ["coverage union", "non-overlapping coverage precondition"]
+    },
+    {
+      "id": "aggregate-extent",
+      "category": "spatial-aggregation",
+      "priority": "core",
+      "sql": "SELECT category, ST_Extent(geom) AS bounds FROM features GROUP BY category",
+      "focus": ["bounding-box aggregate", "grouping", "box output"]
+    },
+    {
+      "id": "road-line-merge",
+      "category": "spatial-aggregation",
+      "priority": "broad",
+      "sql": "SELECT class, ST_LineMerge(ST_UnaryUnion(ST_Collect(geom))) AS merged_geom FROM roads GROUP BY class",
+      "focus": ["line dissolve", "line merge", "multipart output"]
+    },
+    {
+      "id": "validate-geometries",
+      "category": "quality-and-repair",
+      "priority": "core",
+      "sql": "SELECT id, (ST_IsValidDetail(geom, 0)).valid AS valid, (ST_IsValidDetail(geom, 0)).reason AS reason, (ST_IsValidDetail(geom, 0)).location AS location FROM features",
+      "focus": ["validity", "composite result", "invalid geometry", "NULL geometry"]
+    },
+    {
+      "id": "repair-invalid-geometries",
+      "category": "quality-and-repair",
+      "priority": "core",
+      "sql": "SELECT id, CASE WHEN ST_IsValid(geom) THEN geom ELSE ST_MakeValid(geom) END AS valid_geom FROM features",
+      "focus": ["make valid", "conditional expression", "possible type change"]
+    },
+    {
+      "id": "snap-to-grid",
+      "category": "quality-and-repair",
+      "priority": "broad",
+      "sql": "SELECT id, ST_SnapToGrid(geom, 0.01) AS snapped_geom FROM features",
+      "focus": ["precision reduction", "collapsed geometry", "mixed geometry"]
+    },
+    {
+      "id": "reduce-precision",
+      "category": "quality-and-repair",
+      "priority": "broad",
+      "sql": "SELECT id, ST_ReducePrecision(geom, 0.01) AS reduced_geom FROM features",
+      "focus": ["valid precision reduction", "geometry output"]
+    },
+    {
+      "id": "simplify-lines",
+      "category": "quality-and-repair",
+      "priority": "core",
+      "sql": "SELECT id, ST_Simplify(geom, 5.0) AS simplified_geom FROM roads",
+      "focus": ["Douglas-Peucker simplification", "line output", "collapsed geometry"]
+    },
+    {
+      "id": "simplify-polygons-preserve-topology",
+      "category": "quality-and-repair",
+      "priority": "core",
+      "sql": "SELECT id, ST_SimplifyPreserveTopology(geom, 5.0) AS simplified_geom FROM parcels",
+      "focus": ["topology-preserving simplification", "polygon output"]
+    },
+    {
+      "id": "remove-repeated-points",
+      "category": "quality-and-repair",
+      "priority": "broad",
+      "sql": "SELECT id, ST_RemoveRepeatedPoints(geom, 0.0) AS cleaned_geom FROM features",
+      "focus": ["duplicate vertices", "mixed geometry"]
+    },
+    {
+      "id": "normalize-geometry",
+      "category": "quality-and-repair",
+      "priority": "advanced",
+      "sql": "SELECT id, ST_Normalize(geom) AS normalized_geom FROM features",
+      "focus": ["canonical representation", "component ordering"]
+    },
+    {
+      "id": "dump-multipart-geometries",
+      "category": "decomposition",
+      "priority": "core",
+      "sql": "SELECT f.id, d.path, d.geom FROM features f CROSS JOIN LATERAL ST_Dump(f.geom) AS d",
+      "focus": ["set-returning function", "multipart decomposition", "path identity"]
+    },
+    {
+      "id": "dump-points",
+      "category": "decomposition",
+      "priority": "broad",
+      "sql": "SELECT f.id, d.path, d.geom FROM features f CROSS JOIN LATERAL ST_DumpPoints(f.geom) AS d",
+      "focus": ["vertex expansion", "set-returning function", "path identity"]
+    },
+    {
+      "id": "dump-polygon-rings",
+      "category": "decomposition",
+      "priority": "broad",
+      "sql": "SELECT p.id, d.path, d.geom FROM parcels p CROSS JOIN LATERAL ST_DumpRings(p.geom) AS d",
+      "focus": ["ring expansion", "shell and holes", "set-returning function"]
+    },
+    {
+      "id": "subdivide-large-geometries",
+      "category": "decomposition",
+      "priority": "core",
+      "sql": "SELECT f.id, row_number() OVER (PARTITION BY f.id) AS part_id, s.geom FROM features f CROSS JOIN LATERAL ST_Subdivide(f.geom, 256) AS s(geom)",
+      "focus": ["subdivision", "set-returning function", "window function", "large geometry"]
+    },
+    {
+      "id": "transform-for-output",
+      "category": "crs",
+      "priority": "core",
+      "sql": "SELECT id, ST_Transform(geom, 4326) AS geom_wgs84 FROM observations",
+      "focus": ["coordinate transformation", "SRID metadata", "numeric tolerance"]
+    },
+    {
+      "id": "transform-before-spatial-join",
+      "category": "crs",
+      "priority": "broad",
+      "sql": "SELECT o.id, r.id FROM observations o JOIN regions r ON ST_Intersects(ST_Transform(o.geom, 4326), ST_Transform(r.geom, 4326))",
+      "focus": ["transform composition", "spatial join", "derived-coordinate indexability"]
+    },
+    {
+      "id": "geography-radius-search",
+      "category": "geography",
+      "priority": "core",
+      "sql": "SELECT id, ST_Distance(geog, ST_SetSRID(ST_Point(-73.9857, 40.7484), 4326)::geography) AS distance_m FROM facilities WHERE ST_DWithin(geog, ST_SetSRID(ST_Point(-73.9857, 40.7484), 4326)::geography, 5000) ORDER BY distance_m, id",
+      "focus": ["geography", "geodesic distance", "metres", "radius search"]
+    },
+    {
+      "id": "geography-distance-join",
+      "category": "geography",
+      "priority": "broad",
+      "sql": "SELECT o.id, f.id AS facility_id, ST_Distance(o.geog, f.geog, true) AS distance_m FROM observations o JOIN facilities f ON ST_DWithin(o.geog, f.geog, 10000, true)",
+      "focus": ["geography join", "spheroid distance", "metres"]
+    },
+    {
+      "id": "geography-area-and-perimeter",
+      "category": "geography",
+      "priority": "broad",
+      "sql": "SELECT id, ST_Area(geog, true) AS area_m2, ST_Perimeter(geog, true) AS perimeter_m FROM regions",
+      "focus": ["geography measurement", "spheroid", "antimeridian and pole cases"]
+    },
+    {
+      "id": "geography-buffer",
+      "category": "geography",
+      "priority": "broad",
+      "sql": "SELECT id, ST_Buffer(geog, 1000) AS service_area FROM facilities",
+      "focus": ["geography buffer", "metres", "geometry result representation"]
+    },
+    {
+      "id": "geography-knn",
+      "category": "geography",
+      "priority": "broad",
+      "sql": "SELECT id, geog <-> ST_SetSRID(ST_Point(-73.9857, 40.7484), 4326)::geography AS distance_m FROM facilities ORDER BY geog <-> ST_SetSRID(ST_Point(-73.9857, 40.7484), 4326)::geography, id LIMIT 10",
+      "focus": ["geography KNN", "sphere distance", "ORDER BY", "LIMIT"]
+    },
+    {
+      "id": "cluster-dbscan",
+      "category": "clustering",
+      "priority": "broad",
+      "sql": "SELECT id, ST_ClusterDBSCAN(geom, eps => 250, minpoints => 4) OVER (ORDER BY id) AS cluster_id FROM observations",
+      "focus": ["DBSCAN", "window function", "deterministic border assignment", "noise"]
+    },
+    {
+      "id": "cluster-kmeans",
+      "category": "clustering",
+      "priority": "broad",
+      "sql": "SELECT id, ST_ClusterKMeans(geom, 8) OVER (ORDER BY id) AS cluster_id FROM observations",
+      "focus": ["K-means", "window function", "deterministic ordering"]
+    },
+    {
+      "id": "cluster-within-aggregate",
+      "category": "clustering",
+      "priority": "advanced",
+      "sql": "SELECT unnest(ST_ClusterWithin(geom, 250)) AS cluster_geom FROM observations",
+      "focus": ["distance clustering", "geometry array", "set expansion"]
+    },
+    {
+      "id": "cluster-intersecting-aggregate",
+      "category": "clustering",
+      "priority": "advanced",
+      "sql": "SELECT unnest(ST_ClusterIntersecting(geom)) AS cluster_geom FROM parcels",
+      "focus": ["intersection clustering", "geometry array", "set expansion"]
+    },
+    {
+      "id": "cte-overlay-pipeline",
+      "category": "query-composition",
+      "priority": "core",
+      "sql": "WITH candidate_pairs AS (SELECT p.id AS parcel_id, p.geom AS parcel_geom, r.id AS region_id, r.geom AS region_geom FROM parcels p JOIN regions r ON ST_Intersects(p.geom, r.geom)), clipped AS (SELECT parcel_id, region_id, ST_Intersection(parcel_geom, region_geom) AS geom FROM candidate_pairs) SELECT region_id, count(*) AS pieces, sum(ST_Area(geom)) AS clipped_area FROM clipped WHERE NOT ST_IsEmpty(geom) GROUP BY region_id HAVING sum(ST_Area(geom)) > 0",
+      "focus": ["CTE pipeline", "overlay", "post-overlay filter", "aggregate", "HAVING"]
+    },
+    {
+      "id": "rank-nearest-per-region",
+      "category": "query-composition",
+      "priority": "broad",
+      "sql": "WITH distances AS (SELECT r.id AS region_id, f.id AS facility_id, ST_Distance(ST_PointOnSurface(r.geom), f.geom) AS distance_m FROM regions r JOIN facilities f ON ST_DWithin(ST_PointOnSurface(r.geom), f.geom, 10000)) SELECT region_id, facility_id, distance_m FROM (SELECT *, row_number() OVER (PARTITION BY region_id ORDER BY distance_m, facility_id) AS rank FROM distances) ranked WHERE rank <= 3",
+      "focus": ["CTE", "window ranking", "top-k per group", "derived point"]
+    },
+    {
+      "id": "spatial-union-all",
+      "category": "query-composition",
+      "priority": "broad",
+      "sql": "SELECT id, 'observation' AS source, geom::geometry AS geom FROM observations UNION ALL SELECT id, 'facility' AS source, geom::geometry AS geom FROM facilities",
+      "focus": ["UNION ALL", "geometry typmod reconciliation", "source tag"]
+    },
+    {
+      "id": "correlated-spatial-count",
+      "category": "query-composition",
+      "priority": "advanced",
+      "sql": "SELECT r.id, (SELECT count(*) FROM observations o WHERE ST_Covers(r.geom, o.geom)) AS observation_count FROM regions r",
+      "focus": ["correlated subquery", "spatial aggregate", "zero-count regions"]
+    },
+    {
+      "id": "monthly-spatial-summary",
+      "category": "query-composition",
+      "priority": "core",
+      "sql": "SELECT date_trunc('month', o.observed_at) AS month, r.id AS region_id, count(*) AS observations, avg(o.value) AS mean_value FROM observations o JOIN regions r ON ST_Within(o.geom, r.geom) WHERE o.observed_at >= timestamptz '2024-01-01 00:00:00+00' GROUP BY month, r.id ORDER BY month, r.id",
+      "focus": ["temporal filter", "spatial join", "date grouping", "numeric aggregate", "ordering"]
+    },
+    {
+      "id": "empty-and-null-semantics",
+      "category": "edge-semantics",
+      "priority": "core",
+      "sql": "SELECT id, geom IS NULL AS is_null, ST_IsEmpty(geom) AS is_empty, ST_Intersects(geom, ST_GeomFromText('POINT EMPTY', 3857)) AS intersects_empty FROM features",
+      "focus": ["NULL", "typed empty", "three-valued logic", "predicate strictness"]
+    },
+    {
+      "id": "geometry-collection-predicate",
+      "category": "edge-semantics",
+      "priority": "broad",
+      "sql": "SELECT f.id, r.id FROM features f JOIN regions r ON GeometryType(f.geom) = 'GEOMETRYCOLLECTION' AND ST_Intersects(f.geom, r.geom)",
+      "focus": ["geometry collection", "mixed dimensions", "predicate dispatch"]
+    },
+    {
+      "id": "mixed-srid-runtime-error",
+      "category": "edge-semantics",
+      "priority": "core",
+      "expected_outcome": "error",
+      "sql": "SELECT ST_Intersects(ST_SetSRID(ST_Point(0, 0), 4326), ST_SetSRID(ST_Point(0, 0), 3857))",
+      "focus": ["mixed SRID", "operation-body error", "constant expression"]
+    },
+    {
+      "id": "negative-distance-runtime-error",
+      "category": "edge-semantics",
+      "priority": "core",
+      "expected_outcome": "error",
+      "sql": "SELECT ST_DWithin(ST_SetSRID(ST_Point(0, 0), 3857), ST_SetSRID(ST_Point(1, 1), 3857), -1)",
+      "focus": ["negative distance", "operation-body error"]
+    },
+    {
+      "id": "null-guards-operation-error",
+      "category": "edge-semantics",
+      "priority": "core",
+      "sql": "SELECT ST_DWithin(NULL::geometry, ST_SetSRID(ST_Point(1, 1), 3857), -1) AS result",
+      "focus": ["strict NULL", "error suppression", "evaluation domain"]
+    },
+    {
+      "id": "invalid-input-observation",
+      "category": "edge-semantics",
+      "priority": "broad",
+      "sql": "SELECT ST_IsValidDetail(ST_GeomFromText('POLYGON((0 0,2 2,0 2,2 0,0 0))', 3857), 0) AS detail",
+      "focus": ["known-invalid polygon", "validity detail", "no silent repair"]
+    },
+    {
+      "id": "large-result-pair-materialization",
+      "category": "resource-shapes",
+      "priority": "core",
+      "sql": "SELECT o.id, r.id FROM observations o JOIN regions r ON ST_Intersects(o.geom, r.geom)",
+      "focus": ["pair output", "dense candidates", "bounded materialization", "backpressure"]
+    },
+    {
+      "id": "aggregate-without-pair-materialization",
+      "category": "resource-shapes",
+      "priority": "core",
+      "sql": "SELECT r.id, count(*) FROM observations o JOIN regions r ON ST_Intersects(o.geom, r.geom) GROUP BY r.id",
+      "focus": ["streaming reduction", "dense candidates", "dominant group", "bounded memory"]
+    },
+    {
+      "id": "selective-filter-before-spatial-join",
+      "category": "resource-shapes",
+      "priority": "core",
+      "sql": "SELECT o.id, r.id FROM observations o JOIN regions r ON ST_Intersects(o.geom, r.geom) WHERE o.category = 'target' AND o.observed_at >= timestamptz '2025-01-01 00:00:00+00'",
+      "focus": ["selective attribute filter", "filter pushdown", "row identity alignment"]
+    },
+    {
+      "id": "subdivided-spatial-join",
+      "category": "resource-shapes",
+      "priority": "advanced",
+      "sql": "WITH region_parts AS (SELECT r.id, s.geom FROM regions r CROSS JOIN LATERAL ST_Subdivide(r.geom, 256) AS s(geom)) SELECT rp.id, count(DISTINCT o.id) AS observation_count FROM region_parts rp JOIN observations o ON ST_Intersects(rp.geom, o.geom) GROUP BY rp.id",
+      "focus": ["subdivision", "spatial join", "deduplication across parts", "large geometry"]
+    }
+  ]
+}

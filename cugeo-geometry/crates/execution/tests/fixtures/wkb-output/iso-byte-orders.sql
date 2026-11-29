@@ -1,0 +1,1 @@
+SELECT id, ST_AsBinary(ST_GeomFromWKB(geom), 'XDR') AS xdr, ST_AsBinary(ST_GeomFromWKB(geom), 'xdrfoo') AS prefix, ST_AsBinary(ST_GeomFromWKB(geom), 'NDR') AS ndr, ST_AsBinary(ST_GeomFromWKB(geom), 'Xdr') AS mixed, ST_AsBinary(ST_GeomFromWKB(geom), '') AS blank FROM shapes

@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+parent = "none"
+class = "novel"
+expect = "reference"
+family = "selfjoin"
+nearest = "Q9"
+why = "ST_Touches polygon self-join against a named zone"
+
+[admission]
+# The region x region ST_Touches SPATIAL_JOIN (region-pair cursor, box-overlap candidates and exact
+# refinement); the name and subtype filters stay on their sides.
+outcome = "admit"
+
+[compare]
+oracle = "sedonadb,duckdb"
+order = "ordered"
+ties = "none"
+values = "float"

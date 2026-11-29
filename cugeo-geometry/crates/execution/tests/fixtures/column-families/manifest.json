@@ -1,0 +1,431 @@
+{
+ "capture_sha256": "03261eaf4cf29d9a9c9a7a73ebe993856eb4fc9308d225f7882f42d577066df8",
+ "cases": [
+  {
+   "distances": [
+    1
+   ],
+   "expected": "metric-and-region.tsv",
+   "name": "metric-and-region",
+   "parcels": "parcels.parquet",
+   "rides": "rides.parquet",
+   "sql": "metric-and-region.sql",
+   "stations": "stations.parquet",
+   "types": "ifi"
+  },
+  {
+   "distances": [
+    1
+   ],
+   "expected": "metric-and-region.tsv",
+   "name": "metric-and-region-declared",
+   "parcels": "parcels-declared.parquet",
+   "rides": "rides-declared.parquet",
+   "sql": "metric-and-region.sql",
+   "stations": "stations-declared.parquet",
+   "types": "ifi"
+  },
+  {
+   "distances": [
+    1
+   ],
+   "expected": "metric-and-region.tsv",
+   "name": "metric-and-region-no-statistics",
+   "parcels": "parcels-no-statistics.parquet",
+   "rides": "rides-no-statistics.parquet",
+   "sql": "metric-and-region.sql",
+   "stations": "stations-no-statistics.parquet",
+   "types": "ifi"
+  },
+  {
+   "distances": [],
+   "expected": "region-with-point-filter.tsv",
+   "name": "region-with-point-filter",
+   "parcels": "parcels.parquet",
+   "rides": "rides.parquet",
+   "sql": "region-with-point-filter.sql",
+   "stations": "stations.parquet",
+   "types": "ii"
+  },
+  {
+   "distances": [],
+   "expected": "region-with-point-filter.tsv",
+   "name": "region-with-point-filter-declared",
+   "parcels": "parcels-declared.parquet",
+   "rides": "rides-declared.parquet",
+   "sql": "region-with-point-filter.sql",
+   "stations": "stations-declared.parquet",
+   "types": "ii"
+  },
+  {
+   "distances": [],
+   "expected": "region-with-point-filter.tsv",
+   "name": "region-with-point-filter-no-statistics",
+   "parcels": "parcels-no-statistics.parquet",
+   "rides": "rides-no-statistics.parquet",
+   "sql": "region-with-point-filter.sql",
+   "stations": "stations-no-statistics.parquet",
+   "types": "ii"
+  },
+  {
+   "distances": [
+    1
+   ],
+   "expected": "prefiltered-footprint.tsv",
+   "name": "prefiltered-footprint",
+   "parcels": "parcels.parquet",
+   "rides": "rides.parquet",
+   "sql": "prefiltered-footprint.sql",
+   "stations": "stations.parquet",
+   "types": "if"
+  },
+  {
+   "distances": [
+    1
+   ],
+   "expected": "prefiltered-footprint.tsv",
+   "name": "prefiltered-footprint-declared",
+   "parcels": "parcels-declared.parquet",
+   "rides": "rides-declared.parquet",
+   "sql": "prefiltered-footprint.sql",
+   "stations": "stations-declared.parquet",
+   "types": "if"
+  },
+  {
+   "distances": [
+    1
+   ],
+   "expected": "prefiltered-footprint.tsv",
+   "name": "prefiltered-footprint-no-statistics",
+   "parcels": "parcels-no-statistics.parquet",
+   "rides": "rides-no-statistics.parquet",
+   "sql": "prefiltered-footprint.sql",
+   "stations": "stations-no-statistics.parquet",
+   "types": "if"
+  },
+  {
+   "distances": [
+    1
+   ],
+   "expected": "constant-footprint.tsv",
+   "name": "constant-footprint",
+   "parcels": "parcels.parquet",
+   "rides": "rides.parquet",
+   "sql": "constant-footprint.sql",
+   "stations": "stations.parquet",
+   "types": "if"
+  },
+  {
+   "distances": [
+    1
+   ],
+   "expected": "constant-footprint.tsv",
+   "name": "constant-footprint-declared",
+   "parcels": "parcels-declared.parquet",
+   "rides": "rides-declared.parquet",
+   "sql": "constant-footprint.sql",
+   "stations": "stations-declared.parquet",
+   "types": "if"
+  },
+  {
+   "distances": [
+    1
+   ],
+   "expected": "constant-footprint.tsv",
+   "name": "constant-footprint-no-statistics",
+   "parcels": "parcels-no-statistics.parquet",
+   "rides": "rides-no-statistics.parquet",
+   "sql": "constant-footprint.sql",
+   "stations": "stations-no-statistics.parquet",
+   "types": "if"
+  },
+  {
+   "distances": [],
+   "expected": "origins-per-footprint.tsv",
+   "name": "origins-per-footprint",
+   "parcels": "parcels.parquet",
+   "rides": "rides.parquet",
+   "sql": "origins-per-footprint.sql",
+   "stations": "stations.parquet",
+   "types": "ii"
+  },
+  {
+   "distances": [],
+   "expected": "origins-per-footprint.tsv",
+   "name": "origins-per-footprint-declared",
+   "parcels": "parcels-declared.parquet",
+   "rides": "rides-declared.parquet",
+   "sql": "origins-per-footprint.sql",
+   "stations": "stations-declared.parquet",
+   "types": "ii"
+  },
+  {
+   "distances": [],
+   "expected": "origins-per-footprint.tsv",
+   "name": "origins-per-footprint-no-statistics",
+   "parcels": "parcels-no-statistics.parquet",
+   "rides": "rides-no-statistics.parquet",
+   "sql": "origins-per-footprint.sql",
+   "stations": "stations-no-statistics.parquet",
+   "types": "ii"
+  },
+  {
+   "distances": [],
+   "expected": "raw-and-decoded-footprint.tsv",
+   "name": "raw-and-decoded-footprint",
+   "parcels": "parcels.parquet",
+   "rides": "rides.parquet",
+   "sql": "raw-and-decoded-footprint.sql",
+   "stations": "stations.parquet",
+   "types": "ibi"
+  },
+  {
+   "distances": [],
+   "expected": "raw-and-decoded-footprint.tsv",
+   "name": "raw-and-decoded-footprint-declared",
+   "parcels": "parcels-declared.parquet",
+   "rides": "rides-declared.parquet",
+   "sql": "raw-and-decoded-footprint.sql",
+   "stations": "stations-declared.parquet",
+   "types": "ibi"
+  },
+  {
+   "distances": [],
+   "expected": "raw-and-decoded-footprint.tsv",
+   "name": "raw-and-decoded-footprint-no-statistics",
+   "parcels": "parcels-no-statistics.parquet",
+   "rides": "rides-no-statistics.parquet",
+   "sql": "raw-and-decoded-footprint.sql",
+   "stations": "stations-no-statistics.parquet",
+   "types": "ibi"
+  },
+  {
+   "distances": [],
+   "expected": "unused-alias-footprint.tsv",
+   "name": "unused-alias-footprint",
+   "parcels": "parcels.parquet",
+   "rides": "rides.parquet",
+   "sql": "unused-alias-footprint.sql",
+   "stations": "stations.parquet",
+   "types": "ii"
+  },
+  {
+   "distances": [],
+   "expected": "unused-alias-footprint.tsv",
+   "name": "unused-alias-footprint-declared",
+   "parcels": "parcels-declared.parquet",
+   "rides": "rides-declared.parquet",
+   "sql": "unused-alias-footprint.sql",
+   "stations": "stations-declared.parquet",
+   "types": "ii"
+  },
+  {
+   "distances": [],
+   "expected": "unused-alias-footprint.tsv",
+   "name": "unused-alias-footprint-no-statistics",
+   "parcels": "parcels-no-statistics.parquet",
+   "rides": "rides-no-statistics.parquet",
+   "sql": "unused-alias-footprint.sql",
+   "stations": "stations-no-statistics.parquet",
+   "types": "ii"
+  },
+  {
+   "distances": [],
+   "expected": "unused-alias-nearest-origins.tsv",
+   "name": "unused-alias-nearest-origins",
+   "parcels": "parcels.parquet",
+   "rides": "rides.parquet",
+   "sql": "unused-alias-nearest-origins.sql",
+   "stations": "stations.parquet",
+   "types": "ii"
+  },
+  {
+   "distances": [],
+   "expected": "unused-alias-nearest-origins.tsv",
+   "name": "unused-alias-nearest-origins-declared",
+   "parcels": "parcels-declared.parquet",
+   "rides": "rides-declared.parquet",
+   "sql": "unused-alias-nearest-origins.sql",
+   "stations": "stations-declared.parquet",
+   "types": "ii"
+  },
+  {
+   "distances": [],
+   "expected": "unused-alias-nearest-origins.tsv",
+   "name": "unused-alias-nearest-origins-no-statistics",
+   "parcels": "parcels-no-statistics.parquet",
+   "rides": "rides-no-statistics.parquet",
+   "sql": "unused-alias-nearest-origins.sql",
+   "stations": "stations-no-statistics.parquet",
+   "types": "ii"
+  },
+  {
+   "distances": [],
+   "expected": "null-tested-footprint.tsv",
+   "name": "null-tested-footprint",
+   "parcels": "parcels.parquet",
+   "rides": "rides.parquet",
+   "sql": "null-tested-footprint.sql",
+   "stations": "stations.parquet",
+   "types": "ii"
+  },
+  {
+   "distances": [],
+   "expected": "null-tested-footprint.tsv",
+   "name": "null-tested-footprint-declared",
+   "parcels": "parcels-declared.parquet",
+   "rides": "rides-declared.parquet",
+   "sql": "null-tested-footprint.sql",
+   "stations": "stations-declared.parquet",
+   "types": "ii"
+  },
+  {
+   "distances": [],
+   "expected": "null-tested-footprint.tsv",
+   "name": "null-tested-footprint-no-statistics",
+   "parcels": "parcels-no-statistics.parquet",
+   "rides": "rides-no-statistics.parquet",
+   "sql": "null-tested-footprint.sql",
+   "stations": "stations-no-statistics.parquet",
+   "types": "ii"
+  },
+  {
+   "distances": [],
+   "expected": "prefiltered-origin-of-region-side.tsv",
+   "name": "prefiltered-origin-of-region-side",
+   "parcels": "parcels.parquet",
+   "rides": "rides.parquet",
+   "sql": "prefiltered-origin-of-region-side.sql",
+   "stations": "stations.parquet",
+   "types": "ii"
+  },
+  {
+   "distances": [],
+   "expected": "prefiltered-origin-of-region-side.tsv",
+   "name": "prefiltered-origin-of-region-side-declared",
+   "parcels": "parcels-declared.parquet",
+   "rides": "rides-declared.parquet",
+   "sql": "prefiltered-origin-of-region-side.sql",
+   "stations": "stations-declared.parquet",
+   "types": "ii"
+  },
+  {
+   "distances": [],
+   "expected": "prefiltered-origin-of-region-side.tsv",
+   "name": "prefiltered-origin-of-region-side-no-statistics",
+   "parcels": "parcels-no-statistics.parquet",
+   "rides": "rides-no-statistics.parquet",
+   "sql": "prefiltered-origin-of-region-side.sql",
+   "stations": "stations-no-statistics.parquet",
+   "types": "ii"
+  },
+  {
+   "distances": [],
+   "expected": "rides-per-station.tsv",
+   "name": "rides-per-station",
+   "parcels": "parcels.parquet",
+   "rides": "rides.parquet",
+   "sql": "rides-per-station.sql",
+   "stations": "stations.parquet",
+   "types": "ii"
+  },
+  {
+   "distances": [],
+   "expected": "rides-per-station.tsv",
+   "name": "rides-per-station-declared",
+   "parcels": "parcels-declared.parquet",
+   "rides": "rides-declared.parquet",
+   "sql": "rides-per-station.sql",
+   "stations": "stations-declared.parquet",
+   "types": "ii"
+  },
+  {
+   "distances": [],
+   "expected": "rides-per-station.tsv",
+   "name": "rides-per-station-no-statistics",
+   "parcels": "parcels-no-statistics.parquet",
+   "rides": "rides-no-statistics.parquet",
+   "sql": "rides-per-station.sql",
+   "stations": "stations-no-statistics.parquet",
+   "types": "ii"
+  },
+  {
+   "distances": [],
+   "expected": "case-differing-columns.tsv",
+   "name": "case-differing-columns",
+   "parcels": "parcels.parquet",
+   "rides": "rides.parquet",
+   "sql": "case-differing-columns.sql",
+   "stations": "stations.parquet",
+   "types": "ii"
+  },
+  {
+   "distances": [],
+   "expected": "case-differing-columns.tsv",
+   "name": "case-differing-columns-declared",
+   "parcels": "parcels-declared.parquet",
+   "rides": "rides-declared.parquet",
+   "sql": "case-differing-columns.sql",
+   "stations": "stations-declared.parquet",
+   "types": "ii"
+  },
+  {
+   "distances": [],
+   "expected": "case-differing-columns.tsv",
+   "name": "case-differing-columns-no-statistics",
+   "parcels": "parcels-no-statistics.parquet",
+   "rides": "rides-no-statistics.parquet",
+   "sql": "case-differing-columns.sql",
+   "stations": "stations-no-statistics.parquet",
+   "types": "ii"
+  }
+ ],
+ "distance_scale": 115.0,
+ "generator": "not in the repository: tools/column_families_file_fixture.py; removed with the live PostGIS reference",
+ "reference": {
+  "build": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\"",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "case-differing-columns.sql": "1e80d80828e06f69b51560ed6a7d6d94fb54f9693324b13e4554a7f28a718bc4",
+  "case-differing-columns.tsv": "726f40feb2594a65e035517b5d84b5f9cf9b016124dae8441d5050ecce46d0fe",
+  "constant-footprint.sql": "9aac058c35f2d49a6c1ed4c135156d455543b9b97ca5c67f7d4bdabdab94c9eb",
+  "constant-footprint.tsv": "e6ede9a37fb68c179f0d49e2d53574436fce4b4f1d283cda3f5296faf6081a54",
+  "metric-and-region.sql": "5e8911599da5172f25b809a79b5ed1983a38cc88cb946ef5416a67d5cde3a169",
+  "metric-and-region.tsv": "cb59ebb5afe915e4e4bcad22dda3e89a8a99fb3d051977ce2cbabc23f611d290",
+  "null-tested-footprint.sql": "d7499e47efd6250240b84df76cdb267c71ecaa1adede6f9709a8c63290e3650e",
+  "null-tested-footprint.tsv": "6519bb61403d94a3f15403ff5255b281d248828521a5d3d7e7667374e3e537c9",
+  "origins-per-footprint.sql": "68e7465337122ddbd8316c4ac6f27daf0005e05e27083fab3fb192bd93918bfa",
+  "origins-per-footprint.tsv": "9c10b90672c781f07644e7dae9c7938b1efb7c3bccd52dd2724ba0488970ef34",
+  "parcels-declared.parquet": "bc1c800e40c3343bc4bf6da3f3877a5774fa75b31ec1c6c6b57b4f72377b1813",
+  "parcels-no-statistics.parquet": "4fca0a6feb92cabd0fb139a63c4deec889689b33ef4d2536a7875a33f743e1a9",
+  "parcels.parquet": "a9dd73e4d736e7133e5b08d12a12d1c8fb710bf00e0d7cbc3d6960611d611b3d",
+  "prefiltered-footprint.sql": "29dddf71e62f169f58c11e0e66aecd438815ee7385f81e19affd32164299d46c",
+  "prefiltered-footprint.tsv": "7423aa86a37a5f3a7949f299baedfa1ade08fb9ad613e9b3b3810f84aca77d14",
+  "prefiltered-origin-of-region-side.sql": "338d54d5cc131aa9ceb97a59578676195d609a9f7e3f46ec418ae45d5ef294b0",
+  "prefiltered-origin-of-region-side.tsv": "65b62fb8c8345f187c4470915ddcb3ead01b4105c0aa35ef95d2fad426530bdd",
+  "raw-and-decoded-footprint.sql": "85a364b78f675cb760546a798cee6a6a04c8af3538c53a4a330ccbee5026eeb2",
+  "raw-and-decoded-footprint.tsv": "52016acdedb66182869c9361ab95f0c51ac88ad1380ffd83ee89e1a7e6f760fc",
+  "region-with-point-filter.sql": "c974460e924b11cfb01d748cc76a1a560ada30fa83d08d590ee54e2dd102e034",
+  "region-with-point-filter.tsv": "65b62fb8c8345f187c4470915ddcb3ead01b4105c0aa35ef95d2fad426530bdd",
+  "rides-declared.parquet": "8c0cde4c15f74929f1f6cdf1499e2d67199dec7161b71face12ec5b3e313b623",
+  "rides-no-statistics.parquet": "f2ad39d30f9f88882f98f6bd1352808622b667a8cee9e786f3616c5a336f4178",
+  "rides-per-station.sql": "cd49b7626f2783017946b5930062322688d102545f52d471c332e0144bdea85b",
+  "rides-per-station.tsv": "d675e67e172fbac7228b9c86ce315ef32931d36bd2c1431a86a9bc16a7851e0d",
+  "rides.parquet": "2e2d3595f4b1a48ae7abb243d9e7acad60308409d565b85708834fcdd2f6f66d",
+  "stations-declared.parquet": "ef37bc74eb303c5cf98b7fea560f782c237060f159f9f59a3f16f86de9a65e40",
+  "stations-no-statistics.parquet": "b9c51474bce2b9665262312d963c3898a94054a7ce4ea73663e232cebf41f8d5",
+  "stations.parquet": "f2fbcbf8ffa7e2142c7b463c2d92a5b334c2360f910514a43ecba10bd87267a4",
+  "unused-alias-footprint.sql": "01041ec6952824462fb825a9629ac39b568c7eabfad04b6258618bb82206c1a7",
+  "unused-alias-footprint.tsv": "ef13c8d7fcc52bfdfcef31e5256f3b883c516706bee8b57b3433e95802e0c924",
+  "unused-alias-nearest-origins.sql": "6eb6cc7bcf9126d2b65e1453dfd630f6ef92440dc5194e3167a4b2b232dc3645",
+  "unused-alias-nearest-origins.tsv": "69485d9574c1a08dba38c1b7442f3c945bc056e5ac76e037c9466441829fe0f6"
+ }
+}

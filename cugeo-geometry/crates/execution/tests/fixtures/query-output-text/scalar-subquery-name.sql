@@ -1,0 +1,1 @@
+SELECT a, (SELECT max(x) FROM v) FROM t ORDER BY a

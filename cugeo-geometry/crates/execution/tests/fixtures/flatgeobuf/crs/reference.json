@@ -1,0 +1,696 @@
+{
+  "importer": {
+    "gdal": "GDAL 3.10.3, released 2025/04/01",
+    "gdal_build": [
+      "PAM_ENABLED=YES",
+      "OGR_ENABLED=YES",
+      "CURL_ENABLED=YES",
+      "CURL_VERSION=8.13.0",
+      "GEOS_ENABLED=YES",
+      "GEOS_VERSION=3.13.1-CAPI-1.19.2",
+      "PROJ_BUILD_VERSION=9.6.0",
+      "PROJ_RUNTIME_VERSION=9.8.1",
+      "COMPILER=GCC",
+      "14.2.0"
+    ],
+    "note": "the pinned reference container's libgdal.so.36, run through tools/flatgeobuf_crs_import.c"
+  },
+  "forms": {
+    "append_into_bare_geometry": {
+      "options": "--config PG_USE_COPY NO -f PostgreSQL <private DSN> {c}.fgb -append -nln capture.raw_{c} -nlt POINT",
+      "delivery": [
+        {
+          "case_id": "non_epsg_authority",
+          "id": 1,
+          "payload": "same-payload",
+          "input_sha256": "6b2a269239e75390e1019887200787d0813d5b3639635181a0a725c0cfc2ee5c",
+          "input_metadata": {
+            "org": "ESRI",
+            "wkt": "PROJCS[\"WGS_1984_Web_Mercator_Auxiliary_Sphere (deprecated)\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Mercator_1SP\"],PARAMETER[\"central_meridian\",0],PARAMETER[\"scale_factor\",1],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],EXTENSION[\"PROJ4\",\"+proj=merc +a=6378137 +b=6378137 +lat_ts=0 +lon_0=0 +x_0=0 +y_0=0 +k=1 +units=m +nadgrids=@null +wktext +no_defs\"],AUTHORITY[\"ESRI\",\"102100\"]]",
+            "code": 102100,
+            "name": null,
+            "code_string": null,
+            "description": null,
+            "present_fields": [
+              0,
+              1,
+              4
+            ]
+          },
+          "delivered_x": 1,
+          "delivered_y": 2,
+          "delivered_dims": 2,
+          "delivered_ewkb": "0101000000000000000000f03f0000000000000040",
+          "actual_deliveredSRID": 0,
+          "target_typmod": "geometry"
+        },
+        {
+          "case_id": "wkt_only",
+          "id": 1,
+          "payload": "same-payload",
+          "input_sha256": "9fb472c95d73b1975c1f8f7c7ddc631cfba628ce484e1fff486d96c868789f7d",
+          "input_metadata": {
+            "org": null,
+            "wkt": "PROJCS[\"WGS_1984_Web_Mercator_Auxiliary_Sphere (deprecated)\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433]],PROJECTION[\"Mercator_1SP\"],PARAMETER[\"central_meridian\",0],PARAMETER[\"scale_factor\",1],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],EXTENSION[\"PROJ4\",\"+proj=merc +a=6378137 +b=6378137 +lat_ts=0 +lon_0=0 +x_0=0 +y_0=0 +k=1 +units=m +nadgrids=@null +wktext +no_defs\"]]",
+            "code": 0,
+            "name": null,
+            "code_string": null,
+            "description": null,
+            "present_fields": [
+              4
+            ]
+          },
+          "delivered_x": 1,
+          "delivered_y": 2,
+          "delivered_dims": 2,
+          "delivered_ewkb": "0101000000000000000000f03f0000000000000040",
+          "actual_deliveredSRID": 0,
+          "target_typmod": "geometry"
+        },
+        {
+          "case_id": "epsg",
+          "id": 1,
+          "payload": "same-payload",
+          "input_sha256": "e2e85fe80b42c4003447692b415d3f53451a77b7f3a8fd2f06c0f96ba140371a",
+          "input_metadata": {
+            "org": "EPSG",
+            "wkt": null,
+            "code": 3857,
+            "name": null,
+            "code_string": null,
+            "description": null,
+            "present_fields": [
+              0,
+              1
+            ]
+          },
+          "delivered_x": 1,
+          "delivered_y": 2,
+          "delivered_dims": 2,
+          "delivered_ewkb": "0101000000000000000000f03f0000000000000040",
+          "actual_deliveredSRID": 0,
+          "target_typmod": "geometry"
+        },
+        {
+          "case_id": "no_crs",
+          "id": 1,
+          "payload": "same-payload",
+          "input_sha256": "a9f6fb7e53f93ca6f727c1cc7d38d61e7710ddec953608cf3e6a0a0a392c91ba",
+          "input_metadata": null,
+          "delivered_x": 1,
+          "delivered_y": 2,
+          "delivered_dims": 2,
+          "delivered_ewkb": "0101000000000000000000f03f0000000000000040",
+          "actual_deliveredSRID": 0,
+          "target_typmod": "geometry"
+        }
+      ],
+      "cases": [
+        {
+          "input": "non_epsg_authority.fgb",
+          "input_sha256": "6b2a269239e75390e1019887200787d0813d5b3639635181a0a725c0cfc2ee5c",
+          "requested_declaredSRID": 0,
+          "actual_deliveredSRID": 0,
+          "postgis_acceptance": true,
+          "postgis_sqlstate": null,
+          "postgis_sqlerrm": null,
+          "result_srid": 0,
+          "result_ewkb": "0101000000000000000000f03f0000000000000040",
+          "result_payload": {
+            "id": 1,
+            "payload": "same-payload"
+          }
+        },
+        {
+          "input": "non_epsg_authority.fgb",
+          "input_sha256": "6b2a269239e75390e1019887200787d0813d5b3639635181a0a725c0cfc2ee5c",
+          "requested_declaredSRID": 3857,
+          "actual_deliveredSRID": 0,
+          "postgis_acceptance": true,
+          "postgis_sqlstate": null,
+          "postgis_sqlerrm": null,
+          "result_srid": 3857,
+          "result_ewkb": "0101000020110f0000000000000000f03f0000000000000040",
+          "result_payload": {
+            "id": 1,
+            "payload": "same-payload"
+          }
+        },
+        {
+          "input": "non_epsg_authority.fgb",
+          "input_sha256": "6b2a269239e75390e1019887200787d0813d5b3639635181a0a725c0cfc2ee5c",
+          "requested_declaredSRID": 4326,
+          "actual_deliveredSRID": 0,
+          "postgis_acceptance": true,
+          "postgis_sqlstate": null,
+          "postgis_sqlerrm": null,
+          "result_srid": 4326,
+          "result_ewkb": "0101000020e6100000000000000000f03f0000000000000040",
+          "result_payload": {
+            "id": 1,
+            "payload": "same-payload"
+          }
+        },
+        {
+          "input": "wkt_only.fgb",
+          "input_sha256": "9fb472c95d73b1975c1f8f7c7ddc631cfba628ce484e1fff486d96c868789f7d",
+          "requested_declaredSRID": 0,
+          "actual_deliveredSRID": 0,
+          "postgis_acceptance": true,
+          "postgis_sqlstate": null,
+          "postgis_sqlerrm": null,
+          "result_srid": 0,
+          "result_ewkb": "0101000000000000000000f03f0000000000000040",
+          "result_payload": {
+            "id": 1,
+            "payload": "same-payload"
+          }
+        },
+        {
+          "input": "wkt_only.fgb",
+          "input_sha256": "9fb472c95d73b1975c1f8f7c7ddc631cfba628ce484e1fff486d96c868789f7d",
+          "requested_declaredSRID": 3857,
+          "actual_deliveredSRID": 0,
+          "postgis_acceptance": true,
+          "postgis_sqlstate": null,
+          "postgis_sqlerrm": null,
+          "result_srid": 3857,
+          "result_ewkb": "0101000020110f0000000000000000f03f0000000000000040",
+          "result_payload": {
+            "id": 1,
+            "payload": "same-payload"
+          }
+        },
+        {
+          "input": "wkt_only.fgb",
+          "input_sha256": "9fb472c95d73b1975c1f8f7c7ddc631cfba628ce484e1fff486d96c868789f7d",
+          "requested_declaredSRID": 4326,
+          "actual_deliveredSRID": 0,
+          "postgis_acceptance": true,
+          "postgis_sqlstate": null,
+          "postgis_sqlerrm": null,
+          "result_srid": 4326,
+          "result_ewkb": "0101000020e6100000000000000000f03f0000000000000040",
+          "result_payload": {
+            "id": 1,
+            "payload": "same-payload"
+          }
+        },
+        {
+          "input": "epsg.fgb",
+          "input_sha256": "e2e85fe80b42c4003447692b415d3f53451a77b7f3a8fd2f06c0f96ba140371a",
+          "requested_declaredSRID": 0,
+          "actual_deliveredSRID": 0,
+          "postgis_acceptance": true,
+          "postgis_sqlstate": null,
+          "postgis_sqlerrm": null,
+          "result_srid": 0,
+          "result_ewkb": "0101000000000000000000f03f0000000000000040",
+          "result_payload": {
+            "id": 1,
+            "payload": "same-payload"
+          }
+        },
+        {
+          "input": "epsg.fgb",
+          "input_sha256": "e2e85fe80b42c4003447692b415d3f53451a77b7f3a8fd2f06c0f96ba140371a",
+          "requested_declaredSRID": 3857,
+          "actual_deliveredSRID": 0,
+          "postgis_acceptance": true,
+          "postgis_sqlstate": null,
+          "postgis_sqlerrm": null,
+          "result_srid": 3857,
+          "result_ewkb": "0101000020110f0000000000000000f03f0000000000000040",
+          "result_payload": {
+            "id": 1,
+            "payload": "same-payload"
+          }
+        },
+        {
+          "input": "epsg.fgb",
+          "input_sha256": "e2e85fe80b42c4003447692b415d3f53451a77b7f3a8fd2f06c0f96ba140371a",
+          "requested_declaredSRID": 4326,
+          "actual_deliveredSRID": 0,
+          "postgis_acceptance": true,
+          "postgis_sqlstate": null,
+          "postgis_sqlerrm": null,
+          "result_srid": 4326,
+          "result_ewkb": "0101000020e6100000000000000000f03f0000000000000040",
+          "result_payload": {
+            "id": 1,
+            "payload": "same-payload"
+          }
+        },
+        {
+          "input": "no_crs.fgb",
+          "input_sha256": "a9f6fb7e53f93ca6f727c1cc7d38d61e7710ddec953608cf3e6a0a0a392c91ba",
+          "requested_declaredSRID": 0,
+          "actual_deliveredSRID": 0,
+          "postgis_acceptance": true,
+          "postgis_sqlstate": null,
+          "postgis_sqlerrm": null,
+          "result_srid": 0,
+          "result_ewkb": "0101000000000000000000f03f0000000000000040",
+          "result_payload": {
+            "id": 1,
+            "payload": "same-payload"
+          }
+        },
+        {
+          "input": "no_crs.fgb",
+          "input_sha256": "a9f6fb7e53f93ca6f727c1cc7d38d61e7710ddec953608cf3e6a0a0a392c91ba",
+          "requested_declaredSRID": 3857,
+          "actual_deliveredSRID": 0,
+          "postgis_acceptance": true,
+          "postgis_sqlstate": null,
+          "postgis_sqlerrm": null,
+          "result_srid": 3857,
+          "result_ewkb": "0101000020110f0000000000000000f03f0000000000000040",
+          "result_payload": {
+            "id": 1,
+            "payload": "same-payload"
+          }
+        },
+        {
+          "input": "no_crs.fgb",
+          "input_sha256": "a9f6fb7e53f93ca6f727c1cc7d38d61e7710ddec953608cf3e6a0a0a392c91ba",
+          "requested_declaredSRID": 4326,
+          "actual_deliveredSRID": 0,
+          "postgis_acceptance": true,
+          "postgis_sqlstate": null,
+          "postgis_sqlerrm": null,
+          "result_srid": 4326,
+          "result_ewkb": "0101000020e6100000000000000000f03f0000000000000040",
+          "result_payload": {
+            "id": 1,
+            "payload": "same-payload"
+          }
+        }
+      ],
+      "unbound": [
+        {
+          "case_id": "epsg",
+          "input_sha256": "e2e85fe80b42c4003447692b415d3f53451a77b7f3a8fd2f06c0f96ba140371a",
+          "id": 1,
+          "payload": "same-payload",
+          "outcome": {
+            "message": null,
+            "accepted": true,
+            "result_x": 1,
+            "result_y": 2,
+            "sqlstate": null,
+            "result_wkt": "POINT(1 2)",
+            "result_ewkb": "0101000000000000000000f03f0000000000000040",
+            "result_srid": 0
+          }
+        },
+        {
+          "case_id": "no_crs",
+          "input_sha256": "a9f6fb7e53f93ca6f727c1cc7d38d61e7710ddec953608cf3e6a0a0a392c91ba",
+          "id": 1,
+          "payload": "same-payload",
+          "outcome": {
+            "message": null,
+            "accepted": true,
+            "result_x": 1,
+            "result_y": 2,
+            "sqlstate": null,
+            "result_wkt": "POINT(1 2)",
+            "result_ewkb": "0101000000000000000000f03f0000000000000040",
+            "result_srid": 0
+          }
+        },
+        {
+          "case_id": "non_epsg_authority",
+          "input_sha256": "6b2a269239e75390e1019887200787d0813d5b3639635181a0a725c0cfc2ee5c",
+          "id": 1,
+          "payload": "same-payload",
+          "outcome": {
+            "message": null,
+            "accepted": true,
+            "result_x": 1,
+            "result_y": 2,
+            "sqlstate": null,
+            "result_wkt": "POINT(1 2)",
+            "result_ewkb": "0101000000000000000000f03f0000000000000040",
+            "result_srid": 0
+          }
+        },
+        {
+          "case_id": "wkt_only",
+          "input_sha256": "9fb472c95d73b1975c1f8f7c7ddc631cfba628ce484e1fff486d96c868789f7d",
+          "id": 1,
+          "payload": "same-payload",
+          "outcome": {
+            "message": null,
+            "accepted": true,
+            "result_x": 1,
+            "result_y": 2,
+            "sqlstate": null,
+            "result_wkt": "POINT(1 2)",
+            "result_ewkb": "0101000000000000000000f03f0000000000000040",
+            "result_srid": 0
+          }
+        }
+      ]
+    },
+    "importer_created_layer": {
+      "options": "--config PG_USE_COPY NO -f PostgreSQL <private DSN> {c}.fgb -nln capture.raw_{c} -nlt POINT -select id,payload -lco GEOMETRY_NAME=geom",
+      "delivery": [
+        {
+          "case_id": "non_epsg_authority",
+          "id": 1,
+          "payload": "same-payload",
+          "input_sha256": "6b2a269239e75390e1019887200787d0813d5b3639635181a0a725c0cfc2ee5c",
+          "input_metadata": {
+            "org": "ESRI",
+            "wkt": "PROJCS[\"WGS_1984_Web_Mercator_Auxiliary_Sphere (deprecated)\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Mercator_1SP\"],PARAMETER[\"central_meridian\",0],PARAMETER[\"scale_factor\",1],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],EXTENSION[\"PROJ4\",\"+proj=merc +a=6378137 +b=6378137 +lat_ts=0 +lon_0=0 +x_0=0 +y_0=0 +k=1 +units=m +nadgrids=@null +wktext +no_defs\"],AUTHORITY[\"ESRI\",\"102100\"]]",
+            "code": 102100,
+            "name": null,
+            "code_string": null,
+            "description": null,
+            "present_fields": [
+              0,
+              1,
+              4
+            ]
+          },
+          "delivered_x": 1,
+          "delivered_y": 2,
+          "delivered_dims": 2,
+          "delivered_ewkb": "0101000020d48e0100000000000000f03f0000000000000040",
+          "actual_deliveredSRID": 102100,
+          "target_typmod": "geometry(Point,102100)"
+        },
+        {
+          "case_id": "wkt_only",
+          "id": 1,
+          "payload": "same-payload",
+          "input_sha256": "9fb472c95d73b1975c1f8f7c7ddc631cfba628ce484e1fff486d96c868789f7d",
+          "input_metadata": {
+            "org": null,
+            "wkt": "PROJCS[\"WGS_1984_Web_Mercator_Auxiliary_Sphere (deprecated)\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433]],PROJECTION[\"Mercator_1SP\"],PARAMETER[\"central_meridian\",0],PARAMETER[\"scale_factor\",1],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],EXTENSION[\"PROJ4\",\"+proj=merc +a=6378137 +b=6378137 +lat_ts=0 +lon_0=0 +x_0=0 +y_0=0 +k=1 +units=m +nadgrids=@null +wktext +no_defs\"]]",
+            "code": 0,
+            "name": null,
+            "code_string": null,
+            "description": null,
+            "present_fields": [
+              4
+            ]
+          },
+          "delivered_x": 1,
+          "delivered_y": 2,
+          "delivered_dims": 2,
+          "delivered_ewkb": "010100002032bf0d00000000000000f03f0000000000000040",
+          "actual_deliveredSRID": 900914,
+          "target_typmod": "geometry(Point,900914)"
+        },
+        {
+          "case_id": "epsg",
+          "id": 1,
+          "payload": "same-payload",
+          "input_sha256": "e2e85fe80b42c4003447692b415d3f53451a77b7f3a8fd2f06c0f96ba140371a",
+          "input_metadata": {
+            "org": "EPSG",
+            "wkt": null,
+            "code": 3857,
+            "name": null,
+            "code_string": null,
+            "description": null,
+            "present_fields": [
+              0,
+              1
+            ]
+          },
+          "delivered_x": 1,
+          "delivered_y": 2,
+          "delivered_dims": 2,
+          "delivered_ewkb": "0101000020110f0000000000000000f03f0000000000000040",
+          "actual_deliveredSRID": 3857,
+          "target_typmod": "geometry(Point,3857)"
+        },
+        {
+          "case_id": "no_crs",
+          "id": 1,
+          "payload": "same-payload",
+          "input_sha256": "a9f6fb7e53f93ca6f727c1cc7d38d61e7710ddec953608cf3e6a0a0a392c91ba",
+          "input_metadata": null,
+          "delivered_x": 1,
+          "delivered_y": 2,
+          "delivered_dims": 2,
+          "delivered_ewkb": "0101000000000000000000f03f0000000000000040",
+          "actual_deliveredSRID": 0,
+          "target_typmod": "geometry(Point)"
+        }
+      ],
+      "cases": [
+        {
+          "input": "non_epsg_authority.fgb",
+          "input_sha256": "6b2a269239e75390e1019887200787d0813d5b3639635181a0a725c0cfc2ee5c",
+          "requested_declaredSRID": 0,
+          "actual_deliveredSRID": 102100,
+          "postgis_acceptance": true,
+          "postgis_sqlstate": null,
+          "postgis_sqlerrm": null,
+          "result_srid": 102100,
+          "result_ewkb": "0101000020d48e0100000000000000f03f0000000000000040",
+          "result_payload": {
+            "id": 1,
+            "payload": "same-payload"
+          }
+        },
+        {
+          "input": "non_epsg_authority.fgb",
+          "input_sha256": "6b2a269239e75390e1019887200787d0813d5b3639635181a0a725c0cfc2ee5c",
+          "requested_declaredSRID": 3857,
+          "actual_deliveredSRID": 102100,
+          "postgis_acceptance": false,
+          "postgis_sqlstate": "22023",
+          "postgis_sqlerrm": "Geometry SRID (102100) does not match column SRID (3857)",
+          "result_srid": null,
+          "result_ewkb": null,
+          "result_payload": {
+            "id": 1,
+            "payload": "same-payload"
+          }
+        },
+        {
+          "input": "non_epsg_authority.fgb",
+          "input_sha256": "6b2a269239e75390e1019887200787d0813d5b3639635181a0a725c0cfc2ee5c",
+          "requested_declaredSRID": 4326,
+          "actual_deliveredSRID": 102100,
+          "postgis_acceptance": false,
+          "postgis_sqlstate": "22023",
+          "postgis_sqlerrm": "Geometry SRID (102100) does not match column SRID (4326)",
+          "result_srid": null,
+          "result_ewkb": null,
+          "result_payload": {
+            "id": 1,
+            "payload": "same-payload"
+          }
+        },
+        {
+          "input": "wkt_only.fgb",
+          "input_sha256": "9fb472c95d73b1975c1f8f7c7ddc631cfba628ce484e1fff486d96c868789f7d",
+          "requested_declaredSRID": 0,
+          "actual_deliveredSRID": 900914,
+          "postgis_acceptance": true,
+          "postgis_sqlstate": null,
+          "postgis_sqlerrm": null,
+          "result_srid": 900914,
+          "result_ewkb": "010100002032bf0d00000000000000f03f0000000000000040",
+          "result_payload": {
+            "id": 1,
+            "payload": "same-payload"
+          }
+        },
+        {
+          "input": "wkt_only.fgb",
+          "input_sha256": "9fb472c95d73b1975c1f8f7c7ddc631cfba628ce484e1fff486d96c868789f7d",
+          "requested_declaredSRID": 3857,
+          "actual_deliveredSRID": 900914,
+          "postgis_acceptance": false,
+          "postgis_sqlstate": "22023",
+          "postgis_sqlerrm": "Geometry SRID (900914) does not match column SRID (3857)",
+          "result_srid": null,
+          "result_ewkb": null,
+          "result_payload": {
+            "id": 1,
+            "payload": "same-payload"
+          }
+        },
+        {
+          "input": "wkt_only.fgb",
+          "input_sha256": "9fb472c95d73b1975c1f8f7c7ddc631cfba628ce484e1fff486d96c868789f7d",
+          "requested_declaredSRID": 4326,
+          "actual_deliveredSRID": 900914,
+          "postgis_acceptance": false,
+          "postgis_sqlstate": "22023",
+          "postgis_sqlerrm": "Geometry SRID (900914) does not match column SRID (4326)",
+          "result_srid": null,
+          "result_ewkb": null,
+          "result_payload": {
+            "id": 1,
+            "payload": "same-payload"
+          }
+        },
+        {
+          "input": "epsg.fgb",
+          "input_sha256": "e2e85fe80b42c4003447692b415d3f53451a77b7f3a8fd2f06c0f96ba140371a",
+          "requested_declaredSRID": 0,
+          "actual_deliveredSRID": 3857,
+          "postgis_acceptance": true,
+          "postgis_sqlstate": null,
+          "postgis_sqlerrm": null,
+          "result_srid": 3857,
+          "result_ewkb": "0101000020110f0000000000000000f03f0000000000000040",
+          "result_payload": {
+            "id": 1,
+            "payload": "same-payload"
+          }
+        },
+        {
+          "input": "epsg.fgb",
+          "input_sha256": "e2e85fe80b42c4003447692b415d3f53451a77b7f3a8fd2f06c0f96ba140371a",
+          "requested_declaredSRID": 3857,
+          "actual_deliveredSRID": 3857,
+          "postgis_acceptance": true,
+          "postgis_sqlstate": null,
+          "postgis_sqlerrm": null,
+          "result_srid": 3857,
+          "result_ewkb": "0101000020110f0000000000000000f03f0000000000000040",
+          "result_payload": {
+            "id": 1,
+            "payload": "same-payload"
+          }
+        },
+        {
+          "input": "epsg.fgb",
+          "input_sha256": "e2e85fe80b42c4003447692b415d3f53451a77b7f3a8fd2f06c0f96ba140371a",
+          "requested_declaredSRID": 4326,
+          "actual_deliveredSRID": 3857,
+          "postgis_acceptance": false,
+          "postgis_sqlstate": "22023",
+          "postgis_sqlerrm": "Geometry SRID (3857) does not match column SRID (4326)",
+          "result_srid": null,
+          "result_ewkb": null,
+          "result_payload": {
+            "id": 1,
+            "payload": "same-payload"
+          }
+        },
+        {
+          "input": "no_crs.fgb",
+          "input_sha256": "a9f6fb7e53f93ca6f727c1cc7d38d61e7710ddec953608cf3e6a0a0a392c91ba",
+          "requested_declaredSRID": 0,
+          "actual_deliveredSRID": 0,
+          "postgis_acceptance": true,
+          "postgis_sqlstate": null,
+          "postgis_sqlerrm": null,
+          "result_srid": 0,
+          "result_ewkb": "0101000000000000000000f03f0000000000000040",
+          "result_payload": {
+            "id": 1,
+            "payload": "same-payload"
+          }
+        },
+        {
+          "input": "no_crs.fgb",
+          "input_sha256": "a9f6fb7e53f93ca6f727c1cc7d38d61e7710ddec953608cf3e6a0a0a392c91ba",
+          "requested_declaredSRID": 3857,
+          "actual_deliveredSRID": 0,
+          "postgis_acceptance": true,
+          "postgis_sqlstate": null,
+          "postgis_sqlerrm": null,
+          "result_srid": 3857,
+          "result_ewkb": "0101000020110f0000000000000000f03f0000000000000040",
+          "result_payload": {
+            "id": 1,
+            "payload": "same-payload"
+          }
+        },
+        {
+          "input": "no_crs.fgb",
+          "input_sha256": "a9f6fb7e53f93ca6f727c1cc7d38d61e7710ddec953608cf3e6a0a0a392c91ba",
+          "requested_declaredSRID": 4326,
+          "actual_deliveredSRID": 0,
+          "postgis_acceptance": true,
+          "postgis_sqlstate": null,
+          "postgis_sqlerrm": null,
+          "result_srid": 4326,
+          "result_ewkb": "0101000020e6100000000000000000f03f0000000000000040",
+          "result_payload": {
+            "id": 1,
+            "payload": "same-payload"
+          }
+        }
+      ],
+      "unbound": [
+        {
+          "case_id": "epsg",
+          "input_sha256": "e2e85fe80b42c4003447692b415d3f53451a77b7f3a8fd2f06c0f96ba140371a",
+          "id": 1,
+          "payload": "same-payload",
+          "outcome": {
+            "message": null,
+            "accepted": true,
+            "result_x": 1,
+            "result_y": 2,
+            "sqlstate": null,
+            "result_wkt": "POINT(1 2)",
+            "result_ewkb": "0101000000000000000000f03f0000000000000040",
+            "result_srid": 0
+          }
+        },
+        {
+          "case_id": "no_crs",
+          "input_sha256": "a9f6fb7e53f93ca6f727c1cc7d38d61e7710ddec953608cf3e6a0a0a392c91ba",
+          "id": 1,
+          "payload": "same-payload",
+          "outcome": {
+            "message": null,
+            "accepted": true,
+            "result_x": 1,
+            "result_y": 2,
+            "sqlstate": null,
+            "result_wkt": "POINT(1 2)",
+            "result_ewkb": "0101000000000000000000f03f0000000000000040",
+            "result_srid": 0
+          }
+        },
+        {
+          "case_id": "non_epsg_authority",
+          "input_sha256": "6b2a269239e75390e1019887200787d0813d5b3639635181a0a725c0cfc2ee5c",
+          "id": 1,
+          "payload": "same-payload",
+          "outcome": {
+            "message": null,
+            "accepted": true,
+            "result_x": 1,
+            "result_y": 2,
+            "sqlstate": null,
+            "result_wkt": "POINT(1 2)",
+            "result_ewkb": "0101000000000000000000f03f0000000000000040",
+            "result_srid": 0
+          }
+        },
+        {
+          "case_id": "wkt_only",
+          "input_sha256": "9fb472c95d73b1975c1f8f7c7ddc631cfba628ce484e1fff486d96c868789f7d",
+          "id": 1,
+          "payload": "same-payload",
+          "outcome": {
+            "message": null,
+            "accepted": true,
+            "result_x": 1,
+            "result_y": 2,
+            "sqlstate": null,
+            "result_wkt": "POINT(1 2)",
+            "result_ewkb": "0101000000000000000000f03f0000000000000040",
+            "result_srid": 0
+          }
+        }
+      ]
+    }
+  }
+}

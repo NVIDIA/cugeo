@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+include("${CMAKE_CURRENT_LIST_DIR}/PublicDeclarations.cmake")
+
+function(cugeo_geometry_cudf_validate_export_allowlist api_header allowlist)
+  if(ARGC GREATER 2)
+    set(_api_macro "${ARGV2}")
+  else()
+    set(_api_macro "CUGEO_GEOMETRY_CUDF_API")
+  endif()
+  file(READ "${allowlist}" _exports)
+  cugeo_geometry_cudf_public_declarations("${api_header}" "${_api_macro}" _declared_names)
+  if(NOT _declared_names)
+    message(FATAL_ERROR "${api_header} declares no ${_api_macro} entry points")
+  endif()
+  string(FIND "${_exports}" "cugeo_geometry_cudf_*;" _public_glob)
+  if(NOT _public_glob EQUAL -1)
+    return()
+  endif()
+  string(REGEX MATCHALL "[ \t]cugeo_geometry_cudf_[a-z0-9_]+" _entries "${_exports}")
+  set(_exported_names "")
+  foreach(_entry IN LISTS _entries)
+    string(STRIP "${_entry}" _name)
+    list(APPEND _exported_names "${_name}")
+  endforeach()
+  list(SORT _declared_names)
+  list(REMOVE_DUPLICATES _declared_names)
+  list(SORT _exported_names)
+  list(REMOVE_DUPLICATES _exported_names)
+  if(NOT _declared_names STREQUAL _exported_names)
+    message(FATAL_ERROR
+      "${_api_macro} declarations and export allowlist differ.\n"
+      "Declared: ${_declared_names}\nExported: ${_exported_names}")
+  endif()
+endfunction()

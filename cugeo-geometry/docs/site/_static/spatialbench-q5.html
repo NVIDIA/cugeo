@@ -1,0 +1,815 @@
+<!doctype html>
+<!--
+SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+SPDX-License-Identifier: Apache-2.0
+-->
+
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="A technical walkthrough of cuGeo-geometry: SpatialBench Q5 planning, GPU data layout, streamed execution, memory management, and grouped convex-hull computation.">
+  <title>cuGeo-geometry · Q5 from SQL to GPU result</title>
+  <style>
+    :root { --paper:#fafaf8; --white:#fff; --ink:#202a34; --muted:#53616c; --line:#cbd0d3; --table:#245e86; --table-bg:#edf3f7; --spatial:rgb(146,80,24); --spatial-bg:#faf1e6; --control:rgb(53,101,72); --control-bg:#edf4ee; --quiet:#f0f1ef; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    a { color:var(--table); text-underline-offset:3px; }
+    button, select { font:inherit; color:inherit; }
+    button { cursor:pointer; border:1px solid #9ba5ac; background:var(--white); padding:7px 13px; border-radius:2px; }
+    button:hover { background:var(--quiet); }
+    button:disabled { cursor:default; opacity:.45; }
+    :focus-visible { outline:3px solid var(--table); outline-offset:3px; }
+    [hidden] { display:none !important; }
+    .skip { position:fixed; left:16px; top:-80px; z-index:10; background:white; padding:12px; }
+    .skip:focus { top:12px; }
+    header { min-height:66px; border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; gap:24px; padding:12px 30px; background:var(--white); }
+    .brand { font-weight:700; letter-spacing:-.3px; }
+    .brand span { color:var(--muted); font-weight:400; margin-left:12px; }
+    .header-controls { display:flex; align-items:center; gap:16px; font-size:13px; }
+    .shell { display:grid; grid-template-columns:214px minmax(0,1fr); max-width:1600px; margin:auto; }
+    aside { padding:28px 20px; border-right:1px solid var(--line); }
+    .sidebar { position:sticky; top:24px; }
+    .small { font-size:13px; color:var(--muted); }
+    .sidebar p { margin:0 0 16px; }
+    nav ol { list-style:none; padding:0; margin:0; }
+    nav a { display:flex; gap:10px; padding:10px 8px; margin:2px 0; color:var(--muted); text-decoration:none; border-left:3px solid transparent; font-size:14px; }
+    nav a[aria-current="step"] { color:var(--ink); background:var(--quiet); border-left-color:var(--control); font-weight:650; }
+    nav a span { color:var(--muted); font:12px/1.8 ui-monospace,monospace; }
+    .legend { margin-top:30px; display:grid; gap:9px; font-size:12px; color:var(--muted); }
+    .legend i { display:inline-block; width:12px; height:12px; margin-right:7px; vertical-align:-1px; background:var(--table); }
+    .legend .spatial-key { background:var(--spatial); }
+    .legend .control-key { background:var(--control); }
+    main { min-width:0; padding:0 40px; }
+    .scene { max-width:1120px; margin:auto; padding:28px 0 32px; border-bottom:1px solid var(--line); scroll-margin-top:20px; }
+    .scene-heading { display:flex; gap:16px; align-items:baseline; margin-bottom:8px; }
+    .scene-number { font:13px ui-monospace,monospace; color:var(--muted); flex:none; }
+    h1,h2,h3,p { margin-top:0; }
+    h1,h2 { font-size:clamp(25px,2.5vw,35px); letter-spacing:-.8px; line-height:1.2; margin-bottom:10px; font-weight:650; }
+    h1:focus,h2:focus { outline:none; }
+    h3 { font-size:17px; margin-bottom:10px; line-height:1.4; }
+    p { margin-bottom:14px; }
+    .intro { max-width:880px; font-size:18px; color:var(--muted); margin:0 0 23px; }
+    .two { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(250px,1fr); gap:24px; align-items:stretch; }
+    .diagram-row figure { min-width:0; }
+    .diagram-row .plot { height:100%; }
+    .equal { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .three { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px; }
+    .box { border:1px solid var(--line); padding:18px; background:var(--white); min-width:0; }
+    .box p:last-child { margin-bottom:0; }
+    .owner { font-size:12px; color:var(--muted); margin-bottom:9px; }
+    .table { border-left:3px solid var(--table); }
+    .spatial { border-left:3px solid var(--spatial); }
+    .control { border-left:3px solid var(--control); }
+    .table-text { color:var(--table); }
+    .spatial-text { color:var(--spatial); }
+    .control-text { color:var(--control); }
+    .note { margin:18px 0; padding:12px 16px; border-left:3px solid var(--control); background:var(--control-bg); font-size:14px; }
+    .evidence { margin:18px 0; padding:12px 16px; border:1px solid var(--line); font-size:13px; color:var(--muted); }
+    .caption { font-size:12px; color:var(--muted); margin:10px 0 0; }
+    code { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:.9em; overflow-wrap:anywhere; }
+    pre { font:13px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace; margin:0; padding:18px; background:var(--white); border:1px solid var(--line); overflow:auto; }
+    pre code { font:inherit; overflow-wrap:normal; }
+    .sql-spatial { color:var(--spatial); font-weight:650; }
+    .sql-table { color:var(--table); }
+    .sql-control { color:var(--control); }
+    .definitions { margin:0; }
+    .definitions dt { font-weight:650; margin-top:14px; }
+    .definitions dt:first-child { margin-top:0; }
+    .definitions dd { margin:3px 0 0; color:var(--muted); font-size:14px; }
+    details { border-top:1px solid var(--line); margin-top:20px; padding-top:12px; font-size:14px; }
+    summary { cursor:pointer; font-weight:600; }
+    details > :not(summary) { margin-top:12px; }
+    .sources { font-size:12px; color:var(--muted); margin-top:20px; }
+    .sources a { margin-right:14px; }
+    .switches { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:14px; }
+    .switches button { font-size:13px; padding:6px 11px; }
+    .switches button[aria-pressed="true"] { background:var(--ink); color:white; border-color:var(--ink); }
+    figure { margin:0; }
+    svg { display:block; width:100%; height:auto; }
+    svg text { font-family:system-ui,sans-serif; fill:var(--muted); font-size:12px; }
+    .plot { border:1px solid var(--line); background:white; }
+    .plot .grid { stroke:#e6e9e9; stroke-width:1; }
+    .plot .axis { stroke:#88939c; stroke-width:1.2; }
+    .plot circle { stroke:white; stroke-width:1.5; }
+    table { width:100%; border-collapse:collapse; font-size:13px; background:var(--white); }
+    caption { text-align:left; color:var(--muted); font-size:12px; padding:0 0 8px; }
+    th,td { padding:9px 10px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { font-weight:650; }
+    .active-row { background:var(--spatial-bg); }
+    .scroll-table { overflow:auto; }
+    .flow { display:flex; align-items:stretch; gap:8px; }
+    .flow > .box { flex:1; }
+    .arrow { display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:22px; flex:none; }
+    .flow h3 { font-size:15px; }
+    .flow p { font-size:13px; }
+    .architecture { display:grid; gap:12px; }
+    .architecture .flow .box { padding:14px 16px; }
+    .architecture .box p { font-size:13px; }
+    .architecture-runtime { border:2px solid var(--control); padding:16px; }
+    .architecture-runtime > h3 { margin-bottom:4px; }
+    .architecture-transfer { display:flex; align-items:center; justify-content:center; gap:12px; font-size:13px; color:var(--muted); }
+    .architecture-transfer span { font-size:22px; line-height:1; }
+    .architecture-resources { display:grid; grid-template-columns:1.4fr 1fr; gap:16px; margin-top:14px; padding-top:12px; border-top:1px solid var(--line); font-size:13px; }
+    .architecture-resources p { margin-bottom:0; }
+    .vertical-plan { display:grid; gap:7px; }
+    .plan-node { padding:8px 13px; border-left:3px solid var(--table); background:var(--table-bg); font-size:14px; }
+    .plan-node.spatial-node { border-color:var(--spatial); background:var(--spatial-bg); }
+    .plan-node.control-node { border-color:var(--control); background:var(--control-bg); }
+    .plan-node small { display:block; color:var(--muted); font-size:12px; }
+    .plan-region { border:2px solid var(--control); padding:12px; }
+    .plan-region .owner { color:var(--control); }
+    .buffer { margin:10px 0; }
+    .buffer-label { font:12px ui-monospace,monospace; margin-bottom:6px; color:var(--muted); }
+    .cells { display:flex; flex-wrap:wrap; gap:0; }
+    .cells span { min-width:36px; padding:7px 8px; text-align:center; border:1px solid var(--line); margin-right:-1px; margin-bottom:-1px; font:13px ui-monospace,monospace; background:var(--white); }
+    .cells .a { background:var(--spatial-bg); border-bottom:3px solid var(--spatial); }
+    .cells .b { background:var(--table-bg); border-bottom:3px solid var(--table); }
+    .cells .c { background:var(--control-bg); border-bottom:3px solid var(--control); }
+    .metric { font-size:28px; font-weight:650; line-height:1.2; margin:5px 0; }
+    .stream { display:flex; flex-wrap:wrap; gap:7px; margin:12px 0; }
+    .chunk { padding:8px 13px; border:1px solid var(--line); font:13px ui-monospace,monospace; background:white; }
+    .chunk.current { border-color:var(--table); background:var(--table-bg); }
+    .memory-bar { display:flex; height:35px; border:1px solid #9ca6ab; margin:12px 0 6px; background:var(--quiet); }
+    .memory-bar span { display:flex; justify-content:center; align-items:center; font-size:11px; color:white; overflow:hidden; white-space:nowrap; }
+    .memory-customer { background:#425d73; }
+    .memory-chunk { background:var(--table); }
+    .memory-state { background:var(--spatial); }
+    .memory-scratch { background:var(--control); }
+    .memory-legend { display:flex; gap:15px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
+    .memory-legend i { display:inline-block; width:10px; height:10px; margin-right:5px; }
+    .ranges { display:grid; grid-template-columns:repeat(4,1fr); gap:7px; margin:13px 0; }
+    .range { border:1px solid var(--spatial); background:var(--spatial-bg); padding:9px; text-align:center; font:12px ui-monospace,monospace; }
+    .range.spilled { border-style:dashed; background:white; color:var(--muted); }
+    .range.finishing { border:2px solid var(--control); background:var(--control-bg); }
+    .memory-explanation { min-height:100px; }
+    .scale-comparison { display:grid; grid-template-columns:170px minmax(0,1fr) 60px; align-items:center; gap:8px 14px; margin:14px 0; font-size:12px; }
+    .scale-track { height:14px; background:var(--quiet); }
+    .scale-fill { height:100%; background:var(--spatial); }
+    .scale-fill.device-capacity { width:50%; background:var(--table); }
+    .memory-controls { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:8px 16px; margin-top:16px; }
+    .memory-controls label { font-size:13px; }
+    .memory-controls select { margin-left:5px; padding:5px; border:1px solid #9ba5ac; background:white; font-size:13px; }
+    .memory-pools { display:grid; grid-template-columns:minmax(0,1fr) 38px minmax(0,1.5fr) 38px minmax(0,1fr); gap:9px; margin-top:18px; align-items:stretch; }
+    .memory-pools .box { padding:14px; }
+    .pool { display:flex; flex-direction:column; }
+    .pool h3 { margin-bottom:4px; }
+    .pool .pool-title { margin-bottom:14px; }
+    .pool-section { border-top:1px solid var(--line); padding-top:12px; margin-top:16px; }
+    .pool-section h4 { font-size:13px; margin:0 0 9px; }
+    .pool-link { display:flex; flex-direction:column; justify-content:space-around; text-align:center; color:var(--muted); font-size:10px; }
+    .pool-route { opacity:.4; }
+    .pool-route.active { opacity:1; color:var(--control); font-weight:650; }
+    .pool-route b { display:block; font-size:24px; font-weight:400; }
+    .source-batches { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; }
+    .source-batch { border:1px solid var(--line); padding:7px 2px; font:11px ui-monospace,monospace; text-align:center; }
+    .source-batch.read { background:var(--quiet); color:var(--muted); }
+    .source-batch.current { border:2px solid var(--table); color:var(--table); background:var(--table-bg); font-weight:650; }
+    .spill-slots { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin:12px 0; }
+    .spill-slot { min-width:0; border:1px dashed var(--line); padding:8px 4px; text-align:center; font:11px ui-monospace,monospace; color:var(--muted); }
+    .spill-slot.occupied { background:var(--spatial-bg); border:1px solid var(--spatial); color:var(--spatial); }
+    .pool-status { font-size:12px; color:var(--muted); margin:8px 0 0; }
+    .pool .memory-legend { gap:7px 12px; }
+    .pool .ranges { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .pool .range { padding:7px 4px; font-size:11px; }
+    .range.completed { border-color:var(--line); background:var(--quiet); color:var(--muted); }
+    .pool-outcome { margin-top:auto; padding-top:14px; font-size:12px; color:var(--control); }
+    .formula { font:16px/1.7 ui-monospace,monospace; padding:12px 0; }
+    .process-line { padding:14px 0; border-bottom:1px solid var(--line); display:flex; gap:14px; align-items:baseline; }
+    .process-line strong { width:115px; flex:none; font-size:13px; }
+    .process-line span { font-size:14px; }
+    .page-controls { max-width:1120px; margin:auto; padding:18px 0 24px; display:flex; align-items:center; justify-content:space-between; gap:20px; font-size:13px; }
+    .page-controls div { display:flex; gap:10px; }
+    footer { padding:14px 0 25px; color:var(--muted); font-size:12px; max-width:1120px; margin:auto; }
+    body.presenting .scene { min-height:calc(100vh - 180px); border-bottom:0; }
+    body.presenting .page-controls { border-top:1px solid var(--line); }
+    @media (min-width:1550px) { body { font-size:18px; } pre { font-size:14px; } }
+    @media (max-width:1050px) { .shell { grid-template-columns:175px minmax(0,1fr); } aside { padding:24px 10px; } main { padding:0 25px; } .two { grid-template-columns:1fr; } .three { grid-template-columns:1fr; } .memory-pools { grid-template-columns:1fr; } .pool-link { flex-direction:row; gap:20px; padding:5px 0; } .pool-route b { display:inline-block; margin-right:8px; transform:rotate(90deg); } .pool .ranges { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+    @media (max-width:700px) { header { padding:12px 16px; flex-wrap:wrap; gap:10px; } .brand span { display:none; } .shell { display:block; } aside { border-right:0; border-bottom:1px solid var(--line); padding:10px 14px; } .sidebar { position:static; } .sidebar > p,.legend { display:none; } nav ol { display:flex; overflow:auto; } nav li { flex:none; } nav a { font-size:12px; padding:6px; gap:4px; } main { padding:0 18px; } .scene { padding-top:24px; } .intro { font-size:16px; } .flow { flex-direction:column; } .arrow { transform:rotate(90deg); height:20px; } .architecture-resources { grid-template-columns:1fr; } pre { font-size:11px; } .process-line { display:block; } .process-line strong { display:block; margin-bottom:5px; } .page-controls { flex-wrap:wrap; } }
+    @media print { header,aside,.switches,.header-controls,.page-controls,.skip,.memory-controls { display:none !important; } .shell,main { display:block; padding:0; } .scene[hidden],#sf1-result[hidden],#teaching-result[hidden] { display:block !important; } .scene { min-height:0 !important; page-break-before:always; padding:15px 0; } .scene:first-child { page-break-before:auto; } details > * { display:block; } .box,pre,figure { break-inside:avoid; } body { background:white; font-size:11pt; } h1,h2 { font-size:24pt; } }
+  </style>
+</head>
+<body>
+<a class="skip" href="#content">Skip navigation</a>
+<header>
+  <div class="brand">cuGeo-geometry <span>Q5 from SQL to GPU result</span></div>
+  <div class="header-controls">
+    <span>12–15 minutes</span>
+    <button type="button" id="mode" hidden aria-pressed="false">Presentation mode</button>
+    <button type="button" id="print" hidden>Print / PDF</button>
+  </div>
+</header>
+<div class="shell">
+<aside aria-label="Walkthrough navigation">
+  <div class="sidebar">
+    <p class="small">SpatialBench Q5<br>SF1000 scale illustration</p>
+    <nav aria-label="Scenes"><ol>
+      <li><a href="#question"><span>01</span> Query</a></li>
+      <li><a href="#data"><span>02</span> Data &amp; hull</a></li>
+      <li><a href="#overview"><span>03</span> Architecture</a></li>
+      <li><a href="#planning"><span>04</span> Spatial planning</a></li>
+      <li><a href="#layout"><span>05</span> Physical layout</a></li>
+      <li><a href="#execution"><span>06</span> Execution</a></li>
+      <li><a href="#memory"><span>07</span> Memory</a></li>
+      <li><a href="#geometry"><span>08</span> Spatial kernels</a></li>
+      <li><a href="#result"><span>09</span> Result</a></li>
+    </ol></nav>
+    <div class="legend" aria-label="Diagram colors">
+      <div><i></i>Table operations</div>
+      <div><i class="spatial-key"></i>Geometry &amp; members</div>
+      <div><i class="control-key"></i>Planning &amp; coordination</div>
+    </div>
+    <p class="small" style="margin-top:25px">Presentation: ← → to change scenes.<br>Diagrams advance only when clicked.</p>
+  </div>
+</aside>
+<main id="content">
+<noscript><p class="note">All scenes are available below. Enable JavaScript for interactive diagrams and presentation controls. The teaching tables describe the diagram values.</p></noscript>
+<section class="scene" id="question" aria-labelledby="question-title">
+  <div class="scene-heading"><span class="scene-number">01 / 09</span><h1 id="question-title" tabindex="-1">Monthly travel-hull area</h1></div>
+  <p class="intro">Which customer-months with more than five trips have the largest area enclosing their dropoff locations?</p>
+  <div class="two">
+    <pre tabindex="0" aria-label="Scrollable SQL example"><code>SELECT
+  c.c_custkey, c.c_name AS customer_name,
+  DATE_TRUNC('month', t.t_pickuptime) AS pickup_month,
+  <span class="sql-spatial">ST_Area(ST_ConvexHull(ST_Collect(ARRAY_AGG(
+    ST_GeomFromWKB(t.t_dropoffloc)
+  )))) AS monthly_travel_hull_area,</span>
+  <span class="sql-table">COUNT(*) AS dropoff_count
+FROM trip t JOIN customer c
+  ON t.t_custkey = c.c_custkey
+GROUP BY c.c_custkey, c.c_name, pickup_month</span>
+<span class="sql-control">HAVING dropoff_count &gt; 5
+ORDER BY monthly_travel_hull_area DESC,
+         c.c_custkey ASC, pickup_month ASC
+LIMIT 100;</span></code></pre>
+    <div class="box">
+      <dl class="definitions">
+        <dt>Join and group</dt><dd>Match trips to customer rows. One group is a customer key, customer name, and pickup month.</dd>
+        <dt>Construct and measure</dt><dd>Decode each dropoff, collect its group’s points, take their convex hull, and measure its area.</dd>
+        <dt>Filter and rank</dt><dd>Keep groups with at least six joined rows, then return up to 100 in the requested order.</dd>
+      </dl>
+      <div class="note">The nested expression specifies the answer. The physical stage can compute that answer without materializing each intermediate array and geometry.</div>
+    </div>
+  </div>
+  <p class="caption">Canonical SpatialBench Q5; formatting and comments omitted. Groups use the pickup month and the dropoff coordinates.</p>
+  <div class="evidence"><strong>Scale and evidence.</strong> SF1000 is a scale illustration here. Small coordinates, memory bars, and teaching rows are synthetic. The closing table also shows pinned SF1 answer rows. No SF1000 runtime, peak memory, or completed result is claimed.</div>
+  <p class="sources">Source: <a data-source="crates/execution/tests/fixtures/spatialbench-q5/q5.sql">Canonical SQL</a></p>
+</section>
+
+<section class="scene" id="data" aria-labelledby="data-title">
+  <div class="scene-heading"><span class="scene-number">02 / 09</span><h2 id="data-title" tabindex="-1">Points, groups, and the convex hull</h2></div>
+  <p class="intro">Follow Ada’s January group: ten dropoffs, six hull vertices, and an area of 21 coordinate units².</p>
+  <div class="switches" role="group" aria-label="Geometry display">
+        <button type="button" data-map="points" aria-pressed="false">1 · Points</button>
+        <button type="button" data-map="hulls" aria-pressed="true">2 · Hulls</button>
+        <button type="button" data-map="having" aria-pressed="false">3 · HAVING</button>
+  </div>
+  <div class="two diagram-row">
+    <figure aria-describedby="map-caption">
+      <svg class="plot" id="group-plot" viewBox="0 0 560 400" role="img" aria-label="Teaching coordinates: Ada has a six-vertex hull of area 21, Lin a triangle of area 11.5, and Noor a five-vertex hull of area 27."></svg>
+    </figure>
+    <div class="box">
+      <table><caption>Teaching groups · all in January 2025</caption><thead><tr><th scope="col">Customer</th><th scope="col">Count</th><th scope="col">Hull area</th></tr></thead><tbody>
+        <tr class="active-row"><td>17 · Ada</td><td>10</td><td>21</td></tr><tr><td>42 · Lin</td><td>7</td><td>11.5</td></tr><tr id="noor-row"><td>23 · Noor</td><td>5</td><td>27</td></tr>
+      </tbody></table>
+      <dl class="definitions"><dt>Convex hull</dt><dd>All straight segments connecting points inside the shape stay inside it. Interior points cannot enlarge its hull.</dd><dt>Area and coordinates</dt><dd>This is planar XY geometry. Area is in squared input-coordinate units. Longitude/latitude geometry therefore gives degrees², with no conversion to meters.</dd><dt>What is being measured</dt><dd>The spatial spread of dropoffs. There is no route reconstruction or distance traveled in Q5.</dd></dl>
+    </div>
+  </div>
+  <p class="caption" id="map-caption" aria-live="polite">The convex hull is the smallest convex shape enclosing a group’s points. Its edges connect extreme input points.</p>
+  <details><summary>NULLs, empty points, and row counts</summary><p><code>COUNT(*)</code> counts joined rows, including rows with NULL dropoff geometry. NULL members contribute no geometry; a group with all NULL members has a NULL hull area. EMPTY-only, one-point, two-point, and collinear groups have area +0. A qualifying all-NULL group sorts first under this query’s PostgreSQL <code>DESC</code> default, <code>NULLS FIRST</code>.</p><p>The customer-key join preserves duplicate matches. The teaching table uses unique customer keys; uniqueness is not a query rewrite assumption.</p></details>
+  <p class="sources">Source: <a data-source="backends/cuda/contracts/grouped-point-hull-area.md">Grouped Point hull semantics</a></p>
+</section>
+
+<section class="scene" id="overview" aria-labelledby="overview-title">
+  <div class="scene-heading"><span class="scene-number">03 / 09</span><h2 id="overview-title" tabindex="-1">Query planning and execution architecture</h2></div>
+  <p class="intro">CPU planning produces the stage program. The native adapter drives GPU table operations and spatial computation while managing retained state and memory.</p>
+  <div class="architecture" aria-label="Q5 architecture and data flow">
+    <div class="flow">
+      <div class="box control"><div class="owner">CPU · cugeo-geometry-sql</div><h3>SQL frontend</h3><p>Parse SQL; resolve source fields and expression types.</p></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="box control"><div class="owner">CPU · cugeo-geometry-plan</div><h3>Canonical meaning</h3><p>Verify operations, NULL behavior, multiplicity, and row identity.</p></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="box control"><div class="owner">CPU · cugeo-geometry-execution</div><h3>Physical selection</h3><p>Select the grouped hull/top-k composition and input delivery.</p></div>
+    </div>
+    <div class="architecture-transfer"><span aria-hidden="true">↓</span> Stage program · native admission checks it before execution</div>
+    <div class="architecture-runtime">
+      <div class="owner">Host coordination · GPU operations</div>
+      <h3>cugeo-geometry-cudf adapter</h3>
+      <p class="small">Bind tables, drive chunks, construct group membership, and compose results.</p>
+      <div class="two equal">
+        <div class="box table"><div class="owner">GPU · libcudf</div><h3>Tables and relational operations</h3><p>Parquet → projected chunks → customer join → counts and group keys → output columns and top-k.</p></div>
+        <div class="box spatial"><div class="owner">GPU · cugeo-geometry-cuda SDK</div><h3>Geometry and spatial operations</h3><p>WKB → decoded points → hull-vertex selection → grouped hull areas and validity.</p></div>
+      </div>
+      <div class="architecture-transfer" style="margin-top:12px">Group keys + point membership <span aria-hidden="true">⇄</span> Spatial values + validity</div>
+      <p class="caption">cudf-interop connects cuDF columns and SDK geometry, resources, and stream readiness.</p>
+      <div class="architecture-resources">
+        <p><strong>GPU working state</strong><br>Resident customers + trip chunk + counts and point members + workspace. Partition, reduce, and finish within available headroom.</p>
+        <p><strong>Spill and reload</strong><br>GPU ranges ⇄ host RAM / temporary files.<br>Reload ranges for GPU computation.</p>
+      </div>
+    </div>
+    <div class="architecture-transfer"><span aria-hidden="true">↓</span> Project result columns · merge partial top 100 · retain GPU output</div>
+  </div>
+  <p class="note"><strong>Reading order:</strong> spatial planning → physical layout → chunk execution → memory management → spatial kernels → final result. Planning selects the composition; execution constructs its buffers and runs the operations.</p>
+  <p class="sources">Sources: <a data-source="docs/implementation/engine-neutral-spatial-architecture.md">Component ownership and contracts</a><a data-source="backends/cudf-interop/README.md">Adapter-to-SDK boundary</a></p>
+</section>
+
+<section class="scene" id="planning" aria-labelledby="planning-title">
+  <div class="scene-heading"><span class="scene-number">04 / 09</span><h2 id="planning-title" tabindex="-1">From query meaning to stages and strategies</h2></div>
+  <p class="intro">The planner reads operations, types, dependencies, and row identity. These facts determine which spatial composition can execute.</p>
+  <div class="two equal">
+    <div class="box"><div class="owner">Canonical meaning · cugeo-geometry-sql → cugeo-geometry-plan</div><div class="vertical-plan">
+      <div class="plan-node">Read trip + customer<small>Resolve columns and types from source schemas.</small></div>
+      <div class="plan-node">Inner equality join<small>Match customer keys with SQL multiplicity.</small></div>
+      <div class="plan-node">Month expression + grouped aggregates<small>Keys: customer key, name, pickup month. Aggregates: count and collected geometry.</small></div>
+      <div class="plan-node control-node">HAVING count &gt; 5<small>Evaluated over complete group counts.</small></div>
+      <div class="plan-node spatial-node">Area(ConvexHull(collected points))<small>Only this scalar area consumes the collected geometry.</small></div>
+      <div class="plan-node">Order + limit 100<small>Area DESC, customer key ASC, month ASC.</small></div>
+    </div></div>
+    <div>
+      <div class="plan-region"><div class="owner">Selected physical composition · cugeo-geometry-execution</div><h3>Generic stages</h3><div class="vertical-plan">
+        <div class="plan-node"><code>EQUI_JOIN</code>: hash join against the resident customer input</div>
+        <div class="plan-node spatial-node"><code>AGGREGATE</code>, hull-members strategy: customer labels, counts and hull candidates</div>
+        <div class="plan-node control-node"><code>FILTER</code>: HAVING over complete groups</div>
+        <div class="plan-node spatial-node"><code>PROJECT</code>: hull and area for the kept groups only</div>
+        <div class="plan-node"><code>TOP_K</code>: each finished part folded into the top 100</div>
+      </div></div>
+      <div class="note"><strong>Why the returned value matters.</strong> This query returns one scalar hull area per customer/month group. Every read of the collected geometry is its convex hull, so the aggregate keeps each group's hull candidates instead of every Point; counts still retain every joined row. Returning <code>ST_Collect</code> itself would instead require each group's geometry members, including duplicates; neither the hull nor its area can reconstruct them.</div>
+      <p class="small">Each technique belongs to a generic stage that any query with the same demand and data facts gets: build-side key labels and the reduced member state in AGGREGATE, hull and area only for the rows HAVING keeps, and a TOP_K that folds the aggregate's finished parts. Each stage still invokes multiple libcudf operations and SDK calls, including their kernels and stream-ordered waits and synchronizations; one execution step is not one CUDA launch.</p>
+    </div>
+  </div>
+  <details><summary>Selection, admission, and semantic constraints</summary><p>The SQL frontend parses PostgreSQL-style SQL and binds typed operations into a canonical plan. Physical selection is metadata-only: it reads no data rows. It lowers each operation to a generic stage and records consumer demand: the convex hull is a VALUE consumer of the collected geometry, through the HAVING filter and projection. Stage records carry the actual grouping, threshold, order, and limit.</p><p>Native admission checks the stage program before execution and chooses each stage's strategy from its demand and data facts: the hull-members strategy needs every read of the collection to be its convex hull and members not declared without Point. Point-family assumptions are checked against the actual geometry at run time. Canonical NULL behavior, multiplicity, evaluation requirements, and row-domain lineage constrain selection. A query number, table name, file path, or SQL hash does not select a stage or strategy.</p></details>
+  <p class="sources">Sources: <a data-source="docs/implementation/engine-neutral-spatial-architecture.md">Architecture</a><a data-source="crates/execution/src/planning/physical/select/consumer_demand.rs">Consumer demand</a><a data-source="backends/cudf/src/stage_plan/stage_hull_members_rule.cpp">Hull-members strategy</a></p>
+</section>
+
+<section class="scene" id="layout" aria-labelledby="layout-title">
+  <div class="scene-heading"><span class="scene-number">05 / 09</span><h2 id="layout-title" tabindex="-1">The physical data consumed by the GPU</h2></div>
+  <p class="intro">The adapter organizes groups and membership. The spatial SDK consumes decoded points, row IDs, and group boundaries in device memory.</p>
+  <div class="flow">
+    <div class="box table"><div class="owner">libcudf columns</div><h3>Source rows</h3><p><code>customer key</code><br><code>pickup timestamp</code><br><code>dropoff WKB</code></p><p>WKB is Well-Known Binary, the geometry encoding in the input column.</p></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="box control"><div class="owner">Adapter state</div><h3>Group members</h3><p><code>[customer label, month,<br>x, y, point state]</code></p><p>A compact label represents distinct build-side key/name values. Counts are the aggregate's running state.</p></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="box spatial"><div class="owner">Spatial SDK request</div><h3>Grouped point views</h3><p>Decoded geometry handle<br><code>uint64 point_rows[]</code><br><code>uint64 group_offsets[]</code></p><p>The SDK owns its normalized geometry layout and hull algorithms.</p></div>
+  </div>
+  <div class="two equal" style="margin-top:22px">
+    <div class="box">
+      <h3>Membership for the teaching groups</h3>
+      <div class="buffer"><div class="buffer-label">group_offsets · 3 groups, 4 boundaries</div><div class="cells"><span>0</span><span>10</span><span>17</span><span>22</span></div></div>
+      <div class="buffer"><div class="buffer-label">point_rows · positions in the decoded point carrier</div><div class="cells"><span class="a">0</span><span class="a">1</span><span class="a">…</span><span class="a">9</span><span class="b">10</span><span class="b">…</span><span class="b">16</span><span class="c">17</span><span class="c">…</span><span class="c">21</span></div></div>
+      <p class="small">Ada uses membership positions [0, 10); Lin [10, 17); Noor [17, 22). A row ID can occur more than once when the relation contains repeated matches.</p>
+    </div>
+    <div class="box">
+      <h3>Coordinates and state · schematic</h3>
+      <div class="buffer"><div class="buffer-label">Ada’s XY coordinates</div><div class="cells"><span>x</span><span>1</span><span>3</span><span>6</span><span>7</span><span>4</span><span>…</span></div><div class="cells"><span>y</span><span>2</span><span>1</span><span>2</span><span>4</span><span>6</span><span>…</span></div></div>
+      <p class="small">Validity and EMPTY state travel with the coordinates. These rows illustrate values rather than the SDK’s binary layout. GeoArrow carries typed geometry through Arrow interfaces and is the public interchange.</p>
+    </div>
+  </div>
+  <div class="note"><strong>Row identity is part of correctness.</strong> A geometry row ID names a position in one ordered row domain. Joins, filters, gathers, and sorts must preserve that domain or carry an explicit mapping to it. Sharing a coordinate pointer is insufficient.</div>
+  <details><summary>What planning selects; what execution constructs</summary><p>The planner selects capabilities and the stage’s relational delivery requirements. At execution, the adapter evaluates keys, labels build-side values, and assembles group membership. The provider constructs its private geometry and workspace layouts. This division keeps the canonical plan independent of libcudf and CUDA buffer types.</p><p>The SDK request includes immutable point identity, exact buffer extents, CUDA context/device, and producer stream. Group offsets and member row IDs are validated before result execution. Global membership and offsets use 64-bit counts. Each libcudf table chunk must still fit its own row envelope; the SDK’s segmented sort sizes each group with a 64-bit count, so one group’s member count is not bounded at <code>INT32_MAX</code>.</p></details>
+  <p class="sources">Sources: <a data-source="backends/cudf/src/stage_plan/stage_geometry_aggregate.hpp">Member state</a><a data-source="backends/cudf/src/stage_plan/stage_hull_vertices.cpp">Membership and SDK boundary</a><a data-source="docs/implementation/engine-neutral-spatial-architecture.md">Row domains and interchange</a></p>
+</section>
+<section class="scene" id="execution" aria-labelledby="execution-title">
+  <div class="scene-heading"><span class="scene-number">06 / 09</span><h2 id="execution-title" tabindex="-1">A resident build side and streamed trip input</h2></div>
+  <p class="intro">The adapter uses libcudf, RAPIDS’ C++ library for GPU tables, to prepare the customer join state. Each trip chunk contributes counts and points to persistent groups.</p>
+  <div class="two equal">
+    <div class="box table"><div class="owner">Resident build input · GPU memory</div><h3>Customer keys, names, and join hash table</h3><p>For Q5’s single Int64 equality key, EQUI_JOIN uses a libcudf hash join. Distinct customer key/name values receive compact labels used in the aggregate's group state.</p><p class="small">The build input must be resident. Its table and join state consume headroom throughout the fold.</p></div>
+    <div class="box table"><div class="owner">Streamed probe input · storage → GPU</div><h3>Projected trip chunks</h3><div class="stream"><span class="chunk">chunk 1</span><span class="chunk current">chunk 2</span><span class="chunk">chunk 3</span><span class="chunk">…</span></div><p>Read customer key, pickup time, and dropoff WKB. libcudf reads Parquet columns; the spatial SDK decodes the geometry on the GPU.</p></div>
+  </div>
+  <div class="box" style="margin-top:20px">
+    <div class="owner">One chunk’s fold · cugeo-geometry-cudf coordinates the work</div>
+    <div class="process-line"><strong class="table-text">libcudf</strong><span>Join the chunk to customer rows; evaluate month and key columns; gather matching payloads.</span></div>
+    <div class="process-line"><strong class="control-text">Adapter</strong><span>Map matches to compact labels and the correct geometry rows. Accumulate exact per-group counts across chunks.</span></div>
+    <div class="process-line"><strong class="spatial-text">Spatial SDK</strong><span>Provide decoded points and, when reduction is useful, select each group’s hull vertices.</span></div>
+    <div class="process-line"><strong class="control-text">Retained state</strong><span>Keep count state and hull members after the chunk is released; the next chunk can contribute to the same group.</span></div>
+  </div>
+  <div class="note"><strong>A group can span every chunk.</strong> Ada’s partial counts could be 4 + 3 + 3 = 10. Applying <code>HAVING count &gt; 5</code> to each chunk would discard her result. The filter waits for complete counts.</div>
+  <details><summary>Memory resources, streams, and copies</summary><p>A CUDA stream orders device operations and readiness waits. RAPIDS Memory Manager (RMM) supplies device memory resources, the allocators operations use. cudf-interop opens the SDK session over the engine’s resource and passes the execution stream. Pool reserve and actual free device memory affect the available headroom. Some libcudf temporary-resource routing depends on the library version; the SF100 baseline records its patched dependency build.</p><p>WKB decoding retains an SDK-owned copy. Later transformations can gather points into new carriers. The aggregate finishes its groups in parts. Each part's filter applies <code>HAVING</code>, then the projection passes the kept groups' Point rows, one list per group, to the SDK's grouped hull-area call. The SDK returns one area and validity per group; the adapter copies the areas into a libcudf Float64 column on the consumer stream and releases the SDK result after its reads complete. Groups that <code>HAVING</code> drops never reach the hull-area call. GPU residency does not imply every operation is zero-copy or asynchronous.</p></details>
+  <p class="sources">Sources: <a data-source="backends/cudf/src/stage_plan/stage_aggregate.cpp">Build and fold</a><a data-source="backends/cudf-interop/README.md">Resources, decoding, and readiness</a><a data-source="backends/cudf/src/stage_plan/stage_hull_vertices.cpp">Grouped hull areas</a></p>
+</section>
+
+<section class="scene" id="memory" aria-labelledby="memory-title">
+  <div class="scene-heading"><span class="scene-number">07 / 09</span><h2 id="memory-title" tabindex="-1">Group state, headroom, and spill</h2></div>
+  <p class="intro">Streaming bounds the current input chunk. Retained groups and points also need a memory policy as the query consumes billions of rows.</p>
+  <div class="three" style="margin-bottom:20px">
+    <div><div class="metric">6 billion trips</div><p class="small">Nominal SF1000 under linear scaling from the pinned SF1 input’s 6 million trips.</p></div>
+    <div><div class="metric">96 GB</div><p class="small">XY alone at two Float64 values per trip: 6 × 10⁹ × 16 bytes. Keys, times, state, and scratch add more.</p></div>
+    <div><div class="metric">48 GB example GPU</div><p class="small">The XY lower bound alone is twice this illustrative capacity. Customers, current chunks, and workspace also need room.</p></div>
+  </div>
+  <div class="scale-comparison" role="img" aria-label="Same byte scale: the nominal decoded XY lower bound is 96 GB, twice the example GPU’s total 48 GB capacity.">
+    <span>Decoded XY lower bound</span><div class="scale-track"><div class="scale-fill" style="width:100%"></div></div><strong>96 GB</strong>
+    <span>Example GPU capacity</span><div class="scale-track"><div class="scale-fill device-capacity"></div></div><strong>48 GB</strong>
+  </div>
+  <p class="caption">Bars above share a byte scale. The 48 GB device is a teaching scenario; the pool contents below are schematic. Compressed Parquet size and available host RAM are not estimated.</p>
+  <div class="memory-controls">
+  <div class="switches" role="group" aria-label="Memory lifecycle">
+    <button type="button" data-memory="0" aria-pressed="true">1 · Consume</button>
+    <button type="button" data-memory="1" aria-pressed="false">2 · Reduce</button>
+    <button type="button" data-memory="2" aria-pressed="false">3 · Partition</button>
+    <button type="button" data-memory="3" aria-pressed="false">4 · Spill</button>
+    <button type="button" data-memory="4" aria-pressed="false">5 · Finish</button>
+  </div>
+  <label for="host-headroom">Host RAM headroom<select id="host-headroom"><option value="available">Available · spill to RAM</option><option value="constrained">Constrained · spill to file</option></select></label>
+  </div>
+  <div class="box memory-explanation" aria-live="polite"><h3 id="memory-step-title">Consume chunks into persistent state</h3><p id="memory-step-text">Counts and point members outlive each chunk. Execution reserves room for the next read and for grouping, geometry, and output work.</p></div>
+  <div class="memory-pools" aria-label="Disk, GPU memory, and host RAM pools">
+    <div class="box pool" id="disk-pool">
+      <div class="pool-title"><h3>Disk / storage</h3><div class="owner">Original data + temporary spill files</div></div>
+      <h4 style="font-size:13px;margin:0 0 9px">Source Parquet · 6 billion trips</h4>
+      <div class="source-batches" id="source-batches" aria-label="Illustrative source batches"></div>
+      <p class="pool-status" id="source-state">Read projected chunks; retain the source files.</p>
+      <div class="pool-section"><h4>Temporary spill file</h4><div class="spill-slots" id="file-ranges"></div><p class="pool-status" id="disk-state">Used when host or cgroup memory headroom is insufficient.</p></div>
+    </div>
+    <div class="pool-link" aria-label="Storage transfers">
+      <div class="pool-route active" id="scan-route"><b aria-hidden="true">→</b><span id="scan-direction">scan<br>chunks</span></div>
+      <div class="pool-route" id="file-route"><b aria-hidden="true">←</b><span id="file-direction">file<br>spill</span></div>
+    </div>
+    <div class="box pool" id="gpu-pool"><div class="pool-title"><h3>GPU memory</h3><div class="owner">48 GB example capacity · computation here</div></div>
+      <div class="memory-bar" role="img" id="memory-bar" aria-label="Schematic memory use: customer state, current chunk, retained group state, and workspace.">
+        <span class="memory-customer" id="bar-customer" style="width:14%">build</span><span class="memory-chunk" id="bar-chunk" style="width:22%">chunk</span><span class="memory-state" id="bar-state" style="width:42%">state</span><span class="memory-scratch" id="bar-scratch" style="width:0%">work</span>
+      </div>
+      <p class="caption">Schematic occupancy. Blank space is headroom for reads and work.</p>
+      <div class="memory-legend" style="margin-top:10px"><span><i class="memory-customer"></i>Resident build</span><span><i class="memory-chunk"></i>Chunk</span><span><i class="memory-state"></i>Counts + members</span><span><i class="memory-scratch"></i>Workspace</span></div>
+      <div id="range-view" style="margin-top:18px"><div class="buffer-label" id="range-label">Logical group state · not yet partitioned</div><div class="ranges" id="ranges"><div class="range">all groups</div></div></div>
+      <p class="small" id="memory-invariant">One group’s members and count state must stay associated through every transformation.</p>
+      <p class="pool-outcome" id="pool-outcome">Retain group state; release each consumed trip chunk.</p>
+    </div>
+    <div class="pool-link" aria-label="Host RAM transfers"><div class="pool-route" id="ram-route"><b aria-hidden="true">→</b><span id="ram-direction">RAM<br>spill</span></div></div>
+    <div class="box pool" id="host-pool"><div class="pool-title"><h3>Host RAM</h3><div class="owner">CPU memory · available headroom varies</div></div>
+      <div class="spill-slots" id="host-ranges"></div>
+      <p class="pool-status" id="host-state">Spill store empty.</p>
+      <p class="pool-outcome">RAM stores spill when headroom permits. Spatial work runs on the GPU after reload.</p>
+    </div>
+  </div>
+  <p class="caption">Each letter names the same group-key range across pools. Dashed GPU slots mark nonresident ranges. The eight shown ranges stand for at least 256 runtime ranges; source batches and retained ranges are different units.</p>
+  <div class="two equal" style="margin-top:18px">
+    <div class="box spatial"><h3>Geometry reduction</h3><p>Ada: <strong>10 point members → 6 hull vertices</strong>.<br>Her count remains <strong>10</strong>.</p><p class="small">Interior points can be removed from spatial member state. Counts retain every joined row. Groups whose points are mostly extreme may barely shrink.</p></div>
+    <div class="box control"><h3>Partition and finish</h3><p>Hash group keys so each group belongs to one range. Spill ranges, reload manageable batches, finalize counts, apply HAVING, and compute areas for surviving groups.</p><p class="small">The eight illustrated ranges stand for an adaptive partitioning scheme. Runtime partitioning begins with at least 256 ranges.</p></div>
+  </div>
+  <details><summary>Reduction correctness and limits</summary><p>For point sets A and B, <code>hull(A ∪ B) = hull(hull(A) ∪ hull(B))</code>. Retaining exact hull vertices preserves the final hull; the provider then uses its canonical vertex and area order. Degenerate and EMPTY-only groups retain the state needed to preserve their answers. A range that gains little from reduction backs off to avoid repeated unproductive sorting.</p><p>Small groups can leave retained member state proportional to input rows. Spill bounds device residency, not total storage. A single irreducible group, or an unsplittable hash range’s reduced rows, must fit device memory and a column. The customer build side also remains resident. Real device, host, or storage exhaustion can still fail execution.</p></details>
+  <details><summary>Allocation pressure, skew, and retry</summary><p>Counts and member spools share range partitioning and spill. Ranges split by additional key-hash bits as they grow, up to 16 bits. Spill first uses host memory subject to available RAM and cgroup limits, then anonymous files. Failed spills and splits preserve the logical state; device copies leave only after successful storage.</p><p>On retryable pressure, execution spills other retained ranges, returns device-pool reserve, and retries. A frame's fold can split into halves; finish work can split ranges and finalize a range in parts. Work eventually reaches a minimum unit where an unsatisfied resource requirement is reported. The diagram shows the lifecycle rather than a measured allocation trace.</p></details>
+  <p class="sources">Sources: <a data-source="backends/cudf/contracts/aggregate-state.md#st_collectgeometry">Hull-members strategy</a><a data-source="backends/cudf/contracts/aggregate-state.md#partition-and-spill">Finish and TOP_K fold</a><a data-source="backends/cudf/src/stage_plan/stage_spool_set.cpp">Shared partition and spill policy</a><a data-source="crates/execution/tests/spatialbench/spatialbench_q5_sf1_live.rs">Pinned SF1 input and result gate</a></p>
+</section>
+
+<section class="scene" id="geometry" aria-labelledby="geometry-title">
+  <div class="scene-heading"><span class="scene-number">08 / 09</span><h2 id="geometry-title" tabindex="-1">Grouped convex-hull computation</h2></div>
+  <p class="intro">For the groups the HAVING filter keeps, the spatial SDK receives their kept Points and group boundaries and returns one nullable Float64 (64-bit floating-point) area per group.</p>
+  <div class="switches" role="group" aria-label="Hull computation steps"><button type="button" data-kernel="0" aria-pressed="true">1 · Members</button><button type="button" data-kernel="1" aria-pressed="false">2 · Order</button><button type="button" data-kernel="2" aria-pressed="false">3 · Hull</button><button type="button" data-kernel="3" aria-pressed="false">4 · Area</button></div>
+  <div class="two diagram-row">
+    <figure aria-describedby="kernel-caption">
+      <svg class="plot" id="kernel-plot" viewBox="0 0 560 360" role="img" aria-label="Ada’s ten point members and their irregular six-vertex convex hull."></svg>
+    </figure>
+    <div class="box" aria-live="polite"><div class="owner">cugeo-geometry-cuda · grouped Point primitive</div><h3 id="kernel-title">Ten members in Ada’s group</h3><p id="kernel-text">Membership is a slice of point row IDs. The original member order is arbitrary; NULL and EMPTY state are preserved.</p><pre id="kernel-values" tabindex="0" aria-label="Scrollable point values">point rows: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+group interval: [0, 10)
+count state: 10</pre></div>
+  </div>
+  <p class="caption" id="kernel-caption">Teaching coordinates; diagram calculations run locally in the browser. The native implementation uses robust predicates and its own execution paths.</p>
+  <div class="three" style="margin-top:20px">
+    <div class="box spatial"><h3>Order across groups</h3><p class="small">Segmented radix passes order members by exact binary64 X/Y with row-ID tie breaks. A segment is one group’s membership interval.</p></div>
+    <div class="box spatial"><h3>Construct the hull</h3><p class="small">Andrew’s monotone chain removes duplicates, collinear points, and interior points. An orientation test determines which side of an edge a point lies on.</p></div>
+    <div class="box spatial"><h3>Measure each ring</h3><p class="small">Canonicalize the hull ring’s start and direction, then accumulate its area in the specified order. Return area and validity per group.</p></div>
+  </div>
+  <details><summary>GPU parallelism, CCCL, and numerical behavior</summary><p>CUB, part of CUDA Core Compute Libraries (CCCL), supplies segmented sorting, scans, and selection. The small-group path builds each group’s chain directly. For a few large groups, parallel tiles first build exact sub-hulls; a global hull vertex must occur in its tile’s hull, so selecting these vertices reduces the final chain’s input without approximation.</p><p>The orientation predicate is exact for finite binary64 inputs, including difficult nearly collinear and extreme-scale cases. Area uses an anchored binary64 accumulation in the specified PostGIS ring order, with fused multiply-add disabled. Hull membership is exact; the final area is still a floating-point value.</p><p>The contract records bit-for-bit agreement with PostGIS for all 100 SF1 Q5 result groups and pinned rounding cases. It also records differences from GEOS hulls for degenerate and extreme-scale inputs; this is not a claim of universal bitwise equivalence to PostGIS.</p></details>
+  <p class="sources">Sources: <a data-source="backends/cuda/contracts/grouped-point-hull-area.md">Algorithm, numerical contract, and limits</a><a data-source="backends/cuda/src/providers/grouped_point_hull.cpp">Provider entry point</a></p>
+</section>
+
+<section class="scene" id="result" aria-labelledby="result-title">
+  <div class="scene-heading"><span class="scene-number">09 / 09</span><h2 id="result-title" tabindex="-1">Areas, output columns, and the final top 100</h2></div>
+  <p class="intro">Finish each range’s groups, apply HAVING, compute surviving areas, and merge that range’s top results into the running top 100.</p>
+  <div class="flow" style="margin-bottom:20px">
+    <div class="box control"><h3>Complete groups</h3><p>Merge counts and restore group keys.<br><code>HAVING count &gt; 5</code></p></div><div class="arrow" aria-hidden="true">→</div>
+    <div class="box spatial"><h3>Spatial values</h3><p>Hull area for each surviving group.<br>Area + validity → cuDF column</p></div><div class="arrow" aria-hidden="true">→</div>
+    <div class="box table"><h3>Output and ranking</h3><p>Project five columns.<br>Partial top 100 → running top 100</p></div>
+  </div>
+  <div class="switches" role="group" aria-label="Result dataset"><button type="button" data-result="teaching" aria-pressed="true">Teaching result</button><button type="button" data-result="sf1" aria-pressed="false">Pinned SF1 answer · first 5 rows</button></div>
+  <div id="teaching-result" class="scroll-table" tabindex="0" role="region" aria-label="Query result rows">
+    <table><caption>Computed teaching result · two groups survive · area in coordinate units²</caption><thead><tr><th scope="col">c_custkey</th><th scope="col">customer_name</th><th scope="col">pickup_month</th><th scope="col">monthly_travel_hull_area</th><th scope="col">dropoff_count</th></tr></thead><tbody>
+      <tr class="active-row"><td>17</td><td>Ada</td><td>2025-01-01</td><td id="ada-area">21</td><td>10</td></tr><tr><td>42</td><td>Lin</td><td>2025-01-01</td><td id="lin-area">11.5</td><td>7</td></tr>
+    </tbody></table><p class="caption">Noor’s five-row group is removed by HAVING before final area evaluation. Its area of 27 in the earlier illustration explains why count filtering matters.</p>
+  </div>
+  <div id="sf1-result" class="scroll-table" tabindex="0" role="region" aria-label="Query result rows" hidden>
+    <table><caption>Pinned SF1 expected answer · first 5 of 100 rows · timestamp text is abbreviated to the date</caption><thead><tr><th scope="col">c_custkey</th><th scope="col">customer_name</th><th scope="col">pickup_month</th><th scope="col">monthly_travel_hull_area</th><th scope="col">dropoff_count</th></tr></thead><tbody>
+      <tr><td>10609</td><td>Customer#000010609</td><td>1998-05-01</td><td>36943.5600373373</td><td>11</td></tr>
+      <tr><td>25975</td><td>Customer#000025975</td><td>1992-02-01</td><td>34941.303419053635</td><td>10</td></tr>
+      <tr><td>12061</td><td>Customer#000012061</td><td>1997-03-01</td><td>34607.538719531534</td><td>14</td></tr>
+      <tr><td>21418</td><td>Customer#000021418</td><td>1993-08-01</td><td>34465.32323910264</td><td>9</td></tr>
+      <tr><td>24091</td><td>Customer#000024091</td><td>1992-10-01</td><td>34311.720427488195</td><td>13</td></tr>
+    </tbody></table><p class="caption">These are checked-in expected values, not a query run by this page. The pin derives rows/order from SpatialBench and areas from PostGIS 3.6.4; see its provenance record.</p>
+  </div>
+  <div class="two equal" style="margin-top:22px">
+    <div class="box"><h3>Result ownership</h3><p>The adapter retains GPU output columns. Device export carries ownership and readiness to a consumer; accessing Python <code>result.rows</code> makes a host copy.</p></div>
+    <div class="box"><h3>Bounded ranking state</h3><p>The running top-k retains up to 100 output rows. Group state, hull members, and workspace have separate memory requirements; a small final result does not bound them.</p></div>
+  </div>
+  <details><summary>Validation, ordering, and scope</summary><p>PostgreSQL/PostGIS is the reference used in tests; it is not invoked to execute this GPU query. The grouped hull primitive has an exact-orientation contract with documented GEOS differences. SQL ordering is area descending, customer key ascending, and month ascending; equal complete sort keys can have unspecified relative order, including at the LIMIT boundary.</p><p>The recorded SF100 baseline uses a specified RTX 6000 Ada and patched RAPIDS closure and reports all twelve query answers passing its independent oracle. Those measurements do not establish SF1000 performance or memory consumption. Q5 illustrates grouped spatial aggregation; spatial joins use additional provider capabilities and index strategies.</p></details>
+  <p class="sources">Sources: <a data-source="crates/execution/tests/fixtures/spatialbench-q5/sf1-expected.tsv">Full SF1 answer</a><a data-source="crates/execution/tests/fixtures/spatialbench-q5/sf1-expected.json">Answer provenance</a><a data-source="docs/implementation/benchmark-baselines.md">Measured SF100 baseline</a><a data-source="python/cugeo/geometry/README.md">Python result ownership</a></p>
+</section>
+<div class="page-controls" id="page-controls" hidden>
+  <span id="position" aria-live="polite">Scene 1 of 9</span>
+  <div><button type="button" id="previous">← Previous</button><button type="button" id="next">Next →</button></div>
+</div>
+<footer>cuGeo-geometry · Explanatory diagrams and source links · Self-contained HTML; no external scripts, fonts, or images.<br>Source links open the files of the checkout when this page is opened from it; elsewhere the source names are plain text. SF1000 illustrations contain no measured allocation or timing data.</footer>
+</main>
+</div>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const scenes = [...document.querySelectorAll('.scene')];
+  const links = [...document.querySelectorAll('nav a')];
+  let current = Math.max(0, scenes.findIndex(scene => '#' + scene.id === location.hash));
+  let presenting = true;
+  if (location.protocol === 'file:' && location.pathname.endsWith('/docs/site/_static/spatialbench-q5.html')) {
+    document.querySelectorAll('[data-source]').forEach(link => {
+      link.href = '../../../' + link.dataset.source;
+    });
+  }
+
+  function position() {
+    links.forEach((link, index) => {
+      if (index === current) link.setAttribute('aria-current', 'step');
+      else link.removeAttribute('aria-current');
+    });
+    $('position').textContent = 'Scene ' + (current + 1) + ' of ' + scenes.length;
+    $('previous').disabled = current === 0;
+    $('next').disabled = current === scenes.length - 1;
+  }
+
+  function showScene(index, focus = true) {
+    current = Math.max(0, Math.min(scenes.length - 1, index));
+    document.body.classList.toggle('presenting', presenting);
+    scenes.forEach((scene, i) => { scene.hidden = presenting && i !== current; });
+    $('mode').textContent = presenting ? 'Reading mode' : 'Presentation mode';
+    $('mode').setAttribute('aria-pressed', String(presenting));
+    history.replaceState(null, '', '#' + scenes[current].id);
+    position();
+    if (focus) {
+      scenes[current].querySelector('h1,h2').focus({ preventScroll:true });
+      if (presenting) window.scrollTo(0, 0);
+      else scenes[current].scrollIntoView({ block:'start' });
+    }
+  }
+  links.forEach((link, index) => link.addEventListener('click', event => {
+    event.preventDefault();
+    showScene(index);
+  }));
+  $('mode').hidden = false;
+  $('print').hidden = false;
+  $('page-controls').hidden = false;
+  $('mode').addEventListener('click', () => { presenting = !presenting; showScene(current); });
+  $('previous').addEventListener('click', () => showScene(current - 1));
+  $('next').addEventListener('click', () => showScene(current + 1));
+  $('print').addEventListener('click', () => window.print());
+  window.addEventListener('hashchange', () => {
+    const index = scenes.findIndex(scene => '#' + scene.id === location.hash);
+    if (index >= 0) showScene(index);
+  });
+  document.addEventListener('keydown', event => {
+    if (!presenting || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+        event.target.closest('button,input,select,textarea,summary,a,[contenteditable],pre,.scroll-table')) return;
+    if (event.key === 'ArrowRight' || event.key === 'PageDown') {
+      event.preventDefault(); showScene(current + 1);
+    } else if (event.key === 'ArrowLeft' || event.key === 'PageUp') {
+      event.preventDefault(); showScene(current - 1);
+    } else if (event.key === 'Home') {
+      event.preventDefault(); showScene(0);
+    } else if (event.key === 'End') {
+      event.preventDefault(); showScene(scenes.length - 1);
+    }
+  });
+  let scrolling = false;
+  window.addEventListener('scroll', () => {
+    if (presenting || scrolling) return;
+    scrolling = true;
+    requestAnimationFrame(() => {
+      const index = scenes.reduce((chosen, scene, i) =>
+        scene.getBoundingClientRect().top <= 180 ? i : chosen, 0);
+      current = index;
+      position();
+      scrolling = false;
+    });
+  }, { passive:true });
+  let printDetails = [];
+  window.addEventListener('beforeprint', () => {
+    printDetails = [...document.querySelectorAll('details')].map(detail => [detail, detail.open]);
+    printDetails.forEach(([detail]) => { detail.open = true; });
+  });
+  window.addEventListener('afterprint', () => {
+    printDetails.forEach(([detail, open]) => { detail.open = open; });
+  });
+
+  const groups = [
+    { name:'Ada', key:17, color:'rgb(146,80,24)', points:[[1,2],[3,1],[6,2],[7,4],[4,6],[1,5],[2,3],[4,3],[5,4],[3,4]] },
+    { name:'Lin', key:42, color:'#245e86', points:[[9,1],[13,2],[10,7],[10,3],[11,3],[10,4],[11,4]] },
+    { name:'Noor', key:23, color:'rgb(53,101,72)', points:[[1,8],[4,7],[7,9],[6,13],[2,13]] }
+  ];
+
+  function hull(points) {
+    const sorted = points.map((point, row) => ({ x:point[0], y:point[1], row }))
+      .sort((a,b) => a.x - b.x || a.y - b.y || a.row - b.row);
+    const cross = (a,b,c) => (b.x-a.x)*(c.y-a.y) - (b.y-a.y)*(c.x-a.x);
+    const chain = rows => {
+      const out = [];
+      rows.forEach(point => {
+        while (out.length >= 2 && cross(out[out.length-2], out[out.length-1], point) <= 0) out.pop();
+        out.push(point);
+      });
+      return out;
+    };
+    return chain(sorted).slice(0,-1).concat(chain([...sorted].reverse()).slice(0,-1));
+  }
+  function area(ring) {
+    return Math.abs(ring.reduce((sum,p,i) => {
+      const next = ring[(i+1)%ring.length];
+      return sum + p.x*next.y - next.x*p.y;
+    }, 0)) / 2;
+  }
+  const svgNS = 'http://www.w3.org/2000/svg';
+  function element(tag, attrs, text) {
+    const node = document.createElementNS(svgNS, tag);
+    Object.entries(attrs).forEach(([key,value]) => node.setAttribute(key, String(value)));
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+  function pressed(attribute, value) {
+    document.querySelectorAll('[' + attribute + ']').forEach(button => {
+      button.setAttribute('aria-pressed', String(button.getAttribute(attribute) === String(value)));
+    });
+  }
+  function drawGroups(mode) {
+    pressed('data-map', mode);
+    const svg = $('group-plot');
+    svg.replaceChildren();
+    const sx = x => 44 + x*34;
+    const sy = y => 356 - y*24;
+    [0,4,8,12].forEach(tick => {
+      svg.append(element('line', { x1:sx(tick), y1:sy(0), x2:sx(tick), y2:sy(14), class:'grid' }));
+      svg.append(element('line', { x1:sx(0), y1:sy(tick), x2:sx(14), y2:sy(tick), class:'grid' }));
+      svg.append(element('text', { x:sx(tick), y:sy(0)+19, 'text-anchor':'middle' }, tick));
+      svg.append(element('text', { x:sx(0)-10, y:sy(tick)+4, 'text-anchor':'end' }, tick));
+    });
+    svg.append(element('path', { d:'M44 20V356H530', fill:'none', class:'axis' }));
+    svg.append(element('text', { x:480, y:390 }, 'X units'));
+    svg.append(element('text', { x:9, y:15 }, 'Y units'));
+    groups.forEach((group,i) => {
+      const dropped = mode === 'having' && group.points.length <= 5;
+      const layer = element('g', { opacity:dropped ? .22 : 1 });
+      if (mode !== 'points') layer.append(element('polygon', {
+        points:hull(group.points).map(p => sx(p.x)+','+sy(p.y)).join(' '),
+        fill:group.color, 'fill-opacity':.1, stroke:group.color, 'stroke-width':2,
+        'stroke-dasharray':dropped ? '5 4' : 'none'
+      }));
+      group.points.forEach(point => layer.append(element('circle', { cx:sx(point[0]), cy:sy(point[1]), r:5, fill:group.color })));
+      svg.append(layer);
+      const labels = [[sx(1),sy(6)-13],[sx(9),sy(7)-13],[sx(1),sy(13)-12]];
+      svg.append(element('text', { x:labels[i][0], y:labels[i][1], style:'fill:'+group.color+';font-weight:600' },
+        group.name + ' · ' + group.points.length + ' rows' + (dropped ? ' → removed' : '')));
+    });
+    $('noor-row').style.opacity = mode === 'having' ? '.45' : '1';
+    $('noor-row').style.textDecoration = mode === 'having' ? 'line-through' : 'none';
+    $('map-caption').textContent = {
+      points:'Twenty-two synthetic dropoffs in three customer-month groups. Color identifies the group.',
+      hulls:'The convex hull connects extreme input points: Ada’s hexagon has area 21, Lin’s triangle 11.5, and Noor’s pentagon 27 coordinate units².',
+      having:'Noor has the largest illustrated hull but only five rows. HAVING removes her group; Ada and Lin remain.'
+    }[mode];
+  }
+  document.querySelectorAll('[data-map]').forEach(button => button.addEventListener('click', () => drawGroups(button.dataset.map)));
+
+  const memorySteps = [
+    { title:'Consume chunks into persistent state', text:'Counts and point members outlive each chunk. Execution reserves room for the next read and for grouping, geometry, and output work.', widths:[14,22,42,0], host:'Spill store empty.', disk:'Used when host or cgroup memory headroom is insufficient.', invariant:'One group’s members and count state must stay associated through every transformation.' },
+    { title:'Reduce spatial members; preserve every count', text:'Select exact per-group hull vertices from retained members. Ada’s ten points reduce to six vertices; her count stays ten. Reductions back off when they remove little.', widths:[14,22,24,14], host:'Spill store empty in this illustration.', disk:'A weak reduction does not eliminate the need for spill.', invariant:'A hull vertex can replace many interior points for geometry, while COUNT(*) still records all joined rows.' },
+    { title:'Partition state by group-key hash', text:'As state reaches its headroom threshold, partition counts and members into aligned key-hash ranges. Split growing ranges further; all contributions to a group route to the same range.', widths:[14,18,44,12], host:'No spill shown yet; partitioning makes whole ranges reclaimable.', disk:'Eight drawn ranges represent at least 256 initial runtime ranges.', invariant:'Hash collisions share a range, not a group: exact key equality still defines groups.' },
+    { title:'Spill complete ranges and reclaim device memory', text:'Reduce ranges where useful, store their resident pieces, then release device copies. Spill to RAM while headroom permits; use anonymous files under host-memory pressure.', widths:[14,18,18,8], host:'Ranges E–H are stored outside GPU memory. Their device storage has been released.', disk:'Under host or cgroup pressure, spill blobs are stored here instead of in RAM.', invariant:'Spill is a storage operation. Spatial computation continues on the GPU after ranges are reloaded.' },
+    { title:'Reload spilled ranges and finish manageable batches', text:'After A–D finish, reload E–F onto the GPU; G–H wait outside it. Merge counts, apply HAVING, compute surviving areas, and merge the partial top 100. Release finished device state as each batch completes.', widths:[14,0,28,26], host:'E–F reload for GPU work; G–H wait for their batch.', disk:'File-backed ranges follow the same reload path as RAM-backed ranges.', invariant:'The running top 100 is small; the current range’s members and workspace still need device headroom.' }
+  ];
+  let memoryIndex = 0;
+  function drawMemory(index) {
+    memoryIndex = index;
+    pressed('data-memory', index);
+    const step = memorySteps[index];
+    $('memory-step-title').textContent = step.title;
+    $('memory-step-text').textContent = step.text;
+    ['customer','chunk','state','scratch'].forEach((name,i) => { $('bar-'+name).style.width = step.widths[i]+'%'; });
+    $('memory-bar').setAttribute('aria-label', 'Schematic memory, '+step.title+'. Categories: resident build, current chunk, retained state, workspace; blank space is headroom.');
+    const fileBacked = $('host-headroom').value === 'constrained';
+    const spilling = index === 3;
+    const finishing = index === 4;
+    const externalState = spilling || finishing;
+    $('host-state').textContent = fileBacked ? 'Host headroom is constrained; use temporary file storage for spill.' :
+      externalState ? (finishing ? 'E–F are reloaded on the GPU; G–H wait here. Backing records can remain until query release.' : 'E–H are stored in RAM; their device copies have been released after the spill completed.') : step.host;
+    $('disk-state').textContent = fileBacked && externalState ?
+      (finishing ? 'Read E–F back to the GPU; G–H wait in the spill file. Backing records can remain until query release.' : 'E–H are stored in a temporary file; their device copies have been released after the spill completed.') :
+      'No temporary spill file in use. Source Parquet stays on disk throughout.';
+    $('scan-route').classList.toggle('active', !finishing);
+    $('scan-direction').innerHTML = finishing ? 'scan<br>done' : 'scan<br>chunks';
+    $('ram-route').classList.toggle('active', externalState && !fileBacked);
+    $('file-route').classList.toggle('active', externalState && fileBacked);
+    $('ram-route').querySelector('b').textContent = finishing ? '←' : '→';
+    $('file-route').querySelector('b').textContent = finishing ? '→' : '←';
+    $('ram-direction').innerHTML = finishing ? 'RAM<br>reload' : 'RAM<br>spill';
+    $('file-direction').innerHTML = finishing ? 'file<br>reload' : 'file<br>spill';
+    $('memory-invariant').textContent = step.invariant;
+    $('range-label').textContent = index < 2 ? 'Logical group state · not yet partitioned' : 'Group-key hash ranges · 8 shown schematically';
+    $('ranges').replaceChildren();
+    const names = index < 2 ? ['all groups'] : ['A','B','C','D','E','F','G','H'];
+    names.forEach((name,i) => {
+      const range = document.createElement('div');
+      const spilled = spilling && i >= 4 || finishing && i >= 6;
+      const active = finishing && i >= 4 && i < 6;
+      const completed = finishing && i < 4;
+      range.className = 'range' + (spilled ? ' spilled' : '') + (active ? ' finishing' : '') + (completed ? ' completed' : '');
+      range.textContent = name + (spilled ? ' · spilled' : active ? ' · reload' : completed ? ' · done' : '');
+      $('ranges').append(range);
+    });
+    for (const [target,usesFile] of [['host-ranges',false],['file-ranges',true]]) {
+      const slots = $(target);
+      slots.replaceChildren();
+      const rangeNames = index < 2 ? ['empty'] : ['A','B','C','D','E','F','G','H'];
+      rangeNames.forEach((name,i) => {
+        const occupied = externalState && fileBacked === usesFile && i >= 4;
+        const slot = document.createElement('div');
+        slot.className = 'spill-slot' + (occupied ? ' occupied' : '');
+        slot.textContent = index < 2 ? 'empty' : name + (occupied ? finishing && i < 6 ? ' · read' : ' · stored' : ' · —');
+        slots.append(slot);
+      });
+    }
+    const batch = [3,4,8,9,12][index];
+    $('source-batches').replaceChildren();
+    for (let i=1; i<=12; i++) {
+      const tile = document.createElement('div');
+      const current = !finishing && i === batch;
+      tile.className = 'source-batch' + (current ? ' current' : i <= batch ? ' read' : '');
+      tile.textContent = String(i).padStart(2,'0');
+      tile.setAttribute('aria-label', 'Batch '+i+(current ? ', current read' : i<=batch ? ', consumed' : ', pending'));
+      $('source-batches').append(tile);
+    }
+    $('source-state').textContent = finishing ? 'All input consumed. Source files remain unchanged.' :
+      'Schematic batch '+batch+' of 12: read projected chunks into GPU memory. Shaded batches are consumed; outlined batch is current.';
+    $('pool-outcome').textContent = finishing ? 'A–D finished; E–F on GPU; G–H spilled. Keep a running top 100.' :
+      externalState ? 'Spill frees device space for incoming chunks and workspace.' :
+      index === 1 ? 'Discard interior spatial members; preserve every count.' : 'Retain group state; release each consumed trip chunk.';
+  }
+  document.querySelectorAll('[data-memory]').forEach(button => button.addEventListener('click', () => drawMemory(Number(button.dataset.memory))));
+  $('host-headroom').addEventListener('change', () => drawMemory(memoryIndex));
+
+  const kernelSteps = [
+    ['Ten members in Ada’s group','Membership is a slice of point row IDs. The original member order is arbitrary; NULL and EMPTY state are preserved.'],
+    ['Order members within their group','Segmented radix sorting orders points by X, Y, and row-ID tie break. The dashed line shows sort order, not a travel route.'],
+    ['Construct the exact hull','The monotone-chain algorithm removes interior and collinear points. Six extreme input points form this irregular hull; Ada’s independent count is still ten.'],
+    ['Measure the canonical hull ring','Start at the minimum (Y, X) hull vertex and traverse clockwise. The SDK uses its specified anchored area accumulation; this six-vertex hull has area 21.']
+  ];
+  function drawKernel(index) {
+    pressed('data-kernel', index);
+    const svg = $('kernel-plot');
+    svg.replaceChildren();
+    const sx = x => 70+(x-1)*65;
+    const sy = y => 292-(y-1)*48;
+    svg.append(element('path', { d:'M45 45V315H515', fill:'none', class:'axis' }));
+    svg.append(element('text', { x:475,y:342 }, 'X units'));
+    svg.append(element('text', { x:12,y:30 }, 'Y units'));
+    const points = groups[0].points;
+    const ring = hull(points);
+    if (index === 1) {
+      const ordered = [...points].sort((a,b) => a[0]-b[0] || a[1]-b[1]);
+      svg.append(element('polyline', { points:ordered.map(p => sx(p[0])+','+sy(p[1])).join(' '), fill:'none', stroke:'#7d8a94', 'stroke-width':1.5, 'stroke-dasharray':'5 4' }));
+    }
+    if (index >= 2) svg.append(element('polygon', { points:ring.map(p => sx(p.x)+','+sy(p.y)).join(' '), fill:'rgb(146,80,24)', 'fill-opacity':index === 3 ? .15 : .03, stroke:'rgb(146,80,24)', 'stroke-width':2.5 }));
+    points.forEach((p,row) => {
+      const extreme = ring.some(vertex => vertex.row === row);
+      svg.append(element('circle', { cx:sx(p[0]), cy:sy(p[1]), r:6, fill:'rgb(146,80,24)', opacity:index >= 2 && !extreme ? .2 : 1 }));
+      svg.append(element('text', { x:sx(p[0])+9, y:sy(p[1])-8, opacity:index >= 2 && !extreme ? .35 : 1 }, row));
+    });
+    if (index === 3) svg.append(element('text', { x:505,y:36, 'text-anchor':'end', style:'font-size:20px;fill:rgb(146,80,24);font-weight:600' }, area(ring)+' units²'));
+    $('kernel-title').textContent = kernelSteps[index][0];
+    $('kernel-text').textContent = kernelSteps[index][1];
+    const sorted = points.map((p,row) => ({p,row})).sort((a,b) => a.p[0]-b.p[0] || a.p[1]-b.p[1]).map(p => p.row);
+    const clockwise = [...ring].reverse();
+    const anchor = clockwise.reduce((chosen,p,i) => p.y < clockwise[chosen].y ||
+      p.y === clockwise[chosen].y && p.x < clockwise[chosen].x ? i : chosen, 0);
+    const closed = clockwise.slice(anchor).concat(clockwise.slice(0,anchor));
+    closed.push(closed[0]);
+    $('kernel-values').textContent = [
+      'point rows: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]\ngroup interval: [0, 10)\ncount state: 10',
+      'sorted row IDs:\n['+sorted.join(', ')+']\ncount state: 10',
+      'hull row IDs: ['+ring.map(p => p.row).join(', ')+']\nretained vertices: '+ring.length+'\ncount state: 10',
+      'clockwise ring: ['+closed.map(p => p.row).join(', ')+']\ntwice-area magnitude: '+(2*area(ring))+'\narea: '+(2*area(ring))+' / 2 = '+area(ring)+'\noutput: area '+area(ring)+', valid true'
+    ][index];
+  }
+  document.querySelectorAll('[data-kernel]').forEach(button => button.addEventListener('click', () => drawKernel(Number(button.dataset.kernel))));
+  document.querySelectorAll('[data-result]').forEach(button => button.addEventListener('click', () => {
+    pressed('data-result', button.dataset.result);
+    $('teaching-result').hidden = button.dataset.result !== 'teaching';
+    $('sf1-result').hidden = button.dataset.result !== 'sf1';
+  }));
+  $('ada-area').textContent = area(hull(groups[0].points));
+  $('lin-area').textContent = area(hull(groups[1].points));
+  drawGroups('hulls');
+  drawMemory(0);
+  drawKernel(0);
+  showScene(current, false);
+  window.addEventListener('load', () => {
+    requestAnimationFrame(() => { if (presenting) window.scrollTo(0, 0); });
+  }, { once:true });
+})();
+</script>
+</body>
+</html>

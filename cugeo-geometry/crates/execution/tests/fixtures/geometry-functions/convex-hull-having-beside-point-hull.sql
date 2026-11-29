@@ -1,0 +1,1 @@
+SELECT id % 2 AS k, ST_Area(ST_ConvexHull(ST_Collect(ST_GeomFromWKB(a)))) AS h FROM tracks GROUP BY 1 HAVING ST_Area(ST_ConvexHull(ST_Collect(ST_GeomFromWKB(a)))) >= 0 AND ST_Area(ST_ConvexHull(ST_GeomFromText('POLYGON ((0 0, 2 0, 0 2, 0 0))'))) > 1

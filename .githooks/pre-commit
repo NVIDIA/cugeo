@@ -1,0 +1,52 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+# Runs one writing step, then the generator checks that the staged change selects.
+# The writing step is `tools/spdx_headers.py fix --staged`: it adds NVIDIA's SPDX header to
+# each staged file in scope that lacks it and stages the result. A staged file that also
+# has unstaged changes is not fixed, and the commit fails with the command that fixes it.
+# It does not run while a merge is in progress (MERGE_HEAD), which never edits merged files.
+# Everything after it is check-only: the generator checks run from a snapshot of the index
+# and write nothing to the worktree or the index.
+# .githooks/bootstrap.py builds the snapshot and runs cugeo-geometry/tools/pre_commit.py
+# from it; that driver owns the path-to-check mapping.
+# .githooks/pre-merge-commit runs this script.
+# Install: git config core.hooksPath .githooks
+# A missing uv or Python fails the commit.
+
+root=$(git rev-parse --show-toplevel) || exit 1
+cd "$root" || exit 1
+project=cugeo-geometry
+
+if ! command -v uv >/dev/null 2>&1; then
+    echo "pre-commit: uv is not on PATH; the generator checks run through uv (https://docs.astral.sh/uv/)." >&2
+    echo "pre-commit: install uv and commit again." >&2
+    exit 1
+fi
+
+# uv runs in this repository whatever the environment says: these variables move the project,
+# the configuration, the dependency groups or the lock handling.
+unset UV_PROJECT UV_WORKING_DIR UV_NO_PROJECT UV_CONFIG_FILE UV_ENV_FILE UV_ISOLATED \
+    UV_NO_SYNC UV_NO_DEV UV_NO_GROUP UV_NO_DEFAULT_GROUPS UV_NO_SOURCES
+# The checks import the dev dependency group (markdown-it-py); --only-group builds no project.
+# No Python is downloaded at commit time.
+export UV_PYTHON_DOWNLOADS=never
+export PYTHONDONTWRITEBYTECODE=1
+if [ -z "${UV_PYTHON:-}" ]; then
+    if ! uv --directory "$root" python find '>=3.12' >/dev/null 2>&1; then
+        echo "pre-commit: no Python 3.12 or newer is installed; install one or set UV_PYTHON to it." >&2
+        exit 1
+    fi
+    set -- --python '>=3.12'
+else
+    set --
+fi
+if ! git rev-parse -q --verify MERGE_HEAD >/dev/null 2>&1; then
+    uv run --no-project --no-env-file "$@" python tools/spdx_headers.py fix --staged || {
+        echo "pre-commit: the SPDX header step failed; fix the files it names and commit again." >&2
+        exit 1
+    }
+fi
+exec uv run --project "$root/$project" --directory "$root" --no-env-file --frozen --only-group dev "$@" \
+    python .githooks/bootstrap.py "$root" "$project"

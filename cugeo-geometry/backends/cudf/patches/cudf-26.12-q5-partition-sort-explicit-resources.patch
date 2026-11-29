@@ -1,0 +1,519 @@
+--- a/cpp/include/cudf/partitioning.hpp
++++ b/cpp/include/cudf/partitioning.hpp
+@@ -76,6 +76,21 @@
+   rmm::device_async_resource_ref mr = cudf::get_current_device_resource_ref());
+
+ /**
++ * @brief Explicit-resource counterpart of `partition`.
++ *
++ * The output resource owns the returned table. The temporary resource owns every device
++ * allocation released before this function returns. To keep the process-current resource out of
++ * the call, pass an explicitly constructed two-resource bundle; implicit conversion from one
++ * resource preserves `memory_resources`' legacy current-resource temporary selection.
++ */
++std::pair<std::unique_ptr<table>, std::vector<size_type>> partition_with_resources(
++  table_view const& t,
++  column_view const& partition_map,
++  size_type num_partitions,
++  cuda::stream_ref stream,
++  cudf::memory_resources mr);
++
++/**
+  * @brief Partitions rows from the input table into multiple output tables.
+  *
+  * Partitions rows of `input` into `num_partitions` bins based on the hash
+--- a/cpp/include/cudf/sorting.hpp
++++ b/cpp/include/cudf/sorting.hpp
+@@ -49,6 +49,22 @@
+   rmm::device_async_resource_ref mr              = cudf::get_current_device_resource_ref());
+
+ /**
++ * @brief Explicit-resource multi-column counterpart of `sorted_order`.
++ *
++ * The output resource owns the returned index column. The temporary resource owns every device
++ * allocation released before this function returns. This bounded entry point accepts at least two
++ * non-nested columns. To keep the process-current resource out of the call, pass an explicitly
++ * constructed two-resource bundle; implicit conversion from one resource preserves
++ * `memory_resources`' legacy current-resource temporary selection.
++ */
++std::unique_ptr<column> sorted_order_with_resources(
++  table_view const& input,
++  std::vector<order> const& column_order,
++  std::vector<null_order> const& null_precedence,
++  cuda::stream_ref stream,
++  cudf::memory_resources mr);
++
++/**
+  * @brief Computes the row indices that would produce `input` in a stable
+  * lexicographical sorted order.
+  *
+--- a/cpp/include/cudf/detail/sorting.hpp
++++ b/cpp/include/cudf/detail/sorting.hpp
+@@ -29,6 +29,13 @@
+                                      cuda::stream_ref stream,
+                                      rmm::device_async_resource_ref mr);
+
++std::unique_ptr<column> sorted_order_with_resources(
++  table_view const& input,
++  std::vector<order> const& column_order,
++  std::vector<null_order> const& null_precedence,
++  cuda::stream_ref stream,
++  cudf::memory_resources mr);
++
+ /**
+  * @copydoc cudf::stable_sorted_order
+  *
+--- a/cpp/include/cudf/detail/row_operator/lexicographic.cuh
++++ b/cpp/include/cudf/detail/row_operator/lexicographic.cuh
+@@ -710,6 +710,16 @@
+                                                     cuda::stream_ref stream);
+
+   /**
++   * @brief Explicit-resource preprocessing for a non-nested comparison table.
++   */
++  static std::shared_ptr<preprocessed_table> create_with_resource(
++    table_view const& table,
++    host_span<order const> column_order,
++    host_span<null_order const> null_precedence,
++    cuda::stream_ref stream,
++    rmm::device_async_resource_ref mr);
++
++  /**
+    * @brief Preprocess tables for use with lexicographical comparison
+    *
+    * Sets up the tables for use with lexicographical comparison. The resulting preprocessed tables
+--- a/cpp/src/partitioning/partitioning.cu
++++ b/cpp/src/partitioning/partitioning.cu
+@@ -30,6 +30,7 @@
+ #include <cuda/iterator>
+ #include <cuda/stream>
+ #include <thrust/scan.h>
++#include <thrust/scatter.h>
+ #include <thrust/transform.h>
+
+ #include <stdexcept>
+@@ -775,11 +776,15 @@
+     column_view const& partition_map,
+     size_type num_partitions,
+     cuda::stream_ref stream,
+-    rmm::device_async_resource_ref mr) const
++    cudf::memory_resources mr) const
+     requires(is_index_type<MapType>())
+   {
+     // Build a histogram of the number of rows in each partition
+-    rmm::device_uvector<size_type> histogram(num_partitions + 1, stream);
++    auto const output_mr = mr.get_output_mr();
++    auto const temp_mr   = mr.get_temporary_mr();
++    rmm::device_uvector<size_type> histogram(num_partitions + 1, stream, temp_mr);
++    CUDF_CUDA_TRY(cudaMemsetAsync(
++      histogram.data(), 0, histogram.size() * sizeof(size_type), stream.get()));
+     std::size_t temp_storage_bytes{};
+     std::size_t const num_levels = num_partitions + 1;
+     size_type const lower_level  = 0;
+@@ -794,7 +799,7 @@
+                                         partition_map.size(),
+                                         stream.get());
+
+-    rmm::device_buffer temp_storage(temp_storage_bytes, stream);
++    rmm::device_buffer temp_storage(temp_storage_bytes, stream, temp_mr);
+
+     cub::DeviceHistogram::HistogramEven(temp_storage.data(),
+                                         temp_storage_bytes,
+@@ -808,7 +813,7 @@
+
+     // `histogram` was created with an extra entry at the end such that an
+     // exclusive scan will put the total number of rows at the end
+-    thrust::exclusive_scan(rmm::exec_policy_nosync(stream, cudf::get_current_device_resource_ref()),
++    thrust::exclusive_scan(rmm::exec_policy_nosync(stream, temp_mr),
+                            histogram.begin(),
+                            histogram.end(),
+                            histogram.begin());
+@@ -818,11 +823,11 @@
+
+     // Unfortunately need to materialize the scatter map because
+     // `detail::scatter` requires multiple passes through the iterator
+-    rmm::device_uvector<size_type> scatter_map(partition_map.size(), stream);
++    rmm::device_uvector<size_type> scatter_map(partition_map.size(), stream, temp_mr);
+
+     // For each `partition_map[i]`, atomically increment the corresponding
+     // partition offset to determine `i`s location in the output
+-    thrust::transform(rmm::exec_policy_nosync(stream, cudf::get_current_device_resource_ref()),
++    thrust::transform(rmm::exec_policy_nosync(stream, temp_mr),
+                       partition_map.begin<MapType>(),
+                       partition_map.end<MapType>(),
+                       scatter_map.begin(),
+@@ -830,8 +835,20 @@
+                         return atomicAdd(&offsets[partition_number], 1);
+                       });
+
+-    // Scatter the rows into their partitions
+-    auto scattered = detail::scatter(t, scatter_map, t, stream, mr);
++    // Invert the output-location map and gather. The explicit-resource gather path already routes
++    // all nested and validity temporaries independently from returned column storage.
++    rmm::device_uvector<size_type> gather_map(partition_map.size(), stream, temp_mr);
++    thrust::scatter(rmm::exec_policy_nosync(stream, temp_mr),
++                    cuda::counting_iterator<size_type>{0},
++                    cuda::counting_iterator<size_type>{partition_map.size()},
++                    scatter_map.begin(),
++                    gather_map.begin());
++    auto scattered = cudf::detail::gather(t,
++                                          gather_map,
++                                          out_of_bounds_policy::DONT_CHECK,
++                                          negative_index_policy::NOT_ALLOWED,
++                                          stream,
++                                          cudf::memory_resources{output_mr, temp_mr});
+
+     return std::pair{std::move(scattered), std::move(partition_offsets)};
+   }
+@@ -907,7 +924,7 @@
+   column_view const& partition_map,
+   size_type num_partitions,
+   cuda::stream_ref stream,
+-  rmm::device_async_resource_ref mr)
++  cudf::memory_resources mr)
+ {
+   CUDF_EXPECTS(t.num_rows() == partition_map.size(),
+                "Size mismatch between table and partition map.");
+@@ -983,6 +1000,18 @@
+   rmm::device_async_resource_ref mr)
+ {
+   CUDF_FUNC_RANGE();
++  return detail::partition(
++    t, partition_map, num_partitions, stream, cudf::memory_resources{mr});
++}
++
++std::pair<std::unique_ptr<table>, std::vector<size_type>> partition_with_resources(
++  table_view const& t,
++  column_view const& partition_map,
++  size_type num_partitions,
++  cuda::stream_ref stream,
++  cudf::memory_resources mr)
++{
++  CUDF_FUNC_RANGE();
+   return detail::partition(t, partition_map, num_partitions, stream, mr);
+ }
+
+--- a/cpp/src/row_operator/row_operators.cu
++++ b/cpp/src/row_operator/row_operators.cu
+@@ -716,6 +716,39 @@
+                 stream);
+ }
+
++std::shared_ptr<preprocessed_table> preprocessed_table::create_with_resource(
++  table_view const& input,
++  host_span<order const> column_order,
++  host_span<null_order const> null_precedence,
++  cuda::stream_ref stream,
++  rmm::device_async_resource_ref mr)
++{
++  CUDF_EXPECTS(!detail::has_nested_columns(input),
++               "explicit-resource sorted_order does not accept nested columns");
++  check_lex_compatibility(input);
++  CUDF_EXPECTS(column_order.empty() || column_order.size() == static_cast<std::size_t>(input.num_columns()),
++               "Mismatch between number of columns and column order.");
++  CUDF_EXPECTS(null_precedence.empty() ||
++                 null_precedence.size() == static_cast<std::size_t>(input.num_columns()),
++               "Mismatch between number of columns and null precedence.");
++
++  auto d_table           = table_device_view::create(input, stream, mr);
++  auto d_column_order    = detail::make_device_uvector_async(column_order, stream, mr);
++  auto d_null_precedence = detail::make_device_uvector_async(null_precedence, stream, mr);
++  auto d_depths = rmm::device_uvector<size_type>(static_cast<std::size_t>(input.num_columns()),
++                                                 stream,
++                                                 mr);
++  CUDF_CUDA_TRY(cudaMemsetAsync(
++    d_depths.data(), 0, d_depths.size() * sizeof(size_type), stream.get()));
++  cudf::detail::sync_stream(stream);
++  return std::shared_ptr<preprocessed_table>(new preprocessed_table(std::move(d_table),
++                                                                    std::move(d_column_order),
++                                                                    std::move(d_null_precedence),
++                                                                    std::move(d_depths),
++                                                                    {},
++                                                                    false));
++}
++
+ std::pair<std::shared_ptr<preprocessed_table>, std::shared_ptr<preprocessed_table>>
+ preprocessed_table::create(table_view const& lhs,
+                            table_view const& rhs,
+--- a/cpp/src/sort/sort_impl.cuh
++++ b/cpp/src/sort/sort_impl.cuh
+@@ -95,5 +95,56 @@
+   return sorted_indices;
+ }
+
++template <sort_method method>
++std::unique_ptr<column> sorted_order_with_resources(
++  table_view input,
++  std::vector<order> const& column_order,
++  std::vector<null_order> const& null_precedence,
++  cuda::stream_ref stream,
++  cudf::memory_resources mr)
++{
++  CUDF_EXPECTS(input.num_columns() >= 2,
++               "explicit-resource sorted_order requires at least two columns");
++  CUDF_EXPECTS(!cudf::detail::has_nested_columns(input),
++               "explicit-resource sorted_order does not accept nested columns");
++  CUDF_EXPECTS(column_order.empty() ||
++                 static_cast<std::size_t>(input.num_columns()) == column_order.size(),
++               "Mismatch between number of columns and column order.");
++  CUDF_EXPECTS(null_precedence.empty() ||
++                 static_cast<std::size_t>(input.num_columns()) == null_precedence.size(),
++               "Mismatch between number of columns and null_precedence size.");
++
++  auto const output_mr = mr.get_output_mr();
++  auto const temp_mr   = mr.get_temporary_mr();
++  auto sorted_indices  = cudf::make_numeric_column(data_type(type_to_id<size_type>()),
++                                                  input.num_rows(),
++                                                  mask_state::UNALLOCATED,
++                                                  stream,
++                                                  output_mr);
++  auto mutable_indices_view = sorted_indices->mutable_view();
++  thrust::sequence(rmm::exec_policy_nosync(stream, temp_mr),
++                   mutable_indices_view.begin<size_type>(),
++                   mutable_indices_view.end<size_type>(),
++                   0);
++
++  auto const preprocessed =
++    cudf::detail::row::lexicographic::preprocessed_table::create_with_resource(
++      input, column_order, null_precedence, stream, temp_mr);
++  auto const comp = cudf::detail::row::lexicographic::self_comparator{preprocessed};
++  auto const comparator = comp.less<false>(nullate::DYNAMIC{has_nested_nulls(input)});
++  if constexpr (method == sort_method::STABLE) {
++    thrust::stable_sort(rmm::exec_policy_nosync(stream, temp_mr),
++                        mutable_indices_view.begin<size_type>(),
++                        mutable_indices_view.end<size_type>(),
++                        comparator);
++  } else {
++    thrust::sort(rmm::exec_policy_nosync(stream, temp_mr),
++                 mutable_indices_view.begin<size_type>(),
++                 mutable_indices_view.end<size_type>(),
++                 comparator);
++  }
++  return sorted_indices;
++}
++
+ }  // namespace detail
+ }  // namespace cudf
+--- a/cpp/src/sort/sort.cu
++++ b/cpp/src/sort/sort.cu
+@@ -28,6 +28,17 @@
+   return sorted_order<sort_method::UNSTABLE>(input, column_order, null_precedence, stream, mr);
+ }
+
++std::unique_ptr<column> sorted_order_with_resources(
++  table_view const& input,
++  std::vector<order> const& column_order,
++  std::vector<null_order> const& null_precedence,
++  cuda::stream_ref stream,
++  cudf::memory_resources mr)
++{
++  return sorted_order_with_resources<sort_method::UNSTABLE>(
++    input, column_order, null_precedence, stream, mr);
++}
++
+ std::unique_ptr<table> sort_by_key(table_view const& values,
+                                    table_view const& keys,
+                                    std::vector<order> const& column_order,
+@@ -78,6 +89,18 @@
+   return detail::sorted_order(input, column_order, null_precedence, stream, mr);
+ }
+
++std::unique_ptr<column> sorted_order_with_resources(
++  table_view const& input,
++  std::vector<order> const& column_order,
++  std::vector<null_order> const& null_precedence,
++  cuda::stream_ref stream,
++  cudf::memory_resources mr)
++{
++  CUDF_FUNC_RANGE();
++  return detail::sorted_order_with_resources(
++    input, column_order, null_precedence, stream, mr);
++}
++
+ std::unique_ptr<table> sort(table_view const& input,
+                             std::vector<order> const& column_order,
+                             std::vector<null_order> const& null_precedence,
+--- a/cpp/include/cudf/join/streaming_hash_join.hpp
++++ b/cpp/include/cudf/join/streaming_hash_join.hpp
+@@ -180,6 +180,43 @@
+              cuda::stream_ref stream                = cudf::get_default_stream(),
+              cudf::memory_resources mr = cudf::get_current_device_resource_ref()) const;
+
++  /**
++   * @brief Returns the row indices for an inner join, rejecting an oversized result before any
++   *        result-map allocation.
++   *
++   * This function first counts the exact number of matches. If that count exceeds
++   * `maximum_output_size`, it throws without allocating any of the three returned index maps and
++   * without modifying the inserted partitions or the persistent hash table. A subsequent probe of
++   * the same join object therefore observes the same build-side state.
++   *
++   * This function must not run concurrently with `insert()`.
++   *
++   * @param left The left table, from which the tuples are probed.
++   * @param maximum_output_size Maximum number of matches that may be materialized.
++   * @param stream CUDA stream used for device memory operations and kernel launches.
++   * @param mr Memory resources used to allocate the returned maps and call-local probe scratch.
++   *           The exact-count operation also makes one bounded transient allocation through the
++   *           construction-time hash-table resource and releases it before returning or throwing.
++   * @return Pair `[left_indices, [right_batch_indices, right_row_indices]]`, with the same
++   *         interpretation as `inner_join()`.
++   *
++   * @throws std::overflow_error if the exact result size exceeds `maximum_output_size`
++   * @throws std::logic_error if called before any `insert()`
++   * @throws std::invalid_argument if `left` has no columns
++   * @throws std::invalid_argument if `left` and the right-side keys have different column counts
++   * @throws std::invalid_argument if `left` has nulls but the join was constructed with
++   *                               `nullable_join::NO`
++   * @throws cudf::data_type_error if the `left` and right-side key column types differ
++   */
++  [[nodiscard]] std::pair<std::unique_ptr<rmm::device_uvector<size_type>>,
++                          std::pair<std::unique_ptr<rmm::device_uvector<size_type>>,
++                                    std::unique_ptr<rmm::device_uvector<size_type>>>>
++  inner_join_with_max_output_size(
++    cudf::table_view const& left,
++    std::size_t maximum_output_size,
++    cuda::stream_ref stream   = cudf::get_default_stream(),
++    cudf::memory_resources mr = cudf::get_current_device_resource_ref()) const;
++
+  private:
+   std::unique_ptr<cudf::detail::streaming_hash_join_impl> _impl;
+ };
+--- a/cpp/src/join/streaming_hash_join.cu
++++ b/cpp/src/join/streaming_hash_join.cu
+@@ -126,6 +126,30 @@
+   return batches;
+ }
+
++/**
++ * @brief Makes a zero-row schema view without running null-count kernels.
++ *
++ * `cudf::slice(schema, {0, 0})` computes segmented null counts for nullable columns and therefore
++ * allocates scratch from the process-current resource. A zero-row schema has a known null count of
++ * zero, so construct the equivalent views directly. Children are retained exactly as `slice` does,
++ * which preserves dictionary keys and nested type identity for the owning table copy below.
++ */
++table_view zero_row_schema(table_view const& schema)
++{
++  auto columns = std::vector<column_view>{};
++  columns.reserve(schema.num_columns());
++  std::transform(schema.begin(), schema.end(), std::back_inserter(columns), [](auto const& input) {
++    return column_view{input.type(),
++                       0,
++                       input.head(),
++                       input.null_mask(),
++                       0,
++                       input.offset(),
++                       std::vector<column_view>{input.child_begin(), input.child_end()}};
++  });
++  return table_view{columns};
++}
++
+ /**
+  * @brief Describes how a slot's first 32-bit word is divided between hash and batch ID.
+  *
+@@ -297,10 +321,11 @@
+                            double load_factor,
+                            cuda::stream_ref stream,
+                            cudf::memory_resources resource)
+-    // Deep copy a zero-row slice rather than `empty_like`, which drops children such as a
+-    // dictionary's keys column and would make `have_same_types` reject every partition.
+-    : right_schema{std::make_unique<table>(
+-        cudf::slice(schema, {0, 0}).front(), stream, resource.get_output_mr())},
++    // Deep copy a zero-row view rather than `empty_like`, which drops children such as a
++    // dictionary's keys column and would make `have_same_types` reject every partition. Construct
++    // the view without `slice`, whose nullable null-count scratch uses the process-current MR.
++    : right_schema{
++        std::make_unique<table>(zero_row_schema(schema), stream, resource.get_output_mr())},
+       right_key_indices{key_indices.begin(), key_indices.end()},
+       total_right_rows{total_rows},
+       max_num_batches{checked_batch_count(maximum_batches)},
+@@ -414,6 +439,7 @@
+   template <bool has_nested, bool use_primitive>
+   auto probe(table_view const& left,
+              std::optional<std::size_t> output_size,
++             std::optional<std::size_t> maximum_output_size,
+              cuda::stream_ref stream,
+              cudf::memory_resources resources) const
+   {
+@@ -452,12 +478,17 @@
+     auto const input_begin =
+       cudf::detail::make_counting_transform_iterator(0, probe_pair_fn{row_hasher, layout});
+
+-    auto const join_size = output_size ? *output_size
+-                                       : hash_table.count(input_begin,
+-                                                          input_begin + left.num_rows(),
+-                                                          equality,
+-                                                          hash_table.hash_function(),
+-                                                          stream.get());
++    auto const join_size = output_size && !maximum_output_size
++                             ? *output_size
++                             : hash_table.count(input_begin,
++                                                input_begin + left.num_rows(),
++                                                equality,
++                                                hash_table.hash_function(),
++                                                stream.get());
++
++    CUDF_EXPECTS(!maximum_output_size || join_size <= *maximum_output_size,
++                 "streaming_hash_join: exact output size exceeds maximum_output_size.",
++                 std::overflow_error);
+
+     auto const output_mr = resources.get_output_mr();
+     auto left_indices =
+@@ -514,10 +545,36 @@
+           std::make_unique<rmm::device_uvector<size_type>>(0, stream, resources.get_output_mr())}};
+     }
+     if (cudf::detail::is_primitive_row_op_compatible(left)) {
+-      return probe<false, true>(left, output_size, stream, resources);
++      return probe<false, true>(left, output_size, std::nullopt, stream, resources);
+     }
+-    return has_nested_keys ? probe<true, false>(left, output_size, stream, resources)
+-                           : probe<false, false>(left, output_size, stream, resources);
++    return has_nested_keys
++             ? probe<true, false>(left, output_size, std::nullopt, stream, resources)
++             : probe<false, false>(left, output_size, std::nullopt, stream, resources);
++  }
++
++  auto inner_join_with_max_output_size(table_view const& left,
++                                       std::size_t maximum_output_size,
++                                       cuda::stream_ref stream,
++                                       cudf::memory_resources resources) const
++  {
++    CUDF_EXPECTS(inserted_batches.load(std::memory_order_relaxed) > 0,
++                 "streaming_hash_join: inner_join called before any insert().",
++                 std::logic_error);
++    validate_hash_join_probe(right_schema->view().select(right_key_indices), left, has_nulls);
++
++    if (left.num_rows() == 0 || inserted_rows.load(std::memory_order_relaxed) == 0) {
++      return std::pair{
++        std::make_unique<rmm::device_uvector<size_type>>(0, stream, resources.get_output_mr()),
++        std::pair{
++          std::make_unique<rmm::device_uvector<size_type>>(0, stream, resources.get_output_mr()),
++          std::make_unique<rmm::device_uvector<size_type>>(0, stream, resources.get_output_mr())}};
++    }
++    if (cudf::detail::is_primitive_row_op_compatible(left)) {
++      return probe<false, true>(left, std::nullopt, maximum_output_size, stream, resources);
++    }
++    return has_nested_keys
++             ? probe<true, false>(left, std::nullopt, maximum_output_size, stream, resources)
++             : probe<false, false>(left, std::nullopt, maximum_output_size, stream, resources);
+   }
+ };
+
+@@ -573,4 +630,16 @@
+   return _impl->inner_join(left, output_size, stream, mr);
+ }
+
++std::pair<std::unique_ptr<rmm::device_uvector<size_type>>,
++          std::pair<std::unique_ptr<rmm::device_uvector<size_type>>,
++                    std::unique_ptr<rmm::device_uvector<size_type>>>>
++streaming_hash_join::inner_join_with_max_output_size(table_view const& left,
++                                                      std::size_t maximum_output_size,
++                                                      cuda::stream_ref stream,
++                                                      cudf::memory_resources mr) const
++{
++  CUDF_FUNC_RANGE();
++  return _impl->inner_join_with_max_output_size(left, maximum_output_size, stream, mr);
++}
++
+ }  // namespace cudf

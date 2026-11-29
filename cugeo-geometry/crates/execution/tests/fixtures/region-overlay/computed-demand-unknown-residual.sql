@@ -1,0 +1,1 @@
+WITH source AS (SELECT id, k, ST_Centroid(ST_GeomFromWKB(g)) AS g FROM centers), r AS (SELECT id, k, ST_Buffer(g, (SELECT MAX(ST_X(ST_GeomFromWKB(g))) FROM centers)) AS buffered FROM source) SELECT p.id, r.id, p.k, r.k FROM join_points p JOIN r ON p.id = r.id AND ST_Intersects(ST_GeomFromWKB(p.g), r.buffered)

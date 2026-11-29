@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+cugeo_geometry_cudf_add_live_stage_test(cugeo_geometry_cudf_live_stage_window_test SUFFIX _int64_text
+  ENVIRONMENT "CUGEO_GEOMETRY_CUDF_TEST_INT64_TEXT=1"
+  SKIP_GROUPS ${_cugeo_geometry_cudf_int64_text_skip_cugeo_geometry_cudf_live_stage_window_test})
+cugeo_geometry_cudf_add_router_coverage(cugeo_geometry_cudf_live_stage_window_test
+  PATHS positional_rank_join win_empty win_empty_streamed win_float_keys win_float_keys_streamed win_groups
+    win_groups_streamed win_no_order win_no_order_streamed win_range_calendar
+    win_range_calendar_streamed win_range_dates_out_of_range win_range_dates_out_of_range_streamed
+    win_range_decimal_fractions win_range_decimal_fractions_streamed win_range_float_keys
+    win_range_float_keys_streamed win_range_offsets win_range_offsets_streamed)

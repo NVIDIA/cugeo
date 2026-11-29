@@ -1,0 +1,1 @@
+WITH a AS (SELECT id, k AS payload, ST_GeomFromWKB(g) AS original, ST_Buffer(ST_GeomFromWKB(g), 0.5) AS shape FROM centers WHERE id > 200), b AS (SELECT ST_Buffer(ST_GeomFromWKB(g), 0.25) AS shape FROM join_points WHERE id = 9) SELECT a.* FROM a WHERE NOT EXISTS (SELECT 1 FROM b WHERE ST_Intersects(a.shape, b.shape))

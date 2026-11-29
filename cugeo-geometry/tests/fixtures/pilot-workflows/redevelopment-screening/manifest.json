@@ -1,0 +1,201 @@
+{
+ "capture_sha256": "83b73c362d3dc40cb3720b99545159950a40f3ec398f55076bc01fc19d70f004",
+ "cases": [
+  {
+   "controls": [],
+   "declared_empty": true,
+   "inset_fraction": 0.15,
+   "name": "default_empty",
+   "rows": {
+    "bounds": 1,
+    "candidates": 0,
+    "clipped": 0,
+    "complete": 0,
+    "developable": 0,
+    "exclusion_inputs": 2,
+    "exclusion_union": 1,
+    "final": 0,
+    "fragments": 0,
+    "station_buffers": 3,
+    "study": 1
+   },
+   "zones": "zones"
+  },
+  {
+   "controls": [
+    "wrong_difference",
+    "wrong_join",
+    "wrong_undissolved"
+   ],
+   "declared_empty": false,
+   "inset_fraction": 0.02,
+   "name": "shared_zones",
+   "rows": {
+    "bounds": 1,
+    "candidates": 3,
+    "clipped": 4,
+    "complete": 1,
+    "developable": 4,
+    "exclusion_inputs": 2,
+    "exclusion_union": 1,
+    "final": 1,
+    "fragments": 5,
+    "station_buffers": 3,
+    "study": 1,
+    "wrong_difference": 2,
+    "wrong_join": 6,
+    "wrong_undissolved": 2
+   },
+   "zones": "zones"
+  },
+  {
+   "controls": [
+    "wrong_difference",
+    "wrong_join",
+    "wrong_undissolved"
+   ],
+   "declared_empty": false,
+   "inset_fraction": 0.02,
+   "name": "mixed_zones",
+   "rows": {
+    "bounds": 1,
+    "candidates": 3,
+    "clipped": 4,
+    "complete": 2,
+    "developable": 4,
+    "exclusion_inputs": 2,
+    "exclusion_union": 1,
+    "final": 2,
+    "fragments": 6,
+    "station_buffers": 3,
+    "study": 1,
+    "wrong_difference": 4,
+    "wrong_join": 6,
+    "wrong_undissolved": 5
+   },
+   "zones": "zones_mixed"
+  },
+  {
+   "controls": [
+    "wrong_join"
+   ],
+   "declared_empty": true,
+   "inset_fraction": 0.02,
+   "name": "zones_far",
+   "rows": {
+    "bounds": 1,
+    "candidates": 3,
+    "clipped": 4,
+    "complete": 0,
+    "developable": 4,
+    "exclusion_inputs": 2,
+    "exclusion_union": 1,
+    "final": 0,
+    "fragments": 0,
+    "station_buffers": 3,
+    "study": 1,
+    "wrong_join": 6
+   },
+   "zones": "zones_far"
+  }
+ ],
+ "comparison": {
+  "controls": "each declared control differs from its answer as a row multiset",
+  "rows": "unordered full typed row multiset, exact scalars and WKB"
+ },
+ "donor": {
+  "_data.py": "e97e459dbd26fd7b2194629712ea17eaa84413cf9fb1f5875e106e7e48546897",
+  "redevelopment_screening.py": "1b3fcc1364f3373453eb47ee709b93720117cfcd87d712d25f452899819d6107",
+  "revision": "df04ce715479c9480714db70a4c06245020653f2"
+ },
+ "facts": {
+  "parcels_interior_disjoint": true
+ },
+ "generator": "tools/redevelopment_screening_file_fixture.py",
+ "input_sha256": {
+  "tests/fixtures/pilot-workflow-inputs/exclusion_zones.parquet": "e34dcc52849852a66fbc7828a7bab78e86a54b08c79b1828a43f0779462ed7fa",
+  "tests/fixtures/pilot-workflow-inputs/inputs.json": "2c060ab168c981bd4fd525032d93ad885ee34904246dcc986a8aaa5f48c58313",
+  "tests/fixtures/pilot-workflow-inputs/parcels.parquet": "5f49b565000fef4f2842ff6e865d91b70be3b30be9ff7b4080f8a6670a1520e4",
+  "tests/fixtures/pilot-workflow-inputs/transit.parquet": "108f068186f6286296dcc4e81f77f0c1e52beee15ca3f80dabb2e78a6d574311",
+  "tests/fixtures/pilot-workflow-inputs/zones.parquet": "3c1061a10f97c3936f9532ba38ae820aa56535d8c5be461a466a02f1defb8be6"
+ },
+ "parameters": {
+  "buffer_segments_per_quadrant": 8,
+  "srid": 0,
+  "study_area_inset_fraction": 0.15,
+  "transit_radius": 150.0,
+  "units": "coordinate units"
+ },
+ "reference": {
+  "build": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\" TOPOLOGY",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "rows_sha256": "fe22e05b2bbdccdaa1e5e7f079452c2189f6edc48ac43d1af149fd649423f893",
+ "sha256": {
+  "complete.sql": "08becd03952d265cc7a6a93a624096f4ed66ee9c5ed898fa8d4097f9402031ea",
+  "default_empty-bounds.parquet": "85085d58b6c68484b2dfd8281771380a94e3a326f9095fc316243787b50b8a68",
+  "default_empty-candidates.parquet": "9f2db2261add544ad6223ad2328f285dd33936a1a68756a9a53663de024a71c6",
+  "default_empty-clipped.parquet": "9f2db2261add544ad6223ad2328f285dd33936a1a68756a9a53663de024a71c6",
+  "default_empty-complete.parquet": "d46f457a9d63d6c7a409387b68783f8401f7ff91e633e5615c7cce9ddbbcd489",
+  "default_empty-developable.parquet": "9f2db2261add544ad6223ad2328f285dd33936a1a68756a9a53663de024a71c6",
+  "default_empty-exclusion_inputs.parquet": "b40da19c667f2d51af2d961a3906fec59eade4e22573cfa1222333fc8ddb7f1a",
+  "default_empty-exclusion_union.parquet": "7c64cd62557c7dde2058a6e10347f218b1af6a81e967a3426ba53cca4e9f5d44",
+  "default_empty-final.parquet": "d46f457a9d63d6c7a409387b68783f8401f7ff91e633e5615c7cce9ddbbcd489",
+  "default_empty-fragments.parquet": "178d80aa07d96b31b50c5d95570f86fb4a8ca306239fa3bc91d8961b80ebe397",
+  "default_empty-station_buffers.parquet": "5061aeea516eb1f0da0adc448dff476f8350fe25db6f5495a6089817d6c86c78",
+  "default_empty-study.parquet": "47f31ec813cf27e5ab4ec2806c3d31cff2dbfd10607e4f83fe8d0397b13bf1ee",
+  "mixed_zones-bounds.parquet": "85085d58b6c68484b2dfd8281771380a94e3a326f9095fc316243787b50b8a68",
+  "mixed_zones-candidates.parquet": "4df03f23107e7a21901f5e1f24a151dd89cd0f6127fcfff929d2ec7e1e9aa145",
+  "mixed_zones-clipped.parquet": "0b4c5a388bf5dbf866e8bbef296696855b6ecb16f15fa6fb30f1cdb8be9d6679",
+  "mixed_zones-complete.parquet": "4cc46ed6acee84a95b314a418ae0c130156c94b7772cc404e7b727d019a4f122",
+  "mixed_zones-developable.parquet": "9a6334deed76bd6beb2a06af69c1bc7a4f231078297e49d05e1ec5e9ffaade5c",
+  "mixed_zones-exclusion_inputs.parquet": "b40da19c667f2d51af2d961a3906fec59eade4e22573cfa1222333fc8ddb7f1a",
+  "mixed_zones-exclusion_union.parquet": "7c64cd62557c7dde2058a6e10347f218b1af6a81e967a3426ba53cca4e9f5d44",
+  "mixed_zones-final.parquet": "4cc46ed6acee84a95b314a418ae0c130156c94b7772cc404e7b727d019a4f122",
+  "mixed_zones-fragments.parquet": "fa91e594a3a8e75830340574ae6df1e55aa9ee2ddc5ec923864bdbac4426dabf",
+  "mixed_zones-station_buffers.parquet": "5061aeea516eb1f0da0adc448dff476f8350fe25db6f5495a6089817d6c86c78",
+  "mixed_zones-study.parquet": "8985d5e2476f0aaa177eb0ac766263862120362c24c970d7813796f63999c2d1",
+  "mixed_zones-wrong_difference.parquet": "d6541ca9570877ecd2cd44c4fc449f8d0be45a769171454911c61d1b13a16c16",
+  "mixed_zones-wrong_join.parquet": "e95f4839b6a07f02c733785887f8bbff3519d0ae24f3ad4f1b9ce6f7dac931fe",
+  "mixed_zones-wrong_undissolved.parquet": "563cd41b30e42de8754789bb48f03d9a9896f55b561caa28682e4405868aa4da",
+  "shared_zones-bounds.parquet": "85085d58b6c68484b2dfd8281771380a94e3a326f9095fc316243787b50b8a68",
+  "shared_zones-candidates.parquet": "4df03f23107e7a21901f5e1f24a151dd89cd0f6127fcfff929d2ec7e1e9aa145",
+  "shared_zones-clipped.parquet": "0b4c5a388bf5dbf866e8bbef296696855b6ecb16f15fa6fb30f1cdb8be9d6679",
+  "shared_zones-complete.parquet": "8de0fc2cb0b156d97e9320dceee3d63daf9bccdbf4374a2d27ecdd2702892d59",
+  "shared_zones-developable.parquet": "9a6334deed76bd6beb2a06af69c1bc7a4f231078297e49d05e1ec5e9ffaade5c",
+  "shared_zones-exclusion_inputs.parquet": "b40da19c667f2d51af2d961a3906fec59eade4e22573cfa1222333fc8ddb7f1a",
+  "shared_zones-exclusion_union.parquet": "7c64cd62557c7dde2058a6e10347f218b1af6a81e967a3426ba53cca4e9f5d44",
+  "shared_zones-final.parquet": "8de0fc2cb0b156d97e9320dceee3d63daf9bccdbf4374a2d27ecdd2702892d59",
+  "shared_zones-fragments.parquet": "710245e49ff0e6fafc5f005a1425fe203c0d80d0fe92f81b5cd6e02cde10ceb2",
+  "shared_zones-station_buffers.parquet": "5061aeea516eb1f0da0adc448dff476f8350fe25db6f5495a6089817d6c86c78",
+  "shared_zones-study.parquet": "8985d5e2476f0aaa177eb0ac766263862120362c24c970d7813796f63999c2d1",
+  "shared_zones-wrong_difference.parquet": "f2ccf243ce134caa4dd5fed277c9aa4b557018b3ad17722e3787cfe66a742e0b",
+  "shared_zones-wrong_join.parquet": "e95f4839b6a07f02c733785887f8bbff3519d0ae24f3ad4f1b9ce6f7dac931fe",
+  "shared_zones-wrong_undissolved.parquet": "9e39baa5ded32e0f445f543ca79cda5800014ba30ddc5f0fdc1bf4e8814c8ceb",
+  "staged.sql": "350ac7a59070b0dfdc0d9183e80ee69eb41721e13d2fbb8c287891cef2f1eb12",
+  "wrong_difference.sql": "31dac3d498be68aeacea5b0998f26186a693bd0372c5b01f3915f05f6e5dba10",
+  "wrong_join.sql": "a3299bcc7989b945a53f90910c1eab1eb7f6c536c8eba7307975034d97b6a0ec",
+  "wrong_undissolved.sql": "20af0f7d9292d911a37fe5bfbba01b5359402d0f590a37e439f3bcf4a424957d",
+  "zones_far-bounds.parquet": "85085d58b6c68484b2dfd8281771380a94e3a326f9095fc316243787b50b8a68",
+  "zones_far-candidates.parquet": "4df03f23107e7a21901f5e1f24a151dd89cd0f6127fcfff929d2ec7e1e9aa145",
+  "zones_far-clipped.parquet": "0b4c5a388bf5dbf866e8bbef296696855b6ecb16f15fa6fb30f1cdb8be9d6679",
+  "zones_far-complete.parquet": "d46f457a9d63d6c7a409387b68783f8401f7ff91e633e5615c7cce9ddbbcd489",
+  "zones_far-developable.parquet": "9a6334deed76bd6beb2a06af69c1bc7a4f231078297e49d05e1ec5e9ffaade5c",
+  "zones_far-exclusion_inputs.parquet": "b40da19c667f2d51af2d961a3906fec59eade4e22573cfa1222333fc8ddb7f1a",
+  "zones_far-exclusion_union.parquet": "7c64cd62557c7dde2058a6e10347f218b1af6a81e967a3426ba53cca4e9f5d44",
+  "zones_far-final.parquet": "d46f457a9d63d6c7a409387b68783f8401f7ff91e633e5615c7cce9ddbbcd489",
+  "zones_far-fragments.parquet": "178d80aa07d96b31b50c5d95570f86fb4a8ca306239fa3bc91d8961b80ebe397",
+  "zones_far-station_buffers.parquet": "5061aeea516eb1f0da0adc448dff476f8350fe25db6f5495a6089817d6c86c78",
+  "zones_far-study.parquet": "8985d5e2476f0aaa177eb0ac766263862120362c24c970d7813796f63999c2d1",
+  "zones_far-wrong_join.parquet": "e95f4839b6a07f02c733785887f8bbff3519d0ae24f3ad4f1b9ce6f7dac931fe",
+  "zones_far.parquet": "766b99148245d3b0c23f97cec703469d77bb9fbf6bee6897181125222cbe9a6d",
+  "zones_mixed.parquet": "57813b9f24fa324df0604b54f3ce331635efffcc75f630c51b1ad635511c6e91"
+ }
+}

@@ -1,0 +1,108 @@
+{
+  "schema": "@CUGEO_GEOMETRY_CUDF_BUILD_METADATA_SCHEMA_SHA256@",
+  "package": "cugeo-geometry-cudf",
+  "version": "@PROJECT_VERSION@",
+  "abi_version": 2,
+  "build_mode": "@CUGEO_GEOMETRY_CUDF_BUILD_MODE@",
+  "operational_backend": @CUGEO_GEOMETRY_CUDF_OPERATIONAL_BACKEND_JSON@,
+  "qualification": false,
+  "build_identity_sha256": "@CUGEO_GEOMETRY_CUDF_BUILD_IDENTITY_SHA256@",
+  "components": [
+@CUGEO_GEOMETRY_CUDF_BUILD_COMPONENTS_JSON@
+  ],
+  "dependency_identity_sha256": "@CUGEO_GEOMETRY_CUDF_DEPENDENCY_IDENTITY_SHA256@",
+  "source": {
+    "api_header_sha256": "@CUGEO_GEOMETRY_CUDF_API_HEADER_SHA256@",
+    "arrow_header_sha256": "@CUGEO_GEOMETRY_CUDF_ARROW_HEADER_SHA256@",
+    "source_tree_sha256": "@CUGEO_GEOMETRY_CUDF_SOURCE_TREE_SHA256@",
+    "source_file_count": @CUGEO_GEOMETRY_CUDF_SOURCE_FILE_COUNT@
+  },
+  "dependencies": {
+    "libcudf": "@CUGEO_GEOMETRY_CUDF_RESOLVED_LIBCUDF_VERSION@",
+    "rmm": "@CUGEO_GEOMETRY_CUDF_RESOLVED_RMM_VERSION@",
+    "cccl": "@CUGEO_GEOMETRY_CUDF_RESOLVED_CCCL_VERSION@",
+    "cuda": "@CUGEO_GEOMETRY_CUDF_RESOLVED_CUDA_VERSION@",
+    "cugeo_geometry_cuda": "@CUGEO_GEOMETRY_CUDF_RESOLVED_CUGEO_GEOMETRY_CUDA_VERSION@"
+  },
+  "provenance": {
+    "cccl": @CUGEO_GEOMETRY_CUDF_CCCL_PROVENANCE_JSON@,
+    "cuda": @CUGEO_GEOMETRY_CUDF_CUDA_PROVENANCE_JSON@
+  },
+  "compiler": {
+    "c": {
+      "path": "@CUGEO_GEOMETRY_CUDF_C_COMPILER_PATH@",
+      "id": "@CMAKE_C_COMPILER_ID@",
+      "version": "@CMAKE_C_COMPILER_VERSION@",
+      "sha256": "@CUGEO_GEOMETRY_CUDF_C_COMPILER_SHA256@"
+    },
+    "cxx": {
+      "path": "@CUGEO_GEOMETRY_CUDF_CXX_COMPILER_PATH@",
+      "id": "@CMAKE_CXX_COMPILER_ID@",
+      "version": "@CMAKE_CXX_COMPILER_VERSION@",
+      "sha256": "@CUGEO_GEOMETRY_CUDF_CXX_COMPILER_SHA256@"
+    },
+    "cuda": {
+      "path": "@CUGEO_GEOMETRY_CUDF_CUDA_COMPILER_PATH@",
+      "id": "@CMAKE_CUDA_COMPILER_ID@",
+      "version": "@CMAKE_CUDA_COMPILER_VERSION@",
+      "sha256": "@CUGEO_GEOMETRY_CUDF_CUDA_COMPILER_SHA256@",
+      "host_path": "@CUGEO_GEOMETRY_CUDF_CUDA_HOST_COMPILER_PATH@",
+      "host_id": "@CMAKE_CUDA_HOST_COMPILER_ID@",
+      "host_version": "@CMAKE_CUDA_HOST_COMPILER_VERSION@",
+      "host_sha256": "@CUGEO_GEOMETRY_CUDF_CUDA_HOST_COMPILER_SHA256@"
+    },
+    "system": "@CMAKE_SYSTEM_NAME@",
+    "processor": "@CMAKE_SYSTEM_PROCESSOR@"
+  },
+  "build": {
+    "type": "@CUGEO_GEOMETRY_CUDF_JSON_BUILD_TYPE@",
+    "generator": "@CUGEO_GEOMETRY_CUDF_JSON_GENERATOR@",
+    "cmake": {
+      "path": "@CUGEO_GEOMETRY_CUDF_CMAKE_PATH@",
+      "version": "@CMAKE_VERSION@",
+      "sha256": "@CUGEO_GEOMETRY_CUDF_CMAKE_SHA256@"
+    },
+    "toolchain": {
+      "path": "@CUGEO_GEOMETRY_CUDF_JSON_TOOLCHAIN@",
+      "sha256": "@CUGEO_GEOMETRY_CUDF_TOOLCHAIN_SHA256@"
+    },
+    "linker": {
+      "path": "@CUGEO_GEOMETRY_CUDF_LINKER_PATH@",
+      "sha256": "@CUGEO_GEOMETRY_CUDF_LINKER_SHA256@"
+    },
+    "archive_tools": {
+      "ar_path": "@CUGEO_GEOMETRY_CUDF_AR_PATH@",
+      "ar_sha256": "@CUGEO_GEOMETRY_CUDF_AR_SHA256@",
+      "ranlib_path": "@CUGEO_GEOMETRY_CUDF_RANLIB_PATH@",
+      "ranlib_sha256": "@CUGEO_GEOMETRY_CUDF_RANLIB_SHA256@"
+    },
+    "compiler_launchers": {
+      "c": "@CUGEO_GEOMETRY_CUDF_JSON_C_LAUNCHER@",
+      "c_path": "@CUGEO_GEOMETRY_CUDF_C_LAUNCHER_PATH@",
+      "c_sha256": "@CUGEO_GEOMETRY_CUDF_C_LAUNCHER_SHA256@",
+      "cxx": "@CUGEO_GEOMETRY_CUDF_JSON_CXX_LAUNCHER@",
+      "cxx_path": "@CUGEO_GEOMETRY_CUDF_CXX_LAUNCHER_PATH@",
+      "cxx_sha256": "@CUGEO_GEOMETRY_CUDF_CXX_LAUNCHER_SHA256@",
+      "cuda": "@CUGEO_GEOMETRY_CUDF_JSON_CUDA_LAUNCHER@",
+      "cuda_path": "@CUGEO_GEOMETRY_CUDF_CUDA_LAUNCHER_PATH@",
+      "cuda_sha256": "@CUGEO_GEOMETRY_CUDF_CUDA_LAUNCHER_SHA256@"
+    },
+    "sysroot": {
+      "general": "@CUGEO_GEOMETRY_CUDF_JSON_SYSROOT@",
+      "compile": "@CUGEO_GEOMETRY_CUDF_JSON_SYSROOT_COMPILE@",
+      "link": "@CUGEO_GEOMETRY_CUDF_JSON_SYSROOT_LINK@"
+    },
+    "c_flags": "@CUGEO_GEOMETRY_CUDF_JSON_C_FLAGS@",
+    "cxx_flags": "@CUGEO_GEOMETRY_CUDF_JSON_CXX_FLAGS@",
+    "cuda_flags": "@CUGEO_GEOMETRY_CUDF_JSON_CUDA_FLAGS@",
+    "shared_linker_flags": "@CUGEO_GEOMETRY_CUDF_JSON_SHARED_LINKER_FLAGS@",
+    "cxx_standard": 20,
+    "hidden_visibility": true,
+    "cuda_architectures": "@CUGEO_GEOMETRY_CUDF_CUDA_ARCHITECTURES@",
+    "options": {
+      "descriptor_validation_only": "@CUGEO_GEOMETRY_CUDF_DESCRIPTOR_VALIDATION_ONLY@",
+      "build_probes": "@CUGEO_GEOMETRY_CUDF_BUILD_PROBES@",
+      "build_tests": "@CUGEO_GEOMETRY_CUDF_BUILD_TESTS@"
+    }
+  }
+}

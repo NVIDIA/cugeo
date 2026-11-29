@@ -1,0 +1,1 @@
+SELECT id, i4::text AS a, CAST(i8 AS text) AS b, i4::varchar AS c, (i8 % 7)::text AS d, i4::bigint::text AS e, 9223372036854775807::text AS k, (-2147483648)::int::text AS m, NULL::bigint::text AS n FROM ints

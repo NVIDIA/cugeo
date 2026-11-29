@@ -1,0 +1,232 @@
+{
+  "$schema": "https://curaster.local/schemas/fixture-oracle-manifest-v1.json",
+  "manifest_type": "curaster-fixture-oracle-manifest",
+  "schema_version": 1,
+  "fixtures": [
+    {
+      "id": "rpc.points",
+      "artifact": {
+        "path": "rpc_transforms.json",
+        "sha256": "c1e21601cbc7c35979bed25cf920177077601021a952dd59478727d448f2eec4"
+      },
+      "source": {
+        "id": "analytic-rpc-inputs",
+        "file": {
+          "path": "../../scripts/generate_rpc_transforms.py",
+          "sha256": "54ace05be582f49ab0409fd7bd423d9e3d2fe325ffa758b66a5e5a7f678adfe2"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_rpc_transforms.py",
+          "revision": "54ace05be582f49ab0409fd7bd423d9e3d2fe325ffa758b66a5e5a7f678adfe2",
+          "retrieved_on": "2026-11-20",
+          "description": "Deterministic analytic RPC, raster and vertical-grid inputs; no physical sensor accuracy claim."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "rpc-reference",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL",
+          "version": "1.4.4/3.8.4"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_rpc_transforms.py"
+        ],
+        "options": {
+          "gdal": "3.8.4",
+          "gdal_sha256": "ea0cc2d10ca69e428cc4d70ea9c1e7e2f5af2108bc2339e7ed653f6508655ebb",
+          "generator_sha256": "54ace05be582f49ab0409fd7bd423d9e3d2fe325ffa758b66a5e5a7f678adfe2",
+          "numpy": "2.2.6",
+          "rasterio": "1.4.4",
+          "source_sha256": "d243aaf6c6d5bec83d6420878094c9d19e54a070e17c3bb19dadb04be66997bc",
+          "source_url": "https://github.com/OSGeo/gdal/blob/v3.8.4/alg/gdal_rpc.cpp"
+        },
+        "inputs": [
+          {
+            "path": "../../scripts/generate_rpc_transforms.py",
+            "sha256": "54ace05be582f49ab0409fd7bd423d9e3d2fe325ffa758b66a5e5a7f678adfe2"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "rpc-geometry",
+        "container": "json-with-encoded-native-tiff-resources",
+        "width": 224,
+        "height": 1,
+        "components": 2,
+        "dtype": "float64",
+        "sample_bits": 64,
+        "byte_order": "json-numbers",
+        "interleave": "case-vectors",
+        "organization": "analytic-oracle",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "seed": 0,
+          "scope": "points"
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "Rasterio/GDAL",
+          "version": "1.4.4/3.8.4"
+        },
+        "driver": {
+          "required": "RPC",
+          "observed": "RPC"
+        },
+        "options": {
+          "geometry_artifact": true,
+          "point_failures_are_status_data": true
+        },
+        "pixels": {
+          "path": "rpc_transforms.json",
+          "sha256": "c1e21601cbc7c35979bed25cf920177077601021a952dd59478727d448f2eec4"
+        },
+        "status": {
+          "path": "rpc_transforms.json",
+          "sha256": "c1e21601cbc7c35979bed25cf920177077601021a952dd59478727d448f2eec4"
+        },
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "qualified-candidate",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "rpc.pixels",
+      "artifact": {
+        "path": "rpc_pixels.json",
+        "sha256": "857afffe1393b5154100a288c38b554c91dce186c58774908228947b44a6f1f6"
+      },
+      "source": {
+        "id": "analytic-rpc-inputs",
+        "file": {
+          "path": "../../scripts/generate_rpc_transforms.py",
+          "sha256": "54ace05be582f49ab0409fd7bd423d9e3d2fe325ffa758b66a5e5a7f678adfe2"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_rpc_transforms.py",
+          "revision": "54ace05be582f49ab0409fd7bd423d9e3d2fe325ffa758b66a5e5a7f678adfe2",
+          "retrieved_on": "2026-11-20",
+          "description": "Deterministic analytic RPC, raster and vertical-grid inputs; no physical sensor accuracy claim."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "rpc-reference",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "Rasterio/GDAL",
+          "version": "1.4.4/3.8.4"
+        },
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/generate_rpc_transforms.py"
+        ],
+        "options": {
+          "gdal": "3.8.4",
+          "gdal_sha256": "ea0cc2d10ca69e428cc4d70ea9c1e7e2f5af2108bc2339e7ed653f6508655ebb",
+          "generator_sha256": "54ace05be582f49ab0409fd7bd423d9e3d2fe325ffa758b66a5e5a7f678adfe2",
+          "height": 160.0,
+          "input_license": "Apache-2.0",
+          "mapping": "exact",
+          "resampling": "nearest",
+          "seed": 0
+        },
+        "inputs": [
+          {
+            "path": "../../scripts/generate_rpc_transforms.py",
+            "sha256": "54ace05be582f49ab0409fd7bd423d9e3d2fe325ffa758b66a5e5a7f678adfe2"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "raster",
+        "container": "json-with-encoded-native-tiff-resources",
+        "width": 9,
+        "height": 7,
+        "components": 1,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "json-numbers",
+        "interleave": "row-major",
+        "organization": "analytic-oracle",
+        "block": null,
+        "compression": "uncompressed",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "seed": 0,
+          "scope": "pixels"
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "Rasterio/GDAL",
+          "version": "1.4.4/3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "geometry_artifact": false,
+          "point_failures_are_status_data": true
+        },
+        "pixels": {
+          "path": "rpc_pixels.json",
+          "sha256": "857afffe1393b5154100a288c38b554c91dce186c58774908228947b44a6f1f6"
+        },
+        "status": {
+          "path": "rpc_pixels.json",
+          "sha256": "857afffe1393b5154100a288c38b554c91dce186c58774908228947b44a6f1f6"
+        },
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "qualified-candidate",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    }
+  ]
+}

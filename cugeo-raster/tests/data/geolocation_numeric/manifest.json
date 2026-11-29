@@ -1,0 +1,152 @@
+{
+  "binary64_disagreements": {
+    "boundary_0": {
+      "-1": 40,
+      "0": 2,
+      "1": 20
+    },
+    "boundary_1": {
+      "-1": 19,
+      "0": 5,
+      "1": 35
+    },
+    "cell_0": {
+      "-1": 10,
+      "0": 184,
+      "1": 5
+    },
+    "cell_1": {
+      "-1": 40,
+      "0": 23,
+      "1": 34
+    },
+    "cell_2": {
+      "-1": 40,
+      "0": 8,
+      "1": 36
+    },
+    "cell_3": {
+      "-1": 21,
+      "0": 60,
+      "1": 71
+    },
+    "rounded_discriminant": {
+      "-1": 21,
+      "0": 37,
+      "1": 19
+    }
+  },
+  "cases": 1686,
+  "enclosure_bound": "Exact directed binary64 extrema of the rational image; no tolerance",
+  "files": {
+    "tests/data/geolocation_numeric/cases.tsv": "58b443902b8d0cfe12bb5a582b5897e92f2ddb4200623f709215b4bc680048a5",
+    "tests/data/geolocation_numeric/extended.tsv": "316fe7b7a7f5cd6d1f6233784e3f8e79cac0864e0b3bca482ee7adcd5451d840",
+    "tests/data/geolocation_numeric/invalid.tsv": "53acee5173bc1c495a9c0ed85e64e1500ba5d13f9782b310559a7768e2d5f84a"
+  },
+  "generator": "scripts/generate_geolocation_numeric.py",
+  "generator_sha256": "0fdea1e5526576a25cacca15b2f277a756e278493672aca30342fd2af9580a2f",
+  "invalid_cases": 6,
+  "invalid_preconditions": {
+    "reversed_interval": 5,
+    "zero_step": 1
+  },
+  "kinds": {
+    "add": 9,
+    "affine": 41,
+    "affine_sign": 27,
+    "boundary": 724,
+    "cell": 834,
+    "compare": 7,
+    "cross": 9,
+    "div": 15,
+    "mul": 12,
+    "sub": 8
+  },
+  "negative_division": {
+    "mixed": 2,
+    "negative": 2,
+    "positive": 1
+  },
+  "oracle": "Python stdlib Fraction; exact encoded-input polynomial algebra",
+  "outcomes": {
+    "NonFinite": 7,
+    "Overflow": 4,
+    "Underflow": 10,
+    "Unsupported": 1,
+    "resolved": 1664
+  },
+  "predicates": {
+    "affine_sign_0": {
+      "-1": 12,
+      "0": 3,
+      "1": 12
+    },
+    "boundary_0": {
+      "-1": 178,
+      "0": 389,
+      "1": 156
+    },
+    "boundary_1": {
+      "-1": 287,
+      "0": 136,
+      "1": 300
+    },
+    "cell_0": {
+      "-1": 219,
+      "0": 262,
+      "1": 352
+    },
+    "cell_1": {
+      "-1": 453,
+      "0": 67,
+      "1": 313
+    },
+    "cell_2": {
+      "-1": 297,
+      "0": 83,
+      "1": 453
+    },
+    "cell_3": {
+      "-1": 83,
+      "0": 131,
+      "1": 619
+    },
+    "compare_0": {
+      "-1": 2,
+      "0": 2,
+      "1": 2
+    },
+    "cross_0": {
+      "-1": 1,
+      "0": 4,
+      "1": 2
+    }
+  },
+  "signs": {
+    "-1": 1532,
+    "0": 1077,
+    "1": 2209
+  },
+  "tags": {
+    "cancellation": 79,
+    "cancelling_boundary": 2,
+    "center": 16,
+    "collapsed_edge": 256,
+    "collinear_query": 48,
+    "dyadic_boundary": 128,
+    "extreme": 21,
+    "full_mantissa": 200,
+    "large_index": 43,
+    "near_affine": 128,
+    "negative": 5,
+    "negative_divisor": 5,
+    "nonfinite": 5,
+    "positive": 5,
+    "signed_step": 18,
+    "signed_zero": 7,
+    "subnormal": 6,
+    "tangent": 192,
+    "translated_boundary": 384,
+    "zero": 15
+  }
+}

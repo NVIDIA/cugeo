@@ -1,0 +1,93 @@
+{
+ "cases": [
+  {
+   "expected": "contains-constant-first.tsv",
+   "name": "contains-constant-first",
+   "sql": "contains-constant-first.sql"
+  },
+  {
+   "expected": "contains.tsv",
+   "name": "contains",
+   "sql": "contains.sql"
+  },
+  {
+   "expected": "coveredby-constant-first.tsv",
+   "name": "coveredby-constant-first",
+   "sql": "coveredby-constant-first.sql"
+  },
+  {
+   "expected": "coveredby.tsv",
+   "name": "coveredby",
+   "sql": "coveredby.sql"
+  },
+  {
+   "expected": "covers-constant-first.tsv",
+   "name": "covers-constant-first",
+   "sql": "covers-constant-first.sql"
+  },
+  {
+   "expected": "covers.tsv",
+   "name": "covers",
+   "sql": "covers.sql"
+  },
+  {
+   "expected": "intersects-constant-first.tsv",
+   "name": "intersects-constant-first",
+   "sql": "intersects-constant-first.sql"
+  },
+  {
+   "expected": "intersects.tsv",
+   "name": "intersects",
+   "sql": "intersects.sql"
+  },
+  {
+   "expected": "touches-constant-first.tsv",
+   "name": "touches-constant-first",
+   "sql": "touches-constant-first.sql"
+  },
+  {
+   "expected": "touches.tsv",
+   "name": "touches",
+   "sql": "touches.sql"
+  },
+  {
+   "expected": "within-constant-first.tsv",
+   "name": "within-constant-first",
+   "sql": "within-constant-first.sql"
+  },
+  {
+   "expected": "within.tsv",
+   "name": "within",
+   "sql": "within.sql"
+  }
+ ],
+ "hand_built": "PostgreSQL 18.6 with PostGIS 3.6.4 (GEOS 3.14.1, PROJ 9.8.1) on aarch64 run over footprints.parquet's rows and each stored SQL in a private scratch database outside the repository; the rows of footprints.parquet and footprints-collections.parquet are written by hand; the answers are those over footprints.parquet",
+ "sha256": {
+  "contains-constant-first.sql": "e5428deac5e3715e66470e26c71e6a828457ec2426d9719b1f430438954aadae",
+  "contains-constant-first.tsv": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+  "contains.sql": "e94d0a73e63b61973f980412ae939a18db020b237a39f5ab1b711cc8bb1ab247",
+  "contains.tsv": "f0b5c2c2211c8d67ed15e75e656c7862d086e9245420892a7de62cd9ec582a06",
+  "coveredby-constant-first.sql": "7680b135b0b41c981dd5c2ff88df4cee74b6a8b35dba343841d24e70e14aa42a",
+  "coveredby-constant-first.tsv": "f0b5c2c2211c8d67ed15e75e656c7862d086e9245420892a7de62cd9ec582a06",
+  "coveredby.sql": "6730efef76ceace6df807614e0ad8dcac914059bf740bfee839adff36e86e30c",
+  "coveredby.tsv": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+  "covers-constant-first.sql": "58c6cca94c70d4ec5b267a048d0c0970c1ea12496b5592f7631013089b318e0e",
+  "covers-constant-first.tsv": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+  "covers.sql": "e08a33cfd88256aae541aeacfec04a0779596698432943e75cfbaee4fb65a94b",
+  "covers.tsv": "f0b5c2c2211c8d67ed15e75e656c7862d086e9245420892a7de62cd9ec582a06",
+  "footprints-collections.parquet": "9f85b98c4d44b2d35ae065597b9f8fc67e5db0f72c6bfbd7ddc65c7b264f4413",
+  "footprints.parquet": "3e0cc1d4fa156aa95a4a45ccd360c79f3eac656db15acf28379de5bff03bd669",
+  "intersects-constant-first.sql": "196736bef487d2a5fad24707e7269f7f2027bf3548e2da3d5a5c662b746fce3f",
+  "intersects-constant-first.tsv": "6c4eacf36f42c103d06254ac0498803e40063a2878ee8bb8ac640b566c8f6c63",
+  "intersects.sql": "68eb96b19ff14588a52caaa849ab4ea5da270cefe1ab62a9852abcd473034b53",
+  "intersects.tsv": "6c4eacf36f42c103d06254ac0498803e40063a2878ee8bb8ac640b566c8f6c63",
+  "touches-constant-first.sql": "e98a6e48783ff7f196a3635e25d88516e7be7dcfdf4f5bdd4432faea97146306",
+  "touches-constant-first.tsv": "7de1555df0c2700329e815b93b32c571c3ea54dc967b89e81ab73b9972b72d1d",
+  "touches.sql": "4a2fcb9fc356c5f9d082bf08af7bf51a6825bc40a13543c32fd6b233534393cb",
+  "touches.tsv": "7de1555df0c2700329e815b93b32c571c3ea54dc967b89e81ab73b9972b72d1d",
+  "within-constant-first.sql": "19022f4566016199d52effe05be0afc5344a7b85dd102148025c2fc21f2fb05e",
+  "within-constant-first.tsv": "f0b5c2c2211c8d67ed15e75e656c7862d086e9245420892a7de62cd9ec582a06",
+  "within.sql": "b3652003815e6e1cfd349b911e4a76403014c90833cb7b66482e7710192e35bd",
+  "within.tsv": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+ }
+}

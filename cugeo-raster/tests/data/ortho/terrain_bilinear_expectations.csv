@@ -1,0 +1,9 @@
+case,dem_x_corner,dem_y_corner,expected_height,expected_result
+exact_upper_left,0.5,0.5,0,valid
+four_pixel_relief,1,1,2,valid
+second_relief,1,2,4,valid
+zero_weight_edge,3.5,0.5,6,valid
+exact_nodata,2.5,1.5,NA,nodata
+strict_nodata,2,1,NA,nodata
+left_of_coverage,0.25,0.5,NA,coverage
+right_of_coverage,4,2.5,NA,coverage

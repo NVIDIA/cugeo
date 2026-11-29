@@ -1,0 +1,1 @@
+SELECT id, b IS TRUE AS t, b IS NOT TRUE AS nt, b IS FALSE AS f, b IS NOT FALSE AS nf, b IS UNKNOWN AS u, b IS NOT UNKNOWN AS nu, (i4 > 2) IS TRUE AS g FROM vals

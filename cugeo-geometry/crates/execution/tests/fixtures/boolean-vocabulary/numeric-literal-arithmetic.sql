@@ -1,0 +1,1 @@
+SELECT i8 IS NULL AS n8, i4 IS NULL AS n4, sum(i8) + 1 AS p8, COALESCE(sum(i8), 0) * 2 AS m8, 1 - COALESCE(sum(i8), 0) AS r8, sum(i4) - 1 AS p4, avg(i4) + 1 AS pa, avg(i4) * 2.5 AS ma, COALESCE(avg(i4), 0) / 3 AS da, COALESCE(sum(i4), 0) + COALESCE(sum(i8), 0) AS t FROM vals GROUP BY i8 IS NULL, i4 IS NULL

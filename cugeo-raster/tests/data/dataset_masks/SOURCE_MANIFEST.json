@@ -1,0 +1,4056 @@
+{
+  "$schema": "https://curaster.local/schemas/fixture-oracle-manifest-v1.json",
+  "manifest_type": "curaster-fixture-oracle-manifest",
+  "schema_version": 1,
+  "fixtures": [
+    {
+      "id": "dataset-mask.all_valid",
+      "artifact": {
+        "path": "all_valid.tif",
+        "sha256": "de791c588b35e4cb9298398aea82c18c42f4df27acdc9baf0ab7ccaa9867efd0",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-all_valid",
+        "file": {
+          "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+          "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_dataset_mask_fixtures.py",
+          "revision": "dataset-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic raster and mask samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "dataset-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_dataset_mask_fixtures.py",
+          "--rasterio-python",
+          "/path/to/rasterio-python"
+        ],
+        "options": {
+          "case": "all_valid",
+          "compression": "NONE"
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+            "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+            "media_type": "application/json"
+          },
+          {
+            "path": "native.h",
+            "sha256": "93aa1b07df3032d71543d834e877b6df642910779eb255d3c80a1c8f23c90578",
+            "media_type": "text/x-c"
+          },
+          {
+            "path": "native.rs",
+            "sha256": "a5537cf046f0f1b488d18b079c686b59a252f071cd2bdc3d63f100d81d69731e",
+            "media_type": "text/x-rust"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 4,
+        "height": 4,
+        "components": 2,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 4,
+          "height": 4
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "nodata": null,
+          "color_interpretations": [
+            "Gray",
+            "Undefined"
+          ],
+          "sidecar": null,
+          "directories": [
+            {
+              "directory": 1,
+              "role": "image",
+              "associated_image": null,
+              "width": 4,
+              "height": 4,
+              "bands": 2,
+              "sample_bits": 8,
+              "fill_order": 1,
+              "interleave": "pixel",
+              "compression": "none",
+              "organization": "strip",
+              "block": [
+                4,
+                4
+              ]
+            }
+          ],
+          "sidecar_directories": []
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_masks": "GDAL 3.8.4",
+          "dataset_mask_wrapper": "Rasterio 1.3.10",
+          "dataset_mask_linked_gdal": "3.8.4",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "dataset-mask.nodata",
+      "artifact": {
+        "path": "nodata.tif",
+        "sha256": "625020b762db97037b7578da89e56b393a02b8da992da5ade61aeae5761017af",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-nodata",
+        "file": {
+          "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+          "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_dataset_mask_fixtures.py",
+          "revision": "dataset-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic raster and mask samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "dataset-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_dataset_mask_fixtures.py",
+          "--rasterio-python",
+          "/path/to/rasterio-python"
+        ],
+        "options": {
+          "case": "nodata",
+          "compression": "NONE"
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+            "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+            "media_type": "application/json"
+          },
+          {
+            "path": "native.h",
+            "sha256": "93aa1b07df3032d71543d834e877b6df642910779eb255d3c80a1c8f23c90578",
+            "media_type": "text/x-c"
+          },
+          {
+            "path": "native.rs",
+            "sha256": "a5537cf046f0f1b488d18b079c686b59a252f071cd2bdc3d63f100d81d69731e",
+            "media_type": "text/x-rust"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 4,
+        "height": 4,
+        "components": 2,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 4,
+          "height": 4
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "nodata": 0,
+          "color_interpretations": [
+            "Gray",
+            "Undefined"
+          ],
+          "sidecar": null,
+          "directories": [
+            {
+              "directory": 1,
+              "role": "image",
+              "associated_image": null,
+              "width": 4,
+              "height": 4,
+              "bands": 2,
+              "sample_bits": 8,
+              "fill_order": 1,
+              "interleave": "pixel",
+              "compression": "none",
+              "organization": "strip",
+              "block": [
+                4,
+                4
+              ]
+            }
+          ],
+          "sidecar_directories": []
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_masks": "GDAL 3.8.4",
+          "dataset_mask_wrapper": "Rasterio 1.3.10",
+          "dataset_mask_linked_gdal": "3.8.4",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "dataset-mask.nan_nodata",
+      "artifact": {
+        "path": "nan_nodata.tif",
+        "sha256": "c1b3dfb2733d648568480ddff6c5fd48598bd0b97006657cad2b20a734031547",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-nan_nodata",
+        "file": {
+          "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+          "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_dataset_mask_fixtures.py",
+          "revision": "dataset-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic raster and mask samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "dataset-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_dataset_mask_fixtures.py",
+          "--rasterio-python",
+          "/path/to/rasterio-python"
+        ],
+        "options": {
+          "case": "nan_nodata",
+          "compression": "NONE"
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+            "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+            "media_type": "application/json"
+          },
+          {
+            "path": "native.h",
+            "sha256": "93aa1b07df3032d71543d834e877b6df642910779eb255d3c80a1c8f23c90578",
+            "media_type": "text/x-c"
+          },
+          {
+            "path": "native.rs",
+            "sha256": "a5537cf046f0f1b488d18b079c686b59a252f071cd2bdc3d63f100d81d69731e",
+            "media_type": "text/x-rust"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 4,
+        "height": 1,
+        "components": 2,
+        "dtype": "float32",
+        "sample_bits": 32,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 4,
+          "height": 1
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "nodata": "NaN",
+          "color_interpretations": [
+            "Gray",
+            "Undefined"
+          ],
+          "sidecar": null,
+          "directories": [
+            {
+              "directory": 1,
+              "role": "image",
+              "associated_image": null,
+              "width": 4,
+              "height": 1,
+              "bands": 2,
+              "sample_bits": 32,
+              "fill_order": 1,
+              "interleave": "pixel",
+              "compression": "none",
+              "organization": "strip",
+              "block": [
+                4,
+                1
+              ]
+            }
+          ],
+          "sidecar_directories": []
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_masks": "GDAL 3.8.4",
+          "dataset_mask_wrapper": "Rasterio 1.3.10",
+          "dataset_mask_linked_gdal": "3.8.4",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "dataset-mask.undeclared_nan",
+      "artifact": {
+        "path": "undeclared_nan.tif",
+        "sha256": "bcb7f51ad665d763623353156c4f2a408fd855c01ae547b31e958ea3cc920cb6",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-undeclared_nan",
+        "file": {
+          "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+          "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_dataset_mask_fixtures.py",
+          "revision": "dataset-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic raster and mask samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "dataset-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_dataset_mask_fixtures.py",
+          "--rasterio-python",
+          "/path/to/rasterio-python"
+        ],
+        "options": {
+          "case": "undeclared_nan",
+          "compression": "NONE"
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+            "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+            "media_type": "application/json"
+          },
+          {
+            "path": "native.h",
+            "sha256": "93aa1b07df3032d71543d834e877b6df642910779eb255d3c80a1c8f23c90578",
+            "media_type": "text/x-c"
+          },
+          {
+            "path": "native.rs",
+            "sha256": "a5537cf046f0f1b488d18b079c686b59a252f071cd2bdc3d63f100d81d69731e",
+            "media_type": "text/x-rust"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 4,
+        "height": 1,
+        "components": 2,
+        "dtype": "float32",
+        "sample_bits": 32,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 4,
+          "height": 1
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "nodata": null,
+          "color_interpretations": [
+            "Gray",
+            "Undefined"
+          ],
+          "sidecar": null,
+          "directories": [
+            {
+              "directory": 1,
+              "role": "image",
+              "associated_image": null,
+              "width": 4,
+              "height": 1,
+              "bands": 2,
+              "sample_bits": 32,
+              "fill_order": 1,
+              "interleave": "pixel",
+              "compression": "none",
+              "organization": "strip",
+              "block": [
+                4,
+                1
+              ]
+            }
+          ],
+          "sidecar_directories": []
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_masks": "GDAL 3.8.4",
+          "dataset_mask_wrapper": "Rasterio 1.3.10",
+          "dataset_mask_linked_gdal": "3.8.4",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "dataset-mask.internal",
+      "artifact": {
+        "path": "internal.tif",
+        "sha256": "d39fc3d43604f02613c03bc52c81d7b3bb16c6e3d0788be9645a2c0d6919bee3",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-internal",
+        "file": {
+          "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+          "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_dataset_mask_fixtures.py",
+          "revision": "dataset-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic raster and mask samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "dataset-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_dataset_mask_fixtures.py",
+          "--rasterio-python",
+          "/path/to/rasterio-python"
+        ],
+        "options": {
+          "case": "internal",
+          "compression": "NONE"
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+            "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+            "media_type": "application/json"
+          },
+          {
+            "path": "native.h",
+            "sha256": "93aa1b07df3032d71543d834e877b6df642910779eb255d3c80a1c8f23c90578",
+            "media_type": "text/x-c"
+          },
+          {
+            "path": "native.rs",
+            "sha256": "a5537cf046f0f1b488d18b079c686b59a252f071cd2bdc3d63f100d81d69731e",
+            "media_type": "text/x-rust"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 4,
+        "height": 4,
+        "components": 2,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 4,
+          "height": 4
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "nodata": 0,
+          "color_interpretations": [
+            "Gray",
+            "Undefined"
+          ],
+          "sidecar": null,
+          "directories": [
+            {
+              "directory": 1,
+              "role": "image",
+              "associated_image": null,
+              "width": 4,
+              "height": 4,
+              "bands": 2,
+              "sample_bits": 8,
+              "fill_order": 1,
+              "interleave": "pixel",
+              "compression": "none",
+              "organization": "strip",
+              "block": [
+                4,
+                4
+              ]
+            },
+            {
+              "directory": 2,
+              "role": "mask",
+              "associated_image": 1,
+              "width": 4,
+              "height": 4,
+              "bands": 1,
+              "sample_bits": 1,
+              "fill_order": 1,
+              "interleave": "band",
+              "compression": "deflate",
+              "organization": "strip",
+              "block": [
+                4,
+                4
+              ]
+            }
+          ],
+          "sidecar_directories": []
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_masks": "GDAL 3.8.4",
+          "dataset_mask_wrapper": "Rasterio 1.3.10",
+          "dataset_mask_linked_gdal": "3.8.4",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "dataset-mask.internal_uncompressed",
+      "artifact": {
+        "path": "internal_uncompressed.tif",
+        "sha256": "a48a5b16e728ea6a5599935954514ed255e43be1f5e07374cb7ec517ee456066",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-internal_uncompressed",
+        "file": {
+          "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+          "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_dataset_mask_fixtures.py",
+          "revision": "dataset-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic raster and mask samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "dataset-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_dataset_mask_fixtures.py",
+          "--rasterio-python",
+          "/path/to/rasterio-python"
+        ],
+        "options": {
+          "case": "internal_uncompressed",
+          "compression": "NONE"
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+            "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+            "media_type": "application/json"
+          },
+          {
+            "path": "native.h",
+            "sha256": "93aa1b07df3032d71543d834e877b6df642910779eb255d3c80a1c8f23c90578",
+            "media_type": "text/x-c"
+          },
+          {
+            "path": "native.rs",
+            "sha256": "a5537cf046f0f1b488d18b079c686b59a252f071cd2bdc3d63f100d81d69731e",
+            "media_type": "text/x-rust"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 4,
+        "height": 4,
+        "components": 1,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "little",
+        "interleave": "band",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 4,
+          "height": 4
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "nodata": null,
+          "color_interpretations": [
+            "Gray"
+          ],
+          "sidecar": null,
+          "directories": [
+            {
+              "directory": 1,
+              "role": "image",
+              "associated_image": null,
+              "width": 4,
+              "height": 4,
+              "bands": 1,
+              "sample_bits": 8,
+              "fill_order": 1,
+              "interleave": "band",
+              "compression": "none",
+              "organization": "strip",
+              "block": [
+                4,
+                4
+              ]
+            },
+            {
+              "directory": 2,
+              "role": "mask",
+              "associated_image": 1,
+              "width": 4,
+              "height": 4,
+              "bands": 1,
+              "sample_bits": 1,
+              "fill_order": 1,
+              "interleave": "band",
+              "compression": "none",
+              "organization": "strip",
+              "block": [
+                4,
+                4
+              ]
+            }
+          ],
+          "sidecar_directories": []
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_masks": "GDAL 3.8.4",
+          "dataset_mask_wrapper": "Rasterio 1.3.10",
+          "dataset_mask_linked_gdal": "3.8.4",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "dataset-mask.shared_sidecar",
+      "artifact": {
+        "path": "shared_sidecar.tif",
+        "sha256": "625020b762db97037b7578da89e56b393a02b8da992da5ade61aeae5761017af",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-shared_sidecar",
+        "file": {
+          "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+          "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_dataset_mask_fixtures.py",
+          "revision": "dataset-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic raster and mask samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "dataset-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_dataset_mask_fixtures.py",
+          "--rasterio-python",
+          "/path/to/rasterio-python"
+        ],
+        "options": {
+          "case": "shared_sidecar",
+          "compression": "NONE"
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+            "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+            "media_type": "application/json"
+          },
+          {
+            "path": "native.h",
+            "sha256": "93aa1b07df3032d71543d834e877b6df642910779eb255d3c80a1c8f23c90578",
+            "media_type": "text/x-c"
+          },
+          {
+            "path": "native.rs",
+            "sha256": "a5537cf046f0f1b488d18b079c686b59a252f071cd2bdc3d63f100d81d69731e",
+            "media_type": "text/x-rust"
+          },
+          {
+            "path": "shared_sidecar.tif.msk",
+            "sha256": "425d5a11c0dcf82bd42c52197c567dd48229954282ecbddc5d1b02e8e7bf3284",
+            "media_type": "image/tiff"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 4,
+        "height": 4,
+        "components": 2,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 4,
+          "height": 4
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "nodata": 0,
+          "color_interpretations": [
+            "Gray",
+            "Undefined"
+          ],
+          "sidecar": "shared_sidecar.tif.msk",
+          "directories": [
+            {
+              "directory": 1,
+              "role": "image",
+              "associated_image": null,
+              "width": 4,
+              "height": 4,
+              "bands": 2,
+              "sample_bits": 8,
+              "fill_order": 1,
+              "interleave": "pixel",
+              "compression": "none",
+              "organization": "strip",
+              "block": [
+                4,
+                4
+              ]
+            }
+          ],
+          "sidecar_directories": [
+            {
+              "directory": 1,
+              "role": "external_mask",
+              "associated_image": 1,
+              "width": 4,
+              "height": 4,
+              "bands": 1,
+              "sample_bits": 8,
+              "fill_order": 1,
+              "interleave": "band",
+              "compression": "none",
+              "organization": "strip",
+              "block": [
+                4,
+                4
+              ]
+            }
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_masks": "GDAL 3.8.4",
+          "dataset_mask_wrapper": "Rasterio 1.3.10",
+          "dataset_mask_linked_gdal": "3.8.4",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "dataset-mask.per_band_sidecar",
+      "artifact": {
+        "path": "per_band_sidecar.tif",
+        "sha256": "625020b762db97037b7578da89e56b393a02b8da992da5ade61aeae5761017af",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-per_band_sidecar",
+        "file": {
+          "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+          "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_dataset_mask_fixtures.py",
+          "revision": "dataset-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic raster and mask samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "dataset-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_dataset_mask_fixtures.py",
+          "--rasterio-python",
+          "/path/to/rasterio-python"
+        ],
+        "options": {
+          "case": "per_band_sidecar",
+          "compression": "NONE"
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+            "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+            "media_type": "application/json"
+          },
+          {
+            "path": "native.h",
+            "sha256": "93aa1b07df3032d71543d834e877b6df642910779eb255d3c80a1c8f23c90578",
+            "media_type": "text/x-c"
+          },
+          {
+            "path": "native.rs",
+            "sha256": "a5537cf046f0f1b488d18b079c686b59a252f071cd2bdc3d63f100d81d69731e",
+            "media_type": "text/x-rust"
+          },
+          {
+            "path": "per_band_sidecar.tif.msk",
+            "sha256": "b25d06d648d4d5693f19f9e33a055a93a7f66f71f95a8adfb39cd6f7b69e911f",
+            "media_type": "image/tiff"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 4,
+        "height": 4,
+        "components": 2,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 4,
+          "height": 4
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "nodata": 0,
+          "color_interpretations": [
+            "Gray",
+            "Undefined"
+          ],
+          "sidecar": "per_band_sidecar.tif.msk",
+          "directories": [
+            {
+              "directory": 1,
+              "role": "image",
+              "associated_image": null,
+              "width": 4,
+              "height": 4,
+              "bands": 2,
+              "sample_bits": 8,
+              "fill_order": 1,
+              "interleave": "pixel",
+              "compression": "none",
+              "organization": "strip",
+              "block": [
+                4,
+                4
+              ]
+            }
+          ],
+          "sidecar_directories": [
+            {
+              "directory": 1,
+              "role": "external_mask",
+              "associated_image": 1,
+              "width": 4,
+              "height": 4,
+              "bands": 2,
+              "sample_bits": 8,
+              "fill_order": 1,
+              "interleave": "pixel",
+              "compression": "none",
+              "organization": "strip",
+              "block": [
+                4,
+                4
+              ]
+            }
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_masks": "GDAL 3.8.4",
+          "dataset_mask_wrapper": "Rasterio 1.3.10",
+          "dataset_mask_linked_gdal": "3.8.4",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "dataset-mask.internal_external_conflict",
+      "artifact": {
+        "path": "internal_external_conflict.tif",
+        "sha256": "d39fc3d43604f02613c03bc52c81d7b3bb16c6e3d0788be9645a2c0d6919bee3",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-internal_external_conflict",
+        "file": {
+          "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+          "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_dataset_mask_fixtures.py",
+          "revision": "dataset-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic raster and mask samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "dataset-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_dataset_mask_fixtures.py",
+          "--rasterio-python",
+          "/path/to/rasterio-python"
+        ],
+        "options": {
+          "case": "internal_external_conflict",
+          "compression": "NONE"
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+            "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+            "media_type": "application/json"
+          },
+          {
+            "path": "native.h",
+            "sha256": "93aa1b07df3032d71543d834e877b6df642910779eb255d3c80a1c8f23c90578",
+            "media_type": "text/x-c"
+          },
+          {
+            "path": "native.rs",
+            "sha256": "a5537cf046f0f1b488d18b079c686b59a252f071cd2bdc3d63f100d81d69731e",
+            "media_type": "text/x-rust"
+          },
+          {
+            "path": "internal_external_conflict.tif.msk",
+            "sha256": "28f50b23fcb781f8ebf8ec5a97d7a16ff40c1c04941822bbe4441041bdbfcfd6",
+            "media_type": "image/tiff"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 4,
+        "height": 4,
+        "components": 2,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 4,
+          "height": 4
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "nodata": 0,
+          "color_interpretations": [
+            "Gray",
+            "Undefined"
+          ],
+          "sidecar": "internal_external_conflict.tif.msk",
+          "directories": [
+            {
+              "directory": 1,
+              "role": "image",
+              "associated_image": null,
+              "width": 4,
+              "height": 4,
+              "bands": 2,
+              "sample_bits": 8,
+              "fill_order": 1,
+              "interleave": "pixel",
+              "compression": "none",
+              "organization": "strip",
+              "block": [
+                4,
+                4
+              ]
+            },
+            {
+              "directory": 2,
+              "role": "mask",
+              "associated_image": 1,
+              "width": 4,
+              "height": 4,
+              "bands": 1,
+              "sample_bits": 1,
+              "fill_order": 1,
+              "interleave": "band",
+              "compression": "deflate",
+              "organization": "strip",
+              "block": [
+                4,
+                4
+              ]
+            }
+          ],
+          "sidecar_directories": [
+            {
+              "directory": 1,
+              "role": "external_mask",
+              "associated_image": 1,
+              "width": 4,
+              "height": 4,
+              "bands": 1,
+              "sample_bits": 8,
+              "fill_order": 1,
+              "interleave": "band",
+              "compression": "none",
+              "organization": "strip",
+              "block": [
+                4,
+                4
+              ]
+            }
+          ]
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_masks": "GDAL 3.8.4",
+          "dataset_mask_wrapper": "Rasterio 1.3.10",
+          "dataset_mask_linked_gdal": "3.8.4",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "dataset-mask.alpha_u8",
+      "artifact": {
+        "path": "alpha_u8.tif",
+        "sha256": "c8fc1ce3c51352cc44a6785f5ae8b6e04102fb1d3913b8ef5d19cceb8a8dbf77",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-alpha_u8",
+        "file": {
+          "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+          "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_dataset_mask_fixtures.py",
+          "revision": "dataset-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic raster and mask samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "dataset-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_dataset_mask_fixtures.py",
+          "--rasterio-python",
+          "/path/to/rasterio-python"
+        ],
+        "options": {
+          "case": "alpha_u8",
+          "compression": "NONE"
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+            "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+            "media_type": "application/json"
+          },
+          {
+            "path": "native.h",
+            "sha256": "93aa1b07df3032d71543d834e877b6df642910779eb255d3c80a1c8f23c90578",
+            "media_type": "text/x-c"
+          },
+          {
+            "path": "native.rs",
+            "sha256": "a5537cf046f0f1b488d18b079c686b59a252f071cd2bdc3d63f100d81d69731e",
+            "media_type": "text/x-rust"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 4,
+        "height": 1,
+        "components": 4,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 4,
+          "height": 1
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "nodata": null,
+          "color_interpretations": [
+            "Red",
+            "Green",
+            "Blue",
+            "Alpha"
+          ],
+          "sidecar": null,
+          "directories": [
+            {
+              "directory": 1,
+              "role": "image",
+              "associated_image": null,
+              "width": 4,
+              "height": 1,
+              "bands": 4,
+              "sample_bits": 8,
+              "fill_order": 1,
+              "interleave": "pixel",
+              "compression": "none",
+              "organization": "strip",
+              "block": [
+                4,
+                1
+              ]
+            }
+          ],
+          "sidecar_directories": []
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_masks": "GDAL 3.8.4",
+          "dataset_mask_wrapper": "Rasterio 1.3.10",
+          "dataset_mask_linked_gdal": "3.8.4",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "dataset-mask.alpha_u16",
+      "artifact": {
+        "path": "alpha_u16.tif",
+        "sha256": "d380f9440cf393d17dd036ba8741e32bb7e32a02a70d4486d8cb95e5884a58c2",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-alpha_u16",
+        "file": {
+          "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+          "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_dataset_mask_fixtures.py",
+          "revision": "dataset-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic raster and mask samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "dataset-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_dataset_mask_fixtures.py",
+          "--rasterio-python",
+          "/path/to/rasterio-python"
+        ],
+        "options": {
+          "case": "alpha_u16",
+          "compression": "NONE"
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+            "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+            "media_type": "application/json"
+          },
+          {
+            "path": "native.h",
+            "sha256": "93aa1b07df3032d71543d834e877b6df642910779eb255d3c80a1c8f23c90578",
+            "media_type": "text/x-c"
+          },
+          {
+            "path": "native.rs",
+            "sha256": "a5537cf046f0f1b488d18b079c686b59a252f071cd2bdc3d63f100d81d69731e",
+            "media_type": "text/x-rust"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 6,
+        "height": 1,
+        "components": 4,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 6,
+          "height": 1
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "nodata": null,
+          "color_interpretations": [
+            "Red",
+            "Green",
+            "Blue",
+            "Alpha"
+          ],
+          "sidecar": null,
+          "directories": [
+            {
+              "directory": 1,
+              "role": "image",
+              "associated_image": null,
+              "width": 6,
+              "height": 1,
+              "bands": 4,
+              "sample_bits": 16,
+              "fill_order": 1,
+              "interleave": "pixel",
+              "compression": "none",
+              "organization": "strip",
+              "block": [
+                6,
+                1
+              ]
+            }
+          ],
+          "sidecar_directories": []
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_masks": "GDAL 3.8.4",
+          "dataset_mask_wrapper": "Rasterio 1.3.10",
+          "dataset_mask_linked_gdal": "3.8.4",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "dataset-mask.alpha_nodata",
+      "artifact": {
+        "path": "alpha_nodata.tif",
+        "sha256": "5333abdf138485047c0c65ac4437f79a3ece23f71d160de3e0114cdeea83949e",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-alpha_nodata",
+        "file": {
+          "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+          "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_dataset_mask_fixtures.py",
+          "revision": "dataset-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic raster and mask samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "dataset-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_dataset_mask_fixtures.py",
+          "--rasterio-python",
+          "/path/to/rasterio-python"
+        ],
+        "options": {
+          "case": "alpha_nodata",
+          "compression": "NONE"
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+            "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+            "media_type": "application/json"
+          },
+          {
+            "path": "native.h",
+            "sha256": "93aa1b07df3032d71543d834e877b6df642910779eb255d3c80a1c8f23c90578",
+            "media_type": "text/x-c"
+          },
+          {
+            "path": "native.rs",
+            "sha256": "a5537cf046f0f1b488d18b079c686b59a252f071cd2bdc3d63f100d81d69731e",
+            "media_type": "text/x-rust"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 4,
+        "height": 1,
+        "components": 4,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 4,
+          "height": 1
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "nodata": 0,
+          "color_interpretations": [
+            "Red",
+            "Green",
+            "Blue",
+            "Alpha"
+          ],
+          "sidecar": null,
+          "directories": [
+            {
+              "directory": 1,
+              "role": "image",
+              "associated_image": null,
+              "width": 4,
+              "height": 1,
+              "bands": 4,
+              "sample_bits": 8,
+              "fill_order": 1,
+              "interleave": "pixel",
+              "compression": "none",
+              "organization": "strip",
+              "block": [
+                4,
+                1
+              ]
+            }
+          ],
+          "sidecar_directories": []
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_masks": "GDAL 3.8.4",
+          "dataset_mask_wrapper": "Rasterio 1.3.10",
+          "dataset_mask_linked_gdal": "3.8.4",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "dataset-mask.internal_lzw",
+      "artifact": {
+        "path": "internal_lzw.tif",
+        "sha256": "a1de2512f175b876a5fd1ce40fe1712164597609e65b2b7b7907b471c35bd5d0",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-internal_lzw",
+        "file": {
+          "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+          "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_dataset_mask_fixtures.py",
+          "revision": "dataset-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic raster and mask samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "dataset-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_dataset_mask_fixtures.py",
+          "--rasterio-python",
+          "/path/to/rasterio-python"
+        ],
+        "options": {
+          "case": "internal_lzw",
+          "compression": "NONE"
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+            "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+            "media_type": "application/json"
+          },
+          {
+            "path": "native.h",
+            "sha256": "93aa1b07df3032d71543d834e877b6df642910779eb255d3c80a1c8f23c90578",
+            "media_type": "text/x-c"
+          },
+          {
+            "path": "native.rs",
+            "sha256": "a5537cf046f0f1b488d18b079c686b59a252f071cd2bdc3d63f100d81d69731e",
+            "media_type": "text/x-rust"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 4,
+        "height": 4,
+        "components": 1,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "little",
+        "interleave": "band",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 4,
+          "height": 4
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "nodata": null,
+          "color_interpretations": [
+            "Gray"
+          ],
+          "sidecar": null,
+          "directories": [
+            {
+              "directory": 1,
+              "role": "image",
+              "associated_image": null,
+              "width": 4,
+              "height": 4,
+              "bands": 1,
+              "sample_bits": 8,
+              "fill_order": 1,
+              "interleave": "band",
+              "compression": "none",
+              "organization": "strip",
+              "block": [
+                4,
+                4
+              ]
+            },
+            {
+              "directory": 2,
+              "role": "mask",
+              "associated_image": 1,
+              "width": 4,
+              "height": 4,
+              "bands": 1,
+              "sample_bits": 1,
+              "fill_order": 1,
+              "interleave": "band",
+              "compression": "lzw",
+              "organization": "strip",
+              "block": [
+                4,
+                4
+              ]
+            }
+          ],
+          "sidecar_directories": []
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_masks": "GDAL 3.8.4",
+          "dataset_mask_wrapper": "Rasterio 1.3.10",
+          "dataset_mask_linked_gdal": "3.8.4",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "dataset-mask.internal_lsb",
+      "artifact": {
+        "path": "internal_lsb.tif",
+        "sha256": "de78a9dbcaad92112845ef001695b4c1bb10a1b29f2104f2b9ebf10c700ca41d",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-internal_lsb",
+        "file": {
+          "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+          "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_dataset_mask_fixtures.py",
+          "revision": "dataset-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic raster and mask samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "dataset-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_dataset_mask_fixtures.py",
+          "--rasterio-python",
+          "/path/to/rasterio-python"
+        ],
+        "options": {
+          "case": "internal_lsb",
+          "compression": "NONE"
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+            "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+            "media_type": "application/json"
+          },
+          {
+            "path": "native.h",
+            "sha256": "93aa1b07df3032d71543d834e877b6df642910779eb255d3c80a1c8f23c90578",
+            "media_type": "text/x-c"
+          },
+          {
+            "path": "native.rs",
+            "sha256": "a5537cf046f0f1b488d18b079c686b59a252f071cd2bdc3d63f100d81d69731e",
+            "media_type": "text/x-rust"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 4,
+        "height": 4,
+        "components": 1,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "little",
+        "interleave": "band",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 4,
+          "height": 4
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "nodata": null,
+          "color_interpretations": [
+            "Gray"
+          ],
+          "sidecar": null,
+          "directories": [
+            {
+              "directory": 1,
+              "role": "image",
+              "associated_image": null,
+              "width": 4,
+              "height": 4,
+              "bands": 1,
+              "sample_bits": 8,
+              "fill_order": 1,
+              "interleave": "band",
+              "compression": "none",
+              "organization": "strip",
+              "block": [
+                4,
+                4
+              ]
+            },
+            {
+              "directory": 2,
+              "role": "mask",
+              "associated_image": 1,
+              "width": 4,
+              "height": 4,
+              "bands": 1,
+              "sample_bits": 1,
+              "fill_order": 2,
+              "interleave": "band",
+              "compression": "none",
+              "organization": "strip",
+              "block": [
+                4,
+                4
+              ]
+            }
+          ],
+          "sidecar_directories": []
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_masks": "GDAL 3.8.4",
+          "dataset_mask_wrapper": "Rasterio 1.3.10",
+          "dataset_mask_linked_gdal": "3.8.4",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "dataset-mask.internal_lzw_lsb",
+      "artifact": {
+        "path": "internal_lzw_lsb.tif",
+        "sha256": "c4cb5de5384dd449f1ac063f0446529b72e0250715728631e9dc4198f788e5c1",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-internal_lzw_lsb",
+        "file": {
+          "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+          "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_dataset_mask_fixtures.py",
+          "revision": "dataset-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic raster and mask samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "dataset-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_dataset_mask_fixtures.py",
+          "--rasterio-python",
+          "/path/to/rasterio-python"
+        ],
+        "options": {
+          "case": "internal_lzw_lsb",
+          "compression": "NONE"
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+            "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+            "media_type": "application/json"
+          },
+          {
+            "path": "native.h",
+            "sha256": "93aa1b07df3032d71543d834e877b6df642910779eb255d3c80a1c8f23c90578",
+            "media_type": "text/x-c"
+          },
+          {
+            "path": "native.rs",
+            "sha256": "a5537cf046f0f1b488d18b079c686b59a252f071cd2bdc3d63f100d81d69731e",
+            "media_type": "text/x-rust"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 4,
+        "height": 4,
+        "components": 1,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "little",
+        "interleave": "band",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 4,
+          "height": 4
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "nodata": null,
+          "color_interpretations": [
+            "Gray"
+          ],
+          "sidecar": null,
+          "directories": [
+            {
+              "directory": 1,
+              "role": "image",
+              "associated_image": null,
+              "width": 4,
+              "height": 4,
+              "bands": 1,
+              "sample_bits": 8,
+              "fill_order": 1,
+              "interleave": "band",
+              "compression": "none",
+              "organization": "strip",
+              "block": [
+                4,
+                4
+              ]
+            },
+            {
+              "directory": 2,
+              "role": "mask",
+              "associated_image": 1,
+              "width": 4,
+              "height": 4,
+              "bands": 1,
+              "sample_bits": 1,
+              "fill_order": 2,
+              "interleave": "band",
+              "compression": "lzw",
+              "organization": "strip",
+              "block": [
+                4,
+                4
+              ]
+            }
+          ],
+          "sidecar_directories": []
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_masks": "GDAL 3.8.4",
+          "dataset_mask_wrapper": "Rasterio 1.3.10",
+          "dataset_mask_linked_gdal": "3.8.4",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "dataset-mask.internal_deflate_lsb",
+      "artifact": {
+        "path": "internal_deflate_lsb.tif",
+        "sha256": "11cb67607ee993276e5236f6e7d82de45838aaf30ac6f6ddbbb0661d52e5ce12",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-internal_deflate_lsb",
+        "file": {
+          "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+          "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_dataset_mask_fixtures.py",
+          "revision": "dataset-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic raster and mask samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "dataset-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_dataset_mask_fixtures.py",
+          "--rasterio-python",
+          "/path/to/rasterio-python"
+        ],
+        "options": {
+          "case": "internal_deflate_lsb",
+          "compression": "NONE"
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+            "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+            "media_type": "application/json"
+          },
+          {
+            "path": "native.h",
+            "sha256": "93aa1b07df3032d71543d834e877b6df642910779eb255d3c80a1c8f23c90578",
+            "media_type": "text/x-c"
+          },
+          {
+            "path": "native.rs",
+            "sha256": "a5537cf046f0f1b488d18b079c686b59a252f071cd2bdc3d63f100d81d69731e",
+            "media_type": "text/x-rust"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 4,
+        "height": 4,
+        "components": 1,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "little",
+        "interleave": "band",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 4,
+          "height": 4
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "nodata": null,
+          "color_interpretations": [
+            "Gray"
+          ],
+          "sidecar": null,
+          "directories": [
+            {
+              "directory": 1,
+              "role": "image",
+              "associated_image": null,
+              "width": 4,
+              "height": 4,
+              "bands": 1,
+              "sample_bits": 8,
+              "fill_order": 1,
+              "interleave": "band",
+              "compression": "none",
+              "organization": "strip",
+              "block": [
+                4,
+                4
+              ]
+            },
+            {
+              "directory": 2,
+              "role": "mask",
+              "associated_image": 1,
+              "width": 4,
+              "height": 4,
+              "bands": 1,
+              "sample_bits": 1,
+              "fill_order": 2,
+              "interleave": "band",
+              "compression": "deflate",
+              "organization": "strip",
+              "block": [
+                4,
+                4
+              ]
+            }
+          ],
+          "sidecar_directories": []
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_masks": "GDAL 3.8.4",
+          "dataset_mask_wrapper": "Rasterio 1.3.10",
+          "dataset_mask_linked_gdal": "3.8.4",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "dataset-mask.internal_overview",
+      "artifact": {
+        "path": "internal_overview.tif",
+        "sha256": "6d7fdd667f1fca5b53f8baa0fb6841cdce6f1008fdf3554efe30d25656602a2f",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-internal_overview",
+        "file": {
+          "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+          "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_dataset_mask_fixtures.py",
+          "revision": "dataset-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic raster and mask samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "dataset-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_dataset_mask_fixtures.py",
+          "--rasterio-python",
+          "/path/to/rasterio-python"
+        ],
+        "options": {
+          "case": "internal_overview",
+          "compression": "NONE"
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+            "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+            "media_type": "application/json"
+          },
+          {
+            "path": "native.h",
+            "sha256": "93aa1b07df3032d71543d834e877b6df642910779eb255d3c80a1c8f23c90578",
+            "media_type": "text/x-c"
+          },
+          {
+            "path": "native.rs",
+            "sha256": "a5537cf046f0f1b488d18b079c686b59a252f071cd2bdc3d63f100d81d69731e",
+            "media_type": "text/x-rust"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 4,
+        "height": 4,
+        "components": 2,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 4,
+          "height": 4
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 2,
+        "source_window": null,
+        "metadata": {
+          "nodata": 0,
+          "color_interpretations": [
+            "Gray",
+            "Undefined"
+          ],
+          "sidecar": null,
+          "directories": [
+            {
+              "directory": 1,
+              "role": "image",
+              "associated_image": null,
+              "width": 4,
+              "height": 4,
+              "bands": 2,
+              "sample_bits": 8,
+              "fill_order": 1,
+              "interleave": "pixel",
+              "compression": "none",
+              "organization": "strip",
+              "block": [
+                4,
+                4
+              ]
+            },
+            {
+              "directory": 2,
+              "role": "mask",
+              "associated_image": 1,
+              "width": 4,
+              "height": 4,
+              "bands": 1,
+              "sample_bits": 1,
+              "fill_order": 1,
+              "interleave": "band",
+              "compression": "deflate",
+              "organization": "strip",
+              "block": [
+                4,
+                4
+              ]
+            },
+            {
+              "directory": 3,
+              "role": "overview",
+              "associated_image": 1,
+              "width": 2,
+              "height": 2,
+              "bands": 2,
+              "sample_bits": 8,
+              "fill_order": 1,
+              "interleave": "pixel",
+              "compression": "none",
+              "organization": "tile",
+              "block": [
+                128,
+                128
+              ]
+            },
+            {
+              "directory": 4,
+              "role": "mask_overview",
+              "associated_image": 3,
+              "width": 2,
+              "height": 2,
+              "bands": 1,
+              "sample_bits": 1,
+              "fill_order": 1,
+              "interleave": "band",
+              "compression": "deflate",
+              "organization": "tile",
+              "block": [
+                128,
+                128
+              ]
+            }
+          ],
+          "sidecar_directories": []
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_masks": "GDAL 3.8.4",
+          "dataset_mask_wrapper": "Rasterio 1.3.10",
+          "dataset_mask_linked_gdal": "3.8.4",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "dataset-mask.unrelated_directory",
+      "artifact": {
+        "path": "unrelated_directory.tif",
+        "sha256": "d0777ee41f4df0fddb0ee9fa62dea8b1b97ee4da56f6d3f3a4185f71936af42d",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-unrelated_directory",
+        "file": {
+          "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+          "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_dataset_mask_fixtures.py",
+          "revision": "dataset-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic raster and mask samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "dataset-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_dataset_mask_fixtures.py",
+          "--rasterio-python",
+          "/path/to/rasterio-python"
+        ],
+        "options": {
+          "case": "unrelated_directory",
+          "compression": "NONE"
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+            "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+            "media_type": "application/json"
+          },
+          {
+            "path": "native.h",
+            "sha256": "93aa1b07df3032d71543d834e877b6df642910779eb255d3c80a1c8f23c90578",
+            "media_type": "text/x-c"
+          },
+          {
+            "path": "native.rs",
+            "sha256": "a5537cf046f0f1b488d18b079c686b59a252f071cd2bdc3d63f100d81d69731e",
+            "media_type": "text/x-rust"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 4,
+        "height": 4,
+        "components": 2,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "little",
+        "interleave": "pixel",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 4,
+          "height": 4
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "nodata": 0,
+          "color_interpretations": [
+            "Gray",
+            "Undefined"
+          ],
+          "sidecar": null,
+          "directories": [
+            {
+              "directory": 1,
+              "role": "image",
+              "associated_image": null,
+              "width": 4,
+              "height": 4,
+              "bands": 2,
+              "sample_bits": 8,
+              "fill_order": 1,
+              "interleave": "pixel",
+              "compression": "none",
+              "organization": "strip",
+              "block": [
+                4,
+                4
+              ]
+            },
+            {
+              "directory": 2,
+              "role": "unrelated_image",
+              "associated_image": null,
+              "width": 4,
+              "height": 4,
+              "bands": 1,
+              "sample_bits": 8,
+              "fill_order": 1,
+              "interleave": "band",
+              "compression": "none",
+              "organization": "strip",
+              "block": [
+                4,
+                4
+              ]
+            }
+          ],
+          "sidecar_directories": []
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_masks": "GDAL 3.8.4",
+          "dataset_mask_wrapper": "Rasterio 1.3.10",
+          "dataset_mask_linked_gdal": "3.8.4",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "dataset-mask.multiblock_tile_none",
+      "artifact": {
+        "path": "multiblock_tile_none.tif",
+        "sha256": "3999050998bdbc832ece04406a7abcb5961fcef1cde022eaa99f03e8276e712a",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-multiblock_tile_none",
+        "file": {
+          "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+          "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_dataset_mask_fixtures.py",
+          "revision": "dataset-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic raster and mask samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "dataset-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_dataset_mask_fixtures.py",
+          "--rasterio-python",
+          "/path/to/rasterio-python"
+        ],
+        "options": {
+          "case": "multiblock_tile_none",
+          "compression": "NONE"
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+            "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+            "media_type": "application/json"
+          },
+          {
+            "path": "native.h",
+            "sha256": "93aa1b07df3032d71543d834e877b6df642910779eb255d3c80a1c8f23c90578",
+            "media_type": "text/x-c"
+          },
+          {
+            "path": "native.rs",
+            "sha256": "a5537cf046f0f1b488d18b079c686b59a252f071cd2bdc3d63f100d81d69731e",
+            "media_type": "text/x-rust"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 37,
+        "height": 23,
+        "components": 1,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "little",
+        "interleave": "band",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 37,
+          "height": 23
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "nodata": null,
+          "color_interpretations": [
+            "Gray"
+          ],
+          "sidecar": null,
+          "directories": [
+            {
+              "directory": 1,
+              "role": "image",
+              "associated_image": null,
+              "width": 37,
+              "height": 23,
+              "bands": 1,
+              "sample_bits": 8,
+              "fill_order": 1,
+              "interleave": "band",
+              "compression": "none",
+              "organization": "strip",
+              "block": [
+                37,
+                23
+              ]
+            },
+            {
+              "directory": 2,
+              "role": "mask",
+              "associated_image": 1,
+              "width": 37,
+              "height": 23,
+              "bands": 1,
+              "sample_bits": 1,
+              "fill_order": 1,
+              "interleave": "band",
+              "compression": "none",
+              "organization": "tile",
+              "block": [
+                16,
+                16
+              ]
+            }
+          ],
+          "sidecar_directories": []
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_masks": "GDAL 3.8.4",
+          "dataset_mask_wrapper": "Rasterio 1.3.10",
+          "dataset_mask_linked_gdal": "3.8.4",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "dataset-mask.multiblock_tile_lzw",
+      "artifact": {
+        "path": "multiblock_tile_lzw.tif",
+        "sha256": "082e01ab0f84f91aa6fff11af524e8b389d33ceb3723afc7aebb6c543a88b0fa",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-multiblock_tile_lzw",
+        "file": {
+          "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+          "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_dataset_mask_fixtures.py",
+          "revision": "dataset-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic raster and mask samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "dataset-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_dataset_mask_fixtures.py",
+          "--rasterio-python",
+          "/path/to/rasterio-python"
+        ],
+        "options": {
+          "case": "multiblock_tile_lzw",
+          "compression": "NONE"
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+            "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+            "media_type": "application/json"
+          },
+          {
+            "path": "native.h",
+            "sha256": "93aa1b07df3032d71543d834e877b6df642910779eb255d3c80a1c8f23c90578",
+            "media_type": "text/x-c"
+          },
+          {
+            "path": "native.rs",
+            "sha256": "a5537cf046f0f1b488d18b079c686b59a252f071cd2bdc3d63f100d81d69731e",
+            "media_type": "text/x-rust"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 37,
+        "height": 23,
+        "components": 1,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "little",
+        "interleave": "band",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 37,
+          "height": 23
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "nodata": null,
+          "color_interpretations": [
+            "Gray"
+          ],
+          "sidecar": null,
+          "directories": [
+            {
+              "directory": 1,
+              "role": "image",
+              "associated_image": null,
+              "width": 37,
+              "height": 23,
+              "bands": 1,
+              "sample_bits": 8,
+              "fill_order": 1,
+              "interleave": "band",
+              "compression": "none",
+              "organization": "strip",
+              "block": [
+                37,
+                23
+              ]
+            },
+            {
+              "directory": 2,
+              "role": "mask",
+              "associated_image": 1,
+              "width": 37,
+              "height": 23,
+              "bands": 1,
+              "sample_bits": 1,
+              "fill_order": 1,
+              "interleave": "band",
+              "compression": "lzw",
+              "organization": "tile",
+              "block": [
+                16,
+                16
+              ]
+            }
+          ],
+          "sidecar_directories": []
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_masks": "GDAL 3.8.4",
+          "dataset_mask_wrapper": "Rasterio 1.3.10",
+          "dataset_mask_linked_gdal": "3.8.4",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "dataset-mask.multiblock_tile_deflate",
+      "artifact": {
+        "path": "multiblock_tile_deflate.tif",
+        "sha256": "366e2fa471f7dbde93848cca8cb1ff65b1ffa49abd45fec1de4cf46bdaf2a019",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-multiblock_tile_deflate",
+        "file": {
+          "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+          "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_dataset_mask_fixtures.py",
+          "revision": "dataset-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic raster and mask samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "dataset-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_dataset_mask_fixtures.py",
+          "--rasterio-python",
+          "/path/to/rasterio-python"
+        ],
+        "options": {
+          "case": "multiblock_tile_deflate",
+          "compression": "NONE"
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+            "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+            "media_type": "application/json"
+          },
+          {
+            "path": "native.h",
+            "sha256": "93aa1b07df3032d71543d834e877b6df642910779eb255d3c80a1c8f23c90578",
+            "media_type": "text/x-c"
+          },
+          {
+            "path": "native.rs",
+            "sha256": "a5537cf046f0f1b488d18b079c686b59a252f071cd2bdc3d63f100d81d69731e",
+            "media_type": "text/x-rust"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 37,
+        "height": 23,
+        "components": 1,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "little",
+        "interleave": "band",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 37,
+          "height": 23
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "nodata": null,
+          "color_interpretations": [
+            "Gray"
+          ],
+          "sidecar": null,
+          "directories": [
+            {
+              "directory": 1,
+              "role": "image",
+              "associated_image": null,
+              "width": 37,
+              "height": 23,
+              "bands": 1,
+              "sample_bits": 8,
+              "fill_order": 1,
+              "interleave": "band",
+              "compression": "none",
+              "organization": "strip",
+              "block": [
+                37,
+                23
+              ]
+            },
+            {
+              "directory": 2,
+              "role": "mask",
+              "associated_image": 1,
+              "width": 37,
+              "height": 23,
+              "bands": 1,
+              "sample_bits": 1,
+              "fill_order": 1,
+              "interleave": "band",
+              "compression": "deflate",
+              "organization": "tile",
+              "block": [
+                16,
+                16
+              ]
+            }
+          ],
+          "sidecar_directories": []
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_masks": "GDAL 3.8.4",
+          "dataset_mask_wrapper": "Rasterio 1.3.10",
+          "dataset_mask_linked_gdal": "3.8.4",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "dataset-mask.multiblock_strip_none",
+      "artifact": {
+        "path": "multiblock_strip_none.tif",
+        "sha256": "b1d47387e9e5a5ff6069c56f93dfc35be494111599d16171c3e03b499f1b6f4b",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-multiblock_strip_none",
+        "file": {
+          "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+          "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_dataset_mask_fixtures.py",
+          "revision": "dataset-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic raster and mask samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "dataset-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_dataset_mask_fixtures.py",
+          "--rasterio-python",
+          "/path/to/rasterio-python"
+        ],
+        "options": {
+          "case": "multiblock_strip_none",
+          "compression": "NONE"
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+            "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+            "media_type": "application/json"
+          },
+          {
+            "path": "native.h",
+            "sha256": "93aa1b07df3032d71543d834e877b6df642910779eb255d3c80a1c8f23c90578",
+            "media_type": "text/x-c"
+          },
+          {
+            "path": "native.rs",
+            "sha256": "a5537cf046f0f1b488d18b079c686b59a252f071cd2bdc3d63f100d81d69731e",
+            "media_type": "text/x-rust"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 37,
+        "height": 23,
+        "components": 1,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "little",
+        "interleave": "band",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 37,
+          "height": 23
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "nodata": null,
+          "color_interpretations": [
+            "Gray"
+          ],
+          "sidecar": null,
+          "directories": [
+            {
+              "directory": 1,
+              "role": "image",
+              "associated_image": null,
+              "width": 37,
+              "height": 23,
+              "bands": 1,
+              "sample_bits": 8,
+              "fill_order": 1,
+              "interleave": "band",
+              "compression": "none",
+              "organization": "strip",
+              "block": [
+                37,
+                23
+              ]
+            },
+            {
+              "directory": 2,
+              "role": "mask",
+              "associated_image": 1,
+              "width": 37,
+              "height": 23,
+              "bands": 1,
+              "sample_bits": 1,
+              "fill_order": 1,
+              "interleave": "band",
+              "compression": "none",
+              "organization": "strip",
+              "block": [
+                37,
+                5
+              ]
+            }
+          ],
+          "sidecar_directories": []
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_masks": "GDAL 3.8.4",
+          "dataset_mask_wrapper": "Rasterio 1.3.10",
+          "dataset_mask_linked_gdal": "3.8.4",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "dataset-mask.multiblock_strip_lzw",
+      "artifact": {
+        "path": "multiblock_strip_lzw.tif",
+        "sha256": "03d5ce513bfddcd25c2e762ce1bf52ba7b9c62fb474f6e4d735b4ebcf778dace",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-multiblock_strip_lzw",
+        "file": {
+          "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+          "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_dataset_mask_fixtures.py",
+          "revision": "dataset-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic raster and mask samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "dataset-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_dataset_mask_fixtures.py",
+          "--rasterio-python",
+          "/path/to/rasterio-python"
+        ],
+        "options": {
+          "case": "multiblock_strip_lzw",
+          "compression": "NONE"
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+            "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+            "media_type": "application/json"
+          },
+          {
+            "path": "native.h",
+            "sha256": "93aa1b07df3032d71543d834e877b6df642910779eb255d3c80a1c8f23c90578",
+            "media_type": "text/x-c"
+          },
+          {
+            "path": "native.rs",
+            "sha256": "a5537cf046f0f1b488d18b079c686b59a252f071cd2bdc3d63f100d81d69731e",
+            "media_type": "text/x-rust"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 37,
+        "height": 23,
+        "components": 1,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "little",
+        "interleave": "band",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 37,
+          "height": 23
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "nodata": null,
+          "color_interpretations": [
+            "Gray"
+          ],
+          "sidecar": null,
+          "directories": [
+            {
+              "directory": 1,
+              "role": "image",
+              "associated_image": null,
+              "width": 37,
+              "height": 23,
+              "bands": 1,
+              "sample_bits": 8,
+              "fill_order": 1,
+              "interleave": "band",
+              "compression": "none",
+              "organization": "strip",
+              "block": [
+                37,
+                23
+              ]
+            },
+            {
+              "directory": 2,
+              "role": "mask",
+              "associated_image": 1,
+              "width": 37,
+              "height": 23,
+              "bands": 1,
+              "sample_bits": 1,
+              "fill_order": 1,
+              "interleave": "band",
+              "compression": "lzw",
+              "organization": "strip",
+              "block": [
+                37,
+                5
+              ]
+            }
+          ],
+          "sidecar_directories": []
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_masks": "GDAL 3.8.4",
+          "dataset_mask_wrapper": "Rasterio 1.3.10",
+          "dataset_mask_linked_gdal": "3.8.4",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "dataset-mask.multiblock_strip_deflate",
+      "artifact": {
+        "path": "multiblock_strip_deflate.tif",
+        "sha256": "0f484dadd91129ffeca57c67b06e759def4407d52884f51be8c58e6dcc3c86fc",
+        "media_type": "image/tiff"
+      },
+      "source": {
+        "id": "synthetic-multiblock_strip_deflate",
+        "file": {
+          "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+          "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "cugeo-raster/scripts/generate_dataset_mask_fixtures.py",
+          "revision": "dataset-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic synthetic raster and mask samples."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "dataset-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "scripts/generate_dataset_mask_fixtures.py",
+          "--rasterio-python",
+          "/path/to/rasterio-python"
+        ],
+        "options": {
+          "case": "multiblock_strip_deflate",
+          "compression": "NONE"
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_dataset_mask_fixtures.py",
+            "sha256": "3847b642a052a92b15284c775959e95e90aa9839bc9432667a1faa7be453442d",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+            "media_type": "application/json"
+          },
+          {
+            "path": "native.h",
+            "sha256": "93aa1b07df3032d71543d834e877b6df642910779eb255d3c80a1c8f23c90578",
+            "media_type": "text/x-c"
+          },
+          {
+            "path": "native.rs",
+            "sha256": "a5537cf046f0f1b488d18b079c686b59a252f071cd2bdc3d63f100d81d69731e",
+            "media_type": "text/x-rust"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "tiff",
+        "container": "classic-tiff",
+        "width": 37,
+        "height": 23,
+        "components": 1,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "little",
+        "interleave": "band",
+        "organization": "strip",
+        "block": {
+          "kind": "strip",
+          "width": 37,
+          "height": 23
+        },
+        "compression": "none",
+        "predictor": "none",
+        "levels": 1,
+        "source_window": null,
+        "metadata": {
+          "nodata": null,
+          "color_interpretations": [
+            "Gray"
+          ],
+          "sidecar": null,
+          "directories": [
+            {
+              "directory": 1,
+              "role": "image",
+              "associated_image": null,
+              "width": 37,
+              "height": 23,
+              "bands": 1,
+              "sample_bits": 8,
+              "fill_order": 1,
+              "interleave": "band",
+              "compression": "none",
+              "organization": "strip",
+              "block": [
+                37,
+                23
+              ]
+            },
+            {
+              "directory": 2,
+              "role": "mask",
+              "associated_image": 1,
+              "width": 37,
+              "height": 23,
+              "bands": 1,
+              "sample_bits": 1,
+              "fill_order": 1,
+              "interleave": "band",
+              "compression": "deflate",
+              "organization": "strip",
+              "block": [
+                37,
+                5
+              ]
+            }
+          ],
+          "sidecar_directories": []
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL GTiff",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "GTiff",
+          "observed": "GTiff"
+        },
+        "options": {
+          "source_pixels_and_masks": "GDAL 3.8.4",
+          "dataset_mask_wrapper": "Rasterio 1.3.10",
+          "dataset_mask_linked_gdal": "3.8.4",
+          "pixel_byte_order": "little"
+        },
+        "pixels": {
+          "path": "oracles.json",
+          "sha256": "d5b5cdf638d2c75d0f7719b65f14a66ccfad145c37d272ad6d9664213deaace1",
+          "media_type": "application/json"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    }
+  ]
+}

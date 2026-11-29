@@ -1,0 +1,1065 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+"""Test runner wrapper: run CMD once this process holds its share of one GPU, waiting until it can.
+
+    tools/gpu_run [--device D] [--slots K | --all] [--priority train] [--timeout S] [--started FILE] -- CMD...
+    tools/gpu_run [--device D] --exclusive [--quiet] [--timeout S] [--started FILE] -- CMD...
+    tools/gpu_run --held [--device D] [--slots K | --all | --exclusive [--quiet]]
+    tools/gpu_run --slot-count [--device D]
+
+Every job that uses a GPU on a shared machine runs under this wrapper; it owns admission to the
+device and nothing else. D (default 0, a non-negative integer, normalized so `00` is `0`) names the
+device's locks and the index `nvidia-smi -i` queries under `--quiet`. CMD selects its GPU itself;
+nvidia-smi numbers devices in PCI bus order, CUDA in `CUDA_DEVICE_ORDER` (default fastest first),
+so on a machine with unlike GPUs CMD sets `CUDA_DEVICE_ORDER=PCI_BUS_ID` for the two to agree.
+
+Lock directory: `$CUGEO_GPU_LOCK_DIR`, which must exist, else `/var/tmp/cugeo-gpu-locks`, which the
+first wrapper creates with mode 1777. One directory coordinates every wrapper that uses it, from
+any user, clone or worktree, so the machine-wide default is the one to keep. Lock files are created
+mode 0666. A missing or empty `$CUGEO_GPU_LOCK_DIR`, a missing directory that cannot be created,
+or a lock file that cannot be opened read-write is an error. Deleting or recreating the directory,
+or a file in it, while wrappers run removes exclusion between the wrappers that use the old files
+and those that use the new ones; a wrapper detects it only when it happened while it waited (`slots.D` or a
+held lock file is no longer the one it opened, which replacing the directory also causes), and
+then exits 2. Per
+device D the directory holds:
+
+- `slots.D`: N, the number of slots, fixed by the first wrapper on D from `$CUGEO_GPU_SLOTS`
+  (default 4); a later `$CUGEO_GPU_SLOTS` that differs from it is an error. `--slot-count` prints N
+  and exits 0, fixing it as any wrapper does;
+- `slot.D.0` to `slot.D.(N-1)`, `intent.D` (the turnstile) and `window.D`.
+
+Admission. Every lock is a `flock` tried without blocking and retried every 0.2 s, in the order
+intent, window, slots; the wrapper waits as long as the device is busy and never fails for it.
+
+- One-slot job (the default): intent shared, window shared, one free slot, then it releases
+  intent. An attempt that misses any lock releases all it took, so a waiting job holds nothing,
+  and it takes a slot only while it holds intent shared.
+- Job of K > 1 slots (`--slots K`, or `--all` for N), and `--priority train` of any K: intent
+  exclusive, window shared, then slots, keeping each lock as it gets it; it releases intent once
+  it holds K slots. Jobs that arrive or are still waiting cannot take intent meanwhile, so it starts
+  once the jobs running when it took intent have released enough slots. While it waits it takes
+  every slot that frees, so no slot is free for a job behind it; once it holds K slots, one-slot
+  jobs take the other N-K. A merge gate asks for `--slots K --priority train` with K = min(2, N),
+  one slot per GPU lane, so jobs run beside it in the remaining slots. A job of K > 1 slots without
+  `--priority train` is refused, exit 75 after a line naming the holders, when trains hold more
+  than N-K slots, at its arrival or while it waits, since it would hold intent until they end and
+  stop their escalation.
+- `--exclusive`: intent exclusive and window exclusive for the whole run, and no slots. It starts
+  once every running job has ended, and no other job starts until it ends. It is refused, exit 75
+  after a line naming the train, when a `--priority train` wrapper holds intent or a slot of D
+  (the lock file records the role `train` and a probe finds it locked), at its arrival or while it
+  waits, since it would hold intent and stop every newcomer until the train ends. It holds the
+  window for at most the cap, `$CUGEO_GPU_EXCLUSIVE_CAP_SECONDS` (default 1800), counted from when
+  it takes the window: the cap ends the quiet wait, an `nvidia-smi` query of it included, or CMD as
+  `--timeout` does, exit 124; CMD does not start once the cap has passed, and a `--timeout` above
+  the cap is a setup error. With `--quiet` it then
+  waits until `nvidia-smi` lists no compute process on D outside this wrapper's descendants and
+  reports GPU utilization of at most 5%, and lists the compute processes again every second while
+  CMD runs; a foreign process, or a query that fails, ends CMD (see Process) and exits 86, which
+  marks the measurement invalid. During CMD, a verified descendant remains recognized
+  after its /proc entry disappears while NVML continues to list it. Live PIDs require current ancestry;
+  start times are checked across ancestry verification to detect PID reuse. An unreadable or
+  malformed process identity fails the query during CMD; before CMD it remains foreign and waits.
+  A query fails when `nvidia-smi` cannot run, exits non-zero, or
+  prints a line that is neither a PID nor, as the whole output, `No running processes found` (for
+  the process list), or anything but exactly one percentage (for utilization), such as `[N/A]`;
+  before CMD starts, that is a setup error.
+
+Nesting. CMD's environment carries `CUGEO_GPU_HELD` (JSON) naming each wrapper above it, its start
+time and the locks it holds (`pid`, `start`, `dir`, `device`, `slots`, `exclusive`, `quiet`; other
+keys are ignored). An entry counts only when its wrapper is an ancestor of this process, is the
+process that started at that time (`/proc/<pid>/stat`), and still holds the locks it names: each
+lock file records that PID and start time, and a non-blocking probe of it fails. Its role, such as
+`train`, is the one those lock files record. A wrapper
+under a counted entry on the same directory and device that holds an exclusive window, or at least
+K slots for a non-exclusive request, counting the slots of every counted entry, runs CMD without
+taking locks and under no exclusive cap (with `--quiet`, it still waits for and watches for foreign
+processes). Under a counted `--priority train` entry, a request for more slots (`--all` or
+`--slots K`) escalates: it takes the slots it lacks as a train of that many slots does (intent
+exclusive, window shared, every slot outside the ancestors' as it frees, so it waits for the other
+holders to drain, ahead of jobs that arrive after it), records the role `train`, runs CMD with
+its own entry, and releases those slots when CMD ends, fails or is killed (Process). Escalations
+of one train (siblings, descendants of a common ancestor) run one after the other. An escalation
+is refused, exit 75, when a train other than its ancestors' holds intent or a slot of D, since each
+would wait for the other's slots: at its arrival, while it waits, and once more after it takes
+intent, before it takes a slot. A sibling that holds intent and does not descend from every
+ancestor of the escalation counts as another train, since it may wait for an ancestor's slots. It
+is also refused when one wrapper that is no train, such as an `--exclusive` or multi-slot job of
+an older gpu_run, which waits for this train to end, holds intent for
+`$CUGEO_GPU_ESCALATION_WAIT_SECONDS` (default 60) while the escalation waits for it. Any other
+request under a counted entry is an error, since it would wait on its own ancestor. The lock
+files and the environment are trusted between the cooperating
+users of a directory: a process that writes a live ancestor's PID and start time into a lock file
+someone holds makes its descendants' entries count.
+
+Process. Locks live on close-on-exec descriptors of this process. CMD runs in its own process
+group. When stdin is a terminal whose foreground group is this wrapper's, CMD's group becomes the
+foreground group until CMD ends or fails to start, so CMD reads the terminal and receives the
+terminal's SIGINT and SIGQUIT itself; otherwise CMD cannot read the terminal. The wrapper does no job
+control: when CMD stops on SIGTSTP (^Z), it continues CMD's group at once and says so, so ^Z leaves
+CMD running with the terminal and ^C ends it. SIGINT, SIGTERM, SIGHUP and SIGQUIT sent
+to the wrapper while CMD runs are forwarded to CMD's group; during admission they end the wrapper
+with 128+N. When CMD exits, when `--timeout` expires, or when `--quiet` ends the run, the wrapper
+ends every process left in CMD's group (SIGTERM, then SIGKILL after
+`$CUGEO_GPU_KILL_GRACE_SECONDS`, default 10) and waits until the group is empty before it releases
+its locks. A guard process forked before CMD starts holds copies of the lock descriptors: if the wrapper
+dies without releasing (SIGKILL included), the guard ends CMD's group the same way and the locks
+are released when it exits; it counts a zombie as a member, so under a subreaper that never reaps
+CMD, the locks stay held. A process that leaves CMD's group (setsid) is neither ended nor
+admitted, and holds no lock. A wrapper holding a lock exclusively writes its PID, start time and
+command into that lock file; while it waits, it prints to stderr a line naming what it waits for
+and its holders, when it starts waiting and once a minute.
+
+`--timeout S` ends CMD S seconds after it starts, not counting the wait, and exits 124.
+`--started FILE` writes the CLOCK_MONOTONIC time, in seconds, at which CMD starts.
+
+Exit status: CMD's status, or 128+N when signal N ended it; 2 for a usage or setup error, before
+CMD starts; 75 for a refusal, before CMD starts and after a line `gpu_run: refused (resource
+limit): ...` naming the holder: an `--exclusive` beside a train, a multi-slot job that is no train
+beside trains that hold more slots than it leaves, and an escalation beside another train or a
+job holding intent, as above; 86 under `--quiet`, and 124 after `--timeout` or the exclusive cap,
+as above. With `--held`: 0 when an ancestor wrapper holds the request as Nesting describes, 1 when
+none does, 2 for a setup error. With `--slot-count`: 0, or 2 for a setup error.
+"""
+
+from __future__ import annotations
+
+import argparse
+import fcntl
+import json
+import os
+import re
+import shlex
+import signal
+import struct
+import subprocess
+import sys
+import time
+from collections.abc import Mapping
+from dataclasses import dataclass
+from pathlib import Path
+
+POLL_SECONDS = 0.2
+QUIET_SAMPLE_SECONDS = 1.0
+REPORT_SECONDS = 60.0
+DEFAULT_KILL_GRACE_SECONDS = 10.0
+DEFAULT_LOCK_DIR = Path("/var/tmp/cugeo-gpu-locks")
+DEFAULT_SLOTS = 4
+DEFAULT_EXCLUSIVE_CAP_SECONDS = 1800.0
+DEFAULT_ESCALATION_WAIT_SECONDS = 60.0
+SETUP_EXIT = 2
+REFUSED_EXIT = 75
+QUIET_EXIT = 86
+TIMEOUT_EXIT = 124
+QUIET_UTILIZATION_PERCENT = 5
+NO_PROCESSES = "No running processes found"
+HELD = "CUGEO_GPU_HELD"
+FORWARDED = (signal.SIGINT, signal.SIGTERM, signal.SIGHUP, signal.SIGQUIT)
+RECORD = re.compile(rb"pid (\d+) start (\d+) (\w+): ")
+TRAIN = b"train"
+
+
+class SetupError(Exception):
+    """A usage or setup error found before CMD starts."""
+
+
+class Refused(Exception):
+    """A request that would wait on `what`, whose lock record is `holder`; it exits REFUSED_EXIT holding nothing."""
+
+    def __init__(self, what: str, holder: str) -> None:
+        super().__init__(what, holder)
+        self.what = what
+        self.holder = holder
+
+
+class QueryError(Exception):
+    """nvidia-smi could not list the device's compute processes or utilization."""
+
+
+class DeadlinePassed(Exception):
+    """A query's deadline passed before or while it ran."""
+
+
+@dataclass(frozen=True)
+class Request:
+    slots: int
+    exclusive: bool
+    quiet: bool
+
+
+def say(message: str) -> None:
+    print(f"gpu_run: {message}", file=sys.stderr, flush=True)
+
+
+def positive_seconds(name: str, text: str) -> float:
+    try:
+        value = float(text)
+    except ValueError:
+        value = -1.0
+    if not value > 0:
+        raise SetupError(f"{name}={text!r} is not a positive number of seconds")
+    return value
+
+
+def kill_grace() -> float:
+    text = os.environ.get("CUGEO_GPU_KILL_GRACE_SECONDS")
+    return DEFAULT_KILL_GRACE_SECONDS if text is None else positive_seconds("CUGEO_GPU_KILL_GRACE_SECONDS", text)
+
+
+def exclusive_cap() -> float:
+    text = os.environ.get("CUGEO_GPU_EXCLUSIVE_CAP_SECONDS")
+    return DEFAULT_EXCLUSIVE_CAP_SECONDS if text is None else positive_seconds("CUGEO_GPU_EXCLUSIVE_CAP_SECONDS", text)
+
+
+def escalation_wait() -> float:
+    text = os.environ.get("CUGEO_GPU_ESCALATION_WAIT_SECONDS")
+    return DEFAULT_ESCALATION_WAIT_SECONDS if text is None else positive_seconds("CUGEO_GPU_ESCALATION_WAIT_SECONDS",
+                                                                                text)
+
+
+def lock_directory(env: Mapping[str, str]) -> Path:
+    """The lock directory the environment `env` selects (module docstring, "Lock directory"), the default created
+    mode 1777 when missing; SetupError for an empty or missing configured directory or a default that cannot be
+    created."""
+    configured = env.get("CUGEO_GPU_LOCK_DIR")
+    if configured is not None:
+        if not configured:
+            raise SetupError("CUGEO_GPU_LOCK_DIR is set but empty")
+        path = Path(configured)
+        if not path.is_dir():
+            raise SetupError(f"lock directory {path} (CUGEO_GPU_LOCK_DIR) does not exist")
+        return path.resolve()
+    path = DEFAULT_LOCK_DIR
+    if not path.is_dir():
+        try:
+            os.mkdir(path)
+            os.chmod(path, 0o1777)
+        except FileExistsError:
+            pass
+        except OSError as error:
+            raise SetupError(f"cannot create lock directory {path}: {error.strerror}") from None
+    if not path.is_dir():
+        raise SetupError(f"lock directory {path} is not a directory")
+    return path.resolve()
+
+
+def identity(path: Path) -> tuple[int, int] | None:
+    try:
+        stat = os.stat(path)
+    except FileNotFoundError:
+        return None
+    return stat.st_dev, stat.st_ino
+
+
+def slot_count(directory: Path, device: str) -> tuple[int, int]:
+    """Returns the slot count of `device` and an open fd on the slots file it was read from."""
+    requested = os.environ.get("CUGEO_GPU_SLOTS")
+    if requested is not None and not re.fullmatch(r"[1-9][0-9]*", requested):
+        raise SetupError(f"CUGEO_GPU_SLOTS={requested!r} is not a positive integer")
+    path = directory / f"slots.{device}"
+    if not path.exists():
+        draft = directory / f".slots.{device}.{os.getpid()}"
+        try:
+            draft.write_text(f"{requested or DEFAULT_SLOTS}\n")
+            os.chmod(draft, 0o666)
+            os.link(draft, path)
+        except FileExistsError:
+            pass
+        except OSError as error:
+            raise SetupError(f"cannot create {path}: {error.strerror}") from None
+        finally:
+            draft.unlink(missing_ok=True)
+    try:
+        fd = os.open(path, os.O_RDONLY | os.O_CLOEXEC)
+        text = os.pread(fd, 64, 0).decode(errors="replace").strip()
+    except OSError as error:
+        raise SetupError(f"cannot read {path}: {error.strerror}") from None
+    if not re.fullmatch(r"[1-9][0-9]*", text):
+        raise SetupError(f"{path} holds {text!r}, not a slot count")
+    if requested is not None and int(requested) != int(text):
+        raise SetupError(f"device {device} has {text} slots ({path}); CUGEO_GPU_SLOTS={requested} differs")
+    return int(text), fd
+
+
+def proc_stat(pid: int, *, strict: bool = False) -> list[str] | None:
+    """Fields after /proc/<pid>/stat's command name: [0] state, [1] ppid, [19] start time.
+
+    With `strict`, only a missing process returns None; other read or format errors raise QueryError.
+    """
+    try:
+        fields = Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()
+        if len(fields) < 20 or not fields[1].isdigit() or not fields[19].isdigit():
+            raise ValueError("missing parent PID or start time")
+        return fields
+    except (FileNotFoundError, ProcessLookupError):
+        return None
+    except (OSError, IndexError, ValueError) as error:
+        if strict:
+            raise QueryError(f"cannot read process identity for PID {pid}: {error}") from None
+        return None
+
+
+def start_time(pid: int) -> int | None:
+    fields = proc_stat(pid)
+    return int(fields[19]) if fields else None
+
+
+def descends_from(pid: int, root: int) -> bool:
+    for _ in range(4096):
+        if pid == root:
+            return True
+        if pid <= 1:
+            return False
+        fields = proc_stat(pid)
+        if fields is None:
+            return False
+        pid = int(fields[1])
+    return False
+
+
+def held_entries() -> list[dict]:
+    text = os.environ.get(HELD)
+    if not text:
+        return []
+    try:
+        entries = json.loads(text)
+        if not isinstance(entries, list):
+            raise ValueError
+        for entry in entries:
+            if not (isinstance(entry["pid"], int) and isinstance(entry["start"], int)
+                    and isinstance(entry["dir"], str) and isinstance(entry["device"], str)
+                    and isinstance(entry["slots"], list) and all(isinstance(i, int) for i in entry["slots"])
+                    and isinstance(entry["exclusive"], bool) and isinstance(entry["quiet"], bool)):
+                raise ValueError
+    except (ValueError, KeyError, TypeError):
+        raise SetupError(f"{HELD} is malformed: {text!r}") from None
+    return entries
+
+
+def held_role(directory: Path, entry: dict) -> bytes | None:
+    """The role (`job`, `train` or `exclusive`) that every lock `entry` names records for its wrapper, when that
+    wrapper still holds them all; None when it holds none, or any lock is free or records another wrapper or role."""
+    device = entry["device"]
+    names = [f"window.{device}"] if entry["exclusive"] else [f"slot.{device}.{index}" for index in entry["slots"]]
+    roles = set()
+    for name in names:
+        try:
+            fd = os.open(directory / name, os.O_RDONLY | os.O_CLOEXEC)
+        except OSError:
+            return None
+        try:
+            match = RECORD.match(os.pread(fd, 256, 0))
+            if not match or (int(match[1]), int(match[2])) != (entry["pid"], entry["start"]):
+                return None
+            roles.add(match[3])
+            try:
+                fcntl.flock(fd, fcntl.LOCK_SH | fcntl.LOCK_NB)
+            except BlockingIOError:
+                continue
+            fcntl.flock(fd, fcntl.LOCK_UN)
+            return None
+        finally:
+            os.close(fd)
+    return roles.pop() if len(roles) == 1 else None
+
+
+def ancestor_hold(entries: list[dict], directory: Path, device: str) -> dict | None:
+    """What the counted entries on `directory` and `device` hold together: the union of their slots, an
+    exclusive window if any holds one, and whether any is a train; None when no entry counts."""
+    me = os.getpid()
+    counted, roles = [], set()
+    for entry in entries:
+        if (entry["dir"] == str(directory) and entry["device"] == device and entry["pid"] != me
+                and descends_from(me, entry["pid"]) and start_time(entry["pid"]) == entry["start"]):
+            role = held_role(directory, entry)
+            if role is not None:
+                counted.append(entry)
+                roles.add(role)
+    if not counted:
+        return None
+    return {"pid": counted[0]["pid"], "pids": [entry["pid"] for entry in counted],
+            "slots": sorted({index for entry in counted for index in entry["slots"]}),
+            "exclusive": any(entry["exclusive"] for entry in counted),
+            "quiet": any(entry["quiet"] for entry in counted), "train": TRAIN in roles}
+
+
+def covers(hold: dict, request: Request) -> bool:
+    if hold["exclusive"]:
+        return True
+    return not request.exclusive and request.slots <= len(hold["slots"])
+
+
+def escalates(hold: dict, request: Request) -> bool:
+    """Whether `request`, beyond `hold`, takes the slots it lacks instead of failing: under a train only."""
+    return hold["train"] and not hold["exclusive"] and not request.exclusive and request.slots > len(hold["slots"])
+
+
+def describe(request: Request) -> str:
+    if request.exclusive:
+        return "an exclusive window" + (" (quiet)" if request.quiet else "")
+    return f"{request.slots} slot{'s' if request.slots != 1 else ''}"
+
+
+def describe_hold(hold: dict) -> str:
+    return describe(Request(len(hold["slots"]), hold["exclusive"], hold["quiet"]))
+
+
+def pid_alive(pid: int) -> bool:
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    return True
+
+
+def open_lock(path: Path) -> int:
+    try:
+        fd = os.open(path, os.O_RDWR | os.O_CREAT | os.O_EXCL | os.O_CLOEXEC, 0o666)
+        os.fchmod(fd, 0o666)
+        return fd
+    except FileExistsError:
+        pass
+    except OSError as error:
+        raise SetupError(f"cannot create lock file {path}: {error.strerror}") from None
+    try:
+        return os.open(path, os.O_RDWR | os.O_CLOEXEC)
+    except OSError as error:
+        raise SetupError(f"cannot open lock file {path} read-write: {error.strerror}") from None
+
+
+class DeviceLocks:
+    """The open lock files of one device; flock state belongs to this process and its guard."""
+
+    def __init__(self, directory: Path, device: str, slots: int, slots_fd: int, command: list[str],
+                 role: str) -> None:
+        # An open fd keeps the slots inode allocated, so a recreated slots.D never reuses its number.
+        self.slots_path = directory / f"slots.{device}"
+        self.slots_fd = slots_fd
+        self.device = device
+        self.paths = {"intent": directory / f"intent.{device}", "window": directory / f"window.{device}"}
+        self.slot_names = [f"slot {index}" for index in range(slots)]
+        for index, name in enumerate(self.slot_names):
+            self.paths[name] = directory / f"slot.{device}.{index}"
+        self.fds = {name: open_lock(path) for name, path in self.paths.items()}
+        self.held: list[str] = []
+        self.record = f"pid {os.getpid()} start {start_time(os.getpid())} {role}: {shlex.join(command)}\n".encode()
+        self.waiting_since: float | None = None
+        self.reported_at = 0.0
+
+    def take(self, name: str, exclusive: bool) -> bool:
+        try:
+            fcntl.flock(self.fds[name], (fcntl.LOCK_EX if exclusive else fcntl.LOCK_SH) | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return False
+        except OSError as error:
+            raise SetupError(f"cannot lock {self.paths[name]}: {error.strerror}") from None
+        self.held.append(name)
+        if exclusive:
+            os.ftruncate(self.fds[name], 0)
+            os.pwrite(self.fds[name], self.record, 0)
+        return True
+
+    def drop(self, name: str) -> None:
+        self.held.remove(name)
+        fd = self.fds[name]
+        if os.pread(fd, len(self.record) + 1, 0) == self.record:
+            os.ftruncate(fd, 0)
+        fcntl.flock(fd, fcntl.LOCK_UN)
+
+    def drop_all(self) -> None:
+        for name in reversed(list(self.held)):
+            self.drop(name)
+
+    def slots_held(self) -> list[int]:
+        return [index for index, name in enumerate(self.slot_names) if name in self.held]
+
+    def free_slots(self, wanted: int) -> None:
+        for name in self.slot_names:
+            if len(self.slots_held()) >= wanted:
+                return
+            if name not in self.held:
+                self.take(name, exclusive=True)
+
+    def verify(self) -> None:
+        """Exits through SetupError when slots.D or a held lock file was replaced, as replacing the directory does."""
+        opened = [(self.slots_path, self.slots_fd)]
+        opened += [(self.paths[name], self.fds[name]) for name in self.held]
+        replaced = []
+        for path, fd in opened:
+            stat = os.fstat(fd)
+            if identity(path) != (stat.st_dev, stat.st_ino):
+                replaced.append(str(path))
+        if replaced:
+            self.drop_all()
+            raise SetupError(f"{', '.join(replaced)} replaced or removed while this wrapper waited; "
+                             "its locks no longer exclude other wrappers")
+
+    def holders(self, names: list[str]) -> str:
+        found = []
+        for name in names:
+            text = os.pread(self.fds[name], 4096, 0)
+            match = RECORD.match(text)
+            if match and pid_alive(int(match[1])):
+                found.append(text.decode(errors="replace").strip())
+        return "; ".join(found) or "holders not recorded"
+
+    def wait(self, what: str, names: list[str]) -> None:
+        now = time.monotonic()
+        if self.waiting_since is None:
+            self.waiting_since = now
+        if self.reported_at == 0.0 or now - self.reported_at >= REPORT_SECONDS:
+            self.reported_at = now
+            say(f"device {self.device}: waiting {now - self.waiting_since:.0f} s for {what}; {self.holders(names)}")
+        time.sleep(POLL_SECONDS)
+
+    def admit_one(self) -> None:
+        while True:
+            if not self.take("intent", exclusive=False):
+                self.wait("a job ahead of it that holds the turnstile", ["intent"])
+                continue
+            if not self.take("window", exclusive=False):
+                self.drop_all()
+                self.wait("the exclusive window", ["window"])
+                continue
+            self.free_slots(1)
+            if self.slots_held():
+                self.drop("intent")
+                return
+            self.drop_all()
+            self.wait(f"1 of {len(self.slot_names)} slots", self.slot_names)
+
+    def recorded(self, name: str) -> tuple[int, bytes, str] | None:
+        """The PID, role and text of the record in lock file `name`, None when it holds none."""
+        text = os.pread(self.fds[name], 4096, 0)
+        match = RECORD.match(text)
+        return (int(match[1]), match[3], text.decode(errors="replace").strip()) if match else None
+
+    def train_slots(self) -> int:
+        """The number of slots that --priority train wrappers hold."""
+        count = 0
+        for name in self.slot_names:
+            record = None if name in self.held else self.recorded(name)
+            if record is None or record[1] != TRAIN:
+                continue
+            try:
+                fcntl.flock(self.fds[name], fcntl.LOCK_SH | fcntl.LOCK_NB)
+            except BlockingIOError:
+                count += 1
+                continue
+            fcntl.flock(self.fds[name], fcntl.LOCK_UN)
+        return count
+
+    def admit_reserving(self, wanted: int, train: bool) -> None:
+        """Takes intent, the window shared and `wanted` slots. A job that is no train raises Refused, holding
+        nothing, when trains hold more than N - `wanted` slots, since it would hold intent until they end."""
+        while True:
+            if not train and self.train_slots() > len(self.slot_names) - wanted:
+                self.drop_all()
+                raise Refused("a merge train", self.holders(self.slot_names))
+            if "intent" not in self.held and not self.take("intent", exclusive=True):
+                self.wait("a job ahead of it that holds the turnstile", ["intent"])
+                continue
+            if "window" not in self.held and not self.take("window", exclusive=False):
+                self.wait("the exclusive window", ["window"])
+                continue
+            self.free_slots(wanted)
+            if len(self.slots_held()) == wanted:
+                self.drop("intent")
+                return
+            self.wait(f"{wanted} of {len(self.slot_names)} slots", self.slot_names)
+
+    def train_holder(self, ancestors: list[int] = ()) -> str | None:
+        """The record of a --priority train wrapper that holds intent or a slot this wrapper does not hold and
+        is not of the train of the `ancestors` PIDs. A descendant of an ancestor (an ancestor, or a sibling
+        escalation) is of that train when it holds a slot, and when it holds intent only if it descends from
+        every ancestor: a sibling holding intent waits for slots outside its own ancestors, which may be those
+        of an ancestor of this wrapper that is not its own."""
+        for name in ["intent", *self.slot_names]:
+            record = None if name in self.held else self.recorded(name)
+            if record is None or record[1] != TRAIN:
+                continue
+            related = [descends_from(record[0], ancestor) for ancestor in ancestors]
+            if related and (all(related) or (name != "intent" and any(related))):
+                continue
+            try:
+                fcntl.flock(self.fds[name], fcntl.LOCK_SH | fcntl.LOCK_NB)
+            except BlockingIOError:
+                return record[2]
+            fcntl.flock(self.fds[name], fcntl.LOCK_UN)
+        return None
+
+    def intent_job(self) -> str | None:
+        """The record of the live wrapper that is no train and holds intent exclusively, or None."""
+        record = self.recorded("intent")
+        if record is None or record[1] == TRAIN or not pid_alive(record[0]):
+            return None
+        return record[2]
+
+    def admit_escalating(self, wanted: int, ancestors: list[int], patience: float) -> None:
+        """Takes intent, the window shared and `wanted` slots besides the ancestors' as admit_reserving does.
+        Raises Refused, holding nothing, while a train other than the ancestors' holds intent or a slot, and
+        once one wrapper that is no train has held intent for `patience` seconds while it waits for intent."""
+        blocker, since = None, 0.0
+        while True:
+            train = self.train_holder(ancestors)
+            if train is not None:
+                self.drop_all()
+                raise Refused("a merge train", train)
+            if "intent" not in self.held:
+                if self.take("intent", exclusive=True):
+                    # Checks again with intent held: a train admitted since the check above holds its slots
+                    # now, and no other can be admitted until this wrapper releases intent.
+                    continue
+                holder, now = self.intent_job(), time.monotonic()
+                if holder != blocker:
+                    blocker, since = holder, now
+                elif holder is not None and now - since >= patience:
+                    self.drop_all()
+                    raise Refused(f"a job that has held the turnstile for {patience:g} s "
+                                  "(CUGEO_GPU_ESCALATION_WAIT_SECONDS) and may wait for this train", holder)
+                self.wait("a job ahead of it that holds the turnstile", ["intent"])
+                continue
+            if "window" not in self.held and not self.take("window", exclusive=False):
+                self.wait("the exclusive window", ["window"])
+                continue
+            self.free_slots(wanted)
+            if len(self.slots_held()) == wanted:
+                self.drop("intent")
+                return
+            self.wait(f"{wanted} more of {len(self.slot_names)} slots", self.slot_names)
+
+    def admit_exclusive(self) -> None:
+        """Takes intent and the window; raises Refused, holding nothing, while a train holds the device.
+
+        A train holds the window shared for its whole run, so taking it exclusively proves no train runs."""
+        while True:
+            train = self.train_holder()
+            if train is not None:
+                self.drop_all()
+                raise Refused("a merge train", train)
+            if "intent" not in self.held and not self.take("intent", exclusive=True):
+                self.wait("a job ahead of it that holds the turnstile", ["intent"])
+                continue
+            if self.take("window", exclusive=True):
+                return
+            self.wait("every running job to end", self.slot_names + ["window"])
+
+
+def nvidia_smi(device: str, query: str, deadline: float | None) -> list[str]:
+    """The output lines of one query, which may run for 60 s; DeadlinePassed when the monotonic `deadline`
+    passes first."""
+    left = None if deadline is None else deadline - time.monotonic()
+    if left is not None and left <= 0:
+        raise DeadlinePassed
+    timeout = 60.0 if left is None else min(60.0, left)
+    try:
+        read = subprocess.run(["nvidia-smi", query, "--format=csv,noheader,nounits", "-i", device],
+                              capture_output=True, text=True, timeout=timeout, check=False)
+    except subprocess.TimeoutExpired as error:
+        if timeout == left:
+            raise DeadlinePassed from None
+        raise QueryError(f"nvidia-smi failed: {error}") from None
+    except OSError as error:
+        raise QueryError(f"nvidia-smi failed: {error}") from None
+    if read.returncode != 0:
+        raise QueryError(f"nvidia-smi exited {read.returncode}: {read.stderr.strip() or read.stdout.strip()}")
+    return [line.strip() for line in read.stdout.splitlines() if line.strip()]
+
+
+def compute_processes(device: str, deadline: float | None) -> list[int]:
+    lines = nvidia_smi(device, "--query-compute-apps=pid", deadline)
+    if lines == [NO_PROCESSES]:
+        return []
+    for line in lines:
+        if not line.isdigit():
+            raise QueryError(f"nvidia-smi listed {line!r}, not a PID")
+    return [int(line) for line in lines]
+
+
+def utilization(device: str, deadline: float | None) -> int:
+    lines = nvidia_smi(device, "--query-gpu=utilization.gpu", deadline)
+    if len(lines) != 1 or not lines[0].isdigit():
+        raise QueryError(f"nvidia-smi reported utilization {lines!r}, not one percentage")
+    return int(lines[0])
+
+
+def foreign_processes(device: str, deadline: float | None = None,
+                      admitted: dict[int, int] | None = None) -> list[int]:
+    """Foreign NVML PIDs; `admitted` retains verified start times and requires readable identities during CMD."""
+    strict = admitted is not None
+    if admitted is None:
+        admitted = {}
+    foreign = []
+    pids = compute_processes(device, deadline)
+    for pid in admitted.keys() - set(pids):
+        del admitted[pid]
+    for pid in pids:
+        fields = proc_stat(pid, strict=strict)
+        if fields is None:
+            if pid not in admitted:
+                foreign.append(pid)
+            continue
+        start = int(fields[19])
+        if pid in admitted and admitted[pid] != start:
+            foreign.append(pid)
+            continue
+        descendant = descends_from(pid, os.getpid())
+        verified = proc_stat(pid, strict=strict)
+        if verified is None and pid in admitted:
+            continue
+        if descendant and verified is not None and int(verified[19]) == start:
+            admitted[pid] = start
+            continue
+        foreign.append(pid)
+    return foreign
+
+
+def wait_for_quiet(device: str, deadline: float | None) -> bool:
+    """Waits until `device` is quiet; False once the monotonic `deadline` passes first, during a query included."""
+    started = time.monotonic()
+    reported = None
+    while True:
+        try:
+            foreign = foreign_processes(device, deadline)
+            busy = utilization(device, deadline)
+        except DeadlinePassed:
+            return False
+        except QueryError as error:
+            raise SetupError(str(error)) from None
+        if not foreign and busy <= QUIET_UTILIZATION_PERCENT:
+            return True
+        now = time.monotonic()
+        if deadline is not None and now >= deadline:
+            return False
+        if reported is None or now - reported >= REPORT_SECONDS:
+            reported = now
+            say(f"device {device}: waiting {now - started:.0f} s for quiet: foreign compute processes "
+                f"[{', '.join(map(str, foreign))}], utilization {busy}%")
+        time.sleep(QUIET_SAMPLE_SECONDS if deadline is None else min(QUIET_SAMPLE_SECONDS, deadline - now))
+
+
+def group_alive(group: int, leader: subprocess.Popen | None) -> bool:
+    if leader is not None:
+        leader.poll()
+    try:
+        os.killpg(group, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    return True
+
+
+def signal_group(group: int, signum: int) -> None:
+    try:
+        os.killpg(group, signum)
+    except ProcessLookupError:
+        pass
+
+
+def end_group(group: int, leader: subprocess.Popen | None, grace: float) -> None:
+    """Ends every process of `group` (SIGTERM, SIGKILL after `grace` seconds) and waits until none is left."""
+    if not group_alive(group, leader):
+        return
+    signal_group(group, signal.SIGTERM)
+    deadline = time.monotonic() + grace
+    while group_alive(group, leader) and time.monotonic() < deadline:
+        time.sleep(0.05)
+    if not group_alive(group, leader):
+        return
+    say(f"process group {group} outlived SIGTERM by {grace:g} s; sending SIGKILL")
+    signal_group(group, signal.SIGKILL)
+    reported = time.monotonic()
+    while group_alive(group, leader):
+        if time.monotonic() - reported >= REPORT_SECONDS:
+            reported = time.monotonic()
+            say(f"waiting for process group {group} to exit after SIGKILL")
+        time.sleep(0.05)
+
+
+class Guard:
+    """A process forked before CMD that ends CMD's group if this wrapper dies before release().
+
+    It inherits this wrapper's descriptors, lock files included, so the locks stay held until it
+    has ended the group. `group` is CMD's group, or None when CMD's child announces it before it
+    executes CMD; release() tells the guard the wrapper ended the group itself."""
+
+    def __init__(self, group: int | None, grace: float) -> None:
+        read, self.write = os.pipe()
+        wrapper = os.getpid()
+        self.pid = os.fork()
+        if self.pid == 0:
+            status = 0
+            try:
+                os.close(self.write)
+                os.setpgid(0, 0)
+                for signum in FORWARDED:
+                    signal.signal(signum, signal.SIG_IGN)
+                if group is None:
+                    group = self.receive(read)
+                if group and self.receive(read) is None:
+                    say(f"wrapper {wrapper} died; ending CMD's process group {group}")
+                    end_group(group, None, grace)
+            except BaseException:
+                status = 1
+            finally:
+                os._exit(status)
+        os.close(read)
+
+    @staticmethod
+    def receive(read: int) -> int | None:
+        """The next group sent, 0 for release, None when every writer has closed."""
+        message = os.read(read, 8)
+        return struct.unpack("=q", message)[0] if len(message) == 8 else None
+
+    def announce(self, group: int) -> None:
+        os.write(self.write, struct.pack("=q", group))
+
+    def release(self) -> None:
+        self.announce(0)
+        os.close(self.write)
+        os.waitpid(self.pid, 0)
+
+
+def foreground_terminal() -> int | None:
+    try:
+        if os.isatty(0) and os.tcgetpgrp(0) == os.getpgrp():
+            return 0
+    except OSError:
+        pass
+    return None
+
+
+def hand_terminal(terminal: int, group: int) -> None:
+    previous = signal.signal(signal.SIGTTOU, signal.SIG_IGN)
+    try:
+        os.tcsetpgrp(terminal, group)
+    except OSError:
+        pass
+    finally:
+        signal.signal(signal.SIGTTOU, previous)
+
+
+def run(command: list[str], env: dict[str, str], started: Path | None, quiet_device: str | None,
+        timeout: float | None, limit: str, grace: float) -> int:
+    terminal = foreground_terminal()
+
+    def prepare() -> None:
+        os.setpgid(0, 0)
+        guard.announce(os.getpid())
+        if terminal is not None:
+            signal.signal(signal.SIGTTOU, signal.SIG_IGN)
+            os.tcsetpgrp(terminal, os.getpgrp())
+            signal.signal(signal.SIGTTOU, signal.SIG_DFL)
+        signal.pthread_sigmask(signal.SIG_UNBLOCK, FORWARDED)
+
+    if started is not None:
+        try:
+            started.write_text(f"{time.monotonic():.6f}\n")
+        except OSError as error:
+            raise SetupError(f"cannot write {started}: {error.strerror}") from None
+    # A signal that arrives while CMD and its guard start stays pending until forward() can reach CMD's group.
+    signal.pthread_sigmask(signal.SIG_BLOCK, FORWARDED)
+    guard = Guard(None, grace)
+    try:
+        child = subprocess.Popen(command, env=env, preexec_fn=prepare)
+    except (OSError, subprocess.SubprocessError) as error:
+        # prepare() may have made CMD's group, which has no member now, the foreground group.
+        if terminal is not None:
+            hand_terminal(terminal, os.getpgrp())
+        signal.pthread_sigmask(signal.SIG_UNBLOCK, FORWARDED)
+        guard.release()
+        say(f"cannot run {command[0]}: {error.strerror if isinstance(error, OSError) else error}")
+        return 127 if isinstance(error, FileNotFoundError) else 126
+    group = child.pid
+    try:
+        os.setpgid(group, group)
+    except OSError:
+        pass
+    if terminal is not None:
+        hand_terminal(terminal, group)
+
+    def forward(signum: int, _frame: object) -> None:
+        signal_group(group, signum)
+
+    for signum in FORWARDED:
+        signal.signal(signum, forward)
+    signal.pthread_sigmask(signal.SIG_UNBLOCK, FORWARDED)
+    try:
+        status = supervise(child, quiet_device, timeout, limit)
+    finally:
+        end_group(group, child, grace)
+        if terminal is not None:
+            hand_terminal(terminal, os.getpgrp())
+        guard.release()
+    return status
+
+
+def wait_for(child: subprocess.Popen, seconds: float | None) -> int | None:
+    """CMD's exit code (-N for signal N) once it exits within `seconds` (None: however long it takes),
+    else None. A stop of CMD on SIGTSTP continues CMD's group at once; other stops are left as they are."""
+    deadline = None if seconds is None else time.monotonic() + seconds
+    while True:
+        pid, status = os.waitpid(child.pid, os.WUNTRACED | (0 if deadline is None else os.WNOHANG))
+        if pid == 0:
+            left = deadline - time.monotonic()
+            if left <= 0:
+                return None
+            time.sleep(min(left, 0.05))
+        elif os.WIFSTOPPED(status):
+            if os.WSTOPSIG(status) == signal.SIGTSTP:
+                say("CMD stopped on SIGTSTP; gpu_run does no job control, so CMD continues (^C ends it)")
+                signal_group(child.pid, signal.SIGCONT)
+        else:
+            child.returncode = os.waitstatus_to_exitcode(status)
+            return child.returncode
+
+
+def supervise(child: subprocess.Popen, quiet_device: str | None, timeout: float | None, limit: str) -> int:
+    """CMD's status, or TIMEOUT_EXIT `timeout` seconds after it starts, naming `limit`, or QUIET_EXIT."""
+    deadline = None if timeout is None else time.monotonic() + timeout
+    admitted: dict[int, int] = {}
+    while True:
+        step = QUIET_SAMPLE_SECONDS if quiet_device is not None else None
+        if deadline is not None:
+            left = max(deadline - time.monotonic(), 0.0)
+            step = left if step is None else min(step, left)
+        status = wait_for(child, step)
+        if status is not None:
+            return 128 - status if status < 0 else status
+        if deadline is not None and time.monotonic() >= deadline:
+            say(f"CMD reached {limit}; ending it (exit {TIMEOUT_EXIT})")
+            return TIMEOUT_EXIT
+        if quiet_device is None:
+            continue
+        try:
+            foreign = foreign_processes(quiet_device, admitted=admitted)
+            reason = f"foreign compute process {', '.join(map(str, foreign))} on device {quiet_device}" \
+                if foreign else None
+        except QueryError as error:
+            reason = str(error)
+        if reason is not None:
+            say(f"{reason}; ending the run (exit {QUIET_EXIT})")
+            return QUIET_EXIT
+
+
+def parse(argv: list[str]) -> tuple[argparse.Namespace, list[str]]:
+    split = argv.index("--") if "--" in argv else len(argv)
+    options, command = argv[:split], argv[split + 1:]
+    parser = argparse.ArgumentParser(prog="gpu_run", description=__doc__.split("\n\n")[0])
+    parser.add_argument("--device", default="0")
+    parser.add_argument("--slots", type=int)
+    parser.add_argument("--all", action="store_true")
+    parser.add_argument("--priority", choices=("train",))
+    parser.add_argument("--exclusive", action="store_true")
+    parser.add_argument("--quiet", action="store_true")
+    parser.add_argument("--timeout")
+    parser.add_argument("--started", type=Path)
+    parser.add_argument("--held", action="store_true")
+    parser.add_argument("--slot-count", action="store_true")
+    args = parser.parse_args(options)
+    if not re.fullmatch(r"[0-9]+", args.device):
+        parser.error("--device takes a non-negative integer device index")
+    args.device = str(int(args.device))
+    if args.slots is not None and args.slots < 1:
+        parser.error("--slots takes a positive count")
+    if args.slots is not None and args.all:
+        parser.error("--slots and --all exclude each other")
+    if args.exclusive and (args.slots is not None or args.all or args.priority):
+        parser.error("--exclusive takes no --slots, --all or --priority")
+    if args.quiet and not args.exclusive:
+        parser.error("--quiet needs --exclusive")
+    if args.held and (command or args.priority or args.started or args.timeout):
+        parser.error("--held takes no CMD, --priority, --timeout or --started")
+    if args.slot_count and (command or args.held or args.slots is not None or args.all or args.priority
+                            or args.exclusive or args.started or args.timeout):
+        parser.error("--slot-count takes only --device")
+    if not (args.held or args.slot_count) and not command:
+        parser.error("CMD is missing after --")
+    if args.timeout is not None:
+        try:
+            args.timeout = positive_seconds("--timeout", args.timeout)
+        except SetupError as error:
+            parser.error(str(error))
+    return args, command
+
+
+def main(argv: list[str]) -> int:
+    for signum in FORWARDED:
+        signal.signal(signum, lambda received, _frame: sys.exit(128 + received))
+    args, command = parse(argv)
+    try:
+        grace = kill_grace()
+        directory = lock_directory(os.environ)
+        slots, slots_fd = slot_count(directory, args.device)
+        if args.slot_count:
+            print(slots)
+            return 0
+        request = Request(0 if args.exclusive else slots if args.all else args.slots or 1, args.exclusive, args.quiet)
+        if request.slots > slots:
+            raise SetupError(f"--slots {request.slots} exceeds the {slots} slots of device {args.device}")
+        entries = held_entries()
+        hold = ancestor_hold(entries, directory, args.device)
+        if args.held:
+            return 0 if hold is not None and covers(hold, request) else 1
+        quiet_device = args.device if request.quiet else None
+        timeout = args.timeout
+        limit = "" if timeout is None else f"its --timeout of {timeout:g} s"
+        if hold is not None and covers(hold, request):
+            if quiet_device is not None:
+                wait_for_quiet(quiet_device, None)
+            return run(command, dict(os.environ), args.started, quiet_device, timeout, limit, grace)
+        if hold is not None and not escalates(hold, request):
+            raise SetupError(f"ancestor gpu_run {hold['pid']} holds {describe_hold(hold)} of device "
+                             f"{args.device}; {describe(request)} would wait on it")
+        cap = exclusive_cap() if request.exclusive else None
+        if cap is not None and timeout is not None and timeout > cap:
+            raise SetupError(f"--timeout {timeout:g} exceeds the --exclusive cap of {cap:g} s "
+                             "(CUGEO_GPU_EXCLUSIVE_CAP_SECONDS)")
+        patience = escalation_wait() if hold is not None else 0.0
+        train = hold is not None or args.priority is not None
+        role = "exclusive" if request.exclusive else "train" if train else "job"
+        locks = DeviceLocks(directory, args.device, slots, slots_fd, command, role)
+        try:
+            if hold is not None:
+                locks.admit_escalating(request.slots - len(hold["slots"]), hold["pids"], patience)
+            elif request.exclusive:
+                locks.admit_exclusive()
+            elif train or request.slots > 1:
+                locks.admit_reserving(request.slots, train)
+            else:
+                locks.admit_one()
+        except Refused as refusal:
+            say(f"refused (resource limit): {describe(request)} of device {args.device} would wait on "
+                f"{refusal.what}: {refusal.holder}; exit {REFUSED_EXIT}")
+            return REFUSED_EXIT
+        locks.verify()
+        if cap is not None:
+            deadline = time.monotonic() + cap
+            quiet = quiet_device is None or wait_for_quiet(quiet_device, deadline)
+            left = deadline - time.monotonic()
+            if not quiet or left <= 0:
+                say(f"the --exclusive cap of {cap:g} s on device {args.device} ended before CMD started"
+                    f"{'' if quiet else ', while it was not quiet'}; exit {TIMEOUT_EXIT}")
+                locks.drop_all()
+                return TIMEOUT_EXIT
+            if timeout is None or timeout > left:
+                timeout, limit = left, f"the --exclusive cap of {cap:g} s (CUGEO_GPU_EXCLUSIVE_CAP_SECONDS)"
+        entry = {"pid": os.getpid(), "start": start_time(os.getpid()), "dir": str(directory), "device": args.device,
+                 "slots": locks.slots_held(), "exclusive": request.exclusive, "quiet": request.quiet}
+        env = dict(os.environ, **{HELD: json.dumps([*entries, entry])})
+        status = run(command, env, args.started, quiet_device, timeout, limit, grace)
+        locks.drop_all()
+        return status
+    except SetupError as error:
+        say(f"error: {error}")
+        return SETUP_EXIT
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

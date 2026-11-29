@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "queries": {
+    "xyz_grouped_area": {
+      "columns": [
+        "grp",
+        "area"
+      ],
+      "rows": [
+        [
+          "a",
+          "6"
+        ],
+        [
+          "b",
+          "3"
+        ]
+      ],
+      "sqlstate": "00000",
+      "message": null
+    },
+    "xyz_grouped_topk": {
+      "columns": [
+        "grp",
+        "area"
+      ],
+      "rows": [
+        [
+          "a",
+          "6"
+        ]
+      ],
+      "sqlstate": "00000",
+      "message": null
+    },
+    "xyz_guarded_area": {
+      "columns": [
+        "grp",
+        "area"
+      ],
+      "rows": [
+        [
+          "a",
+          "6"
+        ]
+      ],
+      "sqlstate": "00000",
+      "message": null
+    },
+    "xyz_visible_collect": {
+      "columns": [
+        "grp",
+        "st_ndims",
+        "st_npoints"
+      ],
+      "rows": [
+        [
+          "a",
+          "3",
+          "3"
+        ],
+        [
+          "b",
+          "3",
+          "3"
+        ]
+      ],
+      "sqlstate": "00000",
+      "message": null
+    },
+    "mixed_dimensionality_error": {
+      "columns": [],
+      "rows": [],
+      "sqlstate": "XX000",
+      "message": "lwcollection_construct: mixed dimension geometries: 0/2"
+    },
+    "polygon_grouped_area": {
+      "columns": [
+        "grp",
+        "area"
+      ],
+      "rows": [
+        [
+          "a",
+          "3"
+        ],
+        [
+          "b",
+          "4"
+        ]
+      ],
+      "sqlstate": "00000",
+      "message": null
+    },
+    "polygon_grouped_hull": {
+      "columns": [
+        "grp",
+        "area",
+        "st_geometrytype"
+      ],
+      "rows": [
+        [
+          "a",
+          "3",
+          "ST_MultiPolygon"
+        ],
+        [
+          "b",
+          "4",
+          "ST_MultiPolygon"
+        ]
+      ],
+      "sqlstate": "00000",
+      "message": null
+    },
+    "multi_family_collect": {
+      "columns": [
+        "grp",
+        "st_geometrytype",
+        "st_npoints",
+        "st_numgeometries",
+        "st_astext"
+      ],
+      "rows": [
+        [
+          "line",
+          "ST_GeometryCollection",
+          "6",
+          "2",
+          "GEOMETRYCOLLECTION(MULTILINESTRING((0 0,1 1),(2 2,3 3)),LINESTRING(0 0,2 2))"
+        ],
+        [
+          "mixed",
+          "ST_GeometryCollection",
+          "4",
+          "2",
+          "GEOMETRYCOLLECTION(MULTIPOINT((0 0),(1 1)),MULTILINESTRING((0 0,1 1)))"
+        ],
+        [
+          "point",
+          "ST_GeometryCollection",
+          "3",
+          "2",
+          "GEOMETRYCOLLECTION(MULTIPOINT((0 0),(1 1)),POINT(2 2))"
+        ]
+      ],
+      "sqlstate": "00000",
+      "message": null
+    },
+    "all_empty_envelope_only": {
+      "columns": [
+        "grp",
+        "st_astext"
+      ],
+      "rows": [
+        [
+          "empty",
+          "MULTIPOINT(EMPTY,EMPTY)"
+        ],
+        [
+          "mixed",
+          "MULTIPOINT(EMPTY)"
+        ],
+        [
+          "null",
+          null
+        ]
+      ],
+      "sqlstate": "00000",
+      "message": null
+    },
+    "all_empty_members_and_envelope": {
+      "columns": [
+        "grp",
+        "st_astext",
+        "st_astext"
+      ],
+      "rows": [
+        [
+          "empty",
+          "MULTIPOINT(EMPTY,EMPTY)",
+          "MULTIPOINT(EMPTY,EMPTY)"
+        ],
+        [
+          "mixed",
+          "MULTIPOINT(EMPTY)",
+          "MULTIPOINT(EMPTY)"
+        ],
+        [
+          "null",
+          null,
+          null
+        ]
+      ],
+      "sqlstate": "00000",
+      "message": null
+    }
+  }
+}

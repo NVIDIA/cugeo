@@ -1,0 +1,1 @@
+SELECT o.id, ST_IsEmpty(ST_GeomFromWKB(o.g)) AS e FROM so o WHERE o.v >= 1 AND EXISTS (SELECT 1 FROM sr r WHERE ST_Within(ST_GeomFromWKB(o.g), ST_GeomFromWKB(r.boundary))) AND NOT EXISTS (SELECT 1 FROM si i WHERE i.k = o.k AND i.kk = o.v)

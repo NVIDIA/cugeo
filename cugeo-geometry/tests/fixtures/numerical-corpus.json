@@ -1,0 +1,457 @@
+{
+  "schema_version": 1,
+  "provenance": "Synthetic rings for boundaries, winding, repeated vertices, translation, binary64 cancellation, underflow, overflow and an empty ring.",
+  "crs": "Unspecified common planar CRS (SRID 0)",
+  "query": "valid, validity_reason: ST_IsValidDetail(zone, 0); postgis_intersects: ST_Intersects(point, zone); zone and points as NDR WKB, SRID 0",
+  "cases": [
+    {
+      "name": "square-boundaries",
+      "ring": [
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p+2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p+2",
+          "0x1.0000000000000p+2"
+        ],
+        [
+          "0x0.0p+0",
+          "0x1.0000000000000p+2"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "points": [
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p+1"
+        ],
+        [
+          "0x1.0000000000000p+2",
+          "0x1.0000000000000p+1"
+        ],
+        [
+          "0x1.4000000000000p+2",
+          "0x1.4000000000000p+2"
+        ],
+        [
+          "0x1.0000000000000p+1",
+          "0x0.0p+0"
+        ]
+      ],
+      "valid": true,
+      "validity_reason": null,
+      "postgis_intersects": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "exact_intersects": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "dataset_sha256": "55c8cc519133dc7273bdfe2de8871370db955ca4713a0143cd2725dc9d9be232",
+      "cause": null
+    },
+    {
+      "name": "clockwise",
+      "ring": [
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x1.0000000000000p+2"
+        ],
+        [
+          "0x1.0000000000000p+2",
+          "0x1.0000000000000p+2"
+        ],
+        [
+          "0x1.0000000000000p+2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "points": [
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p+1"
+        ],
+        [
+          "0x1.0000000000000p+2",
+          "0x1.0000000000000p+1"
+        ],
+        [
+          "0x1.4000000000000p+2",
+          "0x1.4000000000000p+2"
+        ],
+        [
+          "0x1.0000000000000p+1",
+          "0x0.0p+0"
+        ]
+      ],
+      "valid": true,
+      "validity_reason": null,
+      "postgis_intersects": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "exact_intersects": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "dataset_sha256": "0cfc6d6f32b33b5c56f06603ad9d6f920f15a3a9480e723328f416f6ade11f36",
+      "cause": null
+    },
+    {
+      "name": "repeated-vertices",
+      "ring": [
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p+2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p+2",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p+2",
+          "0x1.0000000000000p+2"
+        ],
+        [
+          "0x0.0p+0",
+          "0x1.0000000000000p+2"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "points": [
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p+1"
+        ],
+        [
+          "0x1.0000000000000p+2",
+          "0x1.0000000000000p+1"
+        ],
+        [
+          "0x1.4000000000000p+2",
+          "0x1.4000000000000p+2"
+        ],
+        [
+          "0x1.0000000000000p+1",
+          "0x0.0p+0"
+        ]
+      ],
+      "valid": true,
+      "validity_reason": null,
+      "postgis_intersects": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "exact_intersects": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "dataset_sha256": "af73a6c2790f32711d84440dc0e97136d808e4a7d5f6ccb35bf401e1409d642a",
+      "cause": null
+    },
+    {
+      "name": "translated",
+      "ring": [
+        [
+          "0x1.0000000000000p+52",
+          "0x1.0000000000000p+52"
+        ],
+        [
+          "0x1.0000000000004p+52",
+          "0x1.0000000000000p+52"
+        ],
+        [
+          "0x1.0000000000004p+52",
+          "0x1.0000000000004p+52"
+        ],
+        [
+          "0x1.0000000000000p+52",
+          "0x1.0000000000004p+52"
+        ],
+        [
+          "0x1.0000000000000p+52",
+          "0x1.0000000000000p+52"
+        ]
+      ],
+      "points": [
+        [
+          "0x1.0000000000000p+52",
+          "0x1.0000000000000p+52"
+        ],
+        [
+          "0x1.0000000000002p+52",
+          "0x1.0000000000002p+52"
+        ],
+        [
+          "0x1.0000000000004p+52",
+          "0x1.0000000000002p+52"
+        ],
+        [
+          "0x1.0000000000005p+52",
+          "0x1.0000000000005p+52"
+        ],
+        [
+          "0x1.0000000000002p+52",
+          "0x1.0000000000000p+52"
+        ]
+      ],
+      "valid": true,
+      "validity_reason": null,
+      "postgis_intersects": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "exact_intersects": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "dataset_sha256": "326e4ab2ee103b04416592ed7dcc65e0e03de2b1df7a45bd11b543eaf1a8f3c0",
+      "cause": null
+    },
+    {
+      "name": "rounded-cancellation",
+      "ring": [
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p+52",
+          "0x1.ffffffffffffep+51"
+        ],
+        [
+          "0x0.0p+0",
+          "0x1.0000000000000p+52"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "points": [
+        [
+          "0x1.ffffffffffffep+51",
+          "0x1.ffffffffffffcp+51"
+        ],
+        [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000000p+1"
+        ]
+      ],
+      "valid": true,
+      "validity_reason": null,
+      "postgis_intersects": [
+        true,
+        true
+      ],
+      "exact_intersects": [
+        false,
+        true
+      ],
+      "dataset_sha256": "175a1d64fbfe2546f41cd2fa854ccfdf1b230b39393b03c7b027f97c9ce0de54",
+      "cause": "Binary64 product cancellation changes an outside point into a boundary hit."
+    },
+    {
+      "name": "subnormal-products",
+      "ring": [
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p-600",
+          "0x0.0p+0"
+        ],
+        [
+          "0x0.0p+0",
+          "0x1.0000000000000p-600"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "points": [
+        [
+          "0x1.8000000000000p-601",
+          "0x1.8000000000000p-601"
+        ],
+        [
+          "0x1.0000000000000p-602",
+          "0x1.0000000000000p-602"
+        ],
+        [
+          "0x1.0000000000000p-600",
+          "0x0.0p+0"
+        ]
+      ],
+      "valid": false,
+      "validity_reason": "Self-intersection",
+      "postgis_intersects": [
+        true,
+        true,
+        true
+      ],
+      "exact_intersects": [
+        false,
+        true,
+        true
+      ],
+      "dataset_sha256": "30f9e0debe4e5f81277863dad1f9be8e54d721782c7ecaf256f364a82531bb42",
+      "cause": "Products underflow to zero; pinned ST_IsValidDetail rejects the polygon."
+    },
+    {
+      "name": "overflow-products",
+      "ring": [
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p+600",
+          "0x1.0000000000000p+600"
+        ],
+        [
+          "0x0.0p+0",
+          "0x1.0000000000000p+600"
+        ],
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ],
+      "points": [
+        [
+          "0x1.8000000000000p+599",
+          "0x1.0000000000000p+598"
+        ],
+        [
+          "0x1.0000000000000p+598",
+          "0x1.8000000000000p+599"
+        ],
+        [
+          "0x1.0000000000000p+599",
+          "0x1.0000000000000p+599"
+        ]
+      ],
+      "valid": true,
+      "validity_reason": null,
+      "postgis_intersects": [
+        false,
+        false,
+        false
+      ],
+      "exact_intersects": [
+        false,
+        true,
+        true
+      ],
+      "dataset_sha256": "84112df82ca1ffa6ccf7ca98464cccf8dfd81d00c331264f03f7009781d19f37",
+      "cause": "Infinity minus infinity is NaN, so neither boundary nor winding comparison succeeds."
+    },
+    {
+      "name": "empty-ring",
+      "ring": [],
+      "points": [
+        [
+          "0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          "0x1.0000000000000p+1",
+          "0x1.0000000000000p+1"
+        ],
+        [
+          "0x1.0000000000000p+2",
+          "0x1.0000000000000p+1"
+        ],
+        [
+          "0x1.4000000000000p+2",
+          "0x1.4000000000000p+2"
+        ],
+        [
+          "0x1.0000000000000p+1",
+          "0x0.0p+0"
+        ]
+      ],
+      "valid": true,
+      "validity_reason": null,
+      "postgis_intersects": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "exact_intersects": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "dataset_sha256": "0cbf70a077183fec310fa8f2a06f78bf44ad0703b0221b9a10486d04b3343f1a",
+      "cause": null
+    }
+  ]
+}

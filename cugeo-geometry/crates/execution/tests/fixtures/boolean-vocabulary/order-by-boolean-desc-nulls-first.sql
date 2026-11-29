@@ -1,0 +1,1 @@
+SELECT id, c, i8 > 2 AS big FROM vals ORDER BY c DESC NULLS FIRST, big NULLS LAST, id LIMIT 15

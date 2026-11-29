@@ -1,0 +1,348 @@
+{
+  "schema": "cugeo.proj.utm-retained-inputs",
+  "reference": {
+    "proj": "9.4.0",
+    "gdal": "3.8.4"
+  },
+  "operation": {
+    "source_epsg": 32613,
+    "target_epsg": 4326,
+    "axis_order": "traditional_xy"
+  },
+  "height_contract": {
+    "crs": "EPSG:4326",
+    "units": "EGM96 orthometric metres",
+    "raster": "GDAL BuildVRT of supplied SRTM HGT cells in listed order",
+    "coordinates": "binary64 GDAL pixel-centre indices: (longitude-origin_x)/pixel_width-0.5, (latitude-origin_y)/pixel_height-0.5",
+    "interpolation": "bilinear cardinal tent; four finite, non-nodata neighbors; unavailable outside the full stencil",
+    "rounding": "nearest-even IEEE Float32; exact rational weights certify the expected rounding cell"
+  },
+  "resources": [
+    {
+      "name": "N40W105.hgt",
+      "sha256": "00783069e1149b0df91fa2b52a155555a2eaf7c1119b4e22d397f1ecfc5034b3"
+    },
+    {
+      "name": "N39W105.hgt",
+      "sha256": "f146af00d2973512341d87c5ef084adcc4a6b6f944e37e5777ae6e09951ab9a7"
+    },
+    {
+      "name": "N40W106.hgt",
+      "sha256": "325a905f86210792f3e7bfcac8c03836fb09494d566bf917271f5a967f3e0722"
+    },
+    {
+      "name": "N39W106.hgt",
+      "sha256": "0653fad36feb6cd3466ffe587c9ad61bc4da9011cd58fffafe03169f2334226c"
+    },
+    {
+      "name": "N40W107.hgt",
+      "sha256": "f88e6090477d8d5ac5bb73b02283e538ef218e05a5bd744a9dfdcd644bbc7837"
+    },
+    {
+      "name": "N39W107.hgt",
+      "sha256": "d28cf28a8908dca2d8503692c2f10e7b84121aa57568a9ae54b39aed7ac784ba"
+    }
+  ],
+  "rows": [
+    {
+      "index": 0,
+      "name": "supplied",
+      "x": "0x1.9da4800000000p+18",
+      "y": "0x1.0fd3580000000p+22"
+    },
+    {
+      "index": 1,
+      "name": "supplied_axis0_ulp-4",
+      "x": "0x1.9da47fffffffcp+18",
+      "y": "0x1.0fd3580000000p+22"
+    },
+    {
+      "index": 2,
+      "name": "supplied_axis0_ulp-2",
+      "x": "0x1.9da47fffffffep+18",
+      "y": "0x1.0fd3580000000p+22"
+    },
+    {
+      "index": 3,
+      "name": "supplied_axis0_ulp-1",
+      "x": "0x1.9da47ffffffffp+18",
+      "y": "0x1.0fd3580000000p+22"
+    },
+    {
+      "index": 4,
+      "name": "supplied_axis0_ulp+1",
+      "x": "0x1.9da4800000001p+18",
+      "y": "0x1.0fd3580000000p+22"
+    },
+    {
+      "index": 5,
+      "name": "supplied_axis0_ulp+2",
+      "x": "0x1.9da4800000002p+18",
+      "y": "0x1.0fd3580000000p+22"
+    },
+    {
+      "index": 6,
+      "name": "supplied_axis0_ulp+4",
+      "x": "0x1.9da4800000004p+18",
+      "y": "0x1.0fd3580000000p+22"
+    },
+    {
+      "index": 7,
+      "name": "supplied_axis1_ulp-4",
+      "x": "0x1.9da4800000000p+18",
+      "y": "0x1.0fd357ffffffcp+22"
+    },
+    {
+      "index": 8,
+      "name": "supplied_axis1_ulp-2",
+      "x": "0x1.9da4800000000p+18",
+      "y": "0x1.0fd357ffffffep+22"
+    },
+    {
+      "index": 9,
+      "name": "supplied_axis1_ulp-1",
+      "x": "0x1.9da4800000000p+18",
+      "y": "0x1.0fd357fffffffp+22"
+    },
+    {
+      "index": 10,
+      "name": "supplied_axis1_ulp+1",
+      "x": "0x1.9da4800000000p+18",
+      "y": "0x1.0fd3580000001p+22"
+    },
+    {
+      "index": 11,
+      "name": "supplied_axis1_ulp+2",
+      "x": "0x1.9da4800000000p+18",
+      "y": "0x1.0fd3580000002p+22"
+    },
+    {
+      "index": 12,
+      "name": "supplied_axis1_ulp+4",
+      "x": "0x1.9da4800000000p+18",
+      "y": "0x1.0fd3580000004p+22"
+    },
+    {
+      "index": 13,
+      "name": "nearby_-20_0",
+      "x": "0x1.9d9f800000000p+18",
+      "y": "0x1.0fd3580000000p+22"
+    },
+    {
+      "index": 14,
+      "name": "nearby_-1_0",
+      "x": "0x1.9da4400000000p+18",
+      "y": "0x1.0fd3580000000p+22"
+    },
+    {
+      "index": 15,
+      "name": "nearby_1_0",
+      "x": "0x1.9da4c00000000p+18",
+      "y": "0x1.0fd3580000000p+22"
+    },
+    {
+      "index": 16,
+      "name": "nearby_20_0",
+      "x": "0x1.9da9800000000p+18",
+      "y": "0x1.0fd3580000000p+22"
+    },
+    {
+      "index": 17,
+      "name": "nearby_0_-20",
+      "x": "0x1.9da4800000000p+18",
+      "y": "0x1.0fd3080000000p+22"
+    },
+    {
+      "index": 18,
+      "name": "nearby_0_-1",
+      "x": "0x1.9da4800000000p+18",
+      "y": "0x1.0fd3540000000p+22"
+    },
+    {
+      "index": 19,
+      "name": "nearby_0_1",
+      "x": "0x1.9da4800000000p+18",
+      "y": "0x1.0fd35c0000000p+22"
+    },
+    {
+      "index": 20,
+      "name": "nearby_0_20",
+      "x": "0x1.9da4800000000p+18",
+      "y": "0x1.0fd3a80000000p+22"
+    },
+    {
+      "index": 21,
+      "name": "nearby_-20_-20",
+      "x": "0x1.9d9f800000000p+18",
+      "y": "0x1.0fd3080000000p+22"
+    },
+    {
+      "index": 22,
+      "name": "nearby_20_20",
+      "x": "0x1.9da9800000000p+18",
+      "y": "0x1.0fd3a80000000p+22"
+    },
+    {
+      "index": 23,
+      "name": "generic_lon-105_lat0",
+      "x": "0x1.e847fffffffe8p+18",
+      "y": "0x0.0p+0"
+    },
+    {
+      "index": 24,
+      "name": "generic_lon-105_lat40",
+      "x": "0x1.e847fffffffedp+18",
+      "y": "0x1.0e3fb4dffcf3dp+22"
+    },
+    {
+      "index": 25,
+      "name": "generic_lon-105_lat-60",
+      "x": "0x1.e847ffffffff4p+18",
+      "y": "-0x1.95f84cc2ee718p+22"
+    },
+    {
+      "index": 26,
+      "name": "generic_lon-108_lat0",
+      "x": "0x1.4442b8b6dcf4ap+17",
+      "y": "0x0.0p+0"
+    },
+    {
+      "index": 27,
+      "name": "generic_lon-102_lat0",
+      "x": "0x1.973751d248c22p+19",
+      "y": "0x0.0p+0"
+    },
+    {
+      "index": 28,
+      "name": "generic_lon-108_lat40",
+      "x": "0x1.dc5e2d0f4f579p+17",
+      "y": "0x1.0e83143a439adp+22"
+    },
+    {
+      "index": 29,
+      "name": "generic_lon-102_lat40",
+      "x": "0x1.713074bc2c298p+19",
+      "y": "0x1.0e83143a439adp+22"
+    },
+    {
+      "index": 30,
+      "name": "generic_lon-108_lat80",
+      "x": "0x1.af82f23b43a3dp+18",
+      "y": "0x1.0f1719e9720e5p+23"
+    },
+    {
+      "index": 31,
+      "name": "generic_lon-102_lat80",
+      "x": "0x1.108686e25e2e0p+19",
+      "y": "0x1.0f1719e9720e5p+23"
+    },
+    {
+      "index": 32,
+      "name": "generic_lon-105_lat84",
+      "x": "0x1.e847ffffffffdp+18",
+      "y": "0x1.1cabbba93f3a2p+23"
+    },
+    {
+      "index": 33,
+      "name": "generic_lon-120_lat40",
+      "x": "-0x1.7e3f09778f6a6p+19",
+      "y": "0x1.14eba22bc79cdp+22"
+    },
+    {
+      "index": 34,
+      "name": "generic_lon-90_lat40",
+      "x": "0x1.b34384bbc7b53p+20",
+      "y": "0x1.14eba22bc79cdp+22"
+    },
+    {
+      "index": 35,
+      "name": "dispatch_axis0_sign-1_adj-1",
+      "x": "-0x1.20af31544e5c5p+18",
+      "y": "0x1.0fd3580000000p+22"
+    },
+    {
+      "index": 36,
+      "name": "dispatch_axis0_sign-1_adj0",
+      "x": "-0x1.20af31544e5c4p+18",
+      "y": "0x1.0fd3580000000p+22"
+    },
+    {
+      "index": 37,
+      "name": "dispatch_axis0_sign-1_adj1",
+      "x": "-0x1.20af31544e5c3p+18",
+      "y": "0x1.0fd3580000000p+22"
+    },
+    {
+      "index": 38,
+      "name": "dispatch_axis0_sign1_adj-1",
+      "x": "0x1.3c4fcc5513970p+20",
+      "y": "0x1.0fd3580000000p+22"
+    },
+    {
+      "index": 39,
+      "name": "dispatch_axis0_sign1_adj0",
+      "x": "0x1.3c4fcc5513971p+20",
+      "y": "0x1.0fd3580000000p+22"
+    },
+    {
+      "index": 40,
+      "name": "dispatch_axis0_sign1_adj1",
+      "x": "0x1.3c4fcc5513972p+20",
+      "y": "0x1.0fd3580000000p+22"
+    },
+    {
+      "index": 41,
+      "name": "dispatch_axis1_sign-1_adj-1",
+      "x": "0x1.9da4800000000p+18",
+      "y": "-0x1.235cb27f9d62bp+23"
+    },
+    {
+      "index": 42,
+      "name": "dispatch_axis1_sign-1_adj0",
+      "x": "0x1.9da4800000000p+18",
+      "y": "-0x1.235cb27f9d62ap+23"
+    },
+    {
+      "index": 43,
+      "name": "dispatch_axis1_sign-1_adj1",
+      "x": "0x1.9da4800000000p+18",
+      "y": "-0x1.235cb27f9d629p+23"
+    },
+    {
+      "index": 44,
+      "name": "dispatch_axis1_sign1_adj-1",
+      "x": "0x1.9da4800000000p+18",
+      "y": "0x1.235cb27f9d629p+23"
+    },
+    {
+      "index": 45,
+      "name": "dispatch_axis1_sign1_adj0",
+      "x": "0x1.9da4800000000p+18",
+      "y": "0x1.235cb27f9d62ap+23"
+    },
+    {
+      "index": 46,
+      "name": "dispatch_axis1_sign1_adj1",
+      "x": "0x1.9da4800000000p+18",
+      "y": "0x1.235cb27f9d62bp+23"
+    },
+    {
+      "index": 47,
+      "name": "outside_conformal_domain",
+      "x": "0x1.7d78400000000p+26",
+      "y": "0x1.0fd3580000000p+22"
+    },
+    {
+      "index": 48,
+      "name": "invalid_nan",
+      "x": "nan",
+      "y": "0x1.0fd3580000000p+22"
+    },
+    {
+      "index": 49,
+      "name": "invalid_inf",
+      "x": "0x1.9da4800000000p+18",
+      "y": "inf"
+    }
+  ]
+}

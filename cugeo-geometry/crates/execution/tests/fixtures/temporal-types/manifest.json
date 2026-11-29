@@ -1,0 +1,534 @@
+{
+ "capture_sha256": "65ff395bea16e7835da442435b4cd6fe772ef07fb8148bdbc9c391e83b33f8aa",
+ "cases": [
+  {
+   "name": "date-equals-timestamp",
+   "streams": true
+  },
+  {
+   "name": "date-before-milliseconds",
+   "streams": true
+  },
+  {
+   "name": "timestamp-before-date",
+   "streams": true
+  },
+  {
+   "name": "timestamp-between-dates",
+   "streams": true
+  },
+  {
+   "name": "date-not-between-symmetric",
+   "streams": true
+  },
+  {
+   "name": "date-in-timestamps",
+   "streams": true
+  },
+  {
+   "name": "date-literals",
+   "streams": true
+  },
+  {
+   "name": "date-text-between",
+   "streams": true
+  },
+  {
+   "name": "timestamp-literals",
+   "streams": true
+  },
+  {
+   "name": "interval-literals",
+   "streams": true
+  },
+  {
+   "name": "date-joins-timestamp",
+   "streams": true
+  },
+  {
+   "name": "timestamp-left-joins-date",
+   "streams": true
+  },
+  {
+   "name": "date-arithmetic",
+   "streams": true
+  },
+  {
+   "name": "date-minus-date-join",
+   "streams": false
+  },
+  {
+   "name": "timestamp-minus-date",
+   "streams": true
+  },
+  {
+   "name": "interval-counts",
+   "streams": true
+  },
+  {
+   "name": "date-case-coalesce",
+   "streams": true
+  },
+  {
+   "name": "date-groups",
+   "streams": true
+  },
+  {
+   "name": "julian-milliseconds",
+   "streams": true
+  },
+  {
+   "name": "date-order",
+   "streams": true
+  },
+  {
+   "name": "date-distinct",
+   "streams": true
+  },
+  {
+   "name": "date-key-join",
+   "streams": true
+  },
+  {
+   "name": "temporal-output",
+   "streams": true
+  },
+  {
+   "name": "nanoseconds-output",
+   "streams": true
+  },
+  {
+   "name": "nanoseconds-compare",
+   "streams": true
+  },
+  {
+   "name": "nanoseconds-join",
+   "streams": true
+  },
+  {
+   "name": "nanoseconds-groups",
+   "streams": true
+  },
+  {
+   "name": "null-geometry",
+   "streams": true
+  },
+  {
+   "name": "timestamp-literal-input",
+   "streams": true
+  },
+  {
+   "name": "milliseconds-against-literals",
+   "streams": true
+  },
+  {
+   "name": "milliseconds-literal-qual",
+   "streams": true
+  },
+  {
+   "name": "timestamp-literal-forms",
+   "streams": true
+  },
+  {
+   "name": "division-guarded-case",
+   "streams": true
+  },
+  {
+   "name": "division-guarded-qual",
+   "streams": true
+  },
+  {
+   "name": "division-guarded-connectives",
+   "streams": true
+  },
+  {
+   "name": "division-numeric-integer",
+   "streams": true
+  },
+  {
+   "name": "multiply-float8-ieee",
+   "streams": false
+  },
+  {
+   "name": "multiply-float8-guards",
+   "streams": false
+  },
+  {
+   "name": "multiply-float8-inset",
+   "streams": true
+  },
+  {
+   "name": "division-float8-ieee",
+   "streams": false
+  },
+  {
+   "name": "numeric-typmod-nulls",
+   "streams": true
+  },
+  {
+   "name": "guard-date-arithmetic",
+   "streams": false
+  },
+  {
+   "name": "guard-subtract-timestamp",
+   "streams": false
+  },
+  {
+   "name": "guard-date-trunc",
+   "streams": false
+  },
+  {
+   "name": "date-trunc-operands",
+   "streams": false
+  },
+  {
+   "name": "guard-float-overflow",
+   "streams": false
+  },
+  {
+   "name": "guard-case-date",
+   "streams": false
+  },
+  {
+   "name": "typed-nulls",
+   "streams": true
+  }
+ ],
+ "errors": [
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_DATETIME_VALUE_OUT_OF_RANGE",
+   "divergence": null,
+   "name": "date-out-of-range",
+   "postgresql": {
+    "message": "date out of range",
+    "sqlstate": "22008"
+   },
+   "sqlstate": "22008"
+  },
+  {
+   "code": "DatetimeValueOutOfRange",
+   "divergence": {
+    "cugeo_message": "date out of range",
+    "reason": "cuGeo's message lacks PostgreSQL's value suffix",
+    "wording": true
+   },
+   "name": "date-literal-out-of-range",
+   "postgresql": {
+    "message": "date out of range: \"5874898-01-01\"",
+    "sqlstate": "22008"
+   },
+   "sqlstate": "22008"
+  },
+  {
+   "code": "TypeMismatch",
+   "divergence": {
+    "cugeo_message": null,
+    "reason": "the SQL frontend's diagnostic carries no SQLSTATE",
+    "wording": false
+   },
+   "name": "text-equals-integer",
+   "postgresql": {
+    "message": "operator does not exist: text = integer",
+    "sqlstate": "42883"
+   },
+   "sqlstate": null
+  },
+  {
+   "code": "TypeMismatch",
+   "divergence": {
+    "cugeo_message": null,
+    "reason": "the SQL frontend's diagnostic carries no SQLSTATE",
+    "wording": false
+   },
+   "name": "simple-case-text-integer",
+   "postgresql": {
+    "message": "operator does not exist: text = integer",
+    "sqlstate": "42883"
+   },
+   "sqlstate": null
+  },
+  {
+   "code": "DatetimeValueOutOfRange",
+   "divergence": {
+    "cugeo_message": "date/time field value out of range",
+    "reason": "cuGeo's message lacks PostgreSQL's value suffix",
+    "wording": true
+   },
+   "name": "timestamp-literal-out-of-range",
+   "postgresql": {
+    "message": "date/time field value out of range: \"2100-02-29 00:00:00\"",
+    "sqlstate": "22008"
+   },
+   "sqlstate": "22008"
+  },
+  {
+   "code": "TypeMismatch",
+   "divergence": {
+    "cugeo_message": null,
+    "reason": "the SQL frontend's diagnostic carries no SQLSTATE",
+    "wording": false
+   },
+   "name": "date-unary-minus",
+   "postgresql": {
+    "message": "operator does not exist: - date",
+    "sqlstate": "42883"
+   },
+   "sqlstate": null
+  },
+  {
+   "code": "AmbiguousFunction",
+   "divergence": null,
+   "name": "date-plus-unknown",
+   "postgresql": {
+    "message": "operator is not unique: date + unknown",
+    "sqlstate": "42725"
+   },
+   "sqlstate": "42725"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_DATETIME_VALUE_OUT_OF_RANGE",
+   "divergence": null,
+   "name": "interval-out-of-range",
+   "postgresql": {
+    "message": "interval out of range",
+    "sqlstate": "22008"
+   },
+   "sqlstate": "22008"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_NUMERIC_VALUE_OUT_OF_RANGE",
+   "divergence": null,
+   "name": "multiply-float8-overflow",
+   "postgresql": {
+    "message": "value out of range: overflow",
+    "sqlstate": "22003"
+   },
+   "sqlstate": "22003"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_NUMERIC_VALUE_OUT_OF_RANGE",
+   "divergence": null,
+   "name": "multiply-float8-underflow",
+   "postgresql": {
+    "message": "value out of range: underflow",
+    "sqlstate": "22003"
+   },
+   "sqlstate": "22003"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_DIVISION_BY_ZERO",
+   "divergence": null,
+   "name": "float8-division-by-zero",
+   "postgresql": {
+    "message": "division by zero",
+    "sqlstate": "22012"
+   },
+   "sqlstate": "22012"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_DIVISION_BY_ZERO",
+   "divergence": null,
+   "name": "float8-zero-by-zero",
+   "postgresql": {
+    "message": "division by zero",
+    "sqlstate": "22012"
+   },
+   "sqlstate": "22012"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_DIVISION_BY_ZERO",
+   "divergence": null,
+   "name": "float8-literal-zero-divisor",
+   "postgresql": {
+    "message": "division by zero",
+    "sqlstate": "22012"
+   },
+   "sqlstate": "22012"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_DIVISION_BY_ZERO",
+   "divergence": null,
+   "name": "float8-infinity-by-zero",
+   "postgresql": {
+    "message": "division by zero",
+    "sqlstate": "22012"
+   },
+   "sqlstate": "22012"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_DIVISION_BY_ZERO",
+   "divergence": null,
+   "name": "numeric-division-by-zero",
+   "postgresql": {
+    "message": "division by zero",
+    "sqlstate": "22012"
+   },
+   "sqlstate": "22012"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_DIVISION_BY_ZERO",
+   "divergence": null,
+   "name": "integer-numeric-zero-divisor",
+   "postgresql": {
+    "message": "division by zero",
+    "sqlstate": "22012"
+   },
+   "sqlstate": "22012"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_DIVISION_BY_ZERO",
+   "divergence": null,
+   "name": "integer-division-by-zero",
+   "postgresql": {
+    "message": "division by zero",
+    "sqlstate": "22012"
+   },
+   "sqlstate": "22012"
+  },
+  {
+   "code": "TypeMismatch",
+   "divergence": {
+    "cugeo_message": null,
+    "reason": "the SQL frontend's diagnostic carries no SQLSTATE",
+    "wording": false
+   },
+   "name": "not-distinct-text-integer",
+   "postgresql": {
+    "message": "operator does not exist: text = integer",
+    "sqlstate": "42883"
+   },
+   "sqlstate": null
+  }
+ ],
+ "generator": "not in the repository: tools/temporal_types_file_fixture.py; removed with the live PostGIS reference",
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\"",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "date-arithmetic.sql": "838e1878e0b5982c02efaf84033cc19bb9d3f94f36c55ea127bfde4524ee6464",
+  "date-arithmetic.tsv": "3f568e972006090f13bcafa68c985179d0d13d4f662c9ec543e78d397f46fcd1",
+  "date-before-milliseconds.sql": "fe08e6ae7ade2b744d6278a2408009f915d1618f894d72122ec65113fa2813f6",
+  "date-before-milliseconds.tsv": "6fa27a9e88824942795676a6630e11419940f5275b949d64afcd99822c94fea4",
+  "date-case-coalesce.sql": "124817a6e9ef58ebcd56c5a1780115414422cea6590823190f22b75ea8d66e3e",
+  "date-case-coalesce.tsv": "986ef8ab87bdce46567c4342bb92c5d6a041f38db643537d71698dd970871e04",
+  "date-distinct.sql": "14289d431c8929894bf9313fa24663d05c13f4b38cd0e43d64d6b721cef9ddad",
+  "date-distinct.tsv": "2d6d2bc4683ed55d4bd54ff305a18bb6cfd303dfc20271dab3a56fec004d1db4",
+  "date-equals-timestamp.sql": "37c0d3e459614ce903532bdc0f867f03980409da7136642395f9b1a5d542e1bf",
+  "date-equals-timestamp.tsv": "47db50427a715faaacdfbb8f6bdb4b72ceb204a9c0e3552707a0db315ee18fa6",
+  "date-groups.sql": "bb5af5487e736c0c483d518ca591b2d1e9ba6529ca66e753d397fd047787e16a",
+  "date-groups.tsv": "b3064d2bf5fbe9d03131b6df190ad07d70d75404e3c865f7d41d2c1632afc1b4",
+  "date-in-timestamps.sql": "2ec2751ec969a25665e4faf50ef3fa98987327e1bc991d327f70aa9cc70fca4b",
+  "date-in-timestamps.tsv": "ffd0b99508930310f3e21fad39d7c2dbf5ccafc25e905a414e2557cd53e7a9e9",
+  "date-joins-timestamp.sql": "ea681c34a24d8ea4a1c6fbc9944c58c0ed454718f1e827c3db98b9943030f014",
+  "date-joins-timestamp.tsv": "7e1020fffb4991cb1cc5119a1e38fb6797165808a47756cc5ff3e638b958ff2c",
+  "date-key-join.sql": "74a5804560d887b6daa6e637b3ae7fa12ee197e6f19be7e44c1d05c6c5d10ed4",
+  "date-key-join.tsv": "2e8892eea5f36ad70e5ccfb96cb76f4721895e60ee2db32d0b1f1d56572cd7cc",
+  "date-literal-out-of-range.sql": "7f7da54b9d105147d2980a5b0b64c877b442a8a4b96259a9b4ba943fb2369b2e",
+  "date-literals.sql": "73c41bc3c40e5ec379a9b7c58981572e1e02377cda98cd613b0135e8318fd119",
+  "date-literals.tsv": "206a60b111f9299a6f62c9342ac6156e115d5e60d52f6f5a8542545eb08b9bc7",
+  "date-minus-date-join.sql": "daf0bffe86c7f357f6c21dc26f82a0b172c882b9bdabcf39e7cc93432e600d03",
+  "date-minus-date-join.tsv": "5a0db5dfbff46688bcdd508c0be6211882898013f154bc90e148c156c7c4fe90",
+  "date-not-between-symmetric.sql": "1f254c10906ecfd56faf17131262d2b0f5c792be9f5bb08706db30a5ddbc114c",
+  "date-not-between-symmetric.tsv": "399855a7642b446fce57d62754bc47d9912a50988408ee7f048309c30d35604c",
+  "date-order.sql": "adf96bc5f98edde95d15d56608245b1505fd2f99291844f7239730fef2247d8a",
+  "date-order.tsv": "4f89d0ff3b59ec709dc430088c795b658a6458cea20d424ad14c127743eb564d",
+  "date-out-of-range.sql": "88a30064d43b52a407084d4a124a61e7e89743a07d1e115119d3a6a99b2ea72a",
+  "date-plus-unknown.sql": "0dcfce4c9ce2dec9b3221f08ae0440231ef825911b2be4a4479a1508ef26233a",
+  "date-text-between.sql": "354bc8c23d9283914826e24911e0c35bab77a5ce65100dec092295e5526450aa",
+  "date-text-between.tsv": "42f38a10eb6e2f08000c08d8e3b539ee4259df1b5764d1f334bfacdb5fdfcb25",
+  "date-trunc-operands.sql": "ef035922a4a1f1e8266a193eead40fddb09dd510a795b5ec4cb49289f64c17f3",
+  "date-trunc-operands.tsv": "9870852b4caf5bff35bb3d4e78888303a25b380a15517b02e6ddf5094548e6e9",
+  "date-unary-minus.sql": "70657b85c48f9aa168ceba57d3cfff29b656e6ae8ebd4b99737161bf06216c82",
+  "division-float8-ieee.sql": "be81294eb54df3339bb3dd7f5d27a4ab9cfaaa827eb4e8ba92f2b4ecb798e223",
+  "division-float8-ieee.tsv": "0e2b5ccb7fa907e2a0f0f7bf1bde38b27f46cd7420acac6ffb61e48bc2b99ee5",
+  "division-guarded-case.sql": "d52c4858db16d30916cda3c68b7d57696f87e1cc3b9fce8c3a461fea964e34bc",
+  "division-guarded-case.tsv": "d4cb6bad4168d97dcd61ac6a07b9179166aea1a855e7cf828169782be9432fe2",
+  "division-guarded-connectives.sql": "99aeb44e1351bb7390d23fe15c8649b36e2015609c49cf4af63ecb2c416377cb",
+  "division-guarded-connectives.tsv": "0baf3b6d08096b8b7f1b9d7ef4ad3487d9cd3ebf7e7873e28009cc9aab8a05a8",
+  "division-guarded-qual.sql": "ad2cba7db51b034b7a5a6b30370c3226fbd4efc86705e03a56a36e1cf0c0c6b5",
+  "division-guarded-qual.tsv": "f6ccdf139b4e6a6560755776ed5cc7711fdf25e505bf39488f31556f80ee0530",
+  "division-numeric-integer.sql": "504d0ed866b1686150c67c8d94f7cc0a775cf80a631a65122fa0762da4766583",
+  "division-numeric-integer.tsv": "e3778dbff0b1ee9ec707dd50049fe5b816d77aa193bd8107fd974bce84f81ca5",
+  "float8-division-by-zero.sql": "22e7a1206174703064d578f9902b466e05804ad16825b98de58cb4b5cb97c3b5",
+  "float8-infinity-by-zero.sql": "88f8ea284c538e5cd55f1e21fa05bc4b0ff92d91defdac9890860d08bd43e337",
+  "float8-literal-zero-divisor.sql": "530937a1cea2b27c9413e4f7253ac04b35022c00effe2c9900ed8e1536db2f90",
+  "float8-zero-by-zero.sql": "2e9c92029f11e46ed47e579e25126df680a3c12b942bf26d82c158f7edcea803",
+  "guard-case-date.sql": "de66f6dcf68df614b6af8d6803500499fded6305f63a15706cfeff8f2306db12",
+  "guard-case-date.tsv": "4e006cae45bc42ee81518d0f8a32cff0e9015581704e0c9d7da5289aaf32be41",
+  "guard-date-arithmetic.sql": "ef735b8b0fef784b2a001f5a1e5d2ec6594a40407a5b91edf2c846d0485441f1",
+  "guard-date-arithmetic.tsv": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+  "guard-date-trunc.sql": "79f181f23abfc5db532ef5b014a03a53c686bfe19fa474fb9122b65e115e9bfa",
+  "guard-date-trunc.tsv": "0e66a395081b1e579f1a68e50c5fdc87b9e0303808a3a6dea3e9c5ae5270bc28",
+  "guard-float-overflow.sql": "ada0e021792591409a3d6b4a051adf1ecd9a034bea0bf1c577101d578976e2a8",
+  "guard-float-overflow.tsv": "ffdb2b471864a2f3bbb7753ece957f6e8f0915538d88a495ac6f28d2583c44f1",
+  "guard-subtract-timestamp.sql": "afd18530de7e506ae0e489f2d6806d3c185a6bcb06ac54543dbabb5290b2ad3f",
+  "guard-subtract-timestamp.tsv": "21365da74dda0f99529e896a79bcd21aa8e20664dae4ce92d2b7a3d093f55dec",
+  "integer-division-by-zero.sql": "f6c69572d3318552ccbf20c58bc6863d8ccdd2a18a9e49878f04b8d343056ad5",
+  "integer-numeric-zero-divisor.sql": "c393581ee03f110315049f5ddcd822c699086eda84874190d2ed3668c9b2bd5d",
+  "interval-counts.sql": "364a314ecc4bdf49afcb559457af1d92a5a55ac237af905259e9e7656456e888",
+  "interval-counts.tsv": "1c006745716e5e9525ad777a0e1c8c5fa19341c69e09319057616de1f81b89bc",
+  "interval-literals.sql": "8c0e1a17878b3f8aa5b2ea8749bf0b8e0c390c2deb9f1d35698ad479a4970e7f",
+  "interval-literals.tsv": "4ca1a1f63bffbab33ffbe5118acd8b24ddedab3b7c5832d89eeb508c26a85748",
+  "interval-out-of-range.sql": "93743bc04e8b977e35acc6ff58ad1db1d34dcb605389c8b17e9140985b1ea5c2",
+  "julian-milliseconds.sql": "a0a4903ab285a3995c87cf0d233db06f75793465f0921c81e162afcd7d82a795",
+  "julian-milliseconds.tsv": "db1ea79c7e3cae0d090529c881657acc20af9a107c50b1ecb821f4a352b8dbc7",
+  "milliseconds-against-literals.sql": "0cf18e3013031c470e28cdfba7939b92c8ea2bbb6bf0d00bb9ed6ef1728b6c95",
+  "milliseconds-against-literals.tsv": "9d414f8afef43a40005da4329774bed4a64dd9a2b52e3efc6715b48a5180e5d8",
+  "milliseconds-literal-qual.sql": "dcaac35fcc6de96b2b73c6a4e6c2dce8071080d0d3eec8c5424863cbdcf7d823",
+  "milliseconds-literal-qual.tsv": "bfa4ad69326b5324266fe776c3fec62a4589df8efd1debab9315e2e29b8bb593",
+  "multiply-float8-guards.sql": "aff67e169bc3d895af8a23aeb113e562c29a9f7effc62805e482e39ef4dd84d2",
+  "multiply-float8-guards.tsv": "f81447f08010a04a3f27e3a9bd8112bb0d6546e5eb23e0e2f25aac0f91b52a7e",
+  "multiply-float8-ieee.sql": "7f6b00e6f56042c058dba1a34ed03230e5fb0df81135aa4f3e7af41422c1c1cb",
+  "multiply-float8-ieee.tsv": "0f93bc0b7fe890a8e30930b5639c023da3c5fd880917ef59e33b6cbd5fb353d0",
+  "multiply-float8-inset.sql": "df75344b9caa69d5c64af82d06fe982377354ac0e8046cd044e3d75c01975bba",
+  "multiply-float8-inset.tsv": "d078a386117460c4be2e64bb02bb767ba478638848fb34876698054ed82720d1",
+  "multiply-float8-overflow.sql": "a0019dfa9bee83a0add07cfa9319f4ea1b6d79be615c9f244ba53a75fc940178",
+  "multiply-float8-underflow.sql": "fee6b66b2d216ee10a7503d61a115b77ee90c463c5bde7b62c4fd03bb9b338e5",
+  "nanoseconds-compare.sql": "731d1548ab2b39c9a3e771c9fda98f38eee709fea81046f86dd3cdb11966eff7",
+  "nanoseconds-compare.tsv": "a2e1a419d9abd86d281f8593becdbbf5396ccdd25afb8bdfac8f6d21413ab769",
+  "nanoseconds-groups.sql": "15c91960be81f8843f57d377a216b7b922d5694def8d56096e7b4e68f0bd262e",
+  "nanoseconds-groups.tsv": "3817cd5f60c3a40043e924c09229d07307f041fcba8608b2e02648ceb29b7e5f",
+  "nanoseconds-join.sql": "81f01124e0a6f2311eb501eb6673f47f2d02141888265d4e3367486806244a48",
+  "nanoseconds-join.tsv": "d3227f56ffeb21d7e08bfa44158c5da382e6f56580e292710ed6ded9e867244d",
+  "nanoseconds-output.sql": "e6771e35aebbe344e4fe593f98ff02e37d1ea1840c816fac6ca837c0785b594e",
+  "nanoseconds-output.tsv": "0f0b1ef660214bd65a43dc93f6954b1c76121fe276677b04339f5e0573c4a8e8",
+  "not-distinct-text-integer.sql": "bb2ee8c0e3d45a0d4af6e0f697960a87c9861082a08eab57d0782f45b3be36a3",
+  "null-geometry.sql": "e9b826519b8d69429d2ef9e24e5482ab8594ba8fd52ca9315a8f86bbe43b9c74",
+  "null-geometry.tsv": "77679cd09993765b97734b7190e5323f39fc9b5347623e2f20946f3e8f6b343d",
+  "numeric-division-by-zero.sql": "7d8a1dc77620cd87bcc016f90103d9290d063d055138d523651dbb0c097224ee",
+  "numeric-typmod-nulls.sql": "01c40a558f0c653fd12f12b5c7f9e7d319fe9e90d57d01127c2b1dc9dee5a23c",
+  "numeric-typmod-nulls.tsv": "698d7296c45edd61dfd5e97b2edee4af13e46c9ea77710ad6ce11301c840c5f9",
+  "simple-case-text-integer.sql": "95f044fe2250c620734210e8f29628540a360bb706edcbef5ba687799b9a9f08",
+  "temporal-output.sql": "4dd6d9d0268ae658204d05ee6de5cf3e8a731eb5c5bbb62c69bb2c5becfc04cd",
+  "temporal-output.tsv": "c2e5584624a0f635669e84b9e82d9e14d603faf91c8248105b023f91ec8b6f94",
+  "text-equals-integer.sql": "c28fff26e84afe402d421bb0e2e9b7413f37c61cf65f0d2c07db1ae1efd369d6",
+  "timestamp-before-date.sql": "f868daa8256e2359ce12b61ac210c29dd1ec4d3d1fe31f65acd8e9e037d4664d",
+  "timestamp-before-date.tsv": "af78233ae2d6a201815b0eb43e6f96a7a373f4bddd0f7df70c7a1aa4835440a6",
+  "timestamp-between-dates.sql": "7b56a20d16765fd020c13c9d5cd50da99190d6036d348d6440560b7eec24f920",
+  "timestamp-between-dates.tsv": "affb58b69314554f8302648d4f9bcd40c773bf7915fcecb3a1f7e4f08d74d635",
+  "timestamp-left-joins-date.sql": "cd7c159f8f15412ac09f943a7c5e2f47ce26f4502fbd35f81093cad28e7f4bbe",
+  "timestamp-left-joins-date.tsv": "a8cdff8e6d5671de4ec029125aa08b011d70ba6712b18dc6d399f24bd760aae0",
+  "timestamp-literal-forms.sql": "bcd613272a24bffa0dfd253e6a9239aaa178afa45697614ae819c6196fdc8b1a",
+  "timestamp-literal-forms.tsv": "9c3460964c5e629e56c8b93dab78e797d6e937644cf59e9417cd38408dee46a7",
+  "timestamp-literal-input.sql": "a52604f0105305e5982521c352b6e9f3f5f17242c16f672028c3fb473ea37808",
+  "timestamp-literal-input.tsv": "8a1ac04dd28509161ae084dc31a0d5aab72b3b60ed45e38d15a710e5b78b681f",
+  "timestamp-literal-out-of-range.sql": "221ab9f37b82cac1704334287dbe723ae062cea9844df23bb1ca56f1437285c5",
+  "timestamp-literals.sql": "d3ff83267aa82647edc96e1c41015397b5c8ec9ba7f0b0a04da2b21ebb1c412e",
+  "timestamp-literals.tsv": "bac8fb1cf7ab4651d644987fed2bcbd648072a48faeca6359e6c8cb289299e8c",
+  "timestamp-minus-date.sql": "0ce23f9a4e6912a8f1d44b8dc804cbe29a3afef73f1569190b934fb0f695b07e",
+  "timestamp-minus-date.tsv": "a503651efac07c2dffae04f1aa1c3511b2ab88d439cd6adf387e9a434354f915",
+  "tt.parquet": "f0ef0968f286e1f435baa1136fa955b56a9c56e585031e17d5ab12e8733d68db",
+  "tu.parquet": "3a0041cc67a29956f27a6659ee8df64e65517ddd76e73f23fb9fa171d4a253e1",
+  "tx.parquet": "55b6ee537b53291daa89d5caeed6d2f05ccaa10f390051416b84b84f8bb82844",
+  "typed-nulls.sql": "b14c8af78ed0505685b85aa90434e74257308298bfad5f6fe702d21ad6c4e5ce",
+  "typed-nulls.tsv": "fd8ecff517f1207004580c7df6b892a322da8e0fb025f963e657d0ab88bb47ab"
+ }
+}

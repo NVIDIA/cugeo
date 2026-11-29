@@ -1,0 +1,99 @@
+{
+  "velox": {
+    "repository": "https://github.com/facebookincubator/velox.git",
+    "commit": "a4bb8f6ee881edf3e4dc26470e5e8d07f8d0d236",
+    "patches": [
+      {
+        "file": "velox-minimal-build.patch",
+        "sha256": "ee59fdc6ab64c9b8f34702927b2dbe80c6c512e1486a16b011294079bf0e9c4c"
+      },
+      {
+        "file": "velox-cudf-minimal-build.patch",
+        "sha256": "d95a063a607c8b8c33e90ad3b167edbb70f27208047ffcd204414a26342f9314"
+      },
+      {
+        "file": "velox-rmm-default-stream.patch",
+        "sha256": "b7e689d2ac983c307d96711bc4d0d0a317c14877520781530af0baf22851cbcb"
+      },
+      {
+        "file": "velox-cudf-bridge-scope.patch",
+        "sha256": "708344a6e0e54473227ca11af27446f2e3588e4dc2b04a80a4d19ee773d64824"
+      },
+      {
+        "file": "velox-cudf-worker-device-check.patch",
+        "sha256": "696e17d45f3294cd5e9c15e46ef7bbe0fbcd9d87c8ce1b707b8e769e26d90d53"
+      },
+      {
+        "file": "velox-arrow-package-registry.patch",
+        "sha256": "7e63bcf3cee639d7c568c1bf42757fa6579c80e11d61b807e202e7b276e3b5c8"
+      },
+      {
+        "file": "velox-cudf-resource-restoration.patch",
+        "sha256": "ea477255c0e67f9af609949e76859ebc7c555c4fef6d0ecf6eaaa5d95fd8f929"
+      }
+    ]
+  },
+  "cudf": {
+    "commit": "b181934555d271dc59cc783417c30a633dfcebbe",
+    "base_patch_ids": [
+      "arrow-bool-explicit-temporary-resource",
+      "cccl-3.6-nvcc13-bool-constant",
+      "streaming-explicit-resources",
+      "streaming-gather-explicit-temporary",
+      "concatenate-explicit-resources",
+      "q5-partition-sort-explicit-resources",
+      "row-preprocessing-explicit-resources"
+    ],
+    "base_inventory_sha256": "a6b6116e486c11abe8c87faf7b4d47992770606776bc5eec4f734235f2b042e8",
+    "patches": [
+      {
+        "file": "cudf-26.12-arrow-mask-initialization.patch",
+        "sha256": "cd9245e880cdfe6cf441a6ba7947476dacd65e2d4b9f18bb338dea378bccd55e"
+      },
+      {
+        "file": "cudf-26.12-mask-copy-padding.patch",
+        "sha256": "e91edbbf160b83f941ac84b343e63b89c052dcd3f6e2cf1f80d8e0de2aae0461"
+      },
+      {
+        "file": "cudf-26.12-parquet-scan-initialization.patch",
+        "sha256": "6ab4254b22b2459a32326b966d43b300029ec105adc9cbba3e016ef5d4ac3bcc"
+      },
+      {
+        "file": "cudf-26.12-parquet-page-descriptor-initialization.patch",
+        "sha256": "6a58d0ad75345d04921ab0071d9144647e395fa200b40092d7d96e4f7b261f1f"
+      },
+      {
+        "file": "cudf-26.12-arrow-null-payload-export.patch",
+        "sha256": "70c18627fa2b58622741aa889df20bf657640fd39b3512d2a9f58c538f121a02"
+      },
+      {
+        "file": "cudf-26.12-mask-host-pointer-upload.patch",
+        "sha256": "9d150010aea3099a68f015ab9dd69e15b3773cc1e4aafb184574ad39e3d9af68"
+      },
+      {
+        "file": "cudf-26.12-arrow-string-host-upload.patch",
+        "sha256": "eeefa8d249abb6e2fb82776bbfccdf813e599f80d304f96fdebd519906279a2a"
+      },
+      {
+        "file": "cudf-26.12-typed-host-upload-direction.patch",
+        "sha256": "942ced126ad71ed25c464ad6f2d7b70e803d5d01cbc40ebdcc113a317308a099"
+      },
+      {
+        "file": "cudf-26.12-arrow-host-upload-direction.patch",
+        "sha256": "49bcb7e517ece359366807d6bac0ec7e66043ef489a1fa33697ef64849c6c107"
+      },
+      {
+        "file": "cudf-26.12-concatenate-null-payload-load.patch",
+        "sha256": "20d45d3d5b9794e12a72a98705392f53e9aad0228a6943526eae97644f306107"
+      },
+      {
+        "file": "cudf-26.12-strict-and-null-payload-load.patch",
+        "sha256": "2b8a3ec6e53c1704a0d3ff9a4d97b458f81fbf378f25ae9cb8317e658efb6f82"
+      },
+      {
+        "file": "cudf-26.12-scalar-replace-null-payload-load.patch",
+        "sha256": "6d47264bb7c05710d342e5e96b4ba45c61d38a520591b4bc63e2e371f017bfdd"
+      }
+    ]
+  }
+}

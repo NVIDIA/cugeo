@@ -1,0 +1,80 @@
+{
+ "capture_sha256": "0525859df8b031b14772a02264b536902f9f3dbf6b803ba09a64dc49449dcf17",
+ "cases": [
+  {
+   "declared_empty": false,
+   "name": "default",
+   "radius": 50.0,
+   "rows": {
+    "joined": 6,
+    "repaired": 7,
+    "risk_zones": 4,
+    "selected": 4
+   },
+   "zones": "flood_zones"
+  },
+  {
+   "declared_empty": false,
+   "name": "radius20",
+   "radius": 20.0,
+   "rows": {
+    "joined": 6,
+    "repaired": 7,
+    "risk_zones": 4,
+    "selected": 4
+   },
+   "zones": "flood_zones"
+  },
+  {
+   "declared_empty": true,
+   "name": "no_match",
+   "radius": 50.0,
+   "rows": {
+    "joined": 0,
+    "repaired": 7,
+    "risk_zones": 0,
+    "selected": 0
+   },
+   "zones": "flood_zones_far"
+  }
+ ],
+ "donor": {
+  "revision": "df04ce715479c9480714db70a4c06245020653f2",
+  "sha256": {
+   "_data.py": "e97e459dbd26fd7b2194629712ea17eaa84413cf9fb1f5875e106e7e48546897",
+   "flood_exposure.py": "2fe686b1d6691e28cb951e208fcf318470580eccdecf9babae445cb39d18bdcc"
+  }
+ },
+ "generator": "tools/flood_exposure_file_fixture.py",
+ "input_sha256": {
+  "tests/fixtures/pilot-workflow-inputs/inputs.json": "2c060ab168c981bd4fd525032d93ad885ee34904246dcc986a8aaa5f48c58313"
+ },
+ "parameter_sha256": "8ab1b7ff87e6e1d2757ce327da6da4012f039c0897526828d7af197e0ca1bfd2",
+ "parameters": {
+  "radius": 50.0,
+  "segments_per_quadrant": 8,
+  "srid": 0,
+  "units": "coordinate units"
+ },
+ "reference": {
+  "build": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\" TOPOLOGY",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "buildings.parquet": "4206de578b69195ca70c87049a1f316a153e03402bca46e839453ee326092d97",
+  "complete.sql": "e19d785c03511ca2a1358072631673bb82bacfedd2765a582de07b34e094475a",
+  "default-answers.json": "fc8867931bbca6d433d4583a767684e02649bf6f727a76e3bda93c454ee1f5e0",
+  "flood_zones.parquet": "8334ed9364f11e733d4fa2e5d2bdedecd2cdfb55b10478469b9d455e20f81277",
+  "flood_zones_far.parquet": "1015acb4c5bcce8f2480088fb4f094d04bc5f534fb191493a23db22e5421cb99",
+  "no_match-answers.json": "01f0397803a63e3cf960e4c8ee5c5ad17ae029477b35512679de87f379e587d9",
+  "radius20-answers.json": "38c92c6f76d734913398304354dda8d24ac6ae54bc3e2a7d99b1b496f72e8ab7",
+  "staged.sql": "4ef260dc4b708b503ef79a5898090b3a1dbd6f84a757977dad658360113f0242"
+ }
+}

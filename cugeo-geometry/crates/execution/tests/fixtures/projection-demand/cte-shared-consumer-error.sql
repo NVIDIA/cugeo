@@ -1,0 +1,1 @@
+WITH d AS (SELECT o_id, 1.0::double precision / (o_id::double precision - 2.0::double precision) AS v FROM outer_rows) SELECT a.o_id, CASE WHEN a.o_id <> 2 THEN b.v END AS v FROM d a JOIN d b ON a.o_id = b.o_id ORDER BY a.o_id

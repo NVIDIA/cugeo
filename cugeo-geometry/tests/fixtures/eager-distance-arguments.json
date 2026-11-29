@@ -1,0 +1,9998 @@
+{
+ "buffer_cases": [
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index",
+   "n": 3,
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index",
+   "n": 3,
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "index",
+   "n": 0,
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "index",
+   "n": 0,
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "object",
+   "n": 3,
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "object",
+   "n": 3,
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "object",
+   "n": 0,
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "object",
+   "n": 0,
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "two_d",
+   "n": 3,
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "two_d",
+   "n": 3,
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "two_d",
+   "n": 0,
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "two_d",
+   "n": 0,
+   "warnings": [
+    "UserWarning"
+   ]
+  }
+ ],
+ "buffer_inputs": [
+  "index",
+  "object",
+  "two_d"
+ ],
+ "cases": [
+  {
+   "crs": null,
+   "dtype": "bool",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "arrow",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    true,
+    false
+   ],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "arrow",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "arrow",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    true,
+    false
+   ],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "arrow",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "arrow",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "arrow",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "arrow",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "arrow",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "bool",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "arrow_null",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    false,
+    false
+   ],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "arrow_null",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "arrow_null",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    false,
+    false
+   ],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "arrow_null",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "arrow_null",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "arrow_null",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "arrow_null",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "arrow_null",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "bad_text_length",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "bad_text_length",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "bad_text_length",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "bad_text_length",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "bad_text_length",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "bad_text_length",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "bad_text_length",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "bad_text_length",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "bool",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "bools",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    false,
+    false
+   ],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "bools",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "bools",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    false,
+    false
+   ],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "bools",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "bools",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "bools",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "bools",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "bools",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "bool",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "chunked",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    true,
+    false
+   ],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "chunked",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "chunked",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    true,
+    false
+   ],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "chunked",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "chunked",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "chunked",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "chunked",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "chunked",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "complex",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "complex",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "complex",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "complex",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "complex",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "complex",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "complex",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "complex",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "bool",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "index",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    true,
+    false
+   ],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "index",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    true,
+    false
+   ],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "index",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "index",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-Float32-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-Float32-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-Float32-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-Float32-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-Float32-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-Float32-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-Float32-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-Float32-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-Float32-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-Float32-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-Float32-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-Float32-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-Float32-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-Float32-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-Float32-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-Float32-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-Float64-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-Float64-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-Float64-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-Float64-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-Float64-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-Float64-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-Float64-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-Float64-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-Float64-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-Float64-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-Float64-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-Float64-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-Float64-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-Float64-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-Float64-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-Float64-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-Int64-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-Int64-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-Int64-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-Int64-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-Int64-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-Int64-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-Int64-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-Int64-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-Int64-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-Int64-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-Int64-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-Int64-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-Int64-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-Int64-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-Int64-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-Int64-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-UInt64-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-UInt64-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-UInt64-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-UInt64-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-UInt64-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-UInt64-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-UInt64-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-UInt64-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-UInt64-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-UInt64-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-UInt64-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-UInt64-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-UInt64-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-UInt64-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-UInt64-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-UInt64-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "bool[pyarrow]",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "index-bool[pyarrow]-missing-False",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    false,
+    false
+   ],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-bool[pyarrow]-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool[pyarrow]",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "index-bool[pyarrow]-missing-False",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    false,
+    false
+   ],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-bool[pyarrow]-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "index-bool[pyarrow]-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-bool[pyarrow]-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "index-bool[pyarrow]-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-bool[pyarrow]-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-bool[pyarrow]-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-bool[pyarrow]-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-bool[pyarrow]-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-bool[pyarrow]-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-bool[pyarrow]-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-bool[pyarrow]-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-bool[pyarrow]-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-bool[pyarrow]-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-boolean-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-boolean-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-boolean-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-boolean-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-boolean-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-boolean-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-boolean-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-boolean-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-boolean-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-boolean-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-boolean-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-boolean-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-boolean-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-boolean-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-boolean-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-boolean-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-category-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-category-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-category-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-category-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-category-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-category-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-category-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-category-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-category-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-category-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-category-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-category-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-category-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-category-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-category-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-category-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "bool",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "index-float64-missing-False",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    true,
+    false
+   ],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-float64-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "index-float64-missing-False",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    true,
+    false
+   ],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-float64-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "index-float64-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-float64-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "index-float64-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-float64-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "bool",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "index-float64-missing-True",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    false,
+    false
+   ],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-float64-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "index-float64-missing-True",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    false,
+    false
+   ],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-float64-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "index-float64-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-float64-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "index-float64-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-float64-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "bool[pyarrow]",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "index-float64[pyarrow]-missing-False",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    true,
+    false
+   ],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-float64[pyarrow]-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool[pyarrow]",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "index-float64[pyarrow]-missing-False",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    true,
+    false
+   ],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-float64[pyarrow]-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "index-float64[pyarrow]-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-float64[pyarrow]-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "index-float64[pyarrow]-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-float64[pyarrow]-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "bool[pyarrow]",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "index-float64[pyarrow]-missing-True",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    false,
+    false
+   ],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-float64[pyarrow]-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool[pyarrow]",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "index-float64[pyarrow]-missing-True",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    false,
+    false
+   ],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-float64[pyarrow]-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "index-float64[pyarrow]-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-float64[pyarrow]-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "index-float64[pyarrow]-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-float64[pyarrow]-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "bool[pyarrow]",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "index-int64[pyarrow]-missing-False",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    true,
+    false
+   ],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-int64[pyarrow]-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool[pyarrow]",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "index-int64[pyarrow]-missing-False",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    true,
+    false
+   ],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-int64[pyarrow]-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "index-int64[pyarrow]-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-int64[pyarrow]-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "index-int64[pyarrow]-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-int64[pyarrow]-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "bool[pyarrow]",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "index-int64[pyarrow]-missing-True",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    false,
+    false
+   ],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-int64[pyarrow]-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool[pyarrow]",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "index-int64[pyarrow]-missing-True",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    false,
+    false
+   ],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-int64[pyarrow]-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "index-int64[pyarrow]-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-int64[pyarrow]-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "index-int64[pyarrow]-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-int64[pyarrow]-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-sparse-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-sparse-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-sparse-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-sparse-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-sparse-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-sparse-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-sparse-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-sparse-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-sparse-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-sparse-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-sparse-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-sparse-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-sparse-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-sparse-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-sparse-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-sparse-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-string[pyarrow]-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-string[pyarrow]-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-string[pyarrow]-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-string[pyarrow]-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-string[pyarrow]-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-string[pyarrow]-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-string[pyarrow]-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-string[pyarrow]-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-string[pyarrow]-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-string[pyarrow]-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-string[pyarrow]-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-string[pyarrow]-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-string[pyarrow]-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-string[pyarrow]-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-string[pyarrow]-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-string[pyarrow]-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-string[python]-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-string[python]-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-string[python]-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-string[python]-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-string[python]-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-string[python]-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-string[python]-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-string[python]-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-string[python]-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-string[python]-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-string[python]-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-string[python]-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-string[python]-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "index-string[python]-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-string[python]-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "index-string[python]-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "list_four",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "list_four",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "list_four",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "list_four",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "list_four",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "list_four",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "list_four",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "list_four",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "bool",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "list_one",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    false,
+    false
+   ],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "list_one",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "list_one",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    false,
+    false
+   ],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "list_one",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "bool",
+   "index": [],
+   "input": "list_one",
+   "n": 0,
+   "name": null,
+   "other": "point",
+   "values": [],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "list_one",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool",
+   "index": [],
+   "input": "list_one",
+   "n": 0,
+   "name": null,
+   "other": "point",
+   "values": [],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "list_one",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "list_two",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "list_two",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "list_two",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "list_two",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "list_two",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "list_two",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "list_two",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "list_two",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "list_zero",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "list_zero",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "list_zero",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "list_zero",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "bool",
+   "index": [],
+   "input": "list_zero",
+   "n": 0,
+   "name": null,
+   "other": "point",
+   "values": [],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "list_zero",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool",
+   "index": [],
+   "input": "list_zero",
+   "n": 0,
+   "name": null,
+   "other": "point",
+   "values": [],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "list_zero",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "longdouble_array",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "longdouble_array",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "longdouble_array",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "longdouble_array",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "longdouble_array",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "longdouble_array",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "longdouble_array",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "longdouble_array",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "longdouble_scalar",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "longdouble_scalar",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "longdouble_scalar",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "longdouble_scalar",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "longdouble_scalar",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "longdouble_scalar",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "longdouble_scalar",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "longdouble_scalar",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "longdouble_zero",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "longdouble_zero",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "longdouble_zero",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "longdouble_zero",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "longdouble_zero",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "longdouble_zero",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "longdouble_zero",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "longdouble_zero",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "mapping",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "mapping",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "mapping",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "mapping",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "mapping",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "mapping",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "mapping",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "mapping",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "none",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "none",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "none",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "none",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "none",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "none",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "none",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "none",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "object",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "object",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "object",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "object",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "object",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "object",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "object",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "object",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-Float32-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-Float32-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-Float32-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-Float32-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-Float32-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-Float32-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-Float32-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-Float32-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-Float32-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-Float32-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-Float32-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-Float32-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-Float32-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-Float32-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-Float32-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-Float32-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-Float64-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-Float64-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-Float64-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-Float64-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-Float64-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-Float64-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-Float64-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-Float64-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-Float64-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-Float64-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-Float64-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-Float64-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-Float64-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-Float64-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-Float64-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-Float64-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-Int64-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-Int64-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-Int64-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-Int64-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-Int64-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-Int64-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-Int64-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-Int64-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-Int64-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-Int64-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-Int64-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-Int64-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-Int64-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-Int64-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-Int64-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-Int64-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-UInt64-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-UInt64-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-UInt64-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-UInt64-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-UInt64-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-UInt64-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-UInt64-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-UInt64-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-UInt64-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-UInt64-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-UInt64-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-UInt64-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-UInt64-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-UInt64-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-UInt64-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-UInt64-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "bool[pyarrow]",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "pandas_array-bool[pyarrow]-missing-False",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    false,
+    false
+   ],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-bool[pyarrow]-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool[pyarrow]",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "pandas_array-bool[pyarrow]-missing-False",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    false,
+    false
+   ],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-bool[pyarrow]-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "pandas_array-bool[pyarrow]-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-bool[pyarrow]-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "pandas_array-bool[pyarrow]-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-bool[pyarrow]-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-bool[pyarrow]-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-bool[pyarrow]-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-bool[pyarrow]-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-bool[pyarrow]-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-bool[pyarrow]-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-bool[pyarrow]-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-bool[pyarrow]-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-bool[pyarrow]-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-boolean-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-boolean-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-boolean-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-boolean-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-boolean-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-boolean-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-boolean-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-boolean-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-boolean-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-boolean-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-boolean-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-boolean-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-boolean-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-boolean-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-boolean-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-boolean-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-category-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-category-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-category-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-category-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-category-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-category-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-category-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-category-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-category-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-category-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-category-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-category-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-category-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-category-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-category-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-category-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "bool",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "pandas_array-float64-missing-False",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    true,
+    false
+   ],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-float64-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "pandas_array-float64-missing-False",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    true,
+    false
+   ],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-float64-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "pandas_array-float64-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-float64-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "pandas_array-float64-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-float64-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "bool",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "pandas_array-float64-missing-True",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    false,
+    false
+   ],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-float64-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "pandas_array-float64-missing-True",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    false,
+    false
+   ],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-float64-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "pandas_array-float64-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-float64-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "pandas_array-float64-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-float64-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "bool[pyarrow]",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "pandas_array-float64[pyarrow]-missing-False",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    true,
+    false
+   ],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-float64[pyarrow]-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool[pyarrow]",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "pandas_array-float64[pyarrow]-missing-False",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    true,
+    false
+   ],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-float64[pyarrow]-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "pandas_array-float64[pyarrow]-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-float64[pyarrow]-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "pandas_array-float64[pyarrow]-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-float64[pyarrow]-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "bool[pyarrow]",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "pandas_array-float64[pyarrow]-missing-True",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    false,
+    false
+   ],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-float64[pyarrow]-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool[pyarrow]",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "pandas_array-float64[pyarrow]-missing-True",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    false,
+    false
+   ],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-float64[pyarrow]-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "pandas_array-float64[pyarrow]-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-float64[pyarrow]-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "pandas_array-float64[pyarrow]-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-float64[pyarrow]-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "bool[pyarrow]",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "pandas_array-int64[pyarrow]-missing-False",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    true,
+    false
+   ],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-int64[pyarrow]-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool[pyarrow]",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "pandas_array-int64[pyarrow]-missing-False",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    true,
+    false
+   ],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-int64[pyarrow]-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "pandas_array-int64[pyarrow]-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-int64[pyarrow]-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "pandas_array-int64[pyarrow]-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-int64[pyarrow]-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "bool[pyarrow]",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "pandas_array-int64[pyarrow]-missing-True",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    false,
+    false
+   ],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-int64[pyarrow]-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool[pyarrow]",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "pandas_array-int64[pyarrow]-missing-True",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    false,
+    false
+   ],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-int64[pyarrow]-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "pandas_array-int64[pyarrow]-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-int64[pyarrow]-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "pandas_array-int64[pyarrow]-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-int64[pyarrow]-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-sparse-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-sparse-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-sparse-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-sparse-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-sparse-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-sparse-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-sparse-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-sparse-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-sparse-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-sparse-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-sparse-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-sparse-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-sparse-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-sparse-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-sparse-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-sparse-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-string[pyarrow]-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-string[pyarrow]-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-string[pyarrow]-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-string[pyarrow]-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-string[pyarrow]-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-string[pyarrow]-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-string[pyarrow]-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-string[pyarrow]-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-string[pyarrow]-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-string[pyarrow]-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-string[pyarrow]-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-string[pyarrow]-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-string[pyarrow]-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-string[pyarrow]-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-string[pyarrow]-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-string[pyarrow]-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-string[python]-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-string[python]-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-string[python]-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-string[python]-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-string[python]-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-string[python]-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-string[python]-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-string[python]-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-string[python]-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-string[python]-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-string[python]-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-string[python]-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-string[python]-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "pandas_array-string[python]-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-string[python]-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "pandas_array-string[python]-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "ragged",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "ragged",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "ragged",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "ragged",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "ragged",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "ragged",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "ragged",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "ragged",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "bool",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "range",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    false,
+    false
+   ],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "range",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "range",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    false,
+    false
+   ],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "range",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "range",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "range",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "range",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "range",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "bool",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "scalar_array",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    false,
+    false
+   ],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "scalar_array",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "scalar_array",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    false,
+    false
+   ],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "scalar_array",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "bool",
+   "index": [],
+   "input": "scalar_array",
+   "n": 0,
+   "name": null,
+   "other": "point",
+   "values": [],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "scalar_array",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool",
+   "index": [],
+   "input": "scalar_array",
+   "n": 0,
+   "name": null,
+   "other": "point",
+   "values": [],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "scalar_array",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "bool",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "scalar_array_zero",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    false,
+    false
+   ],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "scalar_array_zero",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "scalar_array_zero",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    false,
+    false
+   ],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "scalar_array_zero",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "bool",
+   "index": [],
+   "input": "scalar_array_zero",
+   "n": 0,
+   "name": null,
+   "other": "point",
+   "values": [],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "scalar_array_zero",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool",
+   "index": [],
+   "input": "scalar_array_zero",
+   "n": 0,
+   "name": null,
+   "other": "point",
+   "values": [],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "scalar_array_zero",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "bool",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "scalar_bool",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    false,
+    false
+   ],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "scalar_bool",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "scalar_bool",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    false,
+    false
+   ],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "scalar_bool",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "bool",
+   "index": [],
+   "input": "scalar_bool",
+   "n": 0,
+   "name": null,
+   "other": "point",
+   "values": [],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "scalar_bool",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool",
+   "index": [],
+   "input": "scalar_bool",
+   "n": 0,
+   "name": null,
+   "other": "point",
+   "values": [],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "scalar_bool",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "bool",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "scalar_float16",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    false,
+    false
+   ],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "scalar_float16",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "scalar_float16",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    false,
+    false
+   ],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "scalar_float16",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "bool",
+   "index": [],
+   "input": "scalar_float16",
+   "n": 0,
+   "name": null,
+   "other": "point",
+   "values": [],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "scalar_float16",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool",
+   "index": [],
+   "input": "scalar_float16",
+   "n": 0,
+   "name": null,
+   "other": "point",
+   "values": [],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "scalar_float16",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "OverflowError",
+   "input": "scalar_huge",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "scalar_huge",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "OverflowError",
+   "input": "scalar_huge",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "scalar_huge",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "OverflowError",
+   "input": "scalar_huge",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "scalar_huge",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "OverflowError",
+   "input": "scalar_huge",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "scalar_huge",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "bool",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "scalar_inf",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    true,
+    false
+   ],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "scalar_inf",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "scalar_inf",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    true,
+    false
+   ],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "scalar_inf",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "bool",
+   "index": [],
+   "input": "scalar_inf",
+   "n": 0,
+   "name": null,
+   "other": "point",
+   "values": [],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "scalar_inf",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool",
+   "index": [],
+   "input": "scalar_inf",
+   "n": 0,
+   "name": null,
+   "other": "point",
+   "values": [],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "scalar_inf",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "bool",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "scalar_nan",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    false,
+    false,
+    false
+   ],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "scalar_nan",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "scalar_nan",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    false,
+    false,
+    false
+   ],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "scalar_nan",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "bool",
+   "index": [],
+   "input": "scalar_nan",
+   "n": 0,
+   "name": null,
+   "other": "point",
+   "values": [],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "scalar_nan",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool",
+   "index": [],
+   "input": "scalar_nan",
+   "n": 0,
+   "name": null,
+   "other": "point",
+   "values": [],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "scalar_nan",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "scalar_none",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "scalar_none",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "scalar_none",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "scalar_none",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "scalar_none",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "scalar_none",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "scalar_none",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "scalar_none",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "scalar_text",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "scalar_text",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "scalar_text",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "scalar_text",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "scalar_text",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "scalar_text",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "scalar_text",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "scalar_text",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "object",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "series",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    null,
+    false,
+    null
+   ],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "object",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "series",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    null,
+    false,
+    null
+   ],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "series",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "series",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-Float32-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-Float32-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-Float32-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-Float32-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-Float32-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-Float32-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-Float32-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-Float32-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-Float32-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-Float32-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-Float32-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-Float32-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-Float32-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-Float32-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-Float32-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-Float32-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-Float64-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-Float64-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-Float64-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-Float64-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-Float64-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-Float64-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-Float64-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-Float64-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-Float64-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-Float64-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-Float64-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-Float64-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-Float64-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-Float64-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-Float64-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-Float64-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-Int64-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-Int64-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-Int64-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-Int64-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-Int64-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-Int64-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-Int64-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-Int64-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-Int64-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-Int64-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-Int64-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-Int64-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-Int64-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-Int64-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-Int64-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-Int64-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-UInt64-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-UInt64-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-UInt64-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-UInt64-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-UInt64-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-UInt64-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-UInt64-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-UInt64-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-UInt64-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-UInt64-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-UInt64-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-UInt64-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-UInt64-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-UInt64-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-UInt64-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-UInt64-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "bool[pyarrow]",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "series-bool[pyarrow]-missing-False",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    null,
+    false,
+    null
+   ],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-bool[pyarrow]-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool[pyarrow]",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "series-bool[pyarrow]-missing-False",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    null,
+    false,
+    null
+   ],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-bool[pyarrow]-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "series-bool[pyarrow]-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-bool[pyarrow]-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "series-bool[pyarrow]-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-bool[pyarrow]-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-bool[pyarrow]-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-bool[pyarrow]-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-bool[pyarrow]-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-bool[pyarrow]-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-bool[pyarrow]-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-bool[pyarrow]-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-bool[pyarrow]-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-bool[pyarrow]-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-boolean-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-boolean-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-boolean-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-boolean-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-boolean-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-boolean-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-boolean-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-boolean-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-boolean-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-boolean-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-boolean-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-boolean-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-boolean-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-boolean-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-boolean-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-boolean-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-category-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-category-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-category-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-category-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-category-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-category-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-category-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-category-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-category-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-category-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-category-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-category-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-category-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-category-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-category-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-category-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "object",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "series-float64-missing-False",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    null,
+    false,
+    null
+   ],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-float64-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "object",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "series-float64-missing-False",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    null,
+    false,
+    null
+   ],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-float64-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "series-float64-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-float64-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "series-float64-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-float64-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "object",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "series-float64-missing-True",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    null,
+    false,
+    null
+   ],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-float64-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "object",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "series-float64-missing-True",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    null,
+    false,
+    null
+   ],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-float64-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "series-float64-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-float64-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "series-float64-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-float64-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "bool[pyarrow]",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "series-float64[pyarrow]-missing-False",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    null,
+    false,
+    null
+   ],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-float64[pyarrow]-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool[pyarrow]",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "series-float64[pyarrow]-missing-False",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    null,
+    false,
+    null
+   ],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-float64[pyarrow]-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "series-float64[pyarrow]-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-float64[pyarrow]-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "series-float64[pyarrow]-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-float64[pyarrow]-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "bool[pyarrow]",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "series-float64[pyarrow]-missing-True",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    null,
+    false,
+    null
+   ],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-float64[pyarrow]-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool[pyarrow]",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "series-float64[pyarrow]-missing-True",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    null,
+    false,
+    null
+   ],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-float64[pyarrow]-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "series-float64[pyarrow]-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-float64[pyarrow]-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "series-float64[pyarrow]-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-float64[pyarrow]-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "bool[pyarrow]",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "series-int64[pyarrow]-missing-False",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    null,
+    false,
+    null
+   ],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-int64[pyarrow]-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool[pyarrow]",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "series-int64[pyarrow]-missing-False",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    null,
+    false,
+    null
+   ],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-int64[pyarrow]-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "series-int64[pyarrow]-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-int64[pyarrow]-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "series-int64[pyarrow]-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-int64[pyarrow]-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "bool[pyarrow]",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "series-int64[pyarrow]-missing-True",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    null,
+    false,
+    null
+   ],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-int64[pyarrow]-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool[pyarrow]",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "series-int64[pyarrow]-missing-True",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    null,
+    false,
+    null
+   ],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-int64[pyarrow]-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "series-int64[pyarrow]-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-int64[pyarrow]-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "series-int64[pyarrow]-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-int64[pyarrow]-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-sparse-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-sparse-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-sparse-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-sparse-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-sparse-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-sparse-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-sparse-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-sparse-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-sparse-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-sparse-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-sparse-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-sparse-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-sparse-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-sparse-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-sparse-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-sparse-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-string[pyarrow]-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-string[pyarrow]-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-string[pyarrow]-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-string[pyarrow]-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-string[pyarrow]-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-string[pyarrow]-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-string[pyarrow]-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-string[pyarrow]-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-string[pyarrow]-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-string[pyarrow]-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-string[pyarrow]-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-string[pyarrow]-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-string[pyarrow]-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-string[pyarrow]-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-string[pyarrow]-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-string[pyarrow]-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-string[python]-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-string[python]-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-string[python]-missing-False",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-string[python]-missing-False",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-string[python]-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-string[python]-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-string[python]-missing-False",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-string[python]-missing-False",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-string[python]-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-string[python]-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-string[python]-missing-True",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-string[python]-missing-True",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-string[python]-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series-string[python]-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-string[python]-missing-True",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series-string[python]-missing-True",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "bool",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "series_indexed",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    true,
+    false
+   ],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series_indexed",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "series_indexed",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    true,
+    false
+   ],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series_indexed",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "series_indexed",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series_indexed",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "series_indexed",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series_indexed",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "series_two",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series_two",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "series_two",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series_two",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "series_two",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "series_two",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "series_two",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "series_two",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "text",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "text",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "text",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "text",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "text",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "text",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "text",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "text",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "bool",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "tuple",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    true,
+    false
+   ],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "tuple",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "tuple",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    true,
+    false
+   ],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "tuple",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "tuple",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "tuple",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "tuple",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "tuple",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "two_d",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "two_d",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "two_d",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "two_d",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "two_d",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "two_d",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "two_d",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "two_d",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "two_d_col",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "two_d_col",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "two_d_col",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "two_d_col",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "two_d_col",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "two_d_col",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "two_d_col",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "two_d_col",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "two_d_n",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "two_d_n",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "two_d_n",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "two_d_n",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "ValueError",
+   "input": "two_d_n",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "two_d_n",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "ValueError",
+   "input": "two_d_n",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "two_d_n",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "bool",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "zero_d_bool",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    false,
+    false
+   ],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "zero_d_bool",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "zero_d_bool",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    false,
+    false
+   ],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "zero_d_bool",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "bool",
+   "index": [],
+   "input": "zero_d_bool",
+   "n": 0,
+   "name": null,
+   "other": "point",
+   "values": [],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "zero_d_bool",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool",
+   "index": [],
+   "input": "zero_d_bool",
+   "n": 0,
+   "name": null,
+   "other": "point",
+   "values": [],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "zero_d_bool",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "bool",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "zero_d_int",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    true,
+    false
+   ],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "zero_d_int",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool",
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "input": "zero_d_int",
+   "n": 3,
+   "name": null,
+   "other": "point",
+   "values": [
+    true,
+    true,
+    false
+   ],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "zero_d_int",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "dtype": "bool",
+   "index": [],
+   "input": "zero_d_int",
+   "n": 0,
+   "name": null,
+   "other": "point",
+   "values": [],
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "zero_d_int",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "dtype": "bool",
+   "index": [],
+   "input": "zero_d_int",
+   "n": 0,
+   "name": null,
+   "other": "point",
+   "values": [],
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "zero_d_int",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "zero_d_object",
+   "n": 3,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "zero_d_object",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "zero_d_object",
+   "n": 3,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "zero_d_object",
+   "n": 3,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "zero_d_object",
+   "n": 0,
+   "other": "point",
+   "warnings": []
+  },
+  {
+   "crs": null,
+   "error": "TypeError",
+   "input": "zero_d_object",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "zero_d_object",
+   "n": 0,
+   "other": "point",
+   "warnings": [
+    "UserWarning"
+   ]
+  },
+  {
+   "crs": 4326,
+   "error": "TypeError",
+   "input": "zero_d_object",
+   "n": 0,
+   "other": "invalid",
+   "warnings": []
+  }
+ ],
+ "generator": "not in the repository: off-repository pinned GeoPandas distance argument capture",
+ "geometry": [
+  "POINT(0 0)",
+  "POINT(3 4)",
+  null
+ ],
+ "index": [
+  7,
+  2,
+  7
+ ],
+ "inputs": {
+  "arrow": {
+   "kind": "arrow",
+   "value": [
+    1.0,
+    5.0,
+    1.0
+   ]
+  },
+  "arrow_null": {
+   "kind": "arrow",
+   "value": [
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "bad_text_length": {
+   "kind": "literal",
+   "value": [
+    "1",
+    "5"
+   ]
+  },
+  "bools": {
+   "kind": "literal",
+   "value": [
+    true,
+    false,
+    true
+   ]
+  },
+  "chunked": {
+   "kind": "chunked",
+   "value": [
+    [
+     1.0
+    ],
+    [
+     5.0,
+     1.0
+    ]
+   ]
+  },
+  "complex": {
+   "dtype": "complex64",
+   "kind": "numpy",
+   "value": 1
+  },
+  "index": {
+   "kind": "index",
+   "value": [
+    1.0,
+    5.0,
+    1.0
+   ]
+  },
+  "index-Float32-missing-False": {
+   "dtype": "Float32",
+   "kind": "index",
+   "value": [
+    1.0,
+    5.0,
+    1.0
+   ]
+  },
+  "index-Float32-missing-True": {
+   "dtype": "Float32",
+   "kind": "index",
+   "value": [
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "index-Float64-missing-False": {
+   "dtype": "Float64",
+   "kind": "index",
+   "value": [
+    1.0,
+    5.0,
+    1.0
+   ]
+  },
+  "index-Float64-missing-True": {
+   "dtype": "Float64",
+   "kind": "index",
+   "value": [
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "index-Int64-missing-False": {
+   "dtype": "Int64",
+   "kind": "index",
+   "value": [
+    1,
+    5,
+    1
+   ]
+  },
+  "index-Int64-missing-True": {
+   "dtype": "Int64",
+   "kind": "index",
+   "value": [
+    1,
+    null,
+    1
+   ]
+  },
+  "index-UInt64-missing-False": {
+   "dtype": "UInt64",
+   "kind": "index",
+   "value": [
+    1,
+    5,
+    1
+   ]
+  },
+  "index-UInt64-missing-True": {
+   "dtype": "UInt64",
+   "kind": "index",
+   "value": [
+    1,
+    null,
+    1
+   ]
+  },
+  "index-bool[pyarrow]-missing-False": {
+   "dtype": "bool[pyarrow]",
+   "kind": "index",
+   "value": [
+    true,
+    false,
+    true
+   ]
+  },
+  "index-bool[pyarrow]-missing-True": {
+   "dtype": "bool[pyarrow]",
+   "kind": "index",
+   "value": [
+    true,
+    null,
+    true
+   ]
+  },
+  "index-boolean-missing-False": {
+   "dtype": "boolean",
+   "kind": "index",
+   "value": [
+    true,
+    false,
+    true
+   ]
+  },
+  "index-boolean-missing-True": {
+   "dtype": "boolean",
+   "kind": "index",
+   "value": [
+    true,
+    null,
+    true
+   ]
+  },
+  "index-category-missing-False": {
+   "dtype": "category",
+   "kind": "index",
+   "value": [
+    1.0,
+    5.0,
+    1.0
+   ]
+  },
+  "index-category-missing-True": {
+   "dtype": "category",
+   "kind": "index",
+   "value": [
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "index-float64-missing-False": {
+   "dtype": "float64",
+   "kind": "index",
+   "value": [
+    1.0,
+    5.0,
+    1.0
+   ]
+  },
+  "index-float64-missing-True": {
+   "dtype": "float64",
+   "kind": "index",
+   "value": [
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "index-float64[pyarrow]-missing-False": {
+   "dtype": "float64[pyarrow]",
+   "kind": "index",
+   "value": [
+    1.0,
+    5.0,
+    1.0
+   ]
+  },
+  "index-float64[pyarrow]-missing-True": {
+   "dtype": "float64[pyarrow]",
+   "kind": "index",
+   "value": [
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "index-int64[pyarrow]-missing-False": {
+   "dtype": "int64[pyarrow]",
+   "kind": "index",
+   "value": [
+    1,
+    5,
+    1
+   ]
+  },
+  "index-int64[pyarrow]-missing-True": {
+   "dtype": "int64[pyarrow]",
+   "kind": "index",
+   "value": [
+    1,
+    null,
+    1
+   ]
+  },
+  "index-sparse-missing-False": {
+   "dtype": {
+    "fill": 0,
+    "subtype": "float64"
+   },
+   "kind": "index",
+   "value": [
+    1.0,
+    5.0,
+    1.0
+   ]
+  },
+  "index-sparse-missing-True": {
+   "dtype": {
+    "fill": 0,
+    "subtype": "float64"
+   },
+   "kind": "index",
+   "value": [
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "index-string[pyarrow]-missing-False": {
+   "dtype": "string[pyarrow]",
+   "kind": "index",
+   "value": [
+    "1",
+    "5",
+    "1"
+   ]
+  },
+  "index-string[pyarrow]-missing-True": {
+   "dtype": "string[pyarrow]",
+   "kind": "index",
+   "value": [
+    "1",
+    null,
+    "1"
+   ]
+  },
+  "index-string[python]-missing-False": {
+   "dtype": "string[python]",
+   "kind": "index",
+   "value": [
+    "1",
+    "5",
+    "1"
+   ]
+  },
+  "index-string[python]-missing-True": {
+   "dtype": "string[python]",
+   "kind": "index",
+   "value": [
+    "1",
+    null,
+    "1"
+   ]
+  },
+  "list_four": {
+   "kind": "literal",
+   "value": [
+    1.0,
+    5.0,
+    1.0,
+    1.0
+   ]
+  },
+  "list_one": {
+   "kind": "literal",
+   "value": [
+    1.0
+   ]
+  },
+  "list_two": {
+   "kind": "literal",
+   "value": [
+    1.0,
+    5.0
+   ]
+  },
+  "list_zero": {
+   "kind": "literal",
+   "value": []
+  },
+  "longdouble_array": {
+   "dtype": "longdouble",
+   "kind": "ndarray",
+   "value": [
+    1.0,
+    5.0,
+    1.0
+   ]
+  },
+  "longdouble_scalar": {
+   "dtype": "longdouble",
+   "kind": "numpy",
+   "value": 5.0
+  },
+  "longdouble_zero": {
+   "dtype": "longdouble",
+   "kind": "ndarray",
+   "value": 5.0
+  },
+  "mapping": {
+   "kind": "literal",
+   "value": {
+    "a": 1
+   }
+  },
+  "none": {
+   "kind": "literal",
+   "value": [
+    null,
+    1,
+    1
+   ]
+  },
+  "object": {
+   "dtype": "object",
+   "kind": "ndarray",
+   "value": [
+    1.0,
+    5.0,
+    1.0
+   ]
+  },
+  "pandas_array-Float32-missing-False": {
+   "dtype": "Float32",
+   "kind": "pandas_array",
+   "value": [
+    1.0,
+    5.0,
+    1.0
+   ]
+  },
+  "pandas_array-Float32-missing-True": {
+   "dtype": "Float32",
+   "kind": "pandas_array",
+   "value": [
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "pandas_array-Float64-missing-False": {
+   "dtype": "Float64",
+   "kind": "pandas_array",
+   "value": [
+    1.0,
+    5.0,
+    1.0
+   ]
+  },
+  "pandas_array-Float64-missing-True": {
+   "dtype": "Float64",
+   "kind": "pandas_array",
+   "value": [
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "pandas_array-Int64-missing-False": {
+   "dtype": "Int64",
+   "kind": "pandas_array",
+   "value": [
+    1,
+    5,
+    1
+   ]
+  },
+  "pandas_array-Int64-missing-True": {
+   "dtype": "Int64",
+   "kind": "pandas_array",
+   "value": [
+    1,
+    null,
+    1
+   ]
+  },
+  "pandas_array-UInt64-missing-False": {
+   "dtype": "UInt64",
+   "kind": "pandas_array",
+   "value": [
+    1,
+    5,
+    1
+   ]
+  },
+  "pandas_array-UInt64-missing-True": {
+   "dtype": "UInt64",
+   "kind": "pandas_array",
+   "value": [
+    1,
+    null,
+    1
+   ]
+  },
+  "pandas_array-bool[pyarrow]-missing-False": {
+   "dtype": "bool[pyarrow]",
+   "kind": "pandas_array",
+   "value": [
+    true,
+    false,
+    true
+   ]
+  },
+  "pandas_array-bool[pyarrow]-missing-True": {
+   "dtype": "bool[pyarrow]",
+   "kind": "pandas_array",
+   "value": [
+    true,
+    null,
+    true
+   ]
+  },
+  "pandas_array-boolean-missing-False": {
+   "dtype": "boolean",
+   "kind": "pandas_array",
+   "value": [
+    true,
+    false,
+    true
+   ]
+  },
+  "pandas_array-boolean-missing-True": {
+   "dtype": "boolean",
+   "kind": "pandas_array",
+   "value": [
+    true,
+    null,
+    true
+   ]
+  },
+  "pandas_array-category-missing-False": {
+   "dtype": "category",
+   "kind": "pandas_array",
+   "value": [
+    1.0,
+    5.0,
+    1.0
+   ]
+  },
+  "pandas_array-category-missing-True": {
+   "dtype": "category",
+   "kind": "pandas_array",
+   "value": [
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "pandas_array-float64-missing-False": {
+   "dtype": "float64",
+   "kind": "pandas_array",
+   "value": [
+    1.0,
+    5.0,
+    1.0
+   ]
+  },
+  "pandas_array-float64-missing-True": {
+   "dtype": "float64",
+   "kind": "pandas_array",
+   "value": [
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "pandas_array-float64[pyarrow]-missing-False": {
+   "dtype": "float64[pyarrow]",
+   "kind": "pandas_array",
+   "value": [
+    1.0,
+    5.0,
+    1.0
+   ]
+  },
+  "pandas_array-float64[pyarrow]-missing-True": {
+   "dtype": "float64[pyarrow]",
+   "kind": "pandas_array",
+   "value": [
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "pandas_array-int64[pyarrow]-missing-False": {
+   "dtype": "int64[pyarrow]",
+   "kind": "pandas_array",
+   "value": [
+    1,
+    5,
+    1
+   ]
+  },
+  "pandas_array-int64[pyarrow]-missing-True": {
+   "dtype": "int64[pyarrow]",
+   "kind": "pandas_array",
+   "value": [
+    1,
+    null,
+    1
+   ]
+  },
+  "pandas_array-sparse-missing-False": {
+   "dtype": {
+    "fill": 0,
+    "subtype": "float64"
+   },
+   "kind": "pandas_array",
+   "value": [
+    1.0,
+    5.0,
+    1.0
+   ]
+  },
+  "pandas_array-sparse-missing-True": {
+   "dtype": {
+    "fill": 0,
+    "subtype": "float64"
+   },
+   "kind": "pandas_array",
+   "value": [
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "pandas_array-string[pyarrow]-missing-False": {
+   "dtype": "string[pyarrow]",
+   "kind": "pandas_array",
+   "value": [
+    "1",
+    "5",
+    "1"
+   ]
+  },
+  "pandas_array-string[pyarrow]-missing-True": {
+   "dtype": "string[pyarrow]",
+   "kind": "pandas_array",
+   "value": [
+    "1",
+    null,
+    "1"
+   ]
+  },
+  "pandas_array-string[python]-missing-False": {
+   "dtype": "string[python]",
+   "kind": "pandas_array",
+   "value": [
+    "1",
+    "5",
+    "1"
+   ]
+  },
+  "pandas_array-string[python]-missing-True": {
+   "dtype": "string[python]",
+   "kind": "pandas_array",
+   "value": [
+    "1",
+    null,
+    "1"
+   ]
+  },
+  "ragged": {
+   "kind": "literal",
+   "value": [
+    [
+     1
+    ],
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  "range": {
+   "kind": "range",
+   "value": 3
+  },
+  "scalar_array": {
+   "kind": "ndarray",
+   "value": 1.0
+  },
+  "scalar_array_zero": {
+   "kind": "ndarray",
+   "value": 0.0
+  },
+  "scalar_bool": {
+   "dtype": "bool_",
+   "kind": "numpy",
+   "value": true
+  },
+  "scalar_float16": {
+   "dtype": "float16",
+   "kind": "numpy",
+   "value": 1
+  },
+  "scalar_huge": {
+   "kind": "integer",
+   "value": 1000
+  },
+  "scalar_inf": {
+   "kind": "float",
+   "value": "inf"
+  },
+  "scalar_nan": {
+   "kind": "float",
+   "value": "nan"
+  },
+  "scalar_none": {
+   "kind": "literal",
+   "value": null
+  },
+  "scalar_text": {
+   "kind": "literal",
+   "value": "1"
+  },
+  "series": {
+   "kind": "series",
+   "value": [
+    1.0,
+    5.0,
+    1.0
+   ]
+  },
+  "series-Float32-missing-False": {
+   "dtype": "Float32",
+   "kind": "series",
+   "value": [
+    1.0,
+    5.0,
+    1.0
+   ]
+  },
+  "series-Float32-missing-True": {
+   "dtype": "Float32",
+   "kind": "series",
+   "value": [
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "series-Float64-missing-False": {
+   "dtype": "Float64",
+   "kind": "series",
+   "value": [
+    1.0,
+    5.0,
+    1.0
+   ]
+  },
+  "series-Float64-missing-True": {
+   "dtype": "Float64",
+   "kind": "series",
+   "value": [
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "series-Int64-missing-False": {
+   "dtype": "Int64",
+   "kind": "series",
+   "value": [
+    1,
+    5,
+    1
+   ]
+  },
+  "series-Int64-missing-True": {
+   "dtype": "Int64",
+   "kind": "series",
+   "value": [
+    1,
+    null,
+    1
+   ]
+  },
+  "series-UInt64-missing-False": {
+   "dtype": "UInt64",
+   "kind": "series",
+   "value": [
+    1,
+    5,
+    1
+   ]
+  },
+  "series-UInt64-missing-True": {
+   "dtype": "UInt64",
+   "kind": "series",
+   "value": [
+    1,
+    null,
+    1
+   ]
+  },
+  "series-bool[pyarrow]-missing-False": {
+   "dtype": "bool[pyarrow]",
+   "kind": "series",
+   "value": [
+    true,
+    false,
+    true
+   ]
+  },
+  "series-bool[pyarrow]-missing-True": {
+   "dtype": "bool[pyarrow]",
+   "kind": "series",
+   "value": [
+    true,
+    null,
+    true
+   ]
+  },
+  "series-boolean-missing-False": {
+   "dtype": "boolean",
+   "kind": "series",
+   "value": [
+    true,
+    false,
+    true
+   ]
+  },
+  "series-boolean-missing-True": {
+   "dtype": "boolean",
+   "kind": "series",
+   "value": [
+    true,
+    null,
+    true
+   ]
+  },
+  "series-category-missing-False": {
+   "dtype": "category",
+   "kind": "series",
+   "value": [
+    1.0,
+    5.0,
+    1.0
+   ]
+  },
+  "series-category-missing-True": {
+   "dtype": "category",
+   "kind": "series",
+   "value": [
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "series-float64-missing-False": {
+   "dtype": "float64",
+   "kind": "series",
+   "value": [
+    1.0,
+    5.0,
+    1.0
+   ]
+  },
+  "series-float64-missing-True": {
+   "dtype": "float64",
+   "kind": "series",
+   "value": [
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "series-float64[pyarrow]-missing-False": {
+   "dtype": "float64[pyarrow]",
+   "kind": "series",
+   "value": [
+    1.0,
+    5.0,
+    1.0
+   ]
+  },
+  "series-float64[pyarrow]-missing-True": {
+   "dtype": "float64[pyarrow]",
+   "kind": "series",
+   "value": [
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "series-int64[pyarrow]-missing-False": {
+   "dtype": "int64[pyarrow]",
+   "kind": "series",
+   "value": [
+    1,
+    5,
+    1
+   ]
+  },
+  "series-int64[pyarrow]-missing-True": {
+   "dtype": "int64[pyarrow]",
+   "kind": "series",
+   "value": [
+    1,
+    null,
+    1
+   ]
+  },
+  "series-sparse-missing-False": {
+   "dtype": {
+    "fill": 0,
+    "subtype": "float64"
+   },
+   "kind": "series",
+   "value": [
+    1.0,
+    5.0,
+    1.0
+   ]
+  },
+  "series-sparse-missing-True": {
+   "dtype": {
+    "fill": 0,
+    "subtype": "float64"
+   },
+   "kind": "series",
+   "value": [
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "series-string[pyarrow]-missing-False": {
+   "dtype": "string[pyarrow]",
+   "kind": "series",
+   "value": [
+    "1",
+    "5",
+    "1"
+   ]
+  },
+  "series-string[pyarrow]-missing-True": {
+   "dtype": "string[pyarrow]",
+   "kind": "series",
+   "value": [
+    "1",
+    null,
+    "1"
+   ]
+  },
+  "series-string[python]-missing-False": {
+   "dtype": "string[python]",
+   "kind": "series",
+   "value": [
+    "1",
+    "5",
+    "1"
+   ]
+  },
+  "series-string[python]-missing-True": {
+   "dtype": "string[python]",
+   "kind": "series",
+   "value": [
+    "1",
+    null,
+    "1"
+   ]
+  },
+  "series_indexed": {
+   "index": [
+    7,
+    2,
+    7
+   ],
+   "kind": "series",
+   "value": [
+    1.0,
+    5.0,
+    1.0
+   ]
+  },
+  "series_two": {
+   "kind": "series",
+   "value": [
+    1.0,
+    5.0
+   ]
+  },
+  "text": {
+   "kind": "literal",
+   "value": [
+    "1",
+    "5",
+    "1"
+   ]
+  },
+  "tuple": {
+   "kind": "tuple",
+   "value": [
+    1.0,
+    5.0,
+    1.0
+   ]
+  },
+  "two_d": {
+   "kind": "ndarray",
+   "value": [
+    [
+     5.0
+    ]
+   ]
+  },
+  "two_d_col": {
+   "kind": "ndarray",
+   "value": [
+    [
+     1
+    ],
+    [
+     5
+    ],
+    [
+     1
+    ]
+   ]
+  },
+  "two_d_n": {
+   "kind": "ndarray",
+   "value": [
+    [
+     1,
+     5,
+     1
+    ]
+   ]
+  },
+  "zero_d_bool": {
+   "dtype": "bool",
+   "kind": "ndarray",
+   "value": true
+  },
+  "zero_d_int": {
+   "dtype": "int64",
+   "kind": "ndarray",
+   "value": 5
+  },
+  "zero_d_object": {
+   "dtype": "object",
+   "kind": "ndarray",
+   "value": 5.0
+  }
+ },
+ "reference": {
+  "artifacts": {
+   "geopandas/__init__.py": "c658c97862d301afb21fc2cb0f1df9a8a7cc8a301bb8b4101b4ba8b784328a6b",
+   "pandas/__init__.py": "742f85c135ee654bff1203efcee7664bf82fc7305ac3912ff304a063f5f7ea3c",
+   "shapely.libs/libgeos-9c5cb28e.so.3.13.1": "ff5ec5bbedb286bfa5fa63ef44385a3f6b26d297e64e21b75eb19985f31bf63a",
+   "shapely.libs/libgeos_c-42bdf9a9.so.1.19.2": "882f6aaa28e24418fd1ed695b0fb3a36362ffa386c4ca840526962c2aab21eb3",
+   "shapely/_geometry_helpers.cpython-312-aarch64-linux-gnu.so": "430631914e122f2c0947b78e6bac70eec000a9d5b748dd8412cd1319429c131b",
+   "shapely/_geos.cpython-312-aarch64-linux-gnu.so": "aec0b456e164535e77ea8c30658ed13d1c6420faed6a86111d04a12e40ab90e5",
+   "shapely/lib.cpython-312-aarch64-linux-gnu.so": "01c590445b0852726de4a833f57ef41aeee697b22bc83986b480d5dd97d73d42"
+  },
+  "geopandas": "1.1.4",
+  "geos": "3.13.1",
+  "pandas": "3.0.3",
+  "shapely": "2.1.2"
+ }
+}

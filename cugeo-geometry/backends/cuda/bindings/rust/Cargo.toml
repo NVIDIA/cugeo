@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+[package]
+name = "cugeo-geometry-cuda"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85.1"
+license = "Apache-2.0"
+description = "Stable Rust ownership bindings to the installed cugeo-geometry-cuda C ABI"
+
+[dependencies]
+libloading = "0.8.9"
+
+[[example]]
+name = "direct"

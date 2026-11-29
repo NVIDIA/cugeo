@@ -1,0 +1,716 @@
+[
+  {
+    "schema": "public",
+    "name": "building",
+    "input": "building",
+    "row_domain": "building-rows",
+    "columns": [
+      {
+        "name": "b_buildingkey",
+        "value_type": {
+          "data": {
+            "kind": "Int64"
+          },
+          "nullable": false
+        },
+        "geometry_typmod": null
+      },
+      {
+        "name": "b_name",
+        "value_type": {
+          "data": {
+            "kind": "Text",
+            "detail": {
+              "encoding": "utf8",
+              "comparison": "binary"
+            }
+          },
+          "nullable": false
+        },
+        "geometry_typmod": null
+      },
+      {
+        "name": "b_boundary",
+        "value_type": {
+          "data": {
+            "kind": "Binary"
+          },
+          "nullable": false
+        },
+        "geometry_typmod": null
+      }
+    ],
+    "source_types": {
+      "b_boundary": {
+        "schema": "pg_catalog",
+        "name": "bytea"
+      },
+      "b_buildingkey": {
+        "schema": "pg_catalog",
+        "name": "int8"
+      },
+      "b_name": {
+        "schema": "pg_catalog",
+        "name": "text"
+      }
+    },
+    "active_geometry": null
+  },
+  {
+    "schema": "public",
+    "name": "customer",
+    "input": "customer",
+    "row_domain": "customer-rows",
+    "columns": [
+      {
+        "name": "c_custkey",
+        "value_type": {
+          "data": {
+            "kind": "Int64"
+          },
+          "nullable": false
+        },
+        "geometry_typmod": null
+      },
+      {
+        "name": "c_name",
+        "value_type": {
+          "data": {
+            "kind": "Text",
+            "detail": {
+              "encoding": "utf8",
+              "comparison": "binary"
+            }
+          },
+          "nullable": false
+        },
+        "geometry_typmod": null
+      },
+      {
+        "name": "c_address",
+        "value_type": {
+          "data": {
+            "kind": "Text",
+            "detail": {
+              "encoding": "utf8",
+              "comparison": "binary"
+            }
+          },
+          "nullable": false
+        },
+        "geometry_typmod": null
+      },
+      {
+        "name": "c_region",
+        "value_type": {
+          "data": {
+            "kind": "Text",
+            "detail": {
+              "encoding": "utf8",
+              "comparison": "binary"
+            }
+          },
+          "nullable": false
+        },
+        "geometry_typmod": null
+      },
+      {
+        "name": "c_nation",
+        "value_type": {
+          "data": {
+            "kind": "Text",
+            "detail": {
+              "encoding": "utf8",
+              "comparison": "binary"
+            }
+          },
+          "nullable": false
+        },
+        "geometry_typmod": null
+      },
+      {
+        "name": "c_phone",
+        "value_type": {
+          "data": {
+            "kind": "Text",
+            "detail": {
+              "encoding": "utf8",
+              "comparison": "binary"
+            }
+          },
+          "nullable": false
+        },
+        "geometry_typmod": null
+      }
+    ],
+    "source_types": {
+      "c_address": {
+        "schema": "pg_catalog",
+        "name": "text"
+      },
+      "c_custkey": {
+        "schema": "pg_catalog",
+        "name": "int8"
+      },
+      "c_name": {
+        "schema": "pg_catalog",
+        "name": "text"
+      },
+      "c_nation": {
+        "schema": "pg_catalog",
+        "name": "text"
+      },
+      "c_phone": {
+        "schema": "pg_catalog",
+        "name": "text"
+      },
+      "c_region": {
+        "schema": "pg_catalog",
+        "name": "text"
+      }
+    },
+    "active_geometry": null
+  },
+  {
+    "schema": "public",
+    "name": "driver",
+    "input": "driver",
+    "row_domain": "driver-rows",
+    "columns": [
+      {
+        "name": "d_driverkey",
+        "value_type": {
+          "data": {
+            "kind": "Int64"
+          },
+          "nullable": false
+        },
+        "geometry_typmod": null
+      },
+      {
+        "name": "d_name",
+        "value_type": {
+          "data": {
+            "kind": "Text",
+            "detail": {
+              "encoding": "utf8",
+              "comparison": "binary"
+            }
+          },
+          "nullable": false
+        },
+        "geometry_typmod": null
+      },
+      {
+        "name": "d_address",
+        "value_type": {
+          "data": {
+            "kind": "Text",
+            "detail": {
+              "encoding": "utf8",
+              "comparison": "binary"
+            }
+          },
+          "nullable": false
+        },
+        "geometry_typmod": null
+      },
+      {
+        "name": "d_region",
+        "value_type": {
+          "data": {
+            "kind": "Text",
+            "detail": {
+              "encoding": "utf8",
+              "comparison": "binary"
+            }
+          },
+          "nullable": false
+        },
+        "geometry_typmod": null
+      },
+      {
+        "name": "d_nation",
+        "value_type": {
+          "data": {
+            "kind": "Text",
+            "detail": {
+              "encoding": "utf8",
+              "comparison": "binary"
+            }
+          },
+          "nullable": false
+        },
+        "geometry_typmod": null
+      },
+      {
+        "name": "d_phone",
+        "value_type": {
+          "data": {
+            "kind": "Text",
+            "detail": {
+              "encoding": "utf8",
+              "comparison": "binary"
+            }
+          },
+          "nullable": false
+        },
+        "geometry_typmod": null
+      }
+    ],
+    "source_types": {
+      "d_address": {
+        "schema": "pg_catalog",
+        "name": "text"
+      },
+      "d_driverkey": {
+        "schema": "pg_catalog",
+        "name": "int8"
+      },
+      "d_name": {
+        "schema": "pg_catalog",
+        "name": "text"
+      },
+      "d_nation": {
+        "schema": "pg_catalog",
+        "name": "text"
+      },
+      "d_phone": {
+        "schema": "pg_catalog",
+        "name": "text"
+      },
+      "d_region": {
+        "schema": "pg_catalog",
+        "name": "text"
+      }
+    },
+    "active_geometry": null
+  },
+  {
+    "schema": "public",
+    "name": "trip",
+    "input": "trip",
+    "row_domain": "trip-rows",
+    "columns": [
+      {
+        "name": "t_tripkey",
+        "value_type": {
+          "data": {
+            "kind": "Int64"
+          },
+          "nullable": false
+        },
+        "geometry_typmod": null
+      },
+      {
+        "name": "t_custkey",
+        "value_type": {
+          "data": {
+            "kind": "Int64"
+          },
+          "nullable": false
+        },
+        "geometry_typmod": null
+      },
+      {
+        "name": "t_driverkey",
+        "value_type": {
+          "data": {
+            "kind": "Int64"
+          },
+          "nullable": false
+        },
+        "geometry_typmod": null
+      },
+      {
+        "name": "t_vehiclekey",
+        "value_type": {
+          "data": {
+            "kind": "Int64"
+          },
+          "nullable": false
+        },
+        "geometry_typmod": null
+      },
+      {
+        "name": "t_pickuptime",
+        "value_type": {
+          "data": {
+            "kind": "Timestamp",
+            "detail": {
+              "unit": "millisecond"
+            }
+          },
+          "nullable": false
+        },
+        "geometry_typmod": null
+      },
+      {
+        "name": "t_dropofftime",
+        "value_type": {
+          "data": {
+            "kind": "Timestamp",
+            "detail": {
+              "unit": "millisecond"
+            }
+          },
+          "nullable": false
+        },
+        "geometry_typmod": null
+      },
+      {
+        "name": "t_fare",
+        "value_type": {
+          "data": {
+            "kind": "Decimal",
+            "detail": {
+              "precision": 15,
+              "scale": 5
+            }
+          },
+          "nullable": false
+        },
+        "geometry_typmod": null
+      },
+      {
+        "name": "t_tip",
+        "value_type": {
+          "data": {
+            "kind": "Decimal",
+            "detail": {
+              "precision": 15,
+              "scale": 5
+            }
+          },
+          "nullable": false
+        },
+        "geometry_typmod": null
+      },
+      {
+        "name": "t_totalamount",
+        "value_type": {
+          "data": {
+            "kind": "Decimal",
+            "detail": {
+              "precision": 15,
+              "scale": 5
+            }
+          },
+          "nullable": false
+        },
+        "geometry_typmod": null
+      },
+      {
+        "name": "t_distance",
+        "value_type": {
+          "data": {
+            "kind": "Decimal",
+            "detail": {
+              "precision": 15,
+              "scale": 5
+            }
+          },
+          "nullable": false
+        },
+        "geometry_typmod": null
+      },
+      {
+        "name": "t_pickuploc",
+        "value_type": {
+          "data": {
+            "kind": "Binary"
+          },
+          "nullable": false
+        },
+        "geometry_typmod": null
+      },
+      {
+        "name": "t_dropoffloc",
+        "value_type": {
+          "data": {
+            "kind": "Binary"
+          },
+          "nullable": false
+        },
+        "geometry_typmod": null
+      }
+    ],
+    "source_types": {
+      "t_custkey": {
+        "schema": "pg_catalog",
+        "name": "int8"
+      },
+      "t_distance": {
+        "schema": "pg_catalog",
+        "name": "numeric"
+      },
+      "t_driverkey": {
+        "schema": "pg_catalog",
+        "name": "int8"
+      },
+      "t_dropoffloc": {
+        "schema": "pg_catalog",
+        "name": "bytea"
+      },
+      "t_dropofftime": {
+        "schema": "pg_catalog",
+        "name": "timestamp"
+      },
+      "t_fare": {
+        "schema": "pg_catalog",
+        "name": "numeric"
+      },
+      "t_pickuploc": {
+        "schema": "pg_catalog",
+        "name": "bytea"
+      },
+      "t_pickuptime": {
+        "schema": "pg_catalog",
+        "name": "timestamp"
+      },
+      "t_tip": {
+        "schema": "pg_catalog",
+        "name": "numeric"
+      },
+      "t_totalamount": {
+        "schema": "pg_catalog",
+        "name": "numeric"
+      },
+      "t_tripkey": {
+        "schema": "pg_catalog",
+        "name": "int8"
+      },
+      "t_vehiclekey": {
+        "schema": "pg_catalog",
+        "name": "int8"
+      }
+    },
+    "active_geometry": null
+  },
+  {
+    "schema": "public",
+    "name": "vehicle",
+    "input": "vehicle",
+    "row_domain": "vehicle-rows",
+    "columns": [
+      {
+        "name": "v_vehiclekey",
+        "value_type": {
+          "data": {
+            "kind": "Int64"
+          },
+          "nullable": false
+        },
+        "geometry_typmod": null
+      },
+      {
+        "name": "v_mfgr",
+        "value_type": {
+          "data": {
+            "kind": "Text",
+            "detail": {
+              "encoding": "utf8",
+              "comparison": "binary"
+            }
+          },
+          "nullable": false
+        },
+        "geometry_typmod": null
+      },
+      {
+        "name": "v_brand",
+        "value_type": {
+          "data": {
+            "kind": "Text",
+            "detail": {
+              "encoding": "utf8",
+              "comparison": "binary"
+            }
+          },
+          "nullable": false
+        },
+        "geometry_typmod": null
+      },
+      {
+        "name": "v_type",
+        "value_type": {
+          "data": {
+            "kind": "Text",
+            "detail": {
+              "encoding": "utf8",
+              "comparison": "binary"
+            }
+          },
+          "nullable": false
+        },
+        "geometry_typmod": null
+      },
+      {
+        "name": "v_comment",
+        "value_type": {
+          "data": {
+            "kind": "Text",
+            "detail": {
+              "encoding": "utf8",
+              "comparison": "binary"
+            }
+          },
+          "nullable": false
+        },
+        "geometry_typmod": null
+      }
+    ],
+    "source_types": {
+      "v_brand": {
+        "schema": "pg_catalog",
+        "name": "text"
+      },
+      "v_comment": {
+        "schema": "pg_catalog",
+        "name": "text"
+      },
+      "v_mfgr": {
+        "schema": "pg_catalog",
+        "name": "text"
+      },
+      "v_type": {
+        "schema": "pg_catalog",
+        "name": "text"
+      },
+      "v_vehiclekey": {
+        "schema": "pg_catalog",
+        "name": "int8"
+      }
+    },
+    "active_geometry": null
+  },
+  {
+    "schema": "public",
+    "name": "zone",
+    "input": "zone",
+    "row_domain": "zone-rows",
+    "columns": [
+      {
+        "name": "z_zonekey",
+        "value_type": {
+          "data": {
+            "kind": "Int64"
+          },
+          "nullable": false
+        },
+        "geometry_typmod": null
+      },
+      {
+        "name": "z_gersid",
+        "value_type": {
+          "data": {
+            "kind": "Text",
+            "detail": {
+              "encoding": "utf8",
+              "comparison": "binary"
+            }
+          },
+          "nullable": false
+        },
+        "geometry_typmod": null
+      },
+      {
+        "name": "z_country",
+        "value_type": {
+          "data": {
+            "kind": "Text",
+            "detail": {
+              "encoding": "utf8",
+              "comparison": "binary"
+            }
+          },
+          "nullable": false
+        },
+        "geometry_typmod": null
+      },
+      {
+        "name": "z_region",
+        "value_type": {
+          "data": {
+            "kind": "Text",
+            "detail": {
+              "encoding": "utf8",
+              "comparison": "binary"
+            }
+          },
+          "nullable": false
+        },
+        "geometry_typmod": null
+      },
+      {
+        "name": "z_name",
+        "value_type": {
+          "data": {
+            "kind": "Text",
+            "detail": {
+              "encoding": "utf8",
+              "comparison": "binary"
+            }
+          },
+          "nullable": false
+        },
+        "geometry_typmod": null
+      },
+      {
+        "name": "z_subtype",
+        "value_type": {
+          "data": {
+            "kind": "Text",
+            "detail": {
+              "encoding": "utf8",
+              "comparison": "binary"
+            }
+          },
+          "nullable": false
+        },
+        "geometry_typmod": null
+      },
+      {
+        "name": "z_boundary",
+        "value_type": {
+          "data": {
+            "kind": "Binary"
+          },
+          "nullable": true
+        },
+        "geometry_typmod": null
+      }
+    ],
+    "source_types": {
+      "z_boundary": {
+        "schema": "pg_catalog",
+        "name": "bytea"
+      },
+      "z_country": {
+        "schema": "pg_catalog",
+        "name": "text"
+      },
+      "z_gersid": {
+        "schema": "pg_catalog",
+        "name": "text"
+      },
+      "z_name": {
+        "schema": "pg_catalog",
+        "name": "text"
+      },
+      "z_region": {
+        "schema": "pg_catalog",
+        "name": "text"
+      },
+      "z_subtype": {
+        "schema": "pg_catalog",
+        "name": "text"
+      },
+      "z_zonekey": {
+        "schema": "pg_catalog",
+        "name": "int8"
+      }
+    },
+    "active_geometry": null
+  }
+]

@@ -1,0 +1,1 @@
+SELECT id, d19_4, d38_10 FROM wd WHERE d19_4 < d38_10

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "query_source": "sedona-spatialbench/spatialbench-queries/print_queries.py",
+  "query_source_revision": "2c88536a24b3c34c13cc93a465e9e7c199128833",
+  "query_source_sha256": "2017ca7e9ca6ad234cfe393782495a015ade8f1ccb5ad34c493bfefb1b9bfc63",
+  "source_sql_sha256": "fc0fb81e0ddc1f69a354a73983e262088965c75fd1d515d07aadbbfe8e14832a",
+  "canonical_sql_sha256": "cf516e528149a1f74a67a8e301df080162cd797f1fb3d4acb9bc3c7650183a80",
+  "canonical_sql_format": "SpatialBenchBenchmark.q6().strip() plus one trailing LF",
+  "source": "sedona-spatialbench/benchmark/answers/sf1/q6.csv",
+  "source_parquet": "sedona-spatialbench/benchmark/answers/sf1/q6.parquet",
+  "source_revision": "02572d236839e91a02625ea7c0b0e607452c3556",
+  "source_csv_sha256": "6a97b6fae54d4d2d0b54a26ce3ba1882f4ba5e7d2042dde8131dfe74cafd1efd",
+  "source_parquet_sha256": "a8537963bb59e6f8b3ce0f47d02808daf1fc9ea6b00b6abb76cbdb3e27c5d3a0",
+  "canonical_tsv_sha256": "1c1aec5281378cf6aed21c33bbc37f82eaff543f6f6cdc6bad3364ba0c3d7c35",
+  "canonical_tsv_format": "UTF-8, LF, header included; decoded CSV fields joined by tabs in source order",
+  "product_result_comparison": {
+    "avg_distance": "Convert exact product Numeric text to float64 only at the comparison boundary; compare with rtol=1e-6 and atol=1e-9.",
+    "avg_duration_seconds": "Convert exact product Duration(microsecond) to float64 total seconds only at the comparison boundary; compare with rtol=1e-6 and atol=1e-9."
+  },
+  "row_count": 3,
+  "columns": [
+    { "name": "z_zonekey", "type": "int64", "nullable": true, "null_count": 0 },
+    { "name": "z_name", "type": "large_string", "nullable": true, "null_count": 0 },
+    { "name": "total_pickups", "type": "int64", "nullable": true, "null_count": 0 },
+    { "name": "avg_distance", "type": "float64", "nullable": true, "null_count": 0 },
+    { "name": "avg_duration_seconds", "type": "float64", "nullable": true, "null_count": 0 }
+  ],
+  "normalization": [
+    {
+      "source_name": "avg_distance",
+      "canonical_name": "avg_distance",
+      "rule": "decimal_to_float64"
+    },
+    {
+      "source_name": "avg_duration",
+      "canonical_name": "avg_duration_seconds",
+      "rule": "duration_to_total_seconds_float64"
+    }
+  ],
+  "first_row": [149106, "Coconino County", 541, 0.000030406, 6316.591],
+  "last_row": [82996, "Gila County", 39, 0.000021282, 4619.769]
+}

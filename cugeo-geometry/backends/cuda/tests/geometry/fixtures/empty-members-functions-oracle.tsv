@@ -1,0 +1,22 @@
+case	wkt	type	area	npoints	xmin	ymin	xmax	ymax	centroid	envelope_type	envelope_empty	envelope_members	envelope_member_sequences	length
+multipolygon-first	MULTIPOLYGON(EMPTY,((0 0,4 0,4 4,0 4,0 0)),((10 0,13 0,13 3,10 3,10 0),(11 1,11 2,12 1,11 1)))	ST_MultiPolygon	24.5	14	0.0	0.0	13.0	4.0	5.299319727891157 1.8299319727891157	ST_Polygon	f	1	0.0 0.0,0.0 4.0,13.0 4.0,13.0 0.0,0.0 0.0	0.0
+multipolygon-middle	MULTIPOLYGON(((0 0,4 0,4 4,0 4,0 0)),EMPTY,((10 0,13 0,13 3,10 3,10 0),(11 1,11 2,12 1,11 1)))	ST_MultiPolygon	24.5	14	0.0	0.0	13.0	4.0	5.299319727891157 1.8299319727891157	ST_Polygon	f	1	0.0 0.0,0.0 4.0,13.0 4.0,13.0 0.0,0.0 0.0	0.0
+multipolygon-last	MULTIPOLYGON(((0 0,4 0,4 4,0 4,0 0)),((10 0,13 0,13 3,10 3,10 0),(11 1,11 2,12 1,11 1)),EMPTY)	ST_MultiPolygon	24.5	14	0.0	0.0	13.0	4.0	5.299319727891157 1.8299319727891157	ST_Polygon	f	1	0.0 0.0,0.0 4.0,13.0 4.0,13.0 0.0,0.0 0.0	0.0
+multipolygon-every	MULTIPOLYGON(EMPTY,EMPTY)	ST_MultiPolygon	0.0	0	NULL	NULL	NULL	NULL	EMPTY	ST_MultiPolygon	t	2	EMPTY|EMPTY	0.0
+multipolygon-none	MULTIPOLYGON EMPTY	ST_MultiPolygon	0.0	0	NULL	NULL	NULL	NULL	EMPTY	ST_MultiPolygon	t	0	-	0.0
+multipoint-first	MULTIPOINT(EMPTY,(1 1),(2 2))	ST_MultiPoint	0.0	2	1.0	1.0	2.0	2.0	1.5 1.5	ST_Polygon	f	1	1.0 1.0,1.0 2.0,2.0 2.0,2.0 1.0,1.0 1.0	0.0
+multipoint-middle	MULTIPOINT((1 1),EMPTY,(2 2))	ST_MultiPoint	0.0	2	1.0	1.0	2.0	2.0	1.5 1.5	ST_Polygon	f	1	1.0 1.0,1.0 2.0,2.0 2.0,2.0 1.0,1.0 1.0	0.0
+multipoint-last	MULTIPOINT((1 1),(2 2),EMPTY)	ST_MultiPoint	0.0	2	1.0	1.0	2.0	2.0	1.5 1.5	ST_Polygon	f	1	1.0 1.0,1.0 2.0,2.0 2.0,2.0 1.0,1.0 1.0	0.0
+multipoint-every	MULTIPOINT(EMPTY,EMPTY)	ST_MultiPoint	0.0	0	NULL	NULL	NULL	NULL	EMPTY	ST_MultiPoint	t	2	EMPTY|EMPTY	0.0
+multipoint-none	MULTIPOINT EMPTY	ST_MultiPoint	0.0	0	NULL	NULL	NULL	NULL	EMPTY	ST_MultiPoint	t	0	-	0.0
+multilinestring-first	MULTILINESTRING(EMPTY,(0 0,1 1),(2 2,3 3,4 2))	ST_MultiLineString	0.0	5	0.0	0.0	4.0	3.0	2.1666666666666665 1.8333333333333333	ST_Polygon	f	1	0.0 0.0,0.0 3.0,4.0 3.0,4.0 0.0,0.0 0.0	4.242640687119286
+multilinestring-middle	MULTILINESTRING((0 0,1 1),EMPTY,(2 2,3 3,4 2))	ST_MultiLineString	0.0	5	0.0	0.0	4.0	3.0	2.1666666666666665 1.8333333333333333	ST_Polygon	f	1	0.0 0.0,0.0 3.0,4.0 3.0,4.0 0.0,0.0 0.0	4.242640687119286
+multilinestring-last	MULTILINESTRING((0 0,1 1),(2 2,3 3,4 2),EMPTY)	ST_MultiLineString	0.0	5	0.0	0.0	4.0	3.0	2.1666666666666665 1.8333333333333333	ST_Polygon	f	1	0.0 0.0,0.0 3.0,4.0 3.0,4.0 0.0,0.0 0.0	4.242640687119286
+multilinestring-every	MULTILINESTRING(EMPTY,EMPTY)	ST_MultiLineString	0.0	0	NULL	NULL	NULL	NULL	EMPTY	ST_MultiLineString	t	2	EMPTY|EMPTY	0.0
+multilinestring-none	MULTILINESTRING EMPTY	ST_MultiLineString	0.0	0	NULL	NULL	NULL	NULL	EMPTY	ST_MultiLineString	t	0	-	0.0
+point	POINT(5 5)	ST_Point	0.0	1	5.0	5.0	5.0	5.0	5.0 5.0	ST_Point	f	1	5.0 5.0	0.0
+point-empty	POINT EMPTY	ST_Point	0.0	0	NULL	NULL	NULL	NULL	EMPTY	ST_Point	t	0	-	0.0
+linestring	LINESTRING(20 0,22 0,22 2)	ST_LineString	0.0	3	20.0	0.0	22.0	2.0	21.5 0.5	ST_Polygon	f	1	20.0 0.0,20.0 2.0,22.0 2.0,22.0 0.0,20.0 0.0	4.0
+linestring-empty	LINESTRING EMPTY	ST_LineString	0.0	0	NULL	NULL	NULL	NULL	EMPTY	ST_LineString	t	0	-	0.0
+polygon	POLYGON((0 0,4 0,4 4,0 4,0 0))	ST_Polygon	16.0	5	0.0	0.0	4.0	4.0	2.0 2.0	ST_Polygon	f	1	0.0 0.0,0.0 4.0,4.0 4.0,4.0 0.0,0.0 0.0	0.0
+polygon-empty	POLYGON EMPTY	ST_Polygon	0.0	0	NULL	NULL	NULL	NULL	EMPTY	ST_Polygon	t	0	-	0.0

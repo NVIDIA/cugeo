@@ -1,0 +1,37 @@
+{
+  "purpose": "Independent candidate regressions from ST_Collect frontier review",
+  "reference_pin": {
+    "schema_version": 1,
+    "image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+    "image_tag": "postgis/postgis:18-3.6 (Debian 13 trixie, PGDG packages)",
+    "data_mount": "/var/lib/postgresql",
+    "postgresql": "18.6",
+    "postgis": "3.6.4 94d984b",
+    "geos": "3.14.1-CAPI-1.20.5",
+    "proj": "9.8.1",
+    "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\" TOPOLOGY",
+    "gpu": "NVIDIA RTX 6000 Ada Generation",
+    "compute_capability": "8.9",
+    "gpu_memory_mib": 49140,
+    "driver": "580.126.16",
+    "cuda_compiler": "13.1.115",
+    "host_compiler": "GNU 13.3.0",
+    "cpu_baseline": "Pinned PostGIS ST_Intersects with PostgreSQL grouped COUNT(*)",
+    "status": "Numerical feasibility reference only; integrated performance gates are pending."
+  },
+  "queries": {
+    "xyz_grouped_area": "WITH src(grp,g) AS (\n VALUES ('a',ST_GeomFromText('POINT Z (0 0 1)')),('a',ST_GeomFromText('POINT Z (4 0 2)')),\n        ('a',ST_GeomFromText('POINT Z (0 3 3)')),('b',ST_GeomFromText('POINT Z (0 0 4)')),\n        ('b',ST_GeomFromText('POINT Z (3 0 5)')),('b',ST_GeomFromText('POINT Z (0 2 6)'))\n) SELECT grp, ST_Area(ST_ConvexHull(ST_Collect(g))) AS area FROM src GROUP BY grp ORDER BY grp",
+    "xyz_grouped_topk": "WITH src(grp,g) AS (\n VALUES ('a',ST_GeomFromText('POINT Z (0 0 1)')),('a',ST_GeomFromText('POINT Z (4 0 2)')),\n        ('a',ST_GeomFromText('POINT Z (0 3 3)')),('b',ST_GeomFromText('POINT Z (0 0 4)')),\n        ('b',ST_GeomFromText('POINT Z (3 0 5)')),('b',ST_GeomFromText('POINT Z (0 2 6)'))\n) SELECT grp, ST_Area(ST_ConvexHull(ST_Collect(g))) AS area FROM src GROUP BY grp ORDER BY area DESC,grp LIMIT 1",
+    "xyz_guarded_area": "WITH src(grp,g) AS (\n VALUES ('a',ST_GeomFromText('POINT Z (0 0 1)')),('a',ST_GeomFromText('POINT Z (4 0 2)')),\n        ('a',ST_GeomFromText('POINT Z (0 3 3)')),('b',ST_GeomFromText('POINT Z (0 0 4)')),\n        ('b',ST_GeomFromText('POINT Z (3 0 5)')),('b',ST_GeomFromText('POINT Z (0 2 6)'))\n) SELECT grp, ST_Area(ST_ConvexHull(ST_Collect(g))) AS area FROM src GROUP BY grp HAVING COUNT(*)>2 AND ST_Area(ST_ConvexHull(ST_Collect(g)))>4 ORDER BY grp",
+    "xyz_visible_collect": "WITH src(grp,g) AS (\n VALUES ('a',ST_GeomFromText('POINT Z (0 0 1)')),('a',ST_GeomFromText('POINT Z (4 0 2)')),\n        ('a',ST_GeomFromText('POINT Z (0 3 3)')),('b',ST_GeomFromText('POINT Z (0 0 4)')),\n        ('b',ST_GeomFromText('POINT Z (3 0 5)')),('b',ST_GeomFromText('POINT Z (0 2 6)'))\n) SELECT grp,ST_NDims(ST_Collect(g)),ST_NPoints(ST_Collect(g)) FROM src GROUP BY grp ORDER BY grp",
+    "mixed_dimensionality_error": "SELECT ST_Area(ST_ConvexHull(ST_Collect(g))) FROM (VALUES (ST_GeomFromText('POINT (0 0)')),(ST_GeomFromText('POINT Z (1 1 2)'))) AS src(g)",
+    "polygon_grouped_area": "WITH src(grp,g) AS (\n VALUES ('a',ST_GeomFromText('POLYGON((0 0,3 0,0 2,0 0))')),\n        ('a',ST_GeomFromText('POLYGON((0 0,1 0,0 1,0 0))')),\n        ('b',ST_GeomFromText('POLYGON((0 0,4 0,0 2,0 0))')),\n        ('b',ST_GeomFromText('POLYGON((0 0,1 0,0 1,0 0))'))\n) SELECT grp, ST_Area(ST_ConvexHull(ST_Collect(g))) AS area FROM src GROUP BY grp ORDER BY grp",
+    "polygon_grouped_hull": "WITH src(grp,g) AS (\n VALUES ('a',ST_GeomFromText('POLYGON((0 0,3 0,0 2,0 0))')),\n        ('a',ST_GeomFromText('POLYGON((0 0,1 0,0 1,0 0))')),\n        ('b',ST_GeomFromText('POLYGON((0 0,4 0,0 2,0 0))')),\n        ('b',ST_GeomFromText('POLYGON((0 0,1 0,0 1,0 0))'))\n) SELECT grp, ST_Area(ST_ConvexHull(ST_Collect(g))) AS area, ST_GeometryType(ST_Collect(g)) FROM src GROUP BY grp ORDER BY grp",
+    "multi_family_collect": "WITH src(grp,ord,g) AS (\n VALUES ('line',1,ST_GeomFromText('MULTILINESTRING((0 0,1 1),(2 2,3 3))')),\n        ('line',2,ST_GeomFromText('LINESTRING(0 0,2 2)')),\n        ('point',1,ST_GeomFromText('MULTIPOINT((0 0),(1 1))')),\n        ('point',2,ST_GeomFromText('POINT(2 2)')),\n        ('mixed',1,ST_GeomFromText('MULTIPOINT((0 0),(1 1))')),\n        ('mixed',2,ST_GeomFromText('MULTILINESTRING((0 0,1 1))'))\n) SELECT grp, ST_GeometryType(c), ST_NPoints(c), ST_NumGeometries(c), ST_AsText(c) FROM (SELECT grp,ST_Collect(g ORDER BY ord) AS c FROM src GROUP BY grp) t ORDER BY grp",
+    "all_empty_envelope_only": "WITH src(grp,g) AS (\n VALUES ('empty',ST_GeomFromText('POINT EMPTY')),('empty',ST_GeomFromText('POINT EMPTY')),\n        ('null',NULL::geometry),('mixed',ST_GeomFromText('POINT EMPTY')),('mixed',NULL::geometry)\n) SELECT grp, ST_AsText(ST_Envelope(ST_Collect(g))) FROM src GROUP BY grp ORDER BY grp",
+    "all_empty_members_and_envelope": "WITH src(grp,g) AS (\n VALUES ('empty',ST_GeomFromText('POINT EMPTY')),('empty',ST_GeomFromText('POINT EMPTY')),\n        ('null',NULL::geometry),('mixed',ST_GeomFromText('POINT EMPTY')),('mixed',NULL::geometry)\n) SELECT grp, ST_AsText(ST_Envelope(ST_Collect(g))),ST_AsText(ST_Collect(g)) FROM src GROUP BY grp ORDER BY grp"
+  },
+  "sha256": {
+    "reference-request.sql": "78a1ba9a9b024d14234b3926be681f1a6a6d41ef9d332ee5de0822b7cfe1db15"
+  }
+}

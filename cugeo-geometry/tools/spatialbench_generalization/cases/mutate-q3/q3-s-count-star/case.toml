@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+parent = "Q3"
+class = "surface"
+expect = "same-as-parent"
+why = "COUNT(*) instead of COUNT(non-null key)"
+
+[admission]
+outcome = "admit"
+
+[compare]
+oracle = "sedonadb,duckdb"
+order = "ordered"
+ties = "none"
+values = "float"
+equivalence = "fixture"
+requires = ["non-null trip.t_tripkey"]

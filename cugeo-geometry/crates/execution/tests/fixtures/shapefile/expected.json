@@ -1,0 +1,1393 @@
+{
+ "regions": {
+  "shape_type": 5,
+  "fields": [
+   {
+    "name": "ID",
+    "type": "N",
+    "width": 18,
+    "decimals": 0
+   },
+   {
+    "name": "CODE",
+    "type": "N",
+    "width": 9,
+    "decimals": 0
+   },
+   {
+    "name": "RATIO",
+    "type": "N",
+    "width": 12,
+    "decimals": 4
+   },
+   {
+    "name": "NAME",
+    "type": "C",
+    "width": 24,
+    "decimals": 0
+   },
+   {
+    "name": "FLAG",
+    "type": "L",
+    "width": 1,
+    "decimals": 0
+   },
+   {
+    "name": "DAY",
+    "type": "D",
+    "width": 8,
+    "decimals": 0
+   },
+   {
+    "name": "WIDE",
+    "type": "N",
+    "width": 20,
+    "decimals": 0
+   }
+  ],
+  "records": [
+   {
+    "wkt": "MULTIPOLYGON (((0 0, 0 10, 10 10, 10 0, 0 0), (2 2, 4 2, 4 4, 2 4, 2 2)), ((20 0, 20 5, 25 5, 25 0, 20 0)))",
+    "deleted": false,
+    "attributes": {
+     "ID": 1,
+     "CODE": 7,
+     "RATIO": 1.5,
+     "NAME": "zero-ünï",
+     "FLAG": true,
+     "DAY": "2024-01-31",
+     "WIDE": 12345678901234567890
+    }
+   },
+   {
+    "wkt": null,
+    "deleted": false,
+    "attributes": {
+     "ID": 2,
+     "CODE": null,
+     "RATIO": null,
+     "NAME": null,
+     "FLAG": null,
+     "DAY": null,
+     "WIDE": null
+    }
+   },
+   {
+    "wkt": "MULTIPOLYGON (((0 0, 0 100, 100 100, 100 0, 0 0), (10 10, 90 10, 90 90, 10 90, 10 10)), ((20 20, 20 80, 80 80, 80 20, 20 20), (40 40, 50 40, 50 50, 40 50, 40 40)))",
+    "deleted": false,
+    "attributes": {
+     "ID": 3,
+     "CODE": -42,
+     "RATIO": -0.0625,
+     "NAME": "lake",
+     "FLAG": false,
+     "DAY": "1999-12-31",
+     "WIDE": 1
+    }
+   },
+   {
+    "wkt": "POLYGON ((3 3, 6 3, 6 6, 3 6, 3 3))",
+    "deleted": false,
+    "attributes": {
+     "ID": 4,
+     "CODE": 999999999,
+     "RATIO": 1234567.8912,
+     "NAME": "Ωmega",
+     "FLAG": true,
+     "DAY": "2000-02-29",
+     "WIDE": -5
+    }
+   },
+   {
+    "wkt": "POLYGON ((0 0, 0 4, 4 4, 4 0, 0 0))",
+    "deleted": false,
+    "attributes": {
+     "ID": 5,
+     "CODE": -99999999,
+     "RATIO": 0.0,
+     "NAME": "lead",
+     "FLAG": false,
+     "DAY": "1970-01-01",
+     "WIDE": 0
+    }
+   },
+   {
+    "wkt": "MULTIPOLYGON (((200 0, 200 10, 210 10, 210 0, 200 0), (201 1, 203 1, 203 3, 201 3, 201 1)), ((220 0, 220 10, 230 10, 230 0, 220 0), (221 1, 223 1, 223 3, 221 3, 221 1)))",
+    "deleted": false,
+    "attributes": {
+     "ID": -99999999999999999,
+     "CODE": 0,
+     "RATIO": 3.25,
+     "NAME": "tail",
+     "FLAG": true,
+     "DAY": "2026-09-29",
+     "WIDE": 7
+    }
+   }
+  ]
+ },
+ "srid_points": {
+  "shape_type": 1,
+  "fields": [
+   {
+    "name": "ID",
+    "type": "N",
+    "width": 18,
+    "decimals": 0
+   }
+  ],
+  "records": [
+   {
+    "wkt": "POINT (1 2)",
+    "deleted": false,
+    "attributes": {
+     "ID": 1
+    }
+   },
+   {
+    "wkt": null,
+    "deleted": false,
+    "attributes": {
+     "ID": 2
+    }
+   },
+   {
+    "wkt": "POINT (1 2)",
+    "deleted": false,
+    "attributes": {
+     "ID": 3
+    }
+   }
+  ]
+ },
+ "points": {
+  "shape_type": 1,
+  "fields": [
+   {
+    "name": "ID",
+    "type": "N",
+    "width": 18,
+    "decimals": 0
+   },
+   {
+    "name": "NAME",
+    "type": "C",
+    "width": 16,
+    "decimals": 0
+   }
+  ],
+  "records": [
+   {
+    "wkt": "POINT (-111.76 34.87)",
+    "deleted": false,
+    "attributes": {
+     "ID": 1,
+     "NAME": "pt0-€Š"
+    }
+   },
+   {
+    "wkt": "POINT (-111.75 34.875)",
+    "deleted": false,
+    "attributes": {
+     "ID": 2,
+     "NAME": "pt1"
+    }
+   },
+   {
+    "wkt": "POINT (-111.74000000000001 34.879999999999995)",
+    "deleted": false,
+    "attributes": {
+     "ID": 3,
+     "NAME": "pt2"
+    }
+   },
+   {
+    "wkt": "POINT (-111.73 34.885)",
+    "deleted": false,
+    "attributes": {
+     "ID": 4,
+     "NAME": "pt3"
+    }
+   },
+   {
+    "wkt": "POINT (-111.72 34.89)",
+    "deleted": false,
+    "attributes": {
+     "ID": 5,
+     "NAME": "pt4"
+    }
+   },
+   {
+    "wkt": "POINT (-111.71000000000001 34.894999999999996)",
+    "deleted": false,
+    "attributes": {
+     "ID": 6,
+     "NAME": "pt5-€Š"
+    }
+   },
+   {
+    "wkt": "POINT (-111.7 34.9)",
+    "deleted": false,
+    "attributes": {
+     "ID": 7,
+     "NAME": "pt6"
+    }
+   },
+   {
+    "wkt": "POINT (-111.69000000000001 34.87)",
+    "deleted": false,
+    "attributes": {
+     "ID": 8,
+     "NAME": "pt7"
+    }
+   },
+   {
+    "wkt": "POINT (-111.68 34.875)",
+    "deleted": false,
+    "attributes": {
+     "ID": 9,
+     "NAME": "pt8"
+    }
+   },
+   {
+    "wkt": "POINT (-111.67 34.879999999999995)",
+    "deleted": false,
+    "attributes": {
+     "ID": 10,
+     "NAME": "pt9"
+    }
+   },
+   {
+    "wkt": "POINT (-111.66000000000001 34.885)",
+    "deleted": false,
+    "attributes": {
+     "ID": 11,
+     "NAME": "pt10-€Š"
+    }
+   },
+   {
+    "wkt": "POINT (-111.65 34.89)",
+    "deleted": false,
+    "attributes": {
+     "ID": 12,
+     "NAME": "pt11"
+    }
+   },
+   {
+    "wkt": "POINT (-111.64 34.894999999999996)",
+    "deleted": false,
+    "attributes": {
+     "ID": 13,
+     "NAME": "pt12"
+    }
+   },
+   {
+    "wkt": "POINT (-111.63000000000001 34.9)",
+    "deleted": false,
+    "attributes": {
+     "ID": 14,
+     "NAME": "pt13"
+    }
+   },
+   {
+    "wkt": "POINT (-111.62 34.87)",
+    "deleted": false,
+    "attributes": {
+     "ID": 15,
+     "NAME": "pt14"
+    }
+   },
+   {
+    "wkt": "POINT (-111.61 34.875)",
+    "deleted": false,
+    "attributes": {
+     "ID": 16,
+     "NAME": "pt15-€Š"
+    }
+   },
+   {
+    "wkt": "POINT (-111.60000000000001 34.879999999999995)",
+    "deleted": false,
+    "attributes": {
+     "ID": 17,
+     "NAME": "pt16"
+    }
+   },
+   {
+    "wkt": "POINT (-111.59 34.885)",
+    "deleted": false,
+    "attributes": {
+     "ID": 18,
+     "NAME": "pt17"
+    }
+   },
+   {
+    "wkt": "POINT (-111.58 34.89)",
+    "deleted": false,
+    "attributes": {
+     "ID": 19,
+     "NAME": "pt18"
+    }
+   },
+   {
+    "wkt": "POINT (-111.57000000000001 34.894999999999996)",
+    "deleted": false,
+    "attributes": {
+     "ID": 20,
+     "NAME": "pt19"
+    }
+   },
+   {
+    "wkt": "POINT (-111.56 34.9)",
+    "deleted": false,
+    "attributes": {
+     "ID": 21,
+     "NAME": "pt20-€Š"
+    }
+   },
+   {
+    "wkt": "POINT (-111.55000000000001 34.87)",
+    "deleted": false,
+    "attributes": {
+     "ID": 22,
+     "NAME": "pt21"
+    }
+   },
+   {
+    "wkt": "POINT (-111.54 34.875)",
+    "deleted": false,
+    "attributes": {
+     "ID": 23,
+     "NAME": "pt22"
+    }
+   },
+   {
+    "wkt": "POINT (-111.53 34.879999999999995)",
+    "deleted": false,
+    "attributes": {
+     "ID": 24,
+     "NAME": "pt23"
+    }
+   },
+   {
+    "wkt": "POINT (-111.52000000000001 34.885)",
+    "deleted": false,
+    "attributes": {
+     "ID": 25,
+     "NAME": "pt24"
+    }
+   },
+   {
+    "wkt": "POINT (-111.51 34.89)",
+    "deleted": false,
+    "attributes": {
+     "ID": 26,
+     "NAME": "pt25-€Š"
+    }
+   },
+   {
+    "wkt": "POINT (-111.5 34.894999999999996)",
+    "deleted": false,
+    "attributes": {
+     "ID": 27,
+     "NAME": "pt26"
+    }
+   },
+   {
+    "wkt": "POINT (-111.49000000000001 34.9)",
+    "deleted": false,
+    "attributes": {
+     "ID": 28,
+     "NAME": "pt27"
+    }
+   },
+   {
+    "wkt": "POINT (-111.48 34.87)",
+    "deleted": false,
+    "attributes": {
+     "ID": 29,
+     "NAME": "pt28"
+    }
+   },
+   {
+    "wkt": "POINT (-111.47 34.875)",
+    "deleted": false,
+    "attributes": {
+     "ID": 30,
+     "NAME": "pt29"
+    }
+   },
+   {
+    "wkt": "POINT (-111.46000000000001 34.879999999999995)",
+    "deleted": false,
+    "attributes": {
+     "ID": 31,
+     "NAME": "pt30-€Š"
+    }
+   },
+   {
+    "wkt": "POINT (-111.45 34.885)",
+    "deleted": false,
+    "attributes": {
+     "ID": 32,
+     "NAME": "pt31"
+    }
+   },
+   {
+    "wkt": "POINT (-111.44000000000001 34.89)",
+    "deleted": false,
+    "attributes": {
+     "ID": 33,
+     "NAME": "pt32"
+    }
+   },
+   {
+    "wkt": "POINT (-111.43 34.894999999999996)",
+    "deleted": false,
+    "attributes": {
+     "ID": 34,
+     "NAME": "pt33"
+    }
+   },
+   {
+    "wkt": "POINT (-111.42 34.9)",
+    "deleted": false,
+    "attributes": {
+     "ID": 35,
+     "NAME": "pt34"
+    }
+   },
+   {
+    "wkt": "POINT (-111.41000000000001 34.87)",
+    "deleted": false,
+    "attributes": {
+     "ID": 36,
+     "NAME": "pt35-€Š"
+    }
+   },
+   {
+    "wkt": "POINT (-111.4 34.875)",
+    "deleted": false,
+    "attributes": {
+     "ID": 37,
+     "NAME": "pt36"
+    }
+   },
+   {
+    "wkt": "POINT (-111.39 34.879999999999995)",
+    "deleted": false,
+    "attributes": {
+     "ID": 38,
+     "NAME": "pt37"
+    }
+   },
+   {
+    "wkt": "POINT (-111.38000000000001 34.885)",
+    "deleted": false,
+    "attributes": {
+     "ID": 39,
+     "NAME": "pt38"
+    }
+   },
+   {
+    "wkt": "POINT (-111.37 34.89)",
+    "deleted": false,
+    "attributes": {
+     "ID": 40,
+     "NAME": "pt39"
+    }
+   }
+  ]
+ },
+ "lines_z": {
+  "shape_type": 13,
+  "fields": [
+   {
+    "name": "ID",
+    "type": "N",
+    "width": 10,
+    "decimals": 0
+   },
+   {
+    "name": "NAME",
+    "type": "C",
+    "width": 8,
+    "decimals": 0
+   }
+  ],
+  "records": [
+   {
+    "wkt": "LINESTRING ZM (0 0 0 1000, 1 1 11 1001, 2 0 20 1002)",
+    "deleted": false,
+    "attributes": {
+     "ID": 1,
+     "NAME": "é-ß"
+    }
+   },
+   {
+    "wkt": "MULTILINESTRING ZM ((0 0 0 1000, 1 1 11 1001), (5 5 55 1005, 6 6 66 1006, 7 5 75 1007))",
+    "deleted": false,
+    "attributes": {
+     "ID": 2,
+     "NAME": "ÿ"
+    }
+   },
+   {
+    "wkt": null,
+    "deleted": false,
+    "attributes": {
+     "ID": 3,
+     "NAME": null
+    }
+   },
+   {
+    "wkt": "LINESTRING Z (3 3 33, 4 3 43)",
+    "deleted": false,
+    "attributes": {
+     "ID": 4,
+     "NAME": "plain"
+    }
+   }
+  ]
+ },
+ "multipoint_m": {
+  "shape_type": 28,
+  "fields": [
+   {
+    "name": "ID",
+    "type": "N",
+    "width": 4,
+    "decimals": 0
+   }
+  ],
+  "records": [
+   {
+    "wkt": "MULTIPOINT M ((1 2 1001))",
+    "deleted": false,
+    "attributes": {
+     "ID": 1
+    }
+   },
+   {
+    "wkt": "MULTIPOINT M ((0 0 1000), (1 1 1001), (2 0 1002))",
+    "deleted": false,
+    "attributes": {
+     "ID": 2
+    }
+   },
+   {
+    "wkt": null,
+    "deleted": false,
+    "attributes": {
+     "ID": 3
+    }
+   }
+  ]
+ },
+ "deleted": {
+  "shape_type": 1,
+  "fields": [
+   {
+    "name": "ID",
+    "type": "N",
+    "width": 18,
+    "decimals": 0
+   },
+   {
+    "name": "NAME",
+    "type": "C",
+    "width": 16,
+    "decimals": 0
+   }
+  ],
+  "records": [
+   {
+    "wkt": "POINT (-111.76 34.87)",
+    "deleted": false,
+    "attributes": {
+     "ID": 1,
+     "NAME": "pt0-€Š"
+    }
+   },
+   {
+    "wkt": "POINT (-111.75 34.875)",
+    "deleted": true,
+    "attributes": {
+     "ID": 2,
+     "NAME": "pt1"
+    }
+   },
+   {
+    "wkt": "POINT (-111.74000000000001 34.879999999999995)",
+    "deleted": false,
+    "attributes": {
+     "ID": 3,
+     "NAME": "pt2"
+    }
+   },
+   {
+    "wkt": "POINT (-111.73 34.885)",
+    "deleted": true,
+    "attributes": {
+     "ID": 4,
+     "NAME": "pt3"
+    }
+   },
+   {
+    "wkt": "POINT (-111.72 34.89)",
+    "deleted": false,
+    "attributes": {
+     "ID": 5,
+     "NAME": "pt4"
+    }
+   }
+  ]
+ },
+ "unknown_cpg": {
+  "shape_type": 1,
+  "fields": [
+   {
+    "name": "NAME",
+    "type": "C",
+    "width": 8,
+    "decimals": 0
+   }
+  ],
+  "records": [
+   {
+    "wkt": "POINT (-111.76 34.87)",
+    "deleted": false,
+    "attributes": {
+     "NAME": "a"
+    }
+   },
+   {
+    "wkt": "POINT (-111.75 34.875)",
+    "deleted": false,
+    "attributes": {
+     "NAME": "b"
+    }
+   }
+  ]
+ },
+ "ldid_latin1": {
+  "shape_type": 1,
+  "fields": [
+   {
+    "name": "NAME",
+    "type": "C",
+    "width": 8,
+    "decimals": 0
+   }
+  ],
+  "records": [
+   {
+    "wkt": "POINT (-111.76 34.87)",
+    "deleted": false,
+    "attributes": {
+     "NAME": "café"
+    }
+   },
+   {
+    "wkt": "POINT (-111.75 34.875)",
+    "deleted": false,
+    "attributes": {
+     "NAME": "b"
+    }
+   }
+  ]
+ },
+ "nocpg_nonascii": {
+  "shape_type": 1,
+  "fields": [
+   {
+    "name": "NAME",
+    "type": "C",
+    "width": 8,
+    "decimals": 0
+   }
+  ],
+  "records": [
+   {
+    "wkt": "POINT (-111.76 34.87)",
+    "deleted": false,
+    "attributes": {
+     "NAME": "ok"
+    }
+   },
+   {
+    "wkt": "POINT (-111.75 34.875)",
+    "deleted": false,
+    "attributes": {
+     "NAME": "café"
+    }
+   }
+  ]
+ },
+ "bad_numeric": {
+  "shape_type": 1,
+  "fields": [
+   {
+    "name": "ID",
+    "type": "N",
+    "width": 6,
+    "decimals": 0
+   }
+  ],
+  "records": [
+   {
+    "wkt": "POINT (-111.76 34.87)",
+    "deleted": false,
+    "attributes": {
+     "ID": 1
+    }
+   },
+   {
+    "wkt": "POINT (-111.75 34.875)",
+    "deleted": false,
+    "attributes": {
+     "ID": null
+    }
+   }
+  ]
+ },
+ "numbers": {
+  "shape_type": 1,
+  "fields": [
+   {
+    "name": "F",
+    "type": "F",
+    "width": 24,
+    "decimals": 8
+   },
+   {
+    "name": "DEC",
+    "type": "N",
+    "width": 10,
+    "decimals": 3
+   },
+   {
+    "name": "SMALL",
+    "type": "N",
+    "width": 4,
+    "decimals": 0
+   },
+   {
+    "name": "DAY",
+    "type": "D",
+    "width": 8,
+    "decimals": 0
+   },
+   {
+    "name": "OK",
+    "type": "L",
+    "width": 1,
+    "decimals": 0
+   },
+   {
+    "name": "LONG",
+    "type": "C",
+    "width": 300,
+    "decimals": 0
+   }
+  ],
+  "records": [
+   {
+    "wkt": "POINT (-111.76 34.87)",
+    "deleted": false,
+    "attributes": {
+     "F": 1.2345678901234568e+18,
+     "DEC": 1.5,
+     "SMALL": 7,
+     "DAY": null,
+     "OK": null,
+     "LONG": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxé-end"
+    }
+   },
+   {
+    "wkt": "POINT (-111.75 34.875)",
+    "deleted": false,
+    "attributes": {
+     "F": 0.1,
+     "DEC": -0.5,
+     "SMALL": null,
+     "DAY": "1900-01-01",
+     "OK": true,
+     "LONG": "pad"
+    }
+   },
+   {
+    "wkt": "POINT (-111.74000000000001 34.879999999999995)",
+    "deleted": false,
+    "attributes": {
+     "F": -9007199254740992.0,
+     "DEC": 12.0,
+     "SMALL": -999,
+     "DAY": null,
+     "OK": false,
+     "LONG": "nul"
+    }
+   },
+   {
+    "wkt": "POINT (-111.73 34.885)",
+    "deleted": false,
+    "attributes": {
+     "F": 123456789.01234567,
+     "DEC": 1.5,
+     "SMALL": 0,
+     "DAY": "9999-12-31",
+     "OK": null,
+     "LONG": null
+    }
+   },
+   {
+    "wkt": "POINT (-111.72 34.89)",
+    "deleted": false,
+    "attributes": {
+     "F": null,
+     "DEC": null,
+     "SMALL": null,
+     "DAY": null,
+     "OK": null,
+     "LONG": "a"
+    }
+   },
+   {
+    "wkt": "POINT (-111.71000000000001 34.894999999999996)",
+    "deleted": false,
+    "attributes": {
+     "F": 0.0025,
+     "DEC": 0.0,
+     "SMALL": 1,
+     "DAY": "1970-01-02",
+     "OK": true,
+     "LONG": "b"
+    }
+   },
+   {
+    "wkt": "POINT (-111.7 34.9)",
+    "deleted": false,
+    "attributes": {
+     "F": 0.30000000000000004,
+     "DEC": -1.001,
+     "SMALL": -1,
+     "DAY": "1969-12-31",
+     "OK": false,
+     "LONG": "c"
+    }
+   },
+   {
+    "wkt": "POINT (-111.69000000000001 34.87)",
+    "deleted": false,
+    "attributes": {
+     "F": -0.0,
+     "DEC": 99999.999,
+     "SMALL": 9999,
+     "DAY": "2024-02-29",
+     "OK": true,
+     "LONG": "d"
+    }
+   }
+  ]
+ },
+ "bad_values": {
+  "shape_type": 1,
+  "fields": [
+   {
+    "name": "BADF",
+    "type": "F",
+    "width": 12,
+    "decimals": 2
+   },
+   {
+    "name": "BADD",
+    "type": "D",
+    "width": 8,
+    "decimals": 0
+   },
+   {
+    "name": "BADL",
+    "type": "L",
+    "width": 1,
+    "decimals": 0
+   },
+   {
+    "name": "BADN",
+    "type": "N",
+    "width": 6,
+    "decimals": 0
+   },
+   {
+    "name": "BADDEC",
+    "type": "N",
+    "width": 8,
+    "decimals": 2
+   },
+   {
+    "name": "BADU",
+    "type": "C",
+    "width": 4,
+    "decimals": 0
+   },
+   {
+    "name": "RANGE",
+    "type": "F",
+    "width": 12,
+    "decimals": 2
+   }
+  ],
+  "records": [
+   {
+    "wkt": "POINT (-111.76 34.87)",
+    "deleted": false,
+    "attributes": {
+     "BADF": 1.5,
+     "BADD": "2020-01-01",
+     "BADL": true,
+     "BADN": 1,
+     "BADDEC": 1.25,
+     "BADU": "ok",
+     "RANGE": 1.0
+    }
+   },
+   {
+    "wkt": "POINT (-111.75 34.875)",
+    "deleted": false,
+    "attributes": {
+     "BADF": null,
+     "BADD": null,
+     "BADL": null,
+     "BADN": null,
+     "BADDEC": null,
+     "BADU": null,
+     "RANGE": null
+    }
+   },
+   {
+    "wkt": "POINT (-111.74000000000001 34.879999999999995)",
+    "deleted": false,
+    "attributes": {
+     "BADF": 2.5,
+     "BADD": "2020-01-02",
+     "BADL": false,
+     "BADN": 2,
+     "BADDEC": 2.5,
+     "BADU": "ok",
+     "RANGE": 2.0
+    }
+   }
+  ]
+ },
+ "bad_cp1252": {
+  "shape_type": 1,
+  "fields": [
+   {
+    "name": "NAME",
+    "type": "C",
+    "width": 4,
+    "decimals": 0
+   }
+  ],
+  "records": [
+   {
+    "wkt": "POINT (-111.76 34.87)",
+    "deleted": false,
+    "attributes": {
+     "NAME": "ok"
+    }
+   },
+   {
+    "wkt": "POINT (-111.75 34.875)",
+    "deleted": false,
+    "attributes": {
+     "NAME": null
+    }
+   }
+  ]
+ },
+ "exponents": {
+  "shape_type": 1,
+  "fields": [
+   {
+    "name": "E19",
+    "type": "N",
+    "width": 19,
+    "decimals": 11
+   },
+   {
+    "name": "I9",
+    "type": "N",
+    "width": 9,
+    "decimals": 0
+   },
+   {
+    "name": "I18",
+    "type": "N",
+    "width": 18,
+    "decimals": 0
+   },
+   {
+    "name": "DEC",
+    "type": "N",
+    "width": 10,
+    "decimals": 3
+   }
+  ],
+  "records": [
+   {
+    "wkt": "POINT (-111.76 34.87)",
+    "deleted": false,
+    "attributes": {
+     "E19": 12345.6789,
+     "I9": 1500,
+     "I18": 12345000000,
+     "DEC": 0.001
+    }
+   },
+   {
+    "wkt": "POINT (-111.75 34.875)",
+    "deleted": false,
+    "attributes": {
+     "E19": -1.0,
+     "I9": -120,
+     "I18": -500,
+     "DEC": 1.5
+    }
+   },
+   {
+    "wkt": "POINT (-111.74000000000001 34.879999999999995)",
+    "deleted": false,
+    "attributes": {
+     "E19": 0.0,
+     "I9": 999999000,
+     "I18": 0,
+     "DEC": 2.5
+    }
+   },
+   {
+    "wkt": "POINT (-111.73 34.885)",
+    "deleted": false,
+    "attributes": {
+     "E19": null,
+     "I9": null,
+     "I18": null,
+     "DEC": null
+    }
+   }
+  ]
+ },
+ "bad_exponents": {
+  "shape_type": 1,
+  "fields": [
+   {
+    "name": "XI",
+    "type": "N",
+    "width": 9,
+    "decimals": 0
+   },
+   {
+    "name": "XD",
+    "type": "N",
+    "width": 10,
+    "decimals": 3
+   },
+   {
+    "name": "XR",
+    "type": "N",
+    "width": 9,
+    "decimals": 0
+   },
+   {
+    "name": "XE",
+    "type": "N",
+    "width": 9,
+    "decimals": 0
+   }
+  ],
+  "records": [
+   {
+    "wkt": "POINT (-111.76 34.87)",
+    "deleted": false,
+    "attributes": {
+     "XI": 1,
+     "XD": 1.0,
+     "XR": 1,
+     "XE": 1
+    }
+   },
+   {
+    "wkt": "POINT (-111.75 34.875)",
+    "deleted": false,
+    "attributes": {
+     "XI": null,
+     "XD": null,
+     "XR": null,
+     "XE": null
+    }
+   },
+   {
+    "wkt": "POINT (-111.74000000000001 34.879999999999995)",
+    "deleted": false,
+    "attributes": {
+     "XI": 2,
+     "XD": 2.0,
+     "XR": 2,
+     "XE": 2
+    }
+   }
+  ]
+ },
+ "wide_decimals": {
+  "shape_type": 1,
+  "fields": [
+   {
+    "name": "ID",
+    "type": "N",
+    "width": 4,
+    "decimals": 0
+   },
+   {
+    "name": "W19",
+    "type": "N",
+    "width": 19,
+    "decimals": 0
+   },
+   {
+    "name": "W19S",
+    "type": "N",
+    "width": 20,
+    "decimals": 4
+   },
+   {
+    "name": "W38",
+    "type": "N",
+    "width": 38,
+    "decimals": 0
+   },
+   {
+    "name": "W38S",
+    "type": "N",
+    "width": 39,
+    "decimals": 10
+   }
+  ],
+  "records": [
+   {
+    "wkt": "POINT (-111.76 34.87)",
+    "deleted": false,
+    "attributes": {
+     "ID": 1,
+     "W19": "9999999999999999999",
+     "W19S": "999999999999999.9999",
+     "W38": "99999999999999999999999999999999999999",
+     "W38S": "9999999999999999999999999999.9999999999"
+    }
+   },
+   {
+    "wkt": "POINT (-111.75 34.875)",
+    "deleted": false,
+    "attributes": {
+     "ID": 2,
+     "W19": "-999999999999999999",
+     "W19S": "-99999999999999.9999",
+     "W38": "-9999999999999999999999999999999999999",
+     "W38S": "-999999999999999999999999999.9999999999"
+    }
+   },
+   {
+    "wkt": "POINT (-111.74000000000001 34.879999999999995)",
+    "deleted": false,
+    "attributes": {
+     "ID": 3,
+     "W19": null,
+     "W19S": null,
+     "W38": null,
+     "W38S": null
+    }
+   },
+   {
+    "wkt": "POINT (-111.73 34.885)",
+    "deleted": false,
+    "attributes": {
+     "ID": 4,
+     "W19": "9223372036854775808",
+     "W19S": "-0.0001",
+     "W38": "1.5E+30",
+     "W38S": "1E-10"
+    }
+   },
+   {
+    "wkt": "POINT (-111.72 34.89)",
+    "deleted": false,
+    "attributes": {
+     "ID": 5,
+     "W19": "0",
+     "W19S": "0.0000",
+     "W38": "-18446744073709551616",
+     "W38S": null
+    }
+   },
+   {
+    "wkt": "POINT (-111.71000000000001 34.894999999999996)",
+    "deleted": false,
+    "attributes": {
+     "ID": 6,
+     "W19": "1",
+     "W19S": "1.5",
+     "W38": "-1",
+     "W38S": "-1.5E-9"
+    }
+   },
+   {
+    "wkt": "POINT (-111.7 34.9)",
+    "deleted": false,
+    "attributes": {
+     "ID": 7,
+     "W19": "-1E+18",
+     "W19S": "-1E+14",
+     "W38": "-1E+37",
+     "W38S": "-1E+27"
+    }
+   }
+  ]
+ },
+ "bad_wide_decimals": {
+  "shape_type": 1,
+  "fields": [
+   {
+    "name": "N18",
+    "type": "N",
+    "width": 19,
+    "decimals": 2
+   },
+   {
+    "name": "W19",
+    "type": "N",
+    "width": 19,
+    "decimals": 0
+   },
+   {
+    "name": "W19S",
+    "type": "N",
+    "width": 20,
+    "decimals": 4
+   },
+   {
+    "name": "W38",
+    "type": "N",
+    "width": 38,
+    "decimals": 0
+   },
+   {
+    "name": "W38S",
+    "type": "N",
+    "width": 39,
+    "decimals": 10
+   }
+  ],
+  "records": [
+   {
+    "wkt": "POINT (-111.76 34.87)",
+    "deleted": false,
+    "attributes": {
+     "N18": 1.0,
+     "W19": 1,
+     "W19S": 1.0,
+     "W38": 1,
+     "W38S": 1.0
+    }
+   },
+   {
+    "wkt": "POINT (-111.75 34.875)",
+    "deleted": false,
+    "attributes": {
+     "N18": null,
+     "W19": null,
+     "W19S": null,
+     "W38": null,
+     "W38S": null
+    }
+   },
+   {
+    "wkt": "POINT (-111.74000000000001 34.879999999999995)",
+    "deleted": false,
+    "attributes": {
+     "N18": 2.0,
+     "W19": 2,
+     "W19S": 2.0,
+     "W38": 2,
+     "W38S": 2.0
+    }
+   }
+  ]
+ },
+ "grouping": {
+  "shape_type": 5,
+  "fields": [
+   {
+    "name": "CASE",
+    "type": "C",
+    "width": 16,
+    "decimals": 0
+   }
+  ],
+  "records": [
+   {
+    "wkt": "POLYGON ((0 0, 0 10, 10 10, 10 0, 0 0), (0 4, 2 4, 2 6, 0 6, 0 4), (8 8, 10 8, 10 10, 8 10, 8 8))",
+    "deleted": false,
+    "attributes": {
+     "CASE": "touch_edge"
+    }
+   },
+   {
+    "wkt": "MULTIPOLYGON (((0 0, 0 10, 10 10, 10 0, 0 0)), ((10 0, 10 10, 20 10, 20 0, 10 0), (10 4, 12 4, 12 6, 10 6, 10 4)))",
+    "deleted": false,
+    "attributes": {
+     "CASE": "shared_edge"
+    }
+   },
+   {
+    "wkt": "MULTIPOLYGON (((0 0, 0 100, 100 100, 100 0, 0 0)), ((10 10, 10 90, 90 90, 90 10, 10 10), (20 20, 30 20, 30 30, 20 30, 20 20)))",
+    "deleted": false,
+    "attributes": {
+     "CASE": "nested"
+    }
+   },
+   {
+    "wkt": "MULTIPOLYGON (((0 0, 0 10, 10 10, 10 0, 0 0), (2 2, 4 2, 4 4, 2 4, 2 2)), ((0 0, 0 10, 10 10, 10 0, 0 0)))",
+    "deleted": false,
+    "attributes": {
+     "CASE": "tie"
+    }
+   },
+   {
+    "wkt": "POLYGON ((0 0, 0 10, 10 10, 10 0, 0 0), (0 0, 10 0, 10 10, 0 10, 0 0))",
+    "deleted": false,
+    "attributes": {
+     "CASE": "same_ring"
+    }
+   },
+   {
+    "wkt": "MULTIPOLYGON (((0 0, 0 10, 10 10, 10 0, 0 0)), ((8 4, 12 4, 12 8, 8 8, 8 4)))",
+    "deleted": false,
+    "attributes": {
+     "CASE": "crossing"
+    }
+   },
+   {
+    "wkt": "MULTIPOLYGON (((0 0, 0 10, 10 10, 10 0, 0 0)), ((2 2, 3 3, 4 4, 2 2)), ((20 0, 21 0, 20 0, 20 0)))",
+    "deleted": false,
+    "attributes": {
+     "CASE": "zero_area"
+    }
+   },
+   {
+    "wkt": "MULTIPOLYGON (((30 0, 30 5, 35 5, 35 0, 30 0), (31 1, 33 1, 33 3, 31 3, 31 1)), ((0 0, 0 10, 10 10, 10 0, 0 0), (1 1, 3 1, 3 3, 1 3, 1 1)))",
+    "deleted": false,
+    "attributes": {
+     "CASE": "order"
+    }
+   }
+  ]
+ }
+}

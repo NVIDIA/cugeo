@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cugeo-raster.local/schemas/f1-corpus-v1.json",
+  "title": "cugeo-raster frozen F1 compact and scalable corpus",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "manifest_type", "corpus_kind", "corpus_id", "seed", "generator", "source", "tools", "access_contract", "tiff_codec_probes", "fixtures", "scalable_lanes"],
+  "properties": {
+    "$schema": {"const": "https://cugeo-raster.local/schemas/f1-corpus-v1.json"},
+    "schema_version": {"const": 1},
+    "manifest_type": {"const": "cugeo-raster-f1-corpus"},
+    "corpus_kind": {"enum": ["compact", "scalable"]},
+    "corpus_id": {"type": "string", "pattern": "^f1-(?:compact|scalable)-v1$"},
+    "seed": {"const": 20260917},
+    "generator": {"$ref": "#/$defs/generator"},
+    "source": {"$ref": "#/$defs/source"},
+    "tools": {"$ref": "#/$defs/tools"},
+    "access_contract": {"$ref": "#/$defs/access_contract"},
+    "tiff_codec_probes": {"$ref": "#/$defs/tiff_codec_probes"},
+    "fixtures": {"type": "array", "items": {"$ref": "#/$defs/fixture"}},
+    "scalable_lanes": {"type": "array", "items": {"$ref": "#/$defs/scalable_lane"}}
+  },
+  "allOf": [
+    {"if": {"properties": {"corpus_kind": {"const": "compact"}}}, "then": {"properties": {"fixtures": {"minItems": 1}, "scalable_lanes": {"maxItems": 0}}}},
+    {"if": {"properties": {"corpus_kind": {"const": "scalable"}}}, "then": {"properties": {"fixtures": {"maxItems": 0}, "scalable_lanes": {"minItems": 1}}}}
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "path": {"type": "string", "minLength": 1, "not": {"pattern": "^(?:/|[A-Za-z]:[\\\\/])"}},
+    "file": {
+      "type": "object", "additionalProperties": false,
+      "required": ["path", "sha256", "bytes"],
+      "properties": {"path": {"$ref": "#/$defs/path"}, "sha256": {"$ref": "#/$defs/sha256"}, "bytes": {"type": "integer", "minimum": 1}}
+    },
+    "ignored_file": {
+      "type": "object", "additionalProperties": false,
+      "required": ["ignored_path", "sha256", "bytes"],
+      "properties": {"ignored_path": {"type": "string", "pattern": "^benchmarks/data/generated/f1-corpus-v1/[^/]+$"}, "sha256": {"$ref": "#/$defs/sha256"}, "bytes": {"type": "integer", "minimum": 1}}
+    },
+    "generator": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "version", "path", "sha256", "bytes"],
+      "properties": {"id": {"const": "cugeo-raster-f1-corpus"}, "version": {"const": "1.0.0"}, "path": {"$ref": "#/$defs/path"}, "sha256": {"$ref": "#/$defs/sha256"}, "bytes": {"type": "integer", "minimum": 1}}
+    },
+    "source": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "origin", "revision", "retrieved_on", "license"],
+      "properties": {
+        "kind": {"const": "first-party"},
+        "origin": {"type": "string", "minLength": 1},
+        "revision": {"const": "f1-corpus-v1"},
+        "retrieved_on": {"const": "2026-09-17"},
+        "license": {
+          "type": "object", "additionalProperties": false,
+          "required": ["name", "url", "redistribution", "required_notice", "record"],
+          "properties": {"name": {"const": "Apache License 2.0"}, "url": {"const": "https://www.apache.org/licenses/LICENSE-2.0"}, "redistribution": {"const": "allowed"}, "required_notice": {"type": "null"}, "record": {"$ref": "#/$defs/file"}}
+        }
+      }
+    },
+    "tools": {
+      "type": "object", "additionalProperties": false,
+      "required": ["python", "numpy", "gdal", "gtiff_driver", "libtiff", "jpeg2000_driver"],
+      "properties": {
+        "python": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+        "numpy": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+"},
+        "gdal": {"const": "GDAL 3.8.4, released 2024/02/08"},
+        "gtiff_driver": {"const": "GTiff"},
+        "libtiff": {"const": "LIBTIFF, Version 4.5.1"},
+        "jpeg2000_driver": {"const": "JP2OpenJPEG"}
+      }
+    },
+    "access_contract": {
+      "type": "object", "additionalProperties": false,
+      "required": ["full", "square_windows", "odd_window", "locality", "batch_sizes", "physical_boundary_crossing_required", "automatic_overview_policy"],
+      "properties": {
+        "full": {"const": true}, "square_windows": {"const": [256, 512, 1024]}, "odd_window": {"const": [513, 769]},
+        "locality": {"const": ["disjoint", "50-percent-overlap", "repeated"]}, "batch_sizes": {"const": [1, 8, 64]},
+        "physical_boundary_crossing_required": {"const": true}, "automatic_overview_policy": {"const": false}
+      }
+    },
+    "tiff_codec_probes": {
+      "type": "object", "additionalProperties": false,
+      "required": ["driver", "advertised_compressions", "advertised_compressions_sha256", "results"],
+      "properties": {
+        "driver": {"const": "GTiff"},
+        "advertised_compressions": {"const": ["DEFLATE", "JPEG", "LZW", "PACKBITS", "ZSTD"]},
+        "advertised_compressions_sha256": {"$ref": "#/$defs/sha256"},
+        "results": {
+          "type": "array", "minItems": 4, "maxItems": 4,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["codec", "advertised", "compact_fixture_id", "classification", "blocker"],
+            "properties": {
+              "codec": {"enum": ["ZSTD", "PACKBITS", "JPEG", "JPEG2000"]}, "advertised": {"type": "boolean"},
+              "compact_fixture_id": {"type": ["string", "null"]}, "classification": {"enum": ["qualified-candidate", "generator-unavailable"]},
+              "blocker": {"type": ["string", "null"]}
+            }
+          }
+        }
+      }
+    },
+    "generation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "seed", "driver", "options", "inputs", "command"],
+      "properties": {
+        "kind": {"enum": ["generation", "mutation", "identity"]}, "seed": {"const": 20260917},
+        "driver": {"enum": ["GTiff", "JP2OpenJPEG"]}, "options": {"oneOf": [{"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}, {"type": "object", "minProperties": 1}]}, "inputs": {"type": "array", "minItems": 1, "maxItems": 1, "items": {"$ref": "#/$defs/file"}},
+        "command": {"const": ["python3", "scripts/generate_f1_corpus.py", "--compact"]}
+      }
+    },
+    "scalable_generation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "seed", "driver", "options", "inputs", "command", "runtime_dependency"],
+      "properties": {
+        "kind": {"const": "generation"}, "seed": {"const": 20260917}, "driver": {"enum": ["GTiff", "JP2OpenJPEG"]},
+        "options": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}, "inputs": {"type": "array", "minItems": 1, "maxItems": 1, "items": {"$ref": "#/$defs/file"}},
+        "command": {"const": ["python3", "scripts/generate_f1_corpus.py", "--scalable"]}, "runtime_dependency": {"const": false}
+      }
+    },
+    "structure": {
+      "type": "object", "additionalProperties": false,
+      "required": ["format_family", "container", "width", "height", "dtype", "sample_bits", "components", "byte_order", "organization", "planar_configuration", "compression", "predictor", "levels", "block", "component_structure", "progression", "code_block", "wavelet_transform", "quality", "geo_jp2", "gml_jp2"],
+      "properties": {
+        "format_family": {"enum": ["geotiff", "jpeg2000"]}, "container": {"enum": ["classic-tiff", "bigtiff", "jp2", "j2k"]},
+        "width": {"type": "integer", "minimum": 1}, "height": {"type": "integer", "minimum": 1}, "dtype": {"enum": ["uint8", "uint16", "float32"]},
+        "sample_bits": {"enum": [8, 16, 32]}, "components": {"enum": [1, 3, 4]}, "byte_order": {"enum": ["little", "big", "not-applicable"]},
+        "organization": {"enum": ["strip", "tile", "codestream"]}, "planar_configuration": {"enum": ["contiguous", "separate"]},
+        "compression": {"enum": ["none", "lzw", "deflate", "zstd", "packbits", "jpeg", "jpeg2000-reversible", "jpeg2000-irreversible"]},
+        "predictor": {"enum": ["none", "horizontal", "floating-point"]}, "levels": {"type": "integer", "minimum": 1},
+        "block": {"type": "array", "prefixItems": [{"type": "integer", "minimum": 1}, {"type": "integer", "minimum": 1}], "items": false},
+        "component_structure": {"type": "array", "minItems": 1, "maxItems": 4, "items": {"type": "object", "additionalProperties": false, "required": ["bits", "signed", "x_sampling", "y_sampling"], "properties": {"bits": {"type": "integer", "minimum": 1, "maximum": 32}, "signed": {"type": "boolean"}, "x_sampling": {"type": "integer", "minimum": 1}, "y_sampling": {"type": "integer", "minimum": 1}}}},
+        "progression": {"enum": [null, "LRCP", "RLCP", "RPCL", "PCRL", "CPRL"]}, "code_block": {"oneOf": [{"type": "null"}, {"type": "array", "prefixItems": [{"type": "integer", "minimum": 4}, {"type": "integer", "minimum": 4}], "items": false}]},
+        "wavelet_transform": {"enum": [null, "reversible-5x3", "irreversible-9x7"]}, "quality": {"type": ["integer", "null"], "minimum": 1, "maximum": 100}, "geo_jp2": {"type": ["boolean", "null"]}, "gml_jp2": {"type": ["boolean", "null"]}
+      }
+    },
+    "metadata": {
+      "type": "object", "additionalProperties": false,
+      "required": ["width", "height", "bands", "geotransform", "crs_authority", "area_or_point", "nodata", "scale", "offset", "color_interpretation", "mask_flags", "native_band_order", "radiometric_application"],
+      "properties": {
+        "width": {"type": "integer", "minimum": 1}, "height": {"type": "integer", "minimum": 1}, "bands": {"enum": [1, 3, 4]},
+        "geotransform": {"oneOf": [{"type": "null"}, {"type": "array", "minItems": 6, "maxItems": 6, "items": {"type": "number"}}]},
+        "crs_authority": {"type": ["string", "null"]}, "area_or_point": {"type": ["string", "null"]},
+        "nodata": {"type": "array", "items": {"type": ["number", "null"]}}, "scale": {"type": "array", "items": {"type": ["number", "null"]}}, "offset": {"type": "array", "items": {"type": ["number", "null"]}},
+        "color_interpretation": {"type": "array", "items": {"type": "string"}}, "mask_flags": {"type": "array", "items": {"type": "integer"}},
+        "native_band_order": {"type": "array", "items": {"type": "integer", "minimum": 1}}, "radiometric_application": {"const": "none"}
+      }
+    },
+    "tolerance": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "absolute", "relative_full_scale", "psnr_db_min", "observed_max_absolute", "observed_relative_full_scale", "observed_psnr_db"],
+      "properties": {"kind": {"enum": ["exact", "lossy"]}, "absolute": {"type": "number", "minimum": 0}, "relative_full_scale": {"type": "number", "minimum": 0}, "psnr_db_min": {"type": ["number", "null"]}, "observed_max_absolute": {"type": "number", "minimum": 0}, "observed_relative_full_scale": {"type": "number", "minimum": 0}, "observed_psnr_db": {"type": ["number", "null"]}}
+    },
+    "selection": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "window", "level", "oracle", "producer", "layout", "tolerance", "independent_formula_sha256", "comparison_reference", "oracle_basis"],
+      "properties": {
+        "kind": {"enum": ["full", "odd", "edge", "physical-boundary-crossing", "overview", "resolution", "center-32", "edge-48", "odd-33x47"]},
+        "window": {"type": "array", "prefixItems": [{"type": "integer", "minimum": 0}, {"type": "integer", "minimum": 0}, {"type": "integer", "minimum": 1}, {"type": "integer", "minimum": 1}], "items": false},
+        "level": {"type": "integer", "minimum": 0}, "oracle": {"$ref": "#/$defs/file"},
+        "producer": {"type": "object", "additionalProperties": false, "required": ["name", "version", "required_driver", "observed_driver"], "properties": {"name": {"const": "GDAL"}, "version": {"const": "GDAL 3.8.4"}, "required_driver": {"enum": ["GTiff", "JP2OpenJPEG"]}, "observed_driver": {"enum": ["GTiff", "JP2OpenJPEG"]}}},
+        "layout": {"const": "little-endian-bip"}, "tolerance": {"$ref": "#/$defs/tolerance"},
+        "independent_formula_sha256": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/sha256"}]},
+        "comparison_reference": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/file"}]},
+        "oracle_basis": {"type": "object", "additionalProperties": false, "required": ["kind", "seed"], "properties": {"kind": {"enum": ["seed-window", "external-derived-resolution"]}, "seed": {"type": ["integer", "null"]}}}
+      }
+    },
+    "expectation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["support_classification", "outcome", "failure_phase", "destination_mutation", "expected_error"],
+      "properties": {
+        "support_classification": {"enum": ["required", "qualified-candidate", "explicit-rejection"]}, "outcome": {"enum": ["success", "failure"]},
+        "failure_phase": {"enum": [null, "open", "parse", "plan", "enqueue", "execute", "finalize"]},
+        "destination_mutation": {"enum": ["expected-output", "must-remain-unchanged", "permitted-after-enqueue"]},
+        "expected_error": {"oneOf": [{"type": "null"}, {"type": "object", "additionalProperties": false, "required": ["category", "message_contains"], "properties": {"category": {"type": "string", "minLength": 1}, "message_contains": {"type": "string", "minLength": 1}}}]}
+      }
+    },
+    "fixture": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "artifact", "generation", "structure", "metadata_expectation", "oracle_selections", "expectation"],
+      "properties": {"id": {"type": "string", "pattern": "^f1\\."}, "artifact": {"$ref": "#/$defs/file"}, "generation": {"$ref": "#/$defs/generation"}, "structure": {"$ref": "#/$defs/structure"}, "metadata_expectation": {"$ref": "#/$defs/metadata"}, "oracle_selections": {"type": "array", "items": {"$ref": "#/$defs/selection"}}, "expectation": {"$ref": "#/$defs/expectation"}}
+    },
+    "scalable_lane": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "scale_class", "product_native_equivalent", "artifact", "generation", "structure", "metadata_expectation", "oracle_selections"],
+      "properties": {"id": {"type": "string", "pattern": "^f1\\."}, "scale_class": {"enum": ["small", "medium", "large"]}, "product_native_equivalent": {"type": "boolean"}, "artifact": {"$ref": "#/$defs/ignored_file"}, "generation": {"$ref": "#/$defs/scalable_generation"}, "structure": {"$ref": "#/$defs/structure"}, "metadata_expectation": {"$ref": "#/$defs/metadata"}, "oracle_selections": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"$ref": "#/$defs/selection"}}
+    }
+  }
+}
+}

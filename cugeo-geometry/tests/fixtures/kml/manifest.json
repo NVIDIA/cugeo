@@ -1,0 +1,2096 @@
+{
+ "capabilities": [
+  {
+   "attributes_usable": true,
+   "file": "unsupported-model.kml",
+   "name": "unsupported-model",
+   "reference": {
+    "layers": [
+     {
+      "fields": [
+       {
+        "name": "id",
+        "type": "object"
+       },
+       {
+        "name": "Name",
+        "type": "object"
+       },
+       {
+        "name": "description",
+        "type": "object"
+       }
+      ],
+      "name": "unsupported-model",
+      "rows": [
+       {
+        "attributes": {
+         "Name": "kept",
+         "description": null,
+         "id": null
+        },
+        "consumer": {
+         "area": null,
+         "length": null,
+         "npoints": null
+        },
+        "fid": 1,
+        "wkb": null
+       }
+      ]
+     }
+    ]
+   },
+   "status": 25
+  }
+ ],
+ "capture_sha256": "2ae3b041a03915a3d0e21cbd93f6665600b3e4d1c14c023e5ae6a05b9d69be29",
+ "cases": [
+  {
+   "file": "ordinary.kml",
+   "layers": [
+    {
+     "fields": [
+      {
+       "name": "id",
+       "type": "object"
+      },
+      {
+       "name": "Name",
+       "type": "object"
+      },
+      {
+       "name": "description",
+       "type": "object"
+      },
+      {
+       "name": "integer",
+       "type": "int32"
+      },
+      {
+       "name": "unsigned",
+       "type": "int64"
+      },
+      {
+       "name": "fraction",
+       "type": "float64"
+      },
+      {
+       "name": "flag",
+       "type": "bool"
+      },
+      {
+       "name": "label",
+       "type": "object"
+      }
+     ],
+     "name": "Features",
+     "rows": [
+      {
+       "attributes": {
+        "Name": "A & B \ud83d\udef0",
+        "description": "<b>& kept</b> <Placemark/>",
+        "flag": true,
+        "fraction": 1.125,
+        "id": "ident-\u00e9",
+        "integer": -2147483648,
+        "label": "typed & text",
+        "unsigned": 4294967295
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 1
+       },
+       "fid": 1,
+       "wkb": "0101000000000000000000f43f00000000000004c0"
+      },
+      {
+       "attributes": {
+        "Name": "",
+        "description": "",
+        "flag": null,
+        "fraction": null,
+        "id": "",
+        "integer": null,
+        "label": null,
+        "unsigned": null
+       },
+       "consumer": {
+        "area": null,
+        "length": null,
+        "npoints": null
+       },
+       "fid": 2,
+       "wkb": null
+      },
+      {
+       "attributes": {
+        "Name": "line",
+        "description": null,
+        "flag": null,
+        "fraction": null,
+        "id": null,
+        "integer": null,
+        "label": null,
+        "unsigned": null
+       },
+       "consumer": {
+        "area": 0,
+        "length": 10.8309518948453,
+        "npoints": 4
+       },
+       "fid": 3,
+       "wkb": "01020000000400000000000000000000000000000000000000000000000000084000000000000010400000000000000840000000000000104000000000000000c0000000000000f03f"
+      },
+      {
+       "attributes": {
+        "Name": "hole",
+        "description": null,
+        "flag": null,
+        "fraction": null,
+        "id": null,
+        "integer": null,
+        "label": null,
+        "unsigned": null
+       },
+       "consumer": {
+        "area": 96,
+        "length": 0,
+        "npoints": 10
+       },
+       "fid": 4,
+       "wkb": "010300000002000000050000000000000000000000000000000000000000000000000024400000000000000000000000000000244000000000000024400000000000000000000000000000244000000000000000000000000000000000050000000000000000000040000000000000004000000000000000400000000000001040000000000000104000000000000010400000000000001040000000000000004000000000000000400000000000000040"
+      },
+      {
+       "attributes": {
+        "Name": "multipoint",
+        "description": null,
+        "flag": null,
+        "fraction": null,
+        "id": null,
+        "integer": null,
+        "label": null,
+        "unsigned": null
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 2
+       },
+       "fid": 5,
+       "wkb": "0104000000020000000101000000000000000000f43f00000000000004c00101000000000000000000f43f00000000000004c0"
+      },
+      {
+       "attributes": {
+        "Name": "multiline",
+        "description": null,
+        "flag": null,
+        "fraction": null,
+        "id": null,
+        "integer": null,
+        "label": null,
+        "unsigned": null
+       },
+       "consumer": {
+        "area": 0,
+        "length": 21.6619037896906,
+        "npoints": 8
+       },
+       "fid": 6,
+       "wkb": "01050000000300000001020000000400000000000000000000000000000000000000000000000000084000000000000010400000000000000840000000000000104000000000000000c0000000000000f03f01020000000000000001020000000400000000000000000000000000000000000000000000000000084000000000000010400000000000000840000000000000104000000000000000c0000000000000f03f"
+      },
+      {
+       "attributes": {
+        "Name": "multipolygon",
+        "description": null,
+        "flag": null,
+        "fraction": null,
+        "id": null,
+        "integer": null,
+        "label": null,
+        "unsigned": null
+       },
+       "consumer": {
+        "area": 192,
+        "length": 0,
+        "npoints": 20
+       },
+       "fid": 7,
+       "wkb": "010600000003000000010300000002000000050000000000000000000000000000000000000000000000000024400000000000000000000000000000244000000000000024400000000000000000000000000000244000000000000000000000000000000000050000000000000000000040000000000000004000000000000000400000000000001040000000000000104000000000000010400000000000001040000000000000004000000000000000400000000000000040010300000000000000010300000002000000050000000000000000000000000000000000000000000000000024400000000000000000000000000000244000000000000024400000000000000000000000000000244000000000000000000000000000000000050000000000000000000040000000000000004000000000000000400000000000001040000000000000104000000000000010400000000000001040000000000000004000000000000000400000000000000040"
+      },
+      {
+       "attributes": {
+        "Name": "empty line",
+        "description": null,
+        "flag": null,
+        "fraction": null,
+        "id": null,
+        "integer": null,
+        "label": null,
+        "unsigned": null
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 0
+       },
+       "fid": 8,
+       "wkb": "010200000000000000"
+      },
+      {
+       "attributes": {
+        "Name": "empty polygon",
+        "description": null,
+        "flag": null,
+        "fraction": null,
+        "id": null,
+        "integer": null,
+        "label": null,
+        "unsigned": null
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 0
+       },
+       "fid": 9,
+       "wkb": "010300000000000000"
+      },
+      {
+       "attributes": {
+        "Name": "duplicate",
+        "description": null,
+        "flag": null,
+        "fraction": null,
+        "id": null,
+        "integer": null,
+        "label": null,
+        "unsigned": null
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 1
+       },
+       "fid": 10,
+       "wkb": "0101000000000000000000f43f00000000000004c0"
+      },
+      {
+       "attributes": {
+        "Name": "duplicate",
+        "description": null,
+        "flag": null,
+        "fraction": null,
+        "id": null,
+        "integer": null,
+        "label": null,
+        "unsigned": null
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 1
+       },
+       "fid": 11,
+       "wkb": "0101000000000000000000f43f00000000000004c0"
+      }
+     ]
+    }
+   ],
+   "name": "ordinary"
+  },
+  {
+   "file": "layers.kml",
+   "layers": [
+    {
+     "fields": [
+      {
+       "name": "id",
+       "type": "object"
+      },
+      {
+       "name": "Name",
+       "type": "object"
+      },
+      {
+       "name": "description",
+       "type": "object"
+      }
+     ],
+     "name": "Root",
+     "rows": [
+      {
+       "attributes": {
+        "Name": "root",
+        "description": null,
+        "id": null
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 1
+       },
+       "fid": 1,
+       "wkb": "0101000000000000000000f43f00000000000004c0"
+      }
+     ]
+    },
+    {
+     "fields": [
+      {
+       "name": "id",
+       "type": "object"
+      },
+      {
+       "name": "Name",
+       "type": "object"
+      },
+      {
+       "name": "description",
+       "type": "object"
+      }
+     ],
+     "name": "F",
+     "rows": []
+    },
+    {
+     "fields": [
+      {
+       "name": "id",
+       "type": "object"
+      },
+      {
+       "name": "Name",
+       "type": "object"
+      },
+      {
+       "name": "description",
+       "type": "object"
+      }
+     ],
+     "name": "G",
+     "rows": [
+      {
+       "attributes": {
+        "Name": "inner",
+        "description": null,
+        "id": null
+       },
+       "consumer": {
+        "area": 0,
+        "length": 10.8309518948453,
+        "npoints": 4
+       },
+       "fid": 1,
+       "wkb": "01020000000400000000000000000000000000000000000000000000000000084000000000000010400000000000000840000000000000104000000000000000c0000000000000f03f"
+      }
+     ]
+    },
+    {
+     "fields": [
+      {
+       "name": "id",
+       "type": "object"
+      },
+      {
+       "name": "Name",
+       "type": "object"
+      },
+      {
+       "name": "description",
+       "type": "object"
+      },
+      {
+       "name": "folder_value",
+       "type": "object"
+      }
+     ],
+     "name": "F (\u00232)",
+     "rows": [
+      {
+       "attributes": {
+        "Name": null,
+        "description": null,
+        "folder_value": "only here",
+        "id": null
+       },
+       "consumer": {
+        "area": null,
+        "length": null,
+        "npoints": null
+       },
+       "fid": 1,
+       "wkb": null
+      }
+     ]
+    }
+   ],
+   "name": "layers"
+  },
+  {
+   "file": "namespace-identity.kml",
+   "layers": [
+    {
+     "fields": [
+      {
+       "name": "id",
+       "type": "object"
+      },
+      {
+       "name": "Name",
+       "type": "object"
+      },
+      {
+       "name": "description",
+       "type": "object"
+      }
+     ],
+     "name": "Names",
+     "rows": [
+      {
+       "attributes": {
+        "Name": "prefix",
+        "description": null,
+        "id": "quoted>value"
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 1
+       },
+       "fid": 1,
+       "wkb": "0101000000000000000000f4bf0000000000003440"
+      }
+     ]
+    }
+   ],
+   "name": "namespace-identity"
+  },
+  {
+   "file": "namespaces.kml",
+   "layers": [
+    {
+     "fields": [
+      {
+       "name": "id",
+       "type": "object"
+      },
+      {
+       "name": "Name",
+       "type": "object"
+      },
+      {
+       "name": "description",
+       "type": "object"
+      }
+     ],
+     "name": "Prefix",
+     "rows": [
+      {
+       "attributes": {
+        "Name": "prefix & entity",
+        "description": "& <Placemark>",
+        "id": "quoted>value"
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 1
+       },
+       "fid": 1,
+       "wkb": "0101000000000000000000f4bf0000000000003440"
+      }
+     ]
+    }
+   ],
+   "name": "namespaces"
+  },
+  {
+   "file": "untyped.kml",
+   "layers": [
+    {
+     "fields": [
+      {
+       "name": "id",
+       "type": "object"
+      },
+      {
+       "name": "Name",
+       "type": "object"
+      },
+      {
+       "name": "description",
+       "type": "object"
+      },
+      {
+       "name": "text",
+       "type": "object"
+      },
+      {
+       "name": "empty",
+       "type": "object"
+      }
+     ],
+     "name": "untyped",
+     "rows": [
+      {
+       "attributes": {
+        "Name": null,
+        "description": null,
+        "empty": "",
+        "id": null,
+        "text": "123"
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 1
+       },
+       "fid": 1,
+       "wkb": "0101000000000000000000f43f00000000000004c0"
+      },
+      {
+       "attributes": {
+        "Name": null,
+        "description": null,
+        "empty": null,
+        "id": null,
+        "text": "\u00e9 & \u6c34"
+       },
+       "consumer": {
+        "area": null,
+        "length": null,
+        "npoints": null
+       },
+       "fid": 2,
+       "wkb": null
+      }
+     ]
+    }
+   ],
+   "name": "untyped"
+  },
+  {
+   "file": "elevation.kml",
+   "layers": [
+    {
+     "fields": [
+      {
+       "name": "id",
+       "type": "object"
+      },
+      {
+       "name": "Name",
+       "type": "object"
+      },
+      {
+       "name": "description",
+       "type": "object"
+      }
+     ],
+     "name": "elevation",
+     "rows": [
+      {
+       "attributes": {
+        "Name": "altitude",
+        "description": null,
+        "id": null
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 1
+       },
+       "fid": 1,
+       "wkb": "01e903000000000000004028400000000000a046400000000000001ac0"
+      },
+      {
+       "attributes": {
+        "Name": "mixed dimensions",
+        "description": null,
+        "id": null
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 2
+       },
+       "fid": 2,
+       "wkb": "01ec0300000200000001e9030000000000000000f03f0000000000000040000000000000000001e9030000000000000000084000000000000010400000000000001440"
+      },
+      {
+       "attributes": {
+        "Name": "extra ordinates",
+        "description": null,
+        "id": null
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 1
+       },
+       "fid": 3,
+       "wkb": "01e9030000000000000000f03f00000000000000400000000000000840"
+      }
+     ]
+    }
+   ],
+   "name": "elevation"
+  },
+  {
+   "file": "collections.kml",
+   "layers": [
+    {
+     "fields": [
+      {
+       "name": "id",
+       "type": "object"
+      },
+      {
+       "name": "Name",
+       "type": "object"
+      },
+      {
+       "name": "description",
+       "type": "object"
+      }
+     ],
+     "name": "collections",
+     "rows": [
+      {
+       "attributes": {
+        "Name": "mixed",
+        "description": null,
+        "id": null
+       },
+       "consumer": {
+        "area": 0,
+        "length": 10.8309518948453,
+        "npoints": 5
+       },
+       "fid": 1,
+       "wkb": "0107000000020000000101000000000000000000f43f00000000000004c001020000000400000000000000000000000000000000000000000000000000084000000000000010400000000000000840000000000000104000000000000000c0000000000000f03f"
+      },
+      {
+       "attributes": {
+        "Name": "nested",
+        "description": null,
+        "id": null
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 2
+       },
+       "fid": 2,
+       "wkb": "0107000000020000000104000000010000000101000000000000000000f43f00000000000004c00101000000000000000000f43f00000000000004c0"
+      },
+      {
+       "attributes": {
+        "Name": "empty collection",
+        "description": null,
+        "id": null
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 0
+       },
+       "fid": 3,
+       "wkb": "010700000000000000"
+      }
+     ]
+    }
+   ],
+   "name": "collections"
+  },
+  {
+   "file": "empty-point.kml",
+   "layers": [
+    {
+     "fields": [
+      {
+       "name": "id",
+       "type": "object"
+      },
+      {
+       "name": "Name",
+       "type": "object"
+      },
+      {
+       "name": "description",
+       "type": "object"
+      }
+     ],
+     "name": "empty-point",
+     "rows": [
+      {
+       "attributes": {
+        "Name": "empty point",
+        "description": null,
+        "id": null
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 0
+       },
+       "fid": 1,
+       "wkb": "0101000000000000000000f87f000000000000f87f"
+      },
+      {
+       "attributes": {
+        "Name": "empty coordinates",
+        "description": null,
+        "id": null
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 0
+       },
+       "fid": 2,
+       "wkb": "0101000000000000000000f87f000000000000f87f"
+      },
+      {
+       "attributes": {
+        "Name": "blank coordinates",
+        "description": null,
+        "id": null
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 0
+       },
+       "fid": 3,
+       "wkb": "0101000000000000000000f87f000000000000f87f"
+      }
+     ]
+    }
+   ],
+   "name": "empty-point"
+  },
+  {
+   "file": "scalar-coercions.kml",
+   "layers": [
+    {
+     "fields": [
+      {
+       "name": "id",
+       "type": "object"
+      },
+      {
+       "name": "Name",
+       "type": "object"
+      },
+      {
+       "name": "description",
+       "type": "object"
+      },
+      {
+       "name": "integer",
+       "type": "int32"
+      },
+      {
+       "name": "unsigned",
+       "type": "int64"
+      },
+      {
+       "name": "fraction",
+       "type": "float64"
+      },
+      {
+       "name": "flag",
+       "type": "bool"
+      },
+      {
+       "name": "label",
+       "type": "object"
+      }
+     ],
+     "name": "Scalars",
+     "rows": [
+      {
+       "attributes": {
+        "Name": "scalar 0",
+        "description": null,
+        "flag": true,
+        "fraction": 2.5,
+        "id": null,
+        "integer": 7,
+        "label": null,
+        "unsigned": 9
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 1
+       },
+       "fid": 1,
+       "wkb": "0101000000000000000000f43f00000000000004c0"
+      },
+      {
+       "attributes": {
+        "Name": "scalar 1",
+        "description": null,
+        "flag": true,
+        "fraction": -3.5,
+        "id": null,
+        "integer": 2147483647,
+        "label": null,
+        "unsigned": 4294967296
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 1
+       },
+       "fid": 2,
+       "wkb": "0101000000000000000000f43f00000000000004c0"
+      },
+      {
+       "attributes": {
+        "Name": "scalar 2",
+        "description": null,
+        "flag": true,
+        "fraction": 0.125,
+        "id": null,
+        "integer": -2147483648,
+        "label": null,
+        "unsigned": -1
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 1
+       },
+       "fid": 3,
+       "wkb": "0101000000000000000000f43f00000000000004c0"
+      },
+      {
+       "attributes": {
+        "Name": "scalar 3",
+        "description": null,
+        "flag": false,
+        "fraction": 100.0,
+        "id": null,
+        "integer": 8,
+        "label": null,
+        "unsigned": 9223372036854775807
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 1
+       },
+       "fid": 4,
+       "wkb": "0101000000000000000000f43f00000000000004c0"
+      },
+      {
+       "attributes": {
+        "Name": "scalar 4",
+        "description": null,
+        "flag": false,
+        "fraction": 0.0,
+        "id": null,
+        "integer": 0,
+        "label": null,
+        "unsigned": 0
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 1
+       },
+       "fid": 5,
+       "wkb": "0101000000000000000000f43f00000000000004c0"
+      },
+      {
+       "attributes": {
+        "Name": "scalar 5",
+        "description": null,
+        "flag": false,
+        "fraction": 0.0,
+        "id": null,
+        "integer": 2147483647,
+        "label": null,
+        "unsigned": 0
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 1
+       },
+       "fid": 6,
+       "wkb": "0101000000000000000000f43f00000000000004c0"
+      },
+      {
+       "attributes": {
+        "Name": "scalar 6",
+        "description": null,
+        "flag": false,
+        "fraction": -0.0,
+        "id": null,
+        "integer": -2147483648,
+        "label": null,
+        "unsigned": 1
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 1
+       },
+       "fid": 7,
+       "wkb": "0101000000000000000000f43f00000000000004c0"
+      },
+      {
+       "attributes": {
+        "Name": "scalar 7",
+        "description": null,
+        "flag": false,
+        "fraction": 2.0,
+        "id": null,
+        "integer": 2147483647,
+        "label": null,
+        "unsigned": 9223372036854775807
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 1
+       },
+       "fid": 8,
+       "wkb": "0101000000000000000000f43f00000000000004c0"
+      },
+      {
+       "attributes": {
+        "Name": "scalar 8",
+        "description": null,
+        "flag": false,
+        "fraction": 3.0,
+        "id": null,
+        "integer": -2147483648,
+        "label": null,
+        "unsigned": -9223372036854775808
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 1
+       },
+       "fid": 9,
+       "wkb": "0101000000000000000000f43f00000000000004c0"
+      },
+      {
+       "attributes": {
+        "Name": "scalar 9",
+        "description": null,
+        "flag": false,
+        "fraction": 0.0,
+        "id": null,
+        "integer": 0,
+        "label": null,
+        "unsigned": 0
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 1
+       },
+       "fid": 10,
+       "wkb": "0101000000000000000000f43f00000000000004c0"
+      },
+      {
+       "attributes": {
+        "Name": "scalar 10",
+        "description": null,
+        "flag": false,
+        "fraction": 4.0,
+        "id": null,
+        "integer": 9,
+        "label": null,
+        "unsigned": 23
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 1
+       },
+       "fid": 11,
+       "wkb": "0101000000000000000000f43f00000000000004c0"
+      },
+      {
+       "attributes": {
+        "Name": "scalar 11",
+        "description": null,
+        "flag": false,
+        "fraction": 5.0,
+        "id": null,
+        "integer": 1,
+        "label": null,
+        "unsigned": 1
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 1
+       },
+       "fid": 12,
+       "wkb": "0101000000000000000000f43f00000000000004c0"
+      },
+      {
+       "attributes": {
+        "Name": "scalar 12",
+        "description": null,
+        "flag": true,
+        "fraction": 6.0,
+        "id": null,
+        "integer": -1,
+        "label": null,
+        "unsigned": -1
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 1
+       },
+       "fid": 13,
+       "wkb": "0101000000000000000000f43f00000000000004c0"
+      },
+      {
+       "attributes": {
+        "Name": "scalar 13",
+        "description": null,
+        "flag": true,
+        "fraction": 7.5,
+        "id": null,
+        "integer": 12,
+        "label": null,
+        "unsigned": 12
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 1
+       },
+       "fid": 14,
+       "wkb": "0101000000000000000000f43f00000000000004c0"
+      },
+      {
+       "attributes": {
+        "Name": "scalar 14",
+        "description": null,
+        "flag": false,
+        "fraction": 8.0,
+        "id": null,
+        "integer": 13,
+        "label": null,
+        "unsigned": 13
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 1
+       },
+       "fid": 15,
+       "wkb": "0101000000000000000000f43f00000000000004c0"
+      },
+      {
+       "attributes": {
+        "Name": "scalar 15",
+        "description": null,
+        "flag": false,
+        "fraction": 9.0,
+        "id": null,
+        "integer": 14,
+        "label": null,
+        "unsigned": 14
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 1
+       },
+       "fid": 16,
+       "wkb": "0101000000000000000000f43f00000000000004c0"
+      },
+      {
+       "attributes": {
+        "Name": "scalar 16",
+        "description": null,
+        "flag": false,
+        "fraction": 10.0,
+        "id": null,
+        "integer": 15,
+        "label": null,
+        "unsigned": 15
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 1
+       },
+       "fid": 17,
+       "wkb": "0101000000000000000000f43f00000000000004c0"
+      }
+     ]
+    }
+   ],
+   "name": "scalar-coercions"
+  },
+  {
+   "file": "schema-layers.kml",
+   "layers": [
+    {
+     "fields": [
+      {
+       "name": "id",
+       "type": "object"
+      },
+      {
+       "name": "Name",
+       "type": "object"
+      },
+      {
+       "name": "description",
+       "type": "object"
+      },
+      {
+       "name": "integer",
+       "type": "int32"
+      },
+      {
+       "name": "unsigned",
+       "type": "int64"
+      },
+      {
+       "name": "fraction",
+       "type": "float64"
+      },
+      {
+       "name": "flag",
+       "type": "bool"
+      },
+      {
+       "name": "label",
+       "type": "object"
+      }
+     ],
+     "name": "Used",
+     "rows": [
+      {
+       "attributes": {
+        "Name": null,
+        "description": null,
+        "flag": null,
+        "fraction": null,
+        "id": null,
+        "integer": 7,
+        "label": null,
+        "unsigned": null
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 1
+       },
+       "fid": 1,
+       "wkb": "0101000000000000000000f43f00000000000004c0"
+      }
+     ]
+    },
+    {
+     "fields": [
+      {
+       "name": "id",
+       "type": "object"
+      },
+      {
+       "name": "Name",
+       "type": "object"
+      },
+      {
+       "name": "description",
+       "type": "object"
+      }
+     ],
+     "name": "Unused",
+     "rows": [
+      {
+       "attributes": {
+        "Name": null,
+        "description": null,
+        "id": null
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 1
+       },
+       "fid": 1,
+       "wkb": "0101000000000000000000f43f00000000000004c0"
+      }
+     ]
+    },
+    {
+     "fields": [
+      {
+       "name": "id",
+       "type": "object"
+      },
+      {
+       "name": "Name",
+       "type": "object"
+      },
+      {
+       "name": "description",
+       "type": "object"
+      },
+      {
+       "name": "integer",
+       "type": "int32"
+      },
+      {
+       "name": "unsigned",
+       "type": "int64"
+      },
+      {
+       "name": "fraction",
+       "type": "float64"
+      },
+      {
+       "name": "flag",
+       "type": "bool"
+      },
+      {
+       "name": "label",
+       "type": "object"
+      }
+     ],
+     "name": "Empty schema use",
+     "rows": [
+      {
+       "attributes": {
+        "Name": null,
+        "description": null,
+        "flag": null,
+        "fraction": null,
+        "id": null,
+        "integer": null,
+        "label": null,
+        "unsigned": null
+       },
+       "consumer": {
+        "area": null,
+        "length": null,
+        "npoints": null
+       },
+       "fid": 1,
+       "wkb": null
+      }
+     ]
+    },
+    {
+     "fields": [
+      {
+       "name": "id",
+       "type": "object"
+      },
+      {
+       "name": "Name",
+       "type": "object"
+      },
+      {
+       "name": "description",
+       "type": "object"
+      },
+      {
+       "name": "integer",
+       "type": "object"
+      },
+      {
+       "name": "local",
+       "type": "object"
+      }
+     ],
+     "name": "Data only",
+     "rows": [
+      {
+       "attributes": {
+        "Name": null,
+        "description": null,
+        "id": null,
+        "integer": "9",
+        "local": "text"
+       },
+       "consumer": {
+        "area": null,
+        "length": null,
+        "npoints": null
+       },
+       "fid": 1,
+       "wkb": null
+      }
+     ]
+    }
+   ],
+   "name": "schema-layers"
+  },
+  {
+   "file": "lenient-coordinates.kml",
+   "layers": [
+    {
+     "fields": [
+      {
+       "name": "id",
+       "type": "object"
+      },
+      {
+       "name": "Name",
+       "type": "object"
+      },
+      {
+       "name": "description",
+       "type": "object"
+      }
+     ],
+     "name": "lenient-coordinates",
+     "rows": [
+      {
+       "attributes": {
+        "Name": "extra tuples",
+        "description": null,
+        "id": null
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 1
+       },
+       "fid": 1,
+       "wkb": "0101000000000000000000f03f0000000000000040"
+      },
+      {
+       "attributes": {
+        "Name": "number prefix",
+        "description": null,
+        "id": null
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 1
+       },
+       "fid": 2,
+       "wkb": "0101000000000000000000f03f0000000000000040"
+      },
+      {
+       "attributes": {
+        "Name": "spaced tuple",
+        "description": null,
+        "id": null
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 1
+       },
+       "fid": 3,
+       "wkb": "0101000000000000000000f03f0000000000000040"
+      }
+     ]
+    }
+   ],
+   "name": "lenient-coordinates"
+  },
+  {
+   "file": "raw-description.kml",
+   "layers": [
+    {
+     "fields": [
+      {
+       "name": "id",
+       "type": "object"
+      },
+      {
+       "name": "Name",
+       "type": "object"
+      },
+      {
+       "name": "description",
+       "type": "object"
+      }
+     ],
+     "name": "raw-description",
+     "rows": [
+      {
+       "attributes": {
+        "Name": "markup",
+        "description": "a<b>bold</b>c",
+        "id": null
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 1
+       },
+       "fid": 1,
+       "wkb": "0101000000000000000000f43f00000000000004c0"
+      },
+      {
+       "attributes": {
+        "Name": "attributes",
+        "description": "a<b title=\"a&b\">bold & text</b>c",
+        "id": null
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 1
+       },
+       "fid": 2,
+       "wkb": "0101000000000000000000f43f00000000000004c0"
+      },
+      {
+       "attributes": {
+        "Name": "comments",
+        "description": "a<b></b>c",
+        "id": null
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 1
+       },
+       "fid": 3,
+       "wkb": "0101000000000000000000f43f00000000000004c0"
+      },
+      {
+       "attributes": {
+        "Name": "cdata boundaries",
+        "description": "a ]]> b",
+        "id": "]]> "
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 1
+       },
+       "fid": 4,
+       "wkb": "0101000000000000000000f43f00000000000004c0"
+      }
+     ]
+    }
+   ],
+   "name": "raw-description"
+  },
+  {
+   "file": "unnamed.kml",
+   "layers": [
+    {
+     "fields": [
+      {
+       "name": "id",
+       "type": "object"
+      },
+      {
+       "name": "Name",
+       "type": "object"
+      },
+      {
+       "name": "description",
+       "type": "object"
+      }
+     ],
+     "name": "unnamed",
+     "rows": [
+      {
+       "attributes": {
+        "Name": null,
+        "description": null,
+        "id": null
+       },
+       "consumer": {
+        "area": null,
+        "length": null,
+        "npoints": null
+       },
+       "fid": 1,
+       "wkb": null
+      }
+     ]
+    },
+    {
+     "fields": [
+      {
+       "name": "id",
+       "type": "object"
+      },
+      {
+       "name": "Name",
+       "type": "object"
+      },
+      {
+       "name": "description",
+       "type": "object"
+      }
+     ],
+     "name": "Layer1",
+     "rows": [
+      {
+       "attributes": {
+        "Name": null,
+        "description": null,
+        "id": null
+       },
+       "consumer": {
+        "area": null,
+        "length": null,
+        "npoints": null
+       },
+       "fid": 1,
+       "wkb": null
+      }
+     ]
+    },
+    {
+     "fields": [
+      {
+       "name": "id",
+       "type": "object"
+      },
+      {
+       "name": "Name",
+       "type": "object"
+      },
+      {
+       "name": "description",
+       "type": "object"
+      }
+     ],
+     "name": "Layer2",
+     "rows": [
+      {
+       "attributes": {
+        "Name": null,
+        "description": null,
+        "id": null
+       },
+       "consumer": {
+        "area": null,
+        "length": null,
+        "npoints": null
+       },
+       "fid": 1,
+       "wkb": null
+      }
+     ]
+    }
+   ],
+   "name": "unnamed"
+  }
+ ],
+ "coordinate_absolute_tolerance": 1e-12,
+ "generator": "tools/kml_file_fixture.py",
+ "invalid": [
+  {
+   "attributes_usable": false,
+   "file": "truncated.kml",
+   "name": "truncated",
+   "reference": {
+    "error": "DataSourceError",
+    "message": "ERROR parsing kml truncated.kml :unclosed token on line 1 at offset 150"
+   },
+   "status": 23
+  },
+  {
+   "attributes_usable": false,
+   "file": "mismatched.kml",
+   "name": "mismatched",
+   "reference": {
+    "error": "DataSourceError",
+    "message": "ERROR parsing kml mismatched.kml :mismatched tag on line 1 at offset 91"
+   },
+   "status": 23
+  },
+  {
+   "attributes_usable": false,
+   "file": "unbound-prefix.kml",
+   "name": "unbound-prefix",
+   "reference": {
+    "layers": [
+     {
+      "fields": [
+       {
+        "name": "id",
+        "type": "object"
+       },
+       {
+        "name": "Name",
+        "type": "object"
+       },
+       {
+        "name": "description",
+        "type": "object"
+       }
+      ],
+      "name": "unbound-prefix",
+      "rows": [
+       {
+        "attributes": {
+         "Name": "kept",
+         "description": null,
+         "id": null
+        },
+        "consumer": {
+         "area": null,
+         "length": null,
+         "npoints": null
+        },
+        "fid": 1,
+        "wkb": null
+       }
+      ]
+     }
+    ]
+   },
+   "status": 23
+  },
+  {
+   "attributes_usable": false,
+   "file": "external-entity.kml",
+   "name": "external-entity",
+   "reference": {
+    "error": "DataSourceError",
+    "message": "ERROR parsing kml external-entity.kml :This file does not fit the OGR model, there is no container element at the root."
+   },
+   "status": 23
+  },
+  {
+   "attributes_usable": false,
+   "file": "truncated-cdata.kml",
+   "name": "truncated-cdata",
+   "reference": {
+    "error": "DataSourceError",
+    "message": "ERROR parsing kml truncated-cdata.kml :unclosed CDATA section on line 1 at offset 139"
+   },
+   "status": 23
+  },
+  {
+   "attributes_usable": false,
+   "file": "cdata-terminator-in-text.kml",
+   "name": "cdata-terminator-in-text",
+   "reference": {
+    "error": "DataSourceError",
+    "message": "ERROR parsing kml cdata-terminator-in-text.kml :not well-formed (invalid token) on line 1 at offset 99"
+   },
+   "status": 23
+  },
+  {
+   "attributes_usable": true,
+   "file": "invalid-entity.kml",
+   "name": "invalid-entity",
+   "reference": {
+    "error": "DataSourceError",
+    "message": "ERROR parsing kml invalid-entity.kml :undefined entity on line 1 at offset 95"
+   },
+   "status": 23
+  },
+  {
+   "attributes_usable": true,
+   "file": "invalid-coordinate-entity.kml",
+   "name": "invalid-coordinate-entity",
+   "reference": {
+    "error": "DataSourceError",
+    "message": "ERROR parsing kml invalid-coordinate-entity.kml :undefined entity on line 1 at offset 104"
+   },
+   "status": 23
+  }
+ ],
+ "pin": {
+  "driver": "LIBKML",
+  "gdal": "3.12.4",
+  "pyogrio": "0.13.0"
+ },
+ "producer": {
+  "artifacts": {
+   "pyogrio.libs/libgdal-253d08a6.so.38.3.12.4": "d1a3bcc47a3b067c27d99dd4569e96a5d5fa12b492922b539a826b2b90183b38",
+   "pyogrio/_err.abi3.so": "2bf2f07454f6b5e872c3ff8e1854f283690a10aa1dc784e18357ed64fea16997",
+   "pyogrio/_geometry.abi3.so": "79766cbef38c111d0aced476810fe6f2812a3619e0c02971f0ebe18bb5837bda",
+   "pyogrio/_io.abi3.so": "5579d2577da7a7ac68957076f5d0e72d621043dea32fafb2653c05d01c3094b4",
+   "pyogrio/_ogr.abi3.so": "26854734182d97cfa345610ef7c4f89d803fdb32b2b06834a3983b716427aff1",
+   "pyogrio/_vsi.abi3.so": "f68553f5be2a132100a5d2d69e5bc867955f23628f2a68bc44c03ae55cab0e3c",
+   "pyogrio/gdal_data/GDAL-targets-release.cmake": "0b67cb89c36157f8dbdb1ece4efec8940eb41b46c8039f8553254daa1a8db82d",
+   "pyogrio/gdal_data/GDAL-targets.cmake": "4c6618f80ba64cac624d8fd4670a22f2e07cb8e1f987effd461ffe5a5c2d8d80",
+   "pyogrio/gdal_data/GDALConfig.cmake": "a9645621986e7bf14a42247f50e8ca652943f4db90bb4d33ced3becf3d08a521",
+   "pyogrio/gdal_data/GDALConfigVersion.cmake": "b8e934a5ec807893eec9520c0c3a048f5e1c5f2710f108194eafbcef361af21f",
+   "pyogrio/gdal_data/GDALLogoBW.svg": "aac9dab33d479e0b832b8bd7c9e5510dcbef34a7c6cc9aea96bbe2aab5161c53",
+   "pyogrio/gdal_data/GDALLogoColor.svg": "2c102a31c6e9116aa9b98787d8bf5cf648dbcc2b930aee653cd35df65ed118d0",
+   "pyogrio/gdal_data/GDALLogoGS.svg": "1ae6e2d92e6b0439f3baee0cb55dad8b97abfb4fcc58c9189b23b63c818aeeca",
+   "pyogrio/gdal_data/LICENSE.TXT": "1dae3468e81d00da56e2936f74d33b8b3ad09d726437f19ce209a5dabea41f77",
+   "pyogrio/gdal_data/MM_m_idofic.csv": "69c57dbb95e172744e3c236bbe732e97105a029678e7011df67ce31a85b29604",
+   "pyogrio/gdal_data/copyright": "1dae3468e81d00da56e2936f74d33b8b3ad09d726437f19ce209a5dabea41f77",
+   "pyogrio/gdal_data/cubewerx_extra.wkt": "1cca3fa3e249f4cc7d1bf0ffb0a71a1a2afadd10afdf7ed0aa292dbc5e4f0768",
+   "pyogrio/gdal_data/default.rsc": "9e1c9d7081d52775e750d4155d49255252b04ca81fef27cb2997675d3cd9626b",
+   "pyogrio/gdal_data/ecw_cs.wkt": "d431893eb446b265d206eea8863dcdcce3b65c7c2a707daab58e89e583af033e",
+   "pyogrio/gdal_data/eedaconf.json": "03116848a7bacad105289c56f5d13fb59be264f1e3d3809e82745f4163fe1285",
+   "pyogrio/gdal_data/epsg.wkt": "e50895e9061aba6dd1588f06a088872aa562a8d98716588bc1a420189dcb254c",
+   "pyogrio/gdal_data/esri_StatePlane_extra.wkt": "682df1b231cb6f1287685d4c64bf1b2611c0af43c30483473bbb366ce1bd8d33",
+   "pyogrio/gdal_data/gdal_algorithm.schema.json": "819df8556b34c823d8d87a7cdaa0cb2fcc31658aa0d3cd70fd5dd7ae290bc22a",
+   "pyogrio/gdal_data/gdalg.schema.json": "6e938d02986cf9d87508efd11e73cbfc50c357da6e2638f5e953c5ed13904266",
+   "pyogrio/gdal_data/gdalicon.png": "d90f50a8f74c325086c867bf006a92266c259a270d9166b2f41f586b67755729",
+   "pyogrio/gdal_data/gdalinfo_output.schema.json": "c7ec3c1b0c314e74448c2eb2ded6a08cf0170f231a4b4d489be1fdcb09016d1e",
+   "pyogrio/gdal_data/gdalmdiminfo_output.schema.json": "21394d93c7f6201c67b0be3ecbdad78f1f47081b3ff5cb789a5da9ab73c6108b",
+   "pyogrio/gdal_data/gdaltileindex.xsd": "b012c77f59ec0cd2fdcfa9aa72e75eaf3dc4d996d74a045e25e74207fd817241",
+   "pyogrio/gdal_data/gdalvrt.xsd": "5b067b235a1daa0b4715f8b4939e78cdebe326eaa1939d7cbc93463921bcb665",
+   "pyogrio/gdal_data/gfs.xsd": "4c22f069538d543e8587de28e87c3e342943f3ed9eac1b33dd5f5d828ce61b92",
+   "pyogrio/gdal_data/gml_registry.xml": "dab571b2a74e4b6de27a0fde62d34887141ca456d11caacdd75a166b2de5a743",
+   "pyogrio/gdal_data/gml_registry.xsd": "ef90b625ec5812fddab313b8b1e387989ccfea09409c515f3139b6d63491297a",
+   "pyogrio/gdal_data/grib2_center.csv": "f6ac1b6785bc9bcfba7591ba2c5b2471adeb0a0978d9b30b7f3834c9023f4233",
+   "pyogrio/gdal_data/grib2_process.csv": "e6deb8aaa12ecf8df9fd541f2a3ea366b3e98bd19424f2fe5d2df657d5440a0f",
+   "pyogrio/gdal_data/grib2_subcenter.csv": "1f53670bb3eeb074d46d2ddc1537e7c05c87b24aaf76024d029775143502945b",
+   "pyogrio/gdal_data/grib2_table_4_2_0_0.csv": "b29ddab138709efa293dfdb0fd59d664d82b540fa05809fc6b0700c695145f35",
+   "pyogrio/gdal_data/grib2_table_4_2_0_1.csv": "9bfdeb5cdfcfe9abb18ce71d1a660bb420bacaf7f94aa6d895b03232dbe68771",
+   "pyogrio/gdal_data/grib2_table_4_2_0_13.csv": "f2d6609fa4329bda9039b1155728e9e626e5b3a8f6a716b986de6e9e70f13a04",
+   "pyogrio/gdal_data/grib2_table_4_2_0_14.csv": "97666d1abd33dcb455591b0b338270de1bd6f260fdb4f3127b8985742685dd8b",
+   "pyogrio/gdal_data/grib2_table_4_2_0_15.csv": "ffe53233832a2c6fef2e3269d0ada70db6142f35ddbbb59bbef9e98ddce5db5c",
+   "pyogrio/gdal_data/grib2_table_4_2_0_16.csv": "54c7b3fe37f5bbb5a73dfc1dfb1fe4adc618c0a120133e9fa9323acae458f64e",
+   "pyogrio/gdal_data/grib2_table_4_2_0_17.csv": "2fbf01894019abf91e50bced6ab90d382a9b56829faff96789560cc577529da2",
+   "pyogrio/gdal_data/grib2_table_4_2_0_18.csv": "728531affc16fd8d6af47a2c00f6a99506b0d06475de96915454aee7958f1c50",
+   "pyogrio/gdal_data/grib2_table_4_2_0_19.csv": "6fe1ee145bed645a887f9283eb95c60fa31c5527012b7b55f0adff1ad4e53eb6",
+   "pyogrio/gdal_data/grib2_table_4_2_0_190.csv": "2f8b1eea14b4dd1ad9745479538a4cf0f36cba887f8e60db97cd06cec4192712",
+   "pyogrio/gdal_data/grib2_table_4_2_0_191.csv": "634fa2a5074727bf0ed2e7a8b17a59520c07fb86dd4cf662e80787c50eda2bdd",
+   "pyogrio/gdal_data/grib2_table_4_2_0_2.csv": "948cb6f41df750a4d0a5d2045edb3d1587f8fc8afb78226f0f2421757d92c21f",
+   "pyogrio/gdal_data/grib2_table_4_2_0_20.csv": "223726876117e2902008227bd44bd591b8db704ec13b8f3193f8ea364d2140c9",
+   "pyogrio/gdal_data/grib2_table_4_2_0_21.csv": "04b1a5878f847f7f93619f07babc7279648ca79eb22a235493d45819de88c6e9",
+   "pyogrio/gdal_data/grib2_table_4_2_0_22.csv": "ead0d4475aec4170564be112d378389b277f17242cd5e70b3d1cb322b4d384e3",
+   "pyogrio/gdal_data/grib2_table_4_2_0_3.csv": "dc7708ca78f8c4d0896621f27f4f401b5078a401afe1c6f3fe1cc5f193ec6c38",
+   "pyogrio/gdal_data/grib2_table_4_2_0_4.csv": "cce2288364ba77edbe82a7f24188977296a3b6e1b0456739cfee9d24b17211d2",
+   "pyogrio/gdal_data/grib2_table_4_2_0_5.csv": "78acdf00581815c32d16143869db6a638eaad5b54a8e0639e708cf22119b7316",
+   "pyogrio/gdal_data/grib2_table_4_2_0_6.csv": "a861ec195698924785a2f05034bd396376b2f7f79cac13fbf16a85b653ce4aaf",
+   "pyogrio/gdal_data/grib2_table_4_2_0_7.csv": "6622965964bf01f2421a81561b75ec4a0c1a9d2426939f9474acef0320874f34",
+   "pyogrio/gdal_data/grib2_table_4_2_10_0.csv": "6e9748d2eab0c88c8d9263e348df4faacf451563d3f07e9da3ae668ce4d7de1e",
+   "pyogrio/gdal_data/grib2_table_4_2_10_1.csv": "4a55618ccac29c47c3b747c7aa775bd7134b64caa91baa6d60ec45fcae3fd4db",
+   "pyogrio/gdal_data/grib2_table_4_2_10_191.csv": "e833aeb3d8c16ef87f9ede0e549ddc12a685ae2b8d1511d16ccafacf6aa7c30f",
+   "pyogrio/gdal_data/grib2_table_4_2_10_2.csv": "9048b0e1da5f07e1dc32c278d4c2cc32e3c7aa845d98b32dfb2be8c0a6c1dd2e",
+   "pyogrio/gdal_data/grib2_table_4_2_10_3.csv": "32dd11b8ab065c9b9b5f21d51469fb9af9f568e3fd15840f128fc1ea25bd04b8",
+   "pyogrio/gdal_data/grib2_table_4_2_10_4.csv": "46126819726389d05e922e0a389b620446a28e20e4cda91572a643bb4d684c7e",
+   "pyogrio/gdal_data/grib2_table_4_2_1_0.csv": "209d330fb6486bbfb52be5549e13d6adf4c519fba196fa528114a1754fc4a70b",
+   "pyogrio/gdal_data/grib2_table_4_2_1_1.csv": "dbaffb0960ace81ecf11d2314ea2f48c15ad90baee0f7ccbe29a493807070f42",
+   "pyogrio/gdal_data/grib2_table_4_2_1_2.csv": "5e8f6d01236b13926ed3d4c71dca4f6469fe3f21f6bc8851293d78f9c48b24fb",
+   "pyogrio/gdal_data/grib2_table_4_2_20_0.csv": "e8f514eb30c2bd2c216d7a3ee8527fa8cd6a320a758b6a32444f0434204f4014",
+   "pyogrio/gdal_data/grib2_table_4_2_20_1.csv": "0bdacf27fc1dbefc0c64e8e74ee7fb02322604fd2f179ce638259b25b92f9eac",
+   "pyogrio/gdal_data/grib2_table_4_2_20_2.csv": "4c4687f58bebbc4ce5e412cfbd13560ca526141364c1624349dfb7a2686bc40e",
+   "pyogrio/gdal_data/grib2_table_4_2_20_3.csv": "c57e8f9554fb73911d843ca04a941e3c6955004fa138f84bc286a644fb37a2b0",
+   "pyogrio/gdal_data/grib2_table_4_2_2_0.csv": "ca125c5f693356c08e14423767fce7948efe632235600d23c25e6d34b95000b3",
+   "pyogrio/gdal_data/grib2_table_4_2_2_3.csv": "5f49292ac97bc4318703f25b1c60ae26ca694afcf056e034a872578cc34f018b",
+   "pyogrio/gdal_data/grib2_table_4_2_2_4.csv": "6a04e18d65f7dd398d726b17d0526ad84f00d87ed0a05ad8ae397777ee47d504",
+   "pyogrio/gdal_data/grib2_table_4_2_2_5.csv": "6f05605c553c1f1d80a67e4ccd85a331ee7a74d785026a5450dbfc17f98100e9",
+   "pyogrio/gdal_data/grib2_table_4_2_2_6.csv": "0792a4928a0e42b9ff2f41040ec6b914b9fef73f7d7830bc2eb49c3ce2a13a09",
+   "pyogrio/gdal_data/grib2_table_4_2_2_7.csv": "2b82d85981229b76bb33a66f6587675359d6ec7376895c6a362660cee0644a8c",
+   "pyogrio/gdal_data/grib2_table_4_2_3_0.csv": "f8f4c0c0d7f5259e77e9256f794b8b96954b70ab1b115b4158506712faf0d87f",
+   "pyogrio/gdal_data/grib2_table_4_2_3_1.csv": "eb135b67ac68912b4d3ff4169b2521f04c1dea56b4eca4193dd149ccec513648",
+   "pyogrio/gdal_data/grib2_table_4_2_3_2.csv": "66acf15dd1e7f983c26ae1604db590b47d82b30721d961d695cb6595b6371695",
+   "pyogrio/gdal_data/grib2_table_4_2_3_3.csv": "890c9e58cecb7fffa1fc52803c144477b2c3c093ddcf892ab06f43a40d9506df",
+   "pyogrio/gdal_data/grib2_table_4_2_3_4.csv": "ac761a7c93cbcca9dd6dc88c609d694650f4ed4f3454bbb27ff2dcb0e2af8ee9",
+   "pyogrio/gdal_data/grib2_table_4_2_3_5.csv": "d59c6c508fd9bd919005ea09b461b59bf949be8cca3edae162ab46e61e247e6a",
+   "pyogrio/gdal_data/grib2_table_4_2_3_6.csv": "073cd60e971cbf41f0873b754d29a85a7c9601f9823e994ba5c31d3918ebf7f1",
+   "pyogrio/gdal_data/grib2_table_4_2_4_0.csv": "2fbc41a1385f4238a8c26e3b401bf34c90dc4eb493e1454bf9057cc92c0c820a",
+   "pyogrio/gdal_data/grib2_table_4_2_4_1.csv": "2b56ac407becad7ff17a1e95de8777c06415892377362a2f63efbbc807fb992d",
+   "pyogrio/gdal_data/grib2_table_4_2_4_10.csv": "3c7c407ad87c018568709c94b55441db8fa6745f710932e76b2e4845c56b05d0",
+   "pyogrio/gdal_data/grib2_table_4_2_4_2.csv": "e10ab059821058fd73185bd0854a2677691aaf7dc3646859871d7ddd498149d9",
+   "pyogrio/gdal_data/grib2_table_4_2_4_3.csv": "65fd831e7f593b047f72939daf6a58d8332f8fd989adb72441fa8fd303c1f377",
+   "pyogrio/gdal_data/grib2_table_4_2_4_4.csv": "1bfa3573cf3cadede8999b85d2730c25074b0e7a4acf0b89abff482bcfe84d3b",
+   "pyogrio/gdal_data/grib2_table_4_2_4_5.csv": "d7358bab4e2f7ea3be88ba8178cfe4d2c4667d2db31235d441b1bc72190527de",
+   "pyogrio/gdal_data/grib2_table_4_2_4_6.csv": "886f07ef41814fc28b5ff90dd7878f72c330f61b8ed8f0caa1c0eaa1fa9408c2",
+   "pyogrio/gdal_data/grib2_table_4_2_4_7.csv": "9149b10daaafc21554b1ba9575ecd81d772fcddfad979a35056d9c39257345c1",
+   "pyogrio/gdal_data/grib2_table_4_2_4_8.csv": "1ed9d5c204c8f30c6f37fd00610fd56c156ea7c85182e5778430e264c45d8e2f",
+   "pyogrio/gdal_data/grib2_table_4_2_4_9.csv": "4fd1d7c518b581a747d99838040d0833996a6707496bc55a45962d4b548b60d6",
+   "pyogrio/gdal_data/grib2_table_4_2_local_Canada.csv": "9bc191c5bca974f42fbdd488037f074ee1cabba80efe2da50b8fd254c0dcbff5",
+   "pyogrio/gdal_data/grib2_table_4_2_local_HPC.csv": "b89d17cbfcb8e9bf2ea92d17d8fd555293233db57ce6a87e3977bf487779a3fe",
+   "pyogrio/gdal_data/grib2_table_4_2_local_MRMS.csv": "1ffbbd585d7424d50b66bae0edf1380f4abeb451b4053dbc67cc37ba6a550e53",
+   "pyogrio/gdal_data/grib2_table_4_2_local_NCEP.csv": "deee78ecb6f0625ab5cc2e3c38520eaa9219987b686df914b5981df8ce93447b",
+   "pyogrio/gdal_data/grib2_table_4_2_local_NDFD.csv": "f9ac7d3c6bcbdb448a9c1b66ff2794897895fcde82471d4f4ffd42fe228386c6",
+   "pyogrio/gdal_data/grib2_table_4_2_local_index.csv": "88bed40dbb0d0df72b432792ba3214bfddcba29013b19a5dfcff677811a337b7",
+   "pyogrio/gdal_data/grib2_table_4_5.csv": "5cddcee55da3821742dc66b44058765d9eb923a3dcc16f9c24d16a323ed0b11a",
+   "pyogrio/gdal_data/grib2_table_versions.csv": "913ce53273b1017c30c580523718a661a9a83a63a9824e562071e31389bd76fc",
+   "pyogrio/gdal_data/gt_datum.csv": "dd0722e59b04d5da58409bceaec4436ec726306446bd6477ecbaa819c58f056d",
+   "pyogrio/gdal_data/gt_ellips.csv": "c10676c298140d70248045e0c22d73e34c5cf85db359167374367d493ffa7cf4",
+   "pyogrio/gdal_data/header.dxf": "6b1504db053a115fe0e245b08c7ddad107f7352ef93cb065a30110ac9b10688f",
+   "pyogrio/gdal_data/inspire_cp_BasicPropertyUnit.gfs": "286d7b67c2fa3a5c321d439f83193bc06e0c6a0a6536838e79f151678ab5471c",
+   "pyogrio/gdal_data/inspire_cp_CadastralBoundary.gfs": "55963c9317f76508f5b64729e6057a230f1f5fc9473851f1031f99c50b1aeb86",
+   "pyogrio/gdal_data/inspire_cp_CadastralParcel.gfs": "6f14b49b1694abfe191f1d45c84c6e62678866e3941dc53f095e0ec6cfa30e24",
+   "pyogrio/gdal_data/inspire_cp_CadastralZoning.gfs": "7b5182fbca4b8d9ea073e398d085037792cbd9444d1dc6b3596fa2ed030b4cfa",
+   "pyogrio/gdal_data/jpfgdgml_AdmArea.gfs": "17c8bd25f28f7d6fe14d0c821dbf6baa69ea1e11f69c69557c016c985ebbf918",
+   "pyogrio/gdal_data/jpfgdgml_AdmBdry.gfs": "5d8ef39888b78160d1e71216c7fc09a27ec881609fc1cf04c7ea15ca54024804",
+   "pyogrio/gdal_data/jpfgdgml_AdmPt.gfs": "cef6ddf05a7f6735ca4980d6ada751b83ae48e9250b413f34f9148d5dc0e2899",
+   "pyogrio/gdal_data/jpfgdgml_BldA.gfs": "014ef563b35e7961d1983078b6aefef83656010aac4d5fd744da498815542edd",
+   "pyogrio/gdal_data/jpfgdgml_BldL.gfs": "f63eda54f4c92c3174235b1be98cd59682b5543e69015f9ee1a3f8929247f5b0",
+   "pyogrio/gdal_data/jpfgdgml_Cntr.gfs": "c0e037fe697e0c714955718d16023c2a994e25fc0e98cf5a96e5935daa436093",
+   "pyogrio/gdal_data/jpfgdgml_CommBdry.gfs": "74b1c1e7bf62091e9a21b34d8851da5ffc697622ecdf132a9bfceb459d64002c",
+   "pyogrio/gdal_data/jpfgdgml_CommPt.gfs": "039dc82b8ad8a75b4ad5f01845c2e2fc0529442372695e82fe2293ab22e01150",
+   "pyogrio/gdal_data/jpfgdgml_Cstline.gfs": "71bcd30fe0db762d900be9cef44a7c8bae04d82516de6f6746198a7a3eaaccb5",
+   "pyogrio/gdal_data/jpfgdgml_ElevPt.gfs": "f4c45219e538115d6a019e90d89101b083574178f1b652e0ec91609c51f76c83",
+   "pyogrio/gdal_data/jpfgdgml_GCP.gfs": "d5b4e640d79a4dc7b2bafbf6a78415042d7d28593768bc78b6006c19e650d064",
+   "pyogrio/gdal_data/jpfgdgml_LeveeEdge.gfs": "9109ea50fa3225f8ea7ef76748007656f20df4533725dfabf5d08f38fa86899e",
+   "pyogrio/gdal_data/jpfgdgml_RailCL.gfs": "59f70f7da031c91c07d2119847c716a3d2b391869e56374ca567428fcf0bd8b7",
+   "pyogrio/gdal_data/jpfgdgml_RdASL.gfs": "9a0fc53a66ee2a2bdc4e359c23155d7f7298ccabfdc749bb0d4188d541e714e9",
+   "pyogrio/gdal_data/jpfgdgml_RdArea.gfs": "95d2f09254e4b78faffbeb8839df44dd3e5ebc5c567940e0512e9c776eec80c4",
+   "pyogrio/gdal_data/jpfgdgml_RdCompt.gfs": "7b5f405828ffe8613b011f2c504f16951519b8e903b1f3e056b9115b869968af",
+   "pyogrio/gdal_data/jpfgdgml_RdEdg.gfs": "cc5ad650a75142969d9a44e8b6dae03719276c64dcfbced14ea4f3849f89b785",
+   "pyogrio/gdal_data/jpfgdgml_RdMgtBdry.gfs": "89c49de530e38deaec512b619478cf6a775ef881690950042565917824a8d2f6",
+   "pyogrio/gdal_data/jpfgdgml_RdSgmtA.gfs": "0eb42873db9b9127e413c40bd54be8abe11692562f48819e4f0f1cb89b59b995",
+   "pyogrio/gdal_data/jpfgdgml_RvrMgtBdry.gfs": "de64860f4466d8f155f7b3b32038caf0c6f7740a26fee4000c7b482ac4b03633",
+   "pyogrio/gdal_data/jpfgdgml_SBAPt.gfs": "e925e429672fe2c39fb1952d44f071de44a0d87f098122e12bf7f168784ec6e1",
+   "pyogrio/gdal_data/jpfgdgml_SBArea.gfs": "7974755e986151e269a123aaa806e12a99f070369ab4861afd86a9df1c05245a",
+   "pyogrio/gdal_data/jpfgdgml_SBBdry.gfs": "243c9248a0a15f7ab429eb5c0410bad81becaf9f6a8fc6aaeff2d69403ce332b",
+   "pyogrio/gdal_data/jpfgdgml_WA.gfs": "1810a5b959ecf47b0d19032711be155da6188be70d808a3d2c360c0883559673",
+   "pyogrio/gdal_data/jpfgdgml_WL.gfs": "27d04a20f449c98df4c068e0424f4262982e4a4dfc105e3bd3ac73608a8448a9",
+   "pyogrio/gdal_data/jpfgdgml_WStrA.gfs": "ba5fa114ff40f6355c216e31292851e82d328d702af0710f52493ca0bc87dbb0",
+   "pyogrio/gdal_data/jpfgdgml_WStrL.gfs": "ebfe2d9d185ec887fe737250c0a6314870388be23b39191fdc89f1ca01aac890",
+   "pyogrio/gdal_data/leaflet_template.html": "fb2c1c1a5dc2376f029fa577abcbcba1ddfa57bd5e45051ad4d2010dc214c7e4",
+   "pyogrio/gdal_data/nitf_spec.xml": "0f8db84914b802ec7b73b85aa3ed1998427c49e65fea538432e8ce43c4a895be",
+   "pyogrio/gdal_data/nitf_spec.xsd": "25e5d431d905316b94520d8f17432992b6b664cae1a38eef6794f405405b84e8",
+   "pyogrio/gdal_data/ogr_fields_override.schema.json": "a5bfb0d97b5f61d6950c093889b761f2d917aee5f6b0fe872223efaa718c4337",
+   "pyogrio/gdal_data/ogrinfo_output.schema.json": "b12e82f98eed6cf8a407d0c8a6a8250af1b22f04136e4d295f7eeeec4b8fc115",
+   "pyogrio/gdal_data/ogrvrt.xsd": "179466c7ad003a5757dd9c5381189bb095495013b86217f168ca3e3f953129ed",
+   "pyogrio/gdal_data/osmconf.ini": "a0e81bb3a04086b2440558774bf41ccd693191e5978d8f7f1be79a0441e5f198",
+   "pyogrio/gdal_data/ozi_datum.csv": "e3678e3f144084aeb3488c2e1ae2247f07a841f501a89e7225ae9dd9bfb19868",
+   "pyogrio/gdal_data/ozi_ellips.csv": "0c8363bfdedc1787d53463d705e2e1ce8fbdfcd49d1e3c778f5d4282980d75c6",
+   "pyogrio/gdal_data/pci_datum.txt": "02f76b0a5451e06801ba4c4de661ac5c760065a65f42d06c9d359c3490ff9c81",
+   "pyogrio/gdal_data/pci_ellips.txt": "5cf37efdea6a85406b544e6fd6286b8db5f23fa4cda38c6a1d5fbcb50432d7b6",
+   "pyogrio/gdal_data/pdfcomposition.xsd": "e857da7dc84481784fb31bf4b6e56c68e6c92c979263fcf59f7b0f63c206456a",
+   "pyogrio/gdal_data/pds4_template.xml": "bbccb2bf469dba2435eaabfd3de76107f17356a741d025a445244ecc04d27791",
+   "pyogrio/gdal_data/plscenesconf.json": "55dfff5972723e8bb01d80f5defb989d3603b723c3ef03e4d71578a03710f867",
+   "pyogrio/gdal_data/ruian_vf_ob_v1.gfs": "167bed33ecdae20aca5301d418bcc113fc315e3ff48983174a0f547f4d8ca41b",
+   "pyogrio/gdal_data/ruian_vf_st_uvoh_v1.gfs": "0bc7126206e1897b89184f5a7813a839f711e265a453ef2116679986fdf4d9d3",
+   "pyogrio/gdal_data/ruian_vf_st_v1.gfs": "d9214edc2d74694c198ad6ba232d7247eaca98d935145ede5f53ad07a908732e",
+   "pyogrio/gdal_data/ruian_vf_v1.gfs": "4e5e3f8fa659824e83a371c30a63cbacccaf0dc23429967b72922f4cc87a1415",
+   "pyogrio/gdal_data/s57agencies.csv": "212ef7211ed83c4382ba59e2ee4437a7331713b29833bee7645c0731cabc4270",
+   "pyogrio/gdal_data/s57attributes.csv": "f4b6dfe2e82fea5e7ee433e13683292a3fa09bb66750428e4b1578f99a46d2de",
+   "pyogrio/gdal_data/s57expectedinput.csv": "d5b09a5c4248f3eb0906a4e3ac68d7380c86f819d70deae3662e736f0597bc6c",
+   "pyogrio/gdal_data/s57objectclasses.csv": "06acd7c27d8b9cc0e02db9136aff60c9c95cfad2f5c0cbbd9cdf8aa4d07d8716",
+   "pyogrio/gdal_data/seed_2d.dgn": "dd8465f18569d9289809e9e0962115d365d0a56de021393952a5e7a0a20b527c",
+   "pyogrio/gdal_data/seed_3d.dgn": "97c2f00ee6ea96873b7d16e5e898b4850e3d35448299d7d9d37e7d1792b56896",
+   "pyogrio/gdal_data/stateplane.csv": "30c6210872b0a4c10d40739a8cb6beda630a7ef3eb4cb07a7128e26e8e83cbe3",
+   "pyogrio/gdal_data/template_tiles.mapml": "9529fbcf05731ff078f8da34acea905b0867644b79f8d53f886c602af4d38ecf",
+   "pyogrio/gdal_data/tms_LINZAntarticaMapTileGrid.json": "42327ca8964f95ce7e01f34fbc32780250a4a9524e4b2d7883b4f7eec512e5a0",
+   "pyogrio/gdal_data/tms_MapML_APSTILE.json": "0a8d75f5f4689775e5be9e93bfc3b27ce3ebf282f277e84240e5ef2bb297e4a3",
+   "pyogrio/gdal_data/tms_MapML_CBMTILE.json": "b5969c71b757b5c89a88ec8e9044968424f5946b625ed4f07d2be098dc26d780",
+   "pyogrio/gdal_data/tms_NZTM2000.json": "8ab3317be77f1fdcf36a0af7152e1bb0965271f7be5cbbc43267716a725839ea",
+   "pyogrio/gdal_data/trailer.dxf": "506baf0c593d7a8ff24fbcd783887292bd6d3c8d5054729e3bf38b9465d119fc",
+   "pyogrio/gdal_data/usage": "c85584261e2011a94b86f04c3a28dd2e165c9e6b47677a9bee26a3d387bc05f2",
+   "pyogrio/gdal_data/vcpkg-cmake-wrapper.cmake": "c507eaa077072e9877607fd5f70381eebf19900661e2e1fd099d84c4df1b8c24",
+   "pyogrio/gdal_data/vcpkg.spdx.json": "a4e198e6c6b4f76a6ed7396c9a28f5585863d80d5bacb600b0edd128ba53f370",
+   "pyogrio/gdal_data/vcpkg_abi_info.txt": "bc985f5f898b72d37d250f5d00860985e9a5f3189b93ec590b0aee0492ae1940",
+   "pyogrio/gdal_data/vdv452.xml": "133ca409195aedb32cd9c845e1f10240c00106dad3221aee0100228d0ebecb50",
+   "pyogrio/gdal_data/vdv452.xsd": "ffc93318746e8803251f36abcad1e1fbfb70898ca72071c333869663f1ac05af",
+   "pyogrio/gdal_data/vicar.json": "7924ad101da757cf41091ad4a9e734dde1d23543753f72c2eede11c9cd7d02c8",
+   "pyogrio/proj_data/CH": "6c53ea40a2c60325ba6c6b9a2b9c143bd165671c38820ecd8f23caab4a264ab5",
+   "pyogrio/proj_data/GL27": "85375e6315d6f644e4577dadf3c5f157528ad15b715c99b287bddab23d44193d",
+   "pyogrio/proj_data/ITRF2000": "5225c3b3367a37021e639cfd5bd1521d2bd5d00cbc474cd6b3b3827615a4fe72",
+   "pyogrio/proj_data/ITRF2008": "dc6985d5721e2e1d18fac996dee5dec90244ef3e20c38f72205e32d8842af2e2",
+   "pyogrio/proj_data/ITRF2014": "5fa17d6b66928ee6cb01ae4174ff8bf32458468bf817089df119779dfd382efa",
+   "pyogrio/proj_data/ITRF2020": "fb2fd52951adb9b32334757ed412fe5cdb9c8533af28421fa191dba7b4d73dcb",
+   "pyogrio/proj_data/copyright": "6a8f30793e877d32e3f88b972f0970a051a3b5a26cd057d3993cb51e21c43319",
+   "pyogrio/proj_data/deformation_model.schema.json": "ba0c5911117207a936fc738c1e31da001b45b51193773ce0c6742143f372b99d",
+   "pyogrio/proj_data/nad.lst": "1a28ed872fd1550f5bf7b5a5e5bfc5e7500b5f94c9745b84a1d156b32039928c",
+   "pyogrio/proj_data/nad27": "0bc231922461ac758922c6a7251e96d7e53e656608b1b4f06b7848fa8fc25520",
+   "pyogrio/proj_data/nad83": "9a6260c8680abe5216ca8fe985998fababc121b0032879a821d75cae3411dc96",
+   "pyogrio/proj_data/other.extra": "c1ef74c0a9b3e1f42a576c15bc43666c135b7e9361db5727a353204da279ccbb",
+   "pyogrio/proj_data/proj-config-version.cmake": "e36c80cb9e4e669ea1da6bd47e95815d7e55de4c7eab7f0836e46af0fc7a95c9",
+   "pyogrio/proj_data/proj-config.cmake": "b712762a8c21c87bcc592cb238534cf7c0cc8629b729aad75d43b8ad09b9bde6",
+   "pyogrio/proj_data/proj-targets-release.cmake": "1141b09b0caa2cc6ab263c21a791bade2c36536b369c4967eb8b7e784607dd0f",
+   "pyogrio/proj_data/proj-targets.cmake": "382dfc6629d01716163d213bafdc091df7f0cac7f23d3d6dbdd2cfd8feb904e0",
+   "pyogrio/proj_data/proj.db": "6b8ddc8c2c5900ce9db1ead190212b36557aa7e4c80f891d656ce5daea5ca6f4",
+   "pyogrio/proj_data/proj.ini": "b95ebf0d007339244483d65d571cd887a51806e2bd2c1ab7f47b897d25320d65",
+   "pyogrio/proj_data/proj4-targets-release.cmake": "e4031612b324c97f0dbd3febe8c0ff9ab8ac091b52fae38093fa1d51d788a91c",
+   "pyogrio/proj_data/proj4-targets.cmake": "e892f1e354596c165e6f963f486be6eee0ba24060bc4a5e448c734daa2476ab0",
+   "pyogrio/proj_data/projjson.schema.json": "67f090556bae996522edad482597c0f9e1b919ca4c9288ac9f8f7cd4180f49b6",
+   "pyogrio/proj_data/triangulation.schema.json": "b1528266667d4f3e87072c74e370b27135101515a9012a25287fcf312cea179a",
+   "pyogrio/proj_data/usage": "ae06beae83376cd9f11db8c2596bd038f89ae1e2cd32b82ee333f1572070370a",
+   "pyogrio/proj_data/vcpkg.spdx.json": "e958ef1cde5283f2fdc461c281ed60bf3bcbef38a7aabc00125fe73fa6ed804e",
+   "pyogrio/proj_data/vcpkg_abi_info.txt": "8810203f16add4834904a8e69c06ab6cefd28e0262d0604d336d920a247fff60",
+   "pyogrio/proj_data/world": "f271cd3e56c7759d2fcfbbbd39870264eb81064155713c04fc92eadd30adeb48"
+  },
+  "driver": "LIBKML",
+  "gdal": "3.12.4",
+  "gdal_release": "3.12.4",
+  "geos": [
+   3,
+   14,
+   1
+  ],
+  "pyarrow": "25.0.1",
+  "pyogrio": "0.13.0",
+  "shapely": "2.1.2"
+ },
+ "reference": {
+  "build": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\" TOPOLOGY",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "reference_defects": {
+  "namespace-identity": {
+   "basis": "https://schemas.opengis.net/kml/2.2.0/ogckml22.xsd",
+   "independent_model": "ElementTree expanded-name filtering of foreign subtrees before independent GDAL decode",
+   "observed_layers": [
+    {
+     "fields": [
+      {
+       "name": "id",
+       "type": "object"
+      },
+      {
+       "name": "Name",
+       "type": "object"
+      },
+      {
+       "name": "description",
+       "type": "object"
+      }
+     ],
+     "name": "Names",
+     "rows": [
+      {
+       "attributes": {
+        "Name": null,
+        "description": null,
+        "id": null
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 0
+       },
+       "fid": 1,
+       "wkb": "0101000000000000000000f87f000000000000f87f"
+      },
+      {
+       "attributes": {
+        "Name": "prefix",
+        "description": null,
+        "id": "quoted>value"
+       },
+       "consumer": {
+        "area": 0,
+        "length": 0,
+        "npoints": 1
+       },
+       "fid": 2,
+       "wkb": "0101000000000000000000f4bf0000000000003440"
+      }
+     ]
+    },
+    {
+     "fields": [
+      {
+       "name": "id",
+       "type": "object"
+      },
+      {
+       "name": "Name",
+       "type": "object"
+      },
+      {
+       "name": "description",
+       "type": "object"
+      }
+     ],
+     "name": "Layer2",
+     "rows": [
+      {
+       "attributes": {
+        "Name": null,
+        "description": null,
+        "id": null
+       },
+       "consumer": {
+        "area": null,
+        "length": null,
+        "npoints": null
+       },
+       "fid": 1,
+       "wkb": null
+      }
+     ]
+    }
+   ],
+   "rule": "Only expanded element names in the KML namespace identify KML features and layers."
+  },
+  "unbound-prefix": {
+   "basis": "https://www.w3.org/TR/REC-xml-names/\u0023nsc-NSDeclared",
+   "independent_model": "ElementTree namespace-aware XML parse: unbound prefix: line 1, column 82",
+   "observed": {
+    "layers": [
+     {
+      "fields": [
+       {
+        "name": "id",
+        "type": "object"
+       },
+       {
+        "name": "Name",
+        "type": "object"
+       },
+       {
+        "name": "description",
+        "type": "object"
+       }
+      ],
+      "name": "unbound-prefix",
+      "rows": [
+       {
+        "attributes": {
+         "Name": "kept",
+         "description": null,
+         "id": null
+        },
+        "consumer": {
+         "area": null,
+         "length": null,
+         "npoints": null
+        },
+        "fid": 1,
+        "wkb": null
+       }
+      ]
+     }
+    ]
+   },
+   "rule": "An element prefix must have an in-scope namespace declaration."
+  }
+ },
+ "sha256": {
+  "cdata-terminator-in-text.kml": "23a2860a9953a8aa5b2525140958010fa45b83c310e4365c4fc5ccd0aedd5e7c",
+  "collections.kml": "28e6968e14315b5e7ab2893ab582afe131701c1aac15ba2ac5fa9a818333f223",
+  "elevation.kml": "972211d95128e26410dbca2267b0da685a9da293542666f97fae5ba0c42c549a",
+  "empty-point.kml": "99487a6e2a397a687075226598200ffec4331c6006aafee867a843108c7af4bd",
+  "external-entity.kml": "b6236a666c2723db2bf5ce017e146691d4f9aaf607e871de3e8b1419552dc19d",
+  "invalid-coordinate-entity.kml": "fd4dd561bccb44bb806189fe7930535fd25139712a14b354e2c2cfe21e92dbc7",
+  "invalid-entity.kml": "f78229bfb86f52b65561a29659e74a31813c616d788669473c48d5b8c05ae4b7",
+  "layers.kml": "55cebe61800e11ee966c1daecb8c65d7ac335885b8a4b8045384db90eed88136",
+  "lenient-coordinates.kml": "24775952a9ee0f66d5a3cdf2b2f194d0cc284813d0cf484034d67f44879e8730",
+  "mismatched.kml": "209bbb02390443098f2839543341fe89afc41787d3b1ac2453e3ff8b1d640bc5",
+  "namespace-identity.kml": "211a47565e89e6ff1d34a4503d5cedbd5e65facce9b9dd4a3c594ef8f591d09e",
+  "namespaces.kml": "b2032083f693efeb40f26f3114c2647e24dc6c13ea766b27d10bfadd08c169f8",
+  "ordinary.kml": "6796e8ed7d5b6cb702b82f152c0ca8b7b14b8a722ee077bcd7835eedb305c913",
+  "raw-description.kml": "593213463ef4b367df7861157c345362da5083dfa689961bf4ddc96923ad4891",
+  "scalar-coercions.kml": "5e4fac49956a7dbc09ea85eacfe613e1bf15a914a7bca5d0146dc968de76ce2a",
+  "schema-layers.kml": "094245ce4decabc1590ef30c0030c0ebccd5397f11d0977c64d804d789a6cd83",
+  "truncated-cdata.kml": "f34e65b655f89887332e4251bd95484255166dd0bf33db5347dc9ee89cb8652b",
+  "truncated.kml": "14b17122e748e084f929a90b38558b3f346ba09942dc56cee0096665035dc21a",
+  "unbound-prefix.kml": "174b977e9d817d3c661d48f995392b6ec793d4cf46235288fee14d79559f11e7",
+  "unnamed.kml": "35ed6955be71b77a992613ccad8636f33648f153256a2387c976bb249cead78d",
+  "unsupported-model.kml": "c264348d989c2e6c634bb539786316e1a3330d7c46ef1a3c1cf6ce964a36e0a1",
+  "untyped.kml": "d3f09a985de58dd9ef18074e56437f2fb24d6367c6a3c275647104dcf5a68193"
+ }
+}

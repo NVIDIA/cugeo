@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+.DS_Store
+.env
+.env.*
+!.env.example
+# /build/, /target/ and /.venv/ cover build state left at the repository root of a checkout
+/build/
+/public/
+/target/
+*.o
+/.venv/
+__pycache__/
+*.pyc
+cufile.log
+/cugeo-geometry/build/
+/cugeo-geometry/CMakeFiles/
+/cugeo-geometry/target/
+/cugeo-geometry/.venv/
+/cugeo-geometry/benchmark-results/
+/cugeo-geometry/datasets/
+/cugeo-geometry/python/**/_rust*.so
+/cugeo-geometry/python/*.egg-info/
+/cugeo-geometry/docs/site/_generated/
+/cugeo-geometry/scratch/
+/.planning/
+/.claude/settings.local.json
+/.worktrees/
+
+# Local scratch space (drafts, repros); never committed
+/scratch/

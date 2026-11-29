@@ -1,0 +1,497 @@
+{
+ "cases": [
+  {
+   "message": "coveredby: Operation on mixed SRID geometries (Polygon, 4326) != (Polygon, 0)",
+   "name": "error_rr_uniform_coveredby_filter",
+   "ordered": false,
+   "rows": null,
+   "sql": "SELECT a.id FROM pp_bldg_srid_empty a WHERE a.id = 2 AND ST_CoveredBy(ST_SetSRID(a.geom, 4326), ST_SetSRID(a.geom, 0))",
+   "sqlstate": "XX000",
+   "status": "SCUDF_MIXED_SRID",
+   "types": "i"
+  },
+  {
+   "message": "coveredby: Operation on mixed SRID geometries (Polygon, 4326) != (Polygon, 0)",
+   "name": "error_rr_uniform_coveredby_join",
+   "ordered": false,
+   "rows": null,
+   "sql": "SELECT a.id, b.id FROM (SELECT * FROM pp_bldg_srid_empty WHERE id = 2 OFFSET 0) a JOIN (SELECT * FROM pp_bldg_srid WHERE id = 1 OFFSET 0) b ON ST_CoveredBy(ST_SetSRID(a.geom, 4326), ST_SetSRID(b.geom, 0))",
+   "sqlstate": "XX000",
+   "status": "SCUDF_MIXED_SRID",
+   "types": "ii"
+  },
+  {
+   "message": null,
+   "name": "error_rr_uniform_covers_filter",
+   "ordered": false,
+   "rows": [],
+   "sql": "SELECT a.id FROM pp_bldg_srid_empty a WHERE a.id = 2 AND ST_Covers(ST_SetSRID(a.geom, 4326), ST_SetSRID(a.geom, 0))",
+   "sqlstate": null,
+   "status": "SCUDF_SUCCESS",
+   "types": "i"
+  },
+  {
+   "message": null,
+   "name": "error_rr_uniform_covers_join",
+   "ordered": false,
+   "rows": [],
+   "sql": "SELECT a.id, b.id FROM (SELECT * FROM pp_bldg_srid_empty WHERE id = 2 OFFSET 0) a JOIN (SELECT * FROM pp_bldg_srid WHERE id = 1 OFFSET 0) b ON ST_Covers(ST_SetSRID(a.geom, 4326), ST_SetSRID(b.geom, 0))",
+   "sqlstate": null,
+   "status": "SCUDF_SUCCESS",
+   "types": "ii"
+  },
+  {
+   "message": "coveredby: Operation on mixed SRID geometries (Polygon, 4326) != (Polygon, 0)",
+   "name": "error_rr_per_value_coveredby_filter",
+   "ordered": false,
+   "rows": null,
+   "sql": "SELECT a.id FROM pp_bldg_srid_empty a WHERE a.id = 2 AND ST_CoveredBy(a.geom, ST_SetSRID(a.geom, 0))",
+   "sqlstate": "XX000",
+   "status": "SCUDF_MIXED_SRID",
+   "types": "i"
+  },
+  {
+   "message": "coveredby: Operation on mixed SRID geometries (Polygon, 4326) != (Polygon, 0)",
+   "name": "error_rr_per_value_coveredby_join",
+   "ordered": false,
+   "rows": null,
+   "sql": "SELECT a.id, b.id FROM (SELECT * FROM pp_bldg_srid_empty WHERE id = 2 OFFSET 0) a JOIN (SELECT * FROM pp_bldg_srid WHERE id = 1 OFFSET 0) b ON ST_CoveredBy(a.geom, b.geom)",
+   "sqlstate": "XX000",
+   "status": "SCUDF_MIXED_SRID",
+   "types": "ii"
+  },
+  {
+   "message": null,
+   "name": "error_rr_per_value_covers_filter",
+   "ordered": false,
+   "rows": [],
+   "sql": "SELECT a.id FROM pp_bldg_srid_empty a WHERE a.id = 2 AND ST_Covers(a.geom, ST_SetSRID(a.geom, 0))",
+   "sqlstate": null,
+   "status": "SCUDF_SUCCESS",
+   "types": "i"
+  },
+  {
+   "message": null,
+   "name": "error_rr_per_value_covers_join",
+   "ordered": false,
+   "rows": [],
+   "sql": "SELECT a.id, b.id FROM (SELECT * FROM pp_bldg_srid_empty WHERE id = 2 OFFSET 0) a JOIN (SELECT * FROM pp_bldg_srid WHERE id = 1 OFFSET 0) b ON ST_Covers(a.geom, b.geom)",
+   "sqlstate": null,
+   "status": "SCUDF_SUCCESS",
+   "types": "ii"
+  },
+  {
+   "message": null,
+   "name": "hull_srid_groups",
+   "ordered": false,
+   "rows": [
+    [
+     "empty_uniform",
+     "0",
+     "2"
+    ],
+    [
+     "nulls",
+     null,
+     "2"
+    ],
+    [
+     "web",
+     "4",
+     "3"
+    ],
+    [
+     "wgs",
+     "3",
+     "5"
+    ],
+    [
+     "zero",
+     "2",
+     "3"
+    ]
+   ],
+   "sql": "SELECT grp, ST_Area(ST_ConvexHull(ST_Collect(pt))), count(*) FROM hp_srid WHERE grp IN ('zero','wgs','web','nulls','empty_uniform') GROUP BY grp",
+   "sqlstate": null,
+   "status": "SCUDF_SUCCESS",
+   "types": "sfi"
+  },
+  {
+   "message": "LWGEOM_collect_garray: Operation on mixed SRID geometries Point 3857 != 4326",
+   "name": "hull_srid_mixed",
+   "ordered": false,
+   "rows": null,
+   "sql": "SELECT grp, ST_Area(ST_ConvexHull(ST_Collect(pt))), count(*) FROM hp_srid WHERE grp = 'interior' GROUP BY grp",
+   "sqlstate": "XX000",
+   "status": "SCUDF_MIXED_SRID",
+   "types": "sfi"
+  },
+  {
+   "message": "LWGEOM_collect_garray: Operation on mixed SRID geometries Point 4326 != 0",
+   "name": "hull_srid_empty_mixed",
+   "ordered": false,
+   "rows": null,
+   "sql": "SELECT grp, ST_Area(ST_ConvexHull(ST_Collect(pt))), count(*) FROM hp_srid WHERE grp = 'empty_mixed' GROUP BY grp",
+   "sqlstate": "XX000",
+   "status": "SCUDF_MIXED_SRID",
+   "types": "sfi"
+  },
+  {
+   "message": "LWGEOM_collect_garray: Operation on mixed SRID geometries Point 3857 != 4326",
+   "name": "hull_srid_empty_nonempty",
+   "ordered": false,
+   "rows": null,
+   "sql": "SELECT grp, ST_Area(ST_ConvexHull(ST_Collect(pt))), count(*) FROM hp_srid WHERE grp = 'empty_nonempty' GROUP BY grp",
+   "sqlstate": "XX000",
+   "status": "SCUDF_MIXED_SRID",
+   "types": "sfi"
+  },
+  {
+   "message": null,
+   "name": "hull_srid_guarded",
+   "ordered": false,
+   "rows": [
+    [
+     "interior",
+     "12",
+     "5"
+    ]
+   ],
+   "sql": "SELECT grp, ST_Area(ST_ConvexHull(ST_Collect(pt))), count(*) FROM hp_srid WHERE grp = 'interior' AND keep = 1 GROUP BY grp",
+   "sqlstate": null,
+   "status": "SCUDF_SUCCESS",
+   "types": "sfi"
+  },
+  {
+   "message": null,
+   "name": "hull_srid_case_null",
+   "ordered": false,
+   "rows": [
+    [
+     "interior",
+     "12",
+     "6"
+    ]
+   ],
+   "sql": "SELECT grp, ST_Area(ST_ConvexHull(ST_Collect(CASE WHEN keep = 1 THEN pt ELSE NULL END))), count(*) FROM hp_srid WHERE grp = 'interior' GROUP BY grp",
+   "sqlstate": null,
+   "status": "SCUDF_SUCCESS",
+   "types": "sfi"
+  },
+  {
+   "message": null,
+   "name": "hull_srid_nulls",
+   "ordered": false,
+   "rows": [
+    [
+     "nulls",
+     null,
+     "2"
+    ]
+   ],
+   "sql": "SELECT grp, ST_Area(ST_ConvexHull(ST_Collect(pt))), count(*) FROM hp_srid WHERE grp = 'nulls' GROUP BY grp",
+   "sqlstate": null,
+   "status": "SCUDF_SUCCESS",
+   "types": "sfi"
+  },
+  {
+   "message": "LWGEOM_collect_garray: Operation on mixed SRID geometries Point 3857 != 4326",
+   "name": "hull_srid_having",
+   "ordered": false,
+   "rows": null,
+   "sql": "SELECT grp, ST_Area(ST_ConvexHull(ST_Collect(pt))), count(*) FROM hp_srid WHERE grp = 'interior' GROUP BY grp HAVING count(*) > 100",
+   "sqlstate": "XX000",
+   "status": "SCUDF_MIXED_SRID",
+   "types": "sfi"
+  },
+  {
+   "message": null,
+   "name": "hull_srid_nonfinite_null",
+   "ordered": false,
+   "rows": [
+    [
+     "nonfinite_null",
+     "0",
+     "2"
+    ]
+   ],
+   "sql": "SELECT grp, ST_Area(ST_ConvexHull(ST_Collect(pt))), count(*) FROM hp_srid WHERE grp='nonfinite_null' GROUP BY grp",
+   "sqlstate": null,
+   "status": "SCUDF_SUCCESS",
+   "types": "sfi"
+  },
+  {
+   "message": "LWGEOM_collect_garray: Operation on mixed SRID geometries Point 0 != 4326",
+   "name": "hull_srid_nonfinite_zero",
+   "ordered": false,
+   "rows": null,
+   "sql": "SELECT grp, ST_Area(ST_ConvexHull(ST_Collect(pt))), count(*) FROM hp_srid WHERE grp='nonfinite_zero' GROUP BY grp",
+   "sqlstate": "XX000",
+   "status": "SCUDF_MIXED_SRID",
+   "types": "sfi"
+  },
+  {
+   "message": null,
+   "name": "rr_mapped_covers_pairs",
+   "ordered": false,
+   "rows": [
+    [
+     "5",
+     "-5"
+    ],
+    [
+     "7",
+     "-7"
+    ],
+    [
+     "7",
+     "-5"
+    ]
+   ],
+   "sql": "SELECT a.id, b.id FROM (SELECT id, geom FROM pp_bldg WHERE id IN (7,5,11)) a JOIN (SELECT -id AS id, geom FROM pp_bldg WHERE id IN (7,5,11) ORDER BY -id) b ON ST_Covers(a.geom, b.geom)",
+   "sqlstate": null,
+   "status": "SCUDF_SUCCESS",
+   "types": "ii"
+  },
+  {
+   "message": null,
+   "name": "rr_mapped_coveredby_pairs",
+   "ordered": false,
+   "rows": [
+    [
+     "5",
+     "-7"
+    ],
+    [
+     "5",
+     "-5"
+    ],
+    [
+     "7",
+     "-7"
+    ]
+   ],
+   "sql": "SELECT a.id, b.id FROM (SELECT id, geom FROM pp_bldg WHERE id IN (7,5,11)) a JOIN (SELECT -id AS id, geom FROM pp_bldg WHERE id IN (7,5,11) ORDER BY -id) b ON ST_CoveredBy(a.geom, b.geom)",
+   "sqlstate": null,
+   "status": "SCUDF_SUCCESS",
+   "types": "ii"
+  }
+ ],
+ "tables": [
+  {
+   "columns": [
+    {
+     "name": "id",
+     "nullable": false,
+     "tag": "i"
+    },
+    {
+     "name": "grp",
+     "nullable": true,
+     "tag": "s"
+    },
+    {
+     "name": "pt",
+     "nullable": true,
+     "tag": "g"
+    },
+    {
+     "name": "keep",
+     "nullable": false,
+     "tag": "i"
+    }
+   ],
+   "geometry_metadata": {
+    "crs": "unconstrained; no uniform SRID declaration",
+    "dimensions": "XY",
+    "empty": "typed POINT EMPTY retaining its root label",
+    "encoding": "EWKB with exact root SRID; plain WKB is label zero",
+    "nulls": "SQL NULL; do not inspect payload",
+    "type": "geometry"
+   },
+   "name": "hp_srid",
+   "rows": [
+    [
+     "0",
+     "interior",
+     "0101000020e610000000000000000000000000000000000000",
+     "1"
+    ],
+    [
+     "1",
+     "interior",
+     "0101000020e610000000000000000010400000000000000000",
+     "1"
+    ],
+    [
+     "2",
+     "interior",
+     "0101000020e610000000000000000010400000000000000840",
+     "1"
+    ],
+    [
+     "3",
+     "interior",
+     "0101000020e610000000000000000000000000000000000840",
+     "1"
+    ],
+    [
+     "4",
+     "zero",
+     "010100000000000000000000000000000000000000",
+     "1"
+    ],
+    [
+     "5",
+     "zero",
+     "010100000000000000000000400000000000000000",
+     "1"
+    ],
+    [
+     "6",
+     "zero",
+     "010100000000000000000000000000000000000040",
+     "1"
+    ],
+    [
+     "7",
+     "wgs",
+     "0101000020e610000000000000000000000000000000000000",
+     "1"
+    ],
+    [
+     "8",
+     "wgs",
+     "0101000020e610000000000000000008400000000000000000",
+     "1"
+    ],
+    [
+     "9",
+     "wgs",
+     "0101000020e610000000000000000000000000000000000040",
+     "1"
+    ],
+    [
+     "10",
+     "wgs",
+     "0101000020e6100000000000000000f87f000000000000f87f",
+     "1"
+    ],
+    [
+     "11",
+     "wgs",
+     null,
+     "1"
+    ],
+    [
+     "12",
+     "web",
+     "0101000020110f000000000000000000000000000000000000",
+     "1"
+    ],
+    [
+     "13",
+     "web",
+     "0101000020110f000000000000000010400000000000000000",
+     "1"
+    ],
+    [
+     "14",
+     "web",
+     "0101000020110f000000000000000000000000000000000040",
+     "1"
+    ],
+    [
+     "15",
+     "nulls",
+     null,
+     "1"
+    ],
+    [
+     "16",
+     "nulls",
+     null,
+     "1"
+    ],
+    [
+     "17",
+     "empty_uniform",
+     "0101000020e6100000000000000000f87f000000000000f87f",
+     "1"
+    ],
+    [
+     "18",
+     "empty_uniform",
+     "0101000020e6100000000000000000f87f000000000000f87f",
+     "1"
+    ],
+    [
+     "19",
+     "empty_mixed",
+     "0101000000000000000000f87f000000000000f87f",
+     "1"
+    ],
+    [
+     "20",
+     "empty_mixed",
+     "0101000020e6100000000000000000f87f000000000000f87f",
+     "1"
+    ],
+    [
+     "21",
+     "empty_nonempty",
+     "0101000020e610000000000000000000000000000000000000",
+     "1"
+    ],
+    [
+     "22",
+     "empty_nonempty",
+     "0101000020110f0000000000000000f87f000000000000f87f",
+     "1"
+    ],
+    [
+     "23",
+     "interior",
+     "0101000020110f00000000000000000040000000000000f03f",
+     "0"
+    ],
+    [
+     "24",
+     "interior",
+     null,
+     "1"
+    ],
+    [
+     "25",
+     "nonfinite_null",
+     "0101000020e6100000000000000000f87f0000000000000000",
+     "1"
+    ],
+    [
+     "26",
+     "nonfinite_null",
+     null,
+     "1"
+    ],
+    [
+     "27",
+     "nonfinite_zero",
+     "0101000020e6100000000000000000f87f0000000000000000",
+     "1"
+    ],
+    [
+     "28",
+     "nonfinite_zero",
+     null,
+     "1"
+    ],
+    [
+     "29",
+     "nonfinite_zero",
+     "0101000000000000000000f03f000000000000f03f",
+     "1"
+    ]
+   ]
+  }
+ ]
+}

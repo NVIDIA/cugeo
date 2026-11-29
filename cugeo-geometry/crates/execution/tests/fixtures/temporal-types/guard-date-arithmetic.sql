@@ -1,0 +1,1 @@
+SELECT id FROM tx WHERE dt < DATE '9999-01-01' AND dt + 1 > DATE '2000-01-01' AND dt::timestamp > TIMESTAMP '2000-01-01'

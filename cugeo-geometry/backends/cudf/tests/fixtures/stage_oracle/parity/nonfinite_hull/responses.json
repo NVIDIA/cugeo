@@ -1,0 +1,156 @@
+{
+ "cases": [
+  {
+   "message": null,
+   "name": "hull_srid_nonfinite_null",
+   "ordered": false,
+   "repeat_identical": true,
+   "rows": [
+    [
+     "nonfinite_null",
+     "0",
+     "2"
+    ]
+   ],
+   "sql": "SELECT grp, ST_Area(ST_ConvexHull(ST_Collect(pt))), count(*) FROM hp_srid WHERE grp='nonfinite_null' GROUP BY grp",
+   "sqlstate": null,
+   "types": "sfi"
+  },
+  {
+   "message": "LWGEOM_collect_garray: Operation on mixed SRID geometries Point 0 != 4326",
+   "name": "hull_srid_nonfinite_zero",
+   "ordered": false,
+   "repeat_identical": true,
+   "rows": null,
+   "sql": "SELECT grp, ST_Area(ST_ConvexHull(ST_Collect(pt))), count(*) FROM hp_srid WHERE grp='nonfinite_zero' GROUP BY grp",
+   "sqlstate": "XX000",
+   "types": "sfi"
+  },
+  {
+   "message": null,
+   "name": "hull_srid_groups",
+   "ordered": false,
+   "repeat_identical": true,
+   "rows": [
+    [
+     "empty_uniform",
+     "0",
+     "2"
+    ],
+    [
+     "nulls",
+     null,
+     "2"
+    ],
+    [
+     "web",
+     "4",
+     "3"
+    ],
+    [
+     "wgs",
+     "3",
+     "5"
+    ],
+    [
+     "zero",
+     "2",
+     "3"
+    ]
+   ],
+   "sql": "SELECT grp, ST_Area(ST_ConvexHull(ST_Collect(pt))), count(*) FROM hp_srid WHERE grp IN ('zero','wgs','web','nulls','empty_uniform') GROUP BY grp",
+   "sqlstate": null,
+   "types": "sfi"
+  },
+  {
+   "message": "LWGEOM_collect_garray: Operation on mixed SRID geometries Point 3857 != 4326",
+   "name": "hull_srid_mixed",
+   "ordered": false,
+   "repeat_identical": true,
+   "rows": null,
+   "sql": "SELECT grp, ST_Area(ST_ConvexHull(ST_Collect(pt))), count(*) FROM hp_srid WHERE grp = 'interior' GROUP BY grp",
+   "sqlstate": "XX000",
+   "types": "sfi"
+  },
+  {
+   "message": "LWGEOM_collect_garray: Operation on mixed SRID geometries Point 4326 != 0",
+   "name": "hull_srid_empty_mixed",
+   "ordered": false,
+   "repeat_identical": true,
+   "rows": null,
+   "sql": "SELECT grp, ST_Area(ST_ConvexHull(ST_Collect(pt))), count(*) FROM hp_srid WHERE grp = 'empty_mixed' GROUP BY grp",
+   "sqlstate": "XX000",
+   "types": "sfi"
+  },
+  {
+   "message": "LWGEOM_collect_garray: Operation on mixed SRID geometries Point 3857 != 4326",
+   "name": "hull_srid_empty_nonempty",
+   "ordered": false,
+   "repeat_identical": true,
+   "rows": null,
+   "sql": "SELECT grp, ST_Area(ST_ConvexHull(ST_Collect(pt))), count(*) FROM hp_srid WHERE grp = 'empty_nonempty' GROUP BY grp",
+   "sqlstate": "XX000",
+   "types": "sfi"
+  },
+  {
+   "message": null,
+   "name": "hull_srid_guarded",
+   "ordered": false,
+   "repeat_identical": true,
+   "rows": [
+    [
+     "interior",
+     "12",
+     "5"
+    ]
+   ],
+   "sql": "SELECT grp, ST_Area(ST_ConvexHull(ST_Collect(pt))), count(*) FROM hp_srid WHERE grp = 'interior' AND keep = 1 GROUP BY grp",
+   "sqlstate": null,
+   "types": "sfi"
+  },
+  {
+   "message": null,
+   "name": "hull_srid_case_null",
+   "ordered": false,
+   "repeat_identical": true,
+   "rows": [
+    [
+     "interior",
+     "12",
+     "6"
+    ]
+   ],
+   "sql": "SELECT grp, ST_Area(ST_ConvexHull(ST_Collect(CASE WHEN keep = 1 THEN pt ELSE NULL END))), count(*) FROM hp_srid WHERE grp = 'interior' GROUP BY grp",
+   "sqlstate": null,
+   "types": "sfi"
+  },
+  {
+   "message": null,
+   "name": "hull_srid_nulls",
+   "ordered": false,
+   "repeat_identical": true,
+   "rows": [
+    [
+     "nulls",
+     null,
+     "2"
+    ]
+   ],
+   "sql": "SELECT grp, ST_Area(ST_ConvexHull(ST_Collect(pt))), count(*) FROM hp_srid WHERE grp = 'nulls' GROUP BY grp",
+   "sqlstate": null,
+   "types": "sfi"
+  },
+  {
+   "message": "LWGEOM_collect_garray: Operation on mixed SRID geometries Point 3857 != 4326",
+   "name": "hull_srid_having",
+   "ordered": false,
+   "repeat_identical": true,
+   "rows": null,
+   "sql": "SELECT grp, ST_Area(ST_ConvexHull(ST_Collect(pt))), count(*) FROM hp_srid WHERE grp = 'interior' GROUP BY grp HAVING count(*) > 100",
+   "sqlstate": "XX000",
+   "types": "sfi"
+  }
+ ],
+ "format": "parity additional.json case fields (message,name,ordered,rows,sql,sqlstate,types); status deliberately absent: it is a cuGeo mapping, not a reference observation",
+ "schema_version": 1
+}

@@ -1,0 +1,409 @@
+{
+  "artifact_id": "cugeo-proj-usd-pack-kernels-source-v2",
+  "build_contract": {
+    "cmake_cuda_architectures": [
+      "75-real",
+      "89-real",
+      "90-real",
+      "100-real",
+      "75-virtual"
+    ],
+    "path": "config/cuda-build-contract.json",
+    "sha256": "8278e7e6725cdd42e134b7ccc5c5892538e27bd849a6d3106ed73f4e92f28beb"
+  },
+  "dependencies": {
+    "lock_file": "integrations/usd/dependency-lock.json",
+    "openusd": "26.08",
+    "usd_exchange": "3.0.0"
+  },
+  "schema": "cugeo.proj.usd.adapter-cuda-source-manifest.v2",
+  "source_state": {
+    "sources": [
+      {
+        "path": "config/cuda-build-contract.json",
+        "sha256": "8278e7e6725cdd42e134b7ccc5c5892538e27bd849a6d3106ed73f4e92f28beb"
+      },
+      {
+        "path": "integrations/usd/CMakeLists.txt",
+        "sha256": "65b16ccaeeb400b2c64e23875289de88f04b78927335ce788259cc6cba2a4a47"
+      },
+      {
+        "path": "integrations/usd/VERSION",
+        "sha256": "e9dd8507f4bf0c6f42458e41aea833ad0bd3f6127272335eee9bf4d58541ed67"
+      },
+      {
+        "path": "integrations/usd/adapter-cuda-manifest-schema.json",
+        "sha256": "ada0f6804f304c69a251f6862f0eb6365946b2eac502f822368bc3d76f25b1f5"
+      },
+      {
+        "path": "integrations/usd/benchmark-schema.json",
+        "sha256": "be05e29aa2b14408d75fc8ffed12b8e8aaa92730c346690810615d91b58e2b1a"
+      },
+      {
+        "path": "integrations/usd/cmake/Benchmarks.cmake",
+        "sha256": "7089dbf963e88fab06443be6f2df0c354e70bd52d25a17596a86230de3752bab"
+      },
+      {
+        "path": "integrations/usd/cmake/CudaArchitectures.cmake",
+        "sha256": "02178a410189e7f5d1b2b96b7eaf9959ed58bfef7808daf3b30909222e814717"
+      },
+      {
+        "path": "integrations/usd/cmake/Dependencies.cmake",
+        "sha256": "95c28c5599dcfac05fc85a8293df2b380a79eb6e6bd02bf54cec93d93e611dde"
+      },
+      {
+        "path": "integrations/usd/cmake/Install.cmake",
+        "sha256": "573232a3d8f761956f3b8993aaf0d86fc8bd29a9f7ffced0cc9c95ad656d3f34"
+      },
+      {
+        "path": "integrations/usd/cmake/Library.cmake",
+        "sha256": "0e8b1a437e63c51076a908008eba1e9fda0382be8c7ab2d99674e19ed3e36ad8"
+      },
+      {
+        "path": "integrations/usd/cmake/RunUsdchecker.cmake",
+        "sha256": "d4e6814d2ce393a859b09c14bc7aa97a83f4fb792e726a78da4beb3b221ed4cb"
+      },
+      {
+        "path": "integrations/usd/cmake/TestInstallConsumer.cmake",
+        "sha256": "1c10d4160d1842fcce934a06ddf149d46383b81bc4e29cd4e806795757fd684c"
+      },
+      {
+        "path": "integrations/usd/cmake/TestRegistration.cmake",
+        "sha256": "1dfe1d0cc3ba7eddb6638b8a27a63cbd1d33351b7cbf15e066fa9ba1e4e10b66"
+      },
+      {
+        "path": "integrations/usd/cmake/Tests.cmake",
+        "sha256": "d414603de18db0b8add1f60a24afbef4d654b4e5e9807cb3ed91be0cffa5f2a0"
+      },
+      {
+        "path": "integrations/usd/cmake/cugeo-proj-usd-config.cmake.in",
+        "sha256": "9febdea417ffd02505fc70517b5fc82d521822dddd889b4e23b4042e4ac26d07"
+      },
+      {
+        "path": "integrations/usd/curve-metadata-schema.json",
+        "sha256": "f683b34add4706c758c068a61c35ea75bc5b0ab4da64b3e21f1ccc5435f65d65"
+      },
+      {
+        "path": "integrations/usd/dependency-lock.json",
+        "sha256": "03b13731d186a81287c7562acf2c325adfe71f1b942075d0edd951574ada986f"
+      },
+      {
+        "path": "integrations/usd/ellipsoid-patch-metadata-schema.json",
+        "sha256": "5f8e779cada8f1e599179b08f445f4129db6f0ee6d725bf5dc2d8b873a9793a5"
+      },
+      {
+        "path": "integrations/usd/include/cugeo_proj_usd/curve_tile_exporter.h",
+        "sha256": "defacfe403048b9767ac3ef5067d94cd13fd901a77162efda9cd710275927982"
+      },
+      {
+        "path": "integrations/usd/include/cugeo_proj_usd/ellipsoid_patch_exporter.h",
+        "sha256": "f0e0353de68cbb3be61b90d13ca6ab33b1e4c342b71203ac739147b51bef47ba"
+      },
+      {
+        "path": "integrations/usd/include/cugeo_proj_usd/existing_asset_policy.h",
+        "sha256": "1c6dcab419708fa2519877ab55813b4ced1a1220cd1f4124144059f7021833b3"
+      },
+      {
+        "path": "integrations/usd/include/cugeo_proj_usd/feature_metadata.h",
+        "sha256": "5ada1e5e4b88c48099ced5298937000b7fbbfe91558fda993a325bffedf89f37"
+      },
+      {
+        "path": "integrations/usd/include/cugeo_proj_usd/geocentric_local_frame.h",
+        "sha256": "d9e88174c1a1e16f9e8a3c6cd831c393d8f9a0e2fb4f8e91210fcddd45b657cc"
+      },
+      {
+        "path": "integrations/usd/include/cugeo_proj_usd/mesh_tile_exporter.h",
+        "sha256": "9837db8e6019cc53b81efbae5c45a25f7a0e4658ffc9d8c65ef9b3617b9fef42"
+      },
+      {
+        "path": "integrations/usd/include/cugeo_proj_usd/overlay_presentation.h",
+        "sha256": "1b64f0b093848aa8d8a3bf2d9213202b55a417c66cc48a8fe75198d6bbbda5fe"
+      },
+      {
+        "path": "integrations/usd/include/cugeo_proj_usd/point_asset_assembler.h",
+        "sha256": "137054a770b7a66a63f91e9fc04b6d230fc056ed207b0b152da69965dd68d8d0"
+      },
+      {
+        "path": "integrations/usd/include/cugeo_proj_usd/point_instancer_tile_exporter.h",
+        "sha256": "461230c220057b331ea485f22996295a6585747a4efb90b548c8d01481b865d0"
+      },
+      {
+        "path": "integrations/usd/include/cugeo_proj_usd/point_tile_exporter.h",
+        "sha256": "3d129dcc88b6e2a79505d7ed06df81de0eb3bb2147dc4eb6cc147560ae612741"
+      },
+      {
+        "path": "integrations/usd/include/cugeo_proj_usd/point_tile_pipeline.h",
+        "sha256": "2a54bf6d622a0c96f848524262661b33fdea7b44d5678fda2760c778028a9011"
+      },
+      {
+        "path": "integrations/usd/include/cugeo_proj_usd/publication_durability.h",
+        "sha256": "e2fd09c4254f1717f1ef7b13fa232b60b89922e94d82e6eff667b79252b3d47e"
+      },
+      {
+        "path": "integrations/usd/mesh-metadata-schema.json",
+        "sha256": "5efafe966134756a9df2b13d0b525c9adeb641c535bdee3cb12e88d9eeae01c6"
+      },
+      {
+        "path": "integrations/usd/metadata-schema.json",
+        "sha256": "6eae73d8aed98a0470d794170216a0303a509ed2cdfea051c809dd0c9aa627b8"
+      },
+      {
+        "path": "integrations/usd/point-instancer-metadata-schema.json",
+        "sha256": "96d0cd5d83b5a6fd89cf17778d27a761495db2cefb5ca51dc63077c66b9f95d0"
+      },
+      {
+        "path": "integrations/usd/point-strategy-benchmark-schema.json",
+        "sha256": "b7d3c50ae8124571e192376b6b84907883d4653ae0bab152943ba430457e402b"
+      },
+      {
+        "path": "integrations/usd/root-metadata-schema.json",
+        "sha256": "08470cf7cbfc239c8b6cff5441e2b403348f7c6a6441f4658db6744aceb83737"
+      },
+      {
+        "path": "integrations/usd/src/CurveTileExporter.cpp",
+        "sha256": "fde2801923bb3fb2a1acc4ced68b4b0dfeb01ca9dfb1bd9c8d60a07fa3daf026"
+      },
+      {
+        "path": "integrations/usd/src/EllipsoidPatchExporter.cpp",
+        "sha256": "23e5731535ac56fa862f1ffb415e8aef1ded005566f88fd3b8ff204fdffb89d0"
+      },
+      {
+        "path": "integrations/usd/src/GeocentricLocalFrame.cpp",
+        "sha256": "65b661dc20962fce3b8251cd3364fe46bc8ec8f4282ec7eb20ec28a2f138457c"
+      },
+      {
+        "path": "integrations/usd/src/GeocentricTileStaging.cpp",
+        "sha256": "4e147c80e9388d4456b32530629ee29df32022456f5879c93e20ef956ae701f7"
+      },
+      {
+        "path": "integrations/usd/src/MeshTileExporter.cpp",
+        "sha256": "29890e752f7d33ee915c174bbb5b496b17b5cfd9cd0c3e496ca24c8b5d6ad054"
+      },
+      {
+        "path": "integrations/usd/src/OperationInspection.cpp",
+        "sha256": "bd916b56abfe40f0f7468c844f627e509b83206110730c16f0c42bf3701ae223"
+      },
+      {
+        "path": "integrations/usd/src/OperationInspection.h",
+        "sha256": "d3072ef2a40f33115dd178ddda1786c961d0486782b9a9b88decd03abfdd1112"
+      },
+      {
+        "path": "integrations/usd/src/OverlayPresentation.cpp",
+        "sha256": "964415f880d8f3fd352ac722bfa42102af8529bc2720fb7b0bab3866c84a01b6"
+      },
+      {
+        "path": "integrations/usd/src/OverlayPresentation.h",
+        "sha256": "e5baff3d117a508718c7b9b98d58e36b874469b13d3e700159c75a9dd6e85b90"
+      },
+      {
+        "path": "integrations/usd/src/PointAssetAssembler.cpp",
+        "sha256": "c6ce9a4c1d13e81955d48db3aa14d112b37bab43fa3b0fffb2f15d42d4befe7e"
+      },
+      {
+        "path": "integrations/usd/src/PointInstancerTileExporter.cpp",
+        "sha256": "3c6cd3c321208f71404e63d7e53b9000477663ea6cdcde7f6978c7bcba024a06"
+      },
+      {
+        "path": "integrations/usd/src/PointPackagePublication.cpp",
+        "sha256": "a30b708b8e74333680f4950b63bc87e674eb2c1ecc071fbd1e24085856575223"
+      },
+      {
+        "path": "integrations/usd/src/PointTileExporter.cpp",
+        "sha256": "b572f46fa31aa69e8a28cdde1e53ed09c060bc276c27f760b85bea0db3e5b5f6"
+      },
+      {
+        "path": "integrations/usd/src/PointTileExporterImpl.h",
+        "sha256": "80ea568c6017e28b76b1e27f9486689330a234d9b6221b7c9234f39eb3094625"
+      },
+      {
+        "path": "integrations/usd/src/PointTilePipeline.cpp",
+        "sha256": "1e4a48afe77d74026c7acb79b5b4e43b65512c590cb8e327da651c2467fdb365"
+      },
+      {
+        "path": "integrations/usd/src/TileInputValidation.cpp",
+        "sha256": "4bc65f7f6bda22b76b68c49dde280a77a8acf0ee350645ed9fd64b8d726d5026"
+      },
+      {
+        "path": "integrations/usd/src/TileMetadataValidation.cpp",
+        "sha256": "6c7dea3e55f6cbcb6a009721d0761140bf67385e3348c06b95c5f8c8abde5812"
+      },
+      {
+        "path": "integrations/usd/src/TileMetadataValidation.h",
+        "sha256": "b4b09a43eb5c79f481098ac2baace8f39fcc94dd65d3d64d6805de5f6ec1731c"
+      },
+      {
+        "path": "integrations/usd/src/UsdValidation.cpp",
+        "sha256": "92d169d3e7b87ce5f24a3f9fd6f574c9f37df559b868ef73ffc972b8cb3734b5"
+      },
+      {
+        "path": "integrations/usd/src/UsdValidation.h",
+        "sha256": "50c00950eb2da5179c17a2a23405b397b7778f4407904731a2459d1100c71939"
+      },
+      {
+        "path": "integrations/usd/src/authoring/CurveAuthoring.cpp",
+        "sha256": "581b2f9d4d761ffa795947a5bbf95f7eec04e82d4e8ae34466657e3dbdbdd526"
+      },
+      {
+        "path": "integrations/usd/src/authoring/CurveAuthoring.h",
+        "sha256": "b8eeebc34c6b6a78d3f6bfe433ba262bd031f1c623b69e13556da02d91aa1d2f"
+      },
+      {
+        "path": "integrations/usd/src/authoring/InstancerAuthoring.cpp",
+        "sha256": "20922827e0fee32800efbd70a1bc0497be97426042bce822dc3507693a3251aa"
+      },
+      {
+        "path": "integrations/usd/src/authoring/InstancerAuthoring.h",
+        "sha256": "83a7110ccce764c05323405f5f620d0f575f34f08a5a608742af28ab9ee8e139"
+      },
+      {
+        "path": "integrations/usd/src/authoring/MeshAuthoring.cpp",
+        "sha256": "dd838e091109b5dc3eee9189220a9b975c33d2a028774abf84167f653baa3673"
+      },
+      {
+        "path": "integrations/usd/src/authoring/MeshAuthoring.h",
+        "sha256": "b271fe31fc11d29c6d3d94f93c24a04c138383499557ff4a17f91a85fea92132"
+      },
+      {
+        "path": "integrations/usd/src/authoring/MetadataAuthoring.cpp",
+        "sha256": "27e719800bcfa02d1f196c7286d3ed721ebcc248a8b4478779e13e36d3509ebc"
+      },
+      {
+        "path": "integrations/usd/src/authoring/MetadataAuthoring.h",
+        "sha256": "3dc38a0c779d34d44fb79bead7662086260b4ca9844b9c9d9d542f3952bed612"
+      },
+      {
+        "path": "integrations/usd/src/authoring/PointAuthoring.cpp",
+        "sha256": "375a20a2bc7a92daaf87557b6ad3c9c3d642e5aa339acebc0e8d47423a530784"
+      },
+      {
+        "path": "integrations/usd/src/authoring/PointAuthoring.h",
+        "sha256": "1d2a7e94efd58d989a9b800211664e4878020dd7bc2033ee389cd5730e0cd9d0"
+      },
+      {
+        "path": "integrations/usd/src/authoring/UsdAuthoringLock.cpp",
+        "sha256": "c9b3804a69d27d372c3215dbbaf9b4bb9dcc2694d5f185cc389f25b28748d972"
+      },
+      {
+        "path": "integrations/usd/src/authoring/UsdAuthoringLock.h",
+        "sha256": "9ece04cf57fec17826106a28cb98190a4b9917145bf89eb2f17b07ec675f8455"
+      },
+      {
+        "path": "integrations/usd/src/device/BufferValidation.h",
+        "sha256": "732810cee60163e807e2652f65001079bce667f762c6691b3ea7efa752926aa0"
+      },
+      {
+        "path": "integrations/usd/src/device/PinnedArraySource.cpp",
+        "sha256": "ce2580ceaf0ed4c3aa3a0fcb0fc3fbcd095366a6422cfc05117d30b5081d8b17"
+      },
+      {
+        "path": "integrations/usd/src/device/PinnedArraySource.h",
+        "sha256": "f550312eea0dbd17cc76b04f868aca410c9ab9ee29c9ac4f5c0151a79991d598"
+      },
+      {
+        "path": "integrations/usd/src/device/StagingPool.cpp",
+        "sha256": "9348be98ba388bb088467e5735e0f08878391fe8e36984939a157585d77e9973"
+      },
+      {
+        "path": "integrations/usd/src/device/StagingPool.h",
+        "sha256": "b5807810efb85f4a92573778335c7f54a70328870e64d2783ad711121d9e554d"
+      },
+      {
+        "path": "integrations/usd/src/geometry/CurvePacking.cpp",
+        "sha256": "9ba5a86b2ed8a9e7affd7dd0688ac796d2f6330b56182db582bdd03164979dca"
+      },
+      {
+        "path": "integrations/usd/src/geometry/CurvePacking.h",
+        "sha256": "b589b943565282b3e7e1b8c588c4648b6e33253175e1e8c8e2a293ece676d278"
+      },
+      {
+        "path": "integrations/usd/src/geometry/EllipsoidPatchTessellation.cpp",
+        "sha256": "728df9ac753517cfe080cd9e4c497935529faee3f6cf8c46d4e2f83cc8080cea"
+      },
+      {
+        "path": "integrations/usd/src/geometry/EllipsoidPatchTessellation.h",
+        "sha256": "2d20397abcc343e480eee14733afb4374ce94dea8f1b284d9876af9e5e587cb8"
+      },
+      {
+        "path": "integrations/usd/src/geometry/InstancerPacking.cpp",
+        "sha256": "5f0ff527945cf9287ca6e08ef900e1af4b39862ec50b4d7d625aa283282a6ae1"
+      },
+      {
+        "path": "integrations/usd/src/geometry/InstancerPacking.h",
+        "sha256": "ce0dc51735dd6ffd28ca409c36f8796e5884a185918e8aae82cca4364e020d07"
+      },
+      {
+        "path": "integrations/usd/src/geometry/MeshPacking.cpp",
+        "sha256": "99b1462f236e8fbb381cad996189b78ac1f6f40d547fe66783a7b6b843621831"
+      },
+      {
+        "path": "integrations/usd/src/geometry/MeshPacking.h",
+        "sha256": "d316422cfa903ff10ca6cbd5a72544e0bc9f7ce3e75e9764bea8344a575221da"
+      },
+      {
+        "path": "integrations/usd/src/geometry/MeshSeamValidation.cpp",
+        "sha256": "d176be41bb7e68222aa825f5b2e5409777ba75ce6bb1875f6cdcc6a34f649f31"
+      },
+      {
+        "path": "integrations/usd/src/geometry/PointPacking.cu",
+        "sha256": "5b2ef7c0942263d0b5355b3ae2f121f898a2849d22350a5444d9ab16b28170df"
+      },
+      {
+        "path": "integrations/usd/src/geometry/PointPacking.h",
+        "sha256": "feb4716e21d01256a9e0dbff31e44f5ba4af3711bccf9ac34c1e0bc24d04d165"
+      },
+      {
+        "path": "integrations/usd/src/publication/AtomicPublication.cpp",
+        "sha256": "40ac0f42d8e40d3fcde762e752b34c865304e8af2539e0c1d4fb8b67497544fc"
+      },
+      {
+        "path": "integrations/usd/src/publication/AtomicPublication.h",
+        "sha256": "6b15fd8d2abeb72efa48d46f35301272d7927bc9c62ed29311e47926a0ea2e4a"
+      },
+      {
+        "path": "integrations/usd/src/publication/AuthoringPublication.cpp",
+        "sha256": "e2b54746f4e089b0cee355f08881cc934501c7cad3e7629f4a5698890f8062c1"
+      },
+      {
+        "path": "integrations/usd/src/publication/AuthoringPublication.h",
+        "sha256": "3219192ee1c8792fc860e73f96567ed9d07e21c5259fdff8afaff41b3c0c4bfd"
+      },
+      {
+        "path": "integrations/usd/src/publication/FileComparison.cpp",
+        "sha256": "0ba9d0bb062943cca90cc25e6389d7048b9d449a6c3f48ddd2341ae50d76e443"
+      },
+      {
+        "path": "integrations/usd/src/publication/FileComparison.h",
+        "sha256": "dd8fe5c46c739661ee926a81ce01ed80ad9e2998e9622d8f0ca060e904865329"
+      },
+      {
+        "path": "integrations/usd/src/publication/OwnershipMarker.cpp",
+        "sha256": "046c59911778e65713b48fdd0e6b582afcd6aeed9d77186c4324df4982a06668"
+      },
+      {
+        "path": "integrations/usd/src/publication/OwnershipMarker.h",
+        "sha256": "0e741d82fbd2d89ef16f3d2287357424447c7c95d85a7d0e70168ffacb2811f8"
+      },
+      {
+        "path": "integrations/usd/src/publication/PackagePublication.cpp",
+        "sha256": "ab5e652376b1e1a45975f70b6ef0dccf98a5874a98e8b3b76821877f84d4f124"
+      },
+      {
+        "path": "integrations/usd/src/publication/PackagePublication.h",
+        "sha256": "fafbc6d280c4ee8a1075e09c035a9e33e288874d49b0dc72b2e70172f8c3035b"
+      },
+      {
+        "path": "integrations/usd/src/publication/TemporaryAsset.cpp",
+        "sha256": "9e133f4e7a017a6502f90b6d3ba6135408076ab7acd8bbe40923f1e4354206c9"
+      },
+      {
+        "path": "integrations/usd/src/publication/TemporaryAsset.h",
+        "sha256": "1a1510d7ddbd150270039269427d6e5e5bc453ab9409661a5fcf89a11f0ca436"
+      },
+      {
+        "path": "integrations/usd/u4-benchmark-schema.json",
+        "sha256": "7d2a65f922f96cc4d884a6af16ee3e2b282274c6b1aa2d42eca2a57b29e2eb63"
+      }
+    ]
+  },
+  "status": "source-only"
+}

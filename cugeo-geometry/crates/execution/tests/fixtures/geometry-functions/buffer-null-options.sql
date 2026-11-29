@@ -1,0 +1,1 @@
+SELECT id, ST_Buffer(ST_GeomFromWKB(geom), 0.5, NULL::integer) AS ni, ST_Buffer(ST_GeomFromWKB(geom), 0.5, NULL::text) AS nt, ST_Buffer(ST_GeomFromWKB(geom), NULL::float8, 'unknown=8') AS nd FROM shapes ORDER BY id

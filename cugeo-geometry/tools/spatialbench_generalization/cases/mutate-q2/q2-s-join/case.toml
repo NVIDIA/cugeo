@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+parent = "Q2"
+class = "surface"
+expect = "same-as-parent"
+why = "explicit JOIN on ST_Intersects with a zone-name filter (name is unique)"
+
+[admission]
+# Undecided join sides: a SPATIAL_JOIN that observes its Point side at run time
+outcome = "admit"
+
+[compare]
+oracle = "sedonadb,duckdb"
+order = "bag"
+ties = "none"
+values = "float"
+equivalence = "fixture"
+requires = ["unique zone.z_name = 'Coconino County'"]

@@ -1,0 +1,1 @@
+SELECT a.id, a.k, CASE WHEN a.id < 0 THEN ST_Intersects(ST_GeomFromWKB(a.g), ST_Buffer(ST_GeomFromWKB(a.g), '-Infinity'::float8)) ELSE ST_Intersects(ST_GeomFromWKB(a.g), ST_Buffer(ST_GeomFromWKB(a.g), 0.1)) END FROM ra a

@@ -1,0 +1,4930 @@
+{
+  "$schema": "https://curaster.local/schemas/fixture-oracle-manifest-v1.json",
+  "manifest_type": "curaster-fixture-oracle-manifest",
+  "schema_version": 1,
+  "fixtures": [
+    {
+      "id": "jpeg2000-mask.allvalid_u8",
+      "artifact": {
+        "path": "allvalid_u8.jp2",
+        "sha256": "77042fa0ee04deab6a017ed51c62c4a070b0fb5ab1142b30c8d0f0acf5f40a4b",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "synthetic-allvalid_u8",
+        "file": {
+          "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+          "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_jpeg2000_mask_fixtures.py",
+          "revision": "jpeg2000-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic raw samples; SAFE XML derives from the pinned synthetic product, without schema-conformance claims."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "jpeg2000-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_mask_fixtures"
+        ],
+        "options": {
+          "case": "allvalid_u8",
+          "creation_options": [
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "CODEC=JP2"
+          ],
+          "owned_nodata_uuid": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+            "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "37af23c017c8d7d16cefb41358f1cbdd97d88f8e0dfffa77b1423a4af4f8ddf5",
+            "media_type": "application/json"
+          },
+          {
+            "path": "allvalid_u8.masks.chw",
+            "sha256": "e6d1b616fc8f6230c07d0e573527b701e7f377803916cc22f51faa21917d9160",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/MTD_MSIL1C.xml",
+            "sha256": "85bfeb22bd172a0c44647feb08c39f429088ad50c4c4ab0017434e3ba7dc1823",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/GRANULE/G/MTD_TL.xml",
+            "sha256": "b7f72036caf40b8e1cbed3e9a2fb010fde3225263433968479d32250e1ab5bf9",
+            "media_type": "application/xml"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 32,
+        "height": 16,
+        "components": 3,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": null,
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": null,
+        "metadata": {
+          "nodata": [
+            null,
+            null,
+            null
+          ],
+          "mask_flags": [
+            1,
+            1,
+            1
+          ],
+          "safe_product": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG and MEM nodata masks",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "mask_layout": "CHW uint8",
+          "pixels_layout": "BIP little-endian",
+          "declared_nodata": "SAFE or owned UUID declaration applied to independently decoded MEM band; absence remains absent",
+          "refusal_authority": "dataset-mask-contract.md; reference accepts these masks"
+        },
+        "pixels": {
+          "path": "allvalid_u8.pixels.bip",
+          "sha256": "9ecea07d2ce0ec108b7a531ec5fed503a10741377daa5a09e7a0873886a3a97d",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "jpeg2000-mask.allvalid_tiled",
+      "artifact": {
+        "path": "allvalid_tiled.jp2",
+        "sha256": "7744bd9107ea5197a063776d8436050ebdebaff4ba11bd104459da6bc603afd4",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "synthetic-allvalid_tiled",
+        "file": {
+          "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+          "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_jpeg2000_mask_fixtures.py",
+          "revision": "jpeg2000-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic raw samples; SAFE XML derives from the pinned synthetic product, without schema-conformance claims."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "jpeg2000-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_mask_fixtures"
+        ],
+        "options": {
+          "case": "allvalid_tiled",
+          "creation_options": [
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "CODEC=JP2",
+            "BLOCKXSIZE=128",
+            "BLOCKYSIZE=128"
+          ],
+          "owned_nodata_uuid": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+            "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "37af23c017c8d7d16cefb41358f1cbdd97d88f8e0dfffa77b1423a4af4f8ddf5",
+            "media_type": "application/json"
+          },
+          {
+            "path": "allvalid_tiled.masks.chw",
+            "sha256": "06183f99ebc02ae66464ed0ae61e5dc637f2c99b0cc518043032b3ed31995018",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/MTD_MSIL1C.xml",
+            "sha256": "85bfeb22bd172a0c44647feb08c39f429088ad50c4c4ab0017434e3ba7dc1823",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/GRANULE/G/MTD_TL.xml",
+            "sha256": "b7f72036caf40b8e1cbed3e9a2fb010fde3225263433968479d32250e1ab5bf9",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "allvalid_tiled.discard1.pixels.chw",
+            "sha256": "321bb71837e461a32b52f9f0e39f5cced057b575c2445f19b3fe609162b49c7f",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "allvalid_tiled.discard1.masks.chw",
+            "sha256": "25f20da9797e294a3963119ec3aefa90a2e39670787058b05af1e1a663a1f58a",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "allvalid_tiled.discard2.pixels.chw",
+            "sha256": "759c39a83939d9ae40c0f4e55c237749c04904bd9904a53464b3a00f821064d7",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "allvalid_tiled.discard2.masks.chw",
+            "sha256": "bcc6295f2744748a47dcb2d700aff8ba45a5417a0b0af690c5f67c42730abd40",
+            "media_type": "application/octet-stream"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 257,
+        "height": 193,
+        "components": 3,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "codestream-tile",
+          "width": 128,
+          "height": 128
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": null,
+        "metadata": {
+          "nodata": [
+            null,
+            null,
+            null
+          ],
+          "mask_flags": [
+            1,
+            1,
+            1
+          ],
+          "safe_product": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG and MEM nodata masks",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "mask_layout": "CHW uint8",
+          "pixels_layout": "BIP little-endian",
+          "declared_nodata": "SAFE or owned UUID declaration applied to independently decoded MEM band; absence remains absent",
+          "refusal_authority": "dataset-mask-contract.md; reference accepts these masks"
+        },
+        "pixels": {
+          "path": "allvalid_tiled.pixels.bip",
+          "sha256": "19b5ce66b91615dc7ea14c6e710d0693e70a2ace436f763b6fa95aaff62dd65a",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "jpeg2000-mask.color_cdef",
+      "artifact": {
+        "path": "color_cdef.jp2",
+        "sha256": "ffb7e5ce8ab6f737f8d9ca540de19a5b8caf8c3adc517e66fc133a0028579e31",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "synthetic-color_cdef",
+        "file": {
+          "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+          "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_jpeg2000_mask_fixtures.py",
+          "revision": "jpeg2000-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic raw samples; SAFE XML derives from the pinned synthetic product, without schema-conformance claims."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "jpeg2000-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_mask_fixtures"
+        ],
+        "options": {
+          "case": "color_cdef",
+          "creation_options": [
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "CODEC=JP2"
+          ],
+          "owned_nodata_uuid": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+            "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "37af23c017c8d7d16cefb41358f1cbdd97d88f8e0dfffa77b1423a4af4f8ddf5",
+            "media_type": "application/json"
+          },
+          {
+            "path": "color_cdef.masks.chw",
+            "sha256": "e6d1b616fc8f6230c07d0e573527b701e7f377803916cc22f51faa21917d9160",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/MTD_MSIL1C.xml",
+            "sha256": "85bfeb22bd172a0c44647feb08c39f429088ad50c4c4ab0017434e3ba7dc1823",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/GRANULE/G/MTD_TL.xml",
+            "sha256": "b7f72036caf40b8e1cbed3e9a2fb010fde3225263433968479d32250e1ab5bf9",
+            "media_type": "application/xml"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 32,
+        "height": 16,
+        "components": 3,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": null,
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": null,
+        "metadata": {
+          "nodata": [
+            null,
+            null,
+            null
+          ],
+          "mask_flags": [
+            1,
+            1,
+            1
+          ],
+          "safe_product": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG and MEM nodata masks",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "mask_layout": "CHW uint8",
+          "pixels_layout": "BIP little-endian",
+          "declared_nodata": "SAFE or owned UUID declaration applied to independently decoded MEM band; absence remains absent",
+          "refusal_authority": "dataset-mask-contract.md; reference accepts these masks"
+        },
+        "pixels": {
+          "path": "color_cdef.pixels.bip",
+          "sha256": "9ecea07d2ce0ec108b7a531ec5fed503a10741377daa5a09e7a0873886a3a97d",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "jpeg2000-mask.allvalid_u16",
+      "artifact": {
+        "path": "allvalid_u16.jp2",
+        "sha256": "7e3316df241e1e7f38d06f4680042227e3e3b9e3aa33915ecc4f0762377c975d",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "synthetic-allvalid_u16",
+        "file": {
+          "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+          "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_jpeg2000_mask_fixtures.py",
+          "revision": "jpeg2000-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic raw samples; SAFE XML derives from the pinned synthetic product, without schema-conformance claims."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "jpeg2000-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_mask_fixtures"
+        ],
+        "options": {
+          "case": "allvalid_u16",
+          "creation_options": [
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "CODEC=JP2",
+            "BLOCKXSIZE=128",
+            "BLOCKYSIZE=128"
+          ],
+          "owned_nodata_uuid": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+            "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "37af23c017c8d7d16cefb41358f1cbdd97d88f8e0dfffa77b1423a4af4f8ddf5",
+            "media_type": "application/json"
+          },
+          {
+            "path": "allvalid_u16.masks.chw",
+            "sha256": "17ca446fe6e372b186c0905c818bcc41722201e4e1ca4716130f8ea9a12e1281",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/MTD_MSIL1C.xml",
+            "sha256": "85bfeb22bd172a0c44647feb08c39f429088ad50c4c4ab0017434e3ba7dc1823",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/GRANULE/G/MTD_TL.xml",
+            "sha256": "b7f72036caf40b8e1cbed3e9a2fb010fde3225263433968479d32250e1ab5bf9",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "allvalid_u16.discard1.pixels.chw",
+            "sha256": "9c54326606b662874986c48647a8036094342953fc3e17035a7b01a627ebb1f3",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "allvalid_u16.discard1.masks.chw",
+            "sha256": "39f05e0390f40a593cc3a3f75693782b975196e3cd64828f5e9a89170193d3d7",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "allvalid_u16.discard2.pixels.chw",
+            "sha256": "6f58c94a0670c20bf9a147b638488d5b13b185963669d7e2938d7814667fdf9c",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "allvalid_u16.discard2.masks.chw",
+            "sha256": "d388d2c60ec7d9a377e98546b09ff5d7798a9385e1ce665ab431ced75838cb9f",
+            "media_type": "application/octet-stream"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 257,
+        "height": 193,
+        "components": 1,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "codestream-tile",
+          "width": 128,
+          "height": 128
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": null,
+        "metadata": {
+          "nodata": [
+            null
+          ],
+          "mask_flags": [
+            1
+          ],
+          "safe_product": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG and MEM nodata masks",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "mask_layout": "CHW uint8",
+          "pixels_layout": "BIP little-endian",
+          "declared_nodata": "SAFE or owned UUID declaration applied to independently decoded MEM band; absence remains absent",
+          "refusal_authority": "dataset-mask-contract.md; reference accepts these masks"
+        },
+        "pixels": {
+          "path": "allvalid_u16.pixels.bip",
+          "sha256": "9f531d271196e562fb783d8272f5190e9a441fad9aaf8b95816ec12a01e9858a",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "jpeg2000-mask.raw_u8",
+      "artifact": {
+        "path": "raw_u8.j2k",
+        "sha256": "3f2dddac3020a42751b92ae20f567e889e95958d3d4d98736589d7697e94a461",
+        "media_type": "image/j2c"
+      },
+      "source": {
+        "id": "synthetic-raw_u8",
+        "file": {
+          "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+          "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_jpeg2000_mask_fixtures.py",
+          "revision": "jpeg2000-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic raw samples; SAFE XML derives from the pinned synthetic product, without schema-conformance claims."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "jpeg2000-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_mask_fixtures"
+        ],
+        "options": {
+          "case": "raw_u8",
+          "creation_options": [
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "CODEC=J2K"
+          ],
+          "owned_nodata_uuid": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+            "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "37af23c017c8d7d16cefb41358f1cbdd97d88f8e0dfffa77b1423a4af4f8ddf5",
+            "media_type": "application/json"
+          },
+          {
+            "path": "raw_u8.masks.chw",
+            "sha256": "e6d1b616fc8f6230c07d0e573527b701e7f377803916cc22f51faa21917d9160",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/MTD_MSIL1C.xml",
+            "sha256": "85bfeb22bd172a0c44647feb08c39f429088ad50c4c4ab0017434e3ba7dc1823",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/GRANULE/G/MTD_TL.xml",
+            "sha256": "b7f72036caf40b8e1cbed3e9a2fb010fde3225263433968479d32250e1ab5bf9",
+            "media_type": "application/xml"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "j2k",
+        "width": 32,
+        "height": 16,
+        "components": 3,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": null,
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": null,
+        "metadata": {
+          "nodata": [
+            null,
+            null,
+            null
+          ],
+          "mask_flags": [
+            1,
+            1,
+            1
+          ],
+          "safe_product": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG and MEM nodata masks",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "mask_layout": "CHW uint8",
+          "pixels_layout": "BIP little-endian",
+          "declared_nodata": "SAFE or owned UUID declaration applied to independently decoded MEM band; absence remains absent",
+          "refusal_authority": "dataset-mask-contract.md; reference accepts these masks"
+        },
+        "pixels": {
+          "path": "raw_u8.pixels.bip",
+          "sha256": "9ecea07d2ce0ec108b7a531ec5fed503a10741377daa5a09e7a0873886a3a97d",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "jpeg2000-mask.raw_u8_c1",
+      "artifact": {
+        "path": "raw_u8_c1.j2k",
+        "sha256": "cbf2c2bd447f8ae29cfefae36da9eedf7b8f47c1f6dea58150fa822f4022f467",
+        "media_type": "image/j2c"
+      },
+      "source": {
+        "id": "synthetic-raw_u8_c1",
+        "file": {
+          "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+          "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_jpeg2000_mask_fixtures.py",
+          "revision": "jpeg2000-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic raw samples; SAFE XML derives from the pinned synthetic product, without schema-conformance claims."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "jpeg2000-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_mask_fixtures"
+        ],
+        "options": {
+          "case": "raw_u8_c1",
+          "creation_options": [
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "CODEC=J2K"
+          ],
+          "owned_nodata_uuid": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+            "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "37af23c017c8d7d16cefb41358f1cbdd97d88f8e0dfffa77b1423a4af4f8ddf5",
+            "media_type": "application/json"
+          },
+          {
+            "path": "raw_u8_c1.masks.chw",
+            "sha256": "9f56cda75fefeab90f6fa5d5ddc9601544b121732c5ecccab32e631060453a5d",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/MTD_MSIL1C.xml",
+            "sha256": "85bfeb22bd172a0c44647feb08c39f429088ad50c4c4ab0017434e3ba7dc1823",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/GRANULE/G/MTD_TL.xml",
+            "sha256": "b7f72036caf40b8e1cbed3e9a2fb010fde3225263433968479d32250e1ab5bf9",
+            "media_type": "application/xml"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "j2k",
+        "width": 32,
+        "height": 16,
+        "components": 1,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": null,
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": null,
+        "metadata": {
+          "nodata": [
+            null
+          ],
+          "mask_flags": [
+            1
+          ],
+          "safe_product": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG and MEM nodata masks",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "mask_layout": "CHW uint8",
+          "pixels_layout": "BIP little-endian",
+          "declared_nodata": "SAFE or owned UUID declaration applied to independently decoded MEM band; absence remains absent",
+          "refusal_authority": "dataset-mask-contract.md; reference accepts these masks"
+        },
+        "pixels": {
+          "path": "raw_u8_c1.pixels.bip",
+          "sha256": "fa8cb716b00d6b5cde21547bf94c4662510af398c32cdb60dbb11d829eb11cde",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "jpeg2000-mask.raw_u8_c4",
+      "artifact": {
+        "path": "raw_u8_c4.j2k",
+        "sha256": "105ce0c39a34dfedb5dd0918dc2aaac92ab2b5af0792708e465c3137f454878c",
+        "media_type": "image/j2c"
+      },
+      "source": {
+        "id": "synthetic-raw_u8_c4",
+        "file": {
+          "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+          "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_jpeg2000_mask_fixtures.py",
+          "revision": "jpeg2000-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic raw samples; SAFE XML derives from the pinned synthetic product, without schema-conformance claims."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "jpeg2000-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_mask_fixtures"
+        ],
+        "options": {
+          "case": "raw_u8_c4",
+          "creation_options": [
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "CODEC=J2K",
+            "BLOCKXSIZE=128",
+            "BLOCKYSIZE=128"
+          ],
+          "owned_nodata_uuid": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+            "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "37af23c017c8d7d16cefb41358f1cbdd97d88f8e0dfffa77b1423a4af4f8ddf5",
+            "media_type": "application/json"
+          },
+          {
+            "path": "raw_u8_c4.masks.chw",
+            "sha256": "87e8cf955c65bdabc5220686303a701a1e6c437d53d849185f7af4113202e718",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/MTD_MSIL1C.xml",
+            "sha256": "85bfeb22bd172a0c44647feb08c39f429088ad50c4c4ab0017434e3ba7dc1823",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/GRANULE/G/MTD_TL.xml",
+            "sha256": "b7f72036caf40b8e1cbed3e9a2fb010fde3225263433968479d32250e1ab5bf9",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "raw_u8_c4.discard1.pixels.chw",
+            "sha256": "107cb919153bebada02fdb52c95f3bdfe94943758b600a9d4fcde195d068575f",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "raw_u8_c4.discard1.masks.chw",
+            "sha256": "343a97d68d7db416ac1ac3e6ada49917d746b38ec3c820c710a5eaa2b33e8d77",
+            "media_type": "application/octet-stream"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "j2k",
+        "width": 130,
+        "height": 98,
+        "components": 4,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "codestream-tile",
+          "width": 128,
+          "height": 128
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": null,
+        "metadata": {
+          "nodata": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "mask_flags": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "safe_product": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG and MEM nodata masks",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "mask_layout": "CHW uint8",
+          "pixels_layout": "BIP little-endian",
+          "declared_nodata": "SAFE or owned UUID declaration applied to independently decoded MEM band; absence remains absent",
+          "refusal_authority": "dataset-mask-contract.md; reference accepts these masks"
+        },
+        "pixels": {
+          "path": "raw_u8_c4.pixels.bip",
+          "sha256": "6391ca2c6a65c503dd2728ce13a117bcd09961413cff8fe32a76f5cde3cdf014",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "jpeg2000-mask.alpha",
+      "artifact": {
+        "path": "alpha.jp2",
+        "sha256": "a58d525710027afefe188b9a614b86232d6ab3b112ef80cde937ca607a167f15",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "synthetic-alpha",
+        "file": {
+          "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+          "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_jpeg2000_mask_fixtures.py",
+          "revision": "jpeg2000-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic raw samples; SAFE XML derives from the pinned synthetic product, without schema-conformance claims."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "jpeg2000-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_mask_fixtures"
+        ],
+        "options": {
+          "case": "alpha",
+          "creation_options": [
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "CODEC=JP2"
+          ],
+          "owned_nodata_uuid": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+            "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "37af23c017c8d7d16cefb41358f1cbdd97d88f8e0dfffa77b1423a4af4f8ddf5",
+            "media_type": "application/json"
+          },
+          {
+            "path": "alpha.masks.chw",
+            "sha256": "4ba635a9b5dd735733e81bbfbabc195ba15025998824b9f8f7f6622ceb63cee5",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/MTD_MSIL1C.xml",
+            "sha256": "85bfeb22bd172a0c44647feb08c39f429088ad50c4c4ab0017434e3ba7dc1823",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/GRANULE/G/MTD_TL.xml",
+            "sha256": "b7f72036caf40b8e1cbed3e9a2fb010fde3225263433968479d32250e1ab5bf9",
+            "media_type": "application/xml"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 32,
+        "height": 16,
+        "components": 4,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": null,
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": null,
+        "metadata": {
+          "nodata": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "mask_flags": [
+            6,
+            6,
+            6,
+            1
+          ],
+          "safe_product": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG and MEM nodata masks",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "mask_layout": "CHW uint8",
+          "pixels_layout": "BIP little-endian",
+          "declared_nodata": "SAFE or owned UUID declaration applied to independently decoded MEM band; absence remains absent",
+          "refusal_authority": "dataset-mask-contract.md; reference accepts these masks"
+        },
+        "pixels": {
+          "path": "alpha.pixels.bip",
+          "sha256": "24ee79e49703c18ef7147e8ccec13c3f2198194d86d5c9a8004870c5914b3030",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": {
+          "category": "unsupported",
+          "code": "2",
+          "message_contains": "unsupported"
+        }
+      },
+      "expectation": {
+        "support_classification": "explicit-rejection",
+        "outcome": "failure",
+        "failure_phase": "open",
+        "destination_mutation": "must-remain-unchanged"
+      }
+    },
+    {
+      "id": "jpeg2000-mask.external",
+      "artifact": {
+        "path": "external.jp2",
+        "sha256": "77042fa0ee04deab6a017ed51c62c4a070b0fb5ab1142b30c8d0f0acf5f40a4b",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "synthetic-external",
+        "file": {
+          "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+          "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_jpeg2000_mask_fixtures.py",
+          "revision": "jpeg2000-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic raw samples; SAFE XML derives from the pinned synthetic product, without schema-conformance claims."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "jpeg2000-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_mask_fixtures"
+        ],
+        "options": {
+          "case": "external",
+          "creation_options": [
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "CODEC=JP2"
+          ],
+          "owned_nodata_uuid": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+            "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "37af23c017c8d7d16cefb41358f1cbdd97d88f8e0dfffa77b1423a4af4f8ddf5",
+            "media_type": "application/json"
+          },
+          {
+            "path": "external.masks.chw",
+            "sha256": "59497e0da1a07041caeb67d0d64c686ca7c879f747baaea9f91e812c4b53d9ba",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/MTD_MSIL1C.xml",
+            "sha256": "85bfeb22bd172a0c44647feb08c39f429088ad50c4c4ab0017434e3ba7dc1823",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/GRANULE/G/MTD_TL.xml",
+            "sha256": "b7f72036caf40b8e1cbed3e9a2fb010fde3225263433968479d32250e1ab5bf9",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "external.jp2.msk",
+            "sha256": "bb35d73e1e6b9cef2800ce236dadd56316b21149b02d666937ac9fdc19de563e",
+            "media_type": "application/octet-stream"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 32,
+        "height": 16,
+        "components": 3,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": null,
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": null,
+        "metadata": {
+          "nodata": [
+            null,
+            null,
+            null
+          ],
+          "mask_flags": [
+            2,
+            2,
+            2
+          ],
+          "safe_product": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG and MEM nodata masks",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "mask_layout": "CHW uint8",
+          "pixels_layout": "BIP little-endian",
+          "declared_nodata": "SAFE or owned UUID declaration applied to independently decoded MEM band; absence remains absent",
+          "refusal_authority": "dataset-mask-contract.md; reference accepts these masks"
+        },
+        "pixels": {
+          "path": "external.pixels.bip",
+          "sha256": "9ecea07d2ce0ec108b7a531ec5fed503a10741377daa5a09e7a0873886a3a97d",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": {
+          "category": "unsupported",
+          "code": "2",
+          "message_contains": "unsupported"
+        }
+      },
+      "expectation": {
+        "support_classification": "explicit-rejection",
+        "outcome": "failure",
+        "failure_phase": "plan",
+        "destination_mutation": "must-remain-unchanged"
+      }
+    },
+    {
+      "id": "jpeg2000-mask.pam",
+      "artifact": {
+        "path": "pam.jp2",
+        "sha256": "77042fa0ee04deab6a017ed51c62c4a070b0fb5ab1142b30c8d0f0acf5f40a4b",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "synthetic-pam",
+        "file": {
+          "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+          "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_jpeg2000_mask_fixtures.py",
+          "revision": "jpeg2000-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic raw samples; SAFE XML derives from the pinned synthetic product, without schema-conformance claims."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "jpeg2000-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_mask_fixtures"
+        ],
+        "options": {
+          "case": "pam",
+          "creation_options": [
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "CODEC=JP2"
+          ],
+          "owned_nodata_uuid": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+            "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "37af23c017c8d7d16cefb41358f1cbdd97d88f8e0dfffa77b1423a4af4f8ddf5",
+            "media_type": "application/json"
+          },
+          {
+            "path": "pam.masks.chw",
+            "sha256": "30345b0d6d0dedad48e160b1c5a26837dc356c6b91f90b7c596c4ce6e3ec30dc",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/MTD_MSIL1C.xml",
+            "sha256": "85bfeb22bd172a0c44647feb08c39f429088ad50c4c4ab0017434e3ba7dc1823",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/GRANULE/G/MTD_TL.xml",
+            "sha256": "b7f72036caf40b8e1cbed3e9a2fb010fde3225263433968479d32250e1ab5bf9",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "pam.jp2.aux.xml",
+            "sha256": "3545658de25f5dc7420b22ae248406ecf88d3dc96c905f6cea93a6dd3abf0058",
+            "media_type": "application/octet-stream"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 32,
+        "height": 16,
+        "components": 3,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": null,
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": null,
+        "metadata": {
+          "nodata": [
+            0.0,
+            null,
+            null
+          ],
+          "mask_flags": [
+            8,
+            1,
+            1
+          ],
+          "safe_product": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG and MEM nodata masks",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "mask_layout": "CHW uint8",
+          "pixels_layout": "BIP little-endian",
+          "declared_nodata": "SAFE or owned UUID declaration applied to independently decoded MEM band; absence remains absent",
+          "refusal_authority": "dataset-mask-contract.md; reference accepts these masks"
+        },
+        "pixels": {
+          "path": "pam.pixels.bip",
+          "sha256": "9ecea07d2ce0ec108b7a531ec5fed503a10741377daa5a09e7a0873886a3a97d",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": {
+          "category": "unsupported",
+          "code": "2",
+          "message_contains": "unsupported"
+        }
+      },
+      "expectation": {
+        "support_classification": "explicit-rejection",
+        "outcome": "failure",
+        "failure_phase": "plan",
+        "destination_mutation": "must-remain-unchanged"
+      }
+    },
+    {
+      "id": "jpeg2000-mask.native_nodata",
+      "artifact": {
+        "path": "native_nodata.jp2",
+        "sha256": "8b6beac69c84b3499d3ddefae3d1ab85e06b7305e9372ce83811d69397b73599",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "synthetic-native_nodata",
+        "file": {
+          "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+          "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_jpeg2000_mask_fixtures.py",
+          "revision": "jpeg2000-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic raw samples; SAFE XML derives from the pinned synthetic product, without schema-conformance claims."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "jpeg2000-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_mask_fixtures"
+        ],
+        "options": {
+          "case": "native_nodata",
+          "creation_options": [
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "CODEC=JP2"
+          ],
+          "owned_nodata_uuid": true
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+            "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "37af23c017c8d7d16cefb41358f1cbdd97d88f8e0dfffa77b1423a4af4f8ddf5",
+            "media_type": "application/json"
+          },
+          {
+            "path": "native_nodata.masks.chw",
+            "sha256": "e24baa4b8f529c4751626c2233ce9da409a687cf221506041992c22aae345064",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/MTD_MSIL1C.xml",
+            "sha256": "85bfeb22bd172a0c44647feb08c39f429088ad50c4c4ab0017434e3ba7dc1823",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/GRANULE/G/MTD_TL.xml",
+            "sha256": "b7f72036caf40b8e1cbed3e9a2fb010fde3225263433968479d32250e1ab5bf9",
+            "media_type": "application/xml"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 32,
+        "height": 16,
+        "components": 3,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": null,
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": null,
+        "metadata": {
+          "nodata": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mask_flags": [
+            8,
+            8,
+            8
+          ],
+          "safe_product": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG and MEM nodata masks",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "mask_layout": "CHW uint8",
+          "pixels_layout": "BIP little-endian",
+          "declared_nodata": "SAFE or owned UUID declaration applied to independently decoded MEM band; absence remains absent",
+          "refusal_authority": "dataset-mask-contract.md; reference accepts these masks"
+        },
+        "pixels": {
+          "path": "native_nodata.pixels.bip",
+          "sha256": "9ecea07d2ce0ec108b7a531ec5fed503a10741377daa5a09e7a0873886a3a97d",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "jpeg2000-mask.native_nodata_u16",
+      "artifact": {
+        "path": "native_nodata_u16.jp2",
+        "sha256": "ea62261fd1acc5dfff840d857b815f9bf9d7e20e4c336c914968a0373d92f14a",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "synthetic-native_nodata_u16",
+        "file": {
+          "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+          "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_jpeg2000_mask_fixtures.py",
+          "revision": "jpeg2000-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic raw samples; SAFE XML derives from the pinned synthetic product, without schema-conformance claims."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "jpeg2000-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_mask_fixtures"
+        ],
+        "options": {
+          "case": "native_nodata_u16",
+          "creation_options": [
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "CODEC=JP2",
+            "BLOCKXSIZE=128",
+            "BLOCKYSIZE=128"
+          ],
+          "owned_nodata_uuid": true
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+            "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "37af23c017c8d7d16cefb41358f1cbdd97d88f8e0dfffa77b1423a4af4f8ddf5",
+            "media_type": "application/json"
+          },
+          {
+            "path": "native_nodata_u16.masks.chw",
+            "sha256": "608c68de29144bb29bfeb6e508b617d7ae3d01dfbd162584e097668f512bc19c",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/MTD_MSIL1C.xml",
+            "sha256": "85bfeb22bd172a0c44647feb08c39f429088ad50c4c4ab0017434e3ba7dc1823",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/GRANULE/G/MTD_TL.xml",
+            "sha256": "b7f72036caf40b8e1cbed3e9a2fb010fde3225263433968479d32250e1ab5bf9",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "native_nodata_u16.discard1.pixels.chw",
+            "sha256": "aad9feb8a623193dcd5ae9729c65911f1a4ad5e14efdea2ef9bfe6938a832614",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "native_nodata_u16.discard1.masks.chw",
+            "sha256": "51420fccd3fd3cbe8d7b84556523daf95de23eeb0df2661795fe32b72acdd802",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "native_nodata_u16.discard2.pixels.chw",
+            "sha256": "fddf1f10088d4b894bcb168fc45ae760c6c00ff82a9f30510e949360f9c64fb5",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "native_nodata_u16.discard2.masks.chw",
+            "sha256": "fcc50918c25741501af36d3e7c9519ea2e4faffd99133c2892727c6196d49f33",
+            "media_type": "application/octet-stream"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 257,
+        "height": 193,
+        "components": 3,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "codestream-tile",
+          "width": 128,
+          "height": 128
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": null,
+        "metadata": {
+          "nodata": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mask_flags": [
+            8,
+            8,
+            8
+          ],
+          "safe_product": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG and MEM nodata masks",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "mask_layout": "CHW uint8",
+          "pixels_layout": "BIP little-endian",
+          "declared_nodata": "SAFE or owned UUID declaration applied to independently decoded MEM band; absence remains absent",
+          "refusal_authority": "dataset-mask-contract.md; reference accepts these masks"
+        },
+        "pixels": {
+          "path": "native_nodata_u16.pixels.bip",
+          "sha256": "12b5e6fefa465a8b13fb26a90690c3445545b9bc9dec5c92bf0c46e9348aa318",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "jpeg2000-mask.native_nodata_tiled",
+      "artifact": {
+        "path": "native_nodata_tiled.jp2",
+        "sha256": "d148e1904ce557a2b4525e768a0af6807b9678dd460c4760ab74935f33514d60",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "synthetic-native_nodata_tiled",
+        "file": {
+          "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+          "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_jpeg2000_mask_fixtures.py",
+          "revision": "jpeg2000-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic raw samples; SAFE XML derives from the pinned synthetic product, without schema-conformance claims."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "jpeg2000-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_mask_fixtures"
+        ],
+        "options": {
+          "case": "native_nodata_tiled",
+          "creation_options": [
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "CODEC=JP2",
+            "BLOCKXSIZE=128",
+            "BLOCKYSIZE=128"
+          ],
+          "owned_nodata_uuid": true
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+            "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "37af23c017c8d7d16cefb41358f1cbdd97d88f8e0dfffa77b1423a4af4f8ddf5",
+            "media_type": "application/json"
+          },
+          {
+            "path": "native_nodata_tiled.masks.chw",
+            "sha256": "608c68de29144bb29bfeb6e508b617d7ae3d01dfbd162584e097668f512bc19c",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/MTD_MSIL1C.xml",
+            "sha256": "85bfeb22bd172a0c44647feb08c39f429088ad50c4c4ab0017434e3ba7dc1823",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/GRANULE/G/MTD_TL.xml",
+            "sha256": "b7f72036caf40b8e1cbed3e9a2fb010fde3225263433968479d32250e1ab5bf9",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "native_nodata_tiled.discard1.pixels.chw",
+            "sha256": "4e976c65b66c6e3aeb3ecdbc84acafcd6156c0e7df8ee18290f72a52546185be",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "native_nodata_tiled.discard1.masks.chw",
+            "sha256": "84cded2defacf3fe5728fa73b39ff09cd9a34be902c2378b2ffd5e592f8aaf8b",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "native_nodata_tiled.discard2.pixels.chw",
+            "sha256": "a3651e568291086da8fbf4a17278123230633673690190eb567e7c119e0c77c9",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "native_nodata_tiled.discard2.masks.chw",
+            "sha256": "c5ad1c2b67c126da74c527b9f27ec9de6677f4ce95598875a31b457f0f061683",
+            "media_type": "application/octet-stream"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 257,
+        "height": 193,
+        "components": 3,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "codestream-tile",
+          "width": 128,
+          "height": 128
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": null,
+        "metadata": {
+          "nodata": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mask_flags": [
+            8,
+            8,
+            8
+          ],
+          "safe_product": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG and MEM nodata masks",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "mask_layout": "CHW uint8",
+          "pixels_layout": "BIP little-endian",
+          "declared_nodata": "SAFE or owned UUID declaration applied to independently decoded MEM band; absence remains absent",
+          "refusal_authority": "dataset-mask-contract.md; reference accepts these masks"
+        },
+        "pixels": {
+          "path": "native_nodata_tiled.pixels.bip",
+          "sha256": "f219b6f6aacbcf9c21f907f19942046836781a8a91e72cdb8e97ed406e66cc16",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "jpeg2000-mask.owned_extras",
+      "artifact": {
+        "path": "owned_extras.jp2",
+        "sha256": "a8ed0385d4fa3b19b8058a827bd45df5036a651d20dc85f36946170c638ffa83",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "synthetic-owned_extras",
+        "file": {
+          "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+          "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_jpeg2000_mask_fixtures.py",
+          "revision": "jpeg2000-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic raw samples; SAFE XML derives from the pinned synthetic product, without schema-conformance claims."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "jpeg2000-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_mask_fixtures"
+        ],
+        "options": {
+          "case": "owned_extras",
+          "creation_options": [
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "CODEC=JP2",
+            "ALPHA=NO"
+          ],
+          "owned_nodata_uuid": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+            "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "37af23c017c8d7d16cefb41358f1cbdd97d88f8e0dfffa77b1423a4af4f8ddf5",
+            "media_type": "application/json"
+          },
+          {
+            "path": "owned_extras.masks.chw",
+            "sha256": "d0ff1b294b5288d1ae1421eadf5b2d38a8752b76d472ff30bed9028e25b1c5b8",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/MTD_MSIL1C.xml",
+            "sha256": "85bfeb22bd172a0c44647feb08c39f429088ad50c4c4ab0017434e3ba7dc1823",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/GRANULE/G/MTD_TL.xml",
+            "sha256": "b7f72036caf40b8e1cbed3e9a2fb010fde3225263433968479d32250e1ab5bf9",
+            "media_type": "application/xml"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 32,
+        "height": 16,
+        "components": 4,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": null,
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": null,
+        "metadata": {
+          "nodata": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "mask_flags": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "safe_product": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG and MEM nodata masks",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "mask_layout": "CHW uint8",
+          "pixels_layout": "BIP little-endian",
+          "declared_nodata": "SAFE or owned UUID declaration applied to independently decoded MEM band; absence remains absent",
+          "refusal_authority": "dataset-mask-contract.md; reference accepts these masks"
+        },
+        "pixels": {
+          "path": "owned_extras.pixels.bip",
+          "sha256": "ede41860dee7cf63c95ff4b0da8e7d53f2c462787cb7c7d0e3ed42f48d897742",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": {
+          "category": "unsupported",
+          "code": "2",
+          "message_contains": "unsupported"
+        }
+      },
+      "expectation": {
+        "support_classification": "explicit-rejection",
+        "outcome": "failure",
+        "failure_phase": "plan",
+        "destination_mutation": "must-remain-unchanged"
+      }
+    },
+    {
+      "id": "jpeg2000-mask.geojp2_geo",
+      "artifact": {
+        "path": "geojp2_geo.jp2",
+        "sha256": "a2ce6e15403677cb021f7849793c520584c2f9c87117f21d7a62e9a66115fbf6",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "synthetic-geojp2_geo",
+        "file": {
+          "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+          "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_jpeg2000_mask_fixtures.py",
+          "revision": "jpeg2000-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic raw samples; SAFE XML derives from the pinned synthetic product, without schema-conformance claims."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "jpeg2000-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_mask_fixtures"
+        ],
+        "options": {
+          "case": "geojp2_geo",
+          "creation_options": [
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "CODEC=JP2"
+          ],
+          "owned_nodata_uuid": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+            "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "37af23c017c8d7d16cefb41358f1cbdd97d88f8e0dfffa77b1423a4af4f8ddf5",
+            "media_type": "application/json"
+          },
+          {
+            "path": "geojp2_geo.masks.chw",
+            "sha256": "e6d1b616fc8f6230c07d0e573527b701e7f377803916cc22f51faa21917d9160",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/MTD_MSIL1C.xml",
+            "sha256": "85bfeb22bd172a0c44647feb08c39f429088ad50c4c4ab0017434e3ba7dc1823",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/GRANULE/G/MTD_TL.xml",
+            "sha256": "b7f72036caf40b8e1cbed3e9a2fb010fde3225263433968479d32250e1ab5bf9",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "geojp2_geo.tif",
+            "sha256": "f2dbcb436a354b4f388bd9f97a65eed370a8b59c35c9122c0913af7d8a4eeb6d",
+            "media_type": "image/tiff"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 32,
+        "height": 16,
+        "components": 3,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": null,
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": null,
+        "metadata": {
+          "nodata": [
+            null,
+            null,
+            null
+          ],
+          "mask_flags": [
+            1,
+            1,
+            1
+          ],
+          "safe_product": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG and MEM nodata masks",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "mask_layout": "CHW uint8",
+          "pixels_layout": "BIP little-endian",
+          "declared_nodata": "SAFE or owned UUID declaration applied to independently decoded MEM band; absence remains absent",
+          "refusal_authority": "dataset-mask-contract.md; reference accepts these masks"
+        },
+        "pixels": {
+          "path": "geojp2_geo.pixels.bip",
+          "sha256": "9ecea07d2ce0ec108b7a531ec5fed503a10741377daa5a09e7a0873886a3a97d",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "jpeg2000-mask.geojp2_nodata",
+      "artifact": {
+        "path": "geojp2_nodata.jp2",
+        "sha256": "93777cebf92fce057188ce0d1659af1b0e944eee1f13d3301742806ec6efbcf3",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "synthetic-geojp2_nodata",
+        "file": {
+          "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+          "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_jpeg2000_mask_fixtures.py",
+          "revision": "jpeg2000-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic raw samples; SAFE XML derives from the pinned synthetic product, without schema-conformance claims."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "jpeg2000-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_mask_fixtures"
+        ],
+        "options": {
+          "case": "geojp2_nodata",
+          "creation_options": [
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "CODEC=JP2"
+          ],
+          "owned_nodata_uuid": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+            "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "37af23c017c8d7d16cefb41358f1cbdd97d88f8e0dfffa77b1423a4af4f8ddf5",
+            "media_type": "application/json"
+          },
+          {
+            "path": "geojp2_nodata.masks.chw",
+            "sha256": "e6d1b616fc8f6230c07d0e573527b701e7f377803916cc22f51faa21917d9160",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/MTD_MSIL1C.xml",
+            "sha256": "85bfeb22bd172a0c44647feb08c39f429088ad50c4c4ab0017434e3ba7dc1823",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/GRANULE/G/MTD_TL.xml",
+            "sha256": "b7f72036caf40b8e1cbed3e9a2fb010fde3225263433968479d32250e1ab5bf9",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "geojp2_nodata.tif",
+            "sha256": "11028f801ef28851b68e482ac963e0f076f422773500aa338d009b9e55cb28ca",
+            "media_type": "image/tiff"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 32,
+        "height": 16,
+        "components": 3,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": null,
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": null,
+        "metadata": {
+          "nodata": [
+            null,
+            null,
+            null
+          ],
+          "mask_flags": [
+            1,
+            1,
+            1
+          ],
+          "safe_product": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG and MEM nodata masks",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "mask_layout": "CHW uint8",
+          "pixels_layout": "BIP little-endian",
+          "declared_nodata": "SAFE or owned UUID declaration applied to independently decoded MEM band; absence remains absent",
+          "refusal_authority": "dataset-mask-contract.md; reference accepts these masks"
+        },
+        "pixels": {
+          "path": "geojp2_nodata.pixels.bip",
+          "sha256": "9ecea07d2ce0ec108b7a531ec5fed503a10741377daa5a09e7a0873886a3a97d",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "jpeg2000-mask.geojp2_alpha",
+      "artifact": {
+        "path": "geojp2_alpha.jp2",
+        "sha256": "64cddff583740e4bf8191ce2b6de4cb35b2c68b19bb31006e6a38e3e3c203619",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "synthetic-geojp2_alpha",
+        "file": {
+          "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+          "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_jpeg2000_mask_fixtures.py",
+          "revision": "jpeg2000-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic raw samples; SAFE XML derives from the pinned synthetic product, without schema-conformance claims."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "jpeg2000-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_mask_fixtures"
+        ],
+        "options": {
+          "case": "geojp2_alpha",
+          "creation_options": [
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "CODEC=JP2"
+          ],
+          "owned_nodata_uuid": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+            "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "37af23c017c8d7d16cefb41358f1cbdd97d88f8e0dfffa77b1423a4af4f8ddf5",
+            "media_type": "application/json"
+          },
+          {
+            "path": "geojp2_alpha.masks.chw",
+            "sha256": "e6d1b616fc8f6230c07d0e573527b701e7f377803916cc22f51faa21917d9160",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/MTD_MSIL1C.xml",
+            "sha256": "85bfeb22bd172a0c44647feb08c39f429088ad50c4c4ab0017434e3ba7dc1823",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/GRANULE/G/MTD_TL.xml",
+            "sha256": "b7f72036caf40b8e1cbed3e9a2fb010fde3225263433968479d32250e1ab5bf9",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "geojp2_alpha.tif",
+            "sha256": "d55a2d225b33ee2f6987d9c26c5c81e85384aff160b25895fab7421649e0ff4b",
+            "media_type": "image/tiff"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 32,
+        "height": 16,
+        "components": 3,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": null,
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": null,
+        "metadata": {
+          "nodata": [
+            null,
+            null,
+            null
+          ],
+          "mask_flags": [
+            1,
+            1,
+            1
+          ],
+          "safe_product": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG and MEM nodata masks",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "mask_layout": "CHW uint8",
+          "pixels_layout": "BIP little-endian",
+          "declared_nodata": "SAFE or owned UUID declaration applied to independently decoded MEM band; absence remains absent",
+          "refusal_authority": "dataset-mask-contract.md; reference accepts these masks"
+        },
+        "pixels": {
+          "path": "geojp2_alpha.pixels.bip",
+          "sha256": "9ecea07d2ce0ec108b7a531ec5fed503a10741377daa5a09e7a0873886a3a97d",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "jpeg2000-mask.geojp2_mask",
+      "artifact": {
+        "path": "geojp2_mask.jp2",
+        "sha256": "808c0ecad93bfa7b0c27b237c05dc8178359b69ae33943ed0ffd7749188252bd",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "synthetic-geojp2_mask",
+        "file": {
+          "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+          "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_jpeg2000_mask_fixtures.py",
+          "revision": "jpeg2000-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic raw samples; SAFE XML derives from the pinned synthetic product, without schema-conformance claims."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "jpeg2000-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_mask_fixtures"
+        ],
+        "options": {
+          "case": "geojp2_mask",
+          "creation_options": [
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "CODEC=JP2"
+          ],
+          "owned_nodata_uuid": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+            "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "37af23c017c8d7d16cefb41358f1cbdd97d88f8e0dfffa77b1423a4af4f8ddf5",
+            "media_type": "application/json"
+          },
+          {
+            "path": "geojp2_mask.masks.chw",
+            "sha256": "e6d1b616fc8f6230c07d0e573527b701e7f377803916cc22f51faa21917d9160",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/MTD_MSIL1C.xml",
+            "sha256": "85bfeb22bd172a0c44647feb08c39f429088ad50c4c4ab0017434e3ba7dc1823",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/GRANULE/G/MTD_TL.xml",
+            "sha256": "b7f72036caf40b8e1cbed3e9a2fb010fde3225263433968479d32250e1ab5bf9",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "geojp2_mask.tif",
+            "sha256": "435d8a89f64799dfb964bf5e34a8d356b254c9a2e24ba02b717cc25d21eefc07",
+            "media_type": "image/tiff"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 32,
+        "height": 16,
+        "components": 3,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": null,
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": null,
+        "metadata": {
+          "nodata": [
+            null,
+            null,
+            null
+          ],
+          "mask_flags": [
+            1,
+            1,
+            1
+          ],
+          "safe_product": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG and MEM nodata masks",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "mask_layout": "CHW uint8",
+          "pixels_layout": "BIP little-endian",
+          "declared_nodata": "SAFE or owned UUID declaration applied to independently decoded MEM band; absence remains absent",
+          "refusal_authority": "dataset-mask-contract.md; reference accepts these masks"
+        },
+        "pixels": {
+          "path": "geojp2_mask.pixels.bip",
+          "sha256": "9ecea07d2ce0ec108b7a531ec5fed503a10741377daa5a09e7a0873886a3a97d",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "jpeg2000-mask.geojp2_tuple",
+      "artifact": {
+        "path": "geojp2_tuple.jp2",
+        "sha256": "27acea64323f284b4504fedcabdb29ab4afbf6d9d5dae3a5ca4319754ad43b2c",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "synthetic-geojp2_tuple",
+        "file": {
+          "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+          "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_jpeg2000_mask_fixtures.py",
+          "revision": "jpeg2000-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic raw samples; SAFE XML derives from the pinned synthetic product, without schema-conformance claims."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "jpeg2000-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_mask_fixtures"
+        ],
+        "options": {
+          "case": "geojp2_tuple",
+          "creation_options": [
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "CODEC=JP2"
+          ],
+          "owned_nodata_uuid": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+            "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "37af23c017c8d7d16cefb41358f1cbdd97d88f8e0dfffa77b1423a4af4f8ddf5",
+            "media_type": "application/json"
+          },
+          {
+            "path": "geojp2_tuple.masks.chw",
+            "sha256": "e6d1b616fc8f6230c07d0e573527b701e7f377803916cc22f51faa21917d9160",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/MTD_MSIL1C.xml",
+            "sha256": "85bfeb22bd172a0c44647feb08c39f429088ad50c4c4ab0017434e3ba7dc1823",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/GRANULE/G/MTD_TL.xml",
+            "sha256": "b7f72036caf40b8e1cbed3e9a2fb010fde3225263433968479d32250e1ab5bf9",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "geojp2_tuple.tif",
+            "sha256": "f8df09153d90a4c5afc865fb80185830722ce47110cd56f1292765aecd499d98",
+            "media_type": "image/tiff"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 32,
+        "height": 16,
+        "components": 3,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": null,
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": null,
+        "metadata": {
+          "nodata": [
+            null,
+            null,
+            null
+          ],
+          "mask_flags": [
+            1,
+            1,
+            1
+          ],
+          "safe_product": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG and MEM nodata masks",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "mask_layout": "CHW uint8",
+          "pixels_layout": "BIP little-endian",
+          "declared_nodata": "SAFE or owned UUID declaration applied to independently decoded MEM band; absence remains absent",
+          "refusal_authority": "dataset-mask-contract.md; reference accepts these masks"
+        },
+        "pixels": {
+          "path": "geojp2_tuple.pixels.bip",
+          "sha256": "9ecea07d2ce0ec108b7a531ec5fed503a10741377daa5a09e7a0873886a3a97d",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "jpeg2000-mask.geojp2_opaque",
+      "artifact": {
+        "path": "geojp2_opaque.jp2",
+        "sha256": "11706426fbfd541e50e2e05fd6bd20bcd4fa2beb354652e9a14b23472340e5ef",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "synthetic-geojp2_opaque",
+        "file": {
+          "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+          "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_jpeg2000_mask_fixtures.py",
+          "revision": "jpeg2000-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic raw samples; SAFE XML derives from the pinned synthetic product, without schema-conformance claims."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "jpeg2000-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_mask_fixtures"
+        ],
+        "options": {
+          "case": "geojp2_opaque",
+          "creation_options": [
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "CODEC=JP2"
+          ],
+          "owned_nodata_uuid": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+            "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "37af23c017c8d7d16cefb41358f1cbdd97d88f8e0dfffa77b1423a4af4f8ddf5",
+            "media_type": "application/json"
+          },
+          {
+            "path": "geojp2_opaque.masks.chw",
+            "sha256": "e6d1b616fc8f6230c07d0e573527b701e7f377803916cc22f51faa21917d9160",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/MTD_MSIL1C.xml",
+            "sha256": "85bfeb22bd172a0c44647feb08c39f429088ad50c4c4ab0017434e3ba7dc1823",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/GRANULE/G/MTD_TL.xml",
+            "sha256": "b7f72036caf40b8e1cbed3e9a2fb010fde3225263433968479d32250e1ab5bf9",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "geojp2_opaque.tif",
+            "sha256": "ea7268e6c1be9e58fd00cf5a5f8946777b322f3a7a839834f5c1a60d32ebdbf0",
+            "media_type": "image/tiff"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 32,
+        "height": 16,
+        "components": 3,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": null,
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": null,
+        "metadata": {
+          "nodata": [
+            null,
+            null,
+            null
+          ],
+          "mask_flags": [
+            1,
+            1,
+            1
+          ],
+          "safe_product": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG and MEM nodata masks",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "mask_layout": "CHW uint8",
+          "pixels_layout": "BIP little-endian",
+          "declared_nodata": "SAFE or owned UUID declaration applied to independently decoded MEM band; absence remains absent",
+          "refusal_authority": "dataset-mask-contract.md; reference accepts these masks"
+        },
+        "pixels": {
+          "path": "geojp2_opaque.pixels.bip",
+          "sha256": "9ecea07d2ce0ec108b7a531ec5fed503a10741377daa5a09e7a0873886a3a97d",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": {
+          "category": "unsupported",
+          "code": "2",
+          "message_contains": "unsupported"
+        }
+      },
+      "expectation": {
+        "support_classification": "explicit-rejection",
+        "outcome": "failure",
+        "failure_phase": "plan",
+        "destination_mutation": "must-remain-unchanged"
+      }
+    },
+    {
+      "id": "jpeg2000-mask.gml_grid",
+      "artifact": {
+        "path": "gml_grid.jp2",
+        "sha256": "ed117c19cb49e6d10d043ca9cb0fc9c7cd958b14cb96de36a5a856c85fe8e351",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "synthetic-gml_grid",
+        "file": {
+          "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+          "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_jpeg2000_mask_fixtures.py",
+          "revision": "jpeg2000-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic raw samples; SAFE XML derives from the pinned synthetic product, without schema-conformance claims."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "jpeg2000-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_mask_fixtures"
+        ],
+        "options": {
+          "case": "gml_grid",
+          "creation_options": [
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "CODEC=JP2"
+          ],
+          "owned_nodata_uuid": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+            "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "37af23c017c8d7d16cefb41358f1cbdd97d88f8e0dfffa77b1423a4af4f8ddf5",
+            "media_type": "application/json"
+          },
+          {
+            "path": "gml_grid.masks.chw",
+            "sha256": "e6d1b616fc8f6230c07d0e573527b701e7f377803916cc22f51faa21917d9160",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/MTD_MSIL1C.xml",
+            "sha256": "85bfeb22bd172a0c44647feb08c39f429088ad50c4c4ab0017434e3ba7dc1823",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/GRANULE/G/MTD_TL.xml",
+            "sha256": "b7f72036caf40b8e1cbed3e9a2fb010fde3225263433968479d32250e1ab5bf9",
+            "media_type": "application/xml"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 32,
+        "height": 16,
+        "components": 3,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": null,
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": null,
+        "metadata": {
+          "nodata": [
+            null,
+            null,
+            null
+          ],
+          "mask_flags": [
+            1,
+            1,
+            1
+          ],
+          "safe_product": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG and MEM nodata masks",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "mask_layout": "CHW uint8",
+          "pixels_layout": "BIP little-endian",
+          "declared_nodata": "SAFE or owned UUID declaration applied to independently decoded MEM band; absence remains absent",
+          "refusal_authority": "dataset-mask-contract.md; reference accepts these masks"
+        },
+        "pixels": {
+          "path": "gml_grid.pixels.bip",
+          "sha256": "9ecea07d2ce0ec108b7a531ec5fed503a10741377daa5a09e7a0873886a3a97d",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "jpeg2000-mask.gml_asoc_grid",
+      "artifact": {
+        "path": "gml_asoc_grid.jp2",
+        "sha256": "30778cfe3c24db885a369490a01ba450221b0a47b2ac1855384d818aa37f543b",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "synthetic-gml_asoc_grid",
+        "file": {
+          "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+          "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_jpeg2000_mask_fixtures.py",
+          "revision": "jpeg2000-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic raw samples; SAFE XML derives from the pinned synthetic product, without schema-conformance claims."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "jpeg2000-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_mask_fixtures"
+        ],
+        "options": {
+          "case": "gml_asoc_grid",
+          "creation_options": [
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "CODEC=JP2"
+          ],
+          "owned_nodata_uuid": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+            "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "37af23c017c8d7d16cefb41358f1cbdd97d88f8e0dfffa77b1423a4af4f8ddf5",
+            "media_type": "application/json"
+          },
+          {
+            "path": "gml_asoc_grid.masks.chw",
+            "sha256": "e6d1b616fc8f6230c07d0e573527b701e7f377803916cc22f51faa21917d9160",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/MTD_MSIL1C.xml",
+            "sha256": "85bfeb22bd172a0c44647feb08c39f429088ad50c4c4ab0017434e3ba7dc1823",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/GRANULE/G/MTD_TL.xml",
+            "sha256": "b7f72036caf40b8e1cbed3e9a2fb010fde3225263433968479d32250e1ab5bf9",
+            "media_type": "application/xml"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 32,
+        "height": 16,
+        "components": 3,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": null,
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": null,
+        "metadata": {
+          "nodata": [
+            null,
+            null,
+            null
+          ],
+          "mask_flags": [
+            1,
+            1,
+            1
+          ],
+          "safe_product": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG and MEM nodata masks",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "mask_layout": "CHW uint8",
+          "pixels_layout": "BIP little-endian",
+          "declared_nodata": "SAFE or owned UUID declaration applied to independently decoded MEM band; absence remains absent",
+          "refusal_authority": "dataset-mask-contract.md; reference accepts these masks"
+        },
+        "pixels": {
+          "path": "gml_asoc_grid.pixels.bip",
+          "sha256": "9ecea07d2ce0ec108b7a531ec5fed503a10741377daa5a09e7a0873886a3a97d",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "jpeg2000-mask.gml_nil",
+      "artifact": {
+        "path": "gml_nil.jp2",
+        "sha256": "ffba1221ee0c54e7868e742d75a23c8a7b4099114ed9043ab0356c8be5836743",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "synthetic-gml_nil",
+        "file": {
+          "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+          "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_jpeg2000_mask_fixtures.py",
+          "revision": "jpeg2000-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic raw samples; SAFE XML derives from the pinned synthetic product, without schema-conformance claims."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "jpeg2000-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_mask_fixtures"
+        ],
+        "options": {
+          "case": "gml_nil",
+          "creation_options": [
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "CODEC=JP2"
+          ],
+          "owned_nodata_uuid": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+            "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "37af23c017c8d7d16cefb41358f1cbdd97d88f8e0dfffa77b1423a4af4f8ddf5",
+            "media_type": "application/json"
+          },
+          {
+            "path": "gml_nil.masks.chw",
+            "sha256": "e6d1b616fc8f6230c07d0e573527b701e7f377803916cc22f51faa21917d9160",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/MTD_MSIL1C.xml",
+            "sha256": "85bfeb22bd172a0c44647feb08c39f429088ad50c4c4ab0017434e3ba7dc1823",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/GRANULE/G/MTD_TL.xml",
+            "sha256": "b7f72036caf40b8e1cbed3e9a2fb010fde3225263433968479d32250e1ab5bf9",
+            "media_type": "application/xml"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 32,
+        "height": 16,
+        "components": 3,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": null,
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": null,
+        "metadata": {
+          "nodata": [
+            null,
+            null,
+            null
+          ],
+          "mask_flags": [
+            1,
+            1,
+            1
+          ],
+          "safe_product": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG and MEM nodata masks",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "mask_layout": "CHW uint8",
+          "pixels_layout": "BIP little-endian",
+          "declared_nodata": "SAFE or owned UUID declaration applied to independently decoded MEM band; absence remains absent",
+          "refusal_authority": "dataset-mask-contract.md; reference accepts these masks"
+        },
+        "pixels": {
+          "path": "gml_nil.pixels.bip",
+          "sha256": "9ecea07d2ce0ec108b7a531ec5fed503a10741377daa5a09e7a0873886a3a97d",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": {
+          "category": "unsupported",
+          "code": "2",
+          "message_contains": "unsupported"
+        }
+      },
+      "expectation": {
+        "support_classification": "explicit-rejection",
+        "outcome": "failure",
+        "failure_phase": "plan",
+        "destination_mutation": "must-remain-unchanged"
+      }
+    },
+    {
+      "id": "jpeg2000-mask.gml_alpha",
+      "artifact": {
+        "path": "gml_alpha.jp2",
+        "sha256": "d37252b7a7cdae3f9b59d20675da54c8d5dfddd3a19016dbc494fd4493d5b995",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "synthetic-gml_alpha",
+        "file": {
+          "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+          "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_jpeg2000_mask_fixtures.py",
+          "revision": "jpeg2000-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic raw samples; SAFE XML derives from the pinned synthetic product, without schema-conformance claims."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "jpeg2000-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_mask_fixtures"
+        ],
+        "options": {
+          "case": "gml_alpha",
+          "creation_options": [
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "CODEC=JP2"
+          ],
+          "owned_nodata_uuid": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+            "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "37af23c017c8d7d16cefb41358f1cbdd97d88f8e0dfffa77b1423a4af4f8ddf5",
+            "media_type": "application/json"
+          },
+          {
+            "path": "gml_alpha.masks.chw",
+            "sha256": "e6d1b616fc8f6230c07d0e573527b701e7f377803916cc22f51faa21917d9160",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/MTD_MSIL1C.xml",
+            "sha256": "85bfeb22bd172a0c44647feb08c39f429088ad50c4c4ab0017434e3ba7dc1823",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/GRANULE/G/MTD_TL.xml",
+            "sha256": "b7f72036caf40b8e1cbed3e9a2fb010fde3225263433968479d32250e1ab5bf9",
+            "media_type": "application/xml"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 32,
+        "height": 16,
+        "components": 3,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": null,
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": null,
+        "metadata": {
+          "nodata": [
+            null,
+            null,
+            null
+          ],
+          "mask_flags": [
+            1,
+            1,
+            1
+          ],
+          "safe_product": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG and MEM nodata masks",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "mask_layout": "CHW uint8",
+          "pixels_layout": "BIP little-endian",
+          "declared_nodata": "SAFE or owned UUID declaration applied to independently decoded MEM band; absence remains absent",
+          "refusal_authority": "dataset-mask-contract.md; reference accepts these masks"
+        },
+        "pixels": {
+          "path": "gml_alpha.pixels.bip",
+          "sha256": "9ecea07d2ce0ec108b7a531ec5fed503a10741377daa5a09e7a0873886a3a97d",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": {
+          "category": "unsupported",
+          "code": "2",
+          "message_contains": "unsupported"
+        }
+      },
+      "expectation": {
+        "support_classification": "explicit-rejection",
+        "outcome": "failure",
+        "failure_phase": "plan",
+        "destination_mutation": "must-remain-unchanged"
+      }
+    },
+    {
+      "id": "jpeg2000-mask.gml_unknown",
+      "artifact": {
+        "path": "gml_unknown.jp2",
+        "sha256": "9cdadea2bc86b4b999c4865e76262602b3e7e8cddd29f2250c1ca57772a60683",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "synthetic-gml_unknown",
+        "file": {
+          "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+          "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_jpeg2000_mask_fixtures.py",
+          "revision": "jpeg2000-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic raw samples; SAFE XML derives from the pinned synthetic product, without schema-conformance claims."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "jpeg2000-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_mask_fixtures"
+        ],
+        "options": {
+          "case": "gml_unknown",
+          "creation_options": [
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "CODEC=JP2"
+          ],
+          "owned_nodata_uuid": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+            "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "37af23c017c8d7d16cefb41358f1cbdd97d88f8e0dfffa77b1423a4af4f8ddf5",
+            "media_type": "application/json"
+          },
+          {
+            "path": "gml_unknown.masks.chw",
+            "sha256": "e6d1b616fc8f6230c07d0e573527b701e7f377803916cc22f51faa21917d9160",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/MTD_MSIL1C.xml",
+            "sha256": "85bfeb22bd172a0c44647feb08c39f429088ad50c4c4ab0017434e3ba7dc1823",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/GRANULE/G/MTD_TL.xml",
+            "sha256": "b7f72036caf40b8e1cbed3e9a2fb010fde3225263433968479d32250e1ab5bf9",
+            "media_type": "application/xml"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 32,
+        "height": 16,
+        "components": 3,
+        "dtype": "uint8",
+        "sample_bits": 8,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": null,
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": null,
+        "metadata": {
+          "nodata": [
+            null,
+            null,
+            null
+          ],
+          "mask_flags": [
+            1,
+            1,
+            1
+          ],
+          "safe_product": null
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG and MEM nodata masks",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "mask_layout": "CHW uint8",
+          "pixels_layout": "BIP little-endian",
+          "declared_nodata": "SAFE or owned UUID declaration applied to independently decoded MEM band; absence remains absent",
+          "refusal_authority": "dataset-mask-contract.md; reference accepts these masks"
+        },
+        "pixels": {
+          "path": "gml_unknown.pixels.bip",
+          "sha256": "9ecea07d2ce0ec108b7a531ec5fed503a10741377daa5a09e7a0873886a3a97d",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": {
+          "category": "unsupported",
+          "code": "2",
+          "message_contains": "unsupported"
+        }
+      },
+      "expectation": {
+        "support_classification": "explicit-rejection",
+        "outcome": "failure",
+        "failure_phase": "plan",
+        "destination_mutation": "must-remain-unchanged"
+      }
+    },
+    {
+      "id": "jpeg2000-mask.safe_absent",
+      "artifact": {
+        "path": "safe_absent.SAFE/GRANULE/G/IMG_DATA/T_B02.jp2",
+        "sha256": "bd61de75ec443c2043ab68bede553db16c33d5623204336fbe9c24335efa50a0",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "synthetic-safe_absent",
+        "file": {
+          "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+          "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_jpeg2000_mask_fixtures.py",
+          "revision": "jpeg2000-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic raw samples; SAFE XML derives from the pinned synthetic product, without schema-conformance claims."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "jpeg2000-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_mask_fixtures"
+        ],
+        "options": {
+          "case": "safe_absent",
+          "creation_options": [
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "CODEC=JP2"
+          ],
+          "owned_nodata_uuid": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+            "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "37af23c017c8d7d16cefb41358f1cbdd97d88f8e0dfffa77b1423a4af4f8ddf5",
+            "media_type": "application/json"
+          },
+          {
+            "path": "safe_absent.masks.chw",
+            "sha256": "51cfa32fece0135f38198da2529e7c6a0c1f53747984d55705077b7f6920cc76",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/MTD_MSIL1C.xml",
+            "sha256": "85bfeb22bd172a0c44647feb08c39f429088ad50c4c4ab0017434e3ba7dc1823",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/GRANULE/G/MTD_TL.xml",
+            "sha256": "b7f72036caf40b8e1cbed3e9a2fb010fde3225263433968479d32250e1ab5bf9",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "../../../scripts/generate_sentinel2_safe_fixtures.py",
+            "sha256": "f5af1c01be41ce704c8dfd94cc966acbed72973d6f6b4f756035a96ecc9f9b7a",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "safe_absent.SAFE/MTD_MSIL1C.xml",
+            "sha256": "e2be66d8272fa53ac9c0d73b8a53461d173509bef773ede0e6e4dd2af9df25dc",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "safe_absent.SAFE/GRANULE/G/MTD_TL.xml",
+            "sha256": "b7f72036caf40b8e1cbed3e9a2fb010fde3225263433968479d32250e1ab5bf9",
+            "media_type": "application/xml"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 12,
+        "height": 6,
+        "components": 1,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": null,
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": null,
+        "metadata": {
+          "nodata": [
+            null
+          ],
+          "mask_flags": [
+            1
+          ],
+          "safe_product": "safe_absent.SAFE"
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG and MEM nodata masks",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "mask_layout": "CHW uint8",
+          "pixels_layout": "BIP little-endian",
+          "declared_nodata": "SAFE or owned UUID declaration applied to independently decoded MEM band; absence remains absent",
+          "refusal_authority": "dataset-mask-contract.md; reference accepts these masks"
+        },
+        "pixels": {
+          "path": "safe_absent.pixels.bip",
+          "sha256": "5797b7ddff6485e71909ed07f737931600fb7ee4234900dc6a191e84e7e47a74",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "jpeg2000-mask.safe_zero",
+      "artifact": {
+        "path": "safe_zero.SAFE/GRANULE/G/IMG_DATA/T_B02.jp2",
+        "sha256": "bd61de75ec443c2043ab68bede553db16c33d5623204336fbe9c24335efa50a0",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "synthetic-safe_zero",
+        "file": {
+          "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+          "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_jpeg2000_mask_fixtures.py",
+          "revision": "jpeg2000-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic raw samples; SAFE XML derives from the pinned synthetic product, without schema-conformance claims."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "jpeg2000-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_mask_fixtures"
+        ],
+        "options": {
+          "case": "safe_zero",
+          "creation_options": [
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "CODEC=JP2"
+          ],
+          "owned_nodata_uuid": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+            "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "37af23c017c8d7d16cefb41358f1cbdd97d88f8e0dfffa77b1423a4af4f8ddf5",
+            "media_type": "application/json"
+          },
+          {
+            "path": "safe_zero.masks.chw",
+            "sha256": "3b7194b1b93095ee98d5cc8769eee3b4433f6f1459b365a6f64e54c38bcd94c8",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/MTD_MSIL1C.xml",
+            "sha256": "85bfeb22bd172a0c44647feb08c39f429088ad50c4c4ab0017434e3ba7dc1823",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/GRANULE/G/MTD_TL.xml",
+            "sha256": "b7f72036caf40b8e1cbed3e9a2fb010fde3225263433968479d32250e1ab5bf9",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "../../../scripts/generate_sentinel2_safe_fixtures.py",
+            "sha256": "f5af1c01be41ce704c8dfd94cc966acbed72973d6f6b4f756035a96ecc9f9b7a",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "safe_zero.SAFE/MTD_MSIL1C.xml",
+            "sha256": "2924db349158e52150029df8c253fe1746667e9519b82c188054175bb09383f6",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "safe_zero.SAFE/GRANULE/G/MTD_TL.xml",
+            "sha256": "b7f72036caf40b8e1cbed3e9a2fb010fde3225263433968479d32250e1ab5bf9",
+            "media_type": "application/xml"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 12,
+        "height": 6,
+        "components": 1,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": null,
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": null,
+        "metadata": {
+          "nodata": [
+            0.0
+          ],
+          "mask_flags": [
+            8
+          ],
+          "safe_product": "safe_zero.SAFE"
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG and MEM nodata masks",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "mask_layout": "CHW uint8",
+          "pixels_layout": "BIP little-endian",
+          "declared_nodata": "SAFE or owned UUID declaration applied to independently decoded MEM band; absence remains absent",
+          "refusal_authority": "dataset-mask-contract.md; reference accepts these masks"
+        },
+        "pixels": {
+          "path": "safe_zero.pixels.bip",
+          "sha256": "5797b7ddff6485e71909ed07f737931600fb7ee4234900dc6a191e84e7e47a74",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "jpeg2000-mask.safe_finite",
+      "artifact": {
+        "path": "safe_finite.SAFE/GRANULE/G/IMG_DATA/T_B02.jp2",
+        "sha256": "bd61de75ec443c2043ab68bede553db16c33d5623204336fbe9c24335efa50a0",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "synthetic-safe_finite",
+        "file": {
+          "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+          "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_jpeg2000_mask_fixtures.py",
+          "revision": "jpeg2000-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic raw samples; SAFE XML derives from the pinned synthetic product, without schema-conformance claims."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "jpeg2000-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_mask_fixtures"
+        ],
+        "options": {
+          "case": "safe_finite",
+          "creation_options": [
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "CODEC=JP2"
+          ],
+          "owned_nodata_uuid": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+            "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "37af23c017c8d7d16cefb41358f1cbdd97d88f8e0dfffa77b1423a4af4f8ddf5",
+            "media_type": "application/json"
+          },
+          {
+            "path": "safe_finite.masks.chw",
+            "sha256": "61dc7aea0bd6e293f4411713c66d37baad5ec736dfbb210db69f79aee3b9c236",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/MTD_MSIL1C.xml",
+            "sha256": "85bfeb22bd172a0c44647feb08c39f429088ad50c4c4ab0017434e3ba7dc1823",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/GRANULE/G/MTD_TL.xml",
+            "sha256": "b7f72036caf40b8e1cbed3e9a2fb010fde3225263433968479d32250e1ab5bf9",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "../../../scripts/generate_sentinel2_safe_fixtures.py",
+            "sha256": "f5af1c01be41ce704c8dfd94cc966acbed72973d6f6b4f756035a96ecc9f9b7a",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "safe_finite.SAFE/MTD_MSIL1C.xml",
+            "sha256": "66605ec7a774071ca2cc62e9d46b4c7b702992208d5289071b81ca8bde22c046",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "safe_finite.SAFE/GRANULE/G/MTD_TL.xml",
+            "sha256": "b7f72036caf40b8e1cbed3e9a2fb010fde3225263433968479d32250e1ab5bf9",
+            "media_type": "application/xml"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 12,
+        "height": 6,
+        "components": 1,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": null,
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": null,
+        "metadata": {
+          "nodata": [
+            7.0
+          ],
+          "mask_flags": [
+            8
+          ],
+          "safe_product": "safe_finite.SAFE"
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG and MEM nodata masks",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "mask_layout": "CHW uint8",
+          "pixels_layout": "BIP little-endian",
+          "declared_nodata": "SAFE or owned UUID declaration applied to independently decoded MEM band; absence remains absent",
+          "refusal_authority": "dataset-mask-contract.md; reference accepts these masks"
+        },
+        "pixels": {
+          "path": "safe_finite.pixels.bip",
+          "sha256": "5797b7ddff6485e71909ed07f737931600fb7ee4234900dc6a191e84e7e47a74",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "jpeg2000-mask.safe_absent_tiled",
+      "artifact": {
+        "path": "safe_absent_tiled.SAFE/GRANULE/G/IMG_DATA/T_B02.jp2",
+        "sha256": "7e3316df241e1e7f38d06f4680042227e3e3b9e3aa33915ecc4f0762377c975d",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "synthetic-safe_absent_tiled",
+        "file": {
+          "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+          "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_jpeg2000_mask_fixtures.py",
+          "revision": "jpeg2000-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic raw samples; SAFE XML derives from the pinned synthetic product, without schema-conformance claims."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "jpeg2000-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_mask_fixtures"
+        ],
+        "options": {
+          "case": "safe_absent_tiled",
+          "creation_options": [
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "CODEC=JP2",
+            "BLOCKXSIZE=128",
+            "BLOCKYSIZE=128"
+          ],
+          "owned_nodata_uuid": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+            "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "37af23c017c8d7d16cefb41358f1cbdd97d88f8e0dfffa77b1423a4af4f8ddf5",
+            "media_type": "application/json"
+          },
+          {
+            "path": "safe_absent_tiled.masks.chw",
+            "sha256": "17ca446fe6e372b186c0905c818bcc41722201e4e1ca4716130f8ea9a12e1281",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/MTD_MSIL1C.xml",
+            "sha256": "85bfeb22bd172a0c44647feb08c39f429088ad50c4c4ab0017434e3ba7dc1823",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/GRANULE/G/MTD_TL.xml",
+            "sha256": "b7f72036caf40b8e1cbed3e9a2fb010fde3225263433968479d32250e1ab5bf9",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "safe_absent_tiled.discard1.pixels.chw",
+            "sha256": "9c54326606b662874986c48647a8036094342953fc3e17035a7b01a627ebb1f3",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "safe_absent_tiled.discard1.masks.chw",
+            "sha256": "39f05e0390f40a593cc3a3f75693782b975196e3cd64828f5e9a89170193d3d7",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "safe_absent_tiled.discard2.pixels.chw",
+            "sha256": "6f58c94a0670c20bf9a147b638488d5b13b185963669d7e2938d7814667fdf9c",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "safe_absent_tiled.discard2.masks.chw",
+            "sha256": "d388d2c60ec7d9a377e98546b09ff5d7798a9385e1ce665ab431ced75838cb9f",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "../../../scripts/generate_sentinel2_safe_fixtures.py",
+            "sha256": "f5af1c01be41ce704c8dfd94cc966acbed72973d6f6b4f756035a96ecc9f9b7a",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "safe_absent_tiled.SAFE/MTD_MSIL1C.xml",
+            "sha256": "e2be66d8272fa53ac9c0d73b8a53461d173509bef773ede0e6e4dd2af9df25dc",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "safe_absent_tiled.SAFE/GRANULE/G/MTD_TL.xml",
+            "sha256": "6174e6335ec57a715e0299db14057067d7a831c204e114d7e462a1c52047dcea",
+            "media_type": "application/xml"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 257,
+        "height": 193,
+        "components": 1,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "codestream-tile",
+          "width": 128,
+          "height": 128
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": null,
+        "metadata": {
+          "nodata": [
+            null
+          ],
+          "mask_flags": [
+            1
+          ],
+          "safe_product": "safe_absent_tiled.SAFE"
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG and MEM nodata masks",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "mask_layout": "CHW uint8",
+          "pixels_layout": "BIP little-endian",
+          "declared_nodata": "SAFE or owned UUID declaration applied to independently decoded MEM band; absence remains absent",
+          "refusal_authority": "dataset-mask-contract.md; reference accepts these masks"
+        },
+        "pixels": {
+          "path": "safe_absent_tiled.pixels.bip",
+          "sha256": "9f531d271196e562fb783d8272f5190e9a441fad9aaf8b95816ec12a01e9858a",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "jpeg2000-mask.safe_zero_tiled",
+      "artifact": {
+        "path": "safe_zero_tiled.SAFE/GRANULE/G/IMG_DATA/T_B02.jp2",
+        "sha256": "7e3316df241e1e7f38d06f4680042227e3e3b9e3aa33915ecc4f0762377c975d",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "synthetic-safe_zero_tiled",
+        "file": {
+          "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+          "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_jpeg2000_mask_fixtures.py",
+          "revision": "jpeg2000-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic raw samples; SAFE XML derives from the pinned synthetic product, without schema-conformance claims."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "jpeg2000-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_mask_fixtures"
+        ],
+        "options": {
+          "case": "safe_zero_tiled",
+          "creation_options": [
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "CODEC=JP2",
+            "BLOCKXSIZE=128",
+            "BLOCKYSIZE=128"
+          ],
+          "owned_nodata_uuid": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+            "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "37af23c017c8d7d16cefb41358f1cbdd97d88f8e0dfffa77b1423a4af4f8ddf5",
+            "media_type": "application/json"
+          },
+          {
+            "path": "safe_zero_tiled.masks.chw",
+            "sha256": "9eb809392087a06abd2b5fd87d7955c12cdcd980daa565db3a2378c4b60fe792",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/MTD_MSIL1C.xml",
+            "sha256": "85bfeb22bd172a0c44647feb08c39f429088ad50c4c4ab0017434e3ba7dc1823",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/GRANULE/G/MTD_TL.xml",
+            "sha256": "b7f72036caf40b8e1cbed3e9a2fb010fde3225263433968479d32250e1ab5bf9",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "safe_zero_tiled.discard1.pixels.chw",
+            "sha256": "9c54326606b662874986c48647a8036094342953fc3e17035a7b01a627ebb1f3",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "safe_zero_tiled.discard1.masks.chw",
+            "sha256": "ffde1024ba78e32320d692620bbf9c145716e7165668cec3284ccfc6544d63a0",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "safe_zero_tiled.discard2.pixels.chw",
+            "sha256": "6f58c94a0670c20bf9a147b638488d5b13b185963669d7e2938d7814667fdf9c",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "safe_zero_tiled.discard2.masks.chw",
+            "sha256": "91ae85ad3c2fefb373b4dcffd40956b03977cfd8e5eba9a69d21a7fb3e65fbf0",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "../../../scripts/generate_sentinel2_safe_fixtures.py",
+            "sha256": "f5af1c01be41ce704c8dfd94cc966acbed72973d6f6b4f756035a96ecc9f9b7a",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "safe_zero_tiled.SAFE/MTD_MSIL1C.xml",
+            "sha256": "2924db349158e52150029df8c253fe1746667e9519b82c188054175bb09383f6",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "safe_zero_tiled.SAFE/GRANULE/G/MTD_TL.xml",
+            "sha256": "6174e6335ec57a715e0299db14057067d7a831c204e114d7e462a1c52047dcea",
+            "media_type": "application/xml"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 257,
+        "height": 193,
+        "components": 1,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "codestream-tile",
+          "width": 128,
+          "height": 128
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": null,
+        "metadata": {
+          "nodata": [
+            0.0
+          ],
+          "mask_flags": [
+            8
+          ],
+          "safe_product": "safe_zero_tiled.SAFE"
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG and MEM nodata masks",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "mask_layout": "CHW uint8",
+          "pixels_layout": "BIP little-endian",
+          "declared_nodata": "SAFE or owned UUID declaration applied to independently decoded MEM band; absence remains absent",
+          "refusal_authority": "dataset-mask-contract.md; reference accepts these masks"
+        },
+        "pixels": {
+          "path": "safe_zero_tiled.pixels.bip",
+          "sha256": "9f531d271196e562fb783d8272f5190e9a441fad9aaf8b95816ec12a01e9858a",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    },
+    {
+      "id": "jpeg2000-mask.safe_finite_tiled",
+      "artifact": {
+        "path": "safe_finite_tiled.SAFE/GRANULE/G/IMG_DATA/T_B02.jp2",
+        "sha256": "7e3316df241e1e7f38d06f4680042227e3e3b9e3aa33915ecc4f0762377c975d",
+        "media_type": "image/jp2"
+      },
+      "source": {
+        "id": "synthetic-safe_finite_tiled",
+        "file": {
+          "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+          "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+          "media_type": "text/x-python"
+        },
+        "provenance": {
+          "kind": "first-party",
+          "origin": "scripts/generate_jpeg2000_mask_fixtures.py",
+          "revision": "jpeg2000-mask-generator-1.0.0",
+          "retrieved_on": "2026-11-13",
+          "description": "Deterministic raw samples; SAFE XML derives from the pinned synthetic product, without schema-conformance claims."
+        },
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "record": {
+            "path": "../../../LICENSE",
+            "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+            "media_type": "text/plain"
+          },
+          "redistribution": "allowed",
+          "required_notice": null
+        }
+      },
+      "recipe": {
+        "kind": "generation",
+        "id": "jpeg2000-mask-gdal",
+        "version": "1.0.0",
+        "seed": 0,
+        "tool": {
+          "name": "GDAL JP2OpenJPEG",
+          "version": "3.8.4"
+        },
+        "command": [
+          "python",
+          "-m",
+          "scripts.generate_jpeg2000_mask_fixtures"
+        ],
+        "options": {
+          "case": "safe_finite_tiled",
+          "creation_options": [
+            "REVERSIBLE=YES",
+            "QUALITY=100",
+            "RESOLUTIONS=3",
+            "YCC=NO",
+            "GeoJP2=NO",
+            "GMLJP2=NO",
+            "CODEC=JP2",
+            "BLOCKXSIZE=128",
+            "BLOCKYSIZE=128"
+          ],
+          "owned_nodata_uuid": false
+        },
+        "inputs": [
+          {
+            "path": "../../../scripts/generate_jpeg2000_mask_fixtures.py",
+            "sha256": "31b727eb15194b51eafabc1079396cf0858ce7f9132a15f91dd2c6cf9aa5a0e1",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "oracles.json",
+            "sha256": "37af23c017c8d7d16cefb41358f1cbdd97d88f8e0dfffa77b1423a4af4f8ddf5",
+            "media_type": "application/json"
+          },
+          {
+            "path": "safe_finite_tiled.masks.chw",
+            "sha256": "b915aec45779d10e8b8beb2121eba846c912f4b6ed6da8d6bf789faeb4285ce5",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/MTD_MSIL1C.xml",
+            "sha256": "85bfeb22bd172a0c44647feb08c39f429088ad50c4c4ab0017434e3ba7dc1823",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "../sentinel2_safe/S2A_MSIL1C_SYNTHETIC.SAFE/GRANULE/G/MTD_TL.xml",
+            "sha256": "b7f72036caf40b8e1cbed3e9a2fb010fde3225263433968479d32250e1ab5bf9",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "safe_finite_tiled.discard1.pixels.chw",
+            "sha256": "9c54326606b662874986c48647a8036094342953fc3e17035a7b01a627ebb1f3",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "safe_finite_tiled.discard1.masks.chw",
+            "sha256": "cbbc14efad46499d760e3960e51930c3d135a8a52d2c246039552e20aa9567d1",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "safe_finite_tiled.discard2.pixels.chw",
+            "sha256": "6f58c94a0670c20bf9a147b638488d5b13b185963669d7e2938d7814667fdf9c",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "safe_finite_tiled.discard2.masks.chw",
+            "sha256": "23deb460d443088995d23f24e5d6b16d7ccb463abb20450433e79eb479a4380b",
+            "media_type": "application/octet-stream"
+          },
+          {
+            "path": "../../../scripts/generate_sentinel2_safe_fixtures.py",
+            "sha256": "f5af1c01be41ce704c8dfd94cc966acbed72973d6f6b4f756035a96ecc9f9b7a",
+            "media_type": "text/x-python"
+          },
+          {
+            "path": "safe_finite_tiled.SAFE/MTD_MSIL1C.xml",
+            "sha256": "66605ec7a774071ca2cc62e9d46b4c7b702992208d5289071b81ca8bde22c046",
+            "media_type": "application/xml"
+          },
+          {
+            "path": "safe_finite_tiled.SAFE/GRANULE/G/MTD_TL.xml",
+            "sha256": "6174e6335ec57a715e0299db14057067d7a831c204e114d7e462a1c52047dcea",
+            "media_type": "application/xml"
+          }
+        ]
+      },
+      "structure": {
+        "format_family": "jpeg2000",
+        "container": "jp2",
+        "width": 257,
+        "height": 193,
+        "components": 1,
+        "dtype": "uint16",
+        "sample_bits": 16,
+        "byte_order": "not-applicable",
+        "interleave": "pixel",
+        "organization": "codestream",
+        "block": {
+          "kind": "codestream-tile",
+          "width": 128,
+          "height": 128
+        },
+        "compression": "jpeg2000-reversible",
+        "predictor": "none",
+        "levels": 3,
+        "source_window": null,
+        "metadata": {
+          "nodata": [
+            7.0
+          ],
+          "mask_flags": [
+            8
+          ],
+          "safe_product": "safe_finite_tiled.SAFE"
+        }
+      },
+      "oracle": {
+        "producer": {
+          "name": "GDAL JP2OpenJPEG and MEM nodata masks",
+          "version": "3.8.4"
+        },
+        "driver": {
+          "required": "JP2OpenJPEG",
+          "observed": "JP2OpenJPEG"
+        },
+        "options": {
+          "mask_layout": "CHW uint8",
+          "pixels_layout": "BIP little-endian",
+          "declared_nodata": "SAFE or owned UUID declaration applied to independently decoded MEM band; absence remains absent",
+          "refusal_authority": "dataset-mask-contract.md; reference accepts these masks"
+        },
+        "pixels": {
+          "path": "safe_finite_tiled.pixels.bip",
+          "sha256": "9f531d271196e562fb783d8272f5190e9a441fad9aaf8b95816ec12a01e9858a",
+          "media_type": "application/octet-stream"
+        },
+        "status": null,
+        "expected_error": null
+      },
+      "expectation": {
+        "support_classification": "required",
+        "outcome": "success",
+        "failure_phase": null,
+        "destination_mutation": "expected-output"
+      }
+    }
+  ]
+}

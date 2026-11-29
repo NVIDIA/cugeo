@@ -1,0 +1,62 @@
+{
+  "reference_pin": {
+    "schema_version": 1,
+    "image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+    "image_tag": "postgis/postgis:18-3.6 (Debian 13 trixie, PGDG packages)",
+    "data_mount": "/var/lib/postgresql",
+    "postgresql": "18.6",
+    "postgis": "3.6.4 94d984b",
+    "geos": "3.14.1-CAPI-1.20.5",
+    "proj": "9.8.1",
+    "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\" TOPOLOGY",
+    "gpu": "NVIDIA RTX 6000 Ada Generation",
+    "compute_capability": "8.9",
+    "gpu_memory_mib": 49140,
+    "driver": "580.126.16",
+    "cuda_compiler": "13.1.115",
+    "host_compiler": "GNU 13.3.0",
+    "cpu_baseline": "Pinned PostGIS ST_Intersects with PostgreSQL grouped COUNT(*)",
+    "status": "Numerical feasibility reference only; integrated performance gates are pending."
+  },
+  "queries": {
+    "ST_Intersects": "SELECT ST_Intersects(ST_MakeLine(ST_GeomFromText('POINT EMPTY'),ST_GeomFromText('POINT(3 4)')),ST_GeomFromText('POINT(3 4)'))",
+    "ST_Contains": "SELECT ST_Contains(ST_MakeLine(ST_GeomFromText('POINT EMPTY'),ST_GeomFromText('POINT(3 4)')),ST_GeomFromText('POINT(3 4)'))",
+    "ST_Within": "SELECT ST_Within(ST_MakeLine(ST_GeomFromText('POINT EMPTY'),ST_GeomFromText('POINT(3 4)')),ST_GeomFromText('POINT(3 4)'))",
+    "ST_Covers": "SELECT ST_Covers(ST_MakeLine(ST_GeomFromText('POINT EMPTY'),ST_GeomFromText('POINT(3 4)')),ST_GeomFromText('POINT(3 4)'))",
+    "ST_CoveredBy": "SELECT ST_CoveredBy(ST_MakeLine(ST_GeomFromText('POINT EMPTY'),ST_GeomFromText('POINT(3 4)')),ST_GeomFromText('POINT(3 4)'))",
+    "ST_Touches": "SELECT ST_Touches(ST_MakeLine(ST_GeomFromText('POINT EMPTY'),ST_GeomFromText('POINT(3 4)')),ST_GeomFromText('POINT(3 4)'))",
+    "ST_Equals": "SELECT ST_Equals(ST_MakeLine(ST_GeomFromText('POINT EMPTY'),ST_GeomFromText('POINT(3 4)')),ST_GeomFromText('POINT(3 4)'))",
+    "ST_Distance": "SELECT ST_Distance(ST_MakeLine(ST_GeomFromText('POINT EMPTY'),ST_GeomFromText('POINT(3 4)')),ST_GeomFromText('POINT(3 4)'))",
+    "ST_Boundary": "SELECT encode(ST_AsEWKB(ST_Boundary(ST_MakeLine(ST_GeomFromText('POINT EMPTY'),ST_GeomFromText('POINT(3 4)')))), 'hex')",
+    "ST_Envelope": "SELECT encode(ST_AsEWKB(ST_Envelope(ST_MakeLine(ST_GeomFromText('POINT EMPTY'),ST_GeomFromText('POINT(3 4)')))), 'hex')",
+    "ST_ConvexHull": "SELECT encode(ST_AsEWKB(ST_ConvexHull(ST_MakeLine(ST_GeomFromText('POINT EMPTY'),ST_GeomFromText('POINT(3 4)')))), 'hex')"
+  },
+  "requirements": "Run independently outside the repository; return rows as text/JSON null, SQLSTATE and primary error per query, runtime identity and SHA256 receipt as for the original capture.",
+  "result_format": {
+    "schema_version": 1,
+    "queries": {
+      "<query name>": {
+        "columns": [
+          "column names in SELECT order"
+        ],
+        "rows": [
+          [
+            "PostgreSQL CSV text as strings; SQL NULL as JSON null"
+          ]
+        ],
+        "sqlstate": "00000 or captured five-character SQLSTATE",
+        "message": "null on success; captured primary diagnostic on failure"
+      }
+    }
+  },
+  "capture_requirements": [
+    "Run every query independently, including failures; preserve ORDER BY order.",
+    "Capture actual SELECT version(), SELECT postgis_full_version(), immutable image digest, and platform.",
+    "Return results.json, runtime-identity.json, and a receipt with SHA256 of request.json, request.sql, results.json, runtime-identity.json and the external capture tool; include the capture tool externally for audit.",
+    "Record two identical independent captures or report differences; do not synthesize expected values.",
+    "All geometries use little-endian WKB from stored hex or explicit constructors. Bytea fields are requested with encode(..., hex). Float observations remain PostgreSQL text; booleans remain t/f."
+  ],
+  "sha256": {
+    "singleton-consumer-request.sql": "4293370a2e9e3b3e1f228a9d2c32d326375d34150716d40786c5c8434cb80e47"
+  }
+}

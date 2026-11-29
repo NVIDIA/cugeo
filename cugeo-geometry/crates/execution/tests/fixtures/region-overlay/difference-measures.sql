@@ -1,0 +1,1 @@
+SELECT a.id, b.id, ST_Area(ST_Difference(ST_GeomFromWKB(a.g), ST_GeomFromWKB(b.g))) AS a, ST_NPoints(ST_Difference(ST_GeomFromWKB(a.g), ST_GeomFromWKB(b.g))) AS n, ST_IsEmpty(ST_Difference(ST_GeomFromWKB(a.g), ST_GeomFromWKB(b.g))) AS e FROM ra a JOIN rb b ON a.k = b.k

@@ -1,0 +1,1 @@
+SELECT count(*) AS c, sum(ST_Area(ST_Intersection(ST_GeomFromWKB(a.g), ST_GeomFromWKB(b.g)))) AS s, max(ST_NPoints(ST_Union(ST_GeomFromWKB(a.g), ST_GeomFromWKB(b.g)))) AS n FROM ra a JOIN rb b ON a.k = b.k WHERE a.id < 0

@@ -1,0 +1,69 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+# Builds the documentation site on every pull request and push, and publishes it to GitHub Pages from main once a
+# maintainer sets the repository variable CUGEO_PAGES to true (and the Pages source to GitHub Actions).
+#
+# cugeo-geometry/tools/docs_site.py builds the root (docs/site) into public/ and each library section into its
+# directory, and fails when a build fails, a section has no index or a link between the built pages is broken. It
+# installs only cugeo-geometry's locked docs dependency group, so it needs no Rust, CUDA or GPU. The Sphinx
+# configurations link repository files as <CI_PROJECT_URL>/-/blob/<CI_COMMIT_SHA>/<path>; the build step points
+# them at this repository and commit and rewrites them to GitHub's /blob/ form, and fails if any remain.
+
+name: Documentation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install uv
+        run: python -m pip install --no-cache-dir uv==0.11.8
+      - name: Build the site
+        env:
+          CI_PROJECT_URL: ${{ github.server_url }}/${{ github.repository }}
+          CI_COMMIT_SHA: ${{ github.sha }}
+        run: |
+          uv run --project cugeo-geometry --locked --only-group docs python cugeo-geometry/tools/docs_site.py public
+          grep -rlF --null -- "$CI_PROJECT_URL/-/blob/" public | xargs -0 -r sed -i "s#$CI_PROJECT_URL/-/blob/#$CI_PROJECT_URL/blob/#g"
+          if grep -rlF -- "/-/blob/" public; then
+            echo "GitLab-style repository links remain in the files above" >&2
+            exit 1
+          fi
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9  # v5.0.0
+        with:
+          path: public
+
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.CUGEO_PAGES == 'true'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5.0.1

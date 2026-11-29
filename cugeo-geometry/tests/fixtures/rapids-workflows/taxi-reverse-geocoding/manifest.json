@@ -1,0 +1,144 @@
+{
+ "capture_sha256": "2c0373fc31338e92ff570942d89b3f1d723383ddd83e600881a1949afc08f8a8",
+ "cases": [
+  {
+   "name": "default",
+   "rows": {
+    "address_zones": 10,
+    "candidates": 35,
+    "complete": 5,
+    "final": 5,
+    "nearest_address": 5,
+    "nearest_pickup": 7,
+    "pickup_zones": 7,
+    "zone_counts": 5
+   },
+   "zone": 13
+  },
+  {
+   "name": "variation",
+   "rows": {
+    "address_zones": 10,
+    "candidates": 4,
+    "complete": 2,
+    "final": 2,
+    "nearest_address": 2,
+    "nearest_pickup": 2,
+    "pickup_zones": 7,
+    "zone_counts": 5
+   },
+   "zone": 4
+  },
+  {
+   "name": "subset_excluded",
+   "rows": {
+    "address_zones": 10,
+    "candidates": 0,
+    "complete": 0,
+    "final": 0,
+    "nearest_address": 0,
+    "nearest_pickup": 0,
+    "pickup_zones": 7,
+    "zone_counts": 5
+   },
+   "zone": 121
+  }
+ ],
+ "comparison": {
+  "distance_km": "|a - b| <= 1e-9 * max(|a|, |b|, 1) km",
+  "fare_amount": "exact",
+  "rows": "unordered full typed row multiset; exact IDs, text, integers, WKB and occurrences"
+ },
+ "documentation": [
+  "README.md"
+ ],
+ "generator": "tools/taxi_reverse_geocoding_file_fixture.py",
+ "parameter_sha256": "5c1c8b93eea67cd982cbe47b8773cd06132dac37b639b01f14574d37c4973538",
+ "parameters": {
+  "default_zone": 13,
+  "distance_unit": "km",
+  "donor_neighborhood_ordinal": 12,
+  "pickup_zone_ordinal_limit": 120,
+  "radius_m": 6371000.0,
+  "ties": "lower address_id per trip; lower trip_id per address",
+  "tolerance": "|a - b| <= 1e-9 * max(|a|, |b|, 1) km",
+  "zones": {
+   "default": 13,
+   "subset_excluded": 121,
+   "variation": 4
+  }
+ },
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\" TOPOLOGY",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "addresses.parquet": "2d85428dd0cb76e55173586ff53f7eb51bf3e62f1a43a96ee7d707d4579627b9",
+  "complete.sql": "430851c880bc27ca7786dd7c530cc5a1a3d7ef6e35c93093e5dc97252d6118ad",
+  "default-address_zones.parquet": "cbd92ed1467efd278ad037f03492e96078ac7b1efaf35808a6c0a9730c17b494",
+  "default-candidates.parquet": "4c97ba158f510b5915fdfce3332bd02eabfdc3386acc011859cf11a09e1c331c",
+  "default-complete.parquet": "2ef186846fd6e6c83ea9d990ea777407f4226e872cb494a19410a544392210c5",
+  "default-final.parquet": "2ef186846fd6e6c83ea9d990ea777407f4226e872cb494a19410a544392210c5",
+  "default-nearest_address.parquet": "fee4f95540208f78bf7cc60f8cf5f98c7af9c44b3b68876bf8a7143359774866",
+  "default-nearest_pickup.parquet": "311b033834b6925794eace00825ec3ed77dc736602269ee9c4f3b3c35e8ef5ae",
+  "default-pickup_zones.parquet": "4567efb70d8a8949f9cb9881c6af3e4ced81fa1655e4b27af34d2ad533178da5",
+  "default-zone_counts.parquet": "9aff85b2bb8bb53f1252c1287d9f893520e1d4e26f1ea3043737524be31ae84e",
+  "staged.sql": "ac83aa55c9e4113bfe9f784ecf0abf7be729797d1f3d6b95d60334b8de38b5ed",
+  "subset_excluded-address_zones.parquet": "cbd92ed1467efd278ad037f03492e96078ac7b1efaf35808a6c0a9730c17b494",
+  "subset_excluded-candidates.parquet": "6be0c765e504f820085ba1828795ffa85153e0d9b165ed13b0f6d49d29504ac9",
+  "subset_excluded-complete.parquet": "21ce77bdf51f61cefd5034aa6c3f76034dcec945fd54a11a98b0c0bcedeb9ff5",
+  "subset_excluded-final.parquet": "21ce77bdf51f61cefd5034aa6c3f76034dcec945fd54a11a98b0c0bcedeb9ff5",
+  "subset_excluded-nearest_address.parquet": "6be0c765e504f820085ba1828795ffa85153e0d9b165ed13b0f6d49d29504ac9",
+  "subset_excluded-nearest_pickup.parquet": "ebaaefa17e8d88b7443be0db759701e908b6aaeb28b6afacc98655a8a54be5a1",
+  "subset_excluded-pickup_zones.parquet": "4567efb70d8a8949f9cb9881c6af3e4ced81fa1655e4b27af34d2ad533178da5",
+  "subset_excluded-zone_counts.parquet": "9aff85b2bb8bb53f1252c1287d9f893520e1d4e26f1ea3043737524be31ae84e",
+  "trips.parquet": "456b9d67b33f50c66cfbaa4c622c7ade80377b4a9cfd736ac9e518c6197b1ee5",
+  "variation-address_zones.parquet": "cbd92ed1467efd278ad037f03492e96078ac7b1efaf35808a6c0a9730c17b494",
+  "variation-candidates.parquet": "010dbec8961f12f6615a82539032ca971774bfab45e9702dc9da209ef8463c86",
+  "variation-complete.parquet": "4f92b277464b1850b6f35eba3db3621554a5e354898bc3fe78fb52cc4e6cd91f",
+  "variation-final.parquet": "4f92b277464b1850b6f35eba3db3621554a5e354898bc3fe78fb52cc4e6cd91f",
+  "variation-nearest_address.parquet": "43cc078cc6ea60649b7e0bfd9384737dbd27d1b21ac70dcfd7cc7b78616394e9",
+  "variation-nearest_pickup.parquet": "862b42cf73d61e7b1b5b82f22327f6b7a65689198791527412df5ce070eab5e5",
+  "variation-pickup_zones.parquet": "4567efb70d8a8949f9cb9881c6af3e4ced81fa1655e4b27af34d2ad533178da5",
+  "variation-zone_counts.parquet": "9aff85b2bb8bb53f1252c1287d9f893520e1d4e26f1ea3043737524be31ae84e",
+  "zones.parquet": "c510218c9981caa7c1158377aa79280df572658142f10a65cb27b849e9e8f702"
+ },
+ "source": {
+  "cells": {
+   "address": [
+    15
+   ],
+   "candidates": [
+    10,
+    12
+   ],
+   "counts": [
+    8
+   ],
+   "final": [
+    17
+   ],
+   "inputs": [
+    3,
+    5
+   ],
+   "memberships": [
+    6,
+    7
+   ],
+   "nearest": [
+    12,
+    14
+   ]
+  },
+  "sha256": "d3f7200b3733797ab8c8c2ac6ff656bf3db73bb048dcffbcb06df33400b6df92",
+  "url": "https://github.com/rapidsai/cuspatial/blob/126ef134df17350dd7ac9d700dd35555f575b039/notebooks/Taxi_Dropoff_Reverse_Geocoding.ipynb"
+ }
+}

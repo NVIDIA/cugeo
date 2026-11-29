@@ -1,0 +1,1 @@
+SELECT id, a || b AS ab, a || ' ' || b AS spaced, '' || a AS e, a || NULL AS an, NULL || b AS nb, 'x' || 'y' AS k, a || a || a AS aaa, n::text || '-' || COALESCE(c, '?') AS keyed, a || 'ü' || b AS multibyte, (a || b) || (c || s) AS nested FROM texts

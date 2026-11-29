@@ -1,0 +1,127 @@
+[
+  {
+    "columns": null,
+    "name": "Measured",
+    "rows": [
+      {
+        "attributes": {},
+        "coordinates": [
+          [
+            10.0,
+            20.0,
+            null,
+            40.0
+          ],
+          [
+            13.0,
+            21.0,
+            null,
+            41.0
+          ],
+          [
+            13.0,
+            21.0,
+            null,
+            41.0
+          ],
+          [
+            100.0,
+            -20.0,
+            null,
+            100.0
+          ],
+          [
+            101.0,
+            -18.0,
+            null,
+            -11.0
+          ]
+        ],
+        "dimensions": [
+          false,
+          true
+        ],
+        "fid": 1,
+        "state": "NONEMPTY",
+        "topology": {
+          "family": "MultiLineString",
+          "parts": [
+            {
+              "coordinates": [
+                [
+                  10.0,
+                  20.0,
+                  40.0
+                ],
+                [
+                  13.0,
+                  21.0,
+                  41.0
+                ],
+                [
+                  13.0,
+                  21.0,
+                  41.0
+                ]
+              ],
+              "family": "LineString"
+            },
+            {
+              "coordinates": [
+                [
+                  100.0,
+                  -20.0,
+                  100.0
+                ],
+                [
+                  101.0,
+                  -18.0,
+                  -11.0
+                ]
+              ],
+              "family": "LineString"
+            }
+          ]
+        },
+        "wkb": "01d50700000200000001d2070000030000000000000000002440000000000000344000000000000044400000000000002a40000000000000354000000000008044400000000000002a400000000000003540000000000080444001d207000002000000000000000000594000000000000034c00000000000005940000000000040594000000000000032c000000000000026c0",
+        "wkt": "MULTILINESTRING M ((10 20 40, 13 21 41, 13 21 41), (100 -20 100, 101 -18 -11))"
+      },
+      {
+        "attributes": {},
+        "coordinates": [],
+        "dimensions": [
+          false,
+          true
+        ],
+        "fid": 2,
+        "state": "EMPTY",
+        "topology": {
+          "family": "MultiLineString",
+          "parts": [
+            {
+              "coordinates": [],
+              "family": "LineString"
+            }
+          ]
+        },
+        "wkb": "01d50700000100000001d207000000000000",
+        "wkt": "MULTILINESTRING M (EMPTY)"
+      },
+      {
+        "attributes": {},
+        "coordinates": [],
+        "dimensions": null,
+        "fid": 3,
+        "state": "NULL",
+        "topology": null,
+        "wkb": null,
+        "wkt": null
+      }
+    ],
+    "schema": {
+      "arrow": "OBJECTID: int64 not null\nSHAPE: binary\n  -- field metadata --\n  ARROW:extension:name: 'geoarrow.wkb'",
+      "crs": null,
+      "geometry_type": "MultiLineString"
+    }
+  }
+]

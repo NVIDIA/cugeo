@@ -1,0 +1,445 @@
+{
+  "schema_version": 1,
+  "queries": {
+    "inside_singleton": {
+      "columns": [
+        "contains",
+        "within",
+        "covers",
+        "covered_by",
+        "touches",
+        "intersects"
+      ],
+      "rows": [
+        [
+          "t",
+          "t",
+          "t",
+          "t",
+          "f",
+          "t"
+        ]
+      ],
+      "sqlstate": "00000",
+      "message": null
+    },
+    "inside_singleton_split_edge": {
+      "columns": [
+        "contains",
+        "within",
+        "covers",
+        "covered_by",
+        "touches",
+        "intersects"
+      ],
+      "rows": [
+        [
+          "t",
+          "t",
+          "t",
+          "t",
+          "f",
+          "t"
+        ]
+      ],
+      "sqlstate": "00000",
+      "message": null
+    },
+    "inside_repeated": {
+      "columns": [
+        "contains",
+        "within",
+        "covers",
+        "covered_by",
+        "touches",
+        "intersects"
+      ],
+      "rows": [
+        [
+          "t",
+          "t",
+          "t",
+          "t",
+          "f",
+          "t"
+        ]
+      ],
+      "sqlstate": "00000",
+      "message": null
+    },
+    "inside_repeated_split_edge": {
+      "columns": [
+        "contains",
+        "within",
+        "covers",
+        "covered_by",
+        "touches",
+        "intersects"
+      ],
+      "rows": [
+        [
+          "t",
+          "t",
+          "t",
+          "t",
+          "f",
+          "t"
+        ]
+      ],
+      "sqlstate": "00000",
+      "message": null
+    },
+    "edge_singleton": {
+      "columns": [
+        "contains",
+        "within",
+        "covers",
+        "covered_by",
+        "touches",
+        "intersects"
+      ],
+      "rows": [
+        [
+          "f",
+          "f",
+          "t",
+          "t",
+          "t",
+          "t"
+        ]
+      ],
+      "sqlstate": "00000",
+      "message": null
+    },
+    "edge_singleton_split_edge": {
+      "columns": [
+        "contains",
+        "within",
+        "covers",
+        "covered_by",
+        "touches",
+        "intersects"
+      ],
+      "rows": [
+        [
+          "f",
+          "f",
+          "t",
+          "t",
+          "t",
+          "t"
+        ]
+      ],
+      "sqlstate": "00000",
+      "message": null
+    },
+    "edge_repeated": {
+      "columns": [
+        "contains",
+        "within",
+        "covers",
+        "covered_by",
+        "touches",
+        "intersects"
+      ],
+      "rows": [
+        [
+          "f",
+          "f",
+          "t",
+          "t",
+          "t",
+          "t"
+        ]
+      ],
+      "sqlstate": "00000",
+      "message": null
+    },
+    "edge_repeated_split_edge": {
+      "columns": [
+        "contains",
+        "within",
+        "covers",
+        "covered_by",
+        "touches",
+        "intersects"
+      ],
+      "rows": [
+        [
+          "f",
+          "f",
+          "t",
+          "t",
+          "t",
+          "t"
+        ]
+      ],
+      "sqlstate": "00000",
+      "message": null
+    },
+    "outside_singleton": {
+      "columns": [
+        "contains",
+        "within",
+        "covers",
+        "covered_by",
+        "touches",
+        "intersects"
+      ],
+      "rows": [
+        [
+          "f",
+          "f",
+          "f",
+          "f",
+          "f",
+          "f"
+        ]
+      ],
+      "sqlstate": "00000",
+      "message": null
+    },
+    "outside_singleton_split_edge": {
+      "columns": [
+        "contains",
+        "within",
+        "covers",
+        "covered_by",
+        "touches",
+        "intersects"
+      ],
+      "rows": [
+        [
+          "f",
+          "f",
+          "f",
+          "f",
+          "f",
+          "f"
+        ]
+      ],
+      "sqlstate": "00000",
+      "message": null
+    },
+    "outside_repeated": {
+      "columns": [
+        "contains",
+        "within",
+        "covers",
+        "covered_by",
+        "touches",
+        "intersects"
+      ],
+      "rows": [
+        [
+          "f",
+          "f",
+          "f",
+          "f",
+          "f",
+          "f"
+        ]
+      ],
+      "sqlstate": "00000",
+      "message": null
+    },
+    "outside_repeated_split_edge": {
+      "columns": [
+        "contains",
+        "within",
+        "covers",
+        "covered_by",
+        "touches",
+        "intersects"
+      ],
+      "rows": [
+        [
+          "f",
+          "f",
+          "f",
+          "f",
+          "f",
+          "f"
+        ]
+      ],
+      "sqlstate": "00000",
+      "message": null
+    },
+    "hole_singleton": {
+      "columns": [
+        "contains",
+        "within",
+        "covers",
+        "covered_by",
+        "touches",
+        "intersects"
+      ],
+      "rows": [
+        [
+          "f",
+          "f",
+          "f",
+          "f",
+          "f",
+          "f"
+        ]
+      ],
+      "sqlstate": "00000",
+      "message": null
+    },
+    "hole_singleton_split_edge": {
+      "columns": [
+        "contains",
+        "within",
+        "covers",
+        "covered_by",
+        "touches",
+        "intersects"
+      ],
+      "rows": [
+        [
+          "f",
+          "f",
+          "f",
+          "f",
+          "f",
+          "f"
+        ]
+      ],
+      "sqlstate": "00000",
+      "message": null
+    },
+    "hole_repeated": {
+      "columns": [
+        "contains",
+        "within",
+        "covers",
+        "covered_by",
+        "touches",
+        "intersects"
+      ],
+      "rows": [
+        [
+          "f",
+          "f",
+          "f",
+          "f",
+          "f",
+          "f"
+        ]
+      ],
+      "sqlstate": "00000",
+      "message": null
+    },
+    "hole_repeated_split_edge": {
+      "columns": [
+        "contains",
+        "within",
+        "covers",
+        "covered_by",
+        "touches",
+        "intersects"
+      ],
+      "rows": [
+        [
+          "f",
+          "f",
+          "f",
+          "f",
+          "f",
+          "f"
+        ]
+      ],
+      "sqlstate": "00000",
+      "message": null
+    },
+    "hole_edge_singleton": {
+      "columns": [
+        "contains",
+        "within",
+        "covers",
+        "covered_by",
+        "touches",
+        "intersects"
+      ],
+      "rows": [
+        [
+          "f",
+          "f",
+          "t",
+          "t",
+          "t",
+          "t"
+        ]
+      ],
+      "sqlstate": "00000",
+      "message": null
+    },
+    "hole_edge_singleton_split_edge": {
+      "columns": [
+        "contains",
+        "within",
+        "covers",
+        "covered_by",
+        "touches",
+        "intersects"
+      ],
+      "rows": [
+        [
+          "f",
+          "f",
+          "t",
+          "t",
+          "t",
+          "t"
+        ]
+      ],
+      "sqlstate": "00000",
+      "message": null
+    },
+    "hole_edge_repeated": {
+      "columns": [
+        "contains",
+        "within",
+        "covers",
+        "covered_by",
+        "touches",
+        "intersects"
+      ],
+      "rows": [
+        [
+          "f",
+          "f",
+          "t",
+          "t",
+          "t",
+          "t"
+        ]
+      ],
+      "sqlstate": "00000",
+      "message": null
+    },
+    "hole_edge_repeated_split_edge": {
+      "columns": [
+        "contains",
+        "within",
+        "covers",
+        "covered_by",
+        "touches",
+        "intersects"
+      ],
+      "rows": [
+        [
+          "f",
+          "f",
+          "t",
+          "t",
+          "t",
+          "t"
+        ]
+      ],
+      "sqlstate": "00000",
+      "message": null
+    }
+  }
+}

@@ -1,0 +1,5302 @@
+{
+  "schema": "cugeo.raster.dataset-properties/1",
+  "producer": {
+    "gdal": "3.8.4",
+    "python": "3.12.3",
+    "embedded_nodata": {
+      "jp2_gray_nodata.jp2": 7.0
+    }
+  },
+  "reference": {
+    "rasterio": "1.4.4",
+    "linked_gdal": "3.10.3",
+    "python": "3.12.3",
+    "safe_numbers": [
+      {
+        "input": "10000.01",
+        "expected": "10000.01"
+      },
+      {
+        "input": "12345.6789",
+        "expected": "12345.678900000001"
+      },
+      {
+        "input": "-1234.5678901234567",
+        "expected": "-1234.5678901234567"
+      },
+      {
+        "input": "-0.0",
+        "expected": "-0"
+      },
+      {
+        "input": "1e-5",
+        "expected": "1.0000000000000001e-05"
+      },
+      {
+        "input": "1e17",
+        "expected": "1e+17"
+      },
+      {
+        "input": "1.2345678901234567e-100",
+        "expected": "1.2345678901234567e-100"
+      }
+    ]
+  },
+  "reference_excluded_domains": [
+    "DERIVED_SUBDATASETS"
+  ],
+  "generator_sha256": "4ef05732cbe2109f017cfcc1628d499bfcfd3415ff10ab798987616fbb45ff99",
+  "inputs": [
+    {
+      "name": "absent",
+      "dtype": "UInt16"
+    },
+    {
+      "name": "identity",
+      "dtype": "UInt16",
+      "transform": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "crs_only",
+      "dtype": "UInt16",
+      "epsg": 4326
+    },
+    {
+      "name": "flipped",
+      "dtype": "UInt16",
+      "transform": [
+        10,
+        -2,
+        0,
+        20,
+        0,
+        3
+      ]
+    },
+    {
+      "name": "rotated_rgb",
+      "dtype": "UInt16",
+      "width": 19,
+      "height": 17,
+      "count": 3,
+      "transform": [
+        100,
+        2,
+        0.5,
+        200,
+        -0.25,
+        -3
+      ],
+      "epsg": 32631,
+      "metadata": true,
+      "options": [
+        "TILED=YES",
+        "BLOCKXSIZE=16",
+        "BLOCKYSIZE=16",
+        "COMPRESS=DEFLATE"
+      ]
+    },
+    {
+      "name": "full_width_tile",
+      "dtype": "Byte",
+      "width": 16,
+      "count": 3,
+      "transform": [
+        1,
+        2,
+        0,
+        20,
+        0,
+        -3
+      ],
+      "epsg": 32631,
+      "options": [
+        "TILED=YES",
+        "BLOCKXSIZE=16",
+        "BLOCKYSIZE=16",
+        "COMPRESS=LZW",
+        "INTERLEAVE=BAND"
+      ]
+    },
+    {
+      "name": "fractional_nodata",
+      "dtype": "UInt16",
+      "nodata": 0.5
+    },
+    {
+      "name": "out_of_range_nodata",
+      "dtype": "Byte",
+      "nodata": -0.5
+    },
+    {
+      "name": "nan_nodata",
+      "dtype": "Float32",
+      "nodata": "nan"
+    },
+    {
+      "name": "integer_nan_nodata",
+      "dtype": "Byte",
+      "nodata": "nan"
+    },
+    {
+      "name": "infinite_nodata",
+      "dtype": "Float32",
+      "nodata": "inf"
+    },
+    {
+      "name": "negative_infinite_nodata",
+      "dtype": "Float32",
+      "nodata": "-inf"
+    },
+    {
+      "name": "float_out_of_range_nodata",
+      "dtype": "Float32",
+      "nodata": 1e+40
+    },
+    {
+      "name": "rgba",
+      "dtype": "Byte",
+      "count": 4
+    },
+    {
+      "name": "jp2_gray_nodata",
+      "driver": "JP2OpenJPEG",
+      "dtype": "Byte",
+      "width": 16,
+      "height": 8,
+      "count": 3,
+      "embedded_nodata": 7,
+      "transform": [
+        100,
+        10,
+        0,
+        200,
+        0,
+        -10
+      ],
+      "epsg": 32631,
+      "options": [
+        "REVERSIBLE=YES",
+        "QUALITY=100",
+        "GeoJP2=NO",
+        "GMLJP2=NO"
+      ]
+    },
+    {
+      "name": "jp2_rgb_four",
+      "driver": "JP2OpenJPEG",
+      "dtype": "Byte",
+      "width": 16,
+      "height": 8,
+      "count": 4,
+      "colors": [
+        "RedBand",
+        "GreenBand",
+        "BlueBand",
+        "Undefined"
+      ],
+      "options": [
+        "REVERSIBLE=YES",
+        "QUALITY=100",
+        "ALPHA=NO",
+        "GeoJP2=NO",
+        "GMLJP2=NO"
+      ]
+    },
+    {
+      "name": "jp2_box_rreq",
+      "driver": "JP2OpenJPEG",
+      "dtype": "Byte",
+      "width": 16,
+      "height": 8,
+      "box": {
+        "kind": "rreq",
+        "payload": "00000000000000"
+      },
+      "discovery_unavailable": false,
+      "options": [
+        "REVERSIBLE=YES",
+        "QUALITY=100",
+        "GeoJP2=NO",
+        "GMLJP2=NO"
+      ]
+    },
+    {
+      "name": "jp2_box_uinf",
+      "driver": "JP2OpenJPEG",
+      "dtype": "Byte",
+      "width": 16,
+      "height": 8,
+      "box": {
+        "kind": "uinf",
+        "payload": ""
+      },
+      "discovery_unavailable": false,
+      "options": [
+        "REVERSIBLE=YES",
+        "QUALITY=100",
+        "GeoJP2=NO",
+        "GMLJP2=NO"
+      ]
+    },
+    {
+      "name": "jp2_box_jp2i",
+      "driver": "JP2OpenJPEG",
+      "dtype": "Byte",
+      "width": 16,
+      "height": 8,
+      "box": {
+        "kind": "jp2i",
+        "payload": "3c726f6f742f3e"
+      },
+      "discovery_unavailable": true,
+      "options": [
+        "REVERSIBLE=YES",
+        "QUALITY=100",
+        "GeoJP2=NO",
+        "GMLJP2=NO"
+      ]
+    },
+    {
+      "name": "jp2_box_xxxx",
+      "driver": "JP2OpenJPEG",
+      "dtype": "Byte",
+      "width": 16,
+      "height": 8,
+      "box": {
+        "kind": "xxxx",
+        "payload": ""
+      },
+      "discovery_unavailable": true,
+      "options": [
+        "REVERSIBLE=YES",
+        "QUALITY=100",
+        "GeoJP2=NO",
+        "GMLJP2=NO"
+      ]
+    },
+    {
+      "name": "jp2_single_large",
+      "driver": "JP2OpenJPEG",
+      "dtype": "Byte",
+      "width": 2000,
+      "height": 1500,
+      "options": [
+        "REVERSIBLE=YES",
+        "QUALITY=100",
+        "RESOLUTIONS=1",
+        "GeoJP2=NO",
+        "GMLJP2=NO",
+        "BLOCKSIZE_STRICT=YES",
+        "BLOCKXSIZE=2000",
+        "BLOCKYSIZE=1500"
+      ]
+    },
+    {
+      "name": "jp2_single_wide",
+      "driver": "JP2OpenJPEG",
+      "dtype": "Byte",
+      "width": 1100,
+      "height": 600,
+      "options": [
+        "REVERSIBLE=YES",
+        "QUALITY=100",
+        "RESOLUTIONS=1",
+        "GeoJP2=NO",
+        "GMLJP2=NO",
+        "BLOCKSIZE_STRICT=YES",
+        "BLOCKXSIZE=1100",
+        "BLOCKYSIZE=600"
+      ]
+    },
+    {
+      "name": "jp2_single_tall",
+      "driver": "JP2OpenJPEG",
+      "dtype": "Byte",
+      "width": 1024,
+      "height": 1500,
+      "options": [
+        "REVERSIBLE=YES",
+        "QUALITY=100",
+        "RESOLUTIONS=1",
+        "GeoJP2=NO",
+        "GMLJP2=NO",
+        "BLOCKSIZE_STRICT=YES",
+        "BLOCKXSIZE=1024",
+        "BLOCKYSIZE=1500"
+      ]
+    },
+    {
+      "name": "jp2_multiple_large",
+      "driver": "JP2OpenJPEG",
+      "dtype": "Byte",
+      "width": 3000,
+      "height": 2500,
+      "options": [
+        "REVERSIBLE=YES",
+        "QUALITY=100",
+        "RESOLUTIONS=1",
+        "GeoJP2=NO",
+        "GMLJP2=NO",
+        "BLOCKSIZE_STRICT=YES",
+        "BLOCKXSIZE=2048",
+        "BLOCKYSIZE=2048"
+      ]
+    },
+    {
+      "name": "jp2_small_tiles",
+      "driver": "JP2OpenJPEG",
+      "dtype": "Byte",
+      "width": 80,
+      "height": 64,
+      "options": [
+        "REVERSIBLE=YES",
+        "QUALITY=100",
+        "RESOLUTIONS=1",
+        "GeoJP2=NO",
+        "GMLJP2=NO",
+        "BLOCKSIZE_STRICT=YES",
+        "BLOCKXSIZE=16",
+        "BLOCKYSIZE=16"
+      ]
+    },
+    {
+      "name": "jp2_single_line",
+      "driver": "JP2OpenJPEG",
+      "dtype": "Byte",
+      "width": 1100,
+      "height": 1,
+      "options": [
+        "REVERSIBLE=YES",
+        "QUALITY=100",
+        "RESOLUTIONS=1",
+        "GeoJP2=NO",
+        "GMLJP2=NO",
+        "BLOCKSIZE_STRICT=YES",
+        "BLOCKXSIZE=1100",
+        "BLOCKYSIZE=1"
+      ]
+    },
+    {
+      "name": "jp2_oversized",
+      "driver": "JP2OpenJPEG",
+      "dtype": "Byte",
+      "width": 2500,
+      "height": 2200,
+      "options": [
+        "REVERSIBLE=YES",
+        "QUALITY=100",
+        "RESOLUTIONS=1",
+        "GeoJP2=NO",
+        "GMLJP2=NO",
+        "BLOCKSIZE_STRICT=YES",
+        "BLOCKXSIZE=4096",
+        "BLOCKYSIZE=4096"
+      ]
+    },
+    {
+      "name": "jp2_oversized_width",
+      "driver": "JP2OpenJPEG",
+      "dtype": "Byte",
+      "width": 500,
+      "height": 400,
+      "options": [
+        "REVERSIBLE=YES",
+        "QUALITY=100",
+        "RESOLUTIONS=1",
+        "GeoJP2=NO",
+        "GMLJP2=NO",
+        "BLOCKSIZE_STRICT=YES",
+        "BLOCKXSIZE=1024",
+        "BLOCKYSIZE=400"
+      ]
+    },
+    {
+      "name": "safe_physical",
+      "driver": "JP2OpenJPEG",
+      "dtype": "UInt16",
+      "source": "tests/data/sentinel2_safe/band_10m.jp2",
+      "options": [
+        "REVERSIBLE=YES",
+        "QUALITY=100",
+        "RESOLUTIONS=2",
+        "GeoJP2=YES",
+        "GMLJP2=NO",
+        "WRITE_METADATA=YES"
+      ],
+      "dataset_tags": {
+        "PRODUCT_LEVEL": "physical",
+        "PHYSICAL_ONLY": "雪=a=b"
+      },
+      "named_tags": {
+        "SCIENCE": {
+          "text": "physical 雪=a=b"
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "path": "tests/data/dataset_properties/absent.tif",
+      "sha256": "a2bfc64696e1bd802c3292debbbb2bd17996447575088c4cf4dcd782687bdb97",
+      "expected": {
+        "driver": "GTiff",
+        "width": 7,
+        "height": 5,
+        "count": 1,
+        "shape": [
+          5,
+          7
+        ],
+        "indexes": [
+          1
+        ],
+        "dtypes": [
+          "uint16"
+        ],
+        "bounds": [
+          0.0,
+          5.0,
+          7.0,
+          0.0
+        ],
+        "res": [
+          1.0,
+          1.0
+        ],
+        "nodatavals": [
+          null
+        ],
+        "nodata": null,
+        "scales": [
+          1.0
+        ],
+        "offsets": [
+          0.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "units": [
+          null
+        ],
+        "block_shapes": [
+          [
+            5,
+            7
+          ]
+        ],
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "crs": null,
+        "colorinterp": [
+          "gray"
+        ],
+        "meta": {
+          "driver": "GTiff",
+          "dtype": "uint16",
+          "nodata": null,
+          "width": 7,
+          "height": 5,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "profile": {
+          "driver": "GTiff",
+          "dtype": "uint16",
+          "nodata": null,
+          "width": 7,
+          "height": 5,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "blockxsize": 7,
+          "blockysize": 5,
+          "tiled": false,
+          "interleave": "band"
+        },
+        "namespaces": [
+          [
+            "IMAGE_STRUCTURE"
+          ],
+          []
+        ],
+        "tags": [
+          {
+            "": {},
+            "IMAGE_STRUCTURE": {
+              "INTERLEAVE": "BAND"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          }
+        ]
+      }
+    },
+    {
+      "path": "tests/data/dataset_properties/identity.tif",
+      "sha256": "32cbcfee087d3cbaf52b3445d56f228c0e27eca188b227f67d5210bd72722244",
+      "expected": {
+        "driver": "GTiff",
+        "width": 7,
+        "height": 5,
+        "count": 1,
+        "shape": [
+          5,
+          7
+        ],
+        "indexes": [
+          1
+        ],
+        "dtypes": [
+          "uint16"
+        ],
+        "bounds": [
+          0.0,
+          5.0,
+          7.0,
+          0.0
+        ],
+        "res": [
+          1.0,
+          1.0
+        ],
+        "nodatavals": [
+          null
+        ],
+        "nodata": null,
+        "scales": [
+          1.0
+        ],
+        "offsets": [
+          0.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "units": [
+          null
+        ],
+        "block_shapes": [
+          [
+            5,
+            7
+          ]
+        ],
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "crs": null,
+        "colorinterp": [
+          "gray"
+        ],
+        "meta": {
+          "driver": "GTiff",
+          "dtype": "uint16",
+          "nodata": null,
+          "width": 7,
+          "height": 5,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "profile": {
+          "driver": "GTiff",
+          "dtype": "uint16",
+          "nodata": null,
+          "width": 7,
+          "height": 5,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "blockxsize": 7,
+          "blockysize": 5,
+          "tiled": false,
+          "interleave": "band"
+        },
+        "namespaces": [
+          [
+            "IMAGE_STRUCTURE"
+          ],
+          []
+        ],
+        "tags": [
+          {
+            "": {},
+            "IMAGE_STRUCTURE": {
+              "INTERLEAVE": "BAND"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          }
+        ]
+      }
+    },
+    {
+      "path": "tests/data/dataset_properties/crs_only.tif",
+      "sha256": "59787de1a44335e7eeb488f65f9742a4a2355f2c63204061393854b6ea489218",
+      "expected": {
+        "driver": "GTiff",
+        "width": 7,
+        "height": 5,
+        "count": 1,
+        "shape": [
+          5,
+          7
+        ],
+        "indexes": [
+          1
+        ],
+        "dtypes": [
+          "uint16"
+        ],
+        "bounds": [
+          0.0,
+          5.0,
+          7.0,
+          0.0
+        ],
+        "res": [
+          1.0,
+          1.0
+        ],
+        "nodatavals": [
+          null
+        ],
+        "nodata": null,
+        "scales": [
+          1.0
+        ],
+        "offsets": [
+          0.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "units": [
+          null
+        ],
+        "block_shapes": [
+          [
+            5,
+            7
+          ]
+        ],
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "crs": 4326,
+        "colorinterp": [
+          "gray"
+        ],
+        "meta": {
+          "driver": "GTiff",
+          "dtype": "uint16",
+          "nodata": null,
+          "width": 7,
+          "height": 5,
+          "count": 1,
+          "crs": 4326,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "profile": {
+          "driver": "GTiff",
+          "dtype": "uint16",
+          "nodata": null,
+          "width": 7,
+          "height": 5,
+          "count": 1,
+          "crs": 4326,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "blockxsize": 7,
+          "blockysize": 5,
+          "tiled": false,
+          "interleave": "band"
+        },
+        "namespaces": [
+          [
+            "IMAGE_STRUCTURE"
+          ],
+          []
+        ],
+        "tags": [
+          {
+            "": {
+              "AREA_OR_POINT": "Area"
+            },
+            "IMAGE_STRUCTURE": {
+              "INTERLEAVE": "BAND"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          }
+        ]
+      }
+    },
+    {
+      "path": "tests/data/dataset_properties/flipped.tif",
+      "sha256": "557417a1968a4bc5165611736e9c678e2ba580f2cfbdb92af12da8782b7503c4",
+      "expected": {
+        "driver": "GTiff",
+        "width": 7,
+        "height": 5,
+        "count": 1,
+        "shape": [
+          5,
+          7
+        ],
+        "indexes": [
+          1
+        ],
+        "dtypes": [
+          "uint16"
+        ],
+        "bounds": [
+          10.0,
+          35.0,
+          -4.0,
+          20.0
+        ],
+        "res": [
+          2.0,
+          3.0
+        ],
+        "nodatavals": [
+          null
+        ],
+        "nodata": null,
+        "scales": [
+          1.0
+        ],
+        "offsets": [
+          0.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "units": [
+          null
+        ],
+        "block_shapes": [
+          [
+            5,
+            7
+          ]
+        ],
+        "transform": [
+          -2.0,
+          0.0,
+          10.0,
+          0.0,
+          3.0,
+          20.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "crs": null,
+        "colorinterp": [
+          "gray"
+        ],
+        "meta": {
+          "driver": "GTiff",
+          "dtype": "uint16",
+          "nodata": null,
+          "width": 7,
+          "height": 5,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            -2.0,
+            0.0,
+            10.0,
+            0.0,
+            3.0,
+            20.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "profile": {
+          "driver": "GTiff",
+          "dtype": "uint16",
+          "nodata": null,
+          "width": 7,
+          "height": 5,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            -2.0,
+            0.0,
+            10.0,
+            0.0,
+            3.0,
+            20.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "blockxsize": 7,
+          "blockysize": 5,
+          "tiled": false,
+          "interleave": "band"
+        },
+        "namespaces": [
+          [
+            "IMAGE_STRUCTURE"
+          ],
+          []
+        ],
+        "tags": [
+          {
+            "": {},
+            "IMAGE_STRUCTURE": {
+              "INTERLEAVE": "BAND"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          }
+        ]
+      }
+    },
+    {
+      "path": "tests/data/dataset_properties/rotated_rgb.tif",
+      "sha256": "725f04615d91533a4d94d78dafe1aa507b1f35c289db5fa0b377d8b73ff18c0a",
+      "expected": {
+        "driver": "GTiff",
+        "width": 19,
+        "height": 17,
+        "count": 3,
+        "shape": [
+          17,
+          19
+        ],
+        "indexes": [
+          1,
+          2,
+          3
+        ],
+        "dtypes": [
+          "uint16",
+          "uint16",
+          "uint16"
+        ],
+        "bounds": [
+          100.0,
+          144.25,
+          146.5,
+          200.0
+        ],
+        "res": [
+          2.0155644370746373,
+          3.0413812651491097
+        ],
+        "nodatavals": [
+          null,
+          null,
+          null
+        ],
+        "nodata": null,
+        "scales": [
+          0.5,
+          1.0,
+          2.0
+        ],
+        "offsets": [
+          1.0,
+          -2.0,
+          0.0
+        ],
+        "descriptions": [
+          "red雪",
+          null,
+          "blue"
+        ],
+        "units": [
+          "m",
+          null,
+          "reflectance"
+        ],
+        "block_shapes": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ],
+        "transform": [
+          2.0,
+          0.5,
+          100.0,
+          -0.25,
+          -3.0,
+          200.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "crs": 32631,
+        "colorinterp": [
+          "gray",
+          "undefined",
+          "undefined"
+        ],
+        "meta": {
+          "driver": "GTiff",
+          "dtype": "uint16",
+          "nodata": null,
+          "width": 19,
+          "height": 17,
+          "count": 3,
+          "crs": 32631,
+          "transform": [
+            2.0,
+            0.5,
+            100.0,
+            -0.25,
+            -3.0,
+            200.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "profile": {
+          "driver": "GTiff",
+          "dtype": "uint16",
+          "nodata": null,
+          "width": 19,
+          "height": 17,
+          "count": 3,
+          "crs": 32631,
+          "transform": [
+            2.0,
+            0.5,
+            100.0,
+            -0.25,
+            -3.0,
+            200.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "blockxsize": 16,
+          "blockysize": 16,
+          "tiled": true,
+          "compress": "deflate",
+          "interleave": "pixel"
+        },
+        "namespaces": [
+          [
+            "IMAGE_STRUCTURE",
+            "EXAMPLE",
+            "xml:example",
+            "xml:document"
+          ],
+          [],
+          [],
+          []
+        ],
+        "tags": [
+          {
+            "": {
+              "title": "雪=a=b",
+              "AREA_OR_POINT": "Area"
+            },
+            "IMAGE_STRUCTURE": {
+              "COMPRESSION": "DEFLATE",
+              "INTERLEAVE": "PIXEL"
+            },
+            "EXAMPLE": {
+              "λ": "雪 & text"
+            },
+            "xml:example": {
+              "xml:example": "payload=<root>雪 &amp; λ</root>"
+            },
+            "xml:document": {
+              "xml:document": "<root>雪 &amp; λ</root>"
+            },
+            "example": {
+              "λ": "雪 & text"
+            },
+            "XML:example": {
+              "payload": "<root>雪 &amp; λ</root>"
+            },
+            "missing": {}
+          },
+          {
+            "": {
+              "bandkey": "1"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {
+              "bandkey": "2"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {
+              "bandkey": "3"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          }
+        ]
+      }
+    },
+    {
+      "path": "tests/data/dataset_properties/full_width_tile.tif",
+      "sha256": "89c89a6435ed283a38677c56b73b677107772ea44f4de1d9042de8cacd7812ab",
+      "expected": {
+        "driver": "GTiff",
+        "width": 16,
+        "height": 5,
+        "count": 3,
+        "shape": [
+          5,
+          16
+        ],
+        "indexes": [
+          1,
+          2,
+          3
+        ],
+        "dtypes": [
+          "uint8",
+          "uint8",
+          "uint8"
+        ],
+        "bounds": [
+          1.0,
+          5.0,
+          33.0,
+          20.0
+        ],
+        "res": [
+          2.0,
+          3.0
+        ],
+        "nodatavals": [
+          null,
+          null,
+          null
+        ],
+        "nodata": null,
+        "scales": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "offsets": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "descriptions": [
+          null,
+          null,
+          null
+        ],
+        "units": [
+          null,
+          null,
+          null
+        ],
+        "block_shapes": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ],
+        "transform": [
+          2.0,
+          0.0,
+          1.0,
+          0.0,
+          -3.0,
+          20.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "crs": 32631,
+        "colorinterp": [
+          "red",
+          "green",
+          "blue"
+        ],
+        "meta": {
+          "driver": "GTiff",
+          "dtype": "uint8",
+          "nodata": null,
+          "width": 16,
+          "height": 5,
+          "count": 3,
+          "crs": 32631,
+          "transform": [
+            2.0,
+            0.0,
+            1.0,
+            0.0,
+            -3.0,
+            20.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "profile": {
+          "driver": "GTiff",
+          "dtype": "uint8",
+          "nodata": null,
+          "width": 16,
+          "height": 5,
+          "count": 3,
+          "crs": 32631,
+          "transform": [
+            2.0,
+            0.0,
+            1.0,
+            0.0,
+            -3.0,
+            20.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "blockxsize": 16,
+          "blockysize": 16,
+          "tiled": false,
+          "compress": "lzw",
+          "interleave": "band"
+        },
+        "namespaces": [
+          [
+            "IMAGE_STRUCTURE"
+          ],
+          [],
+          [],
+          []
+        ],
+        "tags": [
+          {
+            "": {
+              "AREA_OR_POINT": "Area"
+            },
+            "IMAGE_STRUCTURE": {
+              "COMPRESSION": "LZW",
+              "INTERLEAVE": "BAND"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          }
+        ]
+      }
+    },
+    {
+      "path": "tests/data/dataset_properties/fractional_nodata.tif",
+      "sha256": "2f79f5757510154423bbbd483faccb2ce82d1277e1841f768f53a696df4d40b8",
+      "expected": {
+        "driver": "GTiff",
+        "width": 7,
+        "height": 5,
+        "count": 1,
+        "shape": [
+          5,
+          7
+        ],
+        "indexes": [
+          1
+        ],
+        "dtypes": [
+          "uint16"
+        ],
+        "bounds": [
+          0.0,
+          5.0,
+          7.0,
+          0.0
+        ],
+        "res": [
+          1.0,
+          1.0
+        ],
+        "nodatavals": [
+          0.5
+        ],
+        "nodata": 0.5,
+        "scales": [
+          1.0
+        ],
+        "offsets": [
+          0.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "units": [
+          null
+        ],
+        "block_shapes": [
+          [
+            5,
+            7
+          ]
+        ],
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "crs": null,
+        "colorinterp": [
+          "gray"
+        ],
+        "meta": {
+          "driver": "GTiff",
+          "dtype": "uint16",
+          "nodata": 0.5,
+          "width": 7,
+          "height": 5,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "profile": {
+          "driver": "GTiff",
+          "dtype": "uint16",
+          "nodata": 0.5,
+          "width": 7,
+          "height": 5,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "blockxsize": 7,
+          "blockysize": 5,
+          "tiled": false,
+          "interleave": "band"
+        },
+        "namespaces": [
+          [
+            "IMAGE_STRUCTURE"
+          ],
+          []
+        ],
+        "tags": [
+          {
+            "": {},
+            "IMAGE_STRUCTURE": {
+              "INTERLEAVE": "BAND"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          }
+        ]
+      }
+    },
+    {
+      "path": "tests/data/dataset_properties/out_of_range_nodata.tif",
+      "sha256": "8523878411a090c033bd24de7f8a1184089822c10fc7ae6dfef12ebe56a7344c",
+      "expected": {
+        "driver": "GTiff",
+        "width": 7,
+        "height": 5,
+        "count": 1,
+        "shape": [
+          5,
+          7
+        ],
+        "indexes": [
+          1
+        ],
+        "dtypes": [
+          "uint8"
+        ],
+        "bounds": [
+          0.0,
+          5.0,
+          7.0,
+          0.0
+        ],
+        "res": [
+          1.0,
+          1.0
+        ],
+        "nodatavals": [
+          null
+        ],
+        "nodata": null,
+        "scales": [
+          1.0
+        ],
+        "offsets": [
+          0.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "units": [
+          null
+        ],
+        "block_shapes": [
+          [
+            5,
+            7
+          ]
+        ],
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "crs": null,
+        "colorinterp": [
+          "gray"
+        ],
+        "meta": {
+          "driver": "GTiff",
+          "dtype": "uint8",
+          "nodata": null,
+          "width": 7,
+          "height": 5,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "profile": {
+          "driver": "GTiff",
+          "dtype": "uint8",
+          "nodata": null,
+          "width": 7,
+          "height": 5,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "blockxsize": 7,
+          "blockysize": 5,
+          "tiled": false,
+          "interleave": "band"
+        },
+        "namespaces": [
+          [
+            "IMAGE_STRUCTURE"
+          ],
+          []
+        ],
+        "tags": [
+          {
+            "": {},
+            "IMAGE_STRUCTURE": {
+              "INTERLEAVE": "BAND"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          }
+        ]
+      }
+    },
+    {
+      "path": "tests/data/dataset_properties/nan_nodata.tif",
+      "sha256": "e2633f8eb656175ff7c1235300aeb856ee94d4a9babd098912fd9ae98bd219f5",
+      "expected": {
+        "driver": "GTiff",
+        "width": 7,
+        "height": 5,
+        "count": 1,
+        "shape": [
+          5,
+          7
+        ],
+        "indexes": [
+          1
+        ],
+        "dtypes": [
+          "float32"
+        ],
+        "bounds": [
+          0.0,
+          5.0,
+          7.0,
+          0.0
+        ],
+        "res": [
+          1.0,
+          1.0
+        ],
+        "nodatavals": [
+          "nan"
+        ],
+        "nodata": "nan",
+        "scales": [
+          1.0
+        ],
+        "offsets": [
+          0.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "units": [
+          null
+        ],
+        "block_shapes": [
+          [
+            5,
+            7
+          ]
+        ],
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "crs": null,
+        "colorinterp": [
+          "gray"
+        ],
+        "meta": {
+          "driver": "GTiff",
+          "dtype": "float32",
+          "nodata": "nan",
+          "width": 7,
+          "height": 5,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "profile": {
+          "driver": "GTiff",
+          "dtype": "float32",
+          "nodata": "nan",
+          "width": 7,
+          "height": 5,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "blockxsize": 7,
+          "blockysize": 5,
+          "tiled": false,
+          "interleave": "band"
+        },
+        "namespaces": [
+          [
+            "IMAGE_STRUCTURE"
+          ],
+          []
+        ],
+        "tags": [
+          {
+            "": {},
+            "IMAGE_STRUCTURE": {
+              "INTERLEAVE": "BAND"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          }
+        ]
+      }
+    },
+    {
+      "path": "tests/data/dataset_properties/integer_nan_nodata.tif",
+      "sha256": "552f0f4745744527146ccee391418645fdd369f3c336c6544e9ece00741184fd",
+      "expected": {
+        "driver": "GTiff",
+        "width": 7,
+        "height": 5,
+        "count": 1,
+        "shape": [
+          5,
+          7
+        ],
+        "indexes": [
+          1
+        ],
+        "dtypes": [
+          "uint8"
+        ],
+        "bounds": [
+          0.0,
+          5.0,
+          7.0,
+          0.0
+        ],
+        "res": [
+          1.0,
+          1.0
+        ],
+        "nodatavals": [
+          null
+        ],
+        "nodata": null,
+        "scales": [
+          1.0
+        ],
+        "offsets": [
+          0.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "units": [
+          null
+        ],
+        "block_shapes": [
+          [
+            5,
+            7
+          ]
+        ],
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "crs": null,
+        "colorinterp": [
+          "gray"
+        ],
+        "meta": {
+          "driver": "GTiff",
+          "dtype": "uint8",
+          "nodata": null,
+          "width": 7,
+          "height": 5,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "profile": {
+          "driver": "GTiff",
+          "dtype": "uint8",
+          "nodata": null,
+          "width": 7,
+          "height": 5,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "blockxsize": 7,
+          "blockysize": 5,
+          "tiled": false,
+          "interleave": "band"
+        },
+        "namespaces": [
+          [
+            "IMAGE_STRUCTURE"
+          ],
+          []
+        ],
+        "tags": [
+          {
+            "": {},
+            "IMAGE_STRUCTURE": {
+              "INTERLEAVE": "BAND"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          }
+        ]
+      }
+    },
+    {
+      "path": "tests/data/dataset_properties/infinite_nodata.tif",
+      "sha256": "3a6df4eba96dc267af4ba0941bbc61f3ca16408aef1bf151ed27ac02f72a5589",
+      "expected": {
+        "driver": "GTiff",
+        "width": 7,
+        "height": 5,
+        "count": 1,
+        "shape": [
+          5,
+          7
+        ],
+        "indexes": [
+          1
+        ],
+        "dtypes": [
+          "float32"
+        ],
+        "bounds": [
+          0.0,
+          5.0,
+          7.0,
+          0.0
+        ],
+        "res": [
+          1.0,
+          1.0
+        ],
+        "nodatavals": [
+          "inf"
+        ],
+        "nodata": "inf",
+        "scales": [
+          1.0
+        ],
+        "offsets": [
+          0.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "units": [
+          null
+        ],
+        "block_shapes": [
+          [
+            5,
+            7
+          ]
+        ],
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "crs": null,
+        "colorinterp": [
+          "gray"
+        ],
+        "meta": {
+          "driver": "GTiff",
+          "dtype": "float32",
+          "nodata": "inf",
+          "width": 7,
+          "height": 5,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "profile": {
+          "driver": "GTiff",
+          "dtype": "float32",
+          "nodata": "inf",
+          "width": 7,
+          "height": 5,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "blockxsize": 7,
+          "blockysize": 5,
+          "tiled": false,
+          "interleave": "band"
+        },
+        "namespaces": [
+          [
+            "IMAGE_STRUCTURE"
+          ],
+          []
+        ],
+        "tags": [
+          {
+            "": {},
+            "IMAGE_STRUCTURE": {
+              "INTERLEAVE": "BAND"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          }
+        ]
+      }
+    },
+    {
+      "path": "tests/data/dataset_properties/negative_infinite_nodata.tif",
+      "sha256": "2dd517ab343f1b3df62d67b6093386da694972adc5a7699d2c3fcccd8bc6ac05",
+      "expected": {
+        "driver": "GTiff",
+        "width": 7,
+        "height": 5,
+        "count": 1,
+        "shape": [
+          5,
+          7
+        ],
+        "indexes": [
+          1
+        ],
+        "dtypes": [
+          "float32"
+        ],
+        "bounds": [
+          0.0,
+          5.0,
+          7.0,
+          0.0
+        ],
+        "res": [
+          1.0,
+          1.0
+        ],
+        "nodatavals": [
+          "-inf"
+        ],
+        "nodata": "-inf",
+        "scales": [
+          1.0
+        ],
+        "offsets": [
+          0.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "units": [
+          null
+        ],
+        "block_shapes": [
+          [
+            5,
+            7
+          ]
+        ],
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "crs": null,
+        "colorinterp": [
+          "gray"
+        ],
+        "meta": {
+          "driver": "GTiff",
+          "dtype": "float32",
+          "nodata": "-inf",
+          "width": 7,
+          "height": 5,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "profile": {
+          "driver": "GTiff",
+          "dtype": "float32",
+          "nodata": "-inf",
+          "width": 7,
+          "height": 5,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "blockxsize": 7,
+          "blockysize": 5,
+          "tiled": false,
+          "interleave": "band"
+        },
+        "namespaces": [
+          [
+            "IMAGE_STRUCTURE"
+          ],
+          []
+        ],
+        "tags": [
+          {
+            "": {},
+            "IMAGE_STRUCTURE": {
+              "INTERLEAVE": "BAND"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          }
+        ]
+      }
+    },
+    {
+      "path": "tests/data/dataset_properties/float_out_of_range_nodata.tif",
+      "sha256": "2bfbb1fb5f45a5cd77ef5b777319efd7a1ba39a43e353b420a3300e1c189e105",
+      "expected": {
+        "driver": "GTiff",
+        "width": 7,
+        "height": 5,
+        "count": 1,
+        "shape": [
+          5,
+          7
+        ],
+        "indexes": [
+          1
+        ],
+        "dtypes": [
+          "float32"
+        ],
+        "bounds": [
+          0.0,
+          5.0,
+          7.0,
+          0.0
+        ],
+        "res": [
+          1.0,
+          1.0
+        ],
+        "nodatavals": [
+          null
+        ],
+        "nodata": null,
+        "scales": [
+          1.0
+        ],
+        "offsets": [
+          0.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "units": [
+          null
+        ],
+        "block_shapes": [
+          [
+            5,
+            7
+          ]
+        ],
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "crs": null,
+        "colorinterp": [
+          "gray"
+        ],
+        "meta": {
+          "driver": "GTiff",
+          "dtype": "float32",
+          "nodata": null,
+          "width": 7,
+          "height": 5,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "profile": {
+          "driver": "GTiff",
+          "dtype": "float32",
+          "nodata": null,
+          "width": 7,
+          "height": 5,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "blockxsize": 7,
+          "blockysize": 5,
+          "tiled": false,
+          "interleave": "band"
+        },
+        "namespaces": [
+          [
+            "IMAGE_STRUCTURE"
+          ],
+          []
+        ],
+        "tags": [
+          {
+            "": {},
+            "IMAGE_STRUCTURE": {
+              "INTERLEAVE": "BAND"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          }
+        ]
+      },
+      "nodata_range_divergence": {
+        "stored": 1e+40,
+        "driver_observation": "inf",
+        "oracle": "rasterio.dtypes.in_dtype_range on the stored declaration"
+      }
+    },
+    {
+      "path": "tests/data/dataset_properties/rgba.tif",
+      "sha256": "808c1510aa85f691b008950bb618f668f32a7b0899c8339e35ff0bb4e572867b",
+      "expected": {
+        "driver": "GTiff",
+        "width": 7,
+        "height": 5,
+        "count": 4,
+        "shape": [
+          5,
+          7
+        ],
+        "indexes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "dtypes": [
+          "uint8",
+          "uint8",
+          "uint8",
+          "uint8"
+        ],
+        "bounds": [
+          0.0,
+          5.0,
+          7.0,
+          0.0
+        ],
+        "res": [
+          1.0,
+          1.0
+        ],
+        "nodatavals": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "nodata": null,
+        "scales": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "offsets": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "descriptions": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "units": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "block_shapes": [
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            7
+          ]
+        ],
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "crs": null,
+        "colorinterp": [
+          "red",
+          "green",
+          "blue",
+          "alpha"
+        ],
+        "meta": {
+          "driver": "GTiff",
+          "dtype": "uint8",
+          "nodata": null,
+          "width": 7,
+          "height": 5,
+          "count": 4,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "profile": {
+          "driver": "GTiff",
+          "dtype": "uint8",
+          "nodata": null,
+          "width": 7,
+          "height": 5,
+          "count": 4,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "blockxsize": 7,
+          "blockysize": 5,
+          "tiled": false,
+          "interleave": "pixel"
+        },
+        "namespaces": [
+          [
+            "IMAGE_STRUCTURE"
+          ],
+          [],
+          [],
+          [],
+          []
+        ],
+        "tags": [
+          {
+            "": {},
+            "IMAGE_STRUCTURE": {
+              "INTERLEAVE": "PIXEL"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          }
+        ]
+      }
+    },
+    {
+      "path": "tests/data/dataset_properties/jp2_gray_nodata.jp2",
+      "sha256": "204b576c2d884abdbedbf2e4b2682d05f49719bce45fc5e460fb9cb0bf6d30ca",
+      "expected": {
+        "driver": "JP2OpenJPEG",
+        "width": 16,
+        "height": 8,
+        "count": 3,
+        "shape": [
+          8,
+          16
+        ],
+        "indexes": [
+          1,
+          2,
+          3
+        ],
+        "dtypes": [
+          "uint8",
+          "uint8",
+          "uint8"
+        ],
+        "bounds": [
+          100.0,
+          120.0,
+          260.0,
+          200.0
+        ],
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodatavals": [
+          null,
+          null,
+          null
+        ],
+        "nodata": null,
+        "scales": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "offsets": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "descriptions": [
+          null,
+          null,
+          null
+        ],
+        "units": [
+          null,
+          null,
+          null
+        ],
+        "block_shapes": [
+          [
+            8,
+            16
+          ],
+          [
+            8,
+            16
+          ],
+          [
+            8,
+            16
+          ]
+        ],
+        "transform": [
+          10.0,
+          0.0,
+          100.0,
+          0.0,
+          -10.0,
+          200.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "crs": 32631,
+        "colorinterp": [
+          "undefined",
+          "undefined",
+          "undefined"
+        ],
+        "meta": {
+          "driver": "JP2OpenJPEG",
+          "dtype": "uint8",
+          "nodata": null,
+          "width": 16,
+          "height": 8,
+          "count": 3,
+          "crs": 32631,
+          "transform": [
+            10.0,
+            0.0,
+            100.0,
+            0.0,
+            -10.0,
+            200.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "profile": {
+          "driver": "JP2OpenJPEG",
+          "dtype": "uint8",
+          "nodata": null,
+          "width": 16,
+          "height": 8,
+          "count": 3,
+          "crs": 32631,
+          "transform": [
+            10.0,
+            0.0,
+            100.0,
+            0.0,
+            -10.0,
+            200.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "blockxsize": 16,
+          "blockysize": 8,
+          "tiled": false,
+          "interleave": "pixel"
+        },
+        "namespaces": [
+          [
+            "IMAGE_STRUCTURE"
+          ],
+          [
+            "IMAGE_STRUCTURE"
+          ],
+          [
+            "IMAGE_STRUCTURE"
+          ],
+          [
+            "IMAGE_STRUCTURE"
+          ]
+        ],
+        "tags": [
+          {
+            "": {},
+            "IMAGE_STRUCTURE": {
+              "INTERLEAVE": "PIXEL",
+              "COMPRESSION_REVERSIBILITY": "LOSSLESS"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "IMAGE_STRUCTURE": {
+              "COMPRESSION": "JPEG2000"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "IMAGE_STRUCTURE": {
+              "COMPRESSION": "JPEG2000"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "IMAGE_STRUCTURE": {
+              "COMPRESSION": "JPEG2000"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          }
+        ]
+      }
+    },
+    {
+      "path": "tests/data/dataset_properties/jp2_rgb_four.jp2",
+      "sha256": "109f6c646b2db6c63dc7509a398578a799b615b9bc8a0d427ead3a08655d7654",
+      "expected": {
+        "driver": "JP2OpenJPEG",
+        "width": 16,
+        "height": 8,
+        "count": 4,
+        "shape": [
+          8,
+          16
+        ],
+        "indexes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "dtypes": [
+          "uint8",
+          "uint8",
+          "uint8",
+          "uint8"
+        ],
+        "bounds": [
+          0.0,
+          8.0,
+          16.0,
+          0.0
+        ],
+        "res": [
+          1.0,
+          1.0
+        ],
+        "nodatavals": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "nodata": null,
+        "scales": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "offsets": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "descriptions": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "units": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "block_shapes": [
+          [
+            8,
+            16
+          ],
+          [
+            8,
+            16
+          ],
+          [
+            8,
+            16
+          ],
+          [
+            8,
+            16
+          ]
+        ],
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "crs": null,
+        "colorinterp": [
+          "red",
+          "green",
+          "blue",
+          "undefined"
+        ],
+        "meta": {
+          "driver": "JP2OpenJPEG",
+          "dtype": "uint8",
+          "nodata": null,
+          "width": 16,
+          "height": 8,
+          "count": 4,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "profile": {
+          "driver": "JP2OpenJPEG",
+          "dtype": "uint8",
+          "nodata": null,
+          "width": 16,
+          "height": 8,
+          "count": 4,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "blockxsize": 16,
+          "blockysize": 8,
+          "tiled": false,
+          "interleave": "pixel"
+        },
+        "namespaces": [
+          [
+            "IMAGE_STRUCTURE"
+          ],
+          [
+            "IMAGE_STRUCTURE"
+          ],
+          [
+            "IMAGE_STRUCTURE"
+          ],
+          [
+            "IMAGE_STRUCTURE"
+          ],
+          [
+            "IMAGE_STRUCTURE"
+          ]
+        ],
+        "tags": [
+          {
+            "": {},
+            "IMAGE_STRUCTURE": {
+              "INTERLEAVE": "PIXEL",
+              "COMPRESSION_REVERSIBILITY": "LOSSLESS"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "IMAGE_STRUCTURE": {
+              "COMPRESSION": "JPEG2000"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "IMAGE_STRUCTURE": {
+              "COMPRESSION": "JPEG2000"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "IMAGE_STRUCTURE": {
+              "COMPRESSION": "JPEG2000"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "IMAGE_STRUCTURE": {
+              "COMPRESSION": "JPEG2000"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          }
+        ]
+      }
+    },
+    {
+      "path": "tests/data/dataset_properties/jp2_box_rreq.jp2",
+      "sha256": "a1b26c2f20b0816dbb6bfef23bf18a8fe1799428e46df4c8fc66241ced0cf7fa",
+      "expected": {
+        "driver": "JP2OpenJPEG",
+        "width": 16,
+        "height": 8,
+        "count": 1,
+        "shape": [
+          8,
+          16
+        ],
+        "indexes": [
+          1
+        ],
+        "dtypes": [
+          "uint8"
+        ],
+        "bounds": [
+          0.0,
+          8.0,
+          16.0,
+          0.0
+        ],
+        "res": [
+          1.0,
+          1.0
+        ],
+        "nodatavals": [
+          null
+        ],
+        "nodata": null,
+        "scales": [
+          1.0
+        ],
+        "offsets": [
+          0.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "units": [
+          null
+        ],
+        "block_shapes": [
+          [
+            8,
+            16
+          ]
+        ],
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "crs": null,
+        "colorinterp": [
+          "gray"
+        ],
+        "meta": {
+          "driver": "JP2OpenJPEG",
+          "dtype": "uint8",
+          "nodata": null,
+          "width": 16,
+          "height": 8,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "profile": {
+          "driver": "JP2OpenJPEG",
+          "dtype": "uint8",
+          "nodata": null,
+          "width": 16,
+          "height": 8,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "blockxsize": 16,
+          "blockysize": 8,
+          "tiled": false
+        },
+        "namespaces": [
+          [],
+          [
+            "IMAGE_STRUCTURE"
+          ]
+        ],
+        "tags": [
+          {
+            "": {},
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "IMAGE_STRUCTURE": {
+              "COMPRESSION": "JPEG2000"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          }
+        ]
+      }
+    },
+    {
+      "path": "tests/data/dataset_properties/jp2_box_uinf.jp2",
+      "sha256": "41f8fedd7897852e73e0400d0a489883c9d72e6d4740ff43eb1599f2aae1bb0c",
+      "expected": {
+        "driver": "JP2OpenJPEG",
+        "width": 16,
+        "height": 8,
+        "count": 1,
+        "shape": [
+          8,
+          16
+        ],
+        "indexes": [
+          1
+        ],
+        "dtypes": [
+          "uint8"
+        ],
+        "bounds": [
+          0.0,
+          8.0,
+          16.0,
+          0.0
+        ],
+        "res": [
+          1.0,
+          1.0
+        ],
+        "nodatavals": [
+          null
+        ],
+        "nodata": null,
+        "scales": [
+          1.0
+        ],
+        "offsets": [
+          0.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "units": [
+          null
+        ],
+        "block_shapes": [
+          [
+            8,
+            16
+          ]
+        ],
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "crs": null,
+        "colorinterp": [
+          "gray"
+        ],
+        "meta": {
+          "driver": "JP2OpenJPEG",
+          "dtype": "uint8",
+          "nodata": null,
+          "width": 16,
+          "height": 8,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "profile": {
+          "driver": "JP2OpenJPEG",
+          "dtype": "uint8",
+          "nodata": null,
+          "width": 16,
+          "height": 8,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "blockxsize": 16,
+          "blockysize": 8,
+          "tiled": false
+        },
+        "namespaces": [
+          [],
+          [
+            "IMAGE_STRUCTURE"
+          ]
+        ],
+        "tags": [
+          {
+            "": {},
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "IMAGE_STRUCTURE": {
+              "COMPRESSION": "JPEG2000"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          }
+        ]
+      }
+    },
+    {
+      "path": "tests/data/dataset_properties/jp2_box_jp2i.jp2",
+      "sha256": "78e2a1dcdf5494c4738d220a9b5e9c83bfaa9ee6871df3111d3856821d655613",
+      "expected": {
+        "driver": "JP2OpenJPEG",
+        "width": 16,
+        "height": 8,
+        "count": 1,
+        "shape": [
+          8,
+          16
+        ],
+        "indexes": [
+          1
+        ],
+        "dtypes": [
+          "uint8"
+        ],
+        "bounds": [
+          0.0,
+          8.0,
+          16.0,
+          0.0
+        ],
+        "res": [
+          1.0,
+          1.0
+        ],
+        "nodatavals": [
+          null
+        ],
+        "nodata": null,
+        "scales": [
+          1.0
+        ],
+        "offsets": [
+          0.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "units": [
+          null
+        ],
+        "block_shapes": [
+          [
+            8,
+            16
+          ]
+        ],
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "crs": null,
+        "colorinterp": [
+          "gray"
+        ],
+        "meta": {
+          "driver": "JP2OpenJPEG",
+          "dtype": "uint8",
+          "nodata": null,
+          "width": 16,
+          "height": 8,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "profile": {
+          "driver": "JP2OpenJPEG",
+          "dtype": "uint8",
+          "nodata": null,
+          "width": 16,
+          "height": 8,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "blockxsize": 16,
+          "blockysize": 8,
+          "tiled": false
+        },
+        "namespaces": [
+          [
+            "xml:IPR"
+          ],
+          [
+            "IMAGE_STRUCTURE"
+          ]
+        ],
+        "tags": [
+          {
+            "": {},
+            "xml:IPR": {
+              "xml:IPR": "<root/>"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "IMAGE_STRUCTURE": {
+              "COMPRESSION": "JPEG2000"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          }
+        ]
+      }
+    },
+    {
+      "path": "tests/data/dataset_properties/jp2_box_xxxx.jp2",
+      "sha256": "6add1fb51a7719ebc69cb4adf289a79c12da3c87bba86bc25cd67f52863db6b0",
+      "expected": {
+        "driver": "JP2OpenJPEG",
+        "width": 16,
+        "height": 8,
+        "count": 1,
+        "shape": [
+          8,
+          16
+        ],
+        "indexes": [
+          1
+        ],
+        "dtypes": [
+          "uint8"
+        ],
+        "bounds": [
+          0.0,
+          8.0,
+          16.0,
+          0.0
+        ],
+        "res": [
+          1.0,
+          1.0
+        ],
+        "nodatavals": [
+          null
+        ],
+        "nodata": null,
+        "scales": [
+          1.0
+        ],
+        "offsets": [
+          0.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "units": [
+          null
+        ],
+        "block_shapes": [
+          [
+            8,
+            16
+          ]
+        ],
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "crs": null,
+        "colorinterp": [
+          "gray"
+        ],
+        "meta": {
+          "driver": "JP2OpenJPEG",
+          "dtype": "uint8",
+          "nodata": null,
+          "width": 16,
+          "height": 8,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "profile": {
+          "driver": "JP2OpenJPEG",
+          "dtype": "uint8",
+          "nodata": null,
+          "width": 16,
+          "height": 8,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "blockxsize": 16,
+          "blockysize": 8,
+          "tiled": false
+        },
+        "namespaces": [
+          [],
+          [
+            "IMAGE_STRUCTURE"
+          ]
+        ],
+        "tags": [
+          {
+            "": {},
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "IMAGE_STRUCTURE": {
+              "COMPRESSION": "JPEG2000"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          }
+        ]
+      }
+    },
+    {
+      "path": "tests/data/dataset_properties/jp2_single_large.jp2",
+      "sha256": "d3f5ecd0a8c54080a244caf3b39a0c443982bfd839d265024d1c52cf831de0a6",
+      "expected": {
+        "driver": "JP2OpenJPEG",
+        "width": 2000,
+        "height": 1500,
+        "count": 1,
+        "shape": [
+          1500,
+          2000
+        ],
+        "indexes": [
+          1
+        ],
+        "dtypes": [
+          "uint8"
+        ],
+        "bounds": [
+          0.0,
+          1500.0,
+          2000.0,
+          0.0
+        ],
+        "res": [
+          1.0,
+          1.0
+        ],
+        "nodatavals": [
+          null
+        ],
+        "nodata": null,
+        "scales": [
+          1.0
+        ],
+        "offsets": [
+          0.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "units": [
+          null
+        ],
+        "block_shapes": [
+          [
+            1024,
+            1024
+          ]
+        ],
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "crs": null,
+        "colorinterp": [
+          "gray"
+        ],
+        "meta": {
+          "driver": "JP2OpenJPEG",
+          "dtype": "uint8",
+          "nodata": null,
+          "width": 2000,
+          "height": 1500,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "profile": {
+          "driver": "JP2OpenJPEG",
+          "dtype": "uint8",
+          "nodata": null,
+          "width": 2000,
+          "height": 1500,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "blockxsize": 1024,
+          "blockysize": 1024,
+          "tiled": true
+        },
+        "namespaces": [
+          [],
+          [
+            "IMAGE_STRUCTURE"
+          ]
+        ],
+        "tags": [
+          {
+            "": {},
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "IMAGE_STRUCTURE": {
+              "COMPRESSION": "JPEG2000"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          }
+        ]
+      }
+    },
+    {
+      "path": "tests/data/dataset_properties/jp2_single_wide.jp2",
+      "sha256": "3237f94bc423eb24aea4203e9b096bb2ae981e61747183aaf7e46b87eef0a2c3",
+      "expected": {
+        "driver": "JP2OpenJPEG",
+        "width": 1100,
+        "height": 600,
+        "count": 1,
+        "shape": [
+          600,
+          1100
+        ],
+        "indexes": [
+          1
+        ],
+        "dtypes": [
+          "uint8"
+        ],
+        "bounds": [
+          0.0,
+          600.0,
+          1100.0,
+          0.0
+        ],
+        "res": [
+          1.0,
+          1.0
+        ],
+        "nodatavals": [
+          null
+        ],
+        "nodata": null,
+        "scales": [
+          1.0
+        ],
+        "offsets": [
+          0.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "units": [
+          null
+        ],
+        "block_shapes": [
+          [
+            600,
+            1024
+          ]
+        ],
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "crs": null,
+        "colorinterp": [
+          "gray"
+        ],
+        "meta": {
+          "driver": "JP2OpenJPEG",
+          "dtype": "uint8",
+          "nodata": null,
+          "width": 1100,
+          "height": 600,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "profile": {
+          "driver": "JP2OpenJPEG",
+          "dtype": "uint8",
+          "nodata": null,
+          "width": 1100,
+          "height": 600,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "blockxsize": 1024,
+          "blockysize": 600,
+          "tiled": true
+        },
+        "namespaces": [
+          [],
+          [
+            "IMAGE_STRUCTURE"
+          ]
+        ],
+        "tags": [
+          {
+            "": {},
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "IMAGE_STRUCTURE": {
+              "COMPRESSION": "JPEG2000"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          }
+        ]
+      }
+    },
+    {
+      "path": "tests/data/dataset_properties/jp2_single_tall.jp2",
+      "sha256": "56caec2b66a3d9cd2aa997464bb0f2b692b3a1a15927b8a4380b07905f334d9b",
+      "expected": {
+        "driver": "JP2OpenJPEG",
+        "width": 1024,
+        "height": 1500,
+        "count": 1,
+        "shape": [
+          1500,
+          1024
+        ],
+        "indexes": [
+          1
+        ],
+        "dtypes": [
+          "uint8"
+        ],
+        "bounds": [
+          0.0,
+          1500.0,
+          1024.0,
+          0.0
+        ],
+        "res": [
+          1.0,
+          1.0
+        ],
+        "nodatavals": [
+          null
+        ],
+        "nodata": null,
+        "scales": [
+          1.0
+        ],
+        "offsets": [
+          0.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "units": [
+          null
+        ],
+        "block_shapes": [
+          [
+            1024,
+            1024
+          ]
+        ],
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "crs": null,
+        "colorinterp": [
+          "gray"
+        ],
+        "meta": {
+          "driver": "JP2OpenJPEG",
+          "dtype": "uint8",
+          "nodata": null,
+          "width": 1024,
+          "height": 1500,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "profile": {
+          "driver": "JP2OpenJPEG",
+          "dtype": "uint8",
+          "nodata": null,
+          "width": 1024,
+          "height": 1500,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "blockxsize": 1024,
+          "blockysize": 1024,
+          "tiled": false
+        },
+        "namespaces": [
+          [],
+          [
+            "IMAGE_STRUCTURE"
+          ]
+        ],
+        "tags": [
+          {
+            "": {},
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "IMAGE_STRUCTURE": {
+              "COMPRESSION": "JPEG2000"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          }
+        ]
+      }
+    },
+    {
+      "path": "tests/data/dataset_properties/jp2_multiple_large.jp2",
+      "sha256": "c38f8894c242cef9068fc8af1ec9891de7b5fa810d30d6d8077cbf7b090064cd",
+      "expected": {
+        "driver": "JP2OpenJPEG",
+        "width": 3000,
+        "height": 2500,
+        "count": 1,
+        "shape": [
+          2500,
+          3000
+        ],
+        "indexes": [
+          1
+        ],
+        "dtypes": [
+          "uint8"
+        ],
+        "bounds": [
+          0.0,
+          2500.0,
+          3000.0,
+          0.0
+        ],
+        "res": [
+          1.0,
+          1.0
+        ],
+        "nodatavals": [
+          null
+        ],
+        "nodata": null,
+        "scales": [
+          1.0
+        ],
+        "offsets": [
+          0.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "units": [
+          null
+        ],
+        "block_shapes": [
+          [
+            2048,
+            2048
+          ]
+        ],
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "crs": null,
+        "colorinterp": [
+          "gray"
+        ],
+        "meta": {
+          "driver": "JP2OpenJPEG",
+          "dtype": "uint8",
+          "nodata": null,
+          "width": 3000,
+          "height": 2500,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "profile": {
+          "driver": "JP2OpenJPEG",
+          "dtype": "uint8",
+          "nodata": null,
+          "width": 3000,
+          "height": 2500,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "blockxsize": 2048,
+          "blockysize": 2048,
+          "tiled": true
+        },
+        "namespaces": [
+          [],
+          [
+            "IMAGE_STRUCTURE"
+          ]
+        ],
+        "tags": [
+          {
+            "": {},
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "IMAGE_STRUCTURE": {
+              "COMPRESSION": "JPEG2000"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          }
+        ]
+      }
+    },
+    {
+      "path": "tests/data/dataset_properties/jp2_small_tiles.jp2",
+      "sha256": "ef37011a2aef51cd141bffb3118bba185f6847e722da514a3bacbc2aba722fc9",
+      "expected": {
+        "driver": "JP2OpenJPEG",
+        "width": 80,
+        "height": 64,
+        "count": 1,
+        "shape": [
+          64,
+          80
+        ],
+        "indexes": [
+          1
+        ],
+        "dtypes": [
+          "uint8"
+        ],
+        "bounds": [
+          0.0,
+          64.0,
+          80.0,
+          0.0
+        ],
+        "res": [
+          1.0,
+          1.0
+        ],
+        "nodatavals": [
+          null
+        ],
+        "nodata": null,
+        "scales": [
+          1.0
+        ],
+        "offsets": [
+          0.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "units": [
+          null
+        ],
+        "block_shapes": [
+          [
+            64,
+            80
+          ]
+        ],
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "crs": null,
+        "colorinterp": [
+          "gray"
+        ],
+        "meta": {
+          "driver": "JP2OpenJPEG",
+          "dtype": "uint8",
+          "nodata": null,
+          "width": 80,
+          "height": 64,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "profile": {
+          "driver": "JP2OpenJPEG",
+          "dtype": "uint8",
+          "nodata": null,
+          "width": 80,
+          "height": 64,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "blockxsize": 80,
+          "blockysize": 64,
+          "tiled": false
+        },
+        "namespaces": [
+          [],
+          [
+            "IMAGE_STRUCTURE"
+          ]
+        ],
+        "tags": [
+          {
+            "": {},
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "IMAGE_STRUCTURE": {
+              "COMPRESSION": "JPEG2000"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          }
+        ]
+      }
+    },
+    {
+      "path": "tests/data/dataset_properties/jp2_single_line.jp2",
+      "sha256": "59c88933ceb2c10e9593b0d1c4c20f7501be862cbad7ad044e95632ab26c15a1",
+      "expected": {
+        "driver": "JP2OpenJPEG",
+        "width": 1100,
+        "height": 1,
+        "count": 1,
+        "shape": [
+          1,
+          1100
+        ],
+        "indexes": [
+          1
+        ],
+        "dtypes": [
+          "uint8"
+        ],
+        "bounds": [
+          0.0,
+          1.0,
+          1100.0,
+          0.0
+        ],
+        "res": [
+          1.0,
+          1.0
+        ],
+        "nodatavals": [
+          null
+        ],
+        "nodata": null,
+        "scales": [
+          1.0
+        ],
+        "offsets": [
+          0.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "units": [
+          null
+        ],
+        "block_shapes": [
+          [
+            1,
+            1100
+          ]
+        ],
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "crs": null,
+        "colorinterp": [
+          "gray"
+        ],
+        "meta": {
+          "driver": "JP2OpenJPEG",
+          "dtype": "uint8",
+          "nodata": null,
+          "width": 1100,
+          "height": 1,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "profile": {
+          "driver": "JP2OpenJPEG",
+          "dtype": "uint8",
+          "nodata": null,
+          "width": 1100,
+          "height": 1,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "blockxsize": 1100,
+          "blockysize": 1,
+          "tiled": false
+        },
+        "namespaces": [
+          [],
+          [
+            "IMAGE_STRUCTURE"
+          ]
+        ],
+        "tags": [
+          {
+            "": {},
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "IMAGE_STRUCTURE": {
+              "COMPRESSION": "JPEG2000"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          }
+        ]
+      }
+    },
+    {
+      "path": "tests/data/dataset_properties/jp2_oversized.jp2",
+      "sha256": "9c35cecd812a321c03e92244786b505370e123f2314aef65582481081cc9bc67",
+      "expected": {
+        "driver": "JP2OpenJPEG",
+        "width": 2500,
+        "height": 2200,
+        "count": 1,
+        "shape": [
+          2200,
+          2500
+        ],
+        "indexes": [
+          1
+        ],
+        "dtypes": [
+          "uint8"
+        ],
+        "bounds": [
+          0.0,
+          2200.0,
+          2500.0,
+          0.0
+        ],
+        "res": [
+          1.0,
+          1.0
+        ],
+        "nodatavals": [
+          null
+        ],
+        "nodata": null,
+        "scales": [
+          1.0
+        ],
+        "offsets": [
+          0.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "units": [
+          null
+        ],
+        "block_shapes": [
+          [
+            2048,
+            2048
+          ]
+        ],
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "crs": null,
+        "colorinterp": [
+          "gray"
+        ],
+        "meta": {
+          "driver": "JP2OpenJPEG",
+          "dtype": "uint8",
+          "nodata": null,
+          "width": 2500,
+          "height": 2200,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "profile": {
+          "driver": "JP2OpenJPEG",
+          "dtype": "uint8",
+          "nodata": null,
+          "width": 2500,
+          "height": 2200,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "blockxsize": 2048,
+          "blockysize": 2048,
+          "tiled": true
+        },
+        "namespaces": [
+          [],
+          [
+            "IMAGE_STRUCTURE"
+          ]
+        ],
+        "tags": [
+          {
+            "": {},
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "IMAGE_STRUCTURE": {
+              "COMPRESSION": "JPEG2000"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          }
+        ]
+      }
+    },
+    {
+      "path": "tests/data/dataset_properties/jp2_oversized_width.jp2",
+      "sha256": "d9a7b0b6eec7e9bd2bef9ffa878551263836b8a2260ab16af2cd443931cde302",
+      "expected": {
+        "driver": "JP2OpenJPEG",
+        "width": 500,
+        "height": 400,
+        "count": 1,
+        "shape": [
+          400,
+          500
+        ],
+        "indexes": [
+          1
+        ],
+        "dtypes": [
+          "uint8"
+        ],
+        "bounds": [
+          0.0,
+          400.0,
+          500.0,
+          0.0
+        ],
+        "res": [
+          1.0,
+          1.0
+        ],
+        "nodatavals": [
+          null
+        ],
+        "nodata": null,
+        "scales": [
+          1.0
+        ],
+        "offsets": [
+          0.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "units": [
+          null
+        ],
+        "block_shapes": [
+          [
+            400,
+            1024
+          ]
+        ],
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "crs": null,
+        "colorinterp": [
+          "gray"
+        ],
+        "meta": {
+          "driver": "JP2OpenJPEG",
+          "dtype": "uint8",
+          "nodata": null,
+          "width": 500,
+          "height": 400,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "profile": {
+          "driver": "JP2OpenJPEG",
+          "dtype": "uint8",
+          "nodata": null,
+          "width": 500,
+          "height": 400,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "blockxsize": 1024,
+          "blockysize": 400,
+          "tiled": true
+        },
+        "namespaces": [
+          [],
+          [
+            "IMAGE_STRUCTURE"
+          ]
+        ],
+        "tags": [
+          {
+            "": {},
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "IMAGE_STRUCTURE": {
+              "COMPRESSION": "JPEG2000"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          }
+        ]
+      }
+    },
+    {
+      "path": "tests/data/dataset_properties/safe_physical.jp2",
+      "sha256": "8d98d51bc0f0b16f2f2001e0ea0f8d4dd82fc06247d2ffc61d52cc34ae13f786",
+      "expected": {
+        "driver": "JP2OpenJPEG",
+        "width": 12,
+        "height": 6,
+        "count": 1,
+        "shape": [
+          6,
+          12
+        ],
+        "indexes": [
+          1
+        ],
+        "dtypes": [
+          "uint16"
+        ],
+        "bounds": [
+          300000.0,
+          4699980.0,
+          300120.0,
+          4700040.0
+        ],
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodatavals": [
+          null
+        ],
+        "nodata": null,
+        "scales": [
+          1.0
+        ],
+        "offsets": [
+          0.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "units": [
+          null
+        ],
+        "block_shapes": [
+          [
+            6,
+            12
+          ]
+        ],
+        "transform": [
+          10.0,
+          0.0,
+          300000.0,
+          0.0,
+          -10.0,
+          4700040.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "crs": 32619,
+        "colorinterp": [
+          "gray"
+        ],
+        "meta": {
+          "driver": "JP2OpenJPEG",
+          "dtype": "uint16",
+          "nodata": null,
+          "width": 12,
+          "height": 6,
+          "count": 1,
+          "crs": 32619,
+          "transform": [
+            10.0,
+            0.0,
+            300000.0,
+            0.0,
+            -10.0,
+            4700040.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "profile": {
+          "driver": "JP2OpenJPEG",
+          "dtype": "uint16",
+          "nodata": null,
+          "width": 12,
+          "height": 6,
+          "count": 1,
+          "crs": 32619,
+          "transform": [
+            10.0,
+            0.0,
+            300000.0,
+            0.0,
+            -10.0,
+            4700040.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "blockxsize": 12,
+          "blockysize": 6,
+          "tiled": false
+        },
+        "namespaces": [
+          [
+            "SCIENCE"
+          ],
+          [
+            "IMAGE_STRUCTURE"
+          ]
+        ],
+        "tags": [
+          {
+            "": {
+              "PHYSICAL_ONLY": "雪=a=b",
+              "PRODUCT_LEVEL": "physical"
+            },
+            "SCIENCE": {
+              "text": "physical 雪=a=b"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "IMAGE_STRUCTURE": {
+              "COMPRESSION": "JPEG2000"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          }
+        ]
+      }
+    },
+    {
+      "path": "tests/data/jpeg2000/geojp2_u8_c1.jp2",
+      "sha256": "18eb9a73077b49222d4de8608464079e65c3df4b0cfc624a721d49d30eba6f6b",
+      "expected": {
+        "driver": "JP2OpenJPEG",
+        "width": 32,
+        "height": 24,
+        "count": 1,
+        "shape": [
+          24,
+          32
+        ],
+        "indexes": [
+          1
+        ],
+        "dtypes": [
+          "uint8"
+        ],
+        "bounds": [
+          590590.0,
+          5790280.0,
+          590910.0,
+          5790520.0
+        ],
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodatavals": [
+          null
+        ],
+        "nodata": null,
+        "scales": [
+          1.0
+        ],
+        "offsets": [
+          0.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "units": [
+          null
+        ],
+        "block_shapes": [
+          [
+            24,
+            32
+          ]
+        ],
+        "transform": [
+          10.0,
+          0.0,
+          590590.0,
+          0.0,
+          -10.0,
+          5790520.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "crs": 32631,
+        "colorinterp": [
+          "gray"
+        ],
+        "meta": {
+          "driver": "JP2OpenJPEG",
+          "dtype": "uint8",
+          "nodata": null,
+          "width": 32,
+          "height": 24,
+          "count": 1,
+          "crs": 32631,
+          "transform": [
+            10.0,
+            0.0,
+            590590.0,
+            0.0,
+            -10.0,
+            5790520.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "profile": {
+          "driver": "JP2OpenJPEG",
+          "dtype": "uint8",
+          "nodata": null,
+          "width": 32,
+          "height": 24,
+          "count": 1,
+          "crs": 32631,
+          "transform": [
+            10.0,
+            0.0,
+            590590.0,
+            0.0,
+            -10.0,
+            5790520.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "blockxsize": 32,
+          "blockysize": 24,
+          "tiled": false
+        },
+        "namespaces": [
+          [],
+          [
+            "IMAGE_STRUCTURE"
+          ]
+        ],
+        "tags": [
+          {
+            "": {},
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "IMAGE_STRUCTURE": {
+              "COMPRESSION": "JPEG2000"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          }
+        ]
+      }
+    },
+    {
+      "path": "tests/data/jpeg2000/geojp2_u16_c3.jp2",
+      "sha256": "75d20d072c412835e59637fbd4a30089a2002838d15ecf046b9b1b4d5fee6cb1",
+      "expected": {
+        "driver": "JP2OpenJPEG",
+        "width": 40,
+        "height": 28,
+        "count": 3,
+        "shape": [
+          28,
+          40
+        ],
+        "indexes": [
+          1,
+          2,
+          3
+        ],
+        "dtypes": [
+          "uint16",
+          "uint16",
+          "uint16"
+        ],
+        "bounds": [
+          590690.0,
+          5790120.0,
+          591090.0,
+          5790400.0
+        ],
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodatavals": [
+          null,
+          null,
+          null
+        ],
+        "nodata": null,
+        "scales": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "offsets": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "descriptions": [
+          null,
+          null,
+          null
+        ],
+        "units": [
+          null,
+          null,
+          null
+        ],
+        "block_shapes": [
+          [
+            28,
+            40
+          ],
+          [
+            28,
+            40
+          ],
+          [
+            28,
+            40
+          ]
+        ],
+        "transform": [
+          10.0,
+          0.0,
+          590690.0,
+          0.0,
+          -10.0,
+          5790400.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "crs": 32631,
+        "colorinterp": [
+          "red",
+          "green",
+          "blue"
+        ],
+        "meta": {
+          "driver": "JP2OpenJPEG",
+          "dtype": "uint16",
+          "nodata": null,
+          "width": 40,
+          "height": 28,
+          "count": 3,
+          "crs": 32631,
+          "transform": [
+            10.0,
+            0.0,
+            590690.0,
+            0.0,
+            -10.0,
+            5790400.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "profile": {
+          "driver": "JP2OpenJPEG",
+          "dtype": "uint16",
+          "nodata": null,
+          "width": 40,
+          "height": 28,
+          "count": 3,
+          "crs": 32631,
+          "transform": [
+            10.0,
+            0.0,
+            590690.0,
+            0.0,
+            -10.0,
+            5790400.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "blockxsize": 40,
+          "blockysize": 28,
+          "tiled": false,
+          "interleave": "pixel"
+        },
+        "namespaces": [
+          [
+            "IMAGE_STRUCTURE"
+          ],
+          [
+            "IMAGE_STRUCTURE"
+          ],
+          [
+            "IMAGE_STRUCTURE"
+          ],
+          [
+            "IMAGE_STRUCTURE"
+          ]
+        ],
+        "tags": [
+          {
+            "": {},
+            "IMAGE_STRUCTURE": {
+              "INTERLEAVE": "PIXEL",
+              "COMPRESSION_REVERSIBILITY": "LOSSLESS"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "IMAGE_STRUCTURE": {
+              "COMPRESSION": "JPEG2000"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "IMAGE_STRUCTURE": {
+              "COMPRESSION": "JPEG2000"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "IMAGE_STRUCTURE": {
+              "COMPRESSION": "JPEG2000"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          }
+        ]
+      }
+    },
+    {
+      "path": "tests/data/jpeg2000/raw_u8_c1.j2k",
+      "sha256": "0f3d8360a3993f8f61cea71915d478d111cc221e881c891ed22d9d4fa781feee",
+      "expected": {
+        "driver": "JP2OpenJPEG",
+        "width": 32,
+        "height": 24,
+        "count": 1,
+        "shape": [
+          24,
+          32
+        ],
+        "indexes": [
+          1
+        ],
+        "dtypes": [
+          "uint8"
+        ],
+        "bounds": [
+          0.0,
+          24.0,
+          32.0,
+          0.0
+        ],
+        "res": [
+          1.0,
+          1.0
+        ],
+        "nodatavals": [
+          null
+        ],
+        "nodata": null,
+        "scales": [
+          1.0
+        ],
+        "offsets": [
+          0.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "units": [
+          null
+        ],
+        "block_shapes": [
+          [
+            24,
+            32
+          ]
+        ],
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "crs": null,
+        "colorinterp": [
+          "undefined"
+        ],
+        "meta": {
+          "driver": "JP2OpenJPEG",
+          "dtype": "uint8",
+          "nodata": null,
+          "width": 32,
+          "height": 24,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "profile": {
+          "driver": "JP2OpenJPEG",
+          "dtype": "uint8",
+          "nodata": null,
+          "width": 32,
+          "height": 24,
+          "count": 1,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "blockxsize": 32,
+          "blockysize": 24,
+          "tiled": false
+        },
+        "namespaces": [
+          [],
+          [
+            "IMAGE_STRUCTURE"
+          ]
+        ],
+        "tags": [
+          {
+            "": {},
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "IMAGE_STRUCTURE": {
+              "COMPRESSION": "JPEG2000"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          }
+        ]
+      }
+    },
+    {
+      "path": "tests/data/jpeg2000/raw_u8_c4_tiled.j2k",
+      "sha256": "bd7380ae92d1c22c2e33ea12146f049b5cf5b7198ba1717a8862a4e1943d4983",
+      "expected": {
+        "driver": "JP2OpenJPEG",
+        "width": 130,
+        "height": 98,
+        "count": 4,
+        "shape": [
+          98,
+          130
+        ],
+        "indexes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "dtypes": [
+          "uint8",
+          "uint8",
+          "uint8",
+          "uint8"
+        ],
+        "bounds": [
+          0.0,
+          98.0,
+          130.0,
+          0.0
+        ],
+        "res": [
+          1.0,
+          1.0
+        ],
+        "nodatavals": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "nodata": null,
+        "scales": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "offsets": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "descriptions": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "units": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "block_shapes": [
+          [
+            48,
+            64
+          ],
+          [
+            48,
+            64
+          ],
+          [
+            48,
+            64
+          ],
+          [
+            48,
+            64
+          ]
+        ],
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "crs": null,
+        "colorinterp": [
+          "undefined",
+          "undefined",
+          "undefined",
+          "undefined"
+        ],
+        "meta": {
+          "driver": "JP2OpenJPEG",
+          "dtype": "uint8",
+          "nodata": null,
+          "width": 130,
+          "height": 98,
+          "count": 4,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "profile": {
+          "driver": "JP2OpenJPEG",
+          "dtype": "uint8",
+          "nodata": null,
+          "width": 130,
+          "height": 98,
+          "count": 4,
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "blockxsize": 64,
+          "blockysize": 48,
+          "tiled": true,
+          "interleave": "pixel"
+        },
+        "namespaces": [
+          [
+            "IMAGE_STRUCTURE"
+          ],
+          [
+            "IMAGE_STRUCTURE"
+          ],
+          [
+            "IMAGE_STRUCTURE"
+          ],
+          [
+            "IMAGE_STRUCTURE"
+          ],
+          [
+            "IMAGE_STRUCTURE"
+          ]
+        ],
+        "tags": [
+          {
+            "": {},
+            "IMAGE_STRUCTURE": {
+              "INTERLEAVE": "PIXEL",
+              "COMPRESSION_REVERSIBILITY": "LOSSLESS"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "IMAGE_STRUCTURE": {
+              "COMPRESSION": "JPEG2000"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "IMAGE_STRUCTURE": {
+              "COMPRESSION": "JPEG2000"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "IMAGE_STRUCTURE": {
+              "COMPRESSION": "JPEG2000"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          },
+          {
+            "": {},
+            "IMAGE_STRUCTURE": {
+              "COMPRESSION": "JPEG2000"
+            },
+            "example": {},
+            "XML:example": {},
+            "missing": {}
+          }
+        ]
+      }
+    }
+  ]
+}

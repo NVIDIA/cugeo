@@ -1,0 +1,1 @@
+SELECT id, CASE t WHEN 1 THEN 'a' END FROM tt

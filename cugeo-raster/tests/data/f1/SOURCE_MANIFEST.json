@@ -1,0 +1,4836 @@
+{
+  "$schema": "https://cugeo-raster.local/schemas/f1-corpus-v1.json",
+  "access_contract": {
+    "automatic_overview_policy": false,
+    "batch_sizes": [
+      1,
+      8,
+      64
+    ],
+    "full": true,
+    "locality": [
+      "disjoint",
+      "50-percent-overlap",
+      "repeated"
+    ],
+    "odd_window": [
+      513,
+      769
+    ],
+    "physical_boundary_crossing_required": true,
+    "square_windows": [
+      256,
+      512,
+      1024
+    ]
+  },
+  "corpus_id": "f1-compact-v1",
+  "corpus_kind": "compact",
+  "fixtures": [
+    {
+      "artifact": {
+        "bytes": 4985,
+        "path": "tiff-classic-le-strip-u8-c1-none.tif",
+        "sha256": "63dcae678cf52358c60cea4856380574e3795f7ef72443315239153f2ffb3c7d"
+      },
+      "expectation": {
+        "destination_mutation": "expected-output",
+        "expected_error": null,
+        "failure_phase": null,
+        "outcome": "success",
+        "support_classification": "required"
+      },
+      "generation": {
+        "command": [
+          "python3",
+          "scripts/generate_f1_corpus.py",
+          "--compact"
+        ],
+        "driver": "GTiff",
+        "inputs": [
+          {
+            "bytes": 42535,
+            "path": "../../../scripts/generate_f1_corpus.py",
+            "sha256": "dbadaa55b54841191784438ea73585d428c4c489f10fdc7e8ccaee117ff6ced4"
+          }
+        ],
+        "kind": "generation",
+        "options": [
+          "BIGTIFF=NO",
+          "ENDIANNESS=LITTLE",
+          "INTERLEAVE=PIXEL",
+          "COMPRESS=NONE",
+          "NUM_THREADS=1",
+          "TILED=NO",
+          "BLOCKYSIZE=61"
+        ],
+        "seed": 20260917
+      },
+      "id": "f1.tiff-classic-le-strip-u8-c1-none",
+      "metadata_expectation": {
+        "area_or_point": "Area",
+        "bands": 1,
+        "color_interpretation": [
+          "Gray"
+        ],
+        "crs_authority": "32610",
+        "geotransform": [
+          496785.0,
+          30.0,
+          0.0,
+          5435415.0,
+          0.0,
+          -30.0
+        ],
+        "height": 61,
+        "mask_flags": [
+          8
+        ],
+        "native_band_order": [
+          1
+        ],
+        "nodata": [
+          0.0
+        ],
+        "offset": [
+          -10.0
+        ],
+        "radiometric_application": "none",
+        "scale": [
+          0.25
+        ],
+        "width": 73
+      },
+      "oracle_selections": [
+        {
+          "comparison_reference": null,
+          "independent_formula_sha256": "20665d808900666db7ca7aa7f41733885074404fb1c02f4c4a06e338bd72d4d6",
+          "kind": "full",
+          "layout": "little-endian-bip",
+          "level": 0,
+          "oracle": {
+            "bytes": 4453,
+            "path": "oracles/tiff-classic-le-strip-u8-c1-none.full.bip",
+            "sha256": "20665d808900666db7ca7aa7f41733885074404fb1c02f4c4a06e338bd72d4d6"
+          },
+          "oracle_basis": {
+            "kind": "seed-window",
+            "seed": 20260917
+          },
+          "producer": {
+            "name": "GDAL",
+            "observed_driver": "GTiff",
+            "required_driver": "GTiff",
+            "version": "GDAL 3.8.4"
+          },
+          "tolerance": {
+            "absolute": 0.0,
+            "kind": "exact",
+            "observed_max_absolute": 0.0,
+            "observed_psnr_db": null,
+            "observed_relative_full_scale": 0.0,
+            "psnr_db_min": null,
+            "relative_full_scale": 0.0
+          },
+          "window": [
+            0,
+            0,
+            73,
+            61
+          ]
+        }
+      ],
+      "structure": {
+        "block": [
+          73,
+          61
+        ],
+        "byte_order": "little",
+        "code_block": null,
+        "component_structure": [
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          }
+        ],
+        "components": 1,
+        "compression": "none",
+        "container": "classic-tiff",
+        "dtype": "uint8",
+        "format_family": "geotiff",
+        "geo_jp2": null,
+        "gml_jp2": null,
+        "height": 61,
+        "levels": 1,
+        "organization": "strip",
+        "planar_configuration": "contiguous",
+        "predictor": "none",
+        "progression": null,
+        "quality": null,
+        "sample_bits": 8,
+        "wavelet_transform": null,
+        "width": 73
+      }
+    },
+    {
+      "artifact": {
+        "bytes": 54371,
+        "path": "tiff-classic-be-tile-u8-c3-lzw-p2.tif",
+        "sha256": "1d95d68a6c7e409907789823cbfcd6985331c14c88f46c83a141cfaa75f60b1b"
+      },
+      "expectation": {
+        "destination_mutation": "expected-output",
+        "expected_error": null,
+        "failure_phase": null,
+        "outcome": "success",
+        "support_classification": "required"
+      },
+      "generation": {
+        "command": [
+          "python3",
+          "scripts/generate_f1_corpus.py",
+          "--compact"
+        ],
+        "driver": "GTiff",
+        "inputs": [
+          {
+            "bytes": 42535,
+            "path": "../../../scripts/generate_f1_corpus.py",
+            "sha256": "dbadaa55b54841191784438ea73585d428c4c489f10fdc7e8ccaee117ff6ced4"
+          }
+        ],
+        "kind": "generation",
+        "options": [
+          "BIGTIFF=NO",
+          "ENDIANNESS=BIG",
+          "INTERLEAVE=PIXEL",
+          "COMPRESS=LZW",
+          "NUM_THREADS=1",
+          "TILED=YES",
+          "BLOCKXSIZE=64",
+          "BLOCKYSIZE=64",
+          "PREDICTOR=2"
+        ],
+        "seed": 20260917
+      },
+      "id": "f1.tiff-classic-be-tile-u8-c3-lzw-p2",
+      "metadata_expectation": {
+        "area_or_point": "Point",
+        "bands": 3,
+        "color_interpretation": [
+          "Red",
+          "Green",
+          "Blue"
+        ],
+        "crs_authority": "32610",
+        "geotransform": [
+          496785.0,
+          30.0,
+          0.0,
+          5435415.0,
+          0.0,
+          -30.0
+        ],
+        "height": 99,
+        "mask_flags": [
+          8,
+          8,
+          8
+        ],
+        "native_band_order": [
+          1,
+          2,
+          3
+        ],
+        "nodata": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "offset": [
+          -10.0,
+          -10.0,
+          -10.0
+        ],
+        "radiometric_application": "none",
+        "scale": [
+          0.25,
+          0.25,
+          0.25
+        ],
+        "width": 131
+      },
+      "oracle_selections": [
+        {
+          "comparison_reference": null,
+          "independent_formula_sha256": "39552cddbc4687de95c2ee6f41fdcdc0c5fcc218159ffcd0e288b8fa1b747090",
+          "kind": "full",
+          "layout": "little-endian-bip",
+          "level": 0,
+          "oracle": {
+            "bytes": 38907,
+            "path": "oracles/tiff-classic-be-tile-u8-c3-lzw-p2.full.bip",
+            "sha256": "39552cddbc4687de95c2ee6f41fdcdc0c5fcc218159ffcd0e288b8fa1b747090"
+          },
+          "oracle_basis": {
+            "kind": "seed-window",
+            "seed": 20260917
+          },
+          "producer": {
+            "name": "GDAL",
+            "observed_driver": "GTiff",
+            "required_driver": "GTiff",
+            "version": "GDAL 3.8.4"
+          },
+          "tolerance": {
+            "absolute": 0.0,
+            "kind": "exact",
+            "observed_max_absolute": 0.0,
+            "observed_psnr_db": null,
+            "observed_relative_full_scale": 0.0,
+            "psnr_db_min": null,
+            "relative_full_scale": 0.0
+          },
+          "window": [
+            0,
+            0,
+            131,
+            99
+          ]
+        },
+        {
+          "comparison_reference": null,
+          "independent_formula_sha256": "f42b34ee5028b55e35bc5bc5c3c5a806c1669bbce57f15f6683bb0509f549e5e",
+          "kind": "odd",
+          "layout": "little-endian-bip",
+          "level": 0,
+          "oracle": {
+            "bytes": 9555,
+            "path": "oracles/tiff-classic-be-tile-u8-c3-lzw-p2.odd.bip",
+            "sha256": "f42b34ee5028b55e35bc5bc5c3c5a806c1669bbce57f15f6683bb0509f549e5e"
+          },
+          "oracle_basis": {
+            "kind": "seed-window",
+            "seed": 20260917
+          },
+          "producer": {
+            "name": "GDAL",
+            "observed_driver": "GTiff",
+            "required_driver": "GTiff",
+            "version": "GDAL 3.8.4"
+          },
+          "tolerance": {
+            "absolute": 0.0,
+            "kind": "exact",
+            "observed_max_absolute": 0.0,
+            "observed_psnr_db": null,
+            "observed_relative_full_scale": 0.0,
+            "psnr_db_min": null,
+            "relative_full_scale": 0.0
+          },
+          "window": [
+            7,
+            9,
+            65,
+            49
+          ]
+        },
+        {
+          "comparison_reference": null,
+          "independent_formula_sha256": "521211fde296ca030807ab85b9404a4bab5afac37589c715de2169852d2939b9",
+          "kind": "edge",
+          "layout": "little-endian-bip",
+          "level": 0,
+          "oracle": {
+            "bytes": 2511,
+            "path": "oracles/tiff-classic-be-tile-u8-c3-lzw-p2.edge.bip",
+            "sha256": "521211fde296ca030807ab85b9404a4bab5afac37589c715de2169852d2939b9"
+          },
+          "oracle_basis": {
+            "kind": "seed-window",
+            "seed": 20260917
+          },
+          "producer": {
+            "name": "GDAL",
+            "observed_driver": "GTiff",
+            "required_driver": "GTiff",
+            "version": "GDAL 3.8.4"
+          },
+          "tolerance": {
+            "absolute": 0.0,
+            "kind": "exact",
+            "observed_max_absolute": 0.0,
+            "observed_psnr_db": null,
+            "observed_relative_full_scale": 0.0,
+            "psnr_db_min": null,
+            "relative_full_scale": 0.0
+          },
+          "window": [
+            100,
+            72,
+            31,
+            27
+          ]
+        },
+        {
+          "comparison_reference": null,
+          "independent_formula_sha256": "8e64c8945c6d331715f4f11e7f1069bfa00bc9e5b9ec4ba2e7744e5105175cbf",
+          "kind": "physical-boundary-crossing",
+          "layout": "little-endian-bip",
+          "level": 0,
+          "oracle": {
+            "bytes": 2697,
+            "path": "oracles/tiff-classic-be-tile-u8-c3-lzw-p2.physical-boundary-crossing.bip",
+            "sha256": "8e64c8945c6d331715f4f11e7f1069bfa00bc9e5b9ec4ba2e7744e5105175cbf"
+          },
+          "oracle_basis": {
+            "kind": "seed-window",
+            "seed": 20260917
+          },
+          "producer": {
+            "name": "GDAL",
+            "observed_driver": "GTiff",
+            "required_driver": "GTiff",
+            "version": "GDAL 3.8.4"
+          },
+          "tolerance": {
+            "absolute": 0.0,
+            "kind": "exact",
+            "observed_max_absolute": 0.0,
+            "observed_psnr_db": null,
+            "observed_relative_full_scale": 0.0,
+            "psnr_db_min": null,
+            "relative_full_scale": 0.0
+          },
+          "window": [
+            55,
+            51,
+            31,
+            29
+          ]
+        }
+      ],
+      "structure": {
+        "block": [
+          64,
+          64
+        ],
+        "byte_order": "big",
+        "code_block": null,
+        "component_structure": [
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          },
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          },
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          }
+        ],
+        "components": 3,
+        "compression": "lzw",
+        "container": "classic-tiff",
+        "dtype": "uint8",
+        "format_family": "geotiff",
+        "geo_jp2": null,
+        "gml_jp2": null,
+        "height": 99,
+        "levels": 1,
+        "organization": "tile",
+        "planar_configuration": "contiguous",
+        "predictor": "horizontal",
+        "progression": null,
+        "quality": null,
+        "sample_bits": 8,
+        "wavelet_transform": null,
+        "width": 131
+      }
+    },
+    {
+      "artifact": {
+        "bytes": 33050,
+        "path": "tiff-classic-le-strip-u8-c4-deflate-p2.tif",
+        "sha256": "9fc0c718c909d20443071f3b6708a5d6ca627e5573647b33dedb52f46e93ef11"
+      },
+      "expectation": {
+        "destination_mutation": "expected-output",
+        "expected_error": null,
+        "failure_phase": null,
+        "outcome": "success",
+        "support_classification": "required"
+      },
+      "generation": {
+        "command": [
+          "python3",
+          "scripts/generate_f1_corpus.py",
+          "--compact"
+        ],
+        "driver": "GTiff",
+        "inputs": [
+          {
+            "bytes": 42535,
+            "path": "../../../scripts/generate_f1_corpus.py",
+            "sha256": "dbadaa55b54841191784438ea73585d428c4c489f10fdc7e8ccaee117ff6ced4"
+          }
+        ],
+        "kind": "generation",
+        "options": [
+          "BIGTIFF=NO",
+          "ENDIANNESS=LITTLE",
+          "INTERLEAVE=PIXEL",
+          "COMPRESS=DEFLATE",
+          "NUM_THREADS=1",
+          "TILED=NO",
+          "BLOCKYSIZE=83",
+          "PREDICTOR=2"
+        ],
+        "seed": 20260917
+      },
+      "id": "f1.tiff-classic-le-strip-u8-c4-deflate-p2",
+      "metadata_expectation": {
+        "area_or_point": "Area",
+        "bands": 4,
+        "color_interpretation": [
+          "Red",
+          "Green",
+          "Blue",
+          "Alpha"
+        ],
+        "crs_authority": "32610",
+        "geotransform": [
+          496785.0,
+          30.0,
+          0.0,
+          5435415.0,
+          0.0,
+          -30.0
+        ],
+        "height": 83,
+        "mask_flags": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "native_band_order": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "nodata": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "offset": [
+          -10.0,
+          -10.0,
+          -10.0,
+          -10.0
+        ],
+        "radiometric_application": "none",
+        "scale": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "width": 97
+      },
+      "oracle_selections": [
+        {
+          "comparison_reference": null,
+          "independent_formula_sha256": "4a3c7357929748b0f5c05d415b16e413e71072e826d0a0d5c67bb9953cb8b5ef",
+          "kind": "full",
+          "layout": "little-endian-bip",
+          "level": 0,
+          "oracle": {
+            "bytes": 32204,
+            "path": "oracles/tiff-classic-le-strip-u8-c4-deflate-p2.full.bip",
+            "sha256": "4a3c7357929748b0f5c05d415b16e413e71072e826d0a0d5c67bb9953cb8b5ef"
+          },
+          "oracle_basis": {
+            "kind": "seed-window",
+            "seed": 20260917
+          },
+          "producer": {
+            "name": "GDAL",
+            "observed_driver": "GTiff",
+            "required_driver": "GTiff",
+            "version": "GDAL 3.8.4"
+          },
+          "tolerance": {
+            "absolute": 0.0,
+            "kind": "exact",
+            "observed_max_absolute": 0.0,
+            "observed_psnr_db": null,
+            "observed_relative_full_scale": 0.0,
+            "psnr_db_min": null,
+            "relative_full_scale": 0.0
+          },
+          "window": [
+            0,
+            0,
+            97,
+            83
+          ]
+        }
+      ],
+      "structure": {
+        "block": [
+          97,
+          83
+        ],
+        "byte_order": "little",
+        "code_block": null,
+        "component_structure": [
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          },
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          },
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          },
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          }
+        ],
+        "components": 4,
+        "compression": "deflate",
+        "container": "classic-tiff",
+        "dtype": "uint8",
+        "format_family": "geotiff",
+        "geo_jp2": null,
+        "gml_jp2": null,
+        "height": 83,
+        "levels": 1,
+        "organization": "strip",
+        "planar_configuration": "contiguous",
+        "predictor": "horizontal",
+        "progression": null,
+        "quality": null,
+        "sample_bits": 8,
+        "wavelet_transform": null,
+        "width": 97
+      }
+    },
+    {
+      "artifact": {
+        "bytes": 49732,
+        "path": "tiff-classic-be-tile-u16-c1-none.tif",
+        "sha256": "5726f6b0c65c303878280aad8975bb8a6fc592b8712556a5333a8a37f86faa25"
+      },
+      "expectation": {
+        "destination_mutation": "expected-output",
+        "expected_error": null,
+        "failure_phase": null,
+        "outcome": "success",
+        "support_classification": "required"
+      },
+      "generation": {
+        "command": [
+          "python3",
+          "scripts/generate_f1_corpus.py",
+          "--compact"
+        ],
+        "driver": "GTiff",
+        "inputs": [
+          {
+            "bytes": 42535,
+            "path": "../../../scripts/generate_f1_corpus.py",
+            "sha256": "dbadaa55b54841191784438ea73585d428c4c489f10fdc7e8ccaee117ff6ced4"
+          }
+        ],
+        "kind": "generation",
+        "options": [
+          "BIGTIFF=NO",
+          "ENDIANNESS=BIG",
+          "INTERLEAVE=PIXEL",
+          "COMPRESS=NONE",
+          "NUM_THREADS=1",
+          "TILED=YES",
+          "BLOCKXSIZE=64",
+          "BLOCKYSIZE=64"
+        ],
+        "seed": 20260917
+      },
+      "id": "f1.tiff-classic-be-tile-u16-c1-none",
+      "metadata_expectation": {
+        "area_or_point": "Area",
+        "bands": 1,
+        "color_interpretation": [
+          "Gray"
+        ],
+        "crs_authority": "32610",
+        "geotransform": [
+          496785.0,
+          30.0,
+          0.0,
+          5435415.0,
+          0.0,
+          -30.0
+        ],
+        "height": 101,
+        "mask_flags": [
+          8
+        ],
+        "native_band_order": [
+          1
+        ],
+        "nodata": [
+          0.0
+        ],
+        "offset": [
+          -10.0
+        ],
+        "radiometric_application": "none",
+        "scale": [
+          0.25
+        ],
+        "width": 129
+      },
+      "oracle_selections": [
+        {
+          "comparison_reference": null,
+          "independent_formula_sha256": "f91be01f55a2b4c1fb085d721aaf9f9b6a3dd32fef03376893295f7d89d92c6b",
+          "kind": "full",
+          "layout": "little-endian-bip",
+          "level": 0,
+          "oracle": {
+            "bytes": 26058,
+            "path": "oracles/tiff-classic-be-tile-u16-c1-none.full.bip",
+            "sha256": "f91be01f55a2b4c1fb085d721aaf9f9b6a3dd32fef03376893295f7d89d92c6b"
+          },
+          "oracle_basis": {
+            "kind": "seed-window",
+            "seed": 20260917
+          },
+          "producer": {
+            "name": "GDAL",
+            "observed_driver": "GTiff",
+            "required_driver": "GTiff",
+            "version": "GDAL 3.8.4"
+          },
+          "tolerance": {
+            "absolute": 0.0,
+            "kind": "exact",
+            "observed_max_absolute": 0.0,
+            "observed_psnr_db": null,
+            "observed_relative_full_scale": 0.0,
+            "psnr_db_min": null,
+            "relative_full_scale": 0.0
+          },
+          "window": [
+            0,
+            0,
+            129,
+            101
+          ]
+        }
+      ],
+      "structure": {
+        "block": [
+          64,
+          64
+        ],
+        "byte_order": "big",
+        "code_block": null,
+        "component_structure": [
+          {
+            "bits": 16,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          }
+        ],
+        "components": 1,
+        "compression": "none",
+        "container": "classic-tiff",
+        "dtype": "uint16",
+        "format_family": "geotiff",
+        "geo_jp2": null,
+        "gml_jp2": null,
+        "height": 101,
+        "levels": 1,
+        "organization": "tile",
+        "planar_configuration": "contiguous",
+        "predictor": "none",
+        "progression": null,
+        "quality": null,
+        "sample_bits": 16,
+        "wavelet_transform": null,
+        "width": 129
+      }
+    },
+    {
+      "artifact": {
+        "bytes": 144763,
+        "path": "tiff-bigtiff-le-strip-u16-c3-lzw-p2-overview.tif",
+        "sha256": "0f22ea56bd51db910c650d9203071e0b16d4ab75aaada8f4cbbd9bd39bcc846e"
+      },
+      "expectation": {
+        "destination_mutation": "expected-output",
+        "expected_error": null,
+        "failure_phase": null,
+        "outcome": "success",
+        "support_classification": "required"
+      },
+      "generation": {
+        "command": [
+          "python3",
+          "scripts/generate_f1_corpus.py",
+          "--compact"
+        ],
+        "driver": "GTiff",
+        "inputs": [
+          {
+            "bytes": 42535,
+            "path": "../../../scripts/generate_f1_corpus.py",
+            "sha256": "dbadaa55b54841191784438ea73585d428c4c489f10fdc7e8ccaee117ff6ced4"
+          }
+        ],
+        "kind": "generation",
+        "options": [
+          "BIGTIFF=YES",
+          "ENDIANNESS=LITTLE",
+          "INTERLEAVE=PIXEL",
+          "COMPRESS=LZW",
+          "NUM_THREADS=1",
+          "TILED=NO",
+          "BLOCKYSIZE=103",
+          "PREDICTOR=2"
+        ],
+        "seed": 20260917
+      },
+      "id": "f1.tiff-bigtiff-le-strip-u16-c3-lzw-p2-overview",
+      "metadata_expectation": {
+        "area_or_point": "Area",
+        "bands": 3,
+        "color_interpretation": [
+          "Red",
+          "Green",
+          "Blue"
+        ],
+        "crs_authority": "32610",
+        "geotransform": [
+          496785.0,
+          30.0,
+          0.0,
+          5435415.0,
+          0.0,
+          -30.0
+        ],
+        "height": 103,
+        "mask_flags": [
+          8,
+          8,
+          8
+        ],
+        "native_band_order": [
+          1,
+          2,
+          3
+        ],
+        "nodata": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "offset": [
+          -10.0,
+          -10.0,
+          -10.0
+        ],
+        "radiometric_application": "none",
+        "scale": [
+          0.25,
+          0.25,
+          0.25
+        ],
+        "width": 135
+      },
+      "oracle_selections": [
+        {
+          "comparison_reference": null,
+          "independent_formula_sha256": "4b9a67fdae39cbde3abb62f08708dda5548dbc8ed1f092a6f24f0658109e60df",
+          "kind": "full",
+          "layout": "little-endian-bip",
+          "level": 0,
+          "oracle": {
+            "bytes": 83430,
+            "path": "oracles/tiff-bigtiff-le-strip-u16-c3-lzw-p2-overview.full.bip",
+            "sha256": "4b9a67fdae39cbde3abb62f08708dda5548dbc8ed1f092a6f24f0658109e60df"
+          },
+          "oracle_basis": {
+            "kind": "seed-window",
+            "seed": 20260917
+          },
+          "producer": {
+            "name": "GDAL",
+            "observed_driver": "GTiff",
+            "required_driver": "GTiff",
+            "version": "GDAL 3.8.4"
+          },
+          "tolerance": {
+            "absolute": 0.0,
+            "kind": "exact",
+            "observed_max_absolute": 0.0,
+            "observed_psnr_db": null,
+            "observed_relative_full_scale": 0.0,
+            "psnr_db_min": null,
+            "relative_full_scale": 0.0
+          },
+          "window": [
+            0,
+            0,
+            135,
+            103
+          ]
+        },
+        {
+          "comparison_reference": null,
+          "independent_formula_sha256": "8f44c844d68f8f6fda8afbcb8262075eeb2574bf5479be1b8732162fb0e8bea7",
+          "kind": "overview",
+          "layout": "little-endian-bip",
+          "level": 1,
+          "oracle": {
+            "bytes": 21216,
+            "path": "oracles/tiff-bigtiff-le-strip-u16-c3-lzw-p2-overview.overview.bip",
+            "sha256": "8f44c844d68f8f6fda8afbcb8262075eeb2574bf5479be1b8732162fb0e8bea7"
+          },
+          "oracle_basis": {
+            "kind": "seed-window",
+            "seed": 20260917
+          },
+          "producer": {
+            "name": "GDAL",
+            "observed_driver": "GTiff",
+            "required_driver": "GTiff",
+            "version": "GDAL 3.8.4"
+          },
+          "tolerance": {
+            "absolute": 0.0,
+            "kind": "exact",
+            "observed_max_absolute": 0.0,
+            "observed_psnr_db": null,
+            "observed_relative_full_scale": 0.0,
+            "psnr_db_min": null,
+            "relative_full_scale": 0.0
+          },
+          "window": [
+            0,
+            0,
+            68,
+            52
+          ]
+        }
+      ],
+      "structure": {
+        "block": [
+          135,
+          103
+        ],
+        "byte_order": "little",
+        "code_block": null,
+        "component_structure": [
+          {
+            "bits": 16,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          },
+          {
+            "bits": 16,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          },
+          {
+            "bits": 16,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          }
+        ],
+        "components": 3,
+        "compression": "lzw",
+        "container": "bigtiff",
+        "dtype": "uint16",
+        "format_family": "geotiff",
+        "geo_jp2": null,
+        "gml_jp2": null,
+        "height": 103,
+        "levels": 2,
+        "organization": "strip",
+        "planar_configuration": "contiguous",
+        "predictor": "horizontal",
+        "progression": null,
+        "quality": null,
+        "sample_bits": 16,
+        "wavelet_transform": null,
+        "width": 135
+      }
+    },
+    {
+      "artifact": {
+        "bytes": 98518,
+        "path": "tiff-classic-be-tile-u16-c4-deflate-p2.tif",
+        "sha256": "801acb17a91dbd8df1bf4099121fe6a40b506b94185825250fa55c3d64782b19"
+      },
+      "expectation": {
+        "destination_mutation": "expected-output",
+        "expected_error": null,
+        "failure_phase": null,
+        "outcome": "success",
+        "support_classification": "required"
+      },
+      "generation": {
+        "command": [
+          "python3",
+          "scripts/generate_f1_corpus.py",
+          "--compact"
+        ],
+        "driver": "GTiff",
+        "inputs": [
+          {
+            "bytes": 42535,
+            "path": "../../../scripts/generate_f1_corpus.py",
+            "sha256": "dbadaa55b54841191784438ea73585d428c4c489f10fdc7e8ccaee117ff6ced4"
+          }
+        ],
+        "kind": "generation",
+        "options": [
+          "BIGTIFF=NO",
+          "ENDIANNESS=BIG",
+          "INTERLEAVE=PIXEL",
+          "COMPRESS=DEFLATE",
+          "NUM_THREADS=1",
+          "TILED=YES",
+          "BLOCKXSIZE=64",
+          "BLOCKYSIZE=64",
+          "PREDICTOR=2"
+        ],
+        "seed": 20260917
+      },
+      "id": "f1.tiff-classic-be-tile-u16-c4-deflate-p2",
+      "metadata_expectation": {
+        "area_or_point": "Area",
+        "bands": 4,
+        "color_interpretation": [
+          "Red",
+          "Green",
+          "Blue",
+          "Alpha"
+        ],
+        "crs_authority": "32610",
+        "geotransform": [
+          496785.0,
+          30.0,
+          0.0,
+          5435415.0,
+          0.0,
+          -30.0
+        ],
+        "height": 95,
+        "mask_flags": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "native_band_order": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "nodata": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "offset": [
+          -10.0,
+          -10.0,
+          -10.0,
+          -10.0
+        ],
+        "radiometric_application": "none",
+        "scale": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "width": 127
+      },
+      "oracle_selections": [
+        {
+          "comparison_reference": null,
+          "independent_formula_sha256": "60f719ac5ee874909696f8a7ca2790a222e62d4346419c957f814f37f496ebc3",
+          "kind": "full",
+          "layout": "little-endian-bip",
+          "level": 0,
+          "oracle": {
+            "bytes": 96520,
+            "path": "oracles/tiff-classic-be-tile-u16-c4-deflate-p2.full.bip",
+            "sha256": "60f719ac5ee874909696f8a7ca2790a222e62d4346419c957f814f37f496ebc3"
+          },
+          "oracle_basis": {
+            "kind": "seed-window",
+            "seed": 20260917
+          },
+          "producer": {
+            "name": "GDAL",
+            "observed_driver": "GTiff",
+            "required_driver": "GTiff",
+            "version": "GDAL 3.8.4"
+          },
+          "tolerance": {
+            "absolute": 0.0,
+            "kind": "exact",
+            "observed_max_absolute": 0.0,
+            "observed_psnr_db": null,
+            "observed_relative_full_scale": 0.0,
+            "psnr_db_min": null,
+            "relative_full_scale": 0.0
+          },
+          "window": [
+            0,
+            0,
+            127,
+            95
+          ]
+        }
+      ],
+      "structure": {
+        "block": [
+          64,
+          64
+        ],
+        "byte_order": "big",
+        "code_block": null,
+        "component_structure": [
+          {
+            "bits": 16,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          },
+          {
+            "bits": 16,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          },
+          {
+            "bits": 16,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          },
+          {
+            "bits": 16,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          }
+        ],
+        "components": 4,
+        "compression": "deflate",
+        "container": "classic-tiff",
+        "dtype": "uint16",
+        "format_family": "geotiff",
+        "geo_jp2": null,
+        "gml_jp2": null,
+        "height": 95,
+        "levels": 1,
+        "organization": "tile",
+        "planar_configuration": "contiguous",
+        "predictor": "horizontal",
+        "progression": null,
+        "quality": null,
+        "sample_bits": 16,
+        "wavelet_transform": null,
+        "width": 127
+      }
+    },
+    {
+      "artifact": {
+        "bytes": 24948,
+        "path": "tiff-classic-le-tile-f32-c1-deflate-p3.tif",
+        "sha256": "cb361fd48813542857ccc99e20b2348599dfa45e80aa4d9fdfbddac8f789553d"
+      },
+      "expectation": {
+        "destination_mutation": "expected-output",
+        "expected_error": null,
+        "failure_phase": null,
+        "outcome": "success",
+        "support_classification": "required"
+      },
+      "generation": {
+        "command": [
+          "python3",
+          "scripts/generate_f1_corpus.py",
+          "--compact"
+        ],
+        "driver": "GTiff",
+        "inputs": [
+          {
+            "bytes": 42535,
+            "path": "../../../scripts/generate_f1_corpus.py",
+            "sha256": "dbadaa55b54841191784438ea73585d428c4c489f10fdc7e8ccaee117ff6ced4"
+          }
+        ],
+        "kind": "generation",
+        "options": [
+          "BIGTIFF=NO",
+          "ENDIANNESS=LITTLE",
+          "INTERLEAVE=PIXEL",
+          "COMPRESS=DEFLATE",
+          "NUM_THREADS=1",
+          "TILED=YES",
+          "BLOCKXSIZE=64",
+          "BLOCKYSIZE=64",
+          "PREDICTOR=3"
+        ],
+        "seed": 20260917
+      },
+      "id": "f1.tiff-classic-le-tile-f32-c1-deflate-p3",
+      "metadata_expectation": {
+        "area_or_point": "Area",
+        "bands": 1,
+        "color_interpretation": [
+          "Gray"
+        ],
+        "crs_authority": "32610",
+        "geotransform": [
+          496785.0,
+          30.0,
+          0.0,
+          5435415.0,
+          0.0,
+          -30.0
+        ],
+        "height": 91,
+        "mask_flags": [
+          8
+        ],
+        "native_band_order": [
+          1
+        ],
+        "nodata": [
+          0.0
+        ],
+        "offset": [
+          -10.0
+        ],
+        "radiometric_application": "none",
+        "scale": [
+          0.25
+        ],
+        "width": 133
+      },
+      "oracle_selections": [
+        {
+          "comparison_reference": null,
+          "independent_formula_sha256": "3a398565a7db5ca1b4f21a0abbd26d245f63d920a8a314782eedc497e7057d3e",
+          "kind": "full",
+          "layout": "little-endian-bip",
+          "level": 0,
+          "oracle": {
+            "bytes": 48412,
+            "path": "oracles/tiff-classic-le-tile-f32-c1-deflate-p3.full.bip",
+            "sha256": "3a398565a7db5ca1b4f21a0abbd26d245f63d920a8a314782eedc497e7057d3e"
+          },
+          "oracle_basis": {
+            "kind": "seed-window",
+            "seed": 20260917
+          },
+          "producer": {
+            "name": "GDAL",
+            "observed_driver": "GTiff",
+            "required_driver": "GTiff",
+            "version": "GDAL 3.8.4"
+          },
+          "tolerance": {
+            "absolute": 0.0,
+            "kind": "exact",
+            "observed_max_absolute": 0.0,
+            "observed_psnr_db": null,
+            "observed_relative_full_scale": 0.0,
+            "psnr_db_min": null,
+            "relative_full_scale": 0.0
+          },
+          "window": [
+            0,
+            0,
+            133,
+            91
+          ]
+        }
+      ],
+      "structure": {
+        "block": [
+          64,
+          64
+        ],
+        "byte_order": "little",
+        "code_block": null,
+        "component_structure": [
+          {
+            "bits": 32,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          }
+        ],
+        "components": 1,
+        "compression": "deflate",
+        "container": "classic-tiff",
+        "dtype": "float32",
+        "format_family": "geotiff",
+        "geo_jp2": null,
+        "gml_jp2": null,
+        "height": 91,
+        "levels": 1,
+        "organization": "tile",
+        "planar_configuration": "contiguous",
+        "predictor": "floating-point",
+        "progression": null,
+        "quality": null,
+        "sample_bits": 32,
+        "wavelet_transform": null,
+        "width": 133
+      }
+    },
+    {
+      "artifact": {
+        "bytes": 113823,
+        "path": "tiff-classic-le-tile-u16-c3-separate-lzw-p2.tif",
+        "sha256": "29c627d759630cb6c732ee293be4f259103c4d44a7f05ddc5c9db19d66fc256f"
+      },
+      "expectation": {
+        "destination_mutation": "expected-output",
+        "expected_error": null,
+        "failure_phase": null,
+        "outcome": "success",
+        "support_classification": "required"
+      },
+      "generation": {
+        "command": [
+          "python3",
+          "scripts/generate_f1_corpus.py",
+          "--compact"
+        ],
+        "driver": "GTiff",
+        "inputs": [
+          {
+            "bytes": 42535,
+            "path": "../../../scripts/generate_f1_corpus.py",
+            "sha256": "dbadaa55b54841191784438ea73585d428c4c489f10fdc7e8ccaee117ff6ced4"
+          }
+        ],
+        "kind": "generation",
+        "options": [
+          "BIGTIFF=NO",
+          "ENDIANNESS=LITTLE",
+          "INTERLEAVE=BAND",
+          "COMPRESS=LZW",
+          "NUM_THREADS=1",
+          "TILED=YES",
+          "BLOCKXSIZE=64",
+          "BLOCKYSIZE=64",
+          "PREDICTOR=2"
+        ],
+        "seed": 20260917
+      },
+      "id": "f1.tiff-classic-le-tile-u16-c3-separate-lzw-p2",
+      "metadata_expectation": {
+        "area_or_point": "Area",
+        "bands": 3,
+        "color_interpretation": [
+          "Red",
+          "Green",
+          "Blue"
+        ],
+        "crs_authority": "32610",
+        "geotransform": [
+          496785.0,
+          30.0,
+          0.0,
+          5435415.0,
+          0.0,
+          -30.0
+        ],
+        "height": 105,
+        "mask_flags": [
+          8,
+          8,
+          8
+        ],
+        "native_band_order": [
+          1,
+          2,
+          3
+        ],
+        "nodata": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "offset": [
+          -10.0,
+          -10.0,
+          -10.0
+        ],
+        "radiometric_application": "none",
+        "scale": [
+          0.25,
+          0.25,
+          0.25
+        ],
+        "width": 139
+      },
+      "oracle_selections": [
+        {
+          "comparison_reference": null,
+          "independent_formula_sha256": "c0e9717e9ab35cef30d33e54568fd851b36027297e58b81207ba195137a85a9e",
+          "kind": "full",
+          "layout": "little-endian-bip",
+          "level": 0,
+          "oracle": {
+            "bytes": 87570,
+            "path": "oracles/tiff-classic-le-tile-u16-c3-separate-lzw-p2.full.bip",
+            "sha256": "c0e9717e9ab35cef30d33e54568fd851b36027297e58b81207ba195137a85a9e"
+          },
+          "oracle_basis": {
+            "kind": "seed-window",
+            "seed": 20260917
+          },
+          "producer": {
+            "name": "GDAL",
+            "observed_driver": "GTiff",
+            "required_driver": "GTiff",
+            "version": "GDAL 3.8.4"
+          },
+          "tolerance": {
+            "absolute": 0.0,
+            "kind": "exact",
+            "observed_max_absolute": 0.0,
+            "observed_psnr_db": null,
+            "observed_relative_full_scale": 0.0,
+            "psnr_db_min": null,
+            "relative_full_scale": 0.0
+          },
+          "window": [
+            0,
+            0,
+            139,
+            105
+          ]
+        }
+      ],
+      "structure": {
+        "block": [
+          64,
+          64
+        ],
+        "byte_order": "little",
+        "code_block": null,
+        "component_structure": [
+          {
+            "bits": 16,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          },
+          {
+            "bits": 16,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          },
+          {
+            "bits": 16,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          }
+        ],
+        "components": 3,
+        "compression": "lzw",
+        "container": "classic-tiff",
+        "dtype": "uint16",
+        "format_family": "geotiff",
+        "geo_jp2": null,
+        "gml_jp2": null,
+        "height": 105,
+        "levels": 1,
+        "organization": "tile",
+        "planar_configuration": "separate",
+        "predictor": "horizontal",
+        "progression": null,
+        "quality": null,
+        "sample_bits": 16,
+        "wavelet_transform": null,
+        "width": 139
+      }
+    },
+    {
+      "artifact": {
+        "bytes": 91551,
+        "path": "tiff-probe-zstd-le-tile-u16-c3-p2.tif",
+        "sha256": "9d137f09d5320efd45e83b6d9ff284c06ce1841df27da1420f98ac8e98267895"
+      },
+      "expectation": {
+        "destination_mutation": "expected-output",
+        "expected_error": null,
+        "failure_phase": null,
+        "outcome": "success",
+        "support_classification": "qualified-candidate"
+      },
+      "generation": {
+        "command": [
+          "python3",
+          "scripts/generate_f1_corpus.py",
+          "--compact"
+        ],
+        "driver": "GTiff",
+        "inputs": [
+          {
+            "bytes": 42535,
+            "path": "../../../scripts/generate_f1_corpus.py",
+            "sha256": "dbadaa55b54841191784438ea73585d428c4c489f10fdc7e8ccaee117ff6ced4"
+          }
+        ],
+        "kind": "generation",
+        "options": [
+          "BIGTIFF=NO",
+          "ENDIANNESS=LITTLE",
+          "INTERLEAVE=PIXEL",
+          "COMPRESS=ZSTD",
+          "NUM_THREADS=1",
+          "TILED=YES",
+          "BLOCKXSIZE=64",
+          "BLOCKYSIZE=64",
+          "PREDICTOR=2"
+        ],
+        "seed": 20260917
+      },
+      "id": "f1.tiff-probe-zstd-le-tile-u16-c3-p2",
+      "metadata_expectation": {
+        "area_or_point": "Area",
+        "bands": 3,
+        "color_interpretation": [
+          "Red",
+          "Green",
+          "Blue"
+        ],
+        "crs_authority": "32610",
+        "geotransform": [
+          496785.0,
+          30.0,
+          0.0,
+          5435415.0,
+          0.0,
+          -30.0
+        ],
+        "height": 109,
+        "mask_flags": [
+          8,
+          8,
+          8
+        ],
+        "native_band_order": [
+          1,
+          2,
+          3
+        ],
+        "nodata": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "offset": [
+          -10.0,
+          -10.0,
+          -10.0
+        ],
+        "radiometric_application": "none",
+        "scale": [
+          0.25,
+          0.25,
+          0.25
+        ],
+        "width": 137
+      },
+      "oracle_selections": [
+        {
+          "comparison_reference": null,
+          "independent_formula_sha256": "e9ad80dfcd424952c397169e935bb58792cdf011e5927d8da6b6c13bc0c70f04",
+          "kind": "full",
+          "layout": "little-endian-bip",
+          "level": 0,
+          "oracle": {
+            "bytes": 89598,
+            "path": "oracles/tiff-probe-zstd-le-tile-u16-c3-p2.full.bip",
+            "sha256": "e9ad80dfcd424952c397169e935bb58792cdf011e5927d8da6b6c13bc0c70f04"
+          },
+          "oracle_basis": {
+            "kind": "seed-window",
+            "seed": 20260917
+          },
+          "producer": {
+            "name": "GDAL",
+            "observed_driver": "GTiff",
+            "required_driver": "GTiff",
+            "version": "GDAL 3.8.4"
+          },
+          "tolerance": {
+            "absolute": 0.0,
+            "kind": "exact",
+            "observed_max_absolute": 0.0,
+            "observed_psnr_db": null,
+            "observed_relative_full_scale": 0.0,
+            "psnr_db_min": null,
+            "relative_full_scale": 0.0
+          },
+          "window": [
+            0,
+            0,
+            137,
+            109
+          ]
+        }
+      ],
+      "structure": {
+        "block": [
+          64,
+          64
+        ],
+        "byte_order": "little",
+        "code_block": null,
+        "component_structure": [
+          {
+            "bits": 16,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          },
+          {
+            "bits": 16,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          },
+          {
+            "bits": 16,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          }
+        ],
+        "components": 3,
+        "compression": "zstd",
+        "container": "classic-tiff",
+        "dtype": "uint16",
+        "format_family": "geotiff",
+        "geo_jp2": null,
+        "gml_jp2": null,
+        "height": 109,
+        "levels": 1,
+        "organization": "tile",
+        "planar_configuration": "contiguous",
+        "predictor": "horizontal",
+        "progression": null,
+        "quality": null,
+        "sample_bits": 16,
+        "wavelet_transform": null,
+        "width": 137
+      }
+    },
+    {
+      "artifact": {
+        "bytes": 16627,
+        "path": "tiff-probe-packbits-be-strip-u8-c1.tif",
+        "sha256": "4c3dbdb8e40105b71a748bf034113b92d0aad1f88b9b342b3daa6786624cf898"
+      },
+      "expectation": {
+        "destination_mutation": "expected-output",
+        "expected_error": null,
+        "failure_phase": null,
+        "outcome": "success",
+        "support_classification": "qualified-candidate"
+      },
+      "generation": {
+        "command": [
+          "python3",
+          "scripts/generate_f1_corpus.py",
+          "--compact"
+        ],
+        "driver": "GTiff",
+        "inputs": [
+          {
+            "bytes": 42535,
+            "path": "../../../scripts/generate_f1_corpus.py",
+            "sha256": "dbadaa55b54841191784438ea73585d428c4c489f10fdc7e8ccaee117ff6ced4"
+          }
+        ],
+        "kind": "generation",
+        "options": [
+          "BIGTIFF=NO",
+          "ENDIANNESS=BIG",
+          "INTERLEAVE=PIXEL",
+          "COMPRESS=PACKBITS",
+          "NUM_THREADS=1",
+          "TILED=NO",
+          "BLOCKYSIZE=111"
+        ],
+        "seed": 20260917
+      },
+      "id": "f1.tiff-probe-packbits-be-strip-u8-c1",
+      "metadata_expectation": {
+        "area_or_point": "Area",
+        "bands": 1,
+        "color_interpretation": [
+          "Gray"
+        ],
+        "crs_authority": "32610",
+        "geotransform": [
+          496785.0,
+          30.0,
+          0.0,
+          5435415.0,
+          0.0,
+          -30.0
+        ],
+        "height": 111,
+        "mask_flags": [
+          8
+        ],
+        "native_band_order": [
+          1
+        ],
+        "nodata": [
+          0.0
+        ],
+        "offset": [
+          -10.0
+        ],
+        "radiometric_application": "none",
+        "scale": [
+          0.25
+        ],
+        "width": 143
+      },
+      "oracle_selections": [
+        {
+          "comparison_reference": null,
+          "independent_formula_sha256": "bfbed54ff5f444fcfdbad51ae551d1f4443a3f1975dd6d2a9f5ff1eca10ba914",
+          "kind": "full",
+          "layout": "little-endian-bip",
+          "level": 0,
+          "oracle": {
+            "bytes": 15873,
+            "path": "oracles/tiff-probe-packbits-be-strip-u8-c1.full.bip",
+            "sha256": "bfbed54ff5f444fcfdbad51ae551d1f4443a3f1975dd6d2a9f5ff1eca10ba914"
+          },
+          "oracle_basis": {
+            "kind": "seed-window",
+            "seed": 20260917
+          },
+          "producer": {
+            "name": "GDAL",
+            "observed_driver": "GTiff",
+            "required_driver": "GTiff",
+            "version": "GDAL 3.8.4"
+          },
+          "tolerance": {
+            "absolute": 0.0,
+            "kind": "exact",
+            "observed_max_absolute": 0.0,
+            "observed_psnr_db": null,
+            "observed_relative_full_scale": 0.0,
+            "psnr_db_min": null,
+            "relative_full_scale": 0.0
+          },
+          "window": [
+            0,
+            0,
+            143,
+            111
+          ]
+        }
+      ],
+      "structure": {
+        "block": [
+          143,
+          111
+        ],
+        "byte_order": "big",
+        "code_block": null,
+        "component_structure": [
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          }
+        ],
+        "components": 1,
+        "compression": "packbits",
+        "container": "classic-tiff",
+        "dtype": "uint8",
+        "format_family": "geotiff",
+        "geo_jp2": null,
+        "gml_jp2": null,
+        "height": 111,
+        "levels": 1,
+        "organization": "strip",
+        "planar_configuration": "contiguous",
+        "predictor": "none",
+        "progression": null,
+        "quality": null,
+        "sample_bits": 8,
+        "wavelet_transform": null,
+        "width": 143
+      }
+    },
+    {
+      "artifact": {
+        "bytes": 46752,
+        "path": "tiff-probe-jpeg-le-tile-u8-c3.tif",
+        "sha256": "b2f39cf239af0206e4dd7fd908ffea29823333fa72c3c205096c55230dc686e8"
+      },
+      "expectation": {
+        "destination_mutation": "expected-output",
+        "expected_error": null,
+        "failure_phase": null,
+        "outcome": "success",
+        "support_classification": "qualified-candidate"
+      },
+      "generation": {
+        "command": [
+          "python3",
+          "scripts/generate_f1_corpus.py",
+          "--compact"
+        ],
+        "driver": "GTiff",
+        "inputs": [
+          {
+            "bytes": 42535,
+            "path": "../../../scripts/generate_f1_corpus.py",
+            "sha256": "dbadaa55b54841191784438ea73585d428c4c489f10fdc7e8ccaee117ff6ced4"
+          }
+        ],
+        "kind": "generation",
+        "options": [
+          "BIGTIFF=NO",
+          "ENDIANNESS=LITTLE",
+          "INTERLEAVE=PIXEL",
+          "COMPRESS=JPEG",
+          "NUM_THREADS=1",
+          "TILED=YES",
+          "BLOCKXSIZE=64",
+          "BLOCKYSIZE=64",
+          "PHOTOMETRIC=RGB",
+          "JPEG_QUALITY=95",
+          "JPEGTABLESMODE=0"
+        ],
+        "seed": 20260917
+      },
+      "id": "f1.tiff-probe-jpeg-le-tile-u8-c3",
+      "metadata_expectation": {
+        "area_or_point": "Area",
+        "bands": 3,
+        "color_interpretation": [
+          "Red",
+          "Green",
+          "Blue"
+        ],
+        "crs_authority": "32610",
+        "geotransform": [
+          496785.0,
+          30.0,
+          0.0,
+          5435415.0,
+          0.0,
+          -30.0
+        ],
+        "height": 113,
+        "mask_flags": [
+          8,
+          8,
+          8
+        ],
+        "native_band_order": [
+          1,
+          2,
+          3
+        ],
+        "nodata": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "offset": [
+          -10.0,
+          -10.0,
+          -10.0
+        ],
+        "radiometric_application": "none",
+        "scale": [
+          0.25,
+          0.25,
+          0.25
+        ],
+        "width": 145
+      },
+      "oracle_selections": [
+        {
+          "comparison_reference": {
+            "bytes": 49155,
+            "path": "oracles/tiff-probe-jpeg-le-tile-u8-c3.full.source.bip",
+            "sha256": "84772b9b7015f5d7c541c3c18f2088fe6ce865e220ea614805d2e6e24a60ecff"
+          },
+          "independent_formula_sha256": null,
+          "kind": "full",
+          "layout": "little-endian-bip",
+          "level": 0,
+          "oracle": {
+            "bytes": 49155,
+            "path": "oracles/tiff-probe-jpeg-le-tile-u8-c3.full.bip",
+            "sha256": "16598a84d5d059ee6fbf22279051351aa5a0d6164a7070cee7292cc09b5ca0df"
+          },
+          "oracle_basis": {
+            "kind": "seed-window",
+            "seed": 20260917
+          },
+          "producer": {
+            "name": "GDAL",
+            "observed_driver": "GTiff",
+            "required_driver": "GTiff",
+            "version": "GDAL 3.8.4"
+          },
+          "tolerance": {
+            "absolute": 16.0,
+            "kind": "lossy",
+            "observed_max_absolute": 8.0,
+            "observed_psnr_db": 42.35452781891163,
+            "observed_relative_full_scale": 0.03137254901960784,
+            "psnr_db_min": 35.0,
+            "relative_full_scale": 0.063
+          },
+          "window": [
+            0,
+            0,
+            145,
+            113
+          ]
+        }
+      ],
+      "structure": {
+        "block": [
+          64,
+          64
+        ],
+        "byte_order": "little",
+        "code_block": null,
+        "component_structure": [
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          },
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          },
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          }
+        ],
+        "components": 3,
+        "compression": "jpeg",
+        "container": "classic-tiff",
+        "dtype": "uint8",
+        "format_family": "geotiff",
+        "geo_jp2": null,
+        "gml_jp2": null,
+        "height": 113,
+        "levels": 1,
+        "organization": "tile",
+        "planar_configuration": "contiguous",
+        "predictor": "none",
+        "progression": null,
+        "quality": null,
+        "sample_bits": 8,
+        "wavelet_transform": null,
+        "width": 145
+      }
+    },
+    {
+      "artifact": {
+        "bytes": 14345,
+        "path": "jp2-u8-c1-lrcp.jp2",
+        "sha256": "fd512d3e81b74db99f0db9c9a7a3e82456fbf6e646c04befb5dcaed17c1e371f"
+      },
+      "expectation": {
+        "destination_mutation": "expected-output",
+        "expected_error": null,
+        "failure_phase": null,
+        "outcome": "success",
+        "support_classification": "required"
+      },
+      "generation": {
+        "command": [
+          "python3",
+          "scripts/generate_f1_corpus.py",
+          "--compact"
+        ],
+        "driver": "JP2OpenJPEG",
+        "inputs": [
+          {
+            "bytes": 42535,
+            "path": "../../../scripts/generate_f1_corpus.py",
+            "sha256": "dbadaa55b54841191784438ea73585d428c4c489f10fdc7e8ccaee117ff6ced4"
+          }
+        ],
+        "kind": "generation",
+        "options": [
+          "CODEC=JP2",
+          "REVERSIBLE=YES",
+          "QUALITY=100",
+          "RESOLUTIONS=5",
+          "BLOCKXSIZE=64",
+          "BLOCKYSIZE=64",
+          "CODEBLOCK_WIDTH=32",
+          "CODEBLOCK_HEIGHT=32",
+          "PROGRESSION=LRCP",
+          "YCC=NO",
+          "GeoJP2=YES",
+          "GMLJP2=NO"
+        ],
+        "seed": 20260917
+      },
+      "id": "f1.jp2-u8-c1-lrcp",
+      "metadata_expectation": {
+        "area_or_point": null,
+        "bands": 1,
+        "color_interpretation": [
+          "Gray"
+        ],
+        "crs_authority": "32610",
+        "geotransform": [
+          496785.0,
+          30.0,
+          0.0,
+          5435415.0,
+          0.0,
+          -30.0
+        ],
+        "height": 96,
+        "mask_flags": [
+          1
+        ],
+        "native_band_order": [
+          1
+        ],
+        "nodata": [
+          null
+        ],
+        "offset": [
+          null
+        ],
+        "radiometric_application": "none",
+        "scale": [
+          null
+        ],
+        "width": 128
+      },
+      "oracle_selections": [
+        {
+          "comparison_reference": null,
+          "independent_formula_sha256": "d0f834de4b9c795dde3154640fba98c6063d7bd66098b9d632afbae8d6a6f885",
+          "kind": "full",
+          "layout": "little-endian-bip",
+          "level": 0,
+          "oracle": {
+            "bytes": 12288,
+            "path": "oracles/jp2-u8-c1-lrcp.full.bip",
+            "sha256": "d0f834de4b9c795dde3154640fba98c6063d7bd66098b9d632afbae8d6a6f885"
+          },
+          "oracle_basis": {
+            "kind": "seed-window",
+            "seed": 20260917
+          },
+          "producer": {
+            "name": "GDAL",
+            "observed_driver": "JP2OpenJPEG",
+            "required_driver": "JP2OpenJPEG",
+            "version": "GDAL 3.8.4"
+          },
+          "tolerance": {
+            "absolute": 0.0,
+            "kind": "exact",
+            "observed_max_absolute": 0.0,
+            "observed_psnr_db": null,
+            "observed_relative_full_scale": 0.0,
+            "psnr_db_min": null,
+            "relative_full_scale": 0.0
+          },
+          "window": [
+            0,
+            0,
+            128,
+            96
+          ]
+        }
+      ],
+      "structure": {
+        "block": [
+          64,
+          64
+        ],
+        "byte_order": "not-applicable",
+        "code_block": [
+          32,
+          32
+        ],
+        "component_structure": [
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          }
+        ],
+        "components": 1,
+        "compression": "jpeg2000-reversible",
+        "container": "jp2",
+        "dtype": "uint8",
+        "format_family": "jpeg2000",
+        "geo_jp2": true,
+        "gml_jp2": false,
+        "height": 96,
+        "levels": 5,
+        "organization": "codestream",
+        "planar_configuration": "contiguous",
+        "predictor": "none",
+        "progression": "LRCP",
+        "quality": 100,
+        "sample_bits": 8,
+        "wavelet_transform": "reversible-5x3",
+        "width": 128
+      }
+    },
+    {
+      "artifact": {
+        "bytes": 42946,
+        "path": "j2k-u8-c3-rlcp.j2k",
+        "sha256": "eddaacdbe91de35de2c5d4be7faab306d9f9b08158b68facf3d5a8c4987eb59b"
+      },
+      "expectation": {
+        "destination_mutation": "expected-output",
+        "expected_error": null,
+        "failure_phase": null,
+        "outcome": "success",
+        "support_classification": "required"
+      },
+      "generation": {
+        "command": [
+          "python3",
+          "scripts/generate_f1_corpus.py",
+          "--compact"
+        ],
+        "driver": "JP2OpenJPEG",
+        "inputs": [
+          {
+            "bytes": 42535,
+            "path": "../../../scripts/generate_f1_corpus.py",
+            "sha256": "dbadaa55b54841191784438ea73585d428c4c489f10fdc7e8ccaee117ff6ced4"
+          }
+        ],
+        "kind": "generation",
+        "options": [
+          "CODEC=J2K",
+          "REVERSIBLE=YES",
+          "QUALITY=100",
+          "RESOLUTIONS=5",
+          "BLOCKXSIZE=64",
+          "BLOCKYSIZE=64",
+          "CODEBLOCK_WIDTH=32",
+          "CODEBLOCK_HEIGHT=32",
+          "PROGRESSION=RLCP",
+          "YCC=NO",
+          "GeoJP2=NO",
+          "GMLJP2=NO"
+        ],
+        "seed": 20260917
+      },
+      "id": "f1.j2k-u8-c3-rlcp",
+      "metadata_expectation": {
+        "area_or_point": null,
+        "bands": 3,
+        "color_interpretation": [
+          "Undefined",
+          "Undefined",
+          "Undefined"
+        ],
+        "crs_authority": null,
+        "geotransform": null,
+        "height": 98,
+        "mask_flags": [
+          1,
+          1,
+          1
+        ],
+        "native_band_order": [
+          1,
+          2,
+          3
+        ],
+        "nodata": [
+          null,
+          null,
+          null
+        ],
+        "offset": [
+          null,
+          null,
+          null
+        ],
+        "radiometric_application": "none",
+        "scale": [
+          null,
+          null,
+          null
+        ],
+        "width": 130
+      },
+      "oracle_selections": [
+        {
+          "comparison_reference": null,
+          "independent_formula_sha256": "7908304a27fe3d3e6cb4ad7e145c310ea52ff44aa52d54bbf90579ab4b7326a5",
+          "kind": "full",
+          "layout": "little-endian-bip",
+          "level": 0,
+          "oracle": {
+            "bytes": 38220,
+            "path": "oracles/j2k-u8-c3-rlcp.full.bip",
+            "sha256": "7908304a27fe3d3e6cb4ad7e145c310ea52ff44aa52d54bbf90579ab4b7326a5"
+          },
+          "oracle_basis": {
+            "kind": "seed-window",
+            "seed": 20260917
+          },
+          "producer": {
+            "name": "GDAL",
+            "observed_driver": "JP2OpenJPEG",
+            "required_driver": "JP2OpenJPEG",
+            "version": "GDAL 3.8.4"
+          },
+          "tolerance": {
+            "absolute": 0.0,
+            "kind": "exact",
+            "observed_max_absolute": 0.0,
+            "observed_psnr_db": null,
+            "observed_relative_full_scale": 0.0,
+            "psnr_db_min": null,
+            "relative_full_scale": 0.0
+          },
+          "window": [
+            0,
+            0,
+            130,
+            98
+          ]
+        },
+        {
+          "comparison_reference": null,
+          "independent_formula_sha256": "f42b34ee5028b55e35bc5bc5c3c5a806c1669bbce57f15f6683bb0509f549e5e",
+          "kind": "odd",
+          "layout": "little-endian-bip",
+          "level": 0,
+          "oracle": {
+            "bytes": 9555,
+            "path": "oracles/j2k-u8-c3-rlcp.odd.bip",
+            "sha256": "f42b34ee5028b55e35bc5bc5c3c5a806c1669bbce57f15f6683bb0509f549e5e"
+          },
+          "oracle_basis": {
+            "kind": "seed-window",
+            "seed": 20260917
+          },
+          "producer": {
+            "name": "GDAL",
+            "observed_driver": "JP2OpenJPEG",
+            "required_driver": "JP2OpenJPEG",
+            "version": "GDAL 3.8.4"
+          },
+          "tolerance": {
+            "absolute": 0.0,
+            "kind": "exact",
+            "observed_max_absolute": 0.0,
+            "observed_psnr_db": null,
+            "observed_relative_full_scale": 0.0,
+            "psnr_db_min": null,
+            "relative_full_scale": 0.0
+          },
+          "window": [
+            7,
+            9,
+            65,
+            49
+          ]
+        },
+        {
+          "comparison_reference": null,
+          "independent_formula_sha256": "b845cdc240a843024ce0a7a2717ba1c21a928421f4a1934c827804f27a39c9b9",
+          "kind": "edge",
+          "layout": "little-endian-bip",
+          "level": 0,
+          "oracle": {
+            "bytes": 2511,
+            "path": "oracles/j2k-u8-c3-rlcp.edge.bip",
+            "sha256": "b845cdc240a843024ce0a7a2717ba1c21a928421f4a1934c827804f27a39c9b9"
+          },
+          "oracle_basis": {
+            "kind": "seed-window",
+            "seed": 20260917
+          },
+          "producer": {
+            "name": "GDAL",
+            "observed_driver": "JP2OpenJPEG",
+            "required_driver": "JP2OpenJPEG",
+            "version": "GDAL 3.8.4"
+          },
+          "tolerance": {
+            "absolute": 0.0,
+            "kind": "exact",
+            "observed_max_absolute": 0.0,
+            "observed_psnr_db": null,
+            "observed_relative_full_scale": 0.0,
+            "psnr_db_min": null,
+            "relative_full_scale": 0.0
+          },
+          "window": [
+            99,
+            71,
+            31,
+            27
+          ]
+        },
+        {
+          "comparison_reference": null,
+          "independent_formula_sha256": "8e64c8945c6d331715f4f11e7f1069bfa00bc9e5b9ec4ba2e7744e5105175cbf",
+          "kind": "physical-boundary-crossing",
+          "layout": "little-endian-bip",
+          "level": 0,
+          "oracle": {
+            "bytes": 2697,
+            "path": "oracles/j2k-u8-c3-rlcp.physical-boundary-crossing.bip",
+            "sha256": "8e64c8945c6d331715f4f11e7f1069bfa00bc9e5b9ec4ba2e7744e5105175cbf"
+          },
+          "oracle_basis": {
+            "kind": "seed-window",
+            "seed": 20260917
+          },
+          "producer": {
+            "name": "GDAL",
+            "observed_driver": "JP2OpenJPEG",
+            "required_driver": "JP2OpenJPEG",
+            "version": "GDAL 3.8.4"
+          },
+          "tolerance": {
+            "absolute": 0.0,
+            "kind": "exact",
+            "observed_max_absolute": 0.0,
+            "observed_psnr_db": null,
+            "observed_relative_full_scale": 0.0,
+            "psnr_db_min": null,
+            "relative_full_scale": 0.0
+          },
+          "window": [
+            55,
+            51,
+            31,
+            29
+          ]
+        },
+        {
+          "comparison_reference": null,
+          "independent_formula_sha256": null,
+          "kind": "resolution",
+          "layout": "little-endian-bip",
+          "level": 1,
+          "oracle": {
+            "bytes": 9555,
+            "path": "oracles/j2k-u8-c3-rlcp.resolution.bip",
+            "sha256": "240c6dbd713d66981c12efe23da469008c059da30244218ebdf095da16f45f95"
+          },
+          "oracle_basis": {
+            "kind": "external-derived-resolution",
+            "seed": null
+          },
+          "producer": {
+            "name": "GDAL",
+            "observed_driver": "JP2OpenJPEG",
+            "required_driver": "JP2OpenJPEG",
+            "version": "GDAL 3.8.4"
+          },
+          "tolerance": {
+            "absolute": 0.0,
+            "kind": "exact",
+            "observed_max_absolute": 0.0,
+            "observed_psnr_db": null,
+            "observed_relative_full_scale": 0.0,
+            "psnr_db_min": null,
+            "relative_full_scale": 0.0
+          },
+          "window": [
+            0,
+            0,
+            65,
+            49
+          ]
+        }
+      ],
+      "structure": {
+        "block": [
+          64,
+          64
+        ],
+        "byte_order": "not-applicable",
+        "code_block": [
+          32,
+          32
+        ],
+        "component_structure": [
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          },
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          },
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          }
+        ],
+        "components": 3,
+        "compression": "jpeg2000-reversible",
+        "container": "j2k",
+        "dtype": "uint8",
+        "format_family": "jpeg2000",
+        "geo_jp2": false,
+        "gml_jp2": false,
+        "height": 98,
+        "levels": 5,
+        "organization": "codestream",
+        "planar_configuration": "contiguous",
+        "predictor": "none",
+        "progression": "RLCP",
+        "quality": 100,
+        "sample_bits": 8,
+        "wavelet_transform": "reversible-5x3",
+        "width": 130
+      }
+    },
+    {
+      "artifact": {
+        "bytes": 59768,
+        "path": "jp2-u8-c4-rpcl.jp2",
+        "sha256": "61d79f7324842c2e7bbb229f496fefa11d93ee70b17fc4afbd2634eb6e97e20b"
+      },
+      "expectation": {
+        "destination_mutation": "expected-output",
+        "expected_error": null,
+        "failure_phase": null,
+        "outcome": "success",
+        "support_classification": "required"
+      },
+      "generation": {
+        "command": [
+          "python3",
+          "scripts/generate_f1_corpus.py",
+          "--compact"
+        ],
+        "driver": "JP2OpenJPEG",
+        "inputs": [
+          {
+            "bytes": 42535,
+            "path": "../../../scripts/generate_f1_corpus.py",
+            "sha256": "dbadaa55b54841191784438ea73585d428c4c489f10fdc7e8ccaee117ff6ced4"
+          }
+        ],
+        "kind": "generation",
+        "options": [
+          "CODEC=JP2",
+          "REVERSIBLE=YES",
+          "QUALITY=100",
+          "RESOLUTIONS=5",
+          "BLOCKXSIZE=64",
+          "BLOCKYSIZE=64",
+          "CODEBLOCK_WIDTH=32",
+          "CODEBLOCK_HEIGHT=32",
+          "PROGRESSION=RPCL",
+          "YCC=NO",
+          "GeoJP2=YES",
+          "GMLJP2=NO"
+        ],
+        "seed": 20260917
+      },
+      "id": "f1.jp2-u8-c4-rpcl",
+      "metadata_expectation": {
+        "area_or_point": null,
+        "bands": 4,
+        "color_interpretation": [
+          "Red",
+          "Green",
+          "Blue",
+          "Alpha"
+        ],
+        "crs_authority": "32610",
+        "geotransform": [
+          496785.0,
+          30.0,
+          0.0,
+          5435415.0,
+          0.0,
+          -30.0
+        ],
+        "height": 100,
+        "mask_flags": [
+          6,
+          6,
+          6,
+          1
+        ],
+        "native_band_order": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "nodata": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "offset": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "radiometric_application": "none",
+        "scale": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "width": 132
+      },
+      "oracle_selections": [
+        {
+          "comparison_reference": null,
+          "independent_formula_sha256": "48c6d077a72b3a6d5964a0a8c0b044dbcbdbbce31bd1475ab8d41e2ddb6aadd2",
+          "kind": "full",
+          "layout": "little-endian-bip",
+          "level": 0,
+          "oracle": {
+            "bytes": 52800,
+            "path": "oracles/jp2-u8-c4-rpcl.full.bip",
+            "sha256": "48c6d077a72b3a6d5964a0a8c0b044dbcbdbbce31bd1475ab8d41e2ddb6aadd2"
+          },
+          "oracle_basis": {
+            "kind": "seed-window",
+            "seed": 20260917
+          },
+          "producer": {
+            "name": "GDAL",
+            "observed_driver": "JP2OpenJPEG",
+            "required_driver": "JP2OpenJPEG",
+            "version": "GDAL 3.8.4"
+          },
+          "tolerance": {
+            "absolute": 0.0,
+            "kind": "exact",
+            "observed_max_absolute": 0.0,
+            "observed_psnr_db": null,
+            "observed_relative_full_scale": 0.0,
+            "psnr_db_min": null,
+            "relative_full_scale": 0.0
+          },
+          "window": [
+            0,
+            0,
+            132,
+            100
+          ]
+        }
+      ],
+      "structure": {
+        "block": [
+          64,
+          64
+        ],
+        "byte_order": "not-applicable",
+        "code_block": [
+          32,
+          32
+        ],
+        "component_structure": [
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          },
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          },
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          },
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          }
+        ],
+        "components": 4,
+        "compression": "jpeg2000-reversible",
+        "container": "jp2",
+        "dtype": "uint8",
+        "format_family": "jpeg2000",
+        "geo_jp2": true,
+        "gml_jp2": false,
+        "height": 100,
+        "levels": 5,
+        "organization": "codestream",
+        "planar_configuration": "contiguous",
+        "predictor": "none",
+        "progression": "RPCL",
+        "quality": 100,
+        "sample_bits": 8,
+        "wavelet_transform": "reversible-5x3",
+        "width": 132
+      }
+    },
+    {
+      "artifact": {
+        "bytes": 29911,
+        "path": "j2k-u16-c1-pcrl.j2k",
+        "sha256": "7d6a4a028b8d1213f60fcdeda1beadac7137e0f0ec393620c019d01f5a7ef7e8"
+      },
+      "expectation": {
+        "destination_mutation": "expected-output",
+        "expected_error": null,
+        "failure_phase": null,
+        "outcome": "success",
+        "support_classification": "required"
+      },
+      "generation": {
+        "command": [
+          "python3",
+          "scripts/generate_f1_corpus.py",
+          "--compact"
+        ],
+        "driver": "JP2OpenJPEG",
+        "inputs": [
+          {
+            "bytes": 42535,
+            "path": "../../../scripts/generate_f1_corpus.py",
+            "sha256": "dbadaa55b54841191784438ea73585d428c4c489f10fdc7e8ccaee117ff6ced4"
+          }
+        ],
+        "kind": "generation",
+        "options": [
+          "CODEC=J2K",
+          "REVERSIBLE=YES",
+          "QUALITY=100",
+          "RESOLUTIONS=5",
+          "BLOCKXSIZE=64",
+          "BLOCKYSIZE=64",
+          "CODEBLOCK_WIDTH=32",
+          "CODEBLOCK_HEIGHT=32",
+          "PROGRESSION=PCRL",
+          "YCC=NO",
+          "GeoJP2=NO",
+          "GMLJP2=NO"
+        ],
+        "seed": 20260917
+      },
+      "id": "f1.j2k-u16-c1-pcrl",
+      "metadata_expectation": {
+        "area_or_point": null,
+        "bands": 1,
+        "color_interpretation": [
+          "Undefined"
+        ],
+        "crs_authority": null,
+        "geotransform": null,
+        "height": 102,
+        "mask_flags": [
+          1
+        ],
+        "native_band_order": [
+          1
+        ],
+        "nodata": [
+          null
+        ],
+        "offset": [
+          null
+        ],
+        "radiometric_application": "none",
+        "scale": [
+          null
+        ],
+        "width": 134
+      },
+      "oracle_selections": [
+        {
+          "comparison_reference": null,
+          "independent_formula_sha256": "0c436f4a22d05844372becb12d8c57bac2ec6828bd3d53842aa1db44e4f5e884",
+          "kind": "full",
+          "layout": "little-endian-bip",
+          "level": 0,
+          "oracle": {
+            "bytes": 27336,
+            "path": "oracles/j2k-u16-c1-pcrl.full.bip",
+            "sha256": "0c436f4a22d05844372becb12d8c57bac2ec6828bd3d53842aa1db44e4f5e884"
+          },
+          "oracle_basis": {
+            "kind": "seed-window",
+            "seed": 20260917
+          },
+          "producer": {
+            "name": "GDAL",
+            "observed_driver": "JP2OpenJPEG",
+            "required_driver": "JP2OpenJPEG",
+            "version": "GDAL 3.8.4"
+          },
+          "tolerance": {
+            "absolute": 0.0,
+            "kind": "exact",
+            "observed_max_absolute": 0.0,
+            "observed_psnr_db": null,
+            "observed_relative_full_scale": 0.0,
+            "psnr_db_min": null,
+            "relative_full_scale": 0.0
+          },
+          "window": [
+            0,
+            0,
+            134,
+            102
+          ]
+        }
+      ],
+      "structure": {
+        "block": [
+          64,
+          64
+        ],
+        "byte_order": "not-applicable",
+        "code_block": [
+          32,
+          32
+        ],
+        "component_structure": [
+          {
+            "bits": 16,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          }
+        ],
+        "components": 1,
+        "compression": "jpeg2000-reversible",
+        "container": "j2k",
+        "dtype": "uint16",
+        "format_family": "jpeg2000",
+        "geo_jp2": false,
+        "gml_jp2": false,
+        "height": 102,
+        "levels": 5,
+        "organization": "codestream",
+        "planar_configuration": "contiguous",
+        "predictor": "none",
+        "progression": "PCRL",
+        "quality": 100,
+        "sample_bits": 16,
+        "wavelet_transform": "reversible-5x3",
+        "width": 134
+      }
+    },
+    {
+      "artifact": {
+        "bytes": 92751,
+        "path": "jp2-u16-c3-cprl.jp2",
+        "sha256": "6b10b0410af6d9c6b8403c478a2d31897893e5257c071f952ad8b4989a116805"
+      },
+      "expectation": {
+        "destination_mutation": "expected-output",
+        "expected_error": null,
+        "failure_phase": null,
+        "outcome": "success",
+        "support_classification": "required"
+      },
+      "generation": {
+        "command": [
+          "python3",
+          "scripts/generate_f1_corpus.py",
+          "--compact"
+        ],
+        "driver": "JP2OpenJPEG",
+        "inputs": [
+          {
+            "bytes": 42535,
+            "path": "../../../scripts/generate_f1_corpus.py",
+            "sha256": "dbadaa55b54841191784438ea73585d428c4c489f10fdc7e8ccaee117ff6ced4"
+          }
+        ],
+        "kind": "generation",
+        "options": [
+          "CODEC=JP2",
+          "REVERSIBLE=YES",
+          "QUALITY=100",
+          "RESOLUTIONS=5",
+          "BLOCKXSIZE=64",
+          "BLOCKYSIZE=64",
+          "CODEBLOCK_WIDTH=32",
+          "CODEBLOCK_HEIGHT=32",
+          "PROGRESSION=CPRL",
+          "YCC=NO",
+          "GeoJP2=YES",
+          "GMLJP2=NO"
+        ],
+        "seed": 20260917
+      },
+      "id": "f1.jp2-u16-c3-cprl",
+      "metadata_expectation": {
+        "area_or_point": null,
+        "bands": 3,
+        "color_interpretation": [
+          "Red",
+          "Green",
+          "Blue"
+        ],
+        "crs_authority": "32610",
+        "geotransform": [
+          496785.0,
+          30.0,
+          0.0,
+          5435415.0,
+          0.0,
+          -30.0
+        ],
+        "height": 104,
+        "mask_flags": [
+          1,
+          1,
+          1
+        ],
+        "native_band_order": [
+          1,
+          2,
+          3
+        ],
+        "nodata": [
+          null,
+          null,
+          null
+        ],
+        "offset": [
+          null,
+          null,
+          null
+        ],
+        "radiometric_application": "none",
+        "scale": [
+          null,
+          null,
+          null
+        ],
+        "width": 136
+      },
+      "oracle_selections": [
+        {
+          "comparison_reference": null,
+          "independent_formula_sha256": "59d4d8cda346158de26b419b5e6868e581c76b02be29592ddbb646606dd76d14",
+          "kind": "full",
+          "layout": "little-endian-bip",
+          "level": 0,
+          "oracle": {
+            "bytes": 84864,
+            "path": "oracles/jp2-u16-c3-cprl.full.bip",
+            "sha256": "59d4d8cda346158de26b419b5e6868e581c76b02be29592ddbb646606dd76d14"
+          },
+          "oracle_basis": {
+            "kind": "seed-window",
+            "seed": 20260917
+          },
+          "producer": {
+            "name": "GDAL",
+            "observed_driver": "JP2OpenJPEG",
+            "required_driver": "JP2OpenJPEG",
+            "version": "GDAL 3.8.4"
+          },
+          "tolerance": {
+            "absolute": 0.0,
+            "kind": "exact",
+            "observed_max_absolute": 0.0,
+            "observed_psnr_db": null,
+            "observed_relative_full_scale": 0.0,
+            "psnr_db_min": null,
+            "relative_full_scale": 0.0
+          },
+          "window": [
+            0,
+            0,
+            136,
+            104
+          ]
+        }
+      ],
+      "structure": {
+        "block": [
+          64,
+          64
+        ],
+        "byte_order": "not-applicable",
+        "code_block": [
+          32,
+          32
+        ],
+        "component_structure": [
+          {
+            "bits": 16,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          },
+          {
+            "bits": 16,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          },
+          {
+            "bits": 16,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          }
+        ],
+        "components": 3,
+        "compression": "jpeg2000-reversible",
+        "container": "jp2",
+        "dtype": "uint16",
+        "format_family": "jpeg2000",
+        "geo_jp2": true,
+        "gml_jp2": false,
+        "height": 104,
+        "levels": 5,
+        "organization": "codestream",
+        "planar_configuration": "contiguous",
+        "predictor": "none",
+        "progression": "CPRL",
+        "quality": 100,
+        "sample_bits": 16,
+        "wavelet_transform": "reversible-5x3",
+        "width": 136
+      }
+    },
+    {
+      "artifact": {
+        "bytes": 127178,
+        "path": "j2k-u16-c4-lrcp.j2k",
+        "sha256": "3a028b43fbe320b4719bd59e597542de4a557ee9ca17aba1e6f26777b0d36a8a"
+      },
+      "expectation": {
+        "destination_mutation": "expected-output",
+        "expected_error": null,
+        "failure_phase": null,
+        "outcome": "success",
+        "support_classification": "required"
+      },
+      "generation": {
+        "command": [
+          "python3",
+          "scripts/generate_f1_corpus.py",
+          "--compact"
+        ],
+        "driver": "JP2OpenJPEG",
+        "inputs": [
+          {
+            "bytes": 42535,
+            "path": "../../../scripts/generate_f1_corpus.py",
+            "sha256": "dbadaa55b54841191784438ea73585d428c4c489f10fdc7e8ccaee117ff6ced4"
+          }
+        ],
+        "kind": "generation",
+        "options": [
+          "CODEC=J2K",
+          "REVERSIBLE=YES",
+          "QUALITY=100",
+          "RESOLUTIONS=5",
+          "BLOCKXSIZE=64",
+          "BLOCKYSIZE=64",
+          "CODEBLOCK_WIDTH=32",
+          "CODEBLOCK_HEIGHT=32",
+          "PROGRESSION=LRCP",
+          "YCC=NO",
+          "GeoJP2=NO",
+          "GMLJP2=NO"
+        ],
+        "seed": 20260917
+      },
+      "id": "f1.j2k-u16-c4-lrcp",
+      "metadata_expectation": {
+        "area_or_point": null,
+        "bands": 4,
+        "color_interpretation": [
+          "Undefined",
+          "Undefined",
+          "Undefined",
+          "Undefined"
+        ],
+        "crs_authority": null,
+        "geotransform": null,
+        "height": 106,
+        "mask_flags": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "native_band_order": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "nodata": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "offset": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "radiometric_application": "none",
+        "scale": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "width": 138
+      },
+      "oracle_selections": [
+        {
+          "comparison_reference": null,
+          "independent_formula_sha256": "dc6b52328c7fe5db78ab4f4a3993073829ac6cafdd5e15d2a42f40f4faad76ec",
+          "kind": "full",
+          "layout": "little-endian-bip",
+          "level": 0,
+          "oracle": {
+            "bytes": 117024,
+            "path": "oracles/j2k-u16-c4-lrcp.full.bip",
+            "sha256": "dc6b52328c7fe5db78ab4f4a3993073829ac6cafdd5e15d2a42f40f4faad76ec"
+          },
+          "oracle_basis": {
+            "kind": "seed-window",
+            "seed": 20260917
+          },
+          "producer": {
+            "name": "GDAL",
+            "observed_driver": "JP2OpenJPEG",
+            "required_driver": "JP2OpenJPEG",
+            "version": "GDAL 3.8.4"
+          },
+          "tolerance": {
+            "absolute": 0.0,
+            "kind": "exact",
+            "observed_max_absolute": 0.0,
+            "observed_psnr_db": null,
+            "observed_relative_full_scale": 0.0,
+            "psnr_db_min": null,
+            "relative_full_scale": 0.0
+          },
+          "window": [
+            0,
+            0,
+            138,
+            106
+          ]
+        }
+      ],
+      "structure": {
+        "block": [
+          64,
+          64
+        ],
+        "byte_order": "not-applicable",
+        "code_block": [
+          32,
+          32
+        ],
+        "component_structure": [
+          {
+            "bits": 16,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          },
+          {
+            "bits": 16,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          },
+          {
+            "bits": 16,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          },
+          {
+            "bits": 16,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          }
+        ],
+        "components": 4,
+        "compression": "jpeg2000-reversible",
+        "container": "j2k",
+        "dtype": "uint16",
+        "format_family": "jpeg2000",
+        "geo_jp2": false,
+        "gml_jp2": false,
+        "height": 106,
+        "levels": 5,
+        "organization": "codestream",
+        "planar_configuration": "contiguous",
+        "predictor": "none",
+        "progression": "LRCP",
+        "quality": 100,
+        "sample_bits": 16,
+        "wavelet_transform": "reversible-5x3",
+        "width": 138
+      }
+    },
+    {
+      "artifact": {
+        "bytes": 36543,
+        "path": "jp2-lossy-u8-c3.jp2",
+        "sha256": "48a42a49de715e84231f69b11cebf56ef54527a14cd49f1cd5f31e129dca65d0"
+      },
+      "expectation": {
+        "destination_mutation": "expected-output",
+        "expected_error": null,
+        "failure_phase": null,
+        "outcome": "success",
+        "support_classification": "required"
+      },
+      "generation": {
+        "command": [
+          "python3",
+          "scripts/generate_f1_corpus.py",
+          "--compact"
+        ],
+        "driver": "JP2OpenJPEG",
+        "inputs": [
+          {
+            "bytes": 42535,
+            "path": "../../../scripts/generate_f1_corpus.py",
+            "sha256": "dbadaa55b54841191784438ea73585d428c4c489f10fdc7e8ccaee117ff6ced4"
+          }
+        ],
+        "kind": "generation",
+        "options": [
+          "CODEC=JP2",
+          "REVERSIBLE=NO",
+          "QUALITY=80",
+          "RESOLUTIONS=5",
+          "BLOCKXSIZE=64",
+          "BLOCKYSIZE=64",
+          "CODEBLOCK_WIDTH=32",
+          "CODEBLOCK_HEIGHT=32",
+          "PROGRESSION=LRCP",
+          "YCC=NO",
+          "GeoJP2=YES",
+          "GMLJP2=NO"
+        ],
+        "seed": 20260917
+      },
+      "id": "f1.jp2-lossy-u8-c3",
+      "metadata_expectation": {
+        "area_or_point": null,
+        "bands": 3,
+        "color_interpretation": [
+          "Red",
+          "Green",
+          "Blue"
+        ],
+        "crs_authority": "32610",
+        "geotransform": [
+          496785.0,
+          30.0,
+          0.0,
+          5435415.0,
+          0.0,
+          -30.0
+        ],
+        "height": 107,
+        "mask_flags": [
+          1,
+          1,
+          1
+        ],
+        "native_band_order": [
+          1,
+          2,
+          3
+        ],
+        "nodata": [
+          null,
+          null,
+          null
+        ],
+        "offset": [
+          null,
+          null,
+          null
+        ],
+        "radiometric_application": "none",
+        "scale": [
+          null,
+          null,
+          null
+        ],
+        "width": 141
+      },
+      "oracle_selections": [
+        {
+          "comparison_reference": {
+            "bytes": 45261,
+            "path": "oracles/jp2-lossy-u8-c3.full.source.bip",
+            "sha256": "d335c31c120765856519d48cb035e21f65c8958b77d634b2588a63fff9141823"
+          },
+          "independent_formula_sha256": null,
+          "kind": "full",
+          "layout": "little-endian-bip",
+          "level": 0,
+          "oracle": {
+            "bytes": 45261,
+            "path": "oracles/jp2-lossy-u8-c3.full.bip",
+            "sha256": "9daf7ca549dad43871a80c7de1524a9ca3c47f18b6c98862b2cc323f453f9de6"
+          },
+          "oracle_basis": {
+            "kind": "seed-window",
+            "seed": 20260917
+          },
+          "producer": {
+            "name": "GDAL",
+            "observed_driver": "JP2OpenJPEG",
+            "required_driver": "JP2OpenJPEG",
+            "version": "GDAL 3.8.4"
+          },
+          "tolerance": {
+            "absolute": 16.0,
+            "kind": "lossy",
+            "observed_max_absolute": 11.0,
+            "observed_psnr_db": 42.65494150944814,
+            "observed_relative_full_scale": 0.043137254901960784,
+            "psnr_db_min": 35.0,
+            "relative_full_scale": 0.063
+          },
+          "window": [
+            0,
+            0,
+            141,
+            107
+          ]
+        }
+      ],
+      "structure": {
+        "block": [
+          64,
+          64
+        ],
+        "byte_order": "not-applicable",
+        "code_block": [
+          32,
+          32
+        ],
+        "component_structure": [
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          },
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          },
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          }
+        ],
+        "components": 3,
+        "compression": "jpeg2000-irreversible",
+        "container": "jp2",
+        "dtype": "uint8",
+        "format_family": "jpeg2000",
+        "geo_jp2": true,
+        "gml_jp2": false,
+        "height": 107,
+        "levels": 5,
+        "organization": "codestream",
+        "planar_configuration": "contiguous",
+        "predictor": "none",
+        "progression": "LRCP",
+        "quality": 80,
+        "sample_bits": 8,
+        "wavelet_transform": "irreversible-9x7",
+        "width": 141
+      }
+    },
+    {
+      "artifact": {
+        "bytes": 1661,
+        "path": "tiff-truncated.tif",
+        "sha256": "2aee01a83aa02ac295649ea650ab1b459dda3961f0135c7a858a0bb249137439"
+      },
+      "expectation": {
+        "destination_mutation": "must-remain-unchanged",
+        "expected_error": {
+          "category": "truncated-input",
+          "message_contains": "truncated TIFF"
+        },
+        "failure_phase": "parse",
+        "outcome": "failure",
+        "support_classification": "explicit-rejection"
+      },
+      "generation": {
+        "command": [
+          "python3",
+          "scripts/generate_f1_corpus.py",
+          "--compact"
+        ],
+        "driver": "GTiff",
+        "inputs": [
+          {
+            "bytes": 4985,
+            "path": "tiff-classic-le-strip-u8-c1-none.tif",
+            "sha256": "63dcae678cf52358c60cea4856380574e3795f7ef72443315239153f2ffb3c7d"
+          }
+        ],
+        "kind": "mutation",
+        "options": {
+          "byte_edits": [],
+          "mutation": "truncation",
+          "result_bytes": 1661,
+          "source_bytes": 4985,
+          "source_id": "f1.tiff-classic-le-strip-u8-c1-none",
+          "source_sha256": "63dcae678cf52358c60cea4856380574e3795f7ef72443315239153f2ffb3c7d",
+          "truncate_to": 1661
+        },
+        "seed": 20260917
+      },
+      "id": "f1.tiff-truncated",
+      "metadata_expectation": {
+        "area_or_point": "Area",
+        "bands": 1,
+        "color_interpretation": [
+          "Gray"
+        ],
+        "crs_authority": "32610",
+        "geotransform": [
+          496785.0,
+          30.0,
+          0.0,
+          5435415.0,
+          0.0,
+          -30.0
+        ],
+        "height": 61,
+        "mask_flags": [
+          8
+        ],
+        "native_band_order": [
+          1
+        ],
+        "nodata": [
+          0.0
+        ],
+        "offset": [
+          -10.0
+        ],
+        "radiometric_application": "none",
+        "scale": [
+          0.25
+        ],
+        "width": 73
+      },
+      "oracle_selections": [],
+      "structure": {
+        "block": [
+          73,
+          61
+        ],
+        "byte_order": "little",
+        "code_block": null,
+        "component_structure": [
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          }
+        ],
+        "components": 1,
+        "compression": "none",
+        "container": "classic-tiff",
+        "dtype": "uint8",
+        "format_family": "geotiff",
+        "geo_jp2": null,
+        "gml_jp2": null,
+        "height": 61,
+        "levels": 1,
+        "organization": "strip",
+        "planar_configuration": "contiguous",
+        "predictor": "none",
+        "progression": null,
+        "quality": null,
+        "sample_bits": 8,
+        "wavelet_transform": null,
+        "width": 73
+      }
+    },
+    {
+      "artifact": {
+        "bytes": 4985,
+        "path": "tiff-corrupt-byte-count.tif",
+        "sha256": "a337118d51b7b6916712910a381d363fb246991f85b6257b5841b5d6136ca71c"
+      },
+      "expectation": {
+        "destination_mutation": "must-remain-unchanged",
+        "expected_error": {
+          "category": "corrupt-byte-count",
+          "message_contains": "TIFF byte count exceeds file"
+        },
+        "failure_phase": "parse",
+        "outcome": "failure",
+        "support_classification": "explicit-rejection"
+      },
+      "generation": {
+        "command": [
+          "python3",
+          "scripts/generate_f1_corpus.py",
+          "--compact"
+        ],
+        "driver": "GTiff",
+        "inputs": [
+          {
+            "bytes": 4985,
+            "path": "tiff-classic-le-strip-u8-c1-none.tif",
+            "sha256": "63dcae678cf52358c60cea4856380574e3795f7ef72443315239153f2ffb3c7d"
+          }
+        ],
+        "kind": "mutation",
+        "options": {
+          "byte_edits": [
+            {
+              "after": 255,
+              "before": 101,
+              "offset": 114
+            },
+            {
+              "after": 255,
+              "before": 17,
+              "offset": 115
+            },
+            {
+              "after": 255,
+              "before": 0,
+              "offset": 116
+            },
+            {
+              "after": 127,
+              "before": 0,
+              "offset": 117
+            }
+          ],
+          "mutation": "tag-patch",
+          "result_bytes": 4985,
+          "source_bytes": 4985,
+          "source_id": "f1.tiff-classic-le-strip-u8-c1-none",
+          "source_sha256": "63dcae678cf52358c60cea4856380574e3795f7ef72443315239153f2ffb3c7d",
+          "truncate_to": null
+        },
+        "seed": 20260917
+      },
+      "id": "f1.tiff-corrupt-byte-count",
+      "metadata_expectation": {
+        "area_or_point": "Area",
+        "bands": 1,
+        "color_interpretation": [
+          "Gray"
+        ],
+        "crs_authority": "32610",
+        "geotransform": [
+          496785.0,
+          30.0,
+          0.0,
+          5435415.0,
+          0.0,
+          -30.0
+        ],
+        "height": 61,
+        "mask_flags": [
+          8
+        ],
+        "native_band_order": [
+          1
+        ],
+        "nodata": [
+          0.0
+        ],
+        "offset": [
+          -10.0
+        ],
+        "radiometric_application": "none",
+        "scale": [
+          0.25
+        ],
+        "width": 73
+      },
+      "oracle_selections": [],
+      "structure": {
+        "block": [
+          73,
+          61
+        ],
+        "byte_order": "little",
+        "code_block": null,
+        "component_structure": [
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          }
+        ],
+        "components": 1,
+        "compression": "none",
+        "container": "classic-tiff",
+        "dtype": "uint8",
+        "format_family": "geotiff",
+        "geo_jp2": null,
+        "gml_jp2": null,
+        "height": 61,
+        "levels": 1,
+        "organization": "strip",
+        "planar_configuration": "contiguous",
+        "predictor": "none",
+        "progression": null,
+        "quality": null,
+        "sample_bits": 8,
+        "wavelet_transform": null,
+        "width": 73
+      }
+    },
+    {
+      "artifact": {
+        "bytes": 4985,
+        "path": "tiff-unsupported-compression.tif",
+        "sha256": "dc4af7cbb272b54e67b6402b334c3310412422a54de3ffee2bf7572f7bf58240"
+      },
+      "expectation": {
+        "destination_mutation": "must-remain-unchanged",
+        "expected_error": {
+          "category": "unsupported-compression",
+          "message_contains": "unsupported TIFF compression"
+        },
+        "failure_phase": "plan",
+        "outcome": "failure",
+        "support_classification": "explicit-rejection"
+      },
+      "generation": {
+        "command": [
+          "python3",
+          "scripts/generate_f1_corpus.py",
+          "--compact"
+        ],
+        "driver": "GTiff",
+        "inputs": [
+          {
+            "bytes": 4985,
+            "path": "tiff-classic-le-strip-u8-c1-none.tif",
+            "sha256": "63dcae678cf52358c60cea4856380574e3795f7ef72443315239153f2ffb3c7d"
+          }
+        ],
+        "kind": "mutation",
+        "options": {
+          "byte_edits": [
+            {
+              "after": 232,
+              "before": 1,
+              "offset": 54
+            },
+            {
+              "after": 253,
+              "before": 0,
+              "offset": 55
+            }
+          ],
+          "mutation": "tag-patch",
+          "result_bytes": 4985,
+          "source_bytes": 4985,
+          "source_id": "f1.tiff-classic-le-strip-u8-c1-none",
+          "source_sha256": "63dcae678cf52358c60cea4856380574e3795f7ef72443315239153f2ffb3c7d",
+          "truncate_to": null
+        },
+        "seed": 20260917
+      },
+      "id": "f1.tiff-unsupported-compression",
+      "metadata_expectation": {
+        "area_or_point": "Area",
+        "bands": 1,
+        "color_interpretation": [
+          "Gray"
+        ],
+        "crs_authority": "32610",
+        "geotransform": [
+          496785.0,
+          30.0,
+          0.0,
+          5435415.0,
+          0.0,
+          -30.0
+        ],
+        "height": 61,
+        "mask_flags": [
+          8
+        ],
+        "native_band_order": [
+          1
+        ],
+        "nodata": [
+          0.0
+        ],
+        "offset": [
+          -10.0
+        ],
+        "radiometric_application": "none",
+        "scale": [
+          0.25
+        ],
+        "width": 73
+      },
+      "oracle_selections": [],
+      "structure": {
+        "block": [
+          73,
+          61
+        ],
+        "byte_order": "little",
+        "code_block": null,
+        "component_structure": [
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          }
+        ],
+        "components": 1,
+        "compression": "none",
+        "container": "classic-tiff",
+        "dtype": "uint8",
+        "format_family": "geotiff",
+        "geo_jp2": null,
+        "gml_jp2": null,
+        "height": 61,
+        "levels": 1,
+        "organization": "strip",
+        "planar_configuration": "contiguous",
+        "predictor": "none",
+        "progression": null,
+        "quality": null,
+        "sample_bits": 8,
+        "wavelet_transform": null,
+        "width": 73
+      }
+    },
+    {
+      "artifact": {
+        "bytes": 14345,
+        "path": "jp2-malformed-box.jp2",
+        "sha256": "fb34edbc468de96fb4aaf6fcd56c65d19be469644b9f74834b18204c09bf4a3f"
+      },
+      "expectation": {
+        "destination_mutation": "must-remain-unchanged",
+        "expected_error": {
+          "category": "malformed-container",
+          "message_contains": "malformed JP2 box"
+        },
+        "failure_phase": "parse",
+        "outcome": "failure",
+        "support_classification": "explicit-rejection"
+      },
+      "generation": {
+        "command": [
+          "python3",
+          "scripts/generate_f1_corpus.py",
+          "--compact"
+        ],
+        "driver": "JP2OpenJPEG",
+        "inputs": [
+          {
+            "bytes": 14345,
+            "path": "jp2-u8-c1-lrcp.jp2",
+            "sha256": "fd512d3e81b74db99f0db9c9a7a3e82456fbf6e646c04befb5dcaed17c1e371f"
+          }
+        ],
+        "kind": "mutation",
+        "options": {
+          "byte_edits": [
+            {
+              "after": 1,
+              "before": 12,
+              "offset": 3
+            }
+          ],
+          "mutation": "box-length-patch",
+          "result_bytes": 14345,
+          "source_bytes": 14345,
+          "source_id": "f1.jp2-u8-c1-lrcp",
+          "source_sha256": "fd512d3e81b74db99f0db9c9a7a3e82456fbf6e646c04befb5dcaed17c1e371f",
+          "truncate_to": null
+        },
+        "seed": 20260917
+      },
+      "id": "f1.jp2-malformed-box",
+      "metadata_expectation": {
+        "area_or_point": null,
+        "bands": 1,
+        "color_interpretation": [
+          "Gray"
+        ],
+        "crs_authority": "32610",
+        "geotransform": [
+          496785.0,
+          30.0,
+          0.0,
+          5435415.0,
+          0.0,
+          -30.0
+        ],
+        "height": 96,
+        "mask_flags": [
+          1
+        ],
+        "native_band_order": [
+          1
+        ],
+        "nodata": [
+          null
+        ],
+        "offset": [
+          null
+        ],
+        "radiometric_application": "none",
+        "scale": [
+          null
+        ],
+        "width": 128
+      },
+      "oracle_selections": [],
+      "structure": {
+        "block": [
+          64,
+          64
+        ],
+        "byte_order": "not-applicable",
+        "code_block": [
+          32,
+          32
+        ],
+        "component_structure": [
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          }
+        ],
+        "components": 1,
+        "compression": "jpeg2000-reversible",
+        "container": "jp2",
+        "dtype": "uint8",
+        "format_family": "jpeg2000",
+        "geo_jp2": true,
+        "gml_jp2": false,
+        "height": 96,
+        "levels": 5,
+        "organization": "codestream",
+        "planar_configuration": "contiguous",
+        "predictor": "none",
+        "progression": "LRCP",
+        "quality": 100,
+        "sample_bits": 8,
+        "wavelet_transform": "reversible-5x3",
+        "width": 128
+      }
+    },
+    {
+      "artifact": {
+        "bytes": 4781,
+        "path": "jp2-truncated-codestream.jp2",
+        "sha256": "d767713348ca650906ba2ac95bb6adeed089aaba1bb417b426b3f9dcd95ea411"
+      },
+      "expectation": {
+        "destination_mutation": "must-remain-unchanged",
+        "expected_error": {
+          "category": "truncated-input",
+          "message_contains": "truncated JPEG2000 codestream"
+        },
+        "failure_phase": "parse",
+        "outcome": "failure",
+        "support_classification": "explicit-rejection"
+      },
+      "generation": {
+        "command": [
+          "python3",
+          "scripts/generate_f1_corpus.py",
+          "--compact"
+        ],
+        "driver": "JP2OpenJPEG",
+        "inputs": [
+          {
+            "bytes": 14345,
+            "path": "jp2-u8-c1-lrcp.jp2",
+            "sha256": "fd512d3e81b74db99f0db9c9a7a3e82456fbf6e646c04befb5dcaed17c1e371f"
+          }
+        ],
+        "kind": "mutation",
+        "options": {
+          "byte_edits": [],
+          "mutation": "truncation",
+          "result_bytes": 4781,
+          "source_bytes": 14345,
+          "source_id": "f1.jp2-u8-c1-lrcp",
+          "source_sha256": "fd512d3e81b74db99f0db9c9a7a3e82456fbf6e646c04befb5dcaed17c1e371f",
+          "truncate_to": 4781
+        },
+        "seed": 20260917
+      },
+      "id": "f1.jp2-truncated-codestream",
+      "metadata_expectation": {
+        "area_or_point": null,
+        "bands": 1,
+        "color_interpretation": [
+          "Gray"
+        ],
+        "crs_authority": "32610",
+        "geotransform": [
+          496785.0,
+          30.0,
+          0.0,
+          5435415.0,
+          0.0,
+          -30.0
+        ],
+        "height": 96,
+        "mask_flags": [
+          1
+        ],
+        "native_band_order": [
+          1
+        ],
+        "nodata": [
+          null
+        ],
+        "offset": [
+          null
+        ],
+        "radiometric_application": "none",
+        "scale": [
+          null
+        ],
+        "width": 128
+      },
+      "oracle_selections": [],
+      "structure": {
+        "block": [
+          64,
+          64
+        ],
+        "byte_order": "not-applicable",
+        "code_block": [
+          32,
+          32
+        ],
+        "component_structure": [
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          }
+        ],
+        "components": 1,
+        "compression": "jpeg2000-reversible",
+        "container": "jp2",
+        "dtype": "uint8",
+        "format_family": "jpeg2000",
+        "geo_jp2": true,
+        "gml_jp2": false,
+        "height": 96,
+        "levels": 5,
+        "organization": "codestream",
+        "planar_configuration": "contiguous",
+        "predictor": "none",
+        "progression": "LRCP",
+        "quality": 100,
+        "sample_bits": 8,
+        "wavelet_transform": "reversible-5x3",
+        "width": 128
+      }
+    },
+    {
+      "artifact": {
+        "bytes": 42946,
+        "path": "j2k-unsupported-signed-component.j2k",
+        "sha256": "44ced595ef9c825c5fb0f155159cb79a10666b07007033a3dff6abe8f59798c1"
+      },
+      "expectation": {
+        "destination_mutation": "must-remain-unchanged",
+        "expected_error": {
+          "category": "unsupported-sample",
+          "message_contains": "signed JPEG2000 component"
+        },
+        "failure_phase": "parse",
+        "outcome": "failure",
+        "support_classification": "explicit-rejection"
+      },
+      "generation": {
+        "command": [
+          "python3",
+          "scripts/generate_f1_corpus.py",
+          "--compact"
+        ],
+        "driver": "JP2OpenJPEG",
+        "inputs": [
+          {
+            "bytes": 42946,
+            "path": "j2k-u8-c3-rlcp.j2k",
+            "sha256": "eddaacdbe91de35de2c5d4be7faab306d9f9b08158b68facf3d5a8c4987eb59b"
+          }
+        ],
+        "kind": "mutation",
+        "options": {
+          "byte_edits": [
+            {
+              "after": 135,
+              "before": 7,
+              "offset": 42
+            }
+          ],
+          "mutation": "siz-component-patch",
+          "result_bytes": 42946,
+          "source_bytes": 42946,
+          "source_id": "f1.j2k-u8-c3-rlcp",
+          "source_sha256": "eddaacdbe91de35de2c5d4be7faab306d9f9b08158b68facf3d5a8c4987eb59b",
+          "truncate_to": null
+        },
+        "seed": 20260917
+      },
+      "id": "f1.j2k-unsupported-signed-component",
+      "metadata_expectation": {
+        "area_or_point": null,
+        "bands": 3,
+        "color_interpretation": [
+          "Undefined",
+          "Undefined",
+          "Undefined"
+        ],
+        "crs_authority": null,
+        "geotransform": null,
+        "height": 98,
+        "mask_flags": [
+          1,
+          1,
+          1
+        ],
+        "native_band_order": [
+          1,
+          2,
+          3
+        ],
+        "nodata": [
+          null,
+          null,
+          null
+        ],
+        "offset": [
+          null,
+          null,
+          null
+        ],
+        "radiometric_application": "none",
+        "scale": [
+          null,
+          null,
+          null
+        ],
+        "width": 130
+      },
+      "oracle_selections": [],
+      "structure": {
+        "block": [
+          64,
+          64
+        ],
+        "byte_order": "not-applicable",
+        "code_block": [
+          32,
+          32
+        ],
+        "component_structure": [
+          {
+            "bits": 8,
+            "signed": true,
+            "x_sampling": 1,
+            "y_sampling": 1
+          },
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          },
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          }
+        ],
+        "components": 3,
+        "compression": "jpeg2000-reversible",
+        "container": "j2k",
+        "dtype": "uint8",
+        "format_family": "jpeg2000",
+        "geo_jp2": false,
+        "gml_jp2": false,
+        "height": 98,
+        "levels": 5,
+        "organization": "codestream",
+        "planar_configuration": "contiguous",
+        "predictor": "none",
+        "progression": "RLCP",
+        "quality": 100,
+        "sample_bits": 8,
+        "wavelet_transform": "reversible-5x3",
+        "width": 130
+      }
+    },
+    {
+      "artifact": {
+        "bytes": 42946,
+        "path": "j2k-unsupported-mixed-precision.j2k",
+        "sha256": "69e32556376ecc619e2e67f4c56b5abd37cfd66f023c7f899da6fd1f154e8aaa"
+      },
+      "expectation": {
+        "destination_mutation": "must-remain-unchanged",
+        "expected_error": {
+          "category": "unsupported-component-precision",
+          "message_contains": "mixed JPEG2000 component precision"
+        },
+        "failure_phase": "parse",
+        "outcome": "failure",
+        "support_classification": "explicit-rejection"
+      },
+      "generation": {
+        "command": [
+          "python3",
+          "scripts/generate_f1_corpus.py",
+          "--compact"
+        ],
+        "driver": "JP2OpenJPEG",
+        "inputs": [
+          {
+            "bytes": 42946,
+            "path": "j2k-u8-c3-rlcp.j2k",
+            "sha256": "eddaacdbe91de35de2c5d4be7faab306d9f9b08158b68facf3d5a8c4987eb59b"
+          }
+        ],
+        "kind": "mutation",
+        "options": {
+          "byte_edits": [
+            {
+              "after": 11,
+              "before": 7,
+              "offset": 45
+            }
+          ],
+          "mutation": "siz-component-patch",
+          "result_bytes": 42946,
+          "source_bytes": 42946,
+          "source_id": "f1.j2k-u8-c3-rlcp",
+          "source_sha256": "eddaacdbe91de35de2c5d4be7faab306d9f9b08158b68facf3d5a8c4987eb59b",
+          "truncate_to": null
+        },
+        "seed": 20260917
+      },
+      "id": "f1.j2k-unsupported-mixed-precision",
+      "metadata_expectation": {
+        "area_or_point": null,
+        "bands": 3,
+        "color_interpretation": [
+          "Undefined",
+          "Undefined",
+          "Undefined"
+        ],
+        "crs_authority": null,
+        "geotransform": null,
+        "height": 98,
+        "mask_flags": [
+          1,
+          1,
+          1
+        ],
+        "native_band_order": [
+          1,
+          2,
+          3
+        ],
+        "nodata": [
+          null,
+          null,
+          null
+        ],
+        "offset": [
+          null,
+          null,
+          null
+        ],
+        "radiometric_application": "none",
+        "scale": [
+          null,
+          null,
+          null
+        ],
+        "width": 130
+      },
+      "oracle_selections": [],
+      "structure": {
+        "block": [
+          64,
+          64
+        ],
+        "byte_order": "not-applicable",
+        "code_block": [
+          32,
+          32
+        ],
+        "component_structure": [
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          },
+          {
+            "bits": 12,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          },
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          }
+        ],
+        "components": 3,
+        "compression": "jpeg2000-reversible",
+        "container": "j2k",
+        "dtype": "uint8",
+        "format_family": "jpeg2000",
+        "geo_jp2": false,
+        "gml_jp2": false,
+        "height": 98,
+        "levels": 5,
+        "organization": "codestream",
+        "planar_configuration": "contiguous",
+        "predictor": "none",
+        "progression": "RLCP",
+        "quality": 100,
+        "sample_bits": 8,
+        "wavelet_transform": "reversible-5x3",
+        "width": 130
+      }
+    },
+    {
+      "artifact": {
+        "bytes": 42946,
+        "path": "j2k-unsupported-mixed-dimensions.j2k",
+        "sha256": "98c122f7118a355b68b233c562465e7908ef6ce3333260ad1589c16c2073163f"
+      },
+      "expectation": {
+        "destination_mutation": "must-remain-unchanged",
+        "expected_error": {
+          "category": "unsupported-component-shape",
+          "message_contains": "mixed JPEG2000 component dimensions"
+        },
+        "failure_phase": "parse",
+        "outcome": "failure",
+        "support_classification": "explicit-rejection"
+      },
+      "generation": {
+        "command": [
+          "python3",
+          "scripts/generate_f1_corpus.py",
+          "--compact"
+        ],
+        "driver": "JP2OpenJPEG",
+        "inputs": [
+          {
+            "bytes": 42946,
+            "path": "j2k-u8-c3-rlcp.j2k",
+            "sha256": "eddaacdbe91de35de2c5d4be7faab306d9f9b08158b68facf3d5a8c4987eb59b"
+          }
+        ],
+        "kind": "mutation",
+        "options": {
+          "byte_edits": [
+            {
+              "after": 2,
+              "before": 1,
+              "offset": 46
+            }
+          ],
+          "mutation": "siz-component-patch",
+          "result_bytes": 42946,
+          "source_bytes": 42946,
+          "source_id": "f1.j2k-u8-c3-rlcp",
+          "source_sha256": "eddaacdbe91de35de2c5d4be7faab306d9f9b08158b68facf3d5a8c4987eb59b",
+          "truncate_to": null
+        },
+        "seed": 20260917
+      },
+      "id": "f1.j2k-unsupported-mixed-dimensions",
+      "metadata_expectation": {
+        "area_or_point": null,
+        "bands": 3,
+        "color_interpretation": [
+          "Undefined",
+          "Undefined",
+          "Undefined"
+        ],
+        "crs_authority": null,
+        "geotransform": null,
+        "height": 98,
+        "mask_flags": [
+          1,
+          1,
+          1
+        ],
+        "native_band_order": [
+          1,
+          2,
+          3
+        ],
+        "nodata": [
+          null,
+          null,
+          null
+        ],
+        "offset": [
+          null,
+          null,
+          null
+        ],
+        "radiometric_application": "none",
+        "scale": [
+          null,
+          null,
+          null
+        ],
+        "width": 130
+      },
+      "oracle_selections": [],
+      "structure": {
+        "block": [
+          64,
+          64
+        ],
+        "byte_order": "not-applicable",
+        "code_block": [
+          32,
+          32
+        ],
+        "component_structure": [
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          },
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 2,
+            "y_sampling": 1
+          },
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          }
+        ],
+        "components": 3,
+        "compression": "jpeg2000-reversible",
+        "container": "j2k",
+        "dtype": "uint8",
+        "format_family": "jpeg2000",
+        "geo_jp2": false,
+        "gml_jp2": false,
+        "height": 98,
+        "levels": 5,
+        "organization": "codestream",
+        "planar_configuration": "contiguous",
+        "predictor": "none",
+        "progression": "RLCP",
+        "quality": 100,
+        "sample_bits": 8,
+        "wavelet_transform": "reversible-5x3",
+        "width": 130
+      }
+    },
+    {
+      "artifact": {
+        "bytes": 42946,
+        "path": "j2k-unsupported-subsampled-component.j2k",
+        "sha256": "9c8ee1a1d4f8efa85c0da63e446b3b9493e1eec024ac6f37705c64b11af77f36"
+      },
+      "expectation": {
+        "destination_mutation": "must-remain-unchanged",
+        "expected_error": {
+          "category": "unsupported-component-subsampling",
+          "message_contains": "subsampled JPEG2000 component"
+        },
+        "failure_phase": "parse",
+        "outcome": "failure",
+        "support_classification": "explicit-rejection"
+      },
+      "generation": {
+        "command": [
+          "python3",
+          "scripts/generate_f1_corpus.py",
+          "--compact"
+        ],
+        "driver": "JP2OpenJPEG",
+        "inputs": [
+          {
+            "bytes": 42946,
+            "path": "j2k-u8-c3-rlcp.j2k",
+            "sha256": "eddaacdbe91de35de2c5d4be7faab306d9f9b08158b68facf3d5a8c4987eb59b"
+          }
+        ],
+        "kind": "mutation",
+        "options": {
+          "byte_edits": [
+            {
+              "after": 2,
+              "before": 1,
+              "offset": 46
+            },
+            {
+              "after": 2,
+              "before": 1,
+              "offset": 47
+            }
+          ],
+          "mutation": "siz-component-subsampling-patch",
+          "result_bytes": 42946,
+          "source_bytes": 42946,
+          "source_id": "f1.j2k-u8-c3-rlcp",
+          "source_sha256": "eddaacdbe91de35de2c5d4be7faab306d9f9b08158b68facf3d5a8c4987eb59b",
+          "truncate_to": null
+        },
+        "seed": 20260917
+      },
+      "id": "f1.j2k-unsupported-subsampled-component",
+      "metadata_expectation": {
+        "area_or_point": null,
+        "bands": 3,
+        "color_interpretation": [
+          "Undefined",
+          "Undefined",
+          "Undefined"
+        ],
+        "crs_authority": null,
+        "geotransform": null,
+        "height": 98,
+        "mask_flags": [
+          1,
+          1,
+          1
+        ],
+        "native_band_order": [
+          1,
+          2,
+          3
+        ],
+        "nodata": [
+          null,
+          null,
+          null
+        ],
+        "offset": [
+          null,
+          null,
+          null
+        ],
+        "radiometric_application": "none",
+        "scale": [
+          null,
+          null,
+          null
+        ],
+        "width": 130
+      },
+      "oracle_selections": [],
+      "structure": {
+        "block": [
+          64,
+          64
+        ],
+        "byte_order": "not-applicable",
+        "code_block": [
+          32,
+          32
+        ],
+        "component_structure": [
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          },
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 2,
+            "y_sampling": 2
+          },
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          }
+        ],
+        "components": 3,
+        "compression": "jpeg2000-reversible",
+        "container": "j2k",
+        "dtype": "uint8",
+        "format_family": "jpeg2000",
+        "geo_jp2": false,
+        "gml_jp2": false,
+        "height": 98,
+        "levels": 5,
+        "organization": "codestream",
+        "planar_configuration": "contiguous",
+        "predictor": "none",
+        "progression": "RLCP",
+        "quality": 100,
+        "sample_bits": 8,
+        "wavelet_transform": "reversible-5x3",
+        "width": 130
+      }
+    },
+    {
+      "artifact": {
+        "bytes": 4985,
+        "path": "tiff-classic-le-strip-u8-c1-none.tif",
+        "sha256": "63dcae678cf52358c60cea4856380574e3795f7ef72443315239153f2ffb3c7d"
+      },
+      "expectation": {
+        "destination_mutation": "must-remain-unchanged",
+        "expected_error": {
+          "category": "invalid-window",
+          "message_contains": "TIFF window outside image"
+        },
+        "failure_phase": "plan",
+        "outcome": "failure",
+        "support_classification": "explicit-rejection"
+      },
+      "generation": {
+        "command": [
+          "python3",
+          "scripts/generate_f1_corpus.py",
+          "--compact"
+        ],
+        "driver": "GTiff",
+        "inputs": [
+          {
+            "bytes": 4985,
+            "path": "tiff-classic-le-strip-u8-c1-none.tif",
+            "sha256": "63dcae678cf52358c60cea4856380574e3795f7ef72443315239153f2ffb3c7d"
+          }
+        ],
+        "kind": "identity",
+        "options": {
+          "selection": [
+            72,
+            60,
+            2,
+            2
+          ],
+          "source_id": "f1.tiff-classic-le-strip-u8-c1-none",
+          "source_sha256": "63dcae678cf52358c60cea4856380574e3795f7ef72443315239153f2ffb3c7d"
+        },
+        "seed": 20260917
+      },
+      "id": "f1.tiff-out-of-bounds-request",
+      "metadata_expectation": {
+        "area_or_point": "Area",
+        "bands": 1,
+        "color_interpretation": [
+          "Gray"
+        ],
+        "crs_authority": "32610",
+        "geotransform": [
+          496785.0,
+          30.0,
+          0.0,
+          5435415.0,
+          0.0,
+          -30.0
+        ],
+        "height": 61,
+        "mask_flags": [
+          8
+        ],
+        "native_band_order": [
+          1
+        ],
+        "nodata": [
+          0.0
+        ],
+        "offset": [
+          -10.0
+        ],
+        "radiometric_application": "none",
+        "scale": [
+          0.25
+        ],
+        "width": 73
+      },
+      "oracle_selections": [],
+      "structure": {
+        "block": [
+          73,
+          61
+        ],
+        "byte_order": "little",
+        "code_block": null,
+        "component_structure": [
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          }
+        ],
+        "components": 1,
+        "compression": "none",
+        "container": "classic-tiff",
+        "dtype": "uint8",
+        "format_family": "geotiff",
+        "geo_jp2": null,
+        "gml_jp2": null,
+        "height": 61,
+        "levels": 1,
+        "organization": "strip",
+        "planar_configuration": "contiguous",
+        "predictor": "none",
+        "progression": null,
+        "quality": null,
+        "sample_bits": 8,
+        "wavelet_transform": null,
+        "width": 73
+      }
+    },
+    {
+      "artifact": {
+        "bytes": 14345,
+        "path": "jp2-u8-c1-lrcp.jp2",
+        "sha256": "fd512d3e81b74db99f0db9c9a7a3e82456fbf6e646c04befb5dcaed17c1e371f"
+      },
+      "expectation": {
+        "destination_mutation": "must-remain-unchanged",
+        "expected_error": {
+          "category": "invalid-window",
+          "message_contains": "JPEG2000 window outside image"
+        },
+        "failure_phase": "plan",
+        "outcome": "failure",
+        "support_classification": "explicit-rejection"
+      },
+      "generation": {
+        "command": [
+          "python3",
+          "scripts/generate_f1_corpus.py",
+          "--compact"
+        ],
+        "driver": "JP2OpenJPEG",
+        "inputs": [
+          {
+            "bytes": 14345,
+            "path": "jp2-u8-c1-lrcp.jp2",
+            "sha256": "fd512d3e81b74db99f0db9c9a7a3e82456fbf6e646c04befb5dcaed17c1e371f"
+          }
+        ],
+        "kind": "identity",
+        "options": {
+          "selection": [
+            127,
+            95,
+            2,
+            2
+          ],
+          "source_id": "f1.jp2-u8-c1-lrcp",
+          "source_sha256": "fd512d3e81b74db99f0db9c9a7a3e82456fbf6e646c04befb5dcaed17c1e371f"
+        },
+        "seed": 20260917
+      },
+      "id": "f1.jp2-out-of-bounds-request",
+      "metadata_expectation": {
+        "area_or_point": null,
+        "bands": 1,
+        "color_interpretation": [
+          "Gray"
+        ],
+        "crs_authority": "32610",
+        "geotransform": [
+          496785.0,
+          30.0,
+          0.0,
+          5435415.0,
+          0.0,
+          -30.0
+        ],
+        "height": 96,
+        "mask_flags": [
+          1
+        ],
+        "native_band_order": [
+          1
+        ],
+        "nodata": [
+          null
+        ],
+        "offset": [
+          null
+        ],
+        "radiometric_application": "none",
+        "scale": [
+          null
+        ],
+        "width": 128
+      },
+      "oracle_selections": [],
+      "structure": {
+        "block": [
+          64,
+          64
+        ],
+        "byte_order": "not-applicable",
+        "code_block": [
+          32,
+          32
+        ],
+        "component_structure": [
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          }
+        ],
+        "components": 1,
+        "compression": "jpeg2000-reversible",
+        "container": "jp2",
+        "dtype": "uint8",
+        "format_family": "jpeg2000",
+        "geo_jp2": true,
+        "gml_jp2": false,
+        "height": 96,
+        "levels": 5,
+        "organization": "codestream",
+        "planar_configuration": "contiguous",
+        "predictor": "none",
+        "progression": "LRCP",
+        "quality": 100,
+        "sample_bits": 8,
+        "wavelet_transform": "reversible-5x3",
+        "width": 128
+      }
+    }
+  ],
+  "generator": {
+    "bytes": 42535,
+    "id": "cugeo-raster-f1-corpus",
+    "path": "../../../scripts/generate_f1_corpus.py",
+    "sha256": "dbadaa55b54841191784438ea73585d428c4c489f10fdc7e8ccaee117ff6ced4",
+    "version": "1.0.0"
+  },
+  "manifest_type": "cugeo-raster-f1-corpus",
+  "scalable_lanes": [],
+  "schema_version": 1,
+  "seed": 20260917,
+  "source": {
+    "kind": "first-party",
+    "license": {
+      "name": "Apache License 2.0",
+      "record": {
+        "bytes": 11432,
+        "path": "../../../LICENSE",
+        "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+      },
+      "redistribution": "allowed",
+      "required_notice": null,
+      "url": "https://www.apache.org/licenses/LICENSE-2.0"
+    },
+    "origin": "deterministic integer-coordinate formula in scripts/generate_f1_corpus.py",
+    "retrieved_on": "2026-09-17",
+    "revision": "f1-corpus-v1"
+  },
+  "tiff_codec_probes": {
+    "advertised_compressions": [
+      "DEFLATE",
+      "JPEG",
+      "LZW",
+      "PACKBITS",
+      "ZSTD"
+    ],
+    "advertised_compressions_sha256": "c27bc06eff80a06e959d8e75a48015e2cc9ac07041a46fc1eef972bd52bbf889",
+    "driver": "GTiff",
+    "results": [
+      {
+        "advertised": true,
+        "blocker": null,
+        "classification": "qualified-candidate",
+        "codec": "ZSTD",
+        "compact_fixture_id": "f1.tiff-probe-zstd-le-tile-u16-c3-p2"
+      },
+      {
+        "advertised": true,
+        "blocker": null,
+        "classification": "qualified-candidate",
+        "codec": "PACKBITS",
+        "compact_fixture_id": "f1.tiff-probe-packbits-be-strip-u8-c1"
+      },
+      {
+        "advertised": true,
+        "blocker": null,
+        "classification": "qualified-candidate",
+        "codec": "JPEG",
+        "compact_fixture_id": "f1.tiff-probe-jpeg-le-tile-u8-c3"
+      },
+      {
+        "advertised": false,
+        "blocker": "GDAL 3.8.4 GTiff backed by libtiff 4.5.1 does not advertise COMPRESS=JPEG2000; no fixture or oracle was fabricated.",
+        "classification": "generator-unavailable",
+        "codec": "JPEG2000",
+        "compact_fixture_id": null
+      }
+    ]
+  },
+  "tools": {
+    "gdal": "GDAL 3.8.4, released 2024/02/08",
+    "gtiff_driver": "GTiff",
+    "jpeg2000_driver": "JP2OpenJPEG",
+    "libtiff": "LIBTIFF, Version 4.5.1",
+    "numpy": "1.26.4",
+    "python": "3.12.3"
+  }
+}

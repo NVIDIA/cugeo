@@ -1,0 +1,1 @@
+SELECT a.id, b.id, ST_Area(ST_Intersection(ST_GeomFromWKB(a.g), ST_GeomFromWKB(b.g))) AS a, ST_IsEmpty(ST_Intersection(ST_GeomFromWKB(a.g), ST_GeomFromWKB(b.g))) AS e, ST_Area(ST_Union(ST_GeomFromWKB(a.g), ST_GeomFromWKB(b.g))) AS u FROM ra a JOIN rb b ON ST_Intersects(ST_GeomFromWKB(a.g), ST_GeomFromWKB(b.g))

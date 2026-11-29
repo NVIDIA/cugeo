@@ -1,0 +1,407 @@
+{
+ "capture_sha256": "12569f44450e3841b16c990e85048d73d9a8d47688f5431f941663359a0d07c2",
+ "cases": [
+  {
+   "name": "integer-keys",
+   "ordered": false
+  },
+  {
+   "name": "bigint-keys",
+   "ordered": false
+  },
+  {
+   "name": "float8-keys",
+   "ordered": false
+  },
+  {
+   "name": "decimal-keys",
+   "ordered": false
+  },
+  {
+   "name": "decimal-offsets-between-units",
+   "ordered": false
+  },
+  {
+   "name": "date-keys",
+   "ordered": false
+  },
+  {
+   "name": "datetime-edge-keys",
+   "ordered": false
+  },
+  {
+   "name": "timestamp-keys",
+   "ordered": false
+  },
+  {
+   "name": "interval-keys",
+   "ordered": false
+  },
+  {
+   "name": "empty-frames-and-peers",
+   "ordered": false
+  },
+  {
+   "name": "range-over-group-by",
+   "ordered": true
+  },
+  {
+   "name": "named-range-windows",
+   "ordered": false
+  },
+  {
+   "name": "unevaluated-negative-offsets",
+   "ordered": false
+  },
+  {
+   "name": "negative-offset-over-no-rows",
+   "ordered": false
+  },
+  {
+   "name": "unevaluated-datetime-bounds",
+   "ordered": false
+  },
+  {
+   "name": "bounded-frame-extremes",
+   "ordered": false
+  },
+  {
+   "name": "bounded-frame-float8-sums",
+   "ordered": false
+  },
+  {
+   "name": "calendar-timestamp-keys",
+   "ordered": false
+  },
+  {
+   "name": "calendar-date-keys",
+   "ordered": false
+  },
+  {
+   "name": "calendar-millisecond-and-interval-keys",
+   "ordered": false
+  },
+  {
+   "name": "calendar-trailing-month-over-group-by",
+   "ordered": true
+  },
+  {
+   "name": "unevaluated-calendar-bounds",
+   "ordered": false
+  }
+ ],
+ "errors": [
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_INVALID_PRECEDING_OR_FOLLOWING_SIZE",
+   "divergence": null,
+   "name": "negative-integer-offset",
+   "postgresql": {
+    "message": "invalid preceding or following size in window function",
+    "sqlstate": "22013"
+   },
+   "sqlstate": "22013"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_INVALID_PRECEDING_OR_FOLLOWING_SIZE",
+   "divergence": null,
+   "name": "nan-float8-offset",
+   "postgresql": {
+    "message": "invalid preceding or following size in window function",
+    "sqlstate": "22013"
+   },
+   "sqlstate": "22013"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_INVALID_PRECEDING_OR_FOLLOWING_SIZE",
+   "divergence": null,
+   "name": "negative-float8-offset",
+   "postgresql": {
+    "message": "invalid preceding or following size in window function",
+    "sqlstate": "22013"
+   },
+   "sqlstate": "22013"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_INVALID_PRECEDING_OR_FOLLOWING_SIZE",
+   "divergence": null,
+   "name": "negative-numeric-offset",
+   "postgresql": {
+    "message": "invalid preceding or following size in window function",
+    "sqlstate": "22013"
+   },
+   "sqlstate": "22013"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_INVALID_PRECEDING_OR_FOLLOWING_SIZE",
+   "divergence": null,
+   "name": "negative-interval-offset",
+   "postgresql": {
+    "message": "invalid preceding or following size in window function",
+    "sqlstate": "22013"
+   },
+   "sqlstate": "22013"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_DATETIME_VALUE_OUT_OF_RANGE",
+   "divergence": null,
+   "name": "timestamp-bound-past-the-range",
+   "postgresql": {
+    "message": "timestamp out of range",
+    "sqlstate": "22008"
+   },
+   "sqlstate": "22008"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_DATETIME_VALUE_OUT_OF_RANGE",
+   "divergence": null,
+   "name": "timestamp-bound-before-the-range",
+   "postgresql": {
+    "message": "timestamp out of range",
+    "sqlstate": "22008"
+   },
+   "sqlstate": "22008"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_DATETIME_VALUE_OUT_OF_RANGE",
+   "divergence": null,
+   "name": "date-bound-past-the-range",
+   "postgresql": {
+    "message": "timestamp out of range",
+    "sqlstate": "22008"
+   },
+   "sqlstate": "22008"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_DATETIME_VALUE_OUT_OF_RANGE",
+   "divergence": null,
+   "name": "date-past-the-timestamp-range",
+   "postgresql": {
+    "message": "date out of range for timestamp",
+    "sqlstate": "22008"
+   },
+   "sqlstate": "22008"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_DATETIME_VALUE_OUT_OF_RANGE",
+   "divergence": null,
+   "name": "multiple-dates-past-the-timestamp-range",
+   "postgresql": {
+    "message": "date out of range for timestamp",
+    "sqlstate": "22008"
+   },
+   "sqlstate": "22008"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_NUMERIC_VALUE_OUT_OF_RANGE",
+   "divergence": null,
+   "name": "multiple-finite-sum-overflow",
+   "postgresql": {
+    "message": "value out of range: overflow",
+    "sqlstate": "22003"
+   },
+   "sqlstate": "22003"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_INVALID_PRECEDING_OR_FOLLOWING_SIZE",
+   "divergence": null,
+   "name": "negative-calendar-offset",
+   "postgresql": {
+    "message": "invalid preceding or following size in window function",
+    "sqlstate": "22013"
+   },
+   "sqlstate": "22013"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_DATETIME_VALUE_OUT_OF_RANGE",
+   "divergence": null,
+   "name": "calendar-bound-past-the-range",
+   "postgresql": {
+    "message": "timestamp out of range",
+    "sqlstate": "22008"
+   },
+   "sqlstate": "22008"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_DATETIME_VALUE_OUT_OF_RANGE",
+   "divergence": null,
+   "name": "calendar-bound-before-the-range",
+   "postgresql": {
+    "message": "timestamp out of range",
+    "sqlstate": "22008"
+   },
+   "sqlstate": "22008"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_DATETIME_VALUE_OUT_OF_RANGE",
+   "divergence": null,
+   "name": "date-calendar-bound-past-the-range",
+   "postgresql": {
+    "message": "timestamp out of range",
+    "sqlstate": "22008"
+   },
+   "sqlstate": "22008"
+  },
+  {
+   "code": "CUGEO_GEOMETRY_CUDF_DATETIME_VALUE_OUT_OF_RANGE",
+   "divergence": null,
+   "name": "calendar-offset-negation-out-of-range",
+   "postgresql": {
+    "message": "interval out of range",
+    "sqlstate": "22008"
+   },
+   "sqlstate": "22008"
+  },
+  {
+   "code": "InvalidAggregate",
+   "divergence": {
+    "cugeo_message": null,
+    "reason": "the SQL frontend's diagnostic carries no SQLSTATE",
+    "wording": false
+   },
+   "name": "range-offset-two-keys",
+   "postgresql": {
+    "message": "RANGE with offset PRECEDING/FOLLOWING requires exactly one ORDER BY column",
+    "sqlstate": "42P20"
+   },
+   "sqlstate": null
+  },
+  {
+   "code": "TypeMismatch",
+   "divergence": {
+    "cugeo_message": null,
+    "reason": "the SQL frontend's diagnostic carries no SQLSTATE",
+    "wording": false
+   },
+   "name": "range-offset-over-text",
+   "postgresql": {
+    "message": "RANGE with offset PRECEDING/FOLLOWING is not supported for column type text",
+    "sqlstate": "0A000"
+   },
+   "sqlstate": null
+  },
+  {
+   "code": "TypeMismatch",
+   "divergence": {
+    "cugeo_message": null,
+    "reason": "the SQL frontend's diagnostic carries no SQLSTATE",
+    "wording": false
+   },
+   "name": "range-offset-type-mismatch",
+   "postgresql": {
+    "message": "RANGE with offset PRECEDING/FOLLOWING is not supported for column type integer and offset type interval",
+    "sqlstate": "0A000"
+   },
+   "sqlstate": null
+  },
+  {
+   "code": "InvalidName",
+   "divergence": {
+    "cugeo_message": null,
+    "reason": "the SQL frontend's diagnostic carries no SQLSTATE",
+    "wording": false
+   },
+   "name": "range-offset-variable",
+   "postgresql": {
+    "message": "argument of RANGE must not contain variables",
+    "sqlstate": "42P10"
+   },
+   "sqlstate": null
+  },
+  {
+   "code": "InvalidAggregate",
+   "divergence": {
+    "cugeo_message": null,
+    "reason": "the SQL frontend's diagnostic carries no SQLSTATE",
+    "wording": false
+   },
+   "name": "null-range-offset",
+   "postgresql": {
+    "message": "frame ending offset must not be null",
+    "sqlstate": "22004"
+   },
+   "sqlstate": null
+  }
+ ],
+ "generator": "not in the repository: tools/window_ranges_file_fixture.py; removed with the live PostGIS reference",
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\"",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "bigint-keys.sql": "a78a5c7e0cb42701649a06fcbbd82a1288c9a9b48baea40b28ed95d2957e0bcf",
+  "bigint-keys.tsv": "15914dbf0bb2486027cafd2da59e00a0433ae5b9c6564e7264638457e88dc1a5",
+  "bounded-frame-extremes.sql": "7c0134a31ff650570bbc169cf9d86f7558f2865b1c90fa306f65bba9a6c58572",
+  "bounded-frame-extremes.tsv": "87e6a6c774bc544fa9aa5c2bec5d503d3049e84958cc73708a162b8d3afc8b39",
+  "bounded-frame-float8-sums.sql": "a9db773d76e3022f9893b9109566eb57d477a59fdfdbbc492d88e9a52b7f4937",
+  "bounded-frame-float8-sums.tsv": "363cb195c174295c6a0b1a73f98120fb67675fa0fe7eea23894f455e91a9556f",
+  "calendar-bound-before-the-range.sql": "790a02db24007882cc73d9f72df891a363562e1c2893dd9306c2054eacffc5fd",
+  "calendar-bound-past-the-range.sql": "690a859388c8bdf03686a2a910e61dff33c3a5916d882cdbea1b7611daac3ac9",
+  "calendar-date-keys.sql": "35a431ee7a9687296344bb22d6a64472b0a2ec496ee9da2581d1503cef444f8b",
+  "calendar-date-keys.tsv": "82427f7c7f2403def05f01db7d5120c9cfbc99cba44cef6b1d4c2e0ab68f714b",
+  "calendar-millisecond-and-interval-keys.sql": "8a03c8b89c281d3271a297b726862b03cc698212271f78cd18c0066518e4a3fb",
+  "calendar-millisecond-and-interval-keys.tsv": "a86ae79bd67160ec4a2c78a6230963151871b2c3f8deb2eec4c14cbce43459b7",
+  "calendar-offset-negation-out-of-range.sql": "a50c36a9c4aa63f6e94dcc71c49d8ce9cacf1b31ec4475bfa9c7243cf3165141",
+  "calendar-timestamp-keys.sql": "41cde5fffafaeb2d21953dd93cb005640402cb7d4f5b474d9a6d7f939dda5536",
+  "calendar-timestamp-keys.tsv": "61e071718ac819d0b56f927f0f7bca861c3ec2b8d8a103b7d56420a18362d9d0",
+  "calendar-trailing-month-over-group-by.sql": "1baf9920917c56a76aac62a8d4797d975281c2a4b4745beec0f95b659f932f84",
+  "calendar-trailing-month-over-group-by.tsv": "a9702fa46858060efc6f97b676c98a1637168e552438a7972628bb87ea256a3f",
+  "date-bound-past-the-range.sql": "876869ad2f3194b47a940376dc34485bcbc6df307a23635d51950b92826cc4d4",
+  "date-calendar-bound-past-the-range.sql": "9a9ddf609f4927db7dcc52984f0b3801cf2a180d0fbae6f19edb164731417f1f",
+  "date-keys.sql": "68c7ce95723001be1b960df4812388bee11f2b1634ff1b91959c425a919f7da1",
+  "date-keys.tsv": "fe874b9682f4b0769e13ce2cc7b3d1e1a0347332c69682fd712112ca3e5fbd31",
+  "date-past-the-timestamp-range.sql": "9237f10b82d0324432656f720099e1890887e6b69f0109466035e4bf683f7c52",
+  "datetime-edge-keys.sql": "163ab81b1ea77ad90403b420255176c75e11f2393c39203b0dd9a0a30cd61221",
+  "datetime-edge-keys.tsv": "91c063ee5143896a53a26cd16419f4599477e32cc84b9107a0fd954d1f59282f",
+  "decimal-keys.sql": "c7a20fa0dd66c3b6763e5f57065adf263801a4e7711dc07eebd6929f9dc9609a",
+  "decimal-keys.tsv": "970def7c58635cb5355c9c9ad6a1fea9b51c5d040a2edd7cd09bea7e27107676",
+  "decimal-offsets-between-units.sql": "b5c88902e056854fb04a329d3752463f17e66fb2ddfb3f3b6faae3bcc2551b6b",
+  "decimal-offsets-between-units.tsv": "cb9d1915a4cf5cc3cdbe0bbeaa79318b0ba9f2cee6fff41c8e5955c16774a951",
+  "empty-frames-and-peers.sql": "77866c81a931405432eb613cfe8b95d38e91e5c968cf0ccf646679ecb0a909fa",
+  "empty-frames-and-peers.tsv": "f438e8134795fea93acce36eed6f70371c7fa5d8277202b8213025fa2fdd4fea",
+  "float8-keys.sql": "1bdca47236380a2bc9cebd26e4a505d7b8bbea1b7cbf3b9e660ddbdcfb0660f2",
+  "float8-keys.tsv": "e333182a8ad68d5a4be4de4d023a09bddf52a9715a9920c49cc3371f1db2fdde",
+  "integer-keys.sql": "ae4a196aa5059e6998cbab1c8e22be6720271514fea16d7ef69428831ed85332",
+  "integer-keys.tsv": "a969bac3704585aa339d9cf5d36dfdec69d1be09bc1dfb97dbeafd8636c188e8",
+  "interval-keys.sql": "d8c026f1e019cb44791062589a156e6a7d8898b25b00dd94c16c8ae1bae62cdc",
+  "interval-keys.tsv": "e0aee0025ca392e2ca118195f4d1fff674dd27dfd470b24092d21044b18f9b17",
+  "multiple-dates-past-the-timestamp-range.sql": "90ea3ff018d132b0a76960954e6b19232d649a26a7c3963bf0417ac70d6aa89a",
+  "multiple-finite-sum-overflow.sql": "8a94344c89dd7d3d47be2d582ff235b1140f729f1f6b7dd93239898a5085f7cb",
+  "named-range-windows.sql": "14ecbf54a1f6ede90ab82c765e14f8cbc00bcb50bb29cae43f61f775d90cea18",
+  "named-range-windows.tsv": "0132d0725e61c4c6117395663c670f324698a3f4af07340436f7bf44df8bfa12",
+  "nan-float8-offset.sql": "1b59724684eacedbd4d735da63226b130def7caaa344ba6ff42b5dbacaa8b49e",
+  "negative-calendar-offset.sql": "0d28de613aa3ad7460e860836431cd725d280c15f6c1303e5942f6d6f5c73584",
+  "negative-float8-offset.sql": "453e42db6d5d3949a59d0c99fc33360161617b461fbf6ddc496a6e06bc1f6902",
+  "negative-integer-offset.sql": "81f9fe5202810cf74463ad58d7614adf99dfe5111aebb32724694461d94c891a",
+  "negative-interval-offset.sql": "77f37bcd1a3d9d5e826fabaab5491cb102025581d0be1436cb691d1fbbc492f2",
+  "negative-numeric-offset.sql": "2d907208d3a63a15f6c169a93e16c6b829be51cf4fd80c961d62578809f6fd56",
+  "negative-offset-over-no-rows.sql": "fc8f493622f45a9916d68e04bf46d5534bdba6f6b5e4fc6d89a3ec4522447241",
+  "negative-offset-over-no-rows.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "null-range-offset.sql": "f6a8491a673eaaf50682c4ce9255787e1ceda77e94406355e90356a2d04d6738",
+  "range-offset-over-text.sql": "6e59fbf727dce4a9807292dd9240ed5953fe38dccaa875ac0569c9a2644c8442",
+  "range-offset-two-keys.sql": "16361e744c0551c4dea770334a8804778bbde9d613e3721ad1d655bde03e6789",
+  "range-offset-type-mismatch.sql": "96ef7fad2ba57dcbc129a5af59a4df7d589ea0805e6e290ef69d95421bee7fb6",
+  "range-offset-variable.sql": "caf0bd2b479ff61a8168c0bdcae3f12dc71c7e7b0c99d5858c3e89bd4697b997",
+  "range-over-group-by.sql": "3776463e8270c76d2a6bacd46e3db50674832093bb9e324e7998291a45d9a21b",
+  "range-over-group-by.tsv": "66896df33f2f8f3d96849e30ec8787af25224a032fd26df4c7cc28425e703c2d",
+  "timestamp-bound-before-the-range.sql": "5b2f77bf7166581ea9f1b90564839a9ac0770e5c0552ef4de39d73e6aa653a8b",
+  "timestamp-bound-past-the-range.sql": "1380e91150eb3ad6b84fc911d72ba902be73af52e7ec9b0f733552f4e69eb085",
+  "timestamp-keys.sql": "335c19e85e87796794af455bb4a47a578836a32188c23d9fba7511b21ec99656",
+  "timestamp-keys.tsv": "74e16ce14cd83263b40aa19b6c43122063f13f27d32a7ec8023fae425aaa59fd",
+  "unevaluated-calendar-bounds.sql": "5053ab1c1703ab772d40f302db854b4dd37c8fd085c3313b893094eb46d57db5",
+  "unevaluated-calendar-bounds.tsv": "fc7911fa47878a7196ad32d9c50d9dd4d4360f398e1abdb8f911f48f724d86af",
+  "unevaluated-datetime-bounds.sql": "3f33242a29150b51148a9dc6d9c7488e3facb62616e032318702096e8d2ee590",
+  "unevaluated-datetime-bounds.tsv": "ce51a7ea72dc3f913c188ead8e8a583bb25dab93bce8b452b9f3fa585ad1963b",
+  "unevaluated-negative-offsets.sql": "9cb3b5882b67d247afcc741303c48f481b1ff44b407768cac5dd23134cfacf51",
+  "unevaluated-negative-offsets.tsv": "8c2a8d9d4f1a3e66d43a4779251469b0fbe2ffb56271c601c834f705a9a4e4a2",
+  "wc.parquet": "3ac9aac8ef04be597949275b9bad482962b59e7fdced3771fad98c6478c849d2",
+  "we.parquet": "1d29a7192b438e5c3722b15d1cc056136c2c12110baf37b4c8e4858e93cd3b5d",
+  "wr.parquet": "9db20bcc365c439b6ad6b50547442ce384bc9a05ecb4c0ac2fbc67e970d00c69"
+ }
+}

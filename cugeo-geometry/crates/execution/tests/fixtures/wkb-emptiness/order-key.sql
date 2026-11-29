@@ -1,0 +1,1 @@
+SELECT id, ST_IsEmpty(ST_GeomFromWKB(geom)) AS e FROM geoms ORDER BY e NULLS FIRST, id DESC LIMIT 12

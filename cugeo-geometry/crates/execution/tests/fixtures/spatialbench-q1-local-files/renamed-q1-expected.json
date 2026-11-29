@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "result_schema": [
+    {
+      "name": "t_tripkey",
+      "type": "int64",
+      "nullable": false
+    },
+    {
+      "name": "pickup_lon",
+      "type": "float64",
+      "nullable": true
+    },
+    {
+      "name": "pickup_lat",
+      "type": "float64",
+      "nullable": true
+    },
+    {
+      "name": "t_pickuptime",
+      "type": "timestamp[ms]",
+      "nullable": false
+    },
+    {
+      "name": "distance_to_center",
+      "type": "float64",
+      "nullable": true
+    }
+  ],
+  "input_row_count": 10,
+  "qualifying_row_count": 7,
+  "row_count": 7,
+  "limit": 100,
+  "limit_truncated": false,
+  "order_by": [
+    "distance_to_center ASC",
+    "t_tripkey ASC"
+  ],
+  "selected_rows_per_source_row_group": [
+    2,
+    3,
+    2
+  ],
+  "rejected_inputs": [
+    {
+      "source_row": 1,
+      "t_tripkey": 90001,
+      "case": "null-geometry"
+    },
+    {
+      "source_row": 3,
+      "t_tripkey": 90002,
+      "case": "empty-point"
+    },
+    {
+      "source_row": 5,
+      "t_tripkey": 90003,
+      "case": "outside-radius"
+    }
+  ],
+  "rows": [
+    {
+      "source_row": 8,
+      "source_row_group": 2,
+      "t_tripkey": 11,
+      "pickup_lon": {
+        "decimal": "-111.75099999999999",
+        "ieee754_bits": "c05bf010624dd2f1"
+      },
+      "pickup_lat": {
+        "decimal": "34.8697",
+        "ieee754_bits": "40416f525460aa65"
+      },
+      "t_pickuptime": {
+        "unix_epoch_milliseconds": 1938168000113,
+        "iso8601": "2031-06-02T12:00:00.113"
+      },
+      "distance_to_center": {
+        "decimal": "0.010000000000005116",
+        "ieee754_bits": "3f847ae147ae2000"
+      }
+    },
+    {
+      "source_row": 9,
+      "source_row_group": 2,
+      "t_tripkey": 15,
+      "pickup_lon": {
+        "decimal": "-111.741",
+        "ieee754_bits": "c05bef6c8b439581"
+      },
+      "pickup_lat": {
+        "decimal": "34.8697",
+        "ieee754_bits": "40416f525460aa65"
+      },
+      "t_pickuptime": {
+        "unix_epoch_milliseconds": 1938340800339,
+        "iso8601": "2031-06-04T12:00:00.339"
+      },
+      "distance_to_center": {
+        "decimal": "0.01999999999999602",
+        "ieee754_bits": "3f947ae147ae1000"
+      }
+    },
+    {
+      "source_row": 6,
+      "source_row_group": 1,
+      "t_tripkey": 22,
+      "pickup_lon": {
+        "decimal": "-111.741",
+        "ieee754_bits": "c05bef6c8b439581"
+      },
+      "pickup_lat": {
+        "decimal": "34.8697",
+        "ieee754_bits": "40416f525460aa65"
+      },
+      "t_pickuptime": {
+        "unix_epoch_milliseconds": 1938254400226,
+        "iso8601": "2031-06-03T12:00:00.226"
+      },
+      "distance_to_center": {
+        "decimal": "0.01999999999999602",
+        "ieee754_bits": "3f947ae147ae1000"
+      }
+    },
+    {
+      "source_row": 2,
+      "source_row_group": 0,
+      "t_tripkey": 31,
+      "pickup_lon": {
+        "decimal": "-111.731",
+        "ieee754_bits": "c05beec8b4395810"
+      },
+      "pickup_lat": {
+        "decimal": "34.8697",
+        "ieee754_bits": "40416f525460aa65"
+      },
+      "t_pickuptime": {
+        "unix_epoch_milliseconds": 1938081600000,
+        "iso8601": "2031-06-01T12:00:00.000"
+      },
+      "distance_to_center": {
+        "decimal": "0.030000000000001137",
+        "ieee754_bits": "3f9eb851eb852000"
+      }
+    },
+    {
+      "source_row": 0,
+      "source_row_group": 0,
+      "t_tripkey": 44,
+      "pickup_lon": {
+        "decimal": "-111.72099999999999",
+        "ieee754_bits": "c05bee24dd2f1a9f"
+      },
+      "pickup_lat": {
+        "decimal": "34.8697",
+        "ieee754_bits": "40416f525460aa65"
+      },
+      "t_pickuptime": {
+        "unix_epoch_milliseconds": 1938427200452,
+        "iso8601": "2031-06-05T12:00:00.452"
+      },
+      "distance_to_center": {
+        "decimal": "0.04000000000000625",
+        "ieee754_bits": "3fa47ae147ae1800"
+      }
+    },
+    {
+      "source_row": 7,
+      "source_row_group": 1,
+      "t_tripkey": 55,
+      "pickup_lon": {
+        "decimal": "-111.711",
+        "ieee754_bits": "c05bed810624dd2f"
+      },
+      "pickup_lat": {
+        "decimal": "34.8697",
+        "ieee754_bits": "40416f525460aa65"
+      },
+      "t_pickuptime": {
+        "unix_epoch_milliseconds": 1938513600565,
+        "iso8601": "2031-06-06T12:00:00.565"
+      },
+      "distance_to_center": {
+        "decimal": "0.04999999999999716",
+        "ieee754_bits": "3fa9999999999800"
+      }
+    },
+    {
+      "source_row": 4,
+      "source_row_group": 1,
+      "t_tripkey": 66,
+      "pickup_lon": {
+        "decimal": "-111.701",
+        "ieee754_bits": "c05becdd2f1a9fbe"
+      },
+      "pickup_lat": {
+        "decimal": "34.8697",
+        "ieee754_bits": "40416f525460aa65"
+      },
+      "t_pickuptime": {
+        "unix_epoch_milliseconds": 1938600000678,
+        "iso8601": "2031-06-07T12:00:00.678"
+      },
+      "distance_to_center": {
+        "decimal": "0.060000000000002274",
+        "ieee754_bits": "3faeb851eb852000"
+      }
+    }
+  ]
+}

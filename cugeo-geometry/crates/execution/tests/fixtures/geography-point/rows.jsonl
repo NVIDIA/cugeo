@@ -1,0 +1,29 @@
+{"row": {"a": 1, "b": 11, "meters": 3944808.28517439, "left_payload": "new-york", "right_payload": "los-angeles"}, "case": "left_join"}
+{"row": {"a": 1, "b": 12, "meters": 1395.47510845, "left_payload": "new-york", "right_payload": "local"}, "case": "left_join"}
+{"row": {"a": 2, "b": 11, "meters": 3936136.64857815, "left_payload": "new-york duplicate payload", "right_payload": "los-angeles"}, "case": "left_join"}
+{"row": {"a": 2, "b": 12, "meters": 1395.34601586, "left_payload": "new-york duplicate payload", "right_payload": "local"}, "case": "left_join"}
+{"row": {"a": 3, "b": 13, "meters": null, "left_payload": "empty", "right_payload": "empty counterpart"}, "case": "left_join"}
+{"row": {"a": 3, "b": 14, "meters": null, "left_payload": "empty", "right_payload": "nonnull counterpart"}, "case": "left_join"}
+{"row": {"a": 4, "b": 13, "meters": null, "left_payload": "null coordinate", "right_payload": "empty counterpart"}, "case": "left_join"}
+{"row": {"a": 4, "b": 14, "meters": null, "left_payload": "null coordinate", "right_payload": "nonnull counterpart"}, "case": "left_join"}
+{"row": {"a": 5, "b": 15, "meters": null, "left_payload": "null mode", "right_payload": "other side"}, "case": "left_join"}
+{"row": {"a": 6, "b": 15, "meters": 2223.90159469, "left_payload": "dateline", "right_payload": "other side"}, "case": "left_join"}
+{"row": {"a": 7, "b": 16, "meters": 0, "left_payload": "north pole", "right_payload": "north pole fixed longitude"}, "case": "left_join"}
+{"row": {"a": 8, "b": null, "meters": null, "left_payload": "unmatched", "right_payload": null}, "case": "left_join"}
+{"row": {"id": 3, "meters": null, "payload": "empty"}, "case": "filter_and_broadcast"}
+{"row": {"id": 4, "meters": null, "payload": "null coordinate"}, "case": "filter_and_broadcast"}
+{"row": {"id": 5, "meters": null, "payload": "null mode"}, "case": "filter_and_broadcast"}
+{"row": {"id": 6, "meters": 1111.95079734, "payload": "dateline"}, "case": "filter_and_broadcast"}
+{"row": {"id": 7, "meters": 10001965.72931272, "payload": "north pole"}, "case": "filter_and_broadcast"}
+{"row": {"id": 8, "meters": 19761886.07321041, "payload": "unmatched"}, "case": "filter_and_broadcast"}
+{"row": {"a": 1, "b": 11, "left_payload": "new-york", "right_payload": "los-angeles", "sphere_meters": 3936136.64857815, "default_meters": 3944808.28517439, "spheroid_meters": 3944808.28517439}, "case": "ordinary_join_modes"}
+{"row": {"a": 1, "b": 12, "left_payload": "new-york", "right_payload": "local", "sphere_meters": 1395.34601586, "default_meters": 1395.47510845, "spheroid_meters": 1395.47510845}, "case": "ordinary_join_modes"}
+{"row": {"a": 2, "b": 11, "left_payload": "new-york duplicate payload", "right_payload": "los-angeles", "sphere_meters": 3936136.64857815, "default_meters": 3944808.28517439, "spheroid_meters": 3944808.28517439}, "case": "ordinary_join_modes"}
+{"row": {"a": 2, "b": 12, "left_payload": "new-york duplicate payload", "right_payload": "local", "sphere_meters": 1395.34601586, "default_meters": 1395.47510845, "spheroid_meters": 1395.47510845}, "case": "ordinary_join_modes"}
+{"row": {"a": 3, "b": 13, "left_payload": "empty", "right_payload": "empty counterpart", "sphere_meters": null, "default_meters": null, "spheroid_meters": null}, "case": "ordinary_join_modes"}
+{"row": {"a": 3, "b": 14, "left_payload": "empty", "right_payload": "nonnull counterpart", "sphere_meters": null, "default_meters": null, "spheroid_meters": null}, "case": "ordinary_join_modes"}
+{"row": {"a": 4, "b": 13, "left_payload": "null coordinate", "right_payload": "empty counterpart", "sphere_meters": null, "default_meters": null, "spheroid_meters": null}, "case": "ordinary_join_modes"}
+{"row": {"a": 4, "b": 14, "left_payload": "null coordinate", "right_payload": "nonnull counterpart", "sphere_meters": null, "default_meters": null, "spheroid_meters": null}, "case": "ordinary_join_modes"}
+{"row": {"a": 5, "b": 15, "left_payload": "null mode", "right_payload": "other side", "sphere_meters": 1111.95079734, "default_meters": 1113.19490793, "spheroid_meters": 1113.19490793}, "case": "ordinary_join_modes"}
+{"row": {"a": 6, "b": 15, "left_payload": "dateline", "right_payload": "other side", "sphere_meters": 2223.90159469, "default_meters": 2226.38981586, "spheroid_meters": 2226.38981586}, "case": "ordinary_join_modes"}
+{"row": {"a": 7, "b": 16, "left_payload": "north pole", "right_payload": "north pole fixed longitude", "sphere_meters": 0, "default_meters": 0, "spheroid_meters": 0}, "case": "ordinary_join_modes"}

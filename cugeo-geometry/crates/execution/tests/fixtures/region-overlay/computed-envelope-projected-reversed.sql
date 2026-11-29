@@ -1,0 +1,1 @@
+WITH a AS (SELECT id, k, ST_Envelope(ST_Buffer(ST_GeomFromWKB(g), 0.5)) AS shape FROM ra WHERE id > 2 ORDER BY id DESC), b AS (SELECT id, k, ST_Buffer(ST_GeomFromWKB(g), 0.25) AS shape FROM rb) SELECT a.id, b.id, a.k, b.k, a.shape, b.shape FROM a JOIN b ON ST_Intersects(b.shape, a.shape)

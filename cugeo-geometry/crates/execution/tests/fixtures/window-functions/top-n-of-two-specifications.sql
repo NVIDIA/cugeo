@@ -1,0 +1,4 @@
+SELECT id, rn FROM (
+  SELECT id, ROW_NUMBER() OVER (ORDER BY k NULLS FIRST, id) AS rn, COUNT(*) OVER (PARTITION BY g) AS c
+  FROM wt) s
+WHERE c > 4

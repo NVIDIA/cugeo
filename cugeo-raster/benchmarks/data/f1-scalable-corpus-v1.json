@@ -1,0 +1,1551 @@
+{
+  "$schema": "https://cugeo-raster.local/schemas/f1-corpus-v1.json",
+  "access_contract": {
+    "automatic_overview_policy": false,
+    "batch_sizes": [
+      1,
+      8,
+      64
+    ],
+    "full": true,
+    "locality": [
+      "disjoint",
+      "50-percent-overlap",
+      "repeated"
+    ],
+    "odd_window": [
+      513,
+      769
+    ],
+    "physical_boundary_crossing_required": true,
+    "square_windows": [
+      256,
+      512,
+      1024
+    ]
+  },
+  "corpus_id": "f1-scalable-v1",
+  "corpus_kind": "scalable",
+  "fixtures": [],
+  "generator": {
+    "bytes": 42535,
+    "id": "cugeo-raster-f1-corpus",
+    "path": "../../scripts/generate_f1_corpus.py",
+    "sha256": "dbadaa55b54841191784438ea73585d428c4c489f10fdc7e8ccaee117ff6ced4",
+    "version": "1.0.0"
+  },
+  "manifest_type": "cugeo-raster-f1-corpus",
+  "scalable_lanes": [
+    {
+      "artifact": {
+        "bytes": 34024458,
+        "ignored_path": "benchmarks/data/generated/f1-corpus-v1/tiff-small-2048-u16-c3-lzw.tif",
+        "sha256": "041c7f6aa220fbd7989e4f689e9ee408d920aa83573d23ade7f98b36ad3605a8"
+      },
+      "generation": {
+        "command": [
+          "python3",
+          "scripts/generate_f1_corpus.py",
+          "--scalable"
+        ],
+        "driver": "GTiff",
+        "inputs": [
+          {
+            "bytes": 42535,
+            "path": "../../scripts/generate_f1_corpus.py",
+            "sha256": "dbadaa55b54841191784438ea73585d428c4c489f10fdc7e8ccaee117ff6ced4"
+          }
+        ],
+        "kind": "generation",
+        "options": [
+          "BIGTIFF=NO",
+          "ENDIANNESS=LITTLE",
+          "INTERLEAVE=PIXEL",
+          "COMPRESS=LZW",
+          "NUM_THREADS=1",
+          "TILED=YES",
+          "BLOCKXSIZE=64",
+          "BLOCKYSIZE=64",
+          "PREDICTOR=2"
+        ],
+        "runtime_dependency": false,
+        "seed": 20260917
+      },
+      "id": "f1.tiff-small-2048-u16-c3-lzw",
+      "metadata_expectation": {
+        "area_or_point": "Area",
+        "bands": 3,
+        "color_interpretation": [
+          "Red",
+          "Green",
+          "Blue"
+        ],
+        "crs_authority": "32610",
+        "geotransform": [
+          496785.0,
+          30.0,
+          0.0,
+          5435415.0,
+          0.0,
+          -30.0
+        ],
+        "height": 2048,
+        "mask_flags": [
+          8,
+          8,
+          8
+        ],
+        "native_band_order": [
+          1,
+          2,
+          3
+        ],
+        "nodata": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "offset": [
+          -10.0,
+          -10.0,
+          -10.0
+        ],
+        "radiometric_application": "none",
+        "scale": [
+          0.25,
+          0.25,
+          0.25
+        ],
+        "width": 2048
+      },
+      "oracle_selections": [
+        {
+          "comparison_reference": null,
+          "independent_formula_sha256": "90aa2e831677ca15285feabe92bd6364b3d273de0aae6d31827eb4784d4d99c4",
+          "kind": "center-32",
+          "layout": "little-endian-bip",
+          "level": 0,
+          "oracle": {
+            "bytes": 6144,
+            "path": "../../tests/data/f1/scalable_oracles/tiff-small-2048-u16-c3-lzw.center-32.bip",
+            "sha256": "90aa2e831677ca15285feabe92bd6364b3d273de0aae6d31827eb4784d4d99c4"
+          },
+          "oracle_basis": {
+            "kind": "seed-window",
+            "seed": 20260917
+          },
+          "producer": {
+            "name": "GDAL",
+            "observed_driver": "GTiff",
+            "required_driver": "GTiff",
+            "version": "GDAL 3.8.4"
+          },
+          "tolerance": {
+            "absolute": 0.0,
+            "kind": "exact",
+            "observed_max_absolute": 0.0,
+            "observed_psnr_db": null,
+            "observed_relative_full_scale": 0.0,
+            "psnr_db_min": null,
+            "relative_full_scale": 0.0
+          },
+          "window": [
+            1008,
+            1008,
+            32,
+            32
+          ]
+        },
+        {
+          "comparison_reference": null,
+          "independent_formula_sha256": "9c9c790e6f29553e41ea72a5277bb1665b84dc0b1b97fcf3585a85c049c81907",
+          "kind": "edge-48",
+          "layout": "little-endian-bip",
+          "level": 0,
+          "oracle": {
+            "bytes": 13824,
+            "path": "../../tests/data/f1/scalable_oracles/tiff-small-2048-u16-c3-lzw.edge-48.bip",
+            "sha256": "9c9c790e6f29553e41ea72a5277bb1665b84dc0b1b97fcf3585a85c049c81907"
+          },
+          "oracle_basis": {
+            "kind": "seed-window",
+            "seed": 20260917
+          },
+          "producer": {
+            "name": "GDAL",
+            "observed_driver": "GTiff",
+            "required_driver": "GTiff",
+            "version": "GDAL 3.8.4"
+          },
+          "tolerance": {
+            "absolute": 0.0,
+            "kind": "exact",
+            "observed_max_absolute": 0.0,
+            "observed_psnr_db": null,
+            "observed_relative_full_scale": 0.0,
+            "psnr_db_min": null,
+            "relative_full_scale": 0.0
+          },
+          "window": [
+            2000,
+            2000,
+            48,
+            48
+          ]
+        },
+        {
+          "comparison_reference": null,
+          "independent_formula_sha256": "4d3a22b8ccd10df691d62b2c8f08f70e81c9a8b16e3c258daf95c5f7b2175eb9",
+          "kind": "odd-33x47",
+          "layout": "little-endian-bip",
+          "level": 0,
+          "oracle": {
+            "bytes": 9306,
+            "path": "../../tests/data/f1/scalable_oracles/tiff-small-2048-u16-c3-lzw.odd-33x47.bip",
+            "sha256": "4d3a22b8ccd10df691d62b2c8f08f70e81c9a8b16e3c258daf95c5f7b2175eb9"
+          },
+          "oracle_basis": {
+            "kind": "seed-window",
+            "seed": 20260917
+          },
+          "producer": {
+            "name": "GDAL",
+            "observed_driver": "GTiff",
+            "required_driver": "GTiff",
+            "version": "GDAL 3.8.4"
+          },
+          "tolerance": {
+            "absolute": 0.0,
+            "kind": "exact",
+            "observed_max_absolute": 0.0,
+            "observed_psnr_db": null,
+            "observed_relative_full_scale": 0.0,
+            "psnr_db_min": null,
+            "relative_full_scale": 0.0
+          },
+          "window": [
+            1007,
+            1000,
+            33,
+            47
+          ]
+        }
+      ],
+      "product_native_equivalent": false,
+      "scale_class": "small",
+      "structure": {
+        "block": [
+          64,
+          64
+        ],
+        "byte_order": "little",
+        "code_block": null,
+        "component_structure": [
+          {
+            "bits": 16,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          },
+          {
+            "bits": 16,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          },
+          {
+            "bits": 16,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          }
+        ],
+        "components": 3,
+        "compression": "lzw",
+        "container": "classic-tiff",
+        "dtype": "uint16",
+        "format_family": "geotiff",
+        "geo_jp2": null,
+        "gml_jp2": null,
+        "height": 2048,
+        "levels": 1,
+        "organization": "tile",
+        "planar_configuration": "contiguous",
+        "predictor": "horizontal",
+        "progression": null,
+        "quality": null,
+        "sample_bits": 16,
+        "wavelet_transform": null,
+        "width": 2048
+      }
+    },
+    {
+      "artifact": {
+        "bytes": 66917526,
+        "ignored_path": "benchmarks/data/generated/f1-corpus-v1/tiff-medium-4096-u8-c4-deflate.tif",
+        "sha256": "aa9afa0c6a99447df7cbf80673f7ae01abad2919cae092bd2a4b712db2b88abd"
+      },
+      "generation": {
+        "command": [
+          "python3",
+          "scripts/generate_f1_corpus.py",
+          "--scalable"
+        ],
+        "driver": "GTiff",
+        "inputs": [
+          {
+            "bytes": 42535,
+            "path": "../../scripts/generate_f1_corpus.py",
+            "sha256": "dbadaa55b54841191784438ea73585d428c4c489f10fdc7e8ccaee117ff6ced4"
+          }
+        ],
+        "kind": "generation",
+        "options": [
+          "BIGTIFF=NO",
+          "ENDIANNESS=BIG",
+          "INTERLEAVE=PIXEL",
+          "COMPRESS=DEFLATE",
+          "NUM_THREADS=1",
+          "TILED=NO",
+          "BLOCKYSIZE=4096",
+          "PREDICTOR=2"
+        ],
+        "runtime_dependency": false,
+        "seed": 20260917
+      },
+      "id": "f1.tiff-medium-4096-u8-c4-deflate",
+      "metadata_expectation": {
+        "area_or_point": "Area",
+        "bands": 4,
+        "color_interpretation": [
+          "Red",
+          "Green",
+          "Blue",
+          "Alpha"
+        ],
+        "crs_authority": "32610",
+        "geotransform": [
+          496785.0,
+          30.0,
+          0.0,
+          5435415.0,
+          0.0,
+          -30.0
+        ],
+        "height": 4096,
+        "mask_flags": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "native_band_order": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "nodata": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "offset": [
+          -10.0,
+          -10.0,
+          -10.0,
+          -10.0
+        ],
+        "radiometric_application": "none",
+        "scale": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "width": 4096
+      },
+      "oracle_selections": [
+        {
+          "comparison_reference": null,
+          "independent_formula_sha256": "bc00cc2dfc4fc7c58f73996f089b0e0247db90d53e7dd8a9bf9505b345e4d6d7",
+          "kind": "center-32",
+          "layout": "little-endian-bip",
+          "level": 0,
+          "oracle": {
+            "bytes": 4096,
+            "path": "../../tests/data/f1/scalable_oracles/tiff-medium-4096-u8-c4-deflate.center-32.bip",
+            "sha256": "bc00cc2dfc4fc7c58f73996f089b0e0247db90d53e7dd8a9bf9505b345e4d6d7"
+          },
+          "oracle_basis": {
+            "kind": "seed-window",
+            "seed": 20260917
+          },
+          "producer": {
+            "name": "GDAL",
+            "observed_driver": "GTiff",
+            "required_driver": "GTiff",
+            "version": "GDAL 3.8.4"
+          },
+          "tolerance": {
+            "absolute": 0.0,
+            "kind": "exact",
+            "observed_max_absolute": 0.0,
+            "observed_psnr_db": null,
+            "observed_relative_full_scale": 0.0,
+            "psnr_db_min": null,
+            "relative_full_scale": 0.0
+          },
+          "window": [
+            2032,
+            2032,
+            32,
+            32
+          ]
+        },
+        {
+          "comparison_reference": null,
+          "independent_formula_sha256": "b5079648fa3fa15370b4a332ff1e643039b43cb592c1bd5552f8f31a5b1de418",
+          "kind": "edge-48",
+          "layout": "little-endian-bip",
+          "level": 0,
+          "oracle": {
+            "bytes": 9216,
+            "path": "../../tests/data/f1/scalable_oracles/tiff-medium-4096-u8-c4-deflate.edge-48.bip",
+            "sha256": "b5079648fa3fa15370b4a332ff1e643039b43cb592c1bd5552f8f31a5b1de418"
+          },
+          "oracle_basis": {
+            "kind": "seed-window",
+            "seed": 20260917
+          },
+          "producer": {
+            "name": "GDAL",
+            "observed_driver": "GTiff",
+            "required_driver": "GTiff",
+            "version": "GDAL 3.8.4"
+          },
+          "tolerance": {
+            "absolute": 0.0,
+            "kind": "exact",
+            "observed_max_absolute": 0.0,
+            "observed_psnr_db": null,
+            "observed_relative_full_scale": 0.0,
+            "psnr_db_min": null,
+            "relative_full_scale": 0.0
+          },
+          "window": [
+            4048,
+            4048,
+            48,
+            48
+          ]
+        },
+        {
+          "comparison_reference": null,
+          "independent_formula_sha256": "5fad6b392be564fdeb34cf25318c14b3102adbefc895c6daacc1a4e7045a4d64",
+          "kind": "odd-33x47",
+          "layout": "little-endian-bip",
+          "level": 0,
+          "oracle": {
+            "bytes": 6204,
+            "path": "../../tests/data/f1/scalable_oracles/tiff-medium-4096-u8-c4-deflate.odd-33x47.bip",
+            "sha256": "5fad6b392be564fdeb34cf25318c14b3102adbefc895c6daacc1a4e7045a4d64"
+          },
+          "oracle_basis": {
+            "kind": "seed-window",
+            "seed": 20260917
+          },
+          "producer": {
+            "name": "GDAL",
+            "observed_driver": "GTiff",
+            "required_driver": "GTiff",
+            "version": "GDAL 3.8.4"
+          },
+          "tolerance": {
+            "absolute": 0.0,
+            "kind": "exact",
+            "observed_max_absolute": 0.0,
+            "observed_psnr_db": null,
+            "observed_relative_full_scale": 0.0,
+            "psnr_db_min": null,
+            "relative_full_scale": 0.0
+          },
+          "window": [
+            2031,
+            2024,
+            33,
+            47
+          ]
+        }
+      ],
+      "product_native_equivalent": false,
+      "scale_class": "medium",
+      "structure": {
+        "block": [
+          4096,
+          4096
+        ],
+        "byte_order": "big",
+        "code_block": null,
+        "component_structure": [
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          },
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          },
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          },
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          }
+        ],
+        "components": 4,
+        "compression": "deflate",
+        "container": "classic-tiff",
+        "dtype": "uint8",
+        "format_family": "geotiff",
+        "geo_jp2": null,
+        "gml_jp2": null,
+        "height": 4096,
+        "levels": 1,
+        "organization": "strip",
+        "planar_configuration": "contiguous",
+        "predictor": "horizontal",
+        "progression": null,
+        "quality": null,
+        "sample_bits": 8,
+        "wavelet_transform": null,
+        "width": 4096
+      }
+    },
+    {
+      "artifact": {
+        "bytes": 134382274,
+        "ignored_path": "benchmarks/data/generated/f1-corpus-v1/tiff-large-8192-u16-c1-bigtiff.tif",
+        "sha256": "5611b2309f3afdd3d2db83082e48a3725d35cab338ba59852e4073cb713fb256"
+      },
+      "generation": {
+        "command": [
+          "python3",
+          "scripts/generate_f1_corpus.py",
+          "--scalable"
+        ],
+        "driver": "GTiff",
+        "inputs": [
+          {
+            "bytes": 42535,
+            "path": "../../scripts/generate_f1_corpus.py",
+            "sha256": "dbadaa55b54841191784438ea73585d428c4c489f10fdc7e8ccaee117ff6ced4"
+          }
+        ],
+        "kind": "generation",
+        "options": [
+          "BIGTIFF=YES",
+          "ENDIANNESS=LITTLE",
+          "INTERLEAVE=PIXEL",
+          "COMPRESS=NONE",
+          "NUM_THREADS=1",
+          "TILED=YES",
+          "BLOCKXSIZE=64",
+          "BLOCKYSIZE=64"
+        ],
+        "runtime_dependency": false,
+        "seed": 20260917
+      },
+      "id": "f1.tiff-large-8192-u16-c1-bigtiff",
+      "metadata_expectation": {
+        "area_or_point": "Area",
+        "bands": 1,
+        "color_interpretation": [
+          "Gray"
+        ],
+        "crs_authority": "32610",
+        "geotransform": [
+          496785.0,
+          30.0,
+          0.0,
+          5435415.0,
+          0.0,
+          -30.0
+        ],
+        "height": 8192,
+        "mask_flags": [
+          8
+        ],
+        "native_band_order": [
+          1
+        ],
+        "nodata": [
+          0.0
+        ],
+        "offset": [
+          -10.0
+        ],
+        "radiometric_application": "none",
+        "scale": [
+          0.25
+        ],
+        "width": 8192
+      },
+      "oracle_selections": [
+        {
+          "comparison_reference": null,
+          "independent_formula_sha256": "89b331c23aad2e94fa2cccb0de5d9b7347b3e2bb17d1c506d9d2386d80654733",
+          "kind": "center-32",
+          "layout": "little-endian-bip",
+          "level": 0,
+          "oracle": {
+            "bytes": 2048,
+            "path": "../../tests/data/f1/scalable_oracles/tiff-large-8192-u16-c1-bigtiff.center-32.bip",
+            "sha256": "89b331c23aad2e94fa2cccb0de5d9b7347b3e2bb17d1c506d9d2386d80654733"
+          },
+          "oracle_basis": {
+            "kind": "seed-window",
+            "seed": 20260917
+          },
+          "producer": {
+            "name": "GDAL",
+            "observed_driver": "GTiff",
+            "required_driver": "GTiff",
+            "version": "GDAL 3.8.4"
+          },
+          "tolerance": {
+            "absolute": 0.0,
+            "kind": "exact",
+            "observed_max_absolute": 0.0,
+            "observed_psnr_db": null,
+            "observed_relative_full_scale": 0.0,
+            "psnr_db_min": null,
+            "relative_full_scale": 0.0
+          },
+          "window": [
+            4080,
+            4080,
+            32,
+            32
+          ]
+        },
+        {
+          "comparison_reference": null,
+          "independent_formula_sha256": "254257e84ad38433d90a61d715d7af7bf6c9a926091bf6e0d86fb99ab93381e3",
+          "kind": "edge-48",
+          "layout": "little-endian-bip",
+          "level": 0,
+          "oracle": {
+            "bytes": 4608,
+            "path": "../../tests/data/f1/scalable_oracles/tiff-large-8192-u16-c1-bigtiff.edge-48.bip",
+            "sha256": "254257e84ad38433d90a61d715d7af7bf6c9a926091bf6e0d86fb99ab93381e3"
+          },
+          "oracle_basis": {
+            "kind": "seed-window",
+            "seed": 20260917
+          },
+          "producer": {
+            "name": "GDAL",
+            "observed_driver": "GTiff",
+            "required_driver": "GTiff",
+            "version": "GDAL 3.8.4"
+          },
+          "tolerance": {
+            "absolute": 0.0,
+            "kind": "exact",
+            "observed_max_absolute": 0.0,
+            "observed_psnr_db": null,
+            "observed_relative_full_scale": 0.0,
+            "psnr_db_min": null,
+            "relative_full_scale": 0.0
+          },
+          "window": [
+            8144,
+            8144,
+            48,
+            48
+          ]
+        },
+        {
+          "comparison_reference": null,
+          "independent_formula_sha256": "aa4520afaac93d6da83e0c6ff2d64cf41476b97ce7476f1f47d72043d55a442c",
+          "kind": "odd-33x47",
+          "layout": "little-endian-bip",
+          "level": 0,
+          "oracle": {
+            "bytes": 3102,
+            "path": "../../tests/data/f1/scalable_oracles/tiff-large-8192-u16-c1-bigtiff.odd-33x47.bip",
+            "sha256": "aa4520afaac93d6da83e0c6ff2d64cf41476b97ce7476f1f47d72043d55a442c"
+          },
+          "oracle_basis": {
+            "kind": "seed-window",
+            "seed": 20260917
+          },
+          "producer": {
+            "name": "GDAL",
+            "observed_driver": "GTiff",
+            "required_driver": "GTiff",
+            "version": "GDAL 3.8.4"
+          },
+          "tolerance": {
+            "absolute": 0.0,
+            "kind": "exact",
+            "observed_max_absolute": 0.0,
+            "observed_psnr_db": null,
+            "observed_relative_full_scale": 0.0,
+            "psnr_db_min": null,
+            "relative_full_scale": 0.0
+          },
+          "window": [
+            4079,
+            4072,
+            33,
+            47
+          ]
+        }
+      ],
+      "product_native_equivalent": false,
+      "scale_class": "large",
+      "structure": {
+        "block": [
+          64,
+          64
+        ],
+        "byte_order": "little",
+        "code_block": null,
+        "component_structure": [
+          {
+            "bits": 16,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          }
+        ],
+        "components": 1,
+        "compression": "none",
+        "container": "bigtiff",
+        "dtype": "uint16",
+        "format_family": "geotiff",
+        "geo_jp2": null,
+        "gml_jp2": null,
+        "height": 8192,
+        "levels": 1,
+        "organization": "tile",
+        "planar_configuration": "contiguous",
+        "predictor": "none",
+        "progression": null,
+        "quality": null,
+        "sample_bits": 16,
+        "wavelet_transform": null,
+        "width": 8192
+      }
+    },
+    {
+      "artifact": {
+        "bytes": 13725088,
+        "ignored_path": "benchmarks/data/generated/f1-corpus-v1/jp2-small-2048-u8-c3.jp2",
+        "sha256": "ddcf600f58f4e9edbac29d8a506f84a63f7d1dd06b8a72d8a37bdf99c9b16d2c"
+      },
+      "generation": {
+        "command": [
+          "python3",
+          "scripts/generate_f1_corpus.py",
+          "--scalable"
+        ],
+        "driver": "JP2OpenJPEG",
+        "inputs": [
+          {
+            "bytes": 42535,
+            "path": "../../scripts/generate_f1_corpus.py",
+            "sha256": "dbadaa55b54841191784438ea73585d428c4c489f10fdc7e8ccaee117ff6ced4"
+          }
+        ],
+        "kind": "generation",
+        "options": [
+          "CODEC=JP2",
+          "REVERSIBLE=YES",
+          "QUALITY=100",
+          "RESOLUTIONS=5",
+          "BLOCKXSIZE=512",
+          "BLOCKYSIZE=512",
+          "CODEBLOCK_WIDTH=32",
+          "CODEBLOCK_HEIGHT=32",
+          "PROGRESSION=RPCL",
+          "YCC=NO",
+          "GeoJP2=YES",
+          "GMLJP2=NO"
+        ],
+        "runtime_dependency": false,
+        "seed": 20260917
+      },
+      "id": "f1.jp2-small-2048-u8-c3",
+      "metadata_expectation": {
+        "area_or_point": null,
+        "bands": 3,
+        "color_interpretation": [
+          "Red",
+          "Green",
+          "Blue"
+        ],
+        "crs_authority": "32610",
+        "geotransform": [
+          496785.0,
+          30.0,
+          0.0,
+          5435415.0,
+          0.0,
+          -30.0
+        ],
+        "height": 2048,
+        "mask_flags": [
+          1,
+          1,
+          1
+        ],
+        "native_band_order": [
+          1,
+          2,
+          3
+        ],
+        "nodata": [
+          null,
+          null,
+          null
+        ],
+        "offset": [
+          null,
+          null,
+          null
+        ],
+        "radiometric_application": "none",
+        "scale": [
+          null,
+          null,
+          null
+        ],
+        "width": 2048
+      },
+      "oracle_selections": [
+        {
+          "comparison_reference": null,
+          "independent_formula_sha256": "ab999a483b672b1bfddc8b1089edcec1b562d8477a690f711fd40a8f40c25750",
+          "kind": "center-32",
+          "layout": "little-endian-bip",
+          "level": 0,
+          "oracle": {
+            "bytes": 3072,
+            "path": "../../tests/data/f1/scalable_oracles/jp2-small-2048-u8-c3.center-32.bip",
+            "sha256": "ab999a483b672b1bfddc8b1089edcec1b562d8477a690f711fd40a8f40c25750"
+          },
+          "oracle_basis": {
+            "kind": "seed-window",
+            "seed": 20260917
+          },
+          "producer": {
+            "name": "GDAL",
+            "observed_driver": "JP2OpenJPEG",
+            "required_driver": "JP2OpenJPEG",
+            "version": "GDAL 3.8.4"
+          },
+          "tolerance": {
+            "absolute": 0.0,
+            "kind": "exact",
+            "observed_max_absolute": 0.0,
+            "observed_psnr_db": null,
+            "observed_relative_full_scale": 0.0,
+            "psnr_db_min": null,
+            "relative_full_scale": 0.0
+          },
+          "window": [
+            1008,
+            1008,
+            32,
+            32
+          ]
+        },
+        {
+          "comparison_reference": null,
+          "independent_formula_sha256": "e3043348b540958c65ea1467f7823e5a2453d140d241d0652682341f626aebe1",
+          "kind": "edge-48",
+          "layout": "little-endian-bip",
+          "level": 0,
+          "oracle": {
+            "bytes": 6912,
+            "path": "../../tests/data/f1/scalable_oracles/jp2-small-2048-u8-c3.edge-48.bip",
+            "sha256": "e3043348b540958c65ea1467f7823e5a2453d140d241d0652682341f626aebe1"
+          },
+          "oracle_basis": {
+            "kind": "seed-window",
+            "seed": 20260917
+          },
+          "producer": {
+            "name": "GDAL",
+            "observed_driver": "JP2OpenJPEG",
+            "required_driver": "JP2OpenJPEG",
+            "version": "GDAL 3.8.4"
+          },
+          "tolerance": {
+            "absolute": 0.0,
+            "kind": "exact",
+            "observed_max_absolute": 0.0,
+            "observed_psnr_db": null,
+            "observed_relative_full_scale": 0.0,
+            "psnr_db_min": null,
+            "relative_full_scale": 0.0
+          },
+          "window": [
+            2000,
+            2000,
+            48,
+            48
+          ]
+        },
+        {
+          "comparison_reference": null,
+          "independent_formula_sha256": "ed0de05bd30327941ef67f3db03579026fb573a384fb842be265b2994e5e1bdc",
+          "kind": "odd-33x47",
+          "layout": "little-endian-bip",
+          "level": 0,
+          "oracle": {
+            "bytes": 4653,
+            "path": "../../tests/data/f1/scalable_oracles/jp2-small-2048-u8-c3.odd-33x47.bip",
+            "sha256": "ed0de05bd30327941ef67f3db03579026fb573a384fb842be265b2994e5e1bdc"
+          },
+          "oracle_basis": {
+            "kind": "seed-window",
+            "seed": 20260917
+          },
+          "producer": {
+            "name": "GDAL",
+            "observed_driver": "JP2OpenJPEG",
+            "required_driver": "JP2OpenJPEG",
+            "version": "GDAL 3.8.4"
+          },
+          "tolerance": {
+            "absolute": 0.0,
+            "kind": "exact",
+            "observed_max_absolute": 0.0,
+            "observed_psnr_db": null,
+            "observed_relative_full_scale": 0.0,
+            "psnr_db_min": null,
+            "relative_full_scale": 0.0
+          },
+          "window": [
+            1007,
+            1000,
+            33,
+            47
+          ]
+        }
+      ],
+      "product_native_equivalent": false,
+      "scale_class": "small",
+      "structure": {
+        "block": [
+          512,
+          512
+        ],
+        "byte_order": "not-applicable",
+        "code_block": [
+          32,
+          32
+        ],
+        "component_structure": [
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          },
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          },
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          }
+        ],
+        "components": 3,
+        "compression": "jpeg2000-reversible",
+        "container": "jp2",
+        "dtype": "uint8",
+        "format_family": "jpeg2000",
+        "geo_jp2": true,
+        "gml_jp2": false,
+        "height": 2048,
+        "levels": 5,
+        "organization": "codestream",
+        "planar_configuration": "contiguous",
+        "predictor": "none",
+        "progression": "RPCL",
+        "quality": 100,
+        "sample_bits": 8,
+        "wavelet_transform": "reversible-5x3",
+        "width": 2048
+      }
+    },
+    {
+      "artifact": {
+        "bytes": 35751552,
+        "ignored_path": "benchmarks/data/generated/f1-corpus-v1/j2k-medium-4096-u16-c1.j2k",
+        "sha256": "3c337fc5b08b9e6b5a4ac81a66d9c08b1b4af2a62a280a84e62511f5b4f866d8"
+      },
+      "generation": {
+        "command": [
+          "python3",
+          "scripts/generate_f1_corpus.py",
+          "--scalable"
+        ],
+        "driver": "JP2OpenJPEG",
+        "inputs": [
+          {
+            "bytes": 42535,
+            "path": "../../scripts/generate_f1_corpus.py",
+            "sha256": "dbadaa55b54841191784438ea73585d428c4c489f10fdc7e8ccaee117ff6ced4"
+          }
+        ],
+        "kind": "generation",
+        "options": [
+          "CODEC=J2K",
+          "REVERSIBLE=YES",
+          "QUALITY=100",
+          "RESOLUTIONS=5",
+          "BLOCKXSIZE=512",
+          "BLOCKYSIZE=512",
+          "CODEBLOCK_WIDTH=32",
+          "CODEBLOCK_HEIGHT=32",
+          "PROGRESSION=RPCL",
+          "YCC=NO",
+          "GeoJP2=NO",
+          "GMLJP2=NO"
+        ],
+        "runtime_dependency": false,
+        "seed": 20260917
+      },
+      "id": "f1.j2k-medium-4096-u16-c1",
+      "metadata_expectation": {
+        "area_or_point": null,
+        "bands": 1,
+        "color_interpretation": [
+          "Undefined"
+        ],
+        "crs_authority": null,
+        "geotransform": null,
+        "height": 4096,
+        "mask_flags": [
+          1
+        ],
+        "native_band_order": [
+          1
+        ],
+        "nodata": [
+          null
+        ],
+        "offset": [
+          null
+        ],
+        "radiometric_application": "none",
+        "scale": [
+          null
+        ],
+        "width": 4096
+      },
+      "oracle_selections": [
+        {
+          "comparison_reference": null,
+          "independent_formula_sha256": "2c4d1a9efa55d65dc53cac19dac849906e1c54df60b4dbad0fa6b3c8ad033ab7",
+          "kind": "center-32",
+          "layout": "little-endian-bip",
+          "level": 0,
+          "oracle": {
+            "bytes": 2048,
+            "path": "../../tests/data/f1/scalable_oracles/j2k-medium-4096-u16-c1.center-32.bip",
+            "sha256": "2c4d1a9efa55d65dc53cac19dac849906e1c54df60b4dbad0fa6b3c8ad033ab7"
+          },
+          "oracle_basis": {
+            "kind": "seed-window",
+            "seed": 20260917
+          },
+          "producer": {
+            "name": "GDAL",
+            "observed_driver": "JP2OpenJPEG",
+            "required_driver": "JP2OpenJPEG",
+            "version": "GDAL 3.8.4"
+          },
+          "tolerance": {
+            "absolute": 0.0,
+            "kind": "exact",
+            "observed_max_absolute": 0.0,
+            "observed_psnr_db": null,
+            "observed_relative_full_scale": 0.0,
+            "psnr_db_min": null,
+            "relative_full_scale": 0.0
+          },
+          "window": [
+            2032,
+            2032,
+            32,
+            32
+          ]
+        },
+        {
+          "comparison_reference": null,
+          "independent_formula_sha256": "61796d50a53cc599927881f6b9850af9099b8fb3e5f920dc2ab15016cdece900",
+          "kind": "edge-48",
+          "layout": "little-endian-bip",
+          "level": 0,
+          "oracle": {
+            "bytes": 4608,
+            "path": "../../tests/data/f1/scalable_oracles/j2k-medium-4096-u16-c1.edge-48.bip",
+            "sha256": "61796d50a53cc599927881f6b9850af9099b8fb3e5f920dc2ab15016cdece900"
+          },
+          "oracle_basis": {
+            "kind": "seed-window",
+            "seed": 20260917
+          },
+          "producer": {
+            "name": "GDAL",
+            "observed_driver": "JP2OpenJPEG",
+            "required_driver": "JP2OpenJPEG",
+            "version": "GDAL 3.8.4"
+          },
+          "tolerance": {
+            "absolute": 0.0,
+            "kind": "exact",
+            "observed_max_absolute": 0.0,
+            "observed_psnr_db": null,
+            "observed_relative_full_scale": 0.0,
+            "psnr_db_min": null,
+            "relative_full_scale": 0.0
+          },
+          "window": [
+            4048,
+            4048,
+            48,
+            48
+          ]
+        },
+        {
+          "comparison_reference": null,
+          "independent_formula_sha256": "5f01920e175ee4e99f17076a15b376a96334d97c0dc622ee0c7d57b887f491ee",
+          "kind": "odd-33x47",
+          "layout": "little-endian-bip",
+          "level": 0,
+          "oracle": {
+            "bytes": 3102,
+            "path": "../../tests/data/f1/scalable_oracles/j2k-medium-4096-u16-c1.odd-33x47.bip",
+            "sha256": "5f01920e175ee4e99f17076a15b376a96334d97c0dc622ee0c7d57b887f491ee"
+          },
+          "oracle_basis": {
+            "kind": "seed-window",
+            "seed": 20260917
+          },
+          "producer": {
+            "name": "GDAL",
+            "observed_driver": "JP2OpenJPEG",
+            "required_driver": "JP2OpenJPEG",
+            "version": "GDAL 3.8.4"
+          },
+          "tolerance": {
+            "absolute": 0.0,
+            "kind": "exact",
+            "observed_max_absolute": 0.0,
+            "observed_psnr_db": null,
+            "observed_relative_full_scale": 0.0,
+            "psnr_db_min": null,
+            "relative_full_scale": 0.0
+          },
+          "window": [
+            2031,
+            2024,
+            33,
+            47
+          ]
+        }
+      ],
+      "product_native_equivalent": false,
+      "scale_class": "medium",
+      "structure": {
+        "block": [
+          512,
+          512
+        ],
+        "byte_order": "not-applicable",
+        "code_block": [
+          32,
+          32
+        ],
+        "component_structure": [
+          {
+            "bits": 16,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          }
+        ],
+        "components": 1,
+        "compression": "jpeg2000-reversible",
+        "container": "j2k",
+        "dtype": "uint16",
+        "format_family": "jpeg2000",
+        "geo_jp2": false,
+        "gml_jp2": false,
+        "height": 4096,
+        "levels": 5,
+        "organization": "codestream",
+        "planar_configuration": "contiguous",
+        "predictor": "none",
+        "progression": "RPCL",
+        "quality": 100,
+        "sample_bits": 16,
+        "wavelet_transform": "reversible-5x3",
+        "width": 4096
+      }
+    },
+    {
+      "artifact": {
+        "bytes": 73013461,
+        "ignored_path": "benchmarks/data/generated/f1-corpus-v1/jp2-large-product-native-4096-u8-c4.jp2",
+        "sha256": "5e07aa6598cdf4171955557e54c9086dbe578df30262c521a34488910402aed5"
+      },
+      "generation": {
+        "command": [
+          "python3",
+          "scripts/generate_f1_corpus.py",
+          "--scalable"
+        ],
+        "driver": "JP2OpenJPEG",
+        "inputs": [
+          {
+            "bytes": 42535,
+            "path": "../../scripts/generate_f1_corpus.py",
+            "sha256": "dbadaa55b54841191784438ea73585d428c4c489f10fdc7e8ccaee117ff6ced4"
+          }
+        ],
+        "kind": "generation",
+        "options": [
+          "CODEC=JP2",
+          "REVERSIBLE=YES",
+          "QUALITY=100",
+          "RESOLUTIONS=5",
+          "BLOCKXSIZE=512",
+          "BLOCKYSIZE=512",
+          "CODEBLOCK_WIDTH=32",
+          "CODEBLOCK_HEIGHT=32",
+          "PROGRESSION=RPCL",
+          "YCC=NO",
+          "GeoJP2=YES",
+          "GMLJP2=NO"
+        ],
+        "runtime_dependency": false,
+        "seed": 20260917
+      },
+      "id": "f1.jp2-large-product-native-4096-u8-c4",
+      "metadata_expectation": {
+        "area_or_point": null,
+        "bands": 4,
+        "color_interpretation": [
+          "Red",
+          "Green",
+          "Blue",
+          "Alpha"
+        ],
+        "crs_authority": "32610",
+        "geotransform": [
+          496785.0,
+          30.0,
+          0.0,
+          5435415.0,
+          0.0,
+          -30.0
+        ],
+        "height": 4096,
+        "mask_flags": [
+          6,
+          6,
+          6,
+          1
+        ],
+        "native_band_order": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "nodata": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "offset": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "radiometric_application": "none",
+        "scale": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "width": 4096
+      },
+      "oracle_selections": [
+        {
+          "comparison_reference": null,
+          "independent_formula_sha256": "bc00cc2dfc4fc7c58f73996f089b0e0247db90d53e7dd8a9bf9505b345e4d6d7",
+          "kind": "center-32",
+          "layout": "little-endian-bip",
+          "level": 0,
+          "oracle": {
+            "bytes": 4096,
+            "path": "../../tests/data/f1/scalable_oracles/jp2-large-product-native-4096-u8-c4.center-32.bip",
+            "sha256": "bc00cc2dfc4fc7c58f73996f089b0e0247db90d53e7dd8a9bf9505b345e4d6d7"
+          },
+          "oracle_basis": {
+            "kind": "seed-window",
+            "seed": 20260917
+          },
+          "producer": {
+            "name": "GDAL",
+            "observed_driver": "JP2OpenJPEG",
+            "required_driver": "JP2OpenJPEG",
+            "version": "GDAL 3.8.4"
+          },
+          "tolerance": {
+            "absolute": 0.0,
+            "kind": "exact",
+            "observed_max_absolute": 0.0,
+            "observed_psnr_db": null,
+            "observed_relative_full_scale": 0.0,
+            "psnr_db_min": null,
+            "relative_full_scale": 0.0
+          },
+          "window": [
+            2032,
+            2032,
+            32,
+            32
+          ]
+        },
+        {
+          "comparison_reference": null,
+          "independent_formula_sha256": "b5079648fa3fa15370b4a332ff1e643039b43cb592c1bd5552f8f31a5b1de418",
+          "kind": "edge-48",
+          "layout": "little-endian-bip",
+          "level": 0,
+          "oracle": {
+            "bytes": 9216,
+            "path": "../../tests/data/f1/scalable_oracles/jp2-large-product-native-4096-u8-c4.edge-48.bip",
+            "sha256": "b5079648fa3fa15370b4a332ff1e643039b43cb592c1bd5552f8f31a5b1de418"
+          },
+          "oracle_basis": {
+            "kind": "seed-window",
+            "seed": 20260917
+          },
+          "producer": {
+            "name": "GDAL",
+            "observed_driver": "JP2OpenJPEG",
+            "required_driver": "JP2OpenJPEG",
+            "version": "GDAL 3.8.4"
+          },
+          "tolerance": {
+            "absolute": 0.0,
+            "kind": "exact",
+            "observed_max_absolute": 0.0,
+            "observed_psnr_db": null,
+            "observed_relative_full_scale": 0.0,
+            "psnr_db_min": null,
+            "relative_full_scale": 0.0
+          },
+          "window": [
+            4048,
+            4048,
+            48,
+            48
+          ]
+        },
+        {
+          "comparison_reference": null,
+          "independent_formula_sha256": "5fad6b392be564fdeb34cf25318c14b3102adbefc895c6daacc1a4e7045a4d64",
+          "kind": "odd-33x47",
+          "layout": "little-endian-bip",
+          "level": 0,
+          "oracle": {
+            "bytes": 6204,
+            "path": "../../tests/data/f1/scalable_oracles/jp2-large-product-native-4096-u8-c4.odd-33x47.bip",
+            "sha256": "5fad6b392be564fdeb34cf25318c14b3102adbefc895c6daacc1a4e7045a4d64"
+          },
+          "oracle_basis": {
+            "kind": "seed-window",
+            "seed": 20260917
+          },
+          "producer": {
+            "name": "GDAL",
+            "observed_driver": "JP2OpenJPEG",
+            "required_driver": "JP2OpenJPEG",
+            "version": "GDAL 3.8.4"
+          },
+          "tolerance": {
+            "absolute": 0.0,
+            "kind": "exact",
+            "observed_max_absolute": 0.0,
+            "observed_psnr_db": null,
+            "observed_relative_full_scale": 0.0,
+            "psnr_db_min": null,
+            "relative_full_scale": 0.0
+          },
+          "window": [
+            2031,
+            2024,
+            33,
+            47
+          ]
+        }
+      ],
+      "product_native_equivalent": true,
+      "scale_class": "large",
+      "structure": {
+        "block": [
+          512,
+          512
+        ],
+        "byte_order": "not-applicable",
+        "code_block": [
+          32,
+          32
+        ],
+        "component_structure": [
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          },
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          },
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          },
+          {
+            "bits": 8,
+            "signed": false,
+            "x_sampling": 1,
+            "y_sampling": 1
+          }
+        ],
+        "components": 4,
+        "compression": "jpeg2000-reversible",
+        "container": "jp2",
+        "dtype": "uint8",
+        "format_family": "jpeg2000",
+        "geo_jp2": true,
+        "gml_jp2": false,
+        "height": 4096,
+        "levels": 5,
+        "organization": "codestream",
+        "planar_configuration": "contiguous",
+        "predictor": "none",
+        "progression": "RPCL",
+        "quality": 100,
+        "sample_bits": 8,
+        "wavelet_transform": "reversible-5x3",
+        "width": 4096
+      }
+    }
+  ],
+  "schema_version": 1,
+  "seed": 20260917,
+  "source": {
+    "kind": "first-party",
+    "license": {
+      "name": "Apache License 2.0",
+      "record": {
+        "bytes": 11432,
+        "path": "../../LICENSE",
+        "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+      },
+      "redistribution": "allowed",
+      "required_notice": null,
+      "url": "https://www.apache.org/licenses/LICENSE-2.0"
+    },
+    "origin": "deterministic integer-coordinate formula in scripts/generate_f1_corpus.py",
+    "retrieved_on": "2026-09-17",
+    "revision": "f1-corpus-v1"
+  },
+  "tiff_codec_probes": {
+    "advertised_compressions": [
+      "DEFLATE",
+      "JPEG",
+      "LZW",
+      "PACKBITS",
+      "ZSTD"
+    ],
+    "advertised_compressions_sha256": "c27bc06eff80a06e959d8e75a48015e2cc9ac07041a46fc1eef972bd52bbf889",
+    "driver": "GTiff",
+    "results": [
+      {
+        "advertised": true,
+        "blocker": null,
+        "classification": "qualified-candidate",
+        "codec": "ZSTD",
+        "compact_fixture_id": "f1.tiff-probe-zstd-le-tile-u16-c3-p2"
+      },
+      {
+        "advertised": true,
+        "blocker": null,
+        "classification": "qualified-candidate",
+        "codec": "PACKBITS",
+        "compact_fixture_id": "f1.tiff-probe-packbits-be-strip-u8-c1"
+      },
+      {
+        "advertised": true,
+        "blocker": null,
+        "classification": "qualified-candidate",
+        "codec": "JPEG",
+        "compact_fixture_id": "f1.tiff-probe-jpeg-le-tile-u8-c3"
+      },
+      {
+        "advertised": false,
+        "blocker": "GDAL 3.8.4 GTiff backed by libtiff 4.5.1 does not advertise COMPRESS=JPEG2000; no fixture or oracle was fabricated.",
+        "classification": "generator-unavailable",
+        "codec": "JPEG2000",
+        "compact_fixture_id": null
+      }
+    ]
+  },
+  "tools": {
+    "gdal": "GDAL 3.8.4, released 2024/02/08",
+    "gtiff_driver": "GTiff",
+    "jpeg2000_driver": "JP2OpenJPEG",
+    "libtiff": "LIBTIFF, Version 4.5.1",
+    "numpy": "1.26.4",
+    "python": "3.12.3"
+  }
+}

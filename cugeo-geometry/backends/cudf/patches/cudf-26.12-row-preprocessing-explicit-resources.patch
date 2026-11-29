@@ -1,0 +1,1118 @@
+diff --git a/cpp/include/cudf/detail/algorithms/reduce.cuh b/cpp/include/cudf/detail/algorithms/reduce.cuh
+index 5339492..afbcf45 100644
+--- a/cpp/include/cudf/detail/algorithms/reduce.cuh
++++ b/cpp/include/cudf/detail/algorithms/reduce.cuh
+@@ -217,13 +217,13 @@ OutputType transform_reduce(InputIterator begin,
+                             TransformationOp transform_op,
+                             OutputType init,
+                             ReductionOp reduce_op,
+-                            cuda::stream_ref stream)
++                            cuda::stream_ref stream,
++                            rmm::device_async_resource_ref mr)
+ {
+   auto const num_items = cuda::std::distance(begin, end);
+
+   // Device scalar to store the result
+-  auto result =
+-    cudf::detail::device_scalar<OutputType>(stream, cudf::get_current_device_resource_ref());
++  auto result = cudf::detail::device_scalar<OutputType>(stream, mr);
+
+   size_t temp_storage_bytes = 0;
+   CUDF_CUDA_TRY(cub::DeviceReduce::TransformReduce(nullptr,
+@@ -236,8 +236,7 @@ OutputType transform_reduce(InputIterator begin,
+                                                    init,
+                                                    stream.get()));
+
+-  rmm::device_buffer d_temp_storage(
+-    temp_storage_bytes, stream, cudf::get_current_device_resource_ref());
++  rmm::device_buffer d_temp_storage(temp_storage_bytes, stream, mr);
+   CUDF_CUDA_TRY(cub::DeviceReduce::TransformReduce(d_temp_storage.data(),
+                                                    temp_storage_bytes,
+                                                    begin,
+@@ -252,6 +251,26 @@ OutputType transform_reduce(InputIterator begin,
+   return result.value(stream);
+ }
+
++template <typename TransformationOp,
++          typename ReductionOp,
++          typename InputIterator,
++          typename OutputType = cuda::std::iter_value_t<InputIterator>>
++OutputType transform_reduce(InputIterator begin,
++                            InputIterator end,
++                            TransformationOp transform_op,
++                            OutputType init,
++                            ReductionOp reduce_op,
++                            cuda::stream_ref stream)
++{
++  return transform_reduce(begin,
++                          end,
++                          transform_op,
++                          init,
++                          reduce_op,
++                          stream,
++                          cudf::get_current_device_resource_ref());
++}
++
+ /**
+  * @brief Check if a predicate is true for all elements in a device-accessible range
+  *
+@@ -335,7 +354,8 @@ template <typename Predicate, typename InputIterator>
+ cuda::std::size_t count_if(InputIterator begin,
+                            InputIterator end,
+                            Predicate predicate,
+-                           cuda::stream_ref stream)
++                           cuda::stream_ref stream,
++                           rmm::device_async_resource_ref mr)
+ {
+   // Transform each element to 0 or 1 based on predicate, then sum
+   auto transform_op = [predicate] __device__(auto const& val) -> cuda::std::size_t {
+@@ -343,7 +363,17 @@ cuda::std::size_t count_if(InputIterator begin,
+   };
+
+   return transform_reduce(
+-    begin, end, transform_op, cuda::std::size_t{0}, cuda::std::plus<>{}, stream);
++    begin, end, transform_op, cuda::std::size_t{0}, cuda::std::plus<>{}, stream, mr);
++}
++
++template <typename Predicate, typename InputIterator>
++cuda::std::size_t count_if(InputIterator begin,
++                           InputIterator end,
++                           Predicate predicate,
++                           cuda::stream_ref stream)
++{
++  return count_if(
++    begin, end, predicate, stream, cudf::get_current_device_resource_ref());
+ }
+
+ }  // namespace cudf::detail
+diff --git a/cpp/include/cudf/detail/copy.hpp b/cpp/include/cudf/detail/copy.hpp
+index f18ff01..6f18e32 100644
+--- a/cpp/include/cudf/detail/copy.hpp
++++ b/cpp/include/cudf/detail/copy.hpp
+@@ -250,6 +250,18 @@ std::unique_ptr<scalar> get_element(column_view const& input,
+  */
+ bool has_nonempty_nulls(column_view const& input, cuda::stream_ref stream);
+
++/**
++ * @brief Checks for nonempty null rows using the supplied temporary resource.
++ *
++ * @param input Column to inspect
++ * @param stream CUDA stream used for device memory operations and kernel launches
++ * @param temp_mr Device memory resource used for intermediate allocations
++ * @return true if the column or one of its children contains a nonempty null row
++ */
++bool has_nonempty_nulls(column_view const& input,
++                        cuda::stream_ref stream,
++                        rmm::device_async_resource_ref temp_mr);
++
+ /**
+  * @copydoc cudf::may_have_nonempty_nulls
+  *
+@@ -266,5 +278,17 @@ std::unique_ptr<column> purge_nonempty_nulls(column_view const& input,
+                                              cuda::stream_ref stream,
+                                              rmm::device_async_resource_ref mr);
+
++/**
++ * @brief Purges nonempty null rows using distinct output and temporary resources.
++ *
++ * @param input Column to sanitize
++ * @param stream CUDA stream used for device memory operations and kernel launches
++ * @param mr Resources used for the returned column and intermediate allocations
++ * @return Sanitized column
++ */
++std::unique_ptr<column> purge_nonempty_nulls(column_view const& input,
++                                             cuda::stream_ref stream,
++                                             cudf::memory_resources mr);
++
+ }  // namespace detail
+ }  // namespace CUDF_EXPORT cudf
+diff --git a/cpp/include/cudf/detail/null_mask.cuh b/cpp/include/cudf/detail/null_mask.cuh
+index 57ed286..967ac62 100644
+--- a/cpp/include/cudf/detail/null_mask.cuh
++++ b/cpp/include/cudf/detail/null_mask.cuh
+@@ -225,6 +225,15 @@ CUDF_KERNEL void segmented_offset_bitmask_binop(Binop op,
+ }
+
+ // Forward declarations; defined later in this header but called from the templates below.
++template <typename Binop>
++size_type inplace_bitmask_binop(Binop op,
++                                device_span<bitmask_type> dest_mask,
++                                host_span<bitmask_type const* const> masks,
++                                host_span<size_type const> masks_begin_bits,
++                                size_type mask_size_bits,
++                                cuda::stream_ref stream,
++                                rmm::device_async_resource_ref mr);
++
+ template <typename Binop>
+ size_type inplace_bitmask_binop(Binop op,
+                                 device_span<bitmask_type> dest_mask,
+@@ -258,9 +267,10 @@ std::pair<rmm::device_buffer, size_type> bitmask_binop(Binop op,
+                                                        host_span<size_type const> masks_begin_bits,
+                                                        size_type mask_size_bits,
+                                                        cuda::stream_ref stream,
+-                                                       rmm::device_async_resource_ref mr)
++                                                       cudf::memory_resources mr)
+ {
+-  auto dest_mask = rmm::device_buffer{bitmask_allocation_size_bytes(mask_size_bits), stream, mr};
++  auto dest_mask = rmm::device_buffer{
++    bitmask_allocation_size_bytes(mask_size_bits), stream, mr.get_output_mr()};
+   auto null_count =
+     mask_size_bits -
+     inplace_bitmask_binop(op,
+@@ -269,11 +279,24 @@ std::pair<rmm::device_buffer, size_type> bitmask_binop(Binop op,
+                           masks,
+                           masks_begin_bits,
+                           mask_size_bits,
+-                          stream);
++                          stream,
++                          mr.get_temporary_mr());
+
+   return std::pair(std::move(dest_mask), null_count);
+ }
+
++template <typename Binop>
++std::pair<rmm::device_buffer, size_type> bitmask_binop(Binop op,
++                                                       host_span<bitmask_type const* const> masks,
++                                                       host_span<size_type const> masks_begin_bits,
++                                                       size_type mask_size_bits,
++                                                       cuda::stream_ref stream,
++                                                       rmm::device_async_resource_ref mr)
++{
++  return bitmask_binop(
++    op, masks, masks_begin_bits, mask_size_bits, stream, cudf::memory_resources{mr});
++}
++
+ template <typename Binop>
+ std::pair<std::vector<std::unique_ptr<rmm::device_buffer>>, std::vector<size_type>>
+ segmented_bitmask_binop(Binop op,
+@@ -342,7 +365,8 @@ size_type inplace_bitmask_binop(Binop op,
+                                 host_span<bitmask_type const* const> masks,
+                                 host_span<size_type const> masks_begin_bits,
+                                 size_type mask_size_bits,
+-                                cuda::stream_ref stream)
++                                cuda::stream_ref stream,
++                                rmm::device_async_resource_ref mr)
+ {
+   CUDF_EXPECTS(
+     std::all_of(masks_begin_bits.begin(), masks_begin_bits.end(), [](auto b) { return b >= 0; }),
+@@ -351,7 +375,6 @@ size_type inplace_bitmask_binop(Binop op,
+   CUDF_EXPECTS(std::all_of(masks.begin(), masks.end(), [](auto p) { return p != nullptr; }),
+                "Mask pointer cannot be null");
+
+-  rmm::device_async_resource_ref mr = cudf::get_current_device_resource_ref();
+   cudf::detail::device_scalar<size_type> d_counter{0, stream, mr};
+
+   auto d_masks      = cudf::detail::make_device_uvector_async(masks, stream, mr);
+@@ -366,6 +389,23 @@ size_type inplace_bitmask_binop(Binop op,
+   return d_counter.value(stream);
+ }
+
++template <typename Binop>
++size_type inplace_bitmask_binop(Binop op,
++                                device_span<bitmask_type> dest_mask,
++                                host_span<bitmask_type const* const> masks,
++                                host_span<size_type const> masks_begin_bits,
++                                size_type mask_size_bits,
++                                cuda::stream_ref stream)
++{
++  return inplace_bitmask_binop(op,
++                               dest_mask,
++                               masks,
++                               masks_begin_bits,
++                               mask_size_bits,
++                               stream,
++                               cudf::get_current_device_resource_ref());
++}
++
+ /**
+  * @brief Performs a segmented bitwise operation `op` across multiple bitmasks and writes the
+  * results in-place to destination masks.
+diff --git a/cpp/include/cudf/detail/null_mask.hpp b/cpp/include/cudf/detail/null_mask.hpp
+index cf4f813..48d7712 100644
+--- a/cpp/include/cudf/detail/null_mask.hpp
++++ b/cpp/include/cudf/detail/null_mask.hpp
+@@ -189,6 +189,23 @@ std::pair<rmm::device_buffer, size_type> bitmask_and(host_span<bitmask_type cons
+                                                      cuda::stream_ref stream,
+                                                      rmm::device_async_resource_ref mr);
+
++/**
++ * @brief Performs bitwise AND of the provided masks using distinct output and temporary resources.
++ *
++ * @param masks Each mask to combine
++ * @param masks_begin_bits Bit offset at which to begin reading each mask
++ * @param mask_size_bits Number of bits to combine
++ * @param stream CUDA stream used for device memory operations and kernel launches
++ * @param mr Resources used for the returned mask and intermediate allocations
++ * @return A pair containing the resulting mask and its count of unset bits
++ */
++std::pair<rmm::device_buffer, size_type> bitmask_and(
++  host_span<bitmask_type const* const> masks,
++  host_span<size_type const> masks_begin_bits,
++  size_type mask_size_bits,
++  cuda::stream_ref stream,
++  cudf::memory_resources mr);
++
+ /**
+  * @copydoc cudf::bitmask_and
+  *
+@@ -198,6 +215,18 @@ std::pair<rmm::device_buffer, size_type> bitmask_and(table_view const& view,
+                                                      cuda::stream_ref stream,
+                                                      rmm::device_async_resource_ref mr);
+
++/**
++ * @brief Performs bitwise AND of a table's null masks using distinct output and temporary resources.
++ *
++ * @param view Table whose column masks are combined
++ * @param stream CUDA stream used for device memory operations and kernel launches
++ * @param mr Resources used for the returned mask and intermediate allocations
++ * @return A pair containing the resulting mask and its count of unset bits
++ */
++std::pair<rmm::device_buffer, size_type> bitmask_and(table_view const& view,
++                                                     cuda::stream_ref stream,
++                                                     cudf::memory_resources mr);
++
+ /**
+  * @copydoc cudf::segmented_bitmask_and
+  */
+diff --git a/cpp/include/cudf/detail/row_operator/preprocessed_table.cuh b/cpp/include/cudf/detail/row_operator/preprocessed_table.cuh
+index ba85a2b..3f29e7c 100644
+--- a/cpp/include/cudf/detail/row_operator/preprocessed_table.cuh
++++ b/cpp/include/cudf/detail/row_operator/preprocessed_table.cuh
+@@ -6,6 +6,7 @@
+ #pragma once
+
+ #include <cudf/table/table_device_view.cuh>
++#include <cudf/utilities/memory_resource.hpp>
+
+ #include <rmm/device_buffer.hpp>
+ #include <rmm/device_uvector.hpp>
+@@ -56,6 +57,18 @@ struct preprocessed_table {
+                                                     cuda::stream_ref stream,
+                                                     rmm::device_async_resource_ref temp_mr);
+
++  /**
++   * @brief Constructs a preprocessed table using distinct retained and temporary resources.
++   *
++   * @param table Table to preprocess
++   * @param stream CUDA stream used while preprocessing
++   * @param mr Resources used for retained preprocessing data and intermediate allocations
++   * @return A preprocessed table as a shared pointer
++   */
++  static std::shared_ptr<preprocessed_table> create(table_view const& table,
++                                                    cuda::stream_ref stream,
++                                                    cudf::memory_resources mr);
++
+   /**
+    * @brief Implicit conversion operator to a `table_device_view` of the preprocessed table.
+    *
+diff --git a/cpp/include/cudf/detail/structs/utilities.hpp b/cpp/include/cudf/detail/structs/utilities.hpp
+index e41efb4..88215b6 100644
+--- a/cpp/include/cudf/detail/structs/utilities.hpp
++++ b/cpp/include/cudf/detail/structs/utilities.hpp
+@@ -261,6 +261,17 @@ class flattened_table {
+ [[nodiscard]] std::pair<column_view, temporary_nullable_data> push_down_nulls(
+   column_view const& input, cuda::stream_ref stream, rmm::device_async_resource_ref mr);
+
++/**
++ * @brief Pushes nulls into children using distinct resources for retained and temporary data.
++ *
++ * @param input Input column whose nulls are propagated
++ * @param stream CUDA stream used for device memory operations and kernel launches
++ * @param mr Resources used for retained preprocessing data and intermediate allocations
++ * @return Processed view and the retained nullable data that backs it
++ */
++[[nodiscard]] std::pair<column_view, temporary_nullable_data> push_down_nulls(
++  column_view const& input, cuda::stream_ref stream, cudf::memory_resources mr);
++
+ /**
+  * @brief Push down nulls from columns of the input table into their children columns, using
+  * bitwise AND.
+@@ -288,6 +299,17 @@ class flattened_table {
+ [[nodiscard]] std::pair<table_view, temporary_nullable_data> push_down_nulls(
+   table_view const& input, cuda::stream_ref stream, rmm::device_async_resource_ref mr);
+
++/**
++ * @brief Pushes nulls into table children using distinct retained and temporary resources.
++ *
++ * @param input Input table whose nulls are propagated
++ * @param stream CUDA stream used for device memory operations and kernel launches
++ * @param mr Resources used for retained preprocessing data and intermediate allocations
++ * @return Processed view and the retained nullable data that backs it
++ */
++[[nodiscard]] std::pair<table_view, temporary_nullable_data> push_down_nulls(
++  table_view const& input, cuda::stream_ref stream, cudf::memory_resources mr);
++
+ /**
+  * @brief Checks if a column or any of its children is a struct column with structs that are null.
+  *
+diff --git a/cpp/include/cudf/groupby.hpp b/cpp/include/cudf/groupby.hpp
+index da98e4e..4691fc4 100644
+--- a/cpp/include/cudf/groupby.hpp
++++ b/cpp/include/cudf/groupby.hpp
+@@ -575,6 +575,16 @@ class streaming_groupby {
+     cuda::stream_ref stream           = cudf::get_default_stream(),
+     rmm::device_async_resource_ref mr = cudf::get_current_device_resource_ref()) const;
+
++  /**
++   * @brief Finalize using explicit output and temporary memory resources.
++   *
++   * @param stream CUDA stream used for device memory operations and kernel launches
++   * @param mr Memory resources used for returned allocations and temporary work
++   * @return Pair of distinct keys table and a vector of aggregation_results (one per request)
++   */
++  [[nodiscard]] std::pair<std::unique_ptr<table>, std::vector<aggregation_result>> finalize(
++    cuda::stream_ref stream, cudf::memory_resources mr) const;
++
+   /**
+    * @brief Returns the number of distinct keys accumulated so far.
+    *
+@@ -592,6 +602,8 @@ class streaming_groupby {
+   void do_merge(streaming_groupby const& other, cuda::stream_ref stream);
+   [[nodiscard]] std::pair<std::unique_ptr<table>, std::vector<aggregation_result>> do_finalize(
+     cuda::stream_ref stream, rmm::device_async_resource_ref mr) const;
++  [[nodiscard]] std::pair<std::unique_ptr<table>, std::vector<aggregation_result>> do_finalize(
++    cuda::stream_ref stream, cudf::memory_resources mr) const;
+ };
+
+ /**
+diff --git a/cpp/include/cudf/null_mask.hpp b/cpp/include/cudf/null_mask.hpp
+index f8d627b..098ef31 100644
+--- a/cpp/include/cudf/null_mask.hpp
++++ b/cpp/include/cudf/null_mask.hpp
+@@ -347,6 +347,23 @@ std::vector<size_type> batch_null_count(host_span<bitmask_type const* const> bit
+                                         size_type stop,
+                                         cuda::stream_ref stream = cudf::get_default_stream());
+
++/**
++ * @brief Given a list of validity bitmasks, counts the number of null elements using an explicit
++ * temporary memory resource.
++ *
++ * @param bitmasks Validity bitmasks residing in device memory
++ * @param start Index of the first bit to count (inclusive)
++ * @param stop Index of the last bit to count (exclusive)
++ * @param stream CUDA stream used for device memory operations and kernel launches
++ * @param mr Device memory resource used for temporary device allocations
++ * @return A vector of null counts for each bitmask
++ */
++std::vector<size_type> batch_null_count(host_span<bitmask_type const* const> bitmasks,
++                                        size_type start,
++                                        size_type stop,
++                                        cuda::stream_ref stream,
++                                        rmm::device_async_resource_ref mr);
++
+ /**
+  * @brief Given a validity bitmask, counts the number of valid elements (set
+  * bits) in every range `[indices[2*i], indices[(2*i)+1])` (where 0 <= i <
+diff --git a/cpp/src/bitmask/null_mask.cu b/cpp/src/bitmask/null_mask.cu
+index 6eb9314..b1aec1b 100644
+--- a/cpp/src/bitmask/null_mask.cu
++++ b/cpp/src/bitmask/null_mask.cu
+@@ -468,7 +468,8 @@ CUDF_KERNEL void count_set_bits_kernel(device_span<bitmask_type const* const> bi
+ std::vector<size_type> batch_count_set_bits(host_span<bitmask_type const* const> bitmasks,
+                                             size_type start,
+                                             size_type stop,
+-                                            cuda::stream_ref stream)
++                                            cuda::stream_ref stream,
++                                            rmm::device_async_resource_ref mr)
+ {
+   CUDF_EXPECTS(start >= 0 and start <= stop, "Invalid bit range.", std::invalid_argument);
+
+@@ -482,11 +483,10 @@ std::vector<size_type> batch_count_set_bits(host_span<bitmask_type const* const>
+     std::any_of(bitmasks.begin(), bitmasks.end(), [](auto p) { return p != nullptr; });
+   if (!has_bitmask) { return output; }
+
+-  auto const tmp_mr     = cudf::get_current_device_resource_ref();
+-  auto const d_bitmasks = cudf::detail::make_device_uvector_async(bitmasks, stream, tmp_mr);
++  auto const d_bitmasks = cudf::detail::make_device_uvector_async(bitmasks, stream, mr);
+   auto const num_words  = num_bitmask_words(num_bits_to_count);
+   auto d_non_zero_count =
+-    cudf::detail::make_zeroed_device_uvector_async<size_type>(num_bitmasks, stream, tmp_mr);
++    cudf::detail::make_zeroed_device_uvector_async<size_type>(num_bitmasks, stream, mr);
+
+   constexpr size_type block_size{256};
+   // We use a 2D grid to launch the kernel, where the first dimension is to access elements in each
+@@ -518,7 +518,9 @@ size_type count_set_bits(bitmask_type const* bitmask,
+ {
+   CUDF_EXPECTS(bitmask != nullptr, "Invalid bitmask.");
+   auto const bitmasks = std::vector<bitmask_type const*>{bitmask};
+-  return detail::batch_count_set_bits(bitmasks, start, stop, stream).front();
++  return detail::batch_count_set_bits(
++           bitmasks, start, stop, stream, cudf::get_current_device_resource_ref())
++    .front();
+ }
+
+ // Count zero bits in the specified range
+@@ -620,12 +622,35 @@ std::pair<rmm::device_buffer, size_type> bitmask_and(host_span<bitmask_type cons
+     mr);
+ }
+
++std::pair<rmm::device_buffer, size_type> bitmask_and(
++  host_span<bitmask_type const* const> masks,
++  host_span<size_type const> begin_bits,
++  size_type mask_size,
++  cuda::stream_ref stream,
++  cudf::memory_resources mr)
++{
++  return bitmask_binop(
++    [] __device__(bitmask_type left, bitmask_type right) { return left & right; },
++    masks,
++    begin_bits,
++    mask_size,
++    stream,
++    mr);
++}
++
+ // Returns the bitwise AND of the null masks of all columns in the table view
+ std::pair<rmm::device_buffer, size_type> bitmask_and(table_view const& view,
+                                                      cuda::stream_ref stream,
+                                                      rmm::device_async_resource_ref mr)
+ {
+-  rmm::device_buffer null_mask{0, stream, mr};
++  return bitmask_and(view, stream, cudf::memory_resources{mr});
++}
++
++std::pair<rmm::device_buffer, size_type> bitmask_and(table_view const& view,
++                                                     cuda::stream_ref stream,
++                                                     cudf::memory_resources mr)
++{
++  rmm::device_buffer null_mask{0, stream, mr.get_output_mr()};
+   if (view.num_rows() == 0 or view.num_columns() == 0) {
+     return std::pair(std::move(null_mask), 0);
+   }
+@@ -901,10 +926,20 @@ std::vector<size_type> batch_null_count(host_span<bitmask_type const* const> bit
+                                         size_type start,
+                                         size_type stop,
+                                         cuda::stream_ref stream)
++{
++  return batch_null_count(
++    bitmasks, start, stop, stream, cudf::get_current_device_resource_ref());
++}
++
++std::vector<size_type> batch_null_count(host_span<bitmask_type const* const> bitmasks,
++                                        size_type start,
++                                        size_type stop,
++                                        cuda::stream_ref stream,
++                                        rmm::device_async_resource_ref mr)
+ {
+   CUDF_FUNC_RANGE();
+
+-  auto counts                  = detail::batch_count_set_bits(bitmasks, start, stop, stream);
++  auto counts = detail::batch_count_set_bits(bitmasks, start, stop, stream, mr);
+   auto const num_bits_to_count = stop - start;
+   for (std::size_t i = 0; i < bitmasks.size(); ++i) {
+     if (bitmasks[i] != nullptr) { counts[i] = num_bits_to_count - counts[i]; }
+diff --git a/cpp/src/copying/purge_nonempty_nulls.cu b/cpp/src/copying/purge_nonempty_nulls.cu
+index e8a3299..6121302 100644
+--- a/cpp/src/copying/purge_nonempty_nulls.cu
++++ b/cpp/src/copying/purge_nonempty_nulls.cu
+@@ -26,7 +26,9 @@ bool type_may_have_nonempty_nulls(cudf::type_id const& type)
+ }
+
+ /// Check if the (STRING/LIST) column has any null rows with non-zero length.
+-bool has_nonempty_null_rows(cudf::column_view const& input, cuda::stream_ref stream)
++bool has_nonempty_null_rows(cudf::column_view const& input,
++                            cuda::stream_ref stream,
++                            rmm::device_async_resource_ref temp_mr)
+ {
+   if (not input.has_nulls()) { return false; }  // No nulls => no dirty rows.
+
+@@ -38,14 +40,14 @@ bool has_nonempty_null_rows(cudf::column_view const& input, cuda::stream_ref str
+     (type == type_id::STRING) ? strings_column_view{input}.offsets()
+                               : lists_column_view{input}.offsets(),
+     input.offset());
+-  auto const d_input      = cudf::column_device_view::create(input, stream);
++  auto const d_input      = cudf::column_device_view::create(input, stream, temp_mr);
+   auto const is_dirty_row = [d_input = *d_input, offsets] __device__(size_type const& row_idx) {
+     return d_input.is_null_nocheck(row_idx) && (offsets[row_idx] != offsets[row_idx + 1]);
+   };
+
+   auto const row_begin = cuda::counting_iterator<cudf::size_type>{0};
+   auto const row_end   = row_begin + input.size();
+-  return cudf::detail::count_if(row_begin, row_end, is_dirty_row, stream) > 0;
++  return cudf::detail::count_if(row_begin, row_end, is_dirty_row, stream, temp_mr) > 0;
+ }
+
+ }  // namespace
+@@ -53,7 +55,9 @@ bool has_nonempty_null_rows(cudf::column_view const& input, cuda::stream_ref str
+ /**
+  * @copydoc cudf::detail::has_nonempty_nulls
+  */
+-bool has_nonempty_nulls(cudf::column_view const& input, cuda::stream_ref stream)
++bool has_nonempty_nulls(cudf::column_view const& input,
++                        cuda::stream_ref stream,
++                        rmm::device_async_resource_ref temp_mr)
+ {
+   auto const type = input.type().id();
+
+@@ -61,14 +65,15 @@ bool has_nonempty_nulls(cudf::column_view const& input, cuda::stream_ref stream)
+
+   // For types with variable-length rows, check if any rows are "dirty".
+   // A dirty row is a null row with non-zero length.
+-  if ((type == type_id::STRING || type == type_id::LIST) && has_nonempty_null_rows(input, stream)) {
++  if ((type == type_id::STRING || type == type_id::LIST) &&
++      has_nonempty_null_rows(input, stream, temp_mr)) {
+     return true;
+   }
+
+   // For complex types, check if child columns need purging.
+   if ((type == type_id::STRUCT || type == type_id::LIST) &&
+-      std::any_of(input.child_begin(), input.child_end(), [stream](auto const& child) {
+-        return cudf::detail::has_nonempty_nulls(child, stream);
++      std::any_of(input.child_begin(), input.child_end(), [stream, temp_mr](auto const& child) {
++        return cudf::detail::has_nonempty_nulls(child, stream, temp_mr);
+       })) {
+     return true;
+   }
+@@ -76,12 +81,26 @@ bool has_nonempty_nulls(cudf::column_view const& input, cuda::stream_ref stream)
+   return false;
+ }
+
++bool has_nonempty_nulls(cudf::column_view const& input, cuda::stream_ref stream)
++{
++  return has_nonempty_nulls(input, stream, cudf::get_current_device_resource_ref());
++}
++
+ std::unique_ptr<column> purge_nonempty_nulls(column_view const& input,
+                                              cuda::stream_ref stream,
+                                              rmm::device_async_resource_ref mr)
++{
++  return purge_nonempty_nulls(input, stream, cudf::memory_resources{mr});
++}
++
++std::unique_ptr<column> purge_nonempty_nulls(column_view const& input,
++                                             cuda::stream_ref stream,
++                                             cudf::memory_resources mr)
+ {
+   // If not compound types (LIST/STRING/STRUCT/DICTIONARY) then just copy the input into output.
+-  if (!cudf::is_compound(input.type())) { return std::make_unique<column>(input, stream, mr); }
++  if (!cudf::is_compound(input.type())) {
++    return std::make_unique<column>(input, stream, mr.get_output_mr());
++  }
+
+   // Implement via identity gather.
+   auto gathered_table = cudf::detail::gather(table_view{{input}},
+diff --git a/cpp/src/groupby/common/utils.cpp b/cpp/src/groupby/common/utils.cpp
+index caeab13..2e36cdc 100644
+--- a/cpp/src/groupby/common/utils.cpp
++++ b/cpp/src/groupby/common/utils.cpp
+@@ -6,6 +6,7 @@
+ #include "groupby/common/utils.hpp"
+
+ #include <cudf/copying.hpp>
++#include <cudf/detail/null_mask.hpp>
+ #include <cudf/null_mask.hpp>
+ #include <cudf/utilities/memory_resource.hpp>
+
+@@ -20,19 +21,28 @@ std::pair<rmm::device_buffer, bitmask_type const*> compute_row_bitmask(table_vie
+ std::pair<rmm::device_buffer, bitmask_type const*> compute_row_bitmask(
+   table_view const& keys, cuda::stream_ref stream, rmm::device_async_resource_ref mr)
+ {
++  return compute_row_bitmask(keys, stream, cudf::memory_resources{mr});
++}
++
++std::pair<rmm::device_buffer, bitmask_type const*> compute_row_bitmask(
++  table_view const& keys, cuda::stream_ref stream, cudf::memory_resources mr)
++{
++  auto const output_mr = mr.get_output_mr();
+   if (keys.num_columns() == 0 || !cudf::has_nulls(keys)) {
+-    return {rmm::device_buffer{0, stream, mr}, nullptr};
++    return {rmm::device_buffer{0, stream, output_mr}, nullptr};
+   }
+   // Single-column fast path: reuse the column's null mask directly.
+   if (keys.num_columns() == 1) {
+     auto const& col = keys.column(0);
+-    if (col.offset() == 0) { return {rmm::device_buffer{0, stream, mr}, col.null_mask()}; }
+-    auto buf = cudf::copy_bitmask(col, stream, mr);
++    if (col.offset() == 0) {
++      return {rmm::device_buffer{0, stream, output_mr}, col.null_mask()};
++    }
++    auto buf = cudf::copy_bitmask(col, stream, output_mr);
+     auto ptr = static_cast<bitmask_type const*>(buf.data());
+     return {std::move(buf), ptr};
+   }
+-  auto [buf, null_count] = cudf::bitmask_and(keys, stream, mr);
+-  if (null_count == 0) { return {rmm::device_buffer{0, stream, mr}, nullptr}; }
++  auto [buf, null_count] = cudf::detail::bitmask_and(keys, stream, mr);
++  if (null_count == 0) { return {rmm::device_buffer{0, stream, output_mr}, nullptr}; }
+   return {std::move(buf), static_cast<bitmask_type const*>(buf.data())};
+ }
+
+diff --git a/cpp/src/groupby/common/utils.hpp b/cpp/src/groupby/common/utils.hpp
+index d3778d3..58a9541 100644
+--- a/cpp/src/groupby/common/utils.hpp
++++ b/cpp/src/groupby/common/utils.hpp
+@@ -66,6 +66,10 @@ std::pair<rmm::device_buffer, bitmask_type const*> compute_row_bitmask(table_vie
+ std::pair<rmm::device_buffer, bitmask_type const*> compute_row_bitmask(
+   table_view const& keys, cuda::stream_ref stream, rmm::device_async_resource_ref mr);
+
++/// Explicit output/temporary-resource counterpart used by stateful operators.
++std::pair<rmm::device_buffer, bitmask_type const*> compute_row_bitmask(
++  table_view const& keys, cuda::stream_ref stream, cudf::memory_resources mr);
++
+ /// Whether the given aggregation kind is supported by hash-based groupby.
+ constexpr bool is_hash_aggregation(aggregation::Kind k)
+ {
+diff --git a/cpp/src/groupby/hash/output_utils.cu b/cpp/src/groupby/hash/output_utils.cu
+index 0f8e0d9..606cb0f 100644
+--- a/cpp/src/groupby/hash/output_utils.cu
++++ b/cpp/src/groupby/hash/output_utils.cu
+@@ -200,6 +200,21 @@ void finalize_output(table_view const& values,
+                      std::unique_ptr<table>& agg_results,
+                      cudf::detail::result_cache* cache,
+                      cuda::stream_ref stream)
++{
++  finalize_output(values,
++                  aggregations,
++                  agg_results,
++                  cache,
++                  stream,
++                  cudf::get_current_device_resource_ref());
++}
++
++void finalize_output(table_view const& values,
++                     std::vector<std::unique_ptr<aggregation>> const& aggregations,
++                     std::unique_ptr<table>& agg_results,
++                     cudf::detail::result_cache* cache,
++                     cuda::stream_ref stream,
++                     rmm::device_async_resource_ref temporary_mr)
+ {
+   auto result_cols       = agg_results->release();
+   auto const null_counts = [&]() -> std::vector<size_type> {
+@@ -212,7 +227,8 @@ void finalize_output(table_view const& values,
+     std::ranges::transform(result_cols, null_masks.begin(), [](auto const& result) {
+       return result->view().null_mask();
+     });
+-    return cudf::batch_null_count(null_masks, 0, result_cols.front()->size(), stream);
++    return cudf::batch_null_count(
++      null_masks, 0, result_cols.front()->size(), stream, temporary_mr);
+   }();
+
+   for (size_t i = 0; i < aggregations.size(); i++) {
+diff --git a/cpp/src/groupby/hash/output_utils.hpp b/cpp/src/groupby/hash/output_utils.hpp
+index 97f0dcf..5fcb166 100644
+--- a/cpp/src/groupby/hash/output_utils.hpp
++++ b/cpp/src/groupby/hash/output_utils.hpp
+@@ -116,4 +116,11 @@ void finalize_output(table_view const& values,
+                      cudf::detail::result_cache* cache,
+                      cuda::stream_ref stream);
+
++void finalize_output(table_view const& values,
++                     std::vector<std::unique_ptr<aggregation>> const& aggregations,
++                     std::unique_ptr<table>& agg_results,
++                     cudf::detail::result_cache* cache,
++                     cuda::stream_ref stream,
++                     rmm::device_async_resource_ref temporary_mr);
++
+ }  // namespace cudf::groupby::detail::hash
+diff --git a/cpp/src/groupby/streaming_groupby/common.cuh b/cpp/src/groupby/streaming_groupby/common.cuh
+index e78d8ae..73db532 100644
+--- a/cpp/src/groupby/streaming_groupby/common.cuh
++++ b/cpp/src/groupby/streaming_groupby/common.cuh
+@@ -414,13 +414,16 @@ struct streaming_groupby::impl {
+   void do_aggregate(table_view const& data, cuda::stream_ref stream);
+
+   [[nodiscard]] std::unique_ptr<table> gather_agg_results(cuda::stream_ref stream,
+-                                                          rmm::device_async_resource_ref mr) const;
++                                                          cudf::memory_resources mr) const;
+   [[nodiscard]] std::unique_ptr<table> gather_distinct_keys(
+-    cuda::stream_ref stream, rmm::device_async_resource_ref mr) const;
++    cuda::stream_ref stream, cudf::memory_resources mr) const;
+
+   [[nodiscard]] std::pair<std::unique_ptr<table>, std::vector<aggregation_result>> do_finalize(
+     cuda::stream_ref stream, rmm::device_async_resource_ref mr) const;
+
++  [[nodiscard]] std::pair<std::unique_ptr<table>, std::vector<aggregation_result>> do_finalize(
++    cuda::stream_ref stream, cudf::memory_resources mr) const;
++
+   void do_merge(impl const& other, cuda::stream_ref stream);
+ };
+
+diff --git a/cpp/src/groupby/streaming_groupby/impl.cu b/cpp/src/groupby/streaming_groupby/impl.cu
+index 139c664..1066e89 100644
+--- a/cpp/src/groupby/streaming_groupby/impl.cu
++++ b/cpp/src/groupby/streaming_groupby/impl.cu
+@@ -15,6 +15,7 @@
+ #include <cudf/detail/aggregation/aggregation.hpp>
+ #include <cudf/detail/aggregation/result_cache.hpp>
+ #include <cudf/detail/copy.hpp>
++#include <cudf/detail/gather.cuh>
+ #include <cudf/detail/groupby.hpp>
+ #include <cudf/detail/nvtx/ranges.hpp>
+ #include <cudf/table/table.hpp>
+@@ -25,6 +26,7 @@
+
+ #include <rmm/device_uvector.hpp>
+
++#include <cuda/iterator>
+ #include <cuda/stream>
+
+ #include <algorithm>
+@@ -236,37 +238,58 @@ void streaming_groupby::impl::update_nullable_state(table_view const& batch_keys
+ }
+
+ std::unique_ptr<table> streaming_groupby::impl::gather_agg_results(
+-  cuda::stream_ref stream, rmm::device_async_resource_ref mr) const
++  cuda::stream_ref stream, cudf::memory_resources mr) const
+ {
+   // The results we care about are dense in `[0, _distinct_keys)` and can be extracted by
+-  // slice+copy.
+-  auto const sliced =
+-    cudf::detail::slice(
+-      _agg_results->view(), {0, _distinct_keys.load(std::memory_order_relaxed)}, stream)
+-      .front();
+-  return std::make_unique<table>(sliced, stream, mr);
++  // an identity gather whose nested-copy scratch honors the temporary resource.
++  auto const size  = _distinct_keys.load(std::memory_order_relaxed);
++  auto const begin = cuda::counting_iterator<size_type>{0};
++  return cudf::detail::gather(
++    _agg_results->view(), begin, begin + size, out_of_bounds_policy::DONT_CHECK, stream, mr);
+ }
+
+ std::unique_ptr<table> streaming_groupby::impl::gather_distinct_keys(
+-  cuda::stream_ref stream, rmm::device_async_resource_ref mr) const
++  cuda::stream_ref stream, cudf::memory_resources mr) const
+ {
+   if (_compacted_batches.empty()) {
+-    return std::make_unique<table>(_empty_key_schema->view(), stream, mr);
++    auto const begin = cuda::counting_iterator<size_type>{0};
++    return cudf::detail::gather(_empty_key_schema->view(),
++                                begin,
++                                begin,
++                                out_of_bounds_policy::DONT_CHECK,
++                                stream,
++                                mr);
+   }
+   if (_compacted_batches.size() == 1) {
+-    return std::make_unique<table>(_compacted_batches[0]->view(), stream, mr);
++    auto const size  = _compacted_batches[0]->num_rows();
++    auto const begin = cuda::counting_iterator<size_type>{0};
++    return cudf::detail::gather(_compacted_batches[0]->view(),
++                                begin,
++                                begin + size,
++                                out_of_bounds_policy::DONT_CHECK,
++                                stream,
++                                mr);
+   }
+   std::vector<table_view> distinct_keys(_compacted_batches.size());
+   std::transform(_compacted_batches.begin(),
+                  _compacted_batches.end(),
+                  distinct_keys.begin(),
+                  [](auto const& batch) { return batch->view(); });
+-  return cudf::concatenate(distinct_keys, stream, mr);
++  // Concatenation currently takes one resource for both result storage and scratch. Keep that
++  // intermediate entirely temporary, then gather it into output storage with separate scratch.
++  auto temporary_keys = cudf::concatenate(distinct_keys, stream, mr.get_temporary_mr());
++  auto const begin     = cuda::counting_iterator<size_type>{0};
++  return cudf::detail::gather(temporary_keys->view(),
++                              begin,
++                              begin + temporary_keys->num_rows(),
++                              out_of_bounds_policy::DONT_CHECK,
++                              stream,
++                              mr);
+ }
+
+ std::pair<std::unique_ptr<table>, std::vector<aggregation_result>>
+ streaming_groupby::impl::do_finalize(cuda::stream_ref stream,
+-                                     rmm::device_async_resource_ref mr) const
++                                     cudf::memory_resources mr) const
+ {
+   CUDF_EXPECTS(_initialized, "Cannot finalize streaming_groupby with no accumulated data.");
+
+@@ -301,14 +324,20 @@ streaming_groupby::impl::do_finalize(cuda::stream_ref stream,
+     detail::hash::extract_single_pass_aggs(column_grouped, stream);
+
+   cudf::detail::result_cache cache(_agg_kinds.size());
+-  detail::hash::finalize_output(values_view_fin, agg_objects_fin, agg_gathered, &cache, stream);
++  detail::hash::finalize_output(values_view_fin,
++                                agg_objects_fin,
++                                agg_gathered,
++                                &cache,
++                                stream,
++                                mr.get_temporary_mr());
+
+   if (_has_compound_aggs) {
+     // Compute compound aggs (MEAN/STD/VARIANCE/M2/...) into the cache.  The cache itself
+     // dedupes: skip if (column, kind) is already there from a prior agg in the group.
+     for (auto const& req : column_grouped) {
+       auto const finalizer =
+-        detail::hash::hash_compound_agg_finalizer(req.values, &cache, nullptr, stream, mr);
++        detail::hash::hash_compound_agg_finalizer(
++          req.values, &cache, nullptr, stream, mr.get_output_mr());
+       for (auto const& agg : req.aggregations) {
+         if (cache.has_result(req.values, *agg)) continue;
+         cudf::detail::aggregation_dispatcher(agg->kind, finalizer, *agg);
+@@ -330,7 +359,7 @@ streaming_groupby::impl::do_finalize(cuda::stream_ref stream,
+
+   return {std::move(keys),
+           detail::extract_results(
+-            std::span<aggregation_request const>{user_requests}, cache, stream, mr)};
++            std::span<aggregation_request const>{user_requests}, cache, stream, mr.get_output_mr())};
+ }
+
+ streaming_groupby::impl::batch_insert_result streaming_groupby::impl::probe_and_insert(
+@@ -374,6 +403,12 @@ void streaming_groupby::do_merge(streaming_groupby const& other, cuda::stream_re
+
+ std::pair<std::unique_ptr<table>, std::vector<aggregation_result>> streaming_groupby::do_finalize(
+   cuda::stream_ref stream, rmm::device_async_resource_ref mr) const
++{
++  return do_finalize(stream, cudf::memory_resources{mr});
++}
++
++std::pair<std::unique_ptr<table>, std::vector<aggregation_result>> streaming_groupby::do_finalize(
++  cuda::stream_ref stream, cudf::memory_resources mr) const
+ {
+   return _impl->do_finalize(stream, mr);
+ }
+diff --git a/cpp/src/groupby/streaming_groupby/insert.cuh b/cpp/src/groupby/streaming_groupby/insert.cuh
+index d59ace5..3234617 100644
+--- a/cpp/src/groupby/streaming_groupby/insert.cuh
++++ b/cpp/src/groupby/streaming_groupby/insert.cuh
+@@ -34,8 +34,8 @@ streaming_groupby::impl::batch_insert_result streaming_groupby::impl::probe_and_
+   auto const has_null   = cudf::nullate::DYNAMIC{_has_nullable_keys};
+
+   // Preprocess batch for row operators.
+-  auto preprocessed_batch =
+-    cudf::detail::row::hash::preprocessed_table::create(batch_keys, stream, temp_mr);
++  auto preprocessed_batch = cudf::detail::row::hash::preprocessed_table::create(
++    batch_keys, stream, cudf::memory_resources{temp_mr, temp_mr});
+   auto const batch_hasher_obj = cudf::detail::row::hash::row_hasher{preprocessed_batch};
+   auto const d_batch_hash     = batch_hasher_obj.device_hasher(has_null);
+
+@@ -44,7 +44,8 @@ streaming_groupby::impl::batch_insert_result streaming_groupby::impl::probe_and_
+   auto const skip_rows_with_nulls = _has_nullable_keys && _null_handling == null_policy::EXCLUDE;
+   auto [bitmask_buffer, batch_bitmask] =
+     skip_rows_with_nulls
+-      ? detail::compute_row_bitmask(batch_keys, stream, temp_mr)
++      ? detail::compute_row_bitmask(
++          batch_keys, stream, cudf::memory_resources{temp_mr, temp_mr})
+       : std::pair<rmm::device_buffer, bitmask_type const*>{
+           rmm::device_buffer{0, stream, temp_mr}, nullptr};
+
+@@ -112,8 +113,8 @@ streaming_groupby::impl::batch_insert_result streaming_groupby::impl::probe_and_
+                                           stream,
+                                           cudf::memory_resources{temp_mr, temp_mr});
+
+-    auto preprocessed_compacted =
+-      cudf::detail::row::hash::preprocessed_table::create(compacted->view(), stream, temp_mr);
++    auto preprocessed_compacted = cudf::detail::row::hash::preprocessed_table::create(
++      compacted->view(), stream, cudf::memory_resources{temp_mr, temp_mr});
+
+     // Store the compacted batch.
+     auto const new_batch_id    = static_cast<size_type>(_compacted_batches.size());
+diff --git a/cpp/src/groupby/streaming_groupby.cpp b/cpp/src/groupby/streaming_groupby.cpp
+index cba537e..bbfae0d 100644
+--- a/cpp/src/groupby/streaming_groupby.cpp
++++ b/cpp/src/groupby/streaming_groupby.cpp
+@@ -37,4 +37,11 @@ std::pair<std::unique_ptr<table>, std::vector<aggregation_result>> streaming_gro
+   return do_finalize(stream, mr);
+ }
+
++std::pair<std::unique_ptr<table>, std::vector<aggregation_result>> streaming_groupby::finalize(
++  cuda::stream_ref stream, cudf::memory_resources mr) const
++{
++  CUDF_FUNC_RANGE();
++  return do_finalize(stream, mr);
++}
++
+ }  // namespace cudf::groupby
+diff --git a/cpp/src/join/streaming_hash_join.cu b/cpp/src/join/streaming_hash_join.cu
+index 0f1b3b4..2097249 100644
+--- a/cpp/src/join/streaming_hash_join.cu
++++ b/cpp/src/join/streaming_hash_join.cu
+@@ -380,11 +380,14 @@ class streaming_hash_join_impl {
+                  cudf::data_type_error);
+     auto const keys = right_partition.select(right_key_indices);
+
+-    auto preprocessed = row::equality::preprocessed_table::create(keys, stream, mr.get_output_mr());
++    auto preprocessed = row::equality::preprocessed_table::create(keys, stream, mr);
+     auto const batch_rows = keys.num_rows();
+     auto row_bitmask      = [&]() -> std::optional<rmm::device_buffer> {
+       if (batch_rows > 0 && compare_nulls == null_equality::UNEQUAL && nullable(keys)) {
+-        return cudf::detail::bitmask_and(keys, stream, mr.get_temporary_mr()).first;
++        auto const temp_mr = mr.get_temporary_mr();
++        return cudf::detail::bitmask_and(
++                 keys, stream, cudf::memory_resources{temp_mr, temp_mr})
++          .first;
+       }
+       return std::nullopt;
+     }();
+@@ -445,8 +448,9 @@ class streaming_hash_join_impl {
+   {
+     static_assert(!(has_nested && use_primitive),
+                   "primitive row comparators are never used for nested keys");
+-    auto preprocessed_left =
+-      row::equality::preprocessed_table::create(left, stream, resources.get_temporary_mr());
++    auto const temp_mr = resources.get_temporary_mr();
++    auto preprocessed_left = row::equality::preprocessed_table::create(
++      left, stream, cudf::memory_resources{temp_mr, temp_mr});
+     auto const num_batches = inserted_batches.load(std::memory_order_relaxed);
+     auto const right_comparators =
+       std::span{preprocessed_right}.first(static_cast<std::size_t>(num_batches));
+diff --git a/cpp/src/row_operator/row_operators.cu b/cpp/src/row_operator/row_operators.cu
+index 5ff6aa8..2204f1e 100644
+--- a/cpp/src/row_operator/row_operators.cu
++++ b/cpp/src/row_operator/row_operators.cu
+@@ -879,15 +879,22 @@ namespace equality {
+
+ std::shared_ptr<preprocessed_table> preprocessed_table::create(
+   table_view const& t, cuda::stream_ref stream, rmm::device_async_resource_ref temp_mr)
++{
++  return create(t, stream, cudf::memory_resources{temp_mr});
++}
++
++std::shared_ptr<preprocessed_table> preprocessed_table::create(
++  table_view const& t, cuda::stream_ref stream, cudf::memory_resources mr)
+ {
+   check_eq_compatibility(t);
+
+-  auto [null_pushed_table, nullable_data] = structs::detail::push_down_nulls(t, stream, temp_mr);
++  auto [null_pushed_table, nullable_data] = structs::detail::push_down_nulls(t, stream, mr);
+   auto struct_offset_removed_table        = remove_struct_child_offsets(null_pushed_table);
+   auto verticalized_t =
+     std::get<0>(decompose_structs(struct_offset_removed_table, decompose_lists_column::YES));
+
+-  auto d_t = table_device_view_owner(table_device_view::create(verticalized_t, stream, temp_mr));
++  auto d_t = table_device_view_owner(
++    table_device_view::create(verticalized_t, stream, mr.get_output_mr()));
+   return std::shared_ptr<preprocessed_table>(new preprocessed_table(
+     std::move(d_t), std::move(nullable_data.new_null_masks), std::move(nullable_data.new_columns)));
+ }
+diff --git a/cpp/src/strings/copying/concatenate.cu b/cpp/src/strings/copying/concatenate.cu
+index c340da0..513011e 100644
+--- a/cpp/src/strings/copying/concatenate.cu
++++ b/cpp/src/strings/copying/concatenate.cu
+@@ -62,12 +62,14 @@ struct chars_size_transform {
+   }
+ };
+
+-auto create_strings_device_views(host_span<column_view const> views, cuda::stream_ref stream)
++auto create_strings_device_views(host_span<column_view const> views,
++                                 cuda::stream_ref stream,
++                                 rmm::device_async_resource_ref mr)
+ {
+   CUDF_FUNC_RANGE();
+   // Assemble contiguous array of device views
+   auto [device_view_owners, device_views_ptr] =
+-    create_column_device_views<column_device_view>(views, stream);
++    create_column_device_views<column_device_view>(views, stream, mr);
+
+   // Compute the partition offsets and size of offset column
+   // Note: Using 64-bit size_t so we can detect overflow of 32-bit size_type
+@@ -78,17 +80,16 @@ auto create_strings_device_views(host_span<column_view const> views, cuda::strea
+       return static_cast<size_t>(col.size());
+     });
+   thrust::inclusive_scan(thrust::host, offset_it, input_offsets.end(), offset_it);
+-  auto d_input_offsets = cudf::detail::make_device_uvector_async(
+-    input_offsets, stream, cudf::get_current_device_resource_ref());
++  auto d_input_offsets = cudf::detail::make_device_uvector_async(input_offsets, stream, mr);
+   auto const output_size = input_offsets.back();
+
+   // Compute the partition offsets and size of chars column
+   // Note: Using 64-bit size_t so we can detect overflow of 32-bit size_type
+-  auto d_partition_offsets = rmm::device_uvector<size_t>(views.size() + 1, stream);
++  auto d_partition_offsets = rmm::device_uvector<size_t>(views.size() + 1, stream, mr);
+   d_partition_offsets.set_element_to_zero_async(0, stream);  // zero first element
+
+   thrust::transform_inclusive_scan(
+-    rmm::exec_policy_nosync(stream, cudf::get_current_device_resource_ref()),
++    rmm::exec_policy_nosync(stream, mr),
+     device_views_ptr,
+     device_views_ptr + views.size(),
+     std::next(d_partition_offsets.begin()),
+@@ -201,7 +202,7 @@ std::unique_ptr<column> concatenate(host_span<column_view const> columns,
+ {
+   CUDF_FUNC_RANGE();
+   // Compute output sizes
+-  auto const device_views         = create_strings_device_views(columns, stream);
++  auto const device_views         = create_strings_device_views(columns, stream, mr);
+   auto const& d_views             = std::get<1>(device_views);
+   auto const& d_input_offsets     = std::get<2>(device_views);
+   auto const& d_partition_offsets = std::get<3>(device_views);
+@@ -235,8 +236,7 @@ std::unique_ptr<column> concatenate(host_span<column_view const> columns,
+   }
+
+   {  // Copy offsets columns with single kernel launch
+-    cudf::detail::device_scalar<size_type> d_valid_count(
+-      0, stream, cudf::get_current_device_resource_ref());
++    cudf::detail::device_scalar<size_type> d_valid_count(0, stream, mr);
+
+     constexpr size_type block_size{256};
+     cudf::detail::grid_1d config(offsets_count, block_size);
+diff --git a/cpp/src/structs/utilities.cu b/cpp/src/structs/utilities.cu
+index b66a174..c16770a 100644
+--- a/cpp/src/structs/utilities.cu
++++ b/cpp/src/structs/utilities.cu
+@@ -401,7 +401,7 @@ std::vector<std::unique_ptr<column>> superimpose_nulls(
+  * @copydoc cudf::structs::detail::push_down_nulls
+  */
+ std::pair<column_view, temporary_nullable_data> push_down_nulls_no_sanitize(
+-  column_view const& input, cuda::stream_ref stream, rmm::device_async_resource_ref mr)
++  column_view const& input, cuda::stream_ref stream, cudf::memory_resources mr)
+ {
+   auto ret_nullable_data = temporary_nullable_data{};
+   if (input.type().id() != type_id::STRUCT) {
+@@ -501,13 +501,15 @@ std::unique_ptr<column> superimpose_and_sanitize_nulls(bitmask_type const* null_
+   input = superimpose_nulls(null_mask, null_count, std::move(input), stream, mr);
+
+   nvtxRangePushA("purging");
+-  if (auto const input_view = input->view(); cudf::detail::has_nonempty_nulls(input_view, stream)) {
++  if (auto const input_view = input->view();
++      cudf::detail::has_nonempty_nulls(input_view, stream, mr)) {
+     // We can't call `purge_nonempty_nulls` for individual child column(s) that need to be
+     // sanitized. Instead, we have to call it from the top level column.
+     // This is to make sure all the columns (top level + all children) have consistent offsets.
+     // Otherwise, the sanitized children may have offsets that are different from the others and
+     // also different from the parent column, causing data corruption.
+-    return cudf::detail::purge_nonempty_nulls(input_view, stream, mr);
++    return cudf::detail::purge_nonempty_nulls(
++      input_view, stream, cudf::memory_resources{mr, mr});
+   }
+   nvtxRangePop();
+
+@@ -526,9 +528,10 @@ std::vector<std::unique_ptr<column>> superimpose_and_sanitize_nulls(
+   std::vector<std::unique_ptr<column>> purged_columns;
+   for (auto& input : inputs) {
+     auto const input_view = input->view();
+-    auto const nullbool   = cudf::detail::has_nonempty_nulls(input_view, stream);
++    auto const nullbool = cudf::detail::has_nonempty_nulls(input_view, stream, mr);
+     if (nullbool) {
+-      purged_columns.emplace_back(cudf::detail::purge_nonempty_nulls(input_view, stream, mr));
++      purged_columns.emplace_back(cudf::detail::purge_nonempty_nulls(
++        input_view, stream, cudf::memory_resources{mr, mr}));
+     } else {
+       purged_columns.emplace_back(std::move(input));
+     }
+@@ -617,11 +620,18 @@ std::vector<std::unique_ptr<column>> enforce_null_consistency(
+ std::pair<column_view, temporary_nullable_data> push_down_nulls(column_view const& input,
+                                                                 cuda::stream_ref stream,
+                                                                 rmm::device_async_resource_ref mr)
++{
++  return push_down_nulls(input, stream, cudf::memory_resources{mr});
++}
++
++std::pair<column_view, temporary_nullable_data> push_down_nulls(column_view const& input,
++                                                                cuda::stream_ref stream,
++                                                                cudf::memory_resources mr)
+ {
+   auto output = push_down_nulls_no_sanitize(input, stream, mr);
+
+   if (auto const output_view = output.first;
+-      cudf::detail::has_nonempty_nulls(output_view, stream)) {
++      cudf::detail::has_nonempty_nulls(output_view, stream, mr.get_temporary_mr())) {
+     output.second.new_columns.emplace_back(
+       cudf::detail::purge_nonempty_nulls(output_view, stream, mr));
+     output.first = output.second.new_columns.back()->view();
+@@ -638,6 +648,13 @@ std::pair<column_view, temporary_nullable_data> push_down_nulls(column_view cons
+ std::pair<table_view, temporary_nullable_data> push_down_nulls(table_view const& table,
+                                                                cuda::stream_ref stream,
+                                                                rmm::device_async_resource_ref mr)
++{
++  return push_down_nulls(table, stream, cudf::memory_resources{mr});
++}
++
++std::pair<table_view, temporary_nullable_data> push_down_nulls(table_view const& table,
++                                                               cuda::stream_ref stream,
++                                                               cudf::memory_resources mr)
+ {
+   auto processed_columns = std::vector<column_view>{};
+   auto nullable_data     = temporary_nullable_data{};

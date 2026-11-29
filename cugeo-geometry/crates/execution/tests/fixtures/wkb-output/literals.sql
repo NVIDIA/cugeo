@@ -1,0 +1,1 @@
+SELECT id, ST_AsBinary(ST_GeomFromText('POLYGON ((0 0, 4 0, 4 3, 0 0))')) AS b, ST_AsEWKB(ST_GeomFromText('POINT (-1.5 2.25)'), 'XDR') AS e, ST_SRID(ST_GeomFromText('POINT (1 2)')) AS s FROM shapes WHERE id < 5

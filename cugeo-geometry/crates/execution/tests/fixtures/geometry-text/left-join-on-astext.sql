@@ -1,0 +1,1 @@
+SELECT p.id, q.id AS q_id FROM points p LEFT JOIN (SELECT id, 3 AS d FROM points WHERE id % 2 = 0) q ON p.id = q.id AND ST_AsText(ST_GeomFromWKB(p.geom), q.d) <> 'POINT(123456.789 -98765.432)' ORDER BY p.id

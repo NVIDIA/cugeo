@@ -1,0 +1,799 @@
+{
+ "capture_sha256": "4a847734a305f66773873a6d31b480bf6dc54239458d5027c7cb530d379b2543",
+ "cases": [
+  {
+   "name": "exists-equal",
+   "streams": true
+  },
+  {
+   "name": "not-exists-equal",
+   "streams": true
+  },
+  {
+   "name": "exists-equal-residual",
+   "streams": true
+  },
+  {
+   "name": "not-exists-equal-residual",
+   "streams": true
+  },
+  {
+   "name": "exists-local-filter",
+   "streams": true
+  },
+  {
+   "name": "in-uncorrelated",
+   "streams": true
+  },
+  {
+   "name": "not-in-subquery-null",
+   "streams": true
+  },
+  {
+   "name": "not-in-no-null",
+   "streams": true
+  },
+  {
+   "name": "not-in-empty",
+   "streams": true
+  },
+  {
+   "name": "not-in-correlated",
+   "streams": true
+  },
+  {
+   "name": "in-correlated",
+   "streams": true
+  },
+  {
+   "name": "in-grouped",
+   "streams": true
+  },
+  {
+   "name": "row-in",
+   "streams": true
+  },
+  {
+   "name": "less-any",
+   "streams": true
+  },
+  {
+   "name": "greater-all",
+   "streams": true
+  },
+  {
+   "name": "not-greater-all",
+   "streams": true
+  },
+  {
+   "name": "equal-any-uncorrelated",
+   "streams": true
+  },
+  {
+   "name": "exists-within",
+   "streams": true
+  },
+  {
+   "name": "not-exists-within",
+   "streams": true
+  },
+  {
+   "name": "exists-within-residual",
+   "streams": true
+  },
+  {
+   "name": "region-exists-contains",
+   "streams": true
+  },
+  {
+   "name": "region-not-exists-intersects",
+   "streams": true
+  },
+  {
+   "name": "exists-dwithin",
+   "streams": true
+  },
+  {
+   "name": "not-exists-dwithin",
+   "streams": true
+  },
+  {
+   "name": "exists-limit-zero",
+   "streams": true
+  },
+  {
+   "name": "not-exists-limit-zero",
+   "streams": true
+  },
+  {
+   "name": "exists-limit-one",
+   "streams": true
+  },
+  {
+   "name": "nested",
+   "streams": false
+  },
+  {
+   "name": "exists-uncorrelated",
+   "streams": true
+  },
+  {
+   "name": "not-exists-uncorrelated",
+   "streams": true
+  },
+  {
+   "name": "exists-value",
+   "streams": false
+  },
+  {
+   "name": "exists-or",
+   "streams": true
+  },
+  {
+   "name": "exists-grouped-above",
+   "streams": true
+  },
+  {
+   "name": "not-exists-ordered-limit",
+   "streams": false
+  },
+  {
+   "name": "both-and-filter",
+   "streams": true
+  },
+  {
+   "name": "exists-count",
+   "streams": true
+  },
+  {
+   "name": "exists-aggregate",
+   "streams": true
+  },
+  {
+   "name": "not-exists-aggregate",
+   "streams": true
+  },
+  {
+   "name": "in-int4-int8",
+   "streams": true
+  },
+  {
+   "name": "exists-dwithin-zero",
+   "streams": true
+  },
+  {
+   "name": "not-exists-dwithin-null",
+   "streams": true
+  },
+  {
+   "name": "self-exists",
+   "streams": false
+  }
+ ],
+ "demand_cases": [
+  {
+   "fields": [
+    [
+     "r",
+     "float8"
+    ]
+   ],
+   "name": "scalar-division-False",
+   "sql": "SELECT (SELECT f8/g8 FROM t WHERE g8=0.0 ORDER BY name LIMIT 1) AS r FROM t WHERE i8<0",
+   "sqlstate": null,
+   "tsv": "r\n"
+  },
+  {
+   "fields": [
+    [
+     "r",
+     "float8"
+    ]
+   ],
+   "name": "scalar-zero-False",
+   "sql": "SELECT (SELECT f8 FROM t WHERE i8<0) AS r FROM t WHERE i8<0",
+   "sqlstate": null,
+   "tsv": "r\n"
+  },
+  {
+   "fields": [
+    [
+     "r",
+     "float8"
+    ]
+   ],
+   "name": "scalar-one-False",
+   "sql": "SELECT (SELECT f8/g8 FROM t WHERE g8=2.0) AS r FROM t WHERE i8<0",
+   "sqlstate": null,
+   "tsv": "r\n"
+  },
+  {
+   "fields": [
+    [
+     "r",
+     "float8"
+    ]
+   ],
+   "name": "scalar-several-False",
+   "sql": "SELECT (SELECT f8 FROM t) AS r FROM t WHERE i8<0",
+   "sqlstate": null,
+   "tsv": "r\n"
+  },
+  {
+   "fields": [
+    [
+     "i8",
+     "int8"
+    ]
+   ],
+   "name": "in-False",
+   "sql": "SELECT i8 FROM t WHERE i8<0 AND f8 IN (SELECT f8/g8 FROM t WHERE g8=0.0 ORDER BY name LIMIT 1)",
+   "sqlstate": null,
+   "tsv": "i8\n"
+  },
+  {
+   "fields": [
+    [
+     "i8",
+     "int8"
+    ]
+   ],
+   "name": "scalar-where-False-0",
+   "sql": "SELECT i8 FROM t WHERE f8>(SELECT max(g8) FROM t) AND i8<0",
+   "sqlstate": null,
+   "tsv": "i8\n"
+  },
+  {
+   "fields": [
+    [
+     "i8",
+     "int8"
+    ]
+   ],
+   "name": "scalar-where-False-1",
+   "sql": "SELECT i8 FROM t WHERE i8<0 AND f8>(SELECT max(g8) FROM t)",
+   "sqlstate": null,
+   "tsv": "i8\n"
+  },
+  {
+   "fields": [
+    [
+     "r",
+     "float8"
+    ]
+   ],
+   "name": "scalar-division-True",
+   "sql": "SELECT (SELECT f8/g8 FROM t WHERE g8=0.0 ORDER BY name LIMIT 1) AS r FROM t WHERE i8>0",
+   "sqlstate": "22012"
+  },
+  {
+   "fields": [
+    [
+     "r",
+     "float8"
+    ]
+   ],
+   "name": "scalar-zero-True",
+   "sql": "SELECT (SELECT f8 FROM t WHERE i8<0) AS r FROM t WHERE i8>0",
+   "sqlstate": null,
+   "tsv": "r\n\\N\n\\N\n\\N\n"
+  },
+  {
+   "fields": [
+    [
+     "r",
+     "float8"
+    ]
+   ],
+   "name": "scalar-one-True",
+   "sql": "SELECT (SELECT f8/g8 FROM t WHERE g8=2.0) AS r FROM t WHERE i8>0",
+   "sqlstate": null,
+   "tsv": "r\n0.5\n0.5\n0.5\n"
+  },
+  {
+   "fields": [
+    [
+     "r",
+     "float8"
+    ]
+   ],
+   "name": "scalar-several-True",
+   "sql": "SELECT (SELECT f8 FROM t) AS r FROM t WHERE i8>0",
+   "sqlstate": "21000"
+  },
+  {
+   "fields": [
+    [
+     "i8",
+     "int8"
+    ]
+   ],
+   "name": "in-True",
+   "sql": "SELECT i8 FROM t WHERE i8>0 AND f8 IN (SELECT f8/g8 FROM t WHERE g8=0.0 ORDER BY name LIMIT 1)",
+   "sqlstate": "22012"
+  },
+  {
+   "fields": [
+    [
+     "i8",
+     "int8"
+    ]
+   ],
+   "name": "scalar-where-True-0",
+   "sql": "SELECT i8 FROM t WHERE f8>(SELECT max(g8) FROM t) AND i8>0",
+   "sqlstate": null,
+   "tsv": "i8\n2\n"
+  },
+  {
+   "fields": [
+    [
+     "i8",
+     "int8"
+    ]
+   ],
+   "name": "scalar-where-True-1",
+   "sql": "SELECT i8 FROM t WHERE i8>0 AND f8>(SELECT max(g8) FROM t)",
+   "sqlstate": null,
+   "tsv": "i8\n2\n"
+  },
+  {
+   "fields": [
+    [
+     "i8",
+     "int8"
+    ],
+    [
+     "name",
+     "text"
+    ],
+    [
+     "payload",
+     "text"
+    ]
+   ],
+   "name": "pruned",
+   "sql": "SELECT i8,name,payload FROM (SELECT i8,name,payload,(SELECT f8/g8 FROM t WHERE g8=0.0 ORDER BY name LIMIT 1) AS unused FROM t) q",
+   "sqlstate": null,
+   "tsv": "i8\tname\tpayload\n1\ta\tA\n1\tb\t\\N\n2\tc\tC\n"
+  },
+  {
+   "fields": [
+    [
+     "i8",
+     "int8"
+    ]
+   ],
+   "name": "scalar-where-error-absorption-where-0",
+   "sql": "SELECT i8 FROM t WHERE f8/g8>0 AND i8<(SELECT min(i8) FROM t)",
+   "sqlstate": null,
+   "tsv": "i8\n"
+  },
+  {
+   "fields": [
+    [
+     "i8",
+     "int8"
+    ]
+   ],
+   "name": "scalar-where-error-absorption-limit-0",
+   "sql": "SELECT i8 FROM t WHERE f8/g8>0 AND i8<(SELECT min(i8) FROM t) LIMIT 5",
+   "sqlstate": null,
+   "tsv": "i8\n"
+  },
+  {
+   "fields": [
+    [
+     "i8",
+     "int8"
+    ]
+   ],
+   "name": "scalar-where-error-absorption-in-body-0",
+   "sql": "SELECT i8 FROM t WHERE f8 IN (SELECT f8 FROM t WHERE f8/g8>0 AND i8<(SELECT min(i8) FROM t))",
+   "sqlstate": null,
+   "tsv": "i8\n"
+  },
+  {
+   "fields": [
+    [
+     "i8",
+     "int8"
+    ]
+   ],
+   "name": "scalar-where-error-absorption-where-1",
+   "sql": "SELECT i8 FROM t WHERE i8<(SELECT min(i8) FROM t) AND f8/g8>0",
+   "sqlstate": null,
+   "tsv": "i8\n"
+  },
+  {
+   "fields": [
+    [
+     "i8",
+     "int8"
+    ]
+   ],
+   "name": "scalar-where-error-absorption-limit-1",
+   "sql": "SELECT i8 FROM t WHERE i8<(SELECT min(i8) FROM t) AND f8/g8>0 LIMIT 5",
+   "sqlstate": null,
+   "tsv": "i8\n"
+  },
+  {
+   "fields": [
+    [
+     "i8",
+     "int8"
+    ]
+   ],
+   "name": "scalar-where-error-absorption-in-body-1",
+   "sql": "SELECT i8 FROM t WHERE f8 IN (SELECT f8 FROM t WHERE i8<(SELECT min(i8) FROM t) AND f8/g8>0)",
+   "sqlstate": null,
+   "tsv": "i8\n"
+  },
+  {
+   "fields": [
+    [
+     "i8",
+     "int8"
+    ],
+    [
+     "r",
+     "float8"
+    ]
+   ],
+   "name": "lateral-case-False",
+   "sql": "SELECT o.i8,CASE WHEN o.i8<0 THEN x.r END AS r FROM t o CROSS JOIN LATERAL (SELECT (SELECT f8 FROM t) AS r) x",
+   "sqlstate": null,
+   "tsv": "i8\tr\n1\t\\N\n1\t\\N\n2\t\\N\n"
+  },
+  {
+   "fields": [
+    [
+     "i8",
+     "int8"
+    ],
+    [
+     "r",
+     "float8"
+    ]
+   ],
+   "name": "lateral-on-False",
+   "sql": "SELECT o.i8,x.r FROM t o JOIN LATERAL (SELECT (SELECT f8 FROM t) AS r) x ON o.i8<0",
+   "sqlstate": null,
+   "tsv": "i8\tr\n"
+  },
+  {
+   "fields": [
+    [
+     "i8",
+     "int8"
+    ],
+    [
+     "r",
+     "float8"
+    ]
+   ],
+   "name": "lateral-where-False",
+   "sql": "SELECT o.i8,x.r FROM t o CROSS JOIN LATERAL (SELECT (SELECT f8 FROM t) AS r) x WHERE o.i8<0",
+   "sqlstate": null,
+   "tsv": "i8\tr\n"
+  },
+  {
+   "fields": [
+    [
+     "i8",
+     "int8"
+    ],
+    [
+     "r",
+     "float8"
+    ]
+   ],
+   "name": "lateral-case-True",
+   "sql": "SELECT o.i8,CASE WHEN o.i8>0 THEN x.r END AS r FROM t o CROSS JOIN LATERAL (SELECT (SELECT f8 FROM t) AS r) x",
+   "sqlstate": "21000"
+  },
+  {
+   "fields": [
+    [
+     "i8",
+     "int8"
+    ],
+    [
+     "r",
+     "float8"
+    ]
+   ],
+   "name": "lateral-on-True",
+   "sql": "SELECT o.i8,x.r FROM t o JOIN LATERAL (SELECT (SELECT f8 FROM t) AS r) x ON o.i8>0",
+   "sqlstate": "21000"
+  },
+  {
+   "fields": [
+    [
+     "i8",
+     "int8"
+    ],
+    [
+     "r",
+     "float8"
+    ]
+   ],
+   "name": "lateral-where-True",
+   "sql": "SELECT o.i8,x.r FROM t o CROSS JOIN LATERAL (SELECT (SELECT f8 FROM t) AS r) x WHERE o.i8>0",
+   "sqlstate": "21000"
+  },
+  {
+   "fields": [
+    [
+     "r",
+     "float8"
+    ]
+   ],
+   "name": "target-in-False-0",
+   "sql": "SELECT (SELECT f8/g8 FROM t WHERE g8=0.0 ORDER BY name LIMIT 1) AS r FROM t WHERE i8>0 AND f8 IN (SELECT f8 FROM t WHERE i8<0)",
+   "sqlstate": null,
+   "tsv": "r\n"
+  },
+  {
+   "fields": [
+    [
+     "r",
+     "float8"
+    ]
+   ],
+   "name": "target-in-False-1",
+   "sql": "SELECT (SELECT f8/g8 FROM t WHERE g8=0.0 ORDER BY name LIMIT 1) AS r FROM t WHERE f8 IN (SELECT f8 FROM t WHERE i8<0) AND i8>0",
+   "sqlstate": null,
+   "tsv": "r\n"
+  },
+  {
+   "fields": [
+    [
+     "r",
+     "float8"
+    ]
+   ],
+   "name": "target-exists-False",
+   "sql": "SELECT (SELECT f8/g8 FROM t WHERE g8=0.0 ORDER BY name LIMIT 1) AS r FROM t o WHERE EXISTS (SELECT 1 FROM t s WHERE s.i8=o.i8 AND s.i8<0)",
+   "sqlstate": null,
+   "tsv": "r\n"
+  },
+  {
+   "fields": [
+    [
+     "r",
+     "float8"
+    ]
+   ],
+   "name": "target-in-True-0",
+   "sql": "SELECT (SELECT f8/g8 FROM t WHERE g8=0.0 ORDER BY name LIMIT 1) AS r FROM t WHERE i8>0 AND f8 IN (SELECT f8 FROM t WHERE i8>0)",
+   "sqlstate": "22012"
+  },
+  {
+   "fields": [
+    [
+     "r",
+     "float8"
+    ]
+   ],
+   "name": "target-in-True-1",
+   "sql": "SELECT (SELECT f8/g8 FROM t WHERE g8=0.0 ORDER BY name LIMIT 1) AS r FROM t WHERE f8 IN (SELECT f8 FROM t WHERE i8>0) AND i8>0",
+   "sqlstate": "22012"
+  },
+  {
+   "fields": [
+    [
+     "r",
+     "float8"
+    ]
+   ],
+   "name": "target-exists-True",
+   "sql": "SELECT (SELECT f8/g8 FROM t WHERE g8=0.0 ORDER BY name LIMIT 1) AS r FROM t o WHERE EXISTS (SELECT 1 FROM t s WHERE s.i8=o.i8 AND s.i8>0)",
+   "sqlstate": "22012"
+  },
+  {
+   "fields": [
+    [
+     "r",
+     "float8"
+    ]
+   ],
+   "name": "target-scalar-where-False",
+   "sql": "SELECT (SELECT f8/g8 FROM t WHERE g8=0.0 ORDER BY name LIMIT 1) AS r FROM t WHERE i8>(SELECT max(i8) FROM t)",
+   "sqlstate": null,
+   "tsv": "r\n"
+  },
+  {
+   "fields": [
+    [
+     "r",
+     "float8"
+    ]
+   ],
+   "name": "target-scalar-where-False-0",
+   "sql": "SELECT (SELECT f8/g8 FROM t WHERE g8=0.0 ORDER BY name LIMIT 1) AS r FROM t WHERE i8>0 AND i8>(SELECT max(i8) FROM t)",
+   "sqlstate": null,
+   "tsv": "r\n"
+  },
+  {
+   "fields": [
+    [
+     "r",
+     "float8"
+    ]
+   ],
+   "name": "target-scalar-where-False-1",
+   "sql": "SELECT (SELECT f8/g8 FROM t WHERE g8=0.0 ORDER BY name LIMIT 1) AS r FROM t WHERE i8>(SELECT max(i8) FROM t) AND i8>0",
+   "sqlstate": null,
+   "tsv": "r\n"
+  },
+  {
+   "fields": [
+    [
+     "r",
+     "float8"
+    ]
+   ],
+   "name": "target-scalar-where-True",
+   "sql": "SELECT (SELECT f8/g8 FROM t WHERE g8=0.0 ORDER BY name LIMIT 1) AS r FROM t WHERE i8>=(SELECT max(i8) FROM t)",
+   "sqlstate": "22012"
+  },
+  {
+   "fields": [
+    [
+     "r",
+     "float8"
+    ]
+   ],
+   "name": "target-scalar-where-True-0",
+   "sql": "SELECT (SELECT f8/g8 FROM t WHERE g8=0.0 ORDER BY name LIMIT 1) AS r FROM t WHERE i8>0 AND i8>=(SELECT max(i8) FROM t)",
+   "sqlstate": "22012"
+  },
+  {
+   "fields": [
+    [
+     "r",
+     "float8"
+    ]
+   ],
+   "name": "target-scalar-where-True-1",
+   "sql": "SELECT (SELECT f8/g8 FROM t WHERE g8=0.0 ORDER BY name LIMIT 1) AS r FROM t WHERE i8>=(SELECT max(i8) FROM t) AND i8>0",
+   "sqlstate": "22012"
+  },
+  {
+   "fields": [
+    [
+     "i8",
+     "int8"
+    ]
+   ],
+   "name": "where-scalar-source-False-0",
+   "sql": "SELECT i8 FROM t WHERE i8<0 AND f8>(SELECT f8/g8 FROM t WHERE g8=0.0 ORDER BY name LIMIT 1)",
+   "sqlstate": null,
+   "tsv": "i8\n"
+  },
+  {
+   "fields": [
+    [
+     "i8",
+     "int8"
+    ]
+   ],
+   "name": "where-scalar-source-True-0",
+   "sql": "SELECT i8 FROM t WHERE i8>0 AND f8>(SELECT f8/g8 FROM t WHERE g8=0.0 ORDER BY name LIMIT 1)",
+   "sqlstate": "22012"
+  },
+  {
+   "fields": [
+    [
+     "i8",
+     "int8"
+    ]
+   ],
+   "name": "where-scalar-source-True-1",
+   "sql": "SELECT i8 FROM t WHERE f8>(SELECT f8/g8 FROM t WHERE g8=0.0 ORDER BY name LIMIT 1) AND i8>0",
+   "sqlstate": "22012"
+  }
+ ],
+ "generator": "not in the repository: subquery_joins_capture; an out-of-tree capture of the removed subquery-joins generator",
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\"",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "both-and-filter.sql": "dda25316789ef52336109bb08fac48e51badb0f08bbe13dc0426cded499b8f35",
+  "both-and-filter.tsv": "6c3b4200df74e39a01addc726bbb7e76596c18300bc50f750d8ece5b7887c553",
+  "equal-any-uncorrelated.sql": "be0a9b757b884f4367b97b5fc9c9ca8f7e6bcea9e5333a989a18302cf6850d8f",
+  "equal-any-uncorrelated.tsv": "5553e6f375d1c555be124de4d11180b1ec90cdee57ffa0813c36c3ee4f837b09",
+  "exists-aggregate.sql": "cf8e7ddb3668ef6a83c4a9fefa985da42dd5d961b7583c23f64f4c186e2560ed",
+  "exists-aggregate.tsv": "b4191dde166066a22210d1916f574b0eca73a11c262a839cfb97596a69285a1c",
+  "exists-count.sql": "d09219722aed7c1835dec7b45398231d9d233dd53e2fcf00249477c66f188516",
+  "exists-count.tsv": "076320a2a08267b4c026d06573bba408ea68841e73cdc20e62cce59de165ece3",
+  "exists-dwithin-zero.sql": "29420261d04fd41a0a5ec84c8fa3c08e75a1aa725a1b906160891c3a66c4d20d",
+  "exists-dwithin-zero.tsv": "bd7d8259ba1f3e42b485088db71c807feab1e4a050b505ae768adb0a4a50b427",
+  "exists-dwithin.sql": "ff4dfb8eb458f88d508dfc8f169be8c65bae07237f610d55a1329c49b42aa284",
+  "exists-dwithin.tsv": "7f2e009c72721b04a3c76843f90fe0547ee148a29d6110cdb199e1de0ae7fa40",
+  "exists-equal-residual.sql": "e2455b009608c8e1202d60775ff7009e5696220f647814a633a2d354e97fb8bd",
+  "exists-equal-residual.tsv": "b04ddbe28f1be38cb894512d8da0c5a24bd0c3582c0691463c4e02cb51540a1c",
+  "exists-equal.sql": "d9125777203dc1fc920a62f39163fe3a5e32152165e4eb9af2ffa5ed98bc722c",
+  "exists-equal.tsv": "17f87d3d1722c3d8c23582c0178104b3efbbbe2795448311c024ea2a2db9d227",
+  "exists-grouped-above.sql": "e3d5c2246184fdd8dd676f999ef7e25341f6a289cc96e46e8fd4e799466291d4",
+  "exists-grouped-above.tsv": "01be3a05d1e101f07badc9250345b6e62385a0b1485c8c5ef9227e732455c41c",
+  "exists-limit-one.sql": "b3984c10da968922f02f64eaea954662c0a76b991edb73dd1b3c654ab5e274b8",
+  "exists-limit-one.tsv": "17f87d3d1722c3d8c23582c0178104b3efbbbe2795448311c024ea2a2db9d227",
+  "exists-limit-zero.sql": "721ca8a87dc5475ee2d2a3f93b78e160c453ce8bd0dcf9c68016fd722c8b7c78",
+  "exists-limit-zero.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "exists-local-filter.sql": "6ab00c24fa9ca50fa8a81ded9262cb4b7258e90e1722b78cdea2fff0debe3f3d",
+  "exists-local-filter.tsv": "5d2ac735cb077b9ee0dce0303ef67bbdcb75d098c7e7a7d65f3cdc992cd0722b",
+  "exists-or.sql": "91a884b827be75e99a88115448424d20f7d3ae675b131e56629b4ed687792ad0",
+  "exists-or.tsv": "4e1fa464e5a9d9794b4fd525e1d4cbcffabd6879a21caee7d411cc22330ffa09",
+  "exists-uncorrelated.sql": "6e2d12401d30a5c18217855fd3d86b7a000eafceb4f4686db910eef8e1568072",
+  "exists-uncorrelated.tsv": "b4191dde166066a22210d1916f574b0eca73a11c262a839cfb97596a69285a1c",
+  "exists-value.sql": "1d46ec29d0ee1b0ea1380cbd2ee7d8c98a4dce6815cbe73b66cf6e9e96f69b30",
+  "exists-value.tsv": "41606d7f887731eb358f299753e8ed522e7c143f6ae71b1596614d7ae340564c",
+  "exists-within-residual.sql": "6437dd7bde58f88aa14edb1de6b48097cc3e164431a365122a5efab0896168b8",
+  "exists-within-residual.tsv": "56cde147c87d29a840ae5062b680cbaf6cf85c076989ea5dcf309c60e9013b1a",
+  "exists-within.sql": "bf0a2f6192f771110d9763165f3495e824d93dacff78b0261d8dbdce61912064",
+  "exists-within.tsv": "0b8e656c4001a5cbf04ee19a072562f5a1a8be6c03494663cc5255040004f306",
+  "greater-all.sql": "cb3ce1297090e64351200595349e77cf028b7e8243ff99984a968c968b37a2b9",
+  "greater-all.tsv": "c221c2fc2516052e4387e47dfcd9d237de6d055c61da6ae7d066a5edfaaaa365",
+  "in-correlated.sql": "123514ed16eca0860cabf397dffec31c21db0568d1a6d6335f6cec46fa5238e7",
+  "in-correlated.tsv": "a2c2af633fd7acdb71be1fd7d28f149b8ee25ca3d8e3cc1a8fed822a973705e7",
+  "in-grouped.sql": "238d04a55d9c1bdca5092ed180b9be242e5ffd0f6f66b64798db44394a55cc77",
+  "in-grouped.tsv": "1a968d6652861d35cd61c24a7ecbc34bbb134ad8cd8de94075d0103e1debf7f7",
+  "in-int4-int8.sql": "92be53d0141dcdd05fb311d3042716a72581b5f5c5c19f5efe2b1d14db8e0dee",
+  "in-int4-int8.tsv": "17f87d3d1722c3d8c23582c0178104b3efbbbe2795448311c024ea2a2db9d227",
+  "in-uncorrelated.sql": "656beaf7cea3ee7c6a70dedfe24c9dd7d260af73625a1d5a07aa7545be3b3641",
+  "in-uncorrelated.tsv": "1a968d6652861d35cd61c24a7ecbc34bbb134ad8cd8de94075d0103e1debf7f7",
+  "less-any.sql": "1ca963c1f7d07fe144c50058ab3f29b01806e838742454c2be2a0d5af129c4c5",
+  "less-any.tsv": "b04ddbe28f1be38cb894512d8da0c5a24bd0c3582c0691463c4e02cb51540a1c",
+  "nested.sql": "42f24ac549440bbae36730c38468329fba316089d4bef8b93a07e74dc1664b61",
+  "nested.tsv": "c68fe5edc5d0670a62a50d161c6bebb54f4aeff7cfb4c7bfd9410aa48ef43a4f",
+  "not-exists-aggregate.sql": "c56ba14136bebe8f524cc5847c6f8c503cd4a2db059be5e051118a85bbee4fe8",
+  "not-exists-aggregate.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "not-exists-dwithin-null.sql": "e8e54deaa3b01ecc1b823e63588e7788b2f5a464e463cb72ca933ebfddfb2173",
+  "not-exists-dwithin-null.tsv": "b4191dde166066a22210d1916f574b0eca73a11c262a839cfb97596a69285a1c",
+  "not-exists-dwithin.sql": "5641334a010c732ffa9597bd4ab23084e71237a95a3eac238f7541e82ddd6d07",
+  "not-exists-dwithin.tsv": "2bccc2f03cbb074b0ca43561ba2439d94a4e9a2f2556a12322ab661df1d62a3b",
+  "not-exists-equal-residual.sql": "6fa111851cc1f9b81230c2c7ecaa769385935d686a3e685ba19e650aa847b49e",
+  "not-exists-equal-residual.tsv": "6316d17a480ff4e1d9f8c5e3546afb5ba44f9e5ab2a0a87b1c24bcd95bec87a9",
+  "not-exists-equal.sql": "3471d7d48eea5cb15fd8ca5b1e33483acba74cf08e46bb0fc4ea31eb013f10ff",
+  "not-exists-equal.tsv": "c488e97f162d040428cff1f8a2a0cfb438b96b23f5296fe835d0a589be6d3a16",
+  "not-exists-limit-zero.sql": "8e7e4369bb5a3e4dcda80b886feab1e9c98cb42155d84420d1b911c4812a0668",
+  "not-exists-limit-zero.tsv": "b4191dde166066a22210d1916f574b0eca73a11c262a839cfb97596a69285a1c",
+  "not-exists-ordered-limit.sql": "ef1e09b7dda1c727280c3253edf04980dd0090ef65f652e6c19a337ca26a7bd9",
+  "not-exists-ordered-limit.tsv": "7b1d7064f124812852c6b0bc13011aadbd5a89a8cb075ebabb0fd7598f3187dc",
+  "not-exists-uncorrelated.sql": "f7bd04e587dfdb6b53647103e8f4f80c6ee7c499bdc0d6e3865791bb5fd418eb",
+  "not-exists-uncorrelated.tsv": "cfb2b77083a0b4dafcdf6445eb2898f76278545324270ba2ae83604cf1983196",
+  "not-exists-within.sql": "595dbf7eb683b9b32d3d07055564262e7cb2fc450ca6d50d650bafda2130a21f",
+  "not-exists-within.tsv": "a7119026a81e9cec39fbfa31fe2ca4bf93368bcca793acb99d23640cc56aaa89",
+  "not-greater-all.sql": "5b954c46ff51d87fd2fdf28ef55a9577c9f6df81e584131ba88fe8ee6468103f",
+  "not-greater-all.tsv": "c7b2a8abed19138a5cc202fd3066604f65afaafaec9a88e659773bd6958d0378",
+  "not-in-correlated.sql": "81902517b9686058cee53d3913ddd453c2aac8730ce5f070506c788271db91a3",
+  "not-in-correlated.tsv": "b45f4c6d3292382d799e4c9f976608b3549e52571f963c343a60e4fd964af6c8",
+  "not-in-empty.sql": "5599e549f376887b825eea97496660ba70b449ae91485309471cdc0ca53f4cbb",
+  "not-in-empty.tsv": "b4191dde166066a22210d1916f574b0eca73a11c262a839cfb97596a69285a1c",
+  "not-in-no-null.sql": "b34c901c8148347ef92146f8ad9c7639d6c7c7d7668bcfc70bb73dc1b835eb53",
+  "not-in-no-null.tsv": "9a97ea4d0827075ebd0947573e5c93b189c8252d96a8285394800ad9145c8fe5",
+  "not-in-subquery-null.sql": "d58fc4c3afa36f3781fc42db0084045ddeb6f80aaf346988913f6ee4a0c3edaf",
+  "not-in-subquery-null.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "region-exists-contains.sql": "5be5078369c0c7ca62048a992f5e47e3ab554ace4297198a727833174b417a09",
+  "region-exists-contains.tsv": "cd15843030c25115e8e441d72ab9af02a20deb82b9e85e0cd2a5acb80be553ec",
+  "region-not-exists-intersects.sql": "264c3291732b86a2e18e96482dee0903d50fb58b3c9c8c5da47c76984287cf51",
+  "region-not-exists-intersects.tsv": "23eaa86cbad48705c17ed92029fda228f363fe3b2b1a199f9ed62a0ee5bcfd2c",
+  "row-in.sql": "42f9f9ec40b0febc8d8069b9e7ae79946ddba64740c371ca3f5a40a6edac881b",
+  "row-in.tsv": "a2c2af633fd7acdb71be1fd7d28f149b8ee25ca3d8e3cc1a8fed822a973705e7",
+  "self-exists.sql": "d2b167922689139ce191395320d35f8377296c0345f7b1127d1dbd17d6ca4bfb",
+  "self-exists.tsv": "849b4e0f4801c90f1dc2b32bfd36d7e44418f7c3947b778479b2d464be5005f5",
+  "si.parquet": "f4b39a43a016a9fac6f78d1701afc4c0976c10cd1eb35e84779c32d13463ab45",
+  "so.parquet": "f68409aef0e1e79de2e58226459bfb3f600ec78892863d4ceffefb7ebd382c3b",
+  "sr.parquet": "8857e9b709d1725f67b10403e85eb553e855114bbb2d9fa13e446c048cc15ec3",
+  "t.parquet": "befac2bf4e5a0bee1a896575295aa4284ccdda29c441d239bf534f4d26900308"
+ }
+}

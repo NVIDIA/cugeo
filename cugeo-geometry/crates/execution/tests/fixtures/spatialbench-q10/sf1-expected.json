@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "source": "sedona-spatialbench/benchmark/answers/sf1/q10.csv",
+  "source_revision": "02572d236839e91a02625ea7c0b0e607452c3556",
+  "source_csv_sha256": "7b73eb74afaf0afba2987b86296653450276fb8f71e2f45779252ff233d9c032",
+  "source_parquet_sha256": "df460b5fcde0a4602a911bdb03323f1c64f8a13e23caf62aab4c3bda793c0481",
+  "canonical_tsv_sha256": "f0f49552f0436edd2a6ed497c7e36a42228a36bf0b3e1b2bf0f4ce0ceb0a270d",
+  "canonical_tsv_fixture": "sf1-expected.tsv",
+  "canonical_tsv_format": "UTF-8, LF, header included; decoded CSV fields joined by tabs in source order",
+  "product_result_comparison": {
+    "avg_duration_seconds": "Convert exact product Duration(microsecond) to float64 total seconds only at the comparison boundary; compare with rtol=1e-6 and atol=1e-9.",
+    "avg_distance": "Convert exact product PostgreSQL Numeric display text to float64 only at the comparison boundary; compare with rtol=1e-6 and atol=1e-9.",
+    "source_generator": "benchmark/run_benchmark.py normalize: duration total_seconds().astype(float), Decimal astype(float); official comparison tolerances from benchmark/answers/README.md and benchmark/verify_results.py"
+  },
+  "row_count": 100,
+  "columns": [
+    { "name": "z_zonekey", "type": "int64", "nullable": true, "null_count": 0 },
+    { "name": "pickup_zone", "type": "large_string", "nullable": true, "null_count": 0 },
+    { "name": "avg_duration_seconds", "type": "float64", "nullable": true, "null_count": 0 },
+    { "name": "avg_distance", "type": "float64", "nullable": true, "null_count": 0 },
+    { "name": "num_trips", "type": "int64", "nullable": true, "null_count": 0 }
+  ],
+  "first_row": [13183, "Benewah County", 392614.0, 0.00218, 2],
+  "last_row": [25707, "Bellvitge", 37857.0, 0.00021, 1]
+}

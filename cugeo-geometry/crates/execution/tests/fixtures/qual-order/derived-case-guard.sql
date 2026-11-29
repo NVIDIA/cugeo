@@ -1,0 +1,1 @@
+SELECT id, q FROM (SELECT id, b, a / b AS q FROM qa) d WHERE CASE WHEN b IS NULL THEN NULL WHEN b = 0 THEN false ELSE true END ORDER BY id

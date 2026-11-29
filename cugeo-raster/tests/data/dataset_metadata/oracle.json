@@ -1,0 +1,1478 @@
+{
+  "oracle": {
+    "name": "GDAL",
+    "version": "3.8.4",
+    "drivers": [
+      "GTiff",
+      "JP2OpenJPEG"
+    ],
+    "codec": "OpenJPEG 2.5.0",
+    "scope": "embedded metadata; no PAM or synthetic domains"
+  },
+  "generator": "scripts/generate_dataset_metadata.py",
+  "generator_sha256": "806577b29bb9a2530e79b66f904575ea3376c40e30d6fa56eff8a07c34457424",
+  "fixtures": [
+    {
+      "path": "domains.tif",
+      "sha256": "0ac2e8cc170a90314cdcb6e486b083b2ccfa1257537993ae66ddbc060512518e",
+      "native_error": null,
+      "driver": "GTiff",
+      "transform": null,
+      "catalog_sha256": "140421480b1653c6783023a5d101dddcaa7f290c01b272010c667c6091c6f684",
+      "scales": [
+        [
+          0.25,
+          1.0
+        ]
+      ],
+      "offsets": [
+        [
+          0.0,
+          -2.0
+        ]
+      ]
+    },
+    {
+      "path": "absent.tif",
+      "sha256": "5bfc598cc9a3b09bd6dc17c03501caad362913b0a34142400b54f45af0db532e",
+      "native_error": null,
+      "driver": "GTiff",
+      "transform": null,
+      "catalog_sha256": "7918542e5b39b5661b4bb65735d87a16c307d8a04587775ea72f961c8a6e1460",
+      "scales": [
+        [
+          null,
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "path": "empty.tif",
+      "sha256": "76f6edf482681a6a4dc906ff540b0af6b930c7ea8a0fb0cbc7be26a55f134997",
+      "native_error": null,
+      "driver": "GTiff",
+      "transform": null,
+      "catalog_sha256": "7918542e5b39b5661b4bb65735d87a16c307d8a04587775ea72f961c8a6e1460",
+      "scales": [
+        [
+          null,
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "path": "directories.tif",
+      "sha256": "ec09ec7633830c1f64a00be048d1cc3c119f958bf4cc1996b437c8c82db3e7fb",
+      "native_error": null,
+      "driver": "GTiff",
+      "transform": [
+        100.0,
+        2.0,
+        0.5,
+        200.0,
+        -0.25,
+        -3.0
+      ],
+      "catalog_sha256": "13ec9113a85250bb5144969c6b1953de385f3c8586d730237a70c053de1b082a",
+      "scales": [
+        [
+          0.25,
+          1.0
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          0.0,
+          -2.0
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "duplicate_text.tif",
+      "sha256": "b0deeff6f7f685cc8e7c8a7661988d40ccacf373b01266e10fd2e8b6b79e7c1d",
+      "native_error": null,
+      "driver": "GTiff",
+      "transform": null,
+      "catalog_sha256": "98825017e25f0458ae4aed55af1ffa7acbc8b0eebf7a0bd06128e74d9e04a245",
+      "scales": [
+        [
+          null,
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "path": "duplicate_scale.tif",
+      "sha256": "deb2b32cbffdb4c421f89762ed19ee784702fbaa3a8102952790444ac62ceeec",
+      "native_error": 4,
+      "driver": "GTiff",
+      "reference_open": true,
+      "reference_error_code": 1,
+      "reference_roles": [
+        {
+          "scale": 2.0,
+          "offset": 0.0
+        },
+        {
+          "scale": null,
+          "offset": null
+        }
+      ]
+    },
+    {
+      "path": "malformed.tif",
+      "sha256": "01978a1b58e4946ba210d5b46109c2199956b47d1f844237a3d3f0a359b78f97",
+      "native_error": 4,
+      "driver": "GTiff",
+      "reference_open": true,
+      "reference_error_code": 1,
+      "reference_roles": [
+        {
+          "scale": null,
+          "offset": null
+        },
+        {
+          "scale": null,
+          "offset": null
+        }
+      ]
+    },
+    {
+      "path": "malformed_number.tif",
+      "sha256": "15c9d1a917963275b1cc7509dc521eaf6c4f1d37ffe5f8c9c70a9cc79bc81fb6",
+      "native_error": 4,
+      "driver": "GTiff",
+      "reference_open": true,
+      "reference_error_code": 1,
+      "reference_roles": [
+        {
+          "scale": 0.0,
+          "offset": 0.0
+        },
+        {
+          "scale": null,
+          "offset": null
+        }
+      ]
+    },
+    {
+      "path": "external_entity.tif",
+      "sha256": "225c0ab028746dd3d048d4fb4ce9bfcd44628b686810bfa7e5a9a81eefad9648",
+      "native_error": 4,
+      "driver": "GTiff",
+      "reference_open": true,
+      "reference_error_code": 1,
+      "reference_roles": [
+        {
+          "scale": null,
+          "offset": null
+        },
+        {
+          "scale": null,
+          "offset": null
+        }
+      ]
+    },
+    {
+      "path": "unsupported_sample.tif",
+      "sha256": "9d6d2630bad143af45e76e0b72793739f1559fcc707dd688b746377107673869",
+      "native_error": null,
+      "driver": "GTiff",
+      "native_divergence": {
+        "reason": "GDAL ignores out-of-range sample roles; native preserves unsupported association for every affected band.",
+        "bands": [
+          {
+            "image": 0,
+            "bidx": 1,
+            "description": "unsupported",
+            "scale": "unsupported"
+          },
+          {
+            "image": 0,
+            "bidx": 2,
+            "description": "unsupported",
+            "scale": "unsupported"
+          }
+        ]
+      },
+      "transform": null,
+      "catalog_sha256": "2b79baaf1eebaefa8750c498a571991d83cb583af4ec85b729e98ed084654fe7",
+      "scales": [
+        [
+          null,
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "path": "role_case.tif",
+      "sha256": "cfc7ce90d2e88d1a563a2890aa5525258c485e7a6629e7979db4f823fc8d074c",
+      "native_error": null,
+      "driver": "GTiff",
+      "transform": null,
+      "catalog_sha256": "0fd2a6306fed4a5545006534da26e78e213dd9e07eb86e188b779bf3853731e0",
+      "scales": [
+        [
+          2.0,
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          0.0,
+          null
+        ]
+      ]
+    },
+    {
+      "path": "malformed_utf8.tif",
+      "sha256": "b518304264f5c36478a3e7a4d27d6bd5c0bbf40d7889cefe862de1e382dcb16a",
+      "native_error": 4,
+      "driver": "GTiff",
+      "reference_open": true,
+      "reference_error_code": 1,
+      "reference_roles": [
+        {
+          "scale": null,
+          "offset": null
+        },
+        {
+          "scale": null,
+          "offset": null
+        }
+      ]
+    },
+    {
+      "path": "malformed_nul.tif",
+      "sha256": "92233d064c50226c07cf0f60fb8d2c7e03fe5934eddcc277c2cdd7959165e5a6",
+      "native_error": 4,
+      "driver": "GTiff",
+      "reference_open": true,
+      "reference_error_code": 1,
+      "reference_roles": [
+        {
+          "scale": null,
+          "offset": null
+        },
+        {
+          "scale": null,
+          "offset": null
+        }
+      ]
+    },
+    {
+      "path": "domain_case.tif",
+      "sha256": "e0e4b12348b2081fe790759b148fbabd54b4968011a1b66d3a0e13c0665df9c6",
+      "native_error": null,
+      "driver": "GTiff",
+      "transform": null,
+      "catalog_sha256": "f0f9aa0b7621530a9fe83c2077a95473cf49a25e841aa0f0c73582d3b34c5620",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "ascii_multistring.tif",
+      "sha256": "222d73dba48848a8027dc6fe10fb91f5f45462a2c85fcc619366a03d609a6438",
+      "native_error": null,
+      "driver": "GTiff",
+      "transform": null,
+      "catalog_sha256": "038d54410586d89bf3d03a749ab607f21661f1731b330b118a7f02427d64bdb0",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "ascii_latin1.tif",
+      "sha256": "9e15c0858d80b9536e0a82a281b89dcd76ddc172ca79b58e26d4416d5bb993f1",
+      "native_error": null,
+      "driver": "GTiff",
+      "native_divergence": {
+        "reason": "The Unicode catalog cannot represent libtiff's non-UTF-8 text bytes.",
+        "domains": [
+          {
+            "image": 0,
+            "bidx": 0,
+            "name": "",
+            "status": "unsupported"
+          }
+        ]
+      },
+      "transform": null,
+      "catalog_sha256": "b054faf97dd7246d1751eae2ca18928ddcb1da4714c3fabe1f10f2e4cbced257",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "xmp_raw.tif",
+      "sha256": "bd95d0554b799920c89d3ab8b5809f5f94970525249ab6ee73376f0c60d8d834",
+      "native_error": null,
+      "driver": "GTiff",
+      "transform": null,
+      "catalog_sha256": "2cddfeb50a043702ec552468fcee04814a0b66616ab524f7f41ea29f90db94e6",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "xmp_latin1.tif",
+      "sha256": "e64fbf491f5e29d54aaba58cc1905863ca7aad46c87463d684b726847fa35b5d",
+      "native_error": null,
+      "driver": "GTiff",
+      "native_divergence": {
+        "reason": "Raw non-UTF-8 TIFF XMP cannot be copied as a Unicode catalog string.",
+        "domains": [
+          {
+            "image": 0,
+            "bidx": 0,
+            "name": "xml:XMP",
+            "status": "unsupported",
+            "kind": "xml"
+          }
+        ]
+      },
+      "transform": null,
+      "catalog_sha256": "99a588b55c7dd8803feedeb7b34a48a695beec05301c49a94c18d95345d80727",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "colorinterp_roles.tif",
+      "sha256": "6f8d932920dcda670bc7f00c8799f6aee812aeeae712624d2424481291ced316",
+      "native_error": null,
+      "driver": "GTiff",
+      "transform": null,
+      "catalog_sha256": "3e99ca9b9a212a611a04c978d70ef42ace0893950cda83f1c1cfc8ea63880eca",
+      "scales": [
+        [
+          null,
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "path": "cog.tif",
+      "sha256": "f7b38333864936f03208d0241f54a7f290c02e1973df9ed07a7ea6c1ff06eeaf",
+      "native_error": null,
+      "driver": "GTiff",
+      "transform": null,
+      "catalog_sha256": "5cc4f10e6b616e321ef4433952998a536f4850ebb76fbbc20ec321f4524a1aae",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "jp2_domains.jp2",
+      "sha256": "e2c41b93d31ab8ae03b46d3a137e04408ba4ca259bdb2b814a158bc49e3137be",
+      "native_error": null,
+      "driver": "JP2OpenJPEG",
+      "transform": null,
+      "catalog_sha256": "977632c6ef27a194f30f0884a6af014ba2698fd0c9600c5fcaf8e04bbefc4b55",
+      "scales": [
+        [
+          null,
+          null,
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "path": "jp2_georeference.jp2",
+      "sha256": "7744ad440c2eeaff8202127c99745e07977cda42cd542d255ef98a08d7497d6f",
+      "native_error": null,
+      "driver": "JP2OpenJPEG",
+      "transform": [
+        100.0,
+        2.0,
+        0.5,
+        200.0,
+        -0.25,
+        -3.0
+      ],
+      "catalog_sha256": "5513666e93da173ac4d51733f755b977eecaf8c0082678b31d2091519ab9cf90",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "jp2_xml_declared.jp2",
+      "sha256": "247096d729ec4291810e83e5bb1f36fa9cf7575dc81f6d7ed30d1200be3ced1b",
+      "native_error": null,
+      "driver": "JP2OpenJPEG",
+      "transform": null,
+      "catalog_sha256": "1a8b69f06cd29d2236092d5d8d0f8c1430478977bafb60d282ab560885f0b721",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "jp2_unknown_uuid.jp2",
+      "sha256": "537bfe243e1bf312f74c6046e87fe68649f2c85083242d0552d1c3b4e3ed5154",
+      "native_error": null,
+      "native_discovery": "unavailable",
+      "driver": "JP2OpenJPEG",
+      "transform": null,
+      "catalog_sha256": "70a60f7625154c7ed56dbfc7b55978ff4faab5d44f48714f57d8a6b08b892bc3",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "jpeg.tif",
+      "sha256": "8ddc936c7b335224831c759f18ce965a173d95403fd8a7775e031e64b75e1537",
+      "native_error": null,
+      "driver": "GTiff",
+      "transform": null,
+      "native_divergence": {
+        "reason": "JPEG table/quality metadata is not interpreted by the native encoding catalog.",
+        "domains": [
+          {
+            "image": 0,
+            "bidx": 0,
+            "name": "IMAGE_STRUCTURE",
+            "status": "unsupported"
+          }
+        ]
+      },
+      "catalog_sha256": "7cfa33a0e4ab64dc606165630574a270e0b86ef5603a9e99f6f016642963f925",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "nbits.tif",
+      "sha256": "2c53256073a576c3bda2024598ea83c25e29f5fcee471b45644e8284ba93ff85",
+      "native_error": null,
+      "driver": "GTiff",
+      "transform": null,
+      "native_divergence": {
+        "reason": "Sub-byte TIFF samples are inspectable but their storage interpretation is unsupported.",
+        "domains": [
+          {
+            "image": 0,
+            "bidx": 0,
+            "name": "IMAGE_STRUCTURE",
+            "status": "unsupported"
+          },
+          {
+            "image": 0,
+            "bidx": 1,
+            "name": "IMAGE_STRUCTURE",
+            "status": "unsupported"
+          }
+        ]
+      },
+      "catalog_sha256": "2caf85582f465941b6d207ab440476438fdb75ca1683f895df74ac57ab1aa87f",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "nbits24.tif",
+      "sha256": "24a11f5d32cde99fada4f10271f57cc19e9a0ad014c0b9daefe79e0e31d181f6",
+      "native_error": null,
+      "driver": "GTiff",
+      "transform": null,
+      "native_divergence": {
+        "reason": "TIFF precision outside the native scalar widths is unsupported, including byte-aligned 24-bit storage.",
+        "domains": [
+          {
+            "image": 0,
+            "bidx": 0,
+            "name": "IMAGE_STRUCTURE",
+            "status": "unsupported"
+          },
+          {
+            "image": 0,
+            "bidx": 1,
+            "name": "IMAGE_STRUCTURE",
+            "status": "unsupported"
+          }
+        ]
+      },
+      "catalog_sha256": "2caf85582f465941b6d207ab440476438fdb75ca1683f895df74ac57ab1aa87f",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "gdal_colorinterp.tif",
+      "sha256": "1fee3afae2f69833594eb1972c9763cd3dfcbd28f6fe8a242b8c7e78180f415d",
+      "native_error": null,
+      "driver": "GTiff",
+      "transform": null,
+      "catalog_sha256": "5bbb261d3a7e26692ae23213e3b5df5c5cc8f442d54d8bda63b3bf2e86ca1e3a",
+      "scales": [
+        [
+          null,
+          null,
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "path": "cog_overviews.tif",
+      "sha256": "a46651a64c5f90a8737b46323e7c89b4488547c2c5d5d05138d6ce37d1533767",
+      "native_error": null,
+      "driver": "GTiff",
+      "transform": null,
+      "catalog_sha256": "db2cfd0dd487238098ab5c6d0572e792cd7f32ed372ac778ab43d47475a35607",
+      "scales": [
+        [
+          null
+        ],
+        [
+          null
+        ],
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ],
+        [
+          null
+        ],
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "jp2_gdal_written.jp2",
+      "sha256": "44852e9b45bb15f09e9ca83449df0f09cba4d0ffeb1732776e094d2f8e704fbd",
+      "native_error": null,
+      "driver": "JP2OpenJPEG",
+      "transform": null,
+      "catalog_sha256": "c9d446ca52a0562348bdd2f76e4a76220660f03c9da9471026826be98263a68e",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "jp2_gml.jp2",
+      "sha256": "07192664060d8289238da4838a662db4d13085f5d5bee7b4cec32b92fa3695e1",
+      "native_error": 2,
+      "driver": "JP2OpenJPEG",
+      "transform": [
+        100.0,
+        2.0,
+        0.0,
+        200.0,
+        0.0,
+        -2.0
+      ],
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "jp2_raw.jp2",
+      "sha256": "42006966db2edfd7067ceca1307857b86b8257a45f25c86f95c3802d6d8c7aab",
+      "native_error": null,
+      "driver": "JP2OpenJPEG",
+      "transform": null,
+      "catalog_sha256": "fd71add66831decc81e7586fa174ff1df4eaf6cb4983a9ce2d2728c2667b2f05",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "jp2_raw_empty.jp2",
+      "sha256": "a2869b2f64d475ceeeaa1d4ed3611a393e2f93396114a512d3292cd8b83c7e9f",
+      "native_error": null,
+      "driver": "JP2OpenJPEG",
+      "transform": null,
+      "catalog_sha256": "2b1d9583baea6f79e9e9a50d880cf2c5508e352842bff9dd2098c90f24ce882e",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "jp2_raw_gml_text.jp2",
+      "sha256": "237640e86ac771c7cf3b69f6b6f11ff3a6e60e8a8fb72088145cdc953eca2f34",
+      "native_error": null,
+      "driver": "JP2OpenJPEG",
+      "transform": null,
+      "catalog_sha256": "742744553aaf1a26b60b68c06fcbeaa0743458579d7077a421100b574cc91844",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "jp2_raw_fragment.jp2",
+      "sha256": "e9a460a59e4c886b37f339d3628489da7473335d905eb60fb82257d9aada07f9",
+      "native_error": null,
+      "driver": "JP2OpenJPEG",
+      "transform": null,
+      "catalog_sha256": "3e283e5c420aa0a6ff6c1237ed8c7860ca51e7e566ee9944eddfd1e77f5a4933",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "jp2_raw_gmlish.jp2",
+      "sha256": "8d0e03388589cee8397cbfee2b43908e59da09aa83ed3c7b1a29e672e15f8b8b",
+      "native_error": null,
+      "driver": "JP2OpenJPEG",
+      "transform": null,
+      "catalog_sha256": "b923c540422648b6428adcaf753426adfdc780927ff87264041c822063cda22d",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "jp2_nested_gml_metadata.jp2",
+      "sha256": "ec2db40989d62aaf5daeb45dc338385a2375aad529eee91466e3bd51e8bc6133",
+      "native_error": null,
+      "driver": "JP2OpenJPEG",
+      "transform": null,
+      "catalog_sha256": "8a9b5c7b82c1828bd116207926321058e2921ee3d479e256bebfae486efee3c7",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "jp2_structured_latin1.jp2",
+      "sha256": "3a243a70036dc0df855822e2fee89a1263efaaf255f0b27f1f9b076b366f992d",
+      "native_error": null,
+      "driver": "JP2OpenJPEG",
+      "transform": null,
+      "native_divergence": {
+        "reason": "Non-UTF-8 structured metadata cannot be inspected; unknown domains remain unsupported rather than absent.",
+        "discovery": "unsupported",
+        "omit_domains": [
+          {
+            "image": 0,
+            "bidx": 0,
+            "name": ""
+          },
+          {
+            "image": 0,
+            "bidx": 0,
+            "name": "dom"
+          }
+        ]
+      },
+      "catalog_sha256": "49b580650341df7115d284537dc391002e96807af2b671c255d309140e0ff3b7",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "jp2_serialized_depth.jp2",
+      "sha256": "de561ce559760438748096f1391cde4e1e50d907efff95e776e01e0c2901072b",
+      "native_error": null,
+      "driver": "JP2OpenJPEG",
+      "transform": null,
+      "catalog_sha256": "395ef2aaf04de4754bfc3465122c62404b43d0559516fe5e028cae5a91a28902",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "jp2_raw_latin1.jp2",
+      "sha256": "fb17c437ec3e78db557d391a916f6b36edddfe8e28b9aadbc7e91c9caf92dc35",
+      "native_error": null,
+      "driver": "JP2OpenJPEG",
+      "transform": null,
+      "native_divergence": {
+        "reason": "A raw non-UTF-8 box cannot be copied as a Unicode catalog string.",
+        "domains": [
+          {
+            "image": 0,
+            "bidx": 0,
+            "name": "xml:BOX_0",
+            "status": "unsupported",
+            "kind": "xml"
+          }
+        ]
+      },
+      "catalog_sha256": "09745ac144e742cf2715b94b4a21b40130b165a616d19c2175d453d38f9a6890",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "jp2_xmp_raw.jp2",
+      "sha256": "d402d5f7fde428214246c4d217d4f8f5c1e4f7a8db121d7615e7682af9776f10",
+      "native_error": null,
+      "driver": "JP2OpenJPEG",
+      "transform": null,
+      "catalog_sha256": "74b16e4ba0d693aaa0e2d3dbadb908bef4a5a348045791b3279018bcc5ef3a6a",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "jp2_xmp_latin1.jp2",
+      "sha256": "4a0dfd8698c3a3fc0fabc183aec571ea8e2aa687bc68f6e7031310d8390476f5",
+      "native_error": null,
+      "driver": "JP2OpenJPEG",
+      "transform": null,
+      "native_divergence": {
+        "reason": "A raw non-UTF-8 XMP box cannot be copied as a Unicode catalog string.",
+        "domains": [
+          {
+            "image": 0,
+            "bidx": 0,
+            "name": "xml:XMP",
+            "status": "unsupported",
+            "kind": "xml"
+          }
+        ]
+      },
+      "catalog_sha256": "68e7d95aa101c5307d10ee07b76231a40b55d31b943491aa0bdee7d20d71cb15",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "jp2_domain_case.jp2",
+      "sha256": "a0f5bdedfb3cc603232eaf81000b01eaa86f6aaab7c2f62eff5ee32e979f13df",
+      "native_error": null,
+      "driver": "JP2OpenJPEG",
+      "transform": null,
+      "catalog_sha256": "74a00472079672b9c4eacc7a35ee0ee01c8a8c5d9665b7b90a16c688ccd1a09d",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "jp2_empty_domains.jp2",
+      "sha256": "0c95053f4eb1f0ac76e0ce2b4eab2973e988bb2208c9c4f140f31ebd73edf2ea",
+      "native_error": null,
+      "driver": "JP2OpenJPEG",
+      "transform": null,
+      "catalog_sha256": "4dbebdadfc3eadee13964c1ba9be9b21a1db7e1e5c70de10efc73b77d53dc6a4",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "jp2_first_box.jp2",
+      "sha256": "bb5d366eda14904560639b2c3af5a248389b5381d57091f5c661bd347708ec64",
+      "native_error": null,
+      "driver": "JP2OpenJPEG",
+      "transform": null,
+      "catalog_sha256": "228832bf8406c226ca13730160abc563d5931d213aa9b05bd3904e7c80f7ae67",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "jp2_empty_first_box.jp2",
+      "sha256": "dfc9d51fd7289dcb4926f0dc5d5821b93415fc5dbe48ee0d94b890fc35bd61ef",
+      "native_error": null,
+      "driver": "JP2OpenJPEG",
+      "transform": null,
+      "catalog_sha256": "5a9ebe721009968f9da84947eeb61f49e836a817816c5e3b7c03a45a92c894a9",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "jp2_raw_first_box.jp2",
+      "sha256": "b6925377159da27007b043e05393258ea19c6277a4b4cf53b86b9718179c68ed",
+      "native_error": null,
+      "driver": "JP2OpenJPEG",
+      "transform": null,
+      "catalog_sha256": "21a174b92a013c6d68ee6efc7153d612d4245324831067b2d6e22a95b9da0e7e",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "jp2_ignored_malformed_box.jp2",
+      "sha256": "319ac3099a7e9f21b1b95dcf858ef8f99ab302f307a996b6a4a82faea1b3ac4f",
+      "native_error": null,
+      "driver": "JP2OpenJPEG",
+      "transform": null,
+      "catalog_sha256": "228832bf8406c226ca13730160abc563d5931d213aa9b05bd3904e7c80f7ae67",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "jp2_same_spelling_boxes.jp2",
+      "sha256": "f19cde5dea8741dfdfa4144b1f05c8c4d9c27168413942f216fe608f24f84d6a",
+      "native_error": null,
+      "driver": "JP2OpenJPEG",
+      "transform": null,
+      "catalog_sha256": "228832bf8406c226ca13730160abc563d5931d213aa9b05bd3904e7c80f7ae67",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "jp2_context_unlabelled_before.jp2",
+      "sha256": "dfb88b71f56983ed73012080100a2a557ca2dab628c933af3bfa66007fdc7da7",
+      "native_error": null,
+      "driver": "JP2OpenJPEG",
+      "transform": null,
+      "catalog_sha256": "4edfbc1eee30c12dd5cd36a916ab433b048bdcb1d67370bcf67c4de5833c15b6",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "jp2_context_unlabelled_after.jp2",
+      "sha256": "e7dcea7b371e78673207b1c021daf298ce6f71e903533344516a033bbf6474c7",
+      "native_error": null,
+      "driver": "JP2OpenJPEG",
+      "transform": null,
+      "catalog_sha256": "4edfbc1eee30c12dd5cd36a916ab433b048bdcb1d67370bcf67c4de5833c15b6",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "jp2_context_other_before.jp2",
+      "sha256": "c0689d73b09473d0dfdb0a0fd23ae5088d0d846897f1c01781a71e42824596d0",
+      "native_error": null,
+      "driver": "JP2OpenJPEG",
+      "transform": null,
+      "catalog_sha256": "4edfbc1eee30c12dd5cd36a916ab433b048bdcb1d67370bcf67c4de5833c15b6",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "jp2_context_other_after.jp2",
+      "sha256": "3c0668b4af5d82050cbd94d6cc841a53b4bd9b65cd513f58353b8353fa01ac8b",
+      "native_error": null,
+      "driver": "JP2OpenJPEG",
+      "transform": null,
+      "catalog_sha256": "4edfbc1eee30c12dd5cd36a916ab433b048bdcb1d67370bcf67c4de5833c15b6",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "jp2_context_gml_data_before.jp2",
+      "sha256": "ffce218f07d049cafc8c797dfe3f6cf0e9edab0cb2935f49f38f93fcdd7bd3df",
+      "native_error": null,
+      "driver": "JP2OpenJPEG",
+      "transform": null,
+      "catalog_sha256": "4edfbc1eee30c12dd5cd36a916ab433b048bdcb1d67370bcf67c4de5833c15b6",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "jp2_context_gml_data_after.jp2",
+      "sha256": "04a082b5d8152c7f7f024e905cf453367aa2c6e7be7f7b11cea6939602ba20c9",
+      "native_error": null,
+      "driver": "JP2OpenJPEG",
+      "transform": null,
+      "catalog_sha256": "4edfbc1eee30c12dd5cd36a916ab433b048bdcb1d67370bcf67c4de5833c15b6",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "jp2_context_gml_root_before.jp2",
+      "sha256": "f5d0496c1b599afb985f40a8d6e5516ce430f12ed2e7aeb3b5fe4eb61de93c8b",
+      "native_error": null,
+      "driver": "JP2OpenJPEG",
+      "transform": null,
+      "catalog_sha256": "4edfbc1eee30c12dd5cd36a916ab433b048bdcb1d67370bcf67c4de5833c15b6",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "jp2_context_gml_root_after.jp2",
+      "sha256": "71183dd22d4aad110b6cc72cfbc0661ceb2105a46bf0c0ba324d34d84352fa65",
+      "native_error": null,
+      "driver": "JP2OpenJPEG",
+      "transform": null,
+      "catalog_sha256": "4edfbc1eee30c12dd5cd36a916ab433b048bdcb1d67370bcf67c4de5833c15b6",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "jp2_context_nested_only.jp2",
+      "sha256": "cd397d86923c336e79668752d2edc5a08e0fb1bbcaaa786359f950cbc847d567",
+      "native_error": null,
+      "driver": "JP2OpenJPEG",
+      "transform": null,
+      "catalog_sha256": "5513666e93da173ac4d51733f755b977eecaf8c0082678b31d2091519ab9cf90",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "jp2_context_nested_twice.jp2",
+      "sha256": "859dfddc03c4946cabbeae4479bdb36c92d453fb38747922281bd326def3cf95",
+      "native_error": null,
+      "driver": "JP2OpenJPEG",
+      "transform": null,
+      "catalog_sha256": "4edfbc1eee30c12dd5cd36a916ab433b048bdcb1d67370bcf67c4de5833c15b6",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "jp2_context_nested_malformed.jp2",
+      "sha256": "8395ac7efd2536056ed2be22b96e0a1b79cfc0c377d104a5e51b7eb78ac9c993",
+      "native_error": null,
+      "driver": "JP2OpenJPEG",
+      "transform": null,
+      "catalog_sha256": "4edfbc1eee30c12dd5cd36a916ab433b048bdcb1d67370bcf67c4de5833c15b6",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "jp2_xml_formatting.jp2",
+      "sha256": "441cb560177ffa215139cc92e3816e3098c3b3891f6ee0ea1bf9d936b0719a43",
+      "native_error": null,
+      "driver": "JP2OpenJPEG",
+      "transform": null,
+      "catalog_sha256": "1468f190e478378ceefb2555d21fce0ae4a01a6c62231a2216d08c0f84158449",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "jp2_tiles_default.jp2",
+      "sha256": "6cb780aa9508d7fbbfd4ec57c0a9426a247b39bae95266d56bdc1c17eb6aede4",
+      "native_error": null,
+      "driver": "JP2OpenJPEG",
+      "transform": null,
+      "catalog_sha256": "5513666e93da173ac4d51733f755b977eecaf8c0082678b31d2091519ab9cf90",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "jp2_second_tile_cod.jp2",
+      "sha256": "b5f88fb5b002326753996bd2380ec19a5db00f07a045f45cbf719137f5834702",
+      "native_error": null,
+      "driver": "JP2OpenJPEG",
+      "transform": null,
+      "native_divergence": {
+        "reason": "Coding overrides are not interpreted for complete source reversibility.",
+        "domains": [
+          {
+            "image": 0,
+            "bidx": 0,
+            "name": "IMAGE_STRUCTURE",
+            "status": "unsupported",
+            "listed": false
+          }
+        ]
+      },
+      "catalog_sha256": "b047ae3a7cf57c9ec3de747449ad58d6e6e96f99f809d40bf73ef3c43821cdf6",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "jp2_second_tile_coc.jp2",
+      "sha256": "5d11f23bdf25cd61f4ecdf6bdd9b0e6580e13a7122712ee12a41ca05fe044dff",
+      "native_error": null,
+      "driver": "JP2OpenJPEG",
+      "transform": null,
+      "native_divergence": {
+        "reason": "Coding overrides are not interpreted for complete source reversibility.",
+        "domains": [
+          {
+            "image": 0,
+            "bidx": 0,
+            "name": "IMAGE_STRUCTURE",
+            "status": "unsupported",
+            "listed": false
+          }
+        ]
+      },
+      "catalog_sha256": "b047ae3a7cf57c9ec3de747449ad58d6e6e96f99f809d40bf73ef3c43821cdf6",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "jp2_second_tile_com.jp2",
+      "sha256": "d7c142b543a579db97774f6833ff112440ef5ec57ac8ccf72b7064db14e5119a",
+      "native_error": null,
+      "driver": "JP2OpenJPEG",
+      "transform": null,
+      "native_divergence": {
+        "reason": "Coding overrides are not interpreted for complete source reversibility.",
+        "domains": [
+          {
+            "image": 0,
+            "bidx": 0,
+            "name": "IMAGE_STRUCTURE",
+            "status": "unsupported",
+            "listed": false
+          }
+        ]
+      },
+      "catalog_sha256": "b047ae3a7cf57c9ec3de747449ad58d6e6e96f99f809d40bf73ef3c43821cdf6",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "jp2_unknown_tile_extent.jp2",
+      "sha256": "fe1afcb1784b8b8f29854a454fd6c62fb3ca857b02824e4f4550a504c60acd17",
+      "native_error": null,
+      "driver": "JP2OpenJPEG",
+      "transform": null,
+      "native_divergence": {
+        "reason": "Coding overrides are not interpreted for complete source reversibility.",
+        "domains": [
+          {
+            "image": 0,
+            "bidx": 0,
+            "name": "IMAGE_STRUCTURE",
+            "status": "unsupported",
+            "listed": false
+          }
+        ]
+      },
+      "catalog_sha256": "b047ae3a7cf57c9ec3de747449ad58d6e6e96f99f809d40bf73ef3c43821cdf6",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "path": "jp2_main_coc.jp2",
+      "sha256": "40152d9afb5c37e2155ce34164d52597effc9c170efc981957a37653f70f4804",
+      "native_error": null,
+      "driver": "JP2OpenJPEG",
+      "transform": null,
+      "native_divergence": {
+        "reason": "Coding overrides are not interpreted for complete source reversibility.",
+        "domains": [
+          {
+            "image": 0,
+            "bidx": 0,
+            "name": "IMAGE_STRUCTURE",
+            "status": "unsupported",
+            "listed": false
+          }
+        ]
+      },
+      "catalog_sha256": "b047ae3a7cf57c9ec3de747449ad58d6e6e96f99f809d40bf73ef3c43821cdf6",
+      "scales": [
+        [
+          null
+        ]
+      ],
+      "offsets": [
+        [
+          null
+        ]
+      ]
+    }
+  ]
+}

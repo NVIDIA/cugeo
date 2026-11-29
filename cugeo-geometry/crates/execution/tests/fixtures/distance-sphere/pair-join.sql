@@ -1,0 +1,1 @@
+SELECT p.id, q.id AS other, ST_DistanceSphere(ST_GeomFromWKB(p.a, 4326), ST_GeomFromWKB(q.b, 4326), 6371000.0) / 1000.0 AS km, ST_DistanceSphere(ST_GeomFromWKB(p.a, 4326), ST_GeomFromWKB(q.b, 4326)) AS m FROM pairs p JOIN pairs q ON p.grp = q.grp WHERE p.id < 90 AND q.id < 90 ORDER BY p.id, q.id

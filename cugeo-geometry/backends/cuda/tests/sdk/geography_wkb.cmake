@@ -1,0 +1,51 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+if(NOT CUGEO_GEOMETRY_CUDA_GEOMETRY_PROJECT)
+  cugeo_geometry_cuda_registration_skipped("geography_wkb needs cugeo-geometry's geography-casts fixtures")
+  return()
+endif()
+set(_cast_root "${CMAKE_CURRENT_SOURCE_DIR}/../../tests/fixtures/geography-casts")
+set(_cast_header "static const Capture captures[] = {\n")
+foreach(_file geography-family-casts extra)
+  set(_path "${_cast_root}/${_file}.jsonl")
+  set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${_path}")
+  file(STRINGS "${_path}" _rows)
+  if(NOT _rows)
+    message(FATAL_ERROR "Empty WKB Geography capture")
+  endif()
+  foreach(_row IN LISTS _rows)
+    string(JSON _id GET "${_row}" id)
+    string(JSON _crs GET "${_row}" crs_label)
+    if(_crs STREQUAL "default")
+      set(_srid 0)
+    elseif(_crs STREQUAL "wgs84")
+      set(_srid 4326)
+    elseif(_crs STREQUAL "nad83")
+      set(_srid 4269)
+    else()
+      message(FATAL_ERROR "Unknown captured CRS label: ${_crs}")
+    endif()
+    set(_values "")
+    foreach(_field input result)
+      string(JSON _type TYPE "${_row}" ${_field})
+      if(_type STREQUAL "NULL")
+        string(APPEND _values "nullptr,")
+      else()
+        string(JSON _hex GET "${_row}" ${_field})
+        string(APPEND _values "\"${_hex}\",")
+      endif()
+    endforeach()
+    string(APPEND _cast_header "{\"${_id}/${_crs}\",${_values}${_srid}},\n")
+  endforeach()
+endforeach()
+file(CONFIGURE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/geography_wkb_records.hpp" CONTENT "${_cast_header}};\n" @ONLY)
+# Tier: every merge; full encoded values are graded against frozen captures.
+cugeo_geometry_cuda_add_test(NAME sdk_geography_wkb SOURCES tests/sdk/geography_wkb.cpp LANGUAGE CXX
+  INCLUDES "${CMAKE_CURRENT_BINARY_DIR}"
+  LINK cugeo::geometry_cuda CUDA::cuda_driver CUDA::cudart cugeo::geometry_cuda_test_support
+  LABELS gpu sdk io RUN_SERIAL TIMEOUT 60)
+cugeo_geometry_cuda_add_test(NAME sdk_geography_wkb SANITIZERS memcheck LEAK_CHECK
+  LABELS gpu sdk io RUN_SERIAL TIMEOUT 60)
+cugeo_geometry_cuda_add_test(NAME sdk_geography_wkb SANITIZERS initcheck
+  LABELS gpu sdk io RUN_SERIAL TIMEOUT 60 ENVIRONMENT "CUGEO_GEOMETRY_CUDA_TEST_COPY_SYNCHRONIZES=1")

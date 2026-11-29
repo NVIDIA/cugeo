@@ -1,0 +1,1 @@
+SELECT a.id AS a, b.id AS b, ST_Area(ST_SymDifference(ST_GeomFromWKB(a.geometry), ST_GeomFromWKB(b.geometry))) AS area, ST_NPoints(ST_SymDifference(ST_GeomFromWKB(a.geometry), ST_GeomFromWKB(b.geometry))) AS n, ST_IsEmpty(ST_SymDifference(ST_GeomFromWKB(a.geometry), ST_GeomFromWKB(b.geometry))) AS e FROM mpoly a JOIN probes b ON a.id % 3 = b.id % 3

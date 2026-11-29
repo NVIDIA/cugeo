@@ -1,0 +1,241 @@
+{
+  "generator": "scripts/generate_real_temporal_fixtures.py",
+  "license": "Public domain; attribution requested",
+  "mirror_access": "https://planetarycomputer.microsoft.com/docs/concepts/sas/",
+  "official_collection": "https://landsatlook.usgs.gov/stac-server/collections/landsat-c2l2-sr",
+  "oracle": {
+    "artifacts": [
+      {
+        "output": "oracle_first_valid_values_u16.tif",
+        "sha256": "448625c2a14edd133e181cc3960e19d50c7bf3f17abb956b24f7b981bc7f3324"
+      },
+      {
+        "output": "oracle_first_valid_provenance_u16.tif",
+        "sha256": "5568d02d97c0e186fd112dd6c8fa23798e2cce22c0be962e639c3e02e9e63c4e"
+      },
+      {
+        "output": "oracle_last_valid_values_u16.tif",
+        "sha256": "e243194ca1d3a13329518c5976d2baa59dedbfb76a2e54d7616b99ddd16aace9"
+      },
+      {
+        "output": "oracle_last_valid_provenance_u16.tif",
+        "sha256": "aee23c5d4219529937fa95ef58fae8cb9052fc73cd6f1d01bb83f0a80e748df1"
+      },
+      {
+        "output": "oracle_valid_count_u16.tif",
+        "sha256": "6823b7ff10b062e4b6bff339ac445b3ae2c2243126965ec3264a600b3f00c09f"
+      },
+      {
+        "output": "oracle_status_u8.tif",
+        "sha256": "d0b2b1fdd0754071fa56e77384997d5fe714cade3ebcb73caeda322813e8a101"
+      },
+      {
+        "statistics": {
+          "all_invalid_pixels": 145,
+          "last_valid_provenance_histogram": {
+            "0": 24914,
+            "1": 0,
+            "2": 11805,
+            "65535": 145
+          },
+          "pixels": 36864,
+          "valid_count_histogram": {
+            "0": 145,
+            "1": 24914,
+            "2": 11805
+          }
+        }
+      }
+    ],
+    "candidate_order": "ascending acquisition datetime / scene ordinal",
+    "no_provenance": 65535,
+    "qa_reject_mask": 63,
+    "reducers": [
+      "first_valid",
+      "last_valid",
+      "valid_count"
+    ],
+    "status": {
+      "0": "valid",
+      "1": "no observations"
+    },
+    "target_bounds": [
+      496785.0,
+      5429655.0,
+      502545.0,
+      5435415.0
+    ],
+    "target_crs": "EPSG:32610",
+    "target_shape": [
+      192,
+      192
+    ],
+    "validity": "QA_PIXEL bits 0..5 all zero and both red and NIR samples nonzero",
+    "warp": "GDAL nearest-neighbor"
+  },
+  "qualified_generator_version": "GDAL 3.8.4, released 2024/02/08",
+  "scenes": [
+    {
+      "assets": [
+        {
+          "asset": "red",
+          "output": "scene_0_20190828_red_u16.tif",
+          "scene_ordinal": 0,
+          "sha256": "e274dd90a266a5c21cff69d73faeb696e81fc57380283abd63f38ff76293291d",
+          "source_file_multihash": "13407b93a608f8dcdc7e63fc469198bf89d9d838c500f40190a318064f4f965d825a7ca60fc9a5104e1e8e5262685de789713b83bd13da212a00e141e5e869e339e7",
+          "source_mirror_url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2019/047/026/LC08_L2SP_047026_20190828_20200826_02_T1/LC08_L2SP_047026_20190828_20200826_02_T1_SR_B4.TIF"
+        },
+        {
+          "asset": "nir08",
+          "output": "scene_0_20190828_nir08_u16.tif",
+          "scene_ordinal": 0,
+          "sha256": "da1036a198f6c12cce1d0c600545328df52ca07d68f0594d04603748d66ae5cc",
+          "source_file_multihash": "13400e8d53d2f6868ccd970cea75904192fe141bbf09514ff2823e172ad3680ce1d080c7680e2d43b6a0e18f9092993538516bcb9f85049f4a74fed55515f5883832",
+          "source_mirror_url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2019/047/026/LC08_L2SP_047026_20190828_20200826_02_T1/LC08_L2SP_047026_20190828_20200826_02_T1_SR_B5.TIF"
+        },
+        {
+          "asset": "qa_pixel",
+          "output": "scene_0_20190828_qa_pixel_u16.tif",
+          "scene_ordinal": 0,
+          "sha256": "b540a99d025cf41016a9c4692ae488401685262b7c94d855dfd636d0bf6e2b66",
+          "source_file_multihash": "1340aff9c78309eb13b8488b0f27cb39a875f853c6b4b6f13ba8264934aff318888bbe1035298a19e3eb2875c4d1ccbf98a59737a747b9ce67cd703aadf7124ee47b",
+          "source_mirror_url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2019/047/026/LC08_L2SP_047026_20190828_20200826_02_T1/LC08_L2SP_047026_20190828_20200826_02_T1_QA_PIXEL.TIF"
+        }
+      ],
+      "cloud_cover_percent": 4.48,
+      "datetime": "2019-08-28T19:01:37.429983Z",
+      "item_id": "LC08_L2SP_047026_20190828_20200826_02_T1_SR",
+      "official_stac_item": "https://landsatlook.usgs.gov/stac-server/collections/landsat-c2l2-sr/items/LC08_L2SP_047026_20190828_20200826_02_T1_SR",
+      "ordinal": 0,
+      "pc_item_id": "LC08_L2SP_047026_20190828_02_T1",
+      "product": "LC08_L2SP_047026_20190828_20200826_02_T1",
+      "shape": [
+        7961,
+        7861
+      ],
+      "source_window": [
+        3300,
+        3200,
+        256,
+        256
+      ],
+      "stac_proj_transform": [
+        30.0,
+        0.0,
+        397785.0,
+        0.0,
+        -30.0,
+        5531415.0
+      ]
+    },
+    {
+      "assets": [
+        {
+          "asset": "red",
+          "output": "scene_1_20191015_red_u16.tif",
+          "scene_ordinal": 1,
+          "sha256": "14ee976ce6a73f4845bb3d58e96351d625fe2f4c80185d713cab1bdd74342b66",
+          "source_file_multihash": "1340794033798af80aec0d992f95554ba7ae17568db47194391682593d9fd18f2b5640368762229b676f32d97e8e4081fc9643df95682b0ecbaac83aebc8d88c1f6b",
+          "source_mirror_url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2019/047/026/LC08_L2SP_047026_20191015_20200825_02_T1/LC08_L2SP_047026_20191015_20200825_02_T1_SR_B4.TIF"
+        },
+        {
+          "asset": "nir08",
+          "output": "scene_1_20191015_nir08_u16.tif",
+          "scene_ordinal": 1,
+          "sha256": "7ad67e900fe3c6f443b256041e9de5e58038b216be81a609d8b75f9d99f506ef",
+          "source_file_multihash": "1340bbb7c33538a2cca2f8ce2bfae2b7abc488223c0cb808404cd2db4c7768e47d03bf9e8539f57c4e1622b33bbc0587ba8321b19f036885154001e6e0ad3a2e4bb3",
+          "source_mirror_url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2019/047/026/LC08_L2SP_047026_20191015_20200825_02_T1/LC08_L2SP_047026_20191015_20200825_02_T1_SR_B5.TIF"
+        },
+        {
+          "asset": "qa_pixel",
+          "output": "scene_1_20191015_qa_pixel_u16.tif",
+          "scene_ordinal": 1,
+          "sha256": "9dc887367a040dcf6bf4a0b9f3115193a454668e4d1394b982a3fbaca8f47120",
+          "source_file_multihash": "1340f00c7821f7c86731f559e03325126b9ac76018ccf030d72744136615958832bb95f761eeef913e48060cf147fa03ca129c958877247f114d204a7ce0a9c345b4",
+          "source_mirror_url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2019/047/026/LC08_L2SP_047026_20191015_20200825_02_T1/LC08_L2SP_047026_20191015_20200825_02_T1_QA_PIXEL.TIF"
+        }
+      ],
+      "cloud_cover_percent": 100.0,
+      "datetime": "2019-10-15T19:01:49.611220Z",
+      "item_id": "LC08_L2SP_047026_20191015_20200825_02_T1_SR",
+      "official_stac_item": "https://landsatlook.usgs.gov/stac-server/collections/landsat-c2l2-sr/items/LC08_L2SP_047026_20191015_20200825_02_T1_SR",
+      "ordinal": 1,
+      "pc_item_id": "LC08_L2SP_047026_20191015_02_T1",
+      "product": "LC08_L2SP_047026_20191015_20200825_02_T1",
+      "shape": [
+        7961,
+        7861
+      ],
+      "source_window": [
+        3300,
+        3200,
+        256,
+        256
+      ],
+      "stac_proj_transform": [
+        30.0,
+        0.0,
+        395985.0,
+        0.0,
+        -30.0,
+        5531415.0
+      ]
+    },
+    {
+      "assets": [
+        {
+          "asset": "red",
+          "output": "scene_2_20191031_red_u16.tif",
+          "scene_ordinal": 2,
+          "sha256": "8678d5906cbdc1ee3495931beafc08bdafea9dc0149bdd8c10c7827113bba08c",
+          "source_file_multihash": "13406303cccc8083457cfe968fe84390cded3e5df1b96ac7ef86c3124c710466711fd2b4a13dd2022f60cf0190f16c061a4fa8c295b0a3f60d069c7cc7a38bfe69f0",
+          "source_mirror_url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2019/047/026/LC08_L2SP_047026_20191031_20200825_02_T1/LC08_L2SP_047026_20191031_20200825_02_T1_SR_B4.TIF"
+        },
+        {
+          "asset": "nir08",
+          "output": "scene_2_20191031_nir08_u16.tif",
+          "scene_ordinal": 2,
+          "sha256": "852fc3ede089b18c50a6b25acb14fe573d8ecc804b0312366d3fdf3a73c87a07",
+          "source_file_multihash": "13406a6311517b0f331165a8b86781c8e70a7b4ea743ba980365985f5856f131865e0004bdee078511267af4f6159ddc789a0f01f2309a0091a6b4227a63455460a5",
+          "source_mirror_url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2019/047/026/LC08_L2SP_047026_20191031_20200825_02_T1/LC08_L2SP_047026_20191031_20200825_02_T1_SR_B5.TIF"
+        },
+        {
+          "asset": "qa_pixel",
+          "output": "scene_2_20191031_qa_pixel_u16.tif",
+          "scene_ordinal": 2,
+          "sha256": "245fb281b5cd08dcc1eee9224a1b71fe4c01ec9432cd5c9a2ba40bed9b1308f4",
+          "source_file_multihash": "13407c42e8a2c0d4922704ebc32ea86696d46c9cd5c92629491e8c13372f1cd9a27ae26a05fb386112a20e446cabf473e3f1e8c235adc104e7364bc0999df3101eee",
+          "source_mirror_url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2019/047/026/LC08_L2SP_047026_20191031_20200825_02_T1/LC08_L2SP_047026_20191031_20200825_02_T1_QA_PIXEL.TIF"
+        }
+      ],
+      "cloud_cover_percent": 17.39,
+      "datetime": "2019-10-31T19:01:49.552489Z",
+      "item_id": "LC08_L2SP_047026_20191031_20200825_02_T1_SR",
+      "official_stac_item": "https://landsatlook.usgs.gov/stac-server/collections/landsat-c2l2-sr/items/LC08_L2SP_047026_20191031_20200825_02_T1_SR",
+      "ordinal": 2,
+      "pc_item_id": "LC08_L2SP_047026_20191031_02_T1",
+      "product": "LC08_L2SP_047026_20191031_20200825_02_T1",
+      "shape": [
+        7961,
+        7861
+      ],
+      "source_window": [
+        3300,
+        3200,
+        256,
+        256
+      ],
+      "stac_proj_transform": [
+        30.0,
+        0.0,
+        395985.0,
+        0.0,
+        -30.0,
+        5531415.0
+      ]
+    }
+  ],
+  "schema": "curaster-real-temporal-fixture-v1",
+  "source_notice": "USGS/NASA Landsat Program",
+  "source_policy": "https://www.usgs.gov/faqs/are-there-any-restrictions-use-or-redistribution-landsat-data"
+}

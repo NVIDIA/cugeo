@@ -1,0 +1,25 @@
+{
+ "capture_sha256": "572c6d79bc978b7c818af0e81ad33550923615cefcf94a043cb2cf54cd65e212",
+ "generator": "backends/cudf/tests/fixtures/stage_oracle/collect/demand/generate.py",
+ "queries": 4,
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\" TOPOLOGY",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "rows": 7,
+ "sha256": {
+  "capture-receipt.json": "191b752672b567f9e4d397ae45938efe9f445bcf92760d9abd54da6791a1390d",
+  "reference-request.json": "acb6866c802740ef19536ce5b9d6f8a1f25da13d4df3a93e0a18644b4c51e3e5",
+  "reference-request.sql": "572c6d79bc978b7c818af0e81ad33550923615cefcf94a043cb2cf54cd65e212",
+  "reference.json": "969fe94fef3926ddedf04f24c5f91133443c04a5bcf8b182b69d2be2f0395da1",
+  "results.json": "5af3dc6ab78e7463c332855a51852bd3ad14a78e0489595f13a1403c459700d1",
+  "runtime-attestation.json": "a0b503dd63044687f441e58fb3eef8798e92c763179d2b1af25725af4e161674"
+ }
+}

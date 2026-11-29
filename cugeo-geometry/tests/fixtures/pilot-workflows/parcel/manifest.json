@@ -1,0 +1,91 @@
+{
+ "capture_sha256": "f6da749983af375a78348e6313f44db3c0d858e3ac2a4720c9ce0ed465d18ca2",
+ "cases": [
+  {
+   "declared_empty": true,
+   "inset_fraction": 0.2,
+   "name": "default_empty",
+   "rows": {
+    "clipped": 0,
+    "join": 0,
+    "overlay": 0
+   },
+   "zones": "zones"
+  },
+  {
+   "declared_empty": false,
+   "inset_fraction": 0.02,
+   "name": "overlap",
+   "rows": {
+    "clipped": 4,
+    "join": 5,
+    "overlay": 3
+   },
+   "zones": "zones"
+  },
+  {
+   "declared_empty": false,
+   "inset_fraction": 0.02,
+   "name": "mixed",
+   "rows": {
+    "clipped": 4,
+    "join": 6,
+    "overlay": 4
+   },
+   "zones": "zones_mixed"
+  }
+ ],
+ "comparison": {
+  "geometry": "PostGIS WKB exact between forms; target overlay parts/rings/order, operand vertices exact, crossings <= 4*2^-52*S, area <= 8*2^-52*S^2",
+  "rows": "unordered multiset; exact scalar IDs and payload"
+ },
+ "generator": "tools/pilot_parcel_file_fixture.py",
+ "input_sha256": {
+  "tests/fixtures/pilot-workflow-inputs/inputs.json": "2c060ab168c981bd4fd525032d93ad885ee34904246dcc986a8aaa5f48c58313",
+  "tests/fixtures/pilot-workflow-inputs/parcels.parquet": "5f49b565000fef4f2842ff6e865d91b70be3b30be9ff7b4080f8a6670a1520e4",
+  "tests/fixtures/pilot-workflow-inputs/zones.parquet": "3c1061a10f97c3936f9532ba38ae820aa56535d8c5be461a466a02f1defb8be6"
+ },
+ "parameter_sha256": "b10908b4a6dda2cacb40f34bfa93317d871e9b013fedb4ea00a9f03ad0bf5f58",
+ "parameters": {
+  "buffer_segments_per_quadrant": 8,
+  "gap_centroid_radius": 35.0,
+  "gap_transit_radius": 125.0,
+  "network_radius": 25.0,
+  "site_transit_radius": 200.0,
+  "study_area_inset_fraction": 0.2
+ },
+ "reference": {
+  "build": "cugeo-geometry/postgis-reference:62b9158a63f88517",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\" TOPOLOGY",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "rows_sha256": "21a0bfb7d06826de975072325047554a2c3e25a5e59ff7ab83819ea55f9fd9ce",
+ "sha256": {
+  "complete.sql": "8e1a69f80729a66e24679d2597932f1c3ed08a59e087ffbf4d2365b62d24ff7d",
+  "default_empty-clipped.parquet": "9f2db2261add544ad6223ad2328f285dd33936a1a68756a9a53663de024a71c6",
+  "default_empty-join.parquet": "178d80aa07d96b31b50c5d95570f86fb4a8ca306239fa3bc91d8961b80ebe397",
+  "default_empty-overlay.parquet": "178d80aa07d96b31b50c5d95570f86fb4a8ca306239fa3bc91d8961b80ebe397",
+  "mixed-clipped.parquet": "0b4c5a388bf5dbf866e8bbef296696855b6ecb16f15fa6fb30f1cdb8be9d6679",
+  "mixed-join.parquet": "e5b0ab894a25dc87a62cc35db37bcc42c5a40f1e0178d0de93f207284e4f08e6",
+  "mixed-overlay.parquet": "5105111b9806789c5e76341694a13f5ec9a745b98e1f42e3b154932ad0ab89ef",
+  "overlap-clipped.parquet": "0b4c5a388bf5dbf866e8bbef296696855b6ecb16f15fa6fb30f1cdb8be9d6679",
+  "overlap-join.parquet": "64d594bf657f38320bf471cfd6f55c93554515544d8d16e866f34a9f4a92ba9a",
+  "overlap-overlay.parquet": "7a9e1ffa2a93f0c5458de7d2c2f2caf4e9c4a2b71b276219349c057864b2b2d7",
+  "staged.sql": "cc015607e12c1a3fe5f90f27ed6ec5287f48b0bd79147ad674f017a521b91718",
+  "zones_mixed.parquet": "54f0fb8a78da7d45f88f5df9e2514693d2aee009e1ae95f2d2f5ca63072236d6"
+ },
+ "space": {
+  "axes": [
+   "x",
+   "y"
+  ],
+  "srid": 0,
+  "units": "coordinate units"
+ }
+}

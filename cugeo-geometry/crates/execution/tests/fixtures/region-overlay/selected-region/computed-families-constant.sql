@@ -1,0 +1,1 @@
+WITH c AS (SELECT a.id AS aid, b.id AS bid, a.k AS payload, ST_Intersection(ST_GeomFromWKB(a.g), ST_GeomFromWKB(b.g)) AS g FROM ra a JOIN rb b ON a.k = b.k) SELECT c.aid, c.bid, ST_Intersects(c.g, ST_GeomFromText('POLYGON ((0 0, 0 4, 4 4, 4 0, 0 0))')), ST_Intersects(ST_GeomFromText('POLYGON ((0 0, 0 4, 4 4, 4 0, 0 0))'), c.g) FROM c

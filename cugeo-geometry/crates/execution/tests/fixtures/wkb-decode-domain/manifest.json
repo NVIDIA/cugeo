@@ -1,0 +1,693 @@
+{
+ "capture_sha256": "e8d4ab19d555d133131e846ad4d3b2e45255f8c5ec664c78f8f950d6c75182b6",
+ "cases": [
+  {
+   "chunked": true,
+   "empty": false,
+   "name": "filter-equal",
+   "ordered": false,
+   "types": "it"
+  },
+  {
+   "chunked": true,
+   "empty": false,
+   "name": "filter-not-equal",
+   "ordered": false,
+   "types": "if"
+  },
+  {
+   "chunked": true,
+   "empty": false,
+   "name": "two-decodes-of-a-row",
+   "ordered": false,
+   "types": "iff"
+  },
+  {
+   "chunked": true,
+   "empty": false,
+   "name": "filter-then-projection",
+   "ordered": false,
+   "types": "if"
+  },
+  {
+   "chunked": true,
+   "empty": false,
+   "name": "raising-conjunct-written-first",
+   "ordered": false,
+   "types": "i"
+  },
+  {
+   "chunked": true,
+   "empty": false,
+   "name": "in-list",
+   "ordered": false,
+   "types": "if"
+  },
+  {
+   "chunked": true,
+   "empty": false,
+   "name": "equi-join",
+   "ordered": false,
+   "types": "if"
+  },
+  {
+   "chunked": false,
+   "empty": false,
+   "name": "equi-join-residual",
+   "ordered": false,
+   "types": "ii"
+  },
+  {
+   "chunked": true,
+   "empty": false,
+   "name": "filter-under-ordered-limit",
+   "ordered": true,
+   "types": "if"
+  },
+  {
+   "chunked": true,
+   "empty": false,
+   "name": "filter-under-limit",
+   "ordered": false,
+   "types": "if"
+  },
+  {
+   "chunked": true,
+   "empty": false,
+   "name": "equi-join-under-limit",
+   "ordered": false,
+   "types": "if"
+  },
+  {
+   "chunked": true,
+   "empty": false,
+   "name": "decode-past-ordered-limit",
+   "ordered": true,
+   "types": "if"
+  },
+  {
+   "chunked": true,
+   "empty": false,
+   "name": "join-ordered-limit",
+   "ordered": true,
+   "types": "if"
+  },
+  {
+   "chunked": true,
+   "empty": false,
+   "name": "case-arm",
+   "ordered": false,
+   "types": "if"
+  },
+  {
+   "chunked": true,
+   "empty": false,
+   "name": "aggregate-over-filter",
+   "ordered": false,
+   "types": "if"
+  },
+  {
+   "chunked": true,
+   "empty": false,
+   "name": "spatial-join-of-filtered",
+   "ordered": false,
+   "types": "ii"
+  },
+  {
+   "chunked": true,
+   "empty": false,
+   "name": "spatial-join-residual",
+   "ordered": false,
+   "types": "ii"
+  },
+  {
+   "chunked": true,
+   "empty": false,
+   "name": "spatial-join-operand-past-a-residual",
+   "ordered": false,
+   "types": "ii"
+  },
+  {
+   "chunked": true,
+   "empty": false,
+   "name": "spatial-join-of-an-empty-input",
+   "ordered": false,
+   "types": "i"
+  },
+  {
+   "chunked": false,
+   "empty": false,
+   "name": "area-over-filter",
+   "ordered": false,
+   "types": "if"
+  },
+  {
+   "chunked": true,
+   "empty": false,
+   "name": "valid-row-of-rejects",
+   "ordered": false,
+   "types": "if"
+  },
+  {
+   "chunked": false,
+   "empty": false,
+   "name": "multipoint-of-rejects",
+   "ordered": false,
+   "types": "ii"
+  },
+  {
+   "chunked": true,
+   "empty": false,
+   "name": "z-ordinate",
+   "ordered": false,
+   "types": "if"
+  },
+  {
+   "chunked": true,
+   "empty": false,
+   "name": "nonfinite-ordinate",
+   "ordered": false,
+   "types": "if"
+  },
+  {
+   "chunked": true,
+   "divergence": {
+    "model": "Input model: keys contains IDs 1 and 3 only; both decoded Points have positive X. The malformed ID 2 has no matching key and demands no decode.",
+    "model_sql": "SELECT k FROM keys JOIN bad ON k = id WHERE id <> 2",
+    "postgresql": {
+     "message": "WKB structure does not match expected size!",
+     "sqlstate": "XX000"
+    }
+   },
+   "empty": false,
+   "name": "join-qual-on-the-decoded-input",
+   "ordered": false,
+   "types": "i"
+  },
+  {
+   "chunked": true,
+   "empty": false,
+   "name": "nonnullable-filtered",
+   "ordered": false,
+   "types": "it"
+  },
+  {
+   "chunked": false,
+   "empty": false,
+   "name": "nonnullable-derived-filtered",
+   "ordered": false,
+   "types": "it"
+  },
+  {
+   "chunked": true,
+   "empty": false,
+   "name": "nonnullable-case",
+   "ordered": false,
+   "types": "it"
+  },
+  {
+   "chunked": true,
+   "empty": false,
+   "name": "nonnullable-coalesce",
+   "ordered": false,
+   "types": "if"
+  },
+  {
+   "chunked": true,
+   "empty": true,
+   "name": "nonnullable-filter-null",
+   "ordered": false,
+   "types": "if"
+  },
+  {
+   "chunked": true,
+   "empty": false,
+   "name": "nonnullable-two-errors",
+   "ordered": false,
+   "types": "it"
+  },
+  {
+   "chunked": true,
+   "empty": false,
+   "name": "nonnullable-equi-operand",
+   "ordered": false,
+   "types": "it"
+  },
+  {
+   "chunked": true,
+   "empty": false,
+   "name": "nonnullable-sort-limit",
+   "ordered": true,
+   "types": "it"
+  }
+ ],
+ "errors": [
+  {
+   "chunked": true,
+   "code": "CUGEO_GEOMETRY_CUDF_INVALID_WKB",
+   "divergence": {
+    "cugeo_message": "truncated record",
+    "reason": "cuGeo names the decoder's row status, not PostGIS's parser message",
+    "wording": true
+   },
+   "name": "every-row",
+   "postgresql": {
+    "message": "WKB structure does not match expected size!",
+    "sqlstate": "XX000"
+   },
+   "sqlstate": "XX000"
+  },
+  {
+   "chunked": false,
+   "code": "CUGEO_GEOMETRY_CUDF_INVALID_WKB",
+   "divergence": {
+    "cugeo_message": "ring not closed",
+    "reason": "cuGeo names the decoder's row status, not PostGIS's parser message",
+    "wording": true
+   },
+   "name": "unclosed-ring",
+   "postgresql": {
+    "message": "Polygon must have closed rings",
+    "sqlstate": "XX000"
+   },
+   "sqlstate": "XX000"
+  },
+  {
+   "chunked": true,
+   "code": "CUGEO_GEOMETRY_CUDF_INVALID_WKB",
+   "divergence": {
+    "cugeo_message": "truncated record",
+    "reason": "cuGeo names the decoder's row status, not PostGIS's parser message",
+    "wording": true
+   },
+   "name": "truncated-record",
+   "postgresql": {
+    "message": "WKB structure does not match expected size!",
+    "sqlstate": "XX000"
+   },
+   "sqlstate": "XX000"
+  },
+  {
+   "chunked": true,
+   "code": "CUGEO_GEOMETRY_CUDF_INVALID_WKB",
+   "divergence": {
+    "cugeo_message": "invalid byte order",
+    "reason": "cuGeo names the decoder's row status, not PostGIS's parser message",
+    "wording": true
+   },
+   "name": "byte-order",
+   "postgresql": {
+    "message": "Invalid endian flag value encountered.",
+    "sqlstate": "XX000"
+   },
+   "sqlstate": "XX000"
+  },
+  {
+   "chunked": true,
+   "code": "CUGEO_GEOMETRY_CUDF_INVALID_WKB",
+   "divergence": {
+    "cugeo_message": "ring not closed",
+    "reason": "cuGeo names the decoder's row status, not PostGIS's parser message",
+    "wording": true
+   },
+   "name": "ring-not-closed",
+   "postgresql": {
+    "message": "Polygon must have closed rings",
+    "sqlstate": "XX000"
+   },
+   "sqlstate": "XX000"
+  },
+  {
+   "chunked": true,
+   "code": "CUGEO_GEOMETRY_CUDF_INVALID_WKB",
+   "divergence": {
+    "cugeo_message": "too few points",
+    "reason": "cuGeo names the decoder's row status, not PostGIS's parser message",
+    "wording": true
+   },
+   "name": "one-point-line",
+   "postgresql": {
+    "message": "LineString must have at least two points",
+    "sqlstate": "XX000"
+   },
+   "sqlstate": "XX000"
+  },
+  {
+   "chunked": true,
+   "code": "CUGEO_GEOMETRY_CUDF_INVALID_WKB",
+   "divergence": {
+    "cugeo_message": "member family differs from its parent's",
+    "reason": "cuGeo names the decoder's row status, not PostGIS's parser message",
+    "wording": true
+   },
+   "name": "member-family",
+   "postgresql": {
+    "message": "MultiPoint cannot contain LineString element",
+    "sqlstate": "XX000"
+   },
+   "sqlstate": "XX000"
+  },
+  {
+   "chunked": true,
+   "code": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+   "divergence": {
+    "cugeo_message": "invalid WKB row",
+    "reason": "a column also read other than through ST_GeomFromWKB decodes without admitting a malformed record, which refuses the load as a missing capability, CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE, naming its row",
+    "wording": true
+   },
+   "name": "not-null-filter-of-the-decoded-field",
+   "postgresql": {
+    "message": "WKB structure does not match expected size!",
+    "sqlstate": "XX000"
+   },
+   "sqlstate": "0A000"
+  },
+  {
+   "chunked": true,
+   "code": "CUGEO_GEOMETRY_CUDF_INVALID_WKB",
+   "divergence": {
+    "cugeo_message": "member dimension differs from its parent's",
+    "reason": "cuGeo names the decoder's row status, not PostGIS's parser message",
+    "wording": true
+   },
+   "name": "member-dimension",
+   "postgresql": {
+    "message": "Dimensions mismatch in lwcollection",
+    "sqlstate": "XX000"
+   },
+   "sqlstate": "XX000"
+  },
+  {
+   "chunked": true,
+   "code": "CUGEO_GEOMETRY_CUDF_INVALID_WKB",
+   "divergence": {
+    "cugeo_message": "truncated record",
+    "reason": "cuGeo names the decoder's row status, not PostGIS's parser message",
+    "wording": true
+   },
+   "name": "nonnullable-demanded",
+   "postgresql": {
+    "message": "WKB structure does not match expected size!",
+    "sqlstate": "XX000"
+   },
+   "sqlstate": "XX000"
+  },
+  {
+   "chunked": true,
+   "code": "CUGEO_GEOMETRY_CUDF_INVALID_WKB",
+   "divergence": {
+    "cugeo_message": "truncated record",
+    "reason": "cuGeo names the decoder's row status, not PostGIS's parser message",
+    "wording": true
+   },
+   "name": "nonnullable-null-test",
+   "postgresql": {
+    "message": "WKB structure does not match expected size!",
+    "sqlstate": "XX000"
+   },
+   "sqlstate": "XX000"
+  },
+  {
+   "chunked": true,
+   "code": "CUGEO_GEOMETRY_CUDF_INVALID_WKB",
+   "divergence": {
+    "cugeo_message": "truncated record",
+    "reason": "cuGeo names the decoder's row status, not PostGIS's parser message",
+    "wording": true
+   },
+   "name": "nonnullable-value-null",
+   "postgresql": {
+    "message": "WKB structure does not match expected size!",
+    "sqlstate": "XX000"
+   },
+   "sqlstate": "XX000"
+  },
+  {
+   "chunked": true,
+   "code": "CUGEO_GEOMETRY_CUDF_INVALID_WKB",
+   "divergence": {
+    "cugeo_message": "truncated record",
+    "reason": "cuGeo names the decoder's row status, not PostGIS's parser message",
+    "wording": true
+   },
+   "name": "nonnullable-count",
+   "postgresql": {
+    "message": "WKB structure does not match expected size!",
+    "sqlstate": "XX000"
+   },
+   "sqlstate": "XX000"
+  }
+ ],
+ "gaps": [
+  {
+   "capability": "a record followed by more bytes",
+   "chunked": true,
+   "code": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+   "name": "bytes-after-the-record",
+   "types": "if"
+  },
+  {
+   "capability": "admitting a malformed record in a column COUNT also reads",
+   "chunked": true,
+   "code": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+   "name": "count-of-the-decoded-field",
+   "types": "if"
+  },
+  {
+   "capability": "admitting a malformed record in a column a NULL test also reads",
+   "chunked": true,
+   "code": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+   "name": "null-test-of-the-decoded-field",
+   "types": "ibf"
+  },
+  {
+   "capability": "admitting a malformed record in a column a NULL test also reads",
+   "chunked": true,
+   "code": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+   "name": "not-null-filter-under-a-guard",
+   "types": "i"
+  },
+  {
+   "capability": "a GeometryCollection record in a decoded column",
+   "chunked": false,
+   "code": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+   "name": "spatial-join-of-empty-regions-and-mixed_tcp",
+   "types": "i"
+  },
+  {
+   "capability": "a GeometryCollection record in a decoded column",
+   "chunked": false,
+   "code": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+   "name": "spatial-join-of-regions-and-empty-mixed_tcp",
+   "types": "i"
+  },
+  {
+   "capability": "a GeometryCollection record in a decoded column",
+   "chunked": false,
+   "code": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+   "name": "spatial-join-of-empty-regions-and-mixed_tpc",
+   "types": "i"
+  },
+  {
+   "capability": "a GeometryCollection record in a decoded column",
+   "chunked": false,
+   "code": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+   "name": "spatial-join-of-regions-and-empty-mixed_tpc",
+   "types": "i"
+  },
+  {
+   "capability": "a GeometryCollection record in a decoded column",
+   "chunked": false,
+   "code": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+   "name": "spatial-join-of-empty-regions-and-mixed_ctp",
+   "types": "i"
+  },
+  {
+   "capability": "a GeometryCollection record in a decoded column",
+   "chunked": false,
+   "code": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+   "name": "spatial-join-of-regions-and-empty-mixed_ctp",
+   "types": "i"
+  },
+  {
+   "capability": "a GeometryCollection record in a decoded column",
+   "chunked": false,
+   "code": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+   "name": "spatial-join-of-empty-regions-and-mixed_cpt",
+   "types": "i"
+  },
+  {
+   "capability": "a GeometryCollection record in a decoded column",
+   "chunked": false,
+   "code": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+   "name": "spatial-join-of-regions-and-empty-mixed_cpt",
+   "types": "i"
+  },
+  {
+   "capability": "a GeometryCollection record in a decoded column",
+   "chunked": false,
+   "code": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+   "name": "spatial-join-of-empty-regions-and-mixed_ptc",
+   "types": "i"
+  },
+  {
+   "capability": "a GeometryCollection record in a decoded column",
+   "chunked": false,
+   "code": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+   "name": "spatial-join-of-regions-and-empty-mixed_ptc",
+   "types": "i"
+  },
+  {
+   "capability": "a GeometryCollection record in a decoded column",
+   "chunked": false,
+   "code": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+   "name": "spatial-join-of-empty-regions-and-mixed_pct",
+   "types": "i"
+  },
+  {
+   "capability": "a GeometryCollection record in a decoded column",
+   "chunked": false,
+   "code": "CUGEO_GEOMETRY_CUDF_NOT_EXECUTABLE",
+   "name": "spatial-join-of-regions-and-empty-mixed_pct",
+   "types": "i"
+  }
+ ],
+ "generator": "not in the repository: tools/wkb_decode_domain_file_fixture.py; removed with the live PostGIS reference",
+ "reference": {
+  "build": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "geos": "3.14.1-CAPI-1.20.5",
+  "initdb": "--locale=C --encoding=UTF8",
+  "pin_image": "postgis/postgis@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677",
+  "postgis": "3.6.4 94d984b",
+  "postgis_full_version": "POSTGIS=\"3.6.4 94d984b\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.14.1-CAPI-1.20.5\" (compiled against GEOS 3.13.1) PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\"",
+  "proj": "9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db",
+  "server_version": "18.6 (Debian 18.6-1.pgdg13+2)"
+ },
+ "sha256": {
+  "aggregate-over-filter.sql": "357a207755e8abca34ee3e6113ef7c8221d3c92489019115d17cadfc8d911273",
+  "aggregate-over-filter.tsv": "eb99f6a96c5376087d52362a89bb5ef2f40237fdc640b42bc2a2fbd10858e150",
+  "area-over-filter.sql": "acecef645f619139133a130b9de577fd53effaa9d71e73af58de30dfea2f3df6",
+  "area-over-filter.tsv": "9fcc4eecdc5024cac97f017adf70cae57d42e55381566104b893cfea0176d496",
+  "bad.parquet": "c220e316de57d68af604ac10fc46ea0c543734068825dcb3b1fe9b6c47d2666e",
+  "byte-order.sql": "5a5ba608b093b36fcec1d8c2c0fb85cec637af513194727a8a5017e0de6ca4ab",
+  "bytes-after-the-record.sql": "e0526442874d9db4cfe6087d1625502bfabe4a0789f6a0c7cc65df9bd2d1a688",
+  "bytes-after-the-record.tsv": "7367f125d9977acf3fca3fb41ca9620cd22d04f853b282051c2f005c6ee2fa19",
+  "case-arm.sql": "ff439421aa1c5179b9604f2de2837cc2e7a06675d2d1536c5a23829f467f31fb",
+  "case-arm.tsv": "a364f82f17ea3e42c60a7a6049cd45940ec1e439b4304fbe7e4dce1b37d46904",
+  "count-of-the-decoded-field.sql": "46e19bfce33934e60876ec660b15797ee0c4be2e18ac5951252c4c6fa0e3f48b",
+  "count-of-the-decoded-field.tsv": "eb99f6a96c5376087d52362a89bb5ef2f40237fdc640b42bc2a2fbd10858e150",
+  "decode-past-ordered-limit.sql": "97079744ee5ebd5a75c49fc927b3255e93e1d3184293a4560ce9135a96b0b966",
+  "decode-past-ordered-limit.tsv": "b8388c44e448858ae751c59912c120badd77182a983ab50e9665fde279963a9e",
+  "equi-join-residual.sql": "ab5282833fdcf743195e367fe67e61101385b3459f170d5780c48f73f7d3f999",
+  "equi-join-residual.tsv": "9754db2a147422109a8ec951ae3139e3073f6134792467a71afbcfc3e781229e",
+  "equi-join-under-limit.sql": "1e122501edc30eecdf847c357bbe0bc3b7c46f3d47ea97f8a8b671d4178e8567",
+  "equi-join-under-limit.tsv": "ee306960a5485bd80ad417e8d34dc151eb4e993154339c80cedd17fa569a2c70",
+  "equi-join.sql": "b83403ac89967ec9862e79decfd6ba0565d81106a42f5683f7ceef678dd003ef",
+  "equi-join.tsv": "c93054856a35f208c73129919bd2c4abfd93c7f223ecc847fcb16100cdec4524",
+  "every-row.sql": "bb481c4c7e720d5b39008597d9df6b72f8941554bf37e67b84f2c38e1cc16366",
+  "filter-equal.sql": "12e854bfc8455ec35226c0da72b4c1fcb3c6cf41798148759a5f8cd8b770267f",
+  "filter-equal.tsv": "0264457054b2d6f58e1ae642dab18215962675cc2b00ada9b6d7696c7b53ce08",
+  "filter-not-equal.sql": "e84f5ceb1fe5983332c83923a08df3a282d16e8cd60bf8fb761c6f126ff57149",
+  "filter-not-equal.tsv": "c3beddad5c5400288dc05aeba01b1684dcef4c0bb68473fc7204663892c8be1e",
+  "filter-then-projection.sql": "90e75c3a1c52b64dfee50333bf56c68322e2777e95368c99f9bf3994703f1282",
+  "filter-then-projection.tsv": "16caa6547bdc14209d08eb3dcca577743859b49b3c64fa73c4b728ed11c1f734",
+  "filter-under-limit.sql": "8657857e1026ab9e704a2737d060040188c157209500db24ae3c2033dde4cf12",
+  "filter-under-limit.tsv": "c93054856a35f208c73129919bd2c4abfd93c7f223ecc847fcb16100cdec4524",
+  "filter-under-ordered-limit.sql": "131a395540aa2f0ce1d8def5bf2ff5f1c46621d92cec1053842f4b8e0601ce18",
+  "filter-under-ordered-limit.tsv": "c93054856a35f208c73129919bd2c4abfd93c7f223ecc847fcb16100cdec4524",
+  "in-list.sql": "1417741b1663cb88ce8ef4e17d403e2f4650f7d5fb93d072888da26169a142fd",
+  "in-list.tsv": "37167d4c4785dfc3687082d4079af38edb020e05714cec1bd863b859852f7609",
+  "join-ordered-limit.sql": "596383dd0a19c2b740b0d2147d8d6982092ad953695e0866de4ffd60d7084e16",
+  "join-ordered-limit.tsv": "8c144635b08bbafdc5db2f8c0b9d8fe1bc5acfc47ec2cc1d613542bf97c8fa8a",
+  "join-qual-on-the-decoded-input.sql": "380c635bffcdc18c600dce62df34c0d38f44c8dac4846499803fc496c34824c9",
+  "join-qual-on-the-decoded-input.tsv": "8391e9ff91c3c6402f9596a8c9e82d4ceaa7815687f5854f7e1a23b194be4968",
+  "keys.parquet": "f92838050f97db8967cdb3703c52c142205a98a97c0bab0fefce98ee465e79e4",
+  "member-dimension.sql": "d4b75cad8d18aa113162ba06022a729ace951c160db5292ab0d88c2c4ff30651",
+  "member-family.sql": "7faf6f8287e723ca086c09cc5fa2a29ad24e676356a0e1c76c26731d23ff9315",
+  "mixed_cpt.parquet": "d6ae6ba3ba04911ec09e9787df777e600ad6526915f71d9fc6c7fb2d2fc5d2a7",
+  "mixed_ctp.parquet": "93acf28b4f023358139f414e1019731903bf47b3c37723ee286702a7266433b3",
+  "mixed_pct.parquet": "7fd04ec10dd13a9e58816578413a1432189f26d1393e169f24689c3d9a31b629",
+  "mixed_ptc.parquet": "c7ee132685ca32ca99d506f8b5c24f4873bb904c14640d127e08a1d64f4ce7af",
+  "mixed_tcp.parquet": "7d23070c399c8cc2e4e4beea35a7d0d6aa2eff89eed49d431bf46e7d20f6fcff",
+  "mixed_tpc.parquet": "5f19d647c140b980dddee15cb03242f4bc14546ac1fa4a06c7dae43f0681c78d",
+  "multipoint-of-rejects.sql": "46448d5a26c6c4acb8139b67fff32017b6ce1cd0016336dfcaaba00d1aa8f087",
+  "multipoint-of-rejects.tsv": "7ad678775eac8a72e021e4aa3fea9fad9592ea875c61d4bfb9f4206b0dda5760",
+  "nonfinite-ordinate.sql": "8b386abdcbdbcecd3680f6f6349b3f219c6a7832847a183c1460bc1174cc3269",
+  "nonfinite-ordinate.tsv": "29e1fc2bf108bbfd18520155335ca6389a9348bdaea60342d8d6f7d9ebf16dde",
+  "nonnullable-case.sql": "d76df25a27e4b755fc54260dc735649c4f73b74e51fc9eae6bc4816146b89c1f",
+  "nonnullable-case.tsv": "ac382dbc20997640c97d43e2e4a9879a22c3a77cabfe261c308efb1cecda6a16",
+  "nonnullable-coalesce.sql": "f681b3d07bf2701f90ebfbd160baef5eecd64da3bfc4d5b0cacc8a6f906489ee",
+  "nonnullable-coalesce.tsv": "51a53a308db911e47b6d1d6416d09b8d898ddf6c18bc41c5b86c7e4e5afe9066",
+  "nonnullable-count.sql": "e3b30330caafca9d217a05dea8068b98f0255accd441419890bb59858879a7c6",
+  "nonnullable-demanded.sql": "735928ccc159ed6c158ae2b4184358ac6426f7fe28084227bd857895e4400f83",
+  "nonnullable-derived-filtered.sql": "9674b8fd14ee56b7ee87e82c1bf08fd6adbf4e2356e8b863043dbabf9658ee2d",
+  "nonnullable-derived-filtered.tsv": "9c34ed63984f5c26adf60f78aeeb5b919e03be4d0b81f25587bc9cff73044fc2",
+  "nonnullable-equi-operand.sql": "68cf4fcab0754420814dcaae177955f59e2533ead4fe6dc635defe78685d576f",
+  "nonnullable-equi-operand.tsv": "b4dd174818cf51034c59dbba2dfe5b614246eb062451da974d6826e41e18fd60",
+  "nonnullable-filter-null.sql": "a3bb9a182f80425754313834a0449c72174100cd62145d12e72a0eafcf4162a2",
+  "nonnullable-filter-null.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "nonnullable-filtered.sql": "9b0bdb280d633c54a13fe0f712445d1fce2616637f88ea92daa55d919b43d9ee",
+  "nonnullable-filtered.tsv": "9c34ed63984f5c26adf60f78aeeb5b919e03be4d0b81f25587bc9cff73044fc2",
+  "nonnullable-null-test.sql": "67b36fa1bbbb1773a75e6656857e1cd38e0d90b64e0d9167c25afa1974810b6a",
+  "nonnullable-sort-limit.sql": "87a9640a3bf3c0b05950d397f95f94cb18a08c382df9b04f2c84bdd7c49d433b",
+  "nonnullable-sort-limit.tsv": "ba190fe244d34592d5cd42972e04000297c318b76e728db256a44be745f4caca",
+  "nonnullable-two-errors.sql": "d442ea42e30accb34659142db7a98a72e29bb062cf1e72355cbbe919eac63ae4",
+  "nonnullable-two-errors.tsv": "41f931111c5ab3a20069c34c00a5b8d9b83e1f50f9973f9292cf93ae5580a9a9",
+  "nonnullable-value-null.sql": "1ef0c9dac5fddfd608769c077d445c3cf6a144d15c04c48f05242e28dde96638",
+  "nonnullable.parquet": "a34ad1fcd509ed387d638c89b0ded58daab879df580843b52db5534e20183701",
+  "not-null-filter-of-the-decoded-field.sql": "6c0b6c7a8bfbd9060b1298c3cf7c2527e382ccda2de5db2df6871ff4de8454d6",
+  "not-null-filter-under-a-guard.sql": "930f512b03871f0fe87cfbd121c0a04830fc031fb84a27ea764e7f5e0e6158e3",
+  "not-null-filter-under-a-guard.tsv": "9d671f9c9a8cc13bb2e2f2dcb6bf6a3ef8816122ab1bcd492254a05e637e0749",
+  "null-test-of-the-decoded-field.sql": "8c8c01fc29f97796a3eea9a21b4cdcd5eecf253ed5cc0e5f89306fa941bddb0f",
+  "null-test-of-the-decoded-field.tsv": "04e27b86e202ccdbe83717e501300aa8dbd16989bf110031e066a35c1cc170bd",
+  "one-point-line.sql": "1341e4055d75933d51170d4d924218c12f7bc3ff6593b8affebd92ac417de7d8",
+  "point_rejects.parquet": "cfc9c2e393f3979b763ba466569dbccbb9939d51b956cb00639a81272e12b880",
+  "raising-conjunct-written-first.sql": "e8a2582a687a9bfd1826af0f1cb0d8a8024e160b96e9848d00cb45cdec8aaf7f",
+  "raising-conjunct-written-first.tsv": "ede78ac2d2195fc8bf16fe91ed5f6010b98377e7f6686540946cde88dad5afb3",
+  "regions.parquet": "dd510edea006ab8def5f337cfc89eb8e445b87330bcf678e677102b28fd44fa6",
+  "rejects.parquet": "85e666cf04155f93abc46c65777f84533de71b3fc2d3213c66fc286400b942b4",
+  "ring-not-closed.sql": "d63762fd277321fc8a61ba9f9b59a0541cd48eba590acd53d4f72982cc271bfc",
+  "sites.parquet": "9cc4bef40a99c8a2b7212a90a2eb1d0a7e62de811ee61a6c0cf270dab1879e85",
+  "spatial-join-of-an-empty-input.sql": "8013b08070a7d7b93e36dc76ee339b8404e717ce1d1f93aff921b96ab9a69386",
+  "spatial-join-of-an-empty-input.tsv": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "spatial-join-of-empty-regions-and-mixed_cpt.sql": "ece8799732a6c0c5538790287a0e8e18b8fe5170af15583417d31695bebd88b8",
+  "spatial-join-of-empty-regions-and-mixed_cpt.tsv": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "spatial-join-of-empty-regions-and-mixed_ctp.sql": "0f8835700c00bb4e4a30443dd09d75cee44da60ac1aaae916f850e63c6f4567b",
+  "spatial-join-of-empty-regions-and-mixed_ctp.tsv": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "spatial-join-of-empty-regions-and-mixed_pct.sql": "c14d53921e2ce4cfe7a56e48e4ea0ca107deb5c341ecbe09cbebc5e5b1edf76e",
+  "spatial-join-of-empty-regions-and-mixed_pct.tsv": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "spatial-join-of-empty-regions-and-mixed_ptc.sql": "6fc5e82b06daf289963505f4dd0d4a244e4368c09c00588c99910bab1cb51b84",
+  "spatial-join-of-empty-regions-and-mixed_ptc.tsv": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "spatial-join-of-empty-regions-and-mixed_tcp.sql": "bded5aff3392b4a03529e984967ab372f8fffb316b08a69a31fe6f515bd5308d",
+  "spatial-join-of-empty-regions-and-mixed_tcp.tsv": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "spatial-join-of-empty-regions-and-mixed_tpc.sql": "5127db052c8f3ad8917378972822cdd7a5a582bf44e8685afb2bebfd069e4e39",
+  "spatial-join-of-empty-regions-and-mixed_tpc.tsv": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "spatial-join-of-filtered.sql": "6bd53f952b747b50b2f0471052ad8e3f51a816cb4ded17de315bb333f12708bc",
+  "spatial-join-of-filtered.tsv": "5226d35bd814c07ebe0f8b8d889bfa25025a1a5400eae7d1773b7f1c3f8a4d6b",
+  "spatial-join-of-regions-and-empty-mixed_cpt.sql": "ea0738e4a2ddce05b583cfce178c33e88398b7fd3fe5c2607bd8d365dcc1679a",
+  "spatial-join-of-regions-and-empty-mixed_cpt.tsv": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "spatial-join-of-regions-and-empty-mixed_ctp.sql": "43fc1a84c1cf043bd6aec63f52134d9be224d75657a6ada7fde262cf1f72bec3",
+  "spatial-join-of-regions-and-empty-mixed_ctp.tsv": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "spatial-join-of-regions-and-empty-mixed_pct.sql": "13b7f21f742b187f59a110fd36095bfacfef140fb4b6f387939e9fb2d94b570a",
+  "spatial-join-of-regions-and-empty-mixed_pct.tsv": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "spatial-join-of-regions-and-empty-mixed_ptc.sql": "cae1f9d8c8e53b8204d7c01805456e8287d0dbc23f4dfc86e6674acb136817c7",
+  "spatial-join-of-regions-and-empty-mixed_ptc.tsv": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "spatial-join-of-regions-and-empty-mixed_tcp.sql": "0f8927e1e9b92ad61107668feb7c8cb09eb8bd876a4640d2bea4d569bfaf87bd",
+  "spatial-join-of-regions-and-empty-mixed_tcp.tsv": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "spatial-join-of-regions-and-empty-mixed_tpc.sql": "e8499fc6b98af8f430df9222615ae9c1b6ae9a2c44a5ab0307cab3f976602c9a",
+  "spatial-join-of-regions-and-empty-mixed_tpc.tsv": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "spatial-join-operand-past-a-residual.sql": "8d3018973be63a412981fb6a918986fb765ed4895eb8af3e98890ee7bbb2e8cf",
+  "spatial-join-operand-past-a-residual.tsv": "5226d35bd814c07ebe0f8b8d889bfa25025a1a5400eae7d1773b7f1c3f8a4d6b",
+  "spatial-join-residual.sql": "eb0fbc819500cac53bb67e8a461428902ebe5846140e1ff868fc3c1f7f82c0a3",
+  "spatial-join-residual.tsv": "8c68b7c3e11780a65e96df80ab6c2fdd42686666b4af4b68d3eeb397766bcabd",
+  "truncated-record.sql": "514b7346a277fff5921fe807920102be86e1d32ed7a048edd695d8656f22223f",
+  "two-decodes-of-a-row.sql": "99ca7e572e02edca3295240775a1bd847a09945450cc3b2a2f1aa2c08b969427",
+  "two-decodes-of-a-row.tsv": "c6c2376118839a7d2ae0b4b0cbb6878ba9cc9262f10bb15be89b1ed326494a2f",
+  "unclosed-ring.sql": "6a912788ae38b02bd5d3b2fcb4fe4f9df0a4bf14abfaccf89624d8bae1175bd0",
+  "valid-row-of-rejects.sql": "a95c0b4ddfb9d81e6530c0875a94c9ca7e3a400a7d34117c4fe70102b2aab20c",
+  "valid-row-of-rejects.tsv": "f461f297c895889014dd25e61384e757af353dcb5e4a2ac53d6446635e91f1c4",
+  "z-ordinate.sql": "ad761f505f17b1f0677efe98c1ceef1f611d9d1f45b8be0c28990ad62887e319",
+  "z-ordinate.tsv": "9542f34ee9bbb520c1eef70cba1ef49a06a7064f112167ff9488e787babd2899"
+ }
+}

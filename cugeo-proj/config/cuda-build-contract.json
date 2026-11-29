@@ -1,0 +1,107 @@
+{
+  "schema": "cugeo.proj.cuda-build-contract.v1",
+  "sources": [
+    "kernels/cuda/utm.cu",
+    "kernels/cuda/projections/tmerc_general.cu",
+    "kernels/cuda/projections/cylindrical.cu",
+    "kernels/cuda/projections/conformal.cu",
+    "kernels/cuda/projections/equal_area.cu",
+    "kernels/cuda/projections/azimuthal.cu",
+    "kernels/cuda/projections/sinu_robin.cu",
+    "kernels/cuda/projections/world.cu",
+    "kernels/cuda/projections/specialized.cu",
+    "kernels/cuda/projections/repair.cu",
+    "kernels/cuda/operations/helmert.cu",
+    "kernels/cuda/operations/helmert_plan.cu",
+    "kernels/cuda/operations/geocentric.cu",
+    "kernels/cuda/operations/frame.cu",
+    "kernels/cuda/operations/route.cu",
+    "kernels/cuda/resources/device_memory.cu",
+    "kernels/cuda/arrow.cu"
+  ],
+  "common_inputs": [
+    "kernels/cuda/common/runtime.cuh",
+    "kernels/cuda/common/execution_release.hpp",
+    "kernels/cuda/common/launch_safety.cuh",
+    "kernels/cuda/generated/cuda_argument_layouts.cuh",
+    "registry/cuda_argument_layouts.json",
+    "kernels/cuda/common/qualification_telemetry.cuh",
+    "kernels/cuda/common/abi_validation.cuh",
+    "kernels/cuda/common/native_status.cuh",
+    "kernels/cuda/resources/device_memory.cuh",
+    "kernels/cuda/projections/equal_area/parameters.cuh",
+    "kernels/cuda/projections/equal_area/authalic.cuh",
+    "kernels/cuda/projections/equal_area/rows.cuh",
+    "kernels/cuda/projections/repair/sterea.cuh",
+    "kernels/cuda/projections/repair/wintri.cuh",
+    "kernels/cuda/projections/world/solvers.cuh",
+    "kernels/cuda/projections/world/rows.cuh",
+    "kernels/cuda/operations/helmert_plan.cuh",
+    "kernels/cuda/operations/helmert/rows.cuh",
+    "kernels/cuda/operations/geocentric/rows.cuh",
+    "kernels/cuda/operations/geocentric/validation.cuh",
+    "include/cugeo/proj/experimental/device/detail/utm_row.cuh",
+    "include/cugeo/proj/experimental/device/detail/utm_coefficients.cuh",
+    "include/cugeo/proj/experimental/device/detail/utm_trigonometry.cuh",
+    "include/cugeo/proj/experimental/device/detail/utm_trigonometry_table.cuh",
+    "include/cugeo/proj/experimental/device/detail/route_row.cuh",
+    "include/cugeo/proj/proj.h",
+    "include/cugeo/proj/convergence.h",
+    "include/cugeo/proj/device_utm_experimental.h",
+    "include/cugeo/proj/arrow.h",
+    "include/cugeo/proj/helmert.h",
+    "include/cugeo/proj/geocentric.h",
+    "include/cugeo/proj/frame.h",
+    "include/cugeo/proj/resolution.h",
+    "include/cugeo/proj/device_route_experimental.h"
+  ],
+  "compiler": {
+    "name": "nvcc",
+    "environment_override": "CUDACXX",
+    "toolkit_environment_roots": ["CUDA_HOME", "CUDA_PATH"],
+    "path_executable": "nvcc",
+    "fallback": "/usr/local/cuda/bin/nvcc",
+    "flags": [
+      "-std=c++17",
+      "-O3",
+      "--prec-div=true",
+      "--prec-sqrt=true",
+      "-Xcompiler",
+      "-fPIC",
+      "-Iinclude",
+      "-c"
+    ],
+    "precise_math": {
+      "storage": "fp64",
+      "calculation": "fp64",
+      "ftz": false,
+      "precise_division": true,
+      "precise_square_root": true,
+      "fast_math": false
+    }
+  },
+  "architectures": {
+    "environment_override": "CUGEO_PROJ_CUDA_ARCHS",
+    "default_sass": ["sm_75", "sm_89", "sm_90", "sm_100"],
+    "default_ptx": ["compute_75"],
+    "ptx_policy": "first configured architecture",
+    "minimum_toolkit_versions": {
+      "sm_75": "10.0",
+      "sm_89": "11.8",
+      "sm_90": "11.8",
+      "sm_100": "12.8"
+    },
+    "unsupported_default_policy": "omit targets unsupported by the detected CUDA toolkit"
+  },
+  "artifact_groups": {
+    "projection": "cuda-projection-fp64",
+    "helmert": "cuda-helmert-fp64",
+    "geocentric": "cuda-geocentric-fp64",
+    "frame": "cuda-frame-fp64",
+    "arrow": "cuda-arrow-device"
+  },
+  "argument_layout": {
+    "path": "registry/cuda_argument_layouts.json",
+    "version": 3
+  }
+}
